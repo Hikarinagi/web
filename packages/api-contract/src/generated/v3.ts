@@ -24536,11 +24536,15 @@ export interface components {
             reports: components["schemas"]["LookupReportDto"][];
             /** @description Model providers the lookup called */
             routes: components["schemas"]["LookupRouteDto"][];
+            /** @description Tool results longer than the tool shows the model at once, cut down to fit with what was left out named */
+            shortened: number;
             /** Format: date-time */
             started_at: string;
             state: components["schemas"]["WikiLookupState"];
             steps: number;
             suggestions: components["schemas"]["LookupSuggestionDto"][];
+            /** @description Times the older steps of the conversation were summarised */
+            summaries: number;
             task: components["schemas"]["LookupTaskDto"];
         };
         LookupEditDto: {

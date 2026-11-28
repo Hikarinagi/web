@@ -32105,6 +32105,10 @@
             },
             "type": "array"
           },
+          "shortened": {
+            "description": "Tool results longer than the tool shows the model at once, cut down to fit with what was left out named",
+            "type": "number"
+          },
           "started_at": {
             "format": "date-time",
             "type": "string"
@@ -32124,6 +32128,10 @@
               "$ref": "#/components/schemas/LookupSuggestionDto"
             },
             "type": "array"
+          },
+          "summaries": {
+            "description": "Times the older steps of the conversation were summarised",
+            "type": "number"
           },
           "task": {
             "$ref": "#/components/schemas/LookupTaskDto"
@@ -32149,6 +32157,8 @@
           "error",
           "halted_by",
           "due_at",
+          "shortened",
+          "summaries",
           "reports",
           "messages",
           "edits",
