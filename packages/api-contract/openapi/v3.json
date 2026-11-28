@@ -28213,6 +28213,11 @@
             "nullable": true,
             "type": "number"
           },
+          "scout_run_id": {
+            "description": "Scouting run that reported it",
+            "nullable": true,
+            "type": "number"
+          },
           "sessions": {
             "description": "Sessions that checked the lead, latest first",
             "items": {
@@ -28271,6 +28276,7 @@
           "reason",
           "entry",
           "scout_id",
+          "scout_run_id",
           "user",
           "attempts",
           "running",
@@ -28339,6 +28345,11 @@
             "nullable": true,
             "type": "number"
           },
+          "scout_run_id": {
+            "description": "Scouting run that reported it",
+            "nullable": true,
+            "type": "number"
+          },
           "settled_at": {
             "format": "date-time",
             "nullable": true,
@@ -28390,6 +28401,7 @@
           "reason",
           "entry",
           "scout_id",
+          "scout_run_id",
           "user",
           "attempts",
           "running",
@@ -49628,6 +49640,8 @@
               "items",
               "series",
               "chars",
+              "lines",
+              "tokens",
               "days",
               "hours",
               "minutes",
@@ -53622,6 +53636,657 @@
         ],
         "type": "object"
       },
+      "RunDetailDto": {
+        "properties": {
+          "complete": {
+            "type": "boolean"
+          },
+          "conclusion": {
+            "nullable": true,
+            "type": "string"
+          },
+          "cost_usd": {
+            "type": "number"
+          },
+          "edits": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "ended_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "ended_by": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentEnd"
+              }
+            ],
+            "nullable": true
+          },
+          "entry": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunEntryDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "error": {
+            "nullable": true,
+            "type": "string"
+          },
+          "halted_by": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunUserDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "id": {
+            "type": "number"
+          },
+          "input_tokens": {
+            "type": "number"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentKind"
+              }
+            ]
+          },
+          "lead": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunLeadDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "metrics": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunMetricsDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "model": {
+            "type": "string"
+          },
+          "output_tokens": {
+            "type": "number"
+          },
+          "reports": {
+            "items": {
+              "$ref": "#/components/schemas/RunReportDto"
+            },
+            "type": "array"
+          },
+          "started_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentState"
+              }
+            ]
+          },
+          "task": {
+            "$ref": "#/components/schemas/RunTaskDto"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "state",
+          "ended_by",
+          "entry",
+          "lead",
+          "task",
+          "model",
+          "started_at",
+          "ended_at",
+          "cost_usd",
+          "input_tokens",
+          "output_tokens",
+          "complete",
+          "metrics",
+          "conclusion",
+          "error",
+          "halted_by",
+          "edits",
+          "reports"
+        ],
+        "type": "object"
+      },
+      "RunEntryDto": {
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "label": {
+            "type": "string"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EntryType"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "label"
+        ],
+        "type": "object"
+      },
+      "RunEventDto": {
+        "properties": {
+          "content": {
+            "additionalProperties": true,
+            "description": "The event as stored; a tool result leaves out its full output, read it by position",
+            "type": "object"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "position": {
+            "type": "number"
+          },
+          "step": {
+            "type": "number"
+          },
+          "tokens": {
+            "type": "number"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentEventType"
+              }
+            ]
+          }
+        },
+        "required": [
+          "position",
+          "step",
+          "type",
+          "content",
+          "tokens",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "RunEventsDto": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RunEventDto"
+            },
+            "type": "array"
+          },
+          "next": {
+            "description": "Position to read on from, or null at the end",
+            "nullable": true,
+            "type": "number"
+          }
+        },
+        "required": [
+          "items",
+          "next"
+        ],
+        "type": "object"
+      },
+      "RunLeadDto": {
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "type": "object"
+      },
+      "RunListItemDto": {
+        "properties": {
+          "complete": {
+            "type": "boolean"
+          },
+          "cost_usd": {
+            "type": "number"
+          },
+          "ended_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "ended_by": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentEnd"
+              }
+            ],
+            "nullable": true
+          },
+          "entry": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunEntryDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "id": {
+            "type": "number"
+          },
+          "input_tokens": {
+            "type": "number"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentKind"
+              }
+            ]
+          },
+          "lead": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunLeadDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "metrics": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunMetricsDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "model": {
+            "type": "string"
+          },
+          "output_tokens": {
+            "type": "number"
+          },
+          "started_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentState"
+              }
+            ]
+          },
+          "task": {
+            "$ref": "#/components/schemas/RunTaskDto"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "state",
+          "ended_by",
+          "entry",
+          "lead",
+          "task",
+          "model",
+          "started_at",
+          "ended_at",
+          "cost_usd",
+          "input_tokens",
+          "output_tokens",
+          "complete",
+          "metrics"
+        ],
+        "type": "object"
+      },
+      "RunMessageDto": {
+        "properties": {
+          "position": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "position"
+        ],
+        "type": "object"
+      },
+      "RunMetricsDto": {
+        "properties": {
+          "calls": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object"
+          },
+          "citations_failed": {
+            "type": "number"
+          },
+          "condensed": {
+            "description": "Times the context was condensed",
+            "type": "number"
+          },
+          "refused": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object"
+          },
+          "review_issues": {
+            "type": "number"
+          },
+          "saved": {
+            "type": "number"
+          },
+          "shortened": {
+            "description": "Tool results given in part with a note to read the rest",
+            "type": "number"
+          },
+          "steps": {
+            "type": "number"
+          },
+          "withheld": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "steps",
+          "calls",
+          "shortened",
+          "condensed",
+          "refused",
+          "citations_failed",
+          "saved",
+          "withheld",
+          "review_issues"
+        ],
+        "type": "object"
+      },
+      "RunProblemCountDto": {
+        "properties": {
+          "count": {
+            "type": "number"
+          },
+          "key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "count"
+        ],
+        "type": "object"
+      },
+      "RunProblemsDto": {
+        "properties": {
+          "citations_failed": {
+            "type": "number"
+          },
+          "condensed": {
+            "type": "number"
+          },
+          "ended": {
+            "description": "Runs by how they ended",
+            "items": {
+              "$ref": "#/components/schemas/RunProblemCountDto"
+            },
+            "type": "array"
+          },
+          "refused": {
+            "description": "Refused tool calls by tool",
+            "items": {
+              "$ref": "#/components/schemas/RunProblemCountDto"
+            },
+            "type": "array"
+          },
+          "runs": {
+            "type": "number"
+          },
+          "shortened": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "runs",
+          "refused",
+          "ended",
+          "shortened",
+          "condensed",
+          "citations_failed"
+        ],
+        "type": "object"
+      },
+      "RunReportDto": {
+        "properties": {
+          "entry_id": {
+            "type": "number"
+          },
+          "note": {
+            "type": "string"
+          },
+          "outcome": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentOutcome"
+              }
+            ]
+          },
+          "property": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "entry_id",
+          "property",
+          "outcome",
+          "note"
+        ],
+        "type": "object"
+      },
+      "RunSourceDto": {
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "cleared": {
+            "type": "boolean"
+          },
+          "fetched_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "number"
+          },
+          "images": {
+            "items": {
+              "$ref": "#/components/schemas/RunSourceImageDto"
+            },
+            "type": "array"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentSourceKind"
+              }
+            ]
+          },
+          "line_count": {
+            "type": "number"
+          },
+          "lines": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/RunSourceLinkDto"
+            },
+            "type": "array"
+          },
+          "screenshot": {
+            "nullable": true,
+            "type": "string"
+          },
+          "title": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "address",
+          "title",
+          "line_count",
+          "screenshot",
+          "fetched_at",
+          "cleared",
+          "lines",
+          "links",
+          "images"
+        ],
+        "type": "object"
+      },
+      "RunSourceImageDto": {
+        "properties": {
+          "alt": {
+            "type": "string"
+          },
+          "link": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "alt"
+        ],
+        "type": "object"
+      },
+      "RunSourceItemDto": {
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "cleared": {
+            "type": "boolean"
+          },
+          "fetched_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "number"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentSourceKind"
+              }
+            ]
+          },
+          "line_count": {
+            "type": "number"
+          },
+          "screenshot": {
+            "nullable": true,
+            "type": "string"
+          },
+          "title": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "address",
+          "title",
+          "line_count",
+          "screenshot",
+          "fetched_at",
+          "cleared"
+        ],
+        "type": "object"
+      },
+      "RunSourceLinkDto": {
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "text"
+        ],
+        "type": "object"
+      },
+      "RunTaskDto": {
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object"
+      },
+      "RunUserDto": {
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object"
+      },
       "RybbitPublicConfigDto": {
         "properties": {
           "host": {
@@ -54114,6 +54779,19 @@
         },
         "required": [
           "content_json"
+        ],
+        "type": "object"
+      },
+      "SendRunMessageDto": {
+        "properties": {
+          "text": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
         ],
         "type": "object"
       },
@@ -64349,6 +65027,75 @@
           "watched_at"
         ],
         "type": "object"
+      },
+      "WikiAgentEnd": {
+        "enum": [
+          "SELF",
+          "IDLE",
+          "OPERATOR",
+          "TIME",
+          "CALLS",
+          "OUTAGE",
+          "ERROR"
+        ],
+        "type": "string"
+      },
+      "WikiAgentEventType": {
+        "enum": [
+          "SYSTEM",
+          "BRIEF",
+          "TEXT",
+          "REASONING",
+          "CALL",
+          "RESULT",
+          "CONDENSE",
+          "STATE",
+          "DRAFT",
+          "SAVE",
+          "REVIEW",
+          "MESSAGE",
+          "HALT",
+          "PAUSE",
+          "RESUME",
+          "ERROR"
+        ],
+        "type": "string"
+      },
+      "WikiAgentKind": {
+        "enum": [
+          "ENTRY",
+          "LEAD",
+          "SCOUT"
+        ],
+        "type": "string"
+      },
+      "WikiAgentOutcome": {
+        "enum": [
+          "WRITTEN",
+          "PRESENT",
+          "NOT_FOUND",
+          "UNSURE"
+        ],
+        "type": "string"
+      },
+      "WikiAgentSourceKind": {
+        "enum": [
+          "PAGE",
+          "RECORD",
+          "SITE",
+          "RESULT"
+        ],
+        "type": "string"
+      },
+      "WikiAgentState": {
+        "enum": [
+          "RUNNING",
+          "PAUSED",
+          "FINISHED",
+          "HALTED",
+          "FAILED"
+        ],
+        "type": "string"
       },
       "WikiLeadState": {
         "enum": [
@@ -84392,6 +85139,414 @@
         },
         "tags": [
           "admin/wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/runs": {
+      "get": {
+        "operationId": "AdminRunController_getList",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/WikiAgentKind"
+            }
+          },
+          {
+            "in": "query",
+            "name": "state",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/WikiAgentState"
+            }
+          },
+          {
+            "in": "query",
+            "name": "entry_id",
+            "required": false,
+            "schema": {
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "task_id",
+            "required": false,
+            "schema": {
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "$ref": "#/components/schemas/RunListItemDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageMetaDto"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "meta"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/runs/problems": {
+      "get": {
+        "operationId": "AdminRunController_getProblems",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "default": 7,
+              "maximum": 90,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunProblemsDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/runs/{id}": {
+      "get": {
+        "operationId": "AdminRunController_getById",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunDetailDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/runs/{id}/events": {
+      "get": {
+        "operationId": "AdminRunController_getEvents",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "description": "Events after this position",
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 200,
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunEventsDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/runs/{id}/events/{position}": {
+      "get": {
+        "operationId": "AdminRunController_getEvent",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "path",
+            "name": "position",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunEventDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/runs/{id}/halt": {
+      "post": {
+        "operationId": "AdminRunController_halt",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/runs/{id}/messages": {
+      "post": {
+        "operationId": "AdminRunController_sendMessage",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendRunMessageDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunMessageDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/runs/{id}/revert": {
+      "post": {
+        "operationId": "AdminRunController_revert",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevertOutcomeDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/runs/{id}/sources": {
+      "get": {
+        "operationId": "AdminRunController_getSources",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RunSourceItemDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/runs/{id}/sources/{source_id}": {
+      "get": {
+        "operationId": "AdminRunController_getSource",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "path",
+            "name": "source_id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunSourceDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
         ]
       }
     },

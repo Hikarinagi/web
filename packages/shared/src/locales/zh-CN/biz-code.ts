@@ -99,6 +99,7 @@ export const bizCode = {
   [HIKARI_BIZ_CODE.WIKI_TASK_STOPPED]: '此任务已停止，无法提交编辑',
   [HIKARI_BIZ_CODE.WIKI_TASK_RUNNING]: '此任务正在运行',
   [HIKARI_BIZ_CODE.WIKI_TASK_SCOPE]: '此编辑改动了该任务未获批准改动的内容',
+  [HIKARI_BIZ_CODE.WIKI_BASIS_REQUIRED]: '新建游戏或系列须附收录依据：填写依据页面的网址或上传截图',
   [HIKARI_BIZ_CODE.WIKI_BOT_NOT_FOUND]: '此维基机器人不存在',
   [HIKARI_BIZ_CODE.WIKI_LOOKUP_NOT_FOUND]: '此查找记录不存在',
   [HIKARI_BIZ_CODE.WIKI_LOOKUP_ENDED]: '此次查找已结束，无法发送消息或中止',

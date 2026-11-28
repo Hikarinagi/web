@@ -6677,6 +6677,166 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/wiki/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRunController_getList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/runs/problems": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRunController_getProblems"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/runs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRunController_getById"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/runs/{id}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRunController_getEvents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/runs/{id}/events/{position}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRunController_getEvent"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/runs/{id}/halt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminRunController_halt"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/runs/{id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminRunController_sendMessage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/runs/{id}/revert": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminRunController_revert"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/runs/{id}/sources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRunController_getSources"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/runs/{id}/sources/{source_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRunController_getSource"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/wiki/sessions": {
         parameters: {
             query?: never;
@@ -23496,6 +23656,8 @@ export interface components {
             running: boolean;
             /** @description Search for new works that reported it */
             scout_id: number | null;
+            /** @description Scouting run that reported it */
+            scout_run_id: number | null;
             /** @description Sessions that checked the lead, latest first */
             sessions: components["schemas"]["SessionDto"][];
             /** Format: date-time */
@@ -23531,6 +23693,8 @@ export interface components {
             running: boolean;
             /** @description Search for new works that reported it */
             scout_id: number | null;
+            /** @description Scouting run that reported it */
+            scout_run_id: number | null;
             /** Format: date-time */
             settled_at: string | null;
             state: components["schemas"]["WikiLeadState"];
@@ -29144,7 +29308,7 @@ export interface components {
             max: number;
             min: number;
             /** @enum {string} */
-            unit: "items" | "series" | "chars" | "days" | "hours" | "minutes" | "parts" | "percent";
+            unit: "items" | "series" | "chars" | "lines" | "tokens" | "days" | "hours" | "minutes" | "parts" | "percent";
         };
         PromoBannerDto: {
             id: number;
@@ -30107,6 +30271,157 @@ export interface components {
                 [key: string]: unknown;
             };
         };
+        RunDetailDto: {
+            complete: boolean;
+            conclusion: string | null;
+            cost_usd: number;
+            edits: number[];
+            /** Format: date-time */
+            ended_at: string | null;
+            ended_by: components["schemas"]["WikiAgentEnd"] | null;
+            entry: components["schemas"]["RunEntryDto"] | null;
+            error: string | null;
+            halted_by: components["schemas"]["RunUserDto"] | null;
+            id: number;
+            input_tokens: number;
+            kind: components["schemas"]["WikiAgentKind"];
+            lead: components["schemas"]["RunLeadDto"] | null;
+            metrics: components["schemas"]["RunMetricsDto"] | null;
+            model: string;
+            output_tokens: number;
+            reports: components["schemas"]["RunReportDto"][];
+            /** Format: date-time */
+            started_at: string;
+            state: components["schemas"]["WikiAgentState"];
+            task: components["schemas"]["RunTaskDto"];
+        };
+        RunEntryDto: {
+            id: number;
+            label: string;
+            type: components["schemas"]["EntryType"];
+        };
+        RunEventDto: {
+            /** @description The event as stored; a tool result leaves out its full output, read it by position */
+            content: {
+                [key: string]: unknown;
+            };
+            /** Format: date-time */
+            created_at: string;
+            position: number;
+            step: number;
+            tokens: number;
+            type: components["schemas"]["WikiAgentEventType"];
+        };
+        RunEventsDto: {
+            items: components["schemas"]["RunEventDto"][];
+            /** @description Position to read on from, or null at the end */
+            next: number | null;
+        };
+        RunLeadDto: {
+            id: number;
+            title: string;
+        };
+        RunListItemDto: {
+            complete: boolean;
+            cost_usd: number;
+            /** Format: date-time */
+            ended_at: string | null;
+            ended_by: components["schemas"]["WikiAgentEnd"] | null;
+            entry: components["schemas"]["RunEntryDto"] | null;
+            id: number;
+            input_tokens: number;
+            kind: components["schemas"]["WikiAgentKind"];
+            lead: components["schemas"]["RunLeadDto"] | null;
+            metrics: components["schemas"]["RunMetricsDto"] | null;
+            model: string;
+            output_tokens: number;
+            /** Format: date-time */
+            started_at: string;
+            state: components["schemas"]["WikiAgentState"];
+            task: components["schemas"]["RunTaskDto"];
+        };
+        RunMessageDto: {
+            position: number;
+        };
+        RunMetricsDto: {
+            calls: {
+                [key: string]: number;
+            };
+            citations_failed: number;
+            /** @description Times the context was condensed */
+            condensed: number;
+            refused: {
+                [key: string]: number;
+            };
+            review_issues: number;
+            saved: number;
+            /** @description Tool results given in part with a note to read the rest */
+            shortened: number;
+            steps: number;
+            withheld: number;
+        };
+        RunProblemCountDto: {
+            count: number;
+            key: string;
+        };
+        RunProblemsDto: {
+            citations_failed: number;
+            condensed: number;
+            /** @description Runs by how they ended */
+            ended: components["schemas"]["RunProblemCountDto"][];
+            /** @description Refused tool calls by tool */
+            refused: components["schemas"]["RunProblemCountDto"][];
+            runs: number;
+            shortened: number;
+        };
+        RunReportDto: {
+            entry_id: number;
+            note: string;
+            outcome: components["schemas"]["WikiAgentOutcome"];
+            property: string;
+        };
+        RunSourceDto: {
+            address: string;
+            cleared: boolean;
+            /** Format: date-time */
+            fetched_at: string;
+            id: number;
+            images: components["schemas"]["RunSourceImageDto"][];
+            kind: components["schemas"]["WikiAgentSourceKind"];
+            line_count: number;
+            lines: string[];
+            links: components["schemas"]["RunSourceLinkDto"][];
+            screenshot: string | null;
+            title: string | null;
+        };
+        RunSourceImageDto: {
+            alt: string;
+            link?: string;
+            url: string;
+        };
+        RunSourceItemDto: {
+            address: string;
+            cleared: boolean;
+            /** Format: date-time */
+            fetched_at: string;
+            id: number;
+            kind: components["schemas"]["WikiAgentSourceKind"];
+            line_count: number;
+            screenshot: string | null;
+            title: string | null;
+        };
+        RunSourceLinkDto: {
+            text: string;
+            url: string;
+        };
+        RunTaskDto: {
+            id: number;
+            name: string;
+        };
+        RunUserDto: {
+            id: number;
+            name: string;
+        };
         RybbitPublicConfigDto: {
             /** @description 自建实例 analyticsHost，如 https://rybbit.example.com/api */
             host: string;
@@ -30236,6 +30551,9 @@ export interface components {
             content_json: {
                 [key: string]: unknown;
             };
+        };
+        SendRunMessageDto: {
+            text: string;
         };
         SessionDetailDto: {
             /** @description Tool calls made so far */
@@ -32783,6 +33101,18 @@ export interface components {
             /** Format: date-time */
             watched_at: string;
         };
+        /** @enum {string} */
+        WikiAgentEnd: "SELF" | "IDLE" | "OPERATOR" | "TIME" | "CALLS" | "OUTAGE" | "ERROR";
+        /** @enum {string} */
+        WikiAgentEventType: "SYSTEM" | "BRIEF" | "TEXT" | "REASONING" | "CALL" | "RESULT" | "CONDENSE" | "STATE" | "DRAFT" | "SAVE" | "REVIEW" | "MESSAGE" | "HALT" | "PAUSE" | "RESUME" | "ERROR";
+        /** @enum {string} */
+        WikiAgentKind: "ENTRY" | "LEAD" | "SCOUT";
+        /** @enum {string} */
+        WikiAgentOutcome: "WRITTEN" | "PRESENT" | "NOT_FOUND" | "UNSURE";
+        /** @enum {string} */
+        WikiAgentSourceKind: "PAGE" | "RECORD" | "SITE" | "RESULT";
+        /** @enum {string} */
+        WikiAgentState: "RUNNING" | "PAUSED" | "FINISHED" | "HALTED" | "FAILED";
         /** @enum {string} */
         WikiLeadState: "OPEN" | "CREATED" | "EXISTING" | "REJECTED";
         /** @enum {string} */
@@ -44509,6 +44839,232 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RevisionSwitchResultDto"];
+                };
+            };
+        };
+    };
+    AdminRunController_getList: {
+        parameters: {
+            query: {
+                kind?: components["schemas"]["WikiAgentKind"];
+                state?: components["schemas"]["WikiAgentState"];
+                entry_id?: number;
+                task_id?: number;
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["RunListItemDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    AdminRunController_getProblems: {
+        parameters: {
+            query?: {
+                days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunProblemsDto"];
+                };
+            };
+        };
+    };
+    AdminRunController_getById: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDetailDto"];
+                };
+            };
+        };
+    };
+    AdminRunController_getEvents: {
+        parameters: {
+            query?: {
+                /** @description Events after this position */
+                after?: number;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunEventsDto"];
+                };
+            };
+        };
+    };
+    AdminRunController_getEvent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                position: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunEventDto"];
+                };
+            };
+        };
+    };
+    AdminRunController_halt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminRunController_sendMessage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SendRunMessageDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunMessageDto"];
+                };
+            };
+        };
+    };
+    AdminRunController_revert: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RevertOutcomeDto"];
+                };
+            };
+        };
+    };
+    AdminRunController_getSources: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunSourceItemDto"][];
+                };
+            };
+        };
+    };
+    AdminRunController_getSource: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                source_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunSourceDto"];
                 };
             };
         };

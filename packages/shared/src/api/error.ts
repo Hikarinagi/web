@@ -114,6 +114,8 @@ export const HIKARI_BIZ_CODE = {
   WIKI_TASK_STOPPED: 'WIKI_TASK_STOPPED',
   WIKI_TASK_RUNNING: 'WIKI_TASK_RUNNING',
   WIKI_TASK_SCOPE: 'WIKI_TASK_SCOPE',
+  /** A new work entry (a game or a series) is created without a basis: give the address or images it rests on. */
+  WIKI_BASIS_REQUIRED: 'WIKI_BASIS_REQUIRED',
   WIKI_BOT_NOT_FOUND: 'WIKI_BOT_NOT_FOUND',
   WIKI_LOOKUP_NOT_FOUND: 'WIKI_LOOKUP_NOT_FOUND',
   /** The lookup has ended: it takes no message and cannot be halted. */
