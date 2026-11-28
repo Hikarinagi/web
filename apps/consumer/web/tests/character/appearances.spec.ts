@@ -5,9 +5,8 @@ import {
   appearancesOf,
   characterPath,
   galgameCast,
-  namesOf,
   pickAppearance,
-  profileRows,
+  readSpoiler,
   readWork,
   viewOf,
   voiceSummary,
@@ -23,6 +22,7 @@ const blankProfile = {
   weight: null,
   measurements: null,
   blood_type: null,
+  shown: { birthday: null, height: null, weight: null, measurements: null },
 }
 
 const relation = (overrides: Record<string, unknown> = {}) => ({
@@ -32,9 +32,12 @@ const relation = (overrides: Record<string, unknown> = {}) => ({
   image: null,
   intro: null,
   trans_intro: null,
+  shown_intro: null,
   profile: blankProfile,
   ...overrides,
 })
+
+const shownText = (text: string, language: string | null = null) => ({ text, language })
 
 const game = (id: number, date: string | null, overrides: Record<string, unknown> = {}) => ({
   ...relation(overrides),
@@ -65,11 +68,24 @@ const lists = (galgames: unknown[], mangas: unknown[] = []) =>
 const character = {
   intro: 'base',
   trans_intro: null,
+  shown_intro: shownText('base'),
   image: null,
   gender: '♀',
   gender_label: '女',
   blood_type: 'O',
-  profile: { age: null, birthday: '9月4日', height: '140cm', weight: null, measurements: null },
+  profile: {
+    age: null,
+    birthday: '9月4日',
+    height: '140cm',
+    weight: null,
+    measurements: null,
+    shown: {
+      birthday: { month: 9, day: 4 },
+      height: 140,
+      weight: null,
+      measurements: null,
+    },
+  },
 } as unknown as Parameters<typeof viewOf>[0]
 
 describe('appearancesOf', () => {
@@ -158,7 +174,15 @@ describe('characterPath', () => {
 describe('viewOf', () => {
   it('lets the work override the profile and keeps the rest of the character', () => {
     const list = appearancesOf(
-      lists([game(1, '2001-01-01', { profile: { ...blankProfile, height: '150cm' } })]),
+      lists([
+        game(1, '2001-01-01', {
+          profile: {
+            ...blankProfile,
+            height: '150cm',
+            shown: { ...blankProfile.shown, height: 150 },
+          },
+        }),
+      ]),
     )
     const view = viewOf(character, list, list[0] ?? null)
     expect(view.profile).toMatchObject({
@@ -166,6 +190,7 @@ describe('viewOf', () => {
       birthday: '9月4日',
       gender: '♀',
       gender_label: '女',
+      shown: { height: 150, birthday: { month: 9, day: 4 } },
     })
   })
 
@@ -184,28 +209,30 @@ describe('viewOf', () => {
   it('borrows the intro of the nearest work and says which one', () => {
     const list = appearancesOf(
       lists([
-        game(1, '2005-01-01', { intro: 'old' }),
+        game(1, '2005-01-01', { shown_intro: shownText('old') }),
         game(2, '2010-01-01'),
-        game(3, '2014-01-01', { intro: 'new' }),
+        game(3, '2014-01-01', { shown_intro: shownText('new') }),
       ]),
     )
     const view = viewOf(character, list, list[1] ?? null)
-    expect(view.intro).toBe('old')
+    expect(view.intro).toEqual(shownText('old'))
     expect(view.introFrom?.id).toBe(1)
   })
 
   it('uses the character intro when no work has one', () => {
     const list = appearancesOf(lists([game(1, '2001-01-01')]))
     const view = viewOf(character, list, list[0] ?? null)
-    expect(view.intro).toBe('base')
+    expect(view.intro).toEqual(shownText('base'))
     expect(view.introFrom).toBeNull()
   })
 
-  it('prefers the translated intro and marks the original', () => {
-    const list = appearancesOf(lists([game(1, '2001-01-01', { intro: 'ja', trans_intro: 'zh' })]))
+  it('shows the intro the work chose to show, in the language it was chosen in', () => {
+    const list = appearancesOf(
+      lists([game(1, '2001-01-01', { shown_intro: shownText('zh', 'zh-Hans') })]),
+    )
     expect(viewOf(character, list, list[0] ?? null)).toMatchObject({
-      intro: 'zh',
-      original: false,
+      intro: shownText('zh', 'zh-Hans'),
+      introFrom: null,
     })
   })
 
@@ -236,37 +263,13 @@ describe('viewOf', () => {
   })
 })
 
-describe('namesOf', () => {
-  it('drops spellings of the name itself and takes the matching kana as the reading', () => {
-    expect(
-      namesOf({
-        name: '朝武 芳乃',
-        reading: null,
-        aliases: ['朝武  芳乃', '朝武芳乃', 'Tomotake Yoshino', 'ともたけ よしの'],
-      }),
-    ).toEqual({ reading: 'ともたけ よしの', aliases: ['Tomotake Yoshino'] })
-  })
-
-  it('keeps a kana nickname as an alias', () => {
-    expect(
-      namesOf({
-        name: '芳乃 さくら',
-        reading: null,
-        aliases: ['芳乃樱', 'さくらんぼ', 'よしの さくら'],
-      }),
-    ).toEqual({ reading: 'よしの さくら', aliases: ['芳乃樱', 'さくらんぼ'] })
-  })
-
-  it('does not guess when several kana names could be the reading', () => {
-    expect(
-      namesOf({ name: '朝武芳乃', reading: null, aliases: ['ともたけよしの', 'よしのん'] }),
-    ).toEqual({ reading: null, aliases: ['ともたけよしの', 'よしのん'] })
-  })
-
-  it('prefers a recorded reading', () => {
-    expect(namesOf({ name: '朝武芳乃', reading: 'ともたけよしの', aliases: [] }).reading).toBe(
-      'ともたけよしの',
-    )
+describe('readSpoiler', () => {
+  it('reads the spoiler level a reader chose and nothing for the default or a malformed value', () => {
+    expect(readSpoiler({ spoiler: 'MINOR' })).toBe('MINOR')
+    expect(readSpoiler({ spoiler: ['MAJOR', 'MINOR'] })).toBe('MAJOR')
+    expect(readSpoiler({ spoiler: 'NONE' })).toBeNull()
+    expect(readSpoiler({ spoiler: 'major' })).toBeNull()
+    expect(readSpoiler({})).toBeNull()
   })
 })
 
@@ -281,29 +284,6 @@ describe('voiceSummary', () => {
     expect(voiceSummary(list).map(voice => [voice.text, voice.count])).toEqual([
       ['北都 南', 3],
       ['千春', 1],
-    ])
-  })
-})
-
-describe('profileRows', () => {
-  it('formats the values and drops the empty ones', () => {
-    expect(
-      profileRows({
-        ...blankProfile,
-        birthday: '9月4日',
-        height: '140cm',
-        measurements: 'B68/W51/H72',
-      }),
-    ).toEqual([
-      { label: '生日', value: '9 月 4 日' },
-      { label: '身高', value: '140 cm' },
-      { label: '三围', value: 'B68 W51 H72' },
-    ])
-  })
-
-  it('shows the gender grouped for display, not the wording the source used', () => {
-    expect(profileRows({ ...blankProfile, gender: '♀', gender_label: '女' })).toEqual([
-      { label: '性别', value: '女' },
     ])
   })
 })

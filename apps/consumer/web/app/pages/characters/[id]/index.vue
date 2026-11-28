@@ -1,5 +1,6 @@
 <script setup lang="ts">
-  import { readWork } from '~/features/character/appearances'
+  import type { CharacterPageData } from '~~/server/api/pages/characters/[id].get'
+  import { readSpoiler, readWork } from '~/features/character/appearances'
   import { characterSeo } from '~/features/seo/character'
 
   definePageMeta({ container: 'full' })
@@ -7,10 +8,18 @@
   const route = useRoute()
   const id = Number(Array.isArray(route.params.id) ? route.params.id[0] : route.params.id)
 
-  const { data } = await useHikariApiData(`/api/pages/characters/${id}`, {
-    fatal: true,
-    query: { work: readWork(route.query) ?? undefined },
-  })
+  const { data } = await useHikariApiData<CharacterPageData>(
+    () => {
+      const work = readWork(route.query)
+      const spoiler = readSpoiler(route.query)
+      const query = new URLSearchParams({
+        ...(work ? { work } : {}),
+        ...(spoiler ? { spoiler } : {}),
+      }).toString()
+      return `/api/pages/characters/${id}${query ? `?${query}` : ''}`
+    },
+    { fatal: true },
+  )
   await redirectIfMerged(data)
 
   const seo = computed(() => (data.value ? characterSeo(data.value) : null))

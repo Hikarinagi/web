@@ -4,4 +4,14 @@ export default {
     untitledBook: '未命名的出版版本',
     separator: '，',
   },
+  spoiler: {
+    NONE: '不是剧透',
+    MINOR: '轻微剧透',
+    MAJOR: '严重剧透',
+    mark: '记为{level}',
+    changed: '原为{level}',
+  },
+  date: {
+    monthDay: '只有月日',
+  },
 }

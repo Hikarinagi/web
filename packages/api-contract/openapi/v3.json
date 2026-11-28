@@ -11872,6 +11872,10 @@
             "nullable": true,
             "type": "number"
           },
+          "concealed": {
+            "description": "Whether something about the character is above the spoiler level asked for",
+            "type": "boolean"
+          },
           "created_at": {
             "format": "date-time",
             "type": "string"
@@ -11945,6 +11949,13 @@
           "reading": {
             "nullable": true,
             "type": "string"
+          },
+          "relations": {
+            "description": "Other characters recorded as the same person, at the spoiler level asked for",
+            "items": {
+              "$ref": "#/components/schemas/CharacterRelationDto"
+            },
+            "type": "array"
           },
           "revised_at": {
             "format": "date-time",
@@ -12026,7 +12037,9 @@
           "vndb_id",
           "bangumi_id",
           "labels",
-          "profile"
+          "profile",
+          "relations",
+          "concealed"
         ],
         "type": "object"
       },
@@ -12471,6 +12484,34 @@
         ],
         "type": "object"
       },
+      "CharacterRelationDto": {
+        "properties": {
+          "character_id": {
+            "type": "number"
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "spoiler": {
+            "enum": [
+              "NONE",
+              "MINOR",
+              "MAJOR"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "character_id",
+          "name",
+          "code",
+          "spoiler"
+        ],
+        "type": "object"
+      },
       "CharacterRole": {
         "enum": [
           "MAIN",
@@ -12782,10 +12823,6 @@
           "entry_id": {
             "type": "number"
           },
-          "is_public": {
-            "description": "Whether the value is recorded as a public record (A.9.5.5)",
-            "type": "boolean"
-          },
           "names": {
             "description": "Names of the entry the value points at, as the citation check compared them",
             "items": {
@@ -12836,6 +12873,8 @@
               "LOCATION",
               "END_DATE",
               "FOUNDED_DATE",
+              "BIRTH_DATE",
+              "DEATH_DATE",
               "LABEL",
               "LABEL_NUMBER",
               "OFFICIAL_INTRO",
@@ -12856,6 +12895,7 @@
               "INCLUDED_GAME",
               "WORK",
               "CHARACTER",
+              "APPEARANCE",
               "CREDIT",
               "PARENT",
               "MEMBER",
@@ -12863,7 +12903,17 @@
               "SERIES_RELATION",
               "ADAPTATION",
               "APPEARANCE_RELATION",
+              "CHARACTER_RELATION",
               "EXTERNAL_LINK"
+            ],
+            "type": "string"
+          },
+          "spoiler": {
+            "description": "Spoiler level of the value (A.9.5.5)",
+            "enum": [
+              "NONE",
+              "MINOR",
+              "MAJOR"
             ],
             "type": "string"
           },
@@ -12893,7 +12943,7 @@
           "statement_id",
           "property",
           "status",
-          "is_public",
+          "spoiler",
           "citations",
           "names",
           "volume"
@@ -13519,7 +13569,8 @@
             "enum": [
               "YEAR",
               "MONTH",
-              "DAY"
+              "DAY",
+              "MONTH_DAY"
             ],
             "nullable": true,
             "type": "string"
@@ -13542,9 +13593,6 @@
           },
           "id": {
             "type": "number"
-          },
-          "is_public": {
-            "type": "boolean"
           },
           "language": {
             "nullable": true,
@@ -13579,7 +13627,8 @@
             "enum": [
               "YEAR",
               "MONTH",
-              "DAY"
+              "DAY",
+              "MONTH_DAY"
             ],
             "nullable": true,
             "type": "string"
@@ -13592,7 +13641,8 @@
             "enum": [
               "YEAR",
               "MONTH",
-              "DAY"
+              "DAY",
+              "MONTH_DAY"
             ],
             "nullable": true,
             "type": "string"
@@ -13643,6 +13693,8 @@
               "LOCATION",
               "END_DATE",
               "FOUNDED_DATE",
+              "BIRTH_DATE",
+              "DEATH_DATE",
               "LABEL",
               "LABEL_NUMBER",
               "OFFICIAL_INTRO",
@@ -13663,6 +13715,7 @@
               "INCLUDED_GAME",
               "WORK",
               "CHARACTER",
+              "APPEARANCE",
               "CREDIT",
               "PARENT",
               "MEMBER",
@@ -13670,6 +13723,7 @@
               "SERIES_RELATION",
               "ADAPTATION",
               "APPEARANCE_RELATION",
+              "CHARACTER_RELATION",
               "EXTERNAL_LINK"
             ],
             "type": "string"
@@ -13688,6 +13742,14 @@
           },
           "song_kind": {
             "nullable": true,
+            "type": "string"
+          },
+          "spoiler": {
+            "enum": [
+              "NONE",
+              "MINOR",
+              "MAJOR"
+            ],
             "type": "string"
           },
           "status": {
@@ -13757,7 +13819,7 @@
           "language",
           "versions",
           "position",
-          "is_public",
+          "spoiler",
           "deprecation_reason",
           "deprecation_note",
           "citations"
@@ -16242,7 +16304,8 @@
         "enum": [
           "YEAR",
           "MONTH",
-          "DAY"
+          "DAY",
+          "MONTH_DAY"
         ],
         "type": "string"
       },
@@ -18764,9 +18827,6 @@
             "minimum": 1,
             "type": "number"
           },
-          "is_public": {
-            "type": "boolean"
-          },
           "media": {
             "minimum": 1,
             "type": "number"
@@ -18785,6 +18845,7 @@
               "restore",
               "rate",
               "move",
+              "transfer",
               "merge",
               "split",
               "delete_entry",
@@ -18840,6 +18901,8 @@
               "LOCATION",
               "END_DATE",
               "FOUNDED_DATE",
+              "BIRTH_DATE",
+              "DEATH_DATE",
               "LABEL",
               "LABEL_NUMBER",
               "OFFICIAL_INTRO",
@@ -18860,6 +18923,7 @@
               "INCLUDED_GAME",
               "WORK",
               "CHARACTER",
+              "APPEARANCE",
               "CREDIT",
               "PARENT",
               "MEMBER",
@@ -18867,6 +18931,7 @@
               "SERIES_RELATION",
               "ADAPTATION",
               "APPEARANCE_RELATION",
+              "CHARACTER_RELATION",
               "EXTERNAL_LINK"
             ],
             "type": "string"
@@ -18892,6 +18957,14 @@
             "maximum": 2,
             "minimum": 0,
             "type": "number"
+          },
+          "spoiler": {
+            "enum": [
+              "NONE",
+              "MINOR",
+              "MAJOR"
+            ],
+            "type": "string"
           },
           "statement": {
             "minimum": 1,
@@ -18924,7 +18997,8 @@
               "PERSON",
               "ORGANIZATION",
               "CHARACTER",
-              "APPEARANCE"
+              "APPEARANCE",
+              "FORM"
             ],
             "type": "string"
           },
@@ -18977,7 +19051,8 @@
               "PERSON",
               "ORGANIZATION",
               "CHARACTER",
-              "APPEARANCE"
+              "APPEARANCE",
+              "FORM"
             ],
             "type": "string"
           }
@@ -19013,7 +19088,8 @@
             "enum": [
               "YEAR",
               "MONTH",
-              "DAY"
+              "DAY",
+              "MONTH_DAY"
             ],
             "nullable": true,
             "type": "string"
@@ -19027,7 +19103,8 @@
             "enum": [
               "YEAR",
               "MONTH",
-              "DAY"
+              "DAY",
+              "MONTH_DAY"
             ],
             "nullable": true,
             "type": "string"
@@ -19178,7 +19255,8 @@
             "enum": [
               "YEAR",
               "MONTH",
-              "DAY"
+              "DAY",
+              "MONTH_DAY"
             ],
             "nullable": true,
             "type": "string"
@@ -19298,6 +19376,8 @@
               "LOCATION",
               "END_DATE",
               "FOUNDED_DATE",
+              "BIRTH_DATE",
+              "DEATH_DATE",
               "LABEL",
               "LABEL_NUMBER",
               "OFFICIAL_INTRO",
@@ -19318,6 +19398,7 @@
               "INCLUDED_GAME",
               "WORK",
               "CHARACTER",
+              "APPEARANCE",
               "CREDIT",
               "PARENT",
               "MEMBER",
@@ -19325,6 +19406,7 @@
               "SERIES_RELATION",
               "ADAPTATION",
               "APPEARANCE_RELATION",
+              "CHARACTER_RELATION",
               "EXTERNAL_LINK"
             ],
             "type": "string"
@@ -19408,7 +19490,8 @@
               "PERSON",
               "ORGANIZATION",
               "CHARACTER",
-              "APPEARANCE"
+              "APPEARANCE",
+              "FORM"
             ],
             "type": "string"
           }
@@ -19790,6 +19873,26 @@
         ],
         "type": "object"
       },
+      "EntityDateDto": {
+        "properties": {
+          "date": {
+            "description": "YYYY-MM-DD; the parts below the precision carry no meaning",
+            "type": "string"
+          },
+          "precision": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DatePrecision"
+              }
+            ]
+          }
+        },
+        "required": [
+          "date",
+          "precision"
+        ],
+        "type": "object"
+      },
       "EntityLabelDto": {
         "properties": {
           "key": {
@@ -20074,7 +20177,8 @@
               "PERSON",
               "ORGANIZATION",
               "CHARACTER",
-              "APPEARANCE"
+              "APPEARANCE",
+              "FORM"
             ],
             "type": "string"
           }
@@ -20110,7 +20214,8 @@
               "PERSON",
               "ORGANIZATION",
               "CHARACTER",
-              "APPEARANCE"
+              "APPEARANCE",
+              "FORM"
             ],
             "type": "string"
           }
@@ -20314,6 +20419,8 @@
               "LOCATION",
               "END_DATE",
               "FOUNDED_DATE",
+              "BIRTH_DATE",
+              "DEATH_DATE",
               "LABEL",
               "LABEL_NUMBER",
               "OFFICIAL_INTRO",
@@ -20334,6 +20441,7 @@
               "INCLUDED_GAME",
               "WORK",
               "CHARACTER",
+              "APPEARANCE",
               "CREDIT",
               "PARENT",
               "MEMBER",
@@ -20341,6 +20449,7 @@
               "SERIES_RELATION",
               "ADAPTATION",
               "APPEARANCE_RELATION",
+              "CHARACTER_RELATION",
               "EXTERNAL_LINK"
             ],
             "type": "string"
@@ -20575,6 +20684,8 @@
           "LOCATION",
           "END_DATE",
           "FOUNDED_DATE",
+          "BIRTH_DATE",
+          "DEATH_DATE",
           "LABEL",
           "LABEL_NUMBER",
           "OFFICIAL_INTRO",
@@ -20595,6 +20706,7 @@
           "INCLUDED_GAME",
           "WORK",
           "CHARACTER",
+          "APPEARANCE",
           "CREDIT",
           "PARENT",
           "MEMBER",
@@ -20602,6 +20714,7 @@
           "SERIES_RELATION",
           "ADAPTATION",
           "APPEARANCE_RELATION",
+          "CHARACTER_RELATION",
           "EXTERNAL_LINK"
         ],
         "type": "string"
@@ -20734,7 +20847,8 @@
               "PERSON",
               "ORGANIZATION",
               "CHARACTER",
-              "APPEARANCE"
+              "APPEARANCE",
+              "FORM"
             ],
             "type": "string"
           }
@@ -20780,7 +20894,8 @@
             "enum": [
               "YEAR",
               "MONTH",
-              "DAY"
+              "DAY",
+              "MONTH_DAY"
             ],
             "nullable": true,
             "type": "string"
@@ -20793,7 +20908,8 @@
             "enum": [
               "YEAR",
               "MONTH",
-              "DAY"
+              "DAY",
+              "MONTH_DAY"
             ],
             "nullable": true,
             "type": "string"
@@ -20886,6 +21002,8 @@
               "LOCATION",
               "END_DATE",
               "FOUNDED_DATE",
+              "BIRTH_DATE",
+              "DEATH_DATE",
               "LABEL",
               "LABEL_NUMBER",
               "OFFICIAL_INTRO",
@@ -20906,6 +21024,7 @@
               "INCLUDED_GAME",
               "WORK",
               "CHARACTER",
+              "APPEARANCE",
               "CREDIT",
               "PARENT",
               "MEMBER",
@@ -20913,6 +21032,7 @@
               "SERIES_RELATION",
               "ADAPTATION",
               "APPEARANCE_RELATION",
+              "CHARACTER_RELATION",
               "EXTERNAL_LINK"
             ],
             "type": "string"
@@ -20932,7 +21052,8 @@
               "PERSON",
               "ORGANIZATION",
               "CHARACTER",
-              "APPEARANCE"
+              "APPEARANCE",
+              "FORM"
             ],
             "type": "string"
           }
@@ -21026,7 +21147,8 @@
               "PERSON",
               "ORGANIZATION",
               "CHARACTER",
-              "APPEARANCE"
+              "APPEARANCE",
+              "FORM"
             ],
             "type": "string"
           },
@@ -21106,7 +21228,8 @@
           "PERSON",
           "ORGANIZATION",
           "CHARACTER",
-          "APPEARANCE"
+          "APPEARANCE",
+          "FORM"
         ],
         "type": "string"
       },
@@ -22361,6 +22484,8 @@
               "LOCATION",
               "END_DATE",
               "FOUNDED_DATE",
+              "BIRTH_DATE",
+              "DEATH_DATE",
               "LABEL",
               "LABEL_NUMBER",
               "OFFICIAL_INTRO",
@@ -22381,6 +22506,7 @@
               "INCLUDED_GAME",
               "WORK",
               "CHARACTER",
+              "APPEARANCE",
               "CREDIT",
               "PARENT",
               "MEMBER",
@@ -22388,6 +22514,7 @@
               "SERIES_RELATION",
               "ADAPTATION",
               "APPEARANCE_RELATION",
+              "CHARACTER_RELATION",
               "EXTERNAL_LINK"
             ],
             "type": "string"
@@ -27362,7 +27489,8 @@
             "enum": [
               "YEAR",
               "MONTH",
-              "DAY"
+              "DAY",
+              "MONTH_DAY"
             ],
             "nullable": true,
             "type": "string"
@@ -46926,9 +47054,29 @@
             "nullable": true,
             "type": "string"
           },
+          "birth_date": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EntityDateDto"
+              }
+            ],
+            "description": "Birth date as recorded (A.9.4.6); a month and day without a year has MONTH_DAY",
+            "nullable": true,
+            "type": "object"
+          },
           "created_at": {
             "format": "date-time",
             "type": "string"
+          },
+          "death_date": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EntityDateDto"
+              }
+            ],
+            "description": "Date of death (A.9.4.6)",
+            "nullable": true,
+            "type": "object"
           },
           "gender": {
             "nullable": true,
@@ -47021,6 +47169,8 @@
           "shown_intro",
           "image",
           "gender",
+          "birth_date",
+          "death_date",
           "status",
           "created_at",
           "updated_at",
@@ -48025,7 +48175,8 @@
               "PERSON",
               "ORGANIZATION",
               "CHARACTER",
-              "APPEARANCE"
+              "APPEARANCE",
+              "FORM"
             ],
             "type": "string"
           },
@@ -48072,6 +48223,8 @@
               "LOCATION",
               "END_DATE",
               "FOUNDED_DATE",
+              "BIRTH_DATE",
+              "DEATH_DATE",
               "LABEL",
               "LABEL_NUMBER",
               "OFFICIAL_INTRO",
@@ -48092,6 +48245,7 @@
               "INCLUDED_GAME",
               "WORK",
               "CHARACTER",
+              "APPEARANCE",
               "CREDIT",
               "PARENT",
               "MEMBER",
@@ -48099,6 +48253,7 @@
               "SERIES_RELATION",
               "ADAPTATION",
               "APPEARANCE_RELATION",
+              "CHARACTER_RELATION",
               "EXTERNAL_LINK"
             ],
             "type": "string"
@@ -49642,6 +49797,8 @@
               "LOCATION",
               "END_DATE",
               "FOUNDED_DATE",
+              "BIRTH_DATE",
+              "DEATH_DATE",
               "LABEL",
               "LABEL_NUMBER",
               "OFFICIAL_INTRO",
@@ -49662,6 +49819,7 @@
               "INCLUDED_GAME",
               "WORK",
               "CHARACTER",
+              "APPEARANCE",
               "CREDIT",
               "PARENT",
               "MEMBER",
@@ -49669,6 +49827,7 @@
               "SERIES_RELATION",
               "ADAPTATION",
               "APPEARANCE_RELATION",
+              "CHARACTER_RELATION",
               "EXTERNAL_LINK"
             ],
             "type": "string"
@@ -49786,6 +49945,8 @@
               "LOCATION",
               "END_DATE",
               "FOUNDED_DATE",
+              "BIRTH_DATE",
+              "DEATH_DATE",
               "LABEL",
               "LABEL_NUMBER",
               "OFFICIAL_INTRO",
@@ -49806,6 +49967,7 @@
               "INCLUDED_GAME",
               "WORK",
               "CHARACTER",
+              "APPEARANCE",
               "CREDIT",
               "PARENT",
               "MEMBER",
@@ -49813,13 +49975,10 @@
               "SERIES_RELATION",
               "ADAPTATION",
               "APPEARANCE_RELATION",
+              "CHARACTER_RELATION",
               "EXTERNAL_LINK"
             ],
             "type": "string"
-          },
-          "public_only": {
-            "description": "A value of this property cannot be recorded as not public",
-            "type": "boolean"
           },
           "qualifiers": {
             "items": {
@@ -49856,6 +50015,10 @@
             },
             "type": "array"
           },
+          "spoilers": {
+            "description": "A value of this property can carry a spoiler level",
+            "type": "boolean"
+          },
           "structural": {
             "type": "boolean"
           },
@@ -49871,7 +50034,8 @@
                 "PERSON",
                 "ORGANIZATION",
                 "CHARACTER",
-                "APPEARANCE"
+                "APPEARANCE",
+                "FORM"
               ],
               "type": "string"
             },
@@ -49890,6 +50054,10 @@
           },
           "work_content": {
             "description": "Screenshots of the work content, with the version and location, can support it",
+            "type": "boolean"
+          },
+          "yearless": {
+            "description": "A date of this property may omit the year",
             "type": "boolean"
           }
         },
@@ -49911,7 +50079,8 @@
           "archive",
           "structural",
           "move_only",
-          "public_only",
+          "spoilers",
+          "yearless",
           "unique",
           "unique_codes",
           "sources",
@@ -49981,6 +50150,8 @@
               "LOCATION",
               "END_DATE",
               "FOUNDED_DATE",
+              "BIRTH_DATE",
+              "DEATH_DATE",
               "LABEL",
               "LABEL_NUMBER",
               "OFFICIAL_INTRO",
@@ -50001,6 +50172,7 @@
               "INCLUDED_GAME",
               "WORK",
               "CHARACTER",
+              "APPEARANCE",
               "CREDIT",
               "PARENT",
               "MEMBER",
@@ -50008,6 +50180,7 @@
               "SERIES_RELATION",
               "ADAPTATION",
               "APPEARANCE_RELATION",
+              "CHARACTER_RELATION",
               "EXTERNAL_LINK"
             ],
             "type": "string"
@@ -52064,7 +52237,8 @@
             "enum": [
               "YEAR",
               "MONTH",
-              "DAY"
+              "DAY",
+              "MONTH_DAY"
             ],
             "type": "string"
           },
@@ -54970,7 +55144,8 @@
             "enum": [
               "YEAR",
               "MONTH",
-              "DAY"
+              "DAY",
+              "MONTH_DAY"
             ],
             "nullable": true,
             "type": "string"
@@ -54996,9 +55171,6 @@
           },
           "id": {
             "type": "number"
-          },
-          "is_public": {
-            "type": "boolean"
           },
           "language": {
             "nullable": true,
@@ -55033,7 +55205,8 @@
             "enum": [
               "YEAR",
               "MONTH",
-              "DAY"
+              "DAY",
+              "MONTH_DAY"
             ],
             "nullable": true,
             "type": "string"
@@ -55046,7 +55219,8 @@
             "enum": [
               "YEAR",
               "MONTH",
-              "DAY"
+              "DAY",
+              "MONTH_DAY"
             ],
             "nullable": true,
             "type": "string"
@@ -55097,6 +55271,8 @@
               "LOCATION",
               "END_DATE",
               "FOUNDED_DATE",
+              "BIRTH_DATE",
+              "DEATH_DATE",
               "LABEL",
               "LABEL_NUMBER",
               "OFFICIAL_INTRO",
@@ -55117,6 +55293,7 @@
               "INCLUDED_GAME",
               "WORK",
               "CHARACTER",
+              "APPEARANCE",
               "CREDIT",
               "PARENT",
               "MEMBER",
@@ -55124,6 +55301,7 @@
               "SERIES_RELATION",
               "ADAPTATION",
               "APPEARANCE_RELATION",
+              "CHARACTER_RELATION",
               "EXTERNAL_LINK"
             ],
             "type": "string"
@@ -55142,6 +55320,14 @@
           },
           "song_kind": {
             "nullable": true,
+            "type": "string"
+          },
+          "spoiler": {
+            "enum": [
+              "NONE",
+              "MINOR",
+              "MAJOR"
+            ],
             "type": "string"
           },
           "status": {
@@ -55211,13 +55397,21 @@
           "language",
           "versions",
           "position",
-          "is_public",
+          "spoiler",
           "deprecation_reason",
           "deprecation_note",
           "editor",
           "citations"
         ],
         "type": "object"
+      },
+      "StatementSpoiler": {
+        "enum": [
+          "NONE",
+          "MINOR",
+          "MAJOR"
+        ],
+        "type": "string"
       },
       "SteamPriceDto": {
         "properties": {
@@ -58918,7 +59112,8 @@
             "enum": [
               "YEAR",
               "MONTH",
-              "DAY"
+              "DAY",
+              "MONTH_DAY"
             ],
             "nullable": true,
             "type": "string"
@@ -58973,6 +59168,8 @@
               "LOCATION",
               "END_DATE",
               "FOUNDED_DATE",
+              "BIRTH_DATE",
+              "DEATH_DATE",
               "LABEL",
               "LABEL_NUMBER",
               "OFFICIAL_INTRO",
@@ -58993,6 +59190,7 @@
               "INCLUDED_GAME",
               "WORK",
               "CHARACTER",
+              "APPEARANCE",
               "CREDIT",
               "PARENT",
               "MEMBER",
@@ -59000,6 +59198,7 @@
               "SERIES_RELATION",
               "ADAPTATION",
               "APPEARANCE_RELATION",
+              "CHARACTER_RELATION",
               "EXTERNAL_LINK"
             ],
             "type": "string"
@@ -59070,7 +59269,8 @@
             "enum": [
               "YEAR",
               "MONTH",
-              "DAY"
+              "DAY",
+              "MONTH_DAY"
             ],
             "nullable": true,
             "type": "string"
@@ -59128,6 +59328,8 @@
               "LOCATION",
               "END_DATE",
               "FOUNDED_DATE",
+              "BIRTH_DATE",
+              "DEATH_DATE",
               "LABEL",
               "LABEL_NUMBER",
               "OFFICIAL_INTRO",
@@ -59148,6 +59350,7 @@
               "INCLUDED_GAME",
               "WORK",
               "CHARACTER",
+              "APPEARANCE",
               "CREDIT",
               "PARENT",
               "MEMBER",
@@ -59155,6 +59358,7 @@
               "SERIES_RELATION",
               "ADAPTATION",
               "APPEARANCE_RELATION",
+              "CHARACTER_RELATION",
               "EXTERNAL_LINK"
             ],
             "type": "string"
@@ -86244,6 +86448,15 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "description": "Highest spoiler level the reader chose to see; none when left out",
+            "in": "query",
+            "name": "spoiler",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/StatementSpoiler"
+            }
           }
         ],
         "responses": {
@@ -86373,6 +86586,15 @@
             "required": false,
             "schema": {
               "$ref": "#/components/schemas/CharacterRole"
+            }
+          },
+          {
+            "description": "Highest spoiler level the reader chose to see; none when left out",
+            "in": "query",
+            "name": "spoiler",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/StatementSpoiler"
             }
           },
           {
@@ -86529,6 +86751,15 @@
             }
           },
           {
+            "description": "Highest spoiler level the reader chose to see; none when left out",
+            "in": "query",
+            "name": "spoiler",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/StatementSpoiler"
+            }
+          },
+          {
             "in": "query",
             "name": "page",
             "required": true,
@@ -86613,6 +86844,15 @@
             "required": false,
             "schema": {
               "$ref": "#/components/schemas/CharacterRole"
+            }
+          },
+          {
+            "description": "Highest spoiler level the reader chose to see; none when left out",
+            "in": "query",
+            "name": "spoiler",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/StatementSpoiler"
             }
           },
           {
@@ -90012,6 +90252,15 @@
             "required": false,
             "schema": {
               "$ref": "#/components/schemas/CharacterRole"
+            }
+          },
+          {
+            "description": "Highest spoiler level the reader chose to see; none when left out",
+            "in": "query",
+            "name": "spoiler",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/StatementSpoiler"
             }
           }
         ],
@@ -94094,6 +94343,15 @@
             "schema": {
               "$ref": "#/components/schemas/CharacterRole"
             }
+          },
+          {
+            "description": "Highest spoiler level the reader chose to see; none when left out",
+            "in": "query",
+            "name": "spoiler",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/StatementSpoiler"
+            }
           }
         ],
         "responses": {
@@ -98088,6 +98346,15 @@
             "schema": {
               "$ref": "#/components/schemas/CharacterRole"
             }
+          },
+          {
+            "description": "Highest spoiler level the reader chose to see; none when left out",
+            "in": "query",
+            "name": "spoiler",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/StatementSpoiler"
+            }
           }
         ],
         "responses": {
@@ -101264,6 +101531,15 @@
             "schema": {
               "$ref": "#/components/schemas/CharacterRole"
             }
+          },
+          {
+            "description": "Highest spoiler level the reader chose to see; none when left out",
+            "in": "query",
+            "name": "spoiler",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/StatementSpoiler"
+            }
           }
         ],
         "responses": {
@@ -101499,6 +101775,15 @@
             "schema": {
               "$ref": "#/components/schemas/CharacterRole"
             }
+          },
+          {
+            "description": "Highest spoiler level the reader chose to see; none when left out",
+            "in": "query",
+            "name": "spoiler",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/StatementSpoiler"
+            }
           }
         ],
         "responses": {
@@ -101725,6 +102010,15 @@
             "required": false,
             "schema": {
               "$ref": "#/components/schemas/CharacterRole"
+            }
+          },
+          {
+            "description": "Highest spoiler level the reader chose to see; none when left out",
+            "in": "query",
+            "name": "spoiler",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/StatementSpoiler"
             }
           }
         ],
@@ -112781,7 +113075,8 @@
                 "PERSON",
                 "ORGANIZATION",
                 "CHARACTER",
-                "APPEARANCE"
+                "APPEARANCE",
+                "FORM"
               ],
               "type": "string"
             }
@@ -114088,7 +114383,8 @@
                 "PERSON",
                 "ORGANIZATION",
                 "CHARACTER",
-                "APPEARANCE"
+                "APPEARANCE",
+                "FORM"
               ],
               "type": "string"
             }
@@ -114486,7 +114782,8 @@
                   "PERSON",
                   "ORGANIZATION",
                   "CHARACTER",
-                  "APPEARANCE"
+                  "APPEARANCE",
+                  "FORM"
                 ],
                 "type": "string"
               },
@@ -115277,7 +115574,8 @@
                 "PERSON",
                 "ORGANIZATION",
                 "CHARACTER",
-                "APPEARANCE"
+                "APPEARANCE",
+                "FORM"
               ],
               "type": "string"
             }

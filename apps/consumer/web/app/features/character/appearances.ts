@@ -101,6 +101,11 @@ export function readWork(query: Record<string, unknown>) {
     : null
 }
 
+export function readSpoiler(query: Record<string, unknown>): 'MINOR' | 'MAJOR' | null {
+  const value = Array.isArray(query.spoiler) ? query.spoiler[0] : query.spoiler
+  return value === 'MINOR' || value === 'MAJOR' ? value : null
+}
+
 export const pickAppearance = (list: Appearance[], key: string | null) =>
   list.find(item => item.key === key) ??
   list.filter(item => item.kind === 'galgame').at(-1) ??

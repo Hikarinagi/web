@@ -8,6 +8,7 @@ export function dateText(value?: string | Date | null, precision?: string | null
   const [year, month, day] = partsOf(value)
   if (precision === 'YEAR') return translate('time.year', { year })
   if (precision === 'MONTH') return translate('time.yearMonth', { year, month })
+  if (precision === 'MONTH_DAY') return translate('time.monthDay', { month, day })
   return translate('time.date', { year, month, day })
 }
 

@@ -13,7 +13,7 @@ const LINKS: PropertyGroup = {
   properties: ['WEBSITE', 'IDENTIFIER', 'EXTERNAL_LINK'],
 }
 
-export const HIDDEN_PROPERTIES: readonly Property[] = ['CHARACTER', 'LABEL_NUMBER']
+export const HIDDEN_PROPERTIES: readonly Property[] = ['CHARACTER', 'APPEARANCE']
 
 export const WIDE_PROPERTIES: readonly Property[] = [
   'INCLUDED_GAME',
@@ -91,7 +91,13 @@ export const ENTRY_GROUPS: Record<EntryType, PropertyGroup[]> = {
     { title: '作者与制作信息', properties: ['CREDIT'] },
     { title: '封面', properties: ['COVER'] },
   ],
-  PERSON: [{ title: '基本资料', properties: ['NAME', 'GENDER', 'INTRO', 'MEMBER'] }, LINKS],
+  PERSON: [
+    {
+      title: '基本资料',
+      properties: ['NAME', 'GENDER', 'BIRTH_DATE', 'DEATH_DATE', 'INTRO', 'MEMBER'],
+    },
+    LINKS,
+  ],
   ORGANIZATION: [
     {
       title: '基本资料',
@@ -108,23 +114,31 @@ export const ENTRY_GROUPS: Record<EntryType, PropertyGroup[]> = {
     },
     LINKS,
   ],
-  CHARACTER: [],
-  APPEARANCE: [
-    {
-      title: '基本资料',
-      properties: [
-        'WORK',
-        'LABEL',
-        'NAME',
-        'CREDIT',
-        'CAST_ROLE',
-        'PROTAGONIST',
-        'CAPTURABLE',
-        'ORDER',
-      ],
-    },
+  CHARACTER: [
+    { title: '名字', properties: ['NAME'] },
     {
       title: '介绍与资料',
+      properties: [
+        'OFFICIAL_INTRO',
+        'GENDER',
+        'BIRTHDAY',
+        'HEIGHT',
+        'WEIGHT',
+        'MEASUREMENTS',
+        'BLOOD_TYPE',
+      ],
+    },
+    { title: '同一人物', properties: ['CHARACTER_RELATION'] },
+    { title: '链接', properties: ['EXTERNAL_LINK'] },
+    { title: '立绘', properties: ['IMAGE'] },
+  ],
+  APPEARANCE: [
+    {
+      title: '本作中的出场',
+      properties: ['WORK', 'NAME', 'CREDIT', 'CAST_ROLE', 'PROTAGONIST', 'CAPTURABLE', 'ORDER'],
+    },
+    {
+      title: '与角色不同的资料',
       properties: [
         'OFFICIAL_INTRO',
         'GENDER',
@@ -137,8 +151,16 @@ export const ENTRY_GROUPS: Record<EntryType, PropertyGroup[]> = {
         'SITE_GROUP',
       ],
     },
-    LINKS,
-    { title: '图片', properties: ['IMAGE'] },
+    { title: '本作的立绘', properties: ['IMAGE'] },
+  ],
+  FORM: [
+    { title: '形态', properties: ['NAME', 'CREDIT', 'OFFICIAL_INTRO'] },
+    {
+      title: '资料',
+      properties: ['GENDER', 'AGE', 'BIRTHDAY', 'HEIGHT', 'WEIGHT', 'MEASUREMENTS', 'BLOOD_TYPE'],
+    },
+    { title: '链接', properties: ['EXTERNAL_LINK'] },
+    { title: '立绘', properties: ['IMAGE'] },
   ],
 }
 

@@ -11,9 +11,9 @@
 <template>
   <Stack gap="xs">
     <WikiFieldBefore
-      v-if="cast.touched('LABEL') && cast.field('LABEL')"
-      :view="cast.view('LABEL')"
-      :definition="cast.field('LABEL')!"
+      v-if="cast.touched('NAME') && cast.field('NAME')"
+      :view="cast.view('NAME')"
+      :definition="cast.field('NAME')!"
     />
     <Text v-if="cast.others.value" size="xs" tone="muted">
       另有 {{ cast.others.value }} 个名字

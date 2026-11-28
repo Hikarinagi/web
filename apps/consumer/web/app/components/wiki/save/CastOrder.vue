@@ -12,8 +12,9 @@
 
   const nameOf = (id: number) =>
     editor
-      .property(id, 'LABEL')
-      .values.find(item => item.state !== 'removed' && item.state !== 'moved_out')?.value.text ??
+      .property(id, 'NAME')
+      .values.find(item => item.state !== 'removed' && item.state !== 'moved_out')?.value.text ||
+    editor.entries.value.get(id)?.label ||
     '未命名'
   const changed = computed(() => {
     const facts = editor.members.value

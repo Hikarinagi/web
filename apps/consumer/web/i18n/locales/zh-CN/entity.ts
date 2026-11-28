@@ -9,6 +9,8 @@ export default {
     chineseName: '中文名',
     aliases: '别名',
     gender: '性别',
+    birthDate: '出生日期',
+    deathDate: '去世日期',
     years: '作品年份',
     websites: '官网',
     avatar: '{name}的头像',
@@ -27,6 +29,13 @@ export default {
     sizes: 'B{bust} W{waist} H{hips}',
     sizesWithCup: 'B{bust}（{cup}） W{waist} H{hips}',
     supplement: '补充资料',
+    samePerson: '同一人物',
+    spoiler: '剧透',
+    reveal: {
+      NONE: '不看剧透',
+      MINOR: '显示轻微剧透',
+      MAJOR: '显示全部剧透',
+    },
   },
   org: {
     established: '成立日期',

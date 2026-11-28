@@ -43,7 +43,6 @@ export function partOf(owner: EntryType, type: EntryType, property: Property): s
 export const ELSEWHERE: Partial<Record<EntryType, readonly Property[]>> = {
   GAME: ['SAMPLE_IMAGE', 'TITLE_LOGO', 'GAME_RELATION', 'ADAPTATION'],
   SERIES: ['SERIES_RELATION', 'ADAPTATION', 'CREDIT'],
-  APPEARANCE: ['APPEARANCE_RELATION'],
   ORGANIZATION: ['PARENT', 'MEMBER'],
 }
 

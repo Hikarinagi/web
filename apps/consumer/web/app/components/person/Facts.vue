@@ -9,6 +9,7 @@
     Text,
   } from '@hina-ui/vue'
   import type { PeoplePageData } from '~~/server/api/pages/people/[id].get'
+  import { dateText } from '~/features/entry/date'
   import { websiteLabel } from '~/features/person/site'
 
   defineOptions({ name: 'PersonFacts' })
@@ -41,6 +42,18 @@
     <template v-if="person.gender">
       <DescriptionTerm>{{ t('entity.person.gender') }}</DescriptionTerm>
       <DescriptionDetails>{{ person.gender }}</DescriptionDetails>
+    </template>
+    <template v-if="person.birth_date">
+      <DescriptionTerm>{{ t('entity.person.birthDate') }}</DescriptionTerm>
+      <DescriptionDetails class="tabular-nums">
+        {{ dateText(person.birth_date.date, person.birth_date.precision) }}
+      </DescriptionDetails>
+    </template>
+    <template v-if="person.death_date">
+      <DescriptionTerm>{{ t('entity.person.deathDate') }}</DescriptionTerm>
+      <DescriptionDetails class="tabular-nums">
+        {{ dateText(person.death_date.date, person.death_date.precision) }}
+      </DescriptionDetails>
     </template>
     <template v-if="years">
       <DescriptionTerm>{{ t('entity.person.years') }}</DescriptionTerm>
