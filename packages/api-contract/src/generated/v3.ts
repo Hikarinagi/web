@@ -16794,7 +16794,7 @@ export interface components {
             /** @description 提供给模型的描述 */
             description: string;
             /** @enum {string} */
-            group: "site" | "member" | "bangumi" | "vndb" | "openbd" | "web" | "wiki" | "wiki_game" | "wiki_agent";
+            group: "site" | "member" | "bangumi" | "vndb" | "openbd" | "web" | "wiki";
             /** @description 由模型填写的参数 */
             input: {
                 [key: string]: unknown;
@@ -16816,7 +16816,7 @@ export interface components {
         };
         AdminAiToolDto: {
             /** @enum {string} */
-            group: "site" | "member" | "bangumi" | "vndb" | "openbd" | "web" | "wiki" | "wiki_game" | "wiki_agent";
+            group: "site" | "member" | "bangumi" | "vndb" | "openbd" | "web" | "wiki";
             key: string;
             label: string;
             scenes: components["schemas"]["AiToolSceneDto"][];
@@ -18864,6 +18864,8 @@ export interface components {
             output: "object" | "text" | "decision";
             /** @description 实际生效的模型无法用于此场景的原因 */
             problem: string | null;
+            /** @description Whether the scene must run on a model that can call tools */
+            requires_tools: boolean;
             /** @description 固定使用的线路 */
             route: components["schemas"]["AiSceneRouteDto"] | null;
             /** @description 最近 24 小时的统计 */
@@ -18888,7 +18890,7 @@ export interface components {
             available: boolean;
             enabled: boolean;
             /** @enum {string} */
-            group: "site" | "member" | "bangumi" | "vndb" | "openbd" | "web" | "wiki" | "wiki_game" | "wiki_agent";
+            group: "site" | "member" | "bangumi" | "vndb" | "openbd" | "web" | "wiki";
             key: string;
             label: string;
             required: boolean;
@@ -20931,7 +20933,7 @@ export interface components {
         DirectEditDto: {
             resource_id: number;
             /** @enum {string} */
-            resource_type: "PERSON" | "CHARACTER" | "MANGA" | "LIGHT_NOVEL" | "GALGAME" | "PRODUCER" | "LIGHT_NOVEL_VOLUME" | "MANGA_VOLUME" | "MANGA_CHAPTER" | "TAG";
+            resource_type: "MANGA" | "LIGHT_NOVEL" | "PERSON" | "CHARACTER" | "GALGAME" | "PRODUCER" | "LIGHT_NOVEL_VOLUME" | "MANGA_VOLUME" | "MANGA_CHAPTER" | "TAG";
             snapshot: {
                 [key: string]: unknown;
             };

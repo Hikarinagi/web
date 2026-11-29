@@ -311,9 +311,7 @@
               "vndb",
               "openbd",
               "web",
-              "wiki",
-              "wiki_game",
-              "wiki_agent"
+              "wiki"
             ],
             "type": "string"
           },
@@ -395,9 +393,7 @@
               "vndb",
               "openbd",
               "web",
-              "wiki",
-              "wiki_game",
-              "wiki_agent"
+              "wiki"
             ],
             "type": "string"
           },
@@ -8708,6 +8704,10 @@
             "nullable": true,
             "type": "string"
           },
+          "requires_tools": {
+            "description": "Whether the scene must run on a model that can call tools",
+            "type": "boolean"
+          },
           "route": {
             "allOf": [
               {
@@ -8751,6 +8751,7 @@
           "billing",
           "output",
           "vision",
+          "requires_tools",
           "model",
           "effective",
           "route",
@@ -8818,9 +8819,7 @@
               "vndb",
               "openbd",
               "web",
-              "wiki",
-              "wiki_game",
-              "wiki_agent"
+              "wiki"
             ],
             "type": "string"
           },
@@ -16912,10 +16911,10 @@
           },
           "resource_type": {
             "enum": [
-              "PERSON",
-              "CHARACTER",
               "MANGA",
               "LIGHT_NOVEL",
+              "PERSON",
+              "CHARACTER",
               "GALGAME",
               "PRODUCER",
               "LIGHT_NOVEL_VOLUME",
