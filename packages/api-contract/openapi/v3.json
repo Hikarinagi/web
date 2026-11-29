@@ -49970,10 +49970,6 @@
           "original": {
             "type": "boolean"
           },
-          "package_image": {
-            "description": "Photos of the package or of the credits in the work can support it",
-            "type": "boolean"
-          },
           "property": {
             "enum": [
               "TITLE",
@@ -50081,12 +50077,6 @@
             ],
             "type": "string"
           },
-          "sources": {
-            "items": {
-              "type": "number"
-            },
-            "type": "array"
-          },
           "spoilers": {
             "description": "A value of this property can carry a spoiler level",
             "type": "boolean"
@@ -50124,10 +50114,6 @@
             "nullable": true,
             "type": "array"
           },
-          "work_content": {
-            "description": "Screenshots of the work content, with the version and location, can support it",
-            "type": "boolean"
-          },
           "yearless": {
             "description": "A date of this property may omit the year",
             "type": "boolean"
@@ -50155,10 +50141,7 @@
           "yearless",
           "unique",
           "unique_codes",
-          "sources",
-          "clauses",
-          "work_content",
-          "package_image"
+          "clauses"
         ],
         "type": "object"
       },
@@ -55451,12 +55434,6 @@
       },
       "SourceDto": {
         "properties": {
-          "classes": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
           "existing": {
             "items": {
               "$ref": "#/components/schemas/EntryRefDto"
@@ -55506,7 +55483,6 @@
           "record_key",
           "url",
           "title",
-          "classes",
           "values",
           "existing",
           "images"
@@ -69167,19 +69143,19 @@
             "required": true,
             "schema": {
               "enum": [
-                "JPRO",
-                "STEAM",
                 "VNDB",
-                "EROGAMESCAPE",
-                "SEIYA",
+                "BANGUMI",
                 "MOEPEDIA",
                 "OFFICIAL_PAGE",
                 "BRAND_LIST",
+                "STEAM",
                 "DLSITE",
+                "JPRO",
                 "PUBLISHER",
-                "BANGUMI",
                 "OPENBD",
-                "NDL"
+                "NDL",
+                "EROGAMESCAPE",
+                "SEIYA"
               ],
               "type": "string"
             }
@@ -69222,19 +69198,19 @@
             "required": true,
             "schema": {
               "enum": [
-                "JPRO",
-                "STEAM",
                 "VNDB",
-                "EROGAMESCAPE",
-                "SEIYA",
+                "BANGUMI",
                 "MOEPEDIA",
                 "OFFICIAL_PAGE",
                 "BRAND_LIST",
+                "STEAM",
                 "DLSITE",
+                "JPRO",
                 "PUBLISHER",
-                "BANGUMI",
                 "OPENBD",
-                "NDL"
+                "NDL",
+                "EROGAMESCAPE",
+                "SEIYA"
               ],
               "type": "string"
             }

@@ -29396,8 +29396,6 @@ export interface components {
             note: boolean;
             optional_code: boolean;
             original: boolean;
-            /** @description Photos of the package or of the credits in the work can support it */
-            package_image: boolean;
             /** @enum {string} */
             property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
             qualifiers: string[];
@@ -29405,15 +29403,12 @@ export interface components {
             required: boolean;
             /** @enum {string} */
             shape: "verbatim" | "text" | "date" | "money" | "integer" | "code" | "language" | "entry" | "image" | "url" | "identifier" | "credit";
-            sources: number[];
             /** @description A value of this property can carry a spoiler level */
             spoilers: boolean;
             structural: boolean;
             targets: ("GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM")[];
             unique: string | null;
             unique_codes: string[] | null;
-            /** @description Screenshots of the work content, with the version and location, can support it */
-            work_content: boolean;
             /** @description A date of this property may omit the year */
             yearless: boolean;
         };
@@ -30746,7 +30741,6 @@ export interface components {
             lastmod: string;
         };
         SourceDto: {
-            classes: string[];
             existing: components["schemas"]["EntryRefDto"][];
             /** @description Images on the page at the URL */
             images: components["schemas"]["SourceImageDto"][];
@@ -35267,7 +35261,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                key: "JPRO" | "STEAM" | "VNDB" | "EROGAMESCAPE" | "SEIYA" | "MOEPEDIA" | "OFFICIAL_PAGE" | "BRAND_LIST" | "DLSITE" | "PUBLISHER" | "BANGUMI" | "OPENBD" | "NDL";
+                key: "VNDB" | "BANGUMI" | "MOEPEDIA" | "OFFICIAL_PAGE" | "BRAND_LIST" | "STEAM" | "DLSITE" | "JPRO" | "PUBLISHER" | "OPENBD" | "NDL" | "EROGAMESCAPE" | "SEIYA";
             };
             cookie?: never;
         };
@@ -35292,7 +35286,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                key: "JPRO" | "STEAM" | "VNDB" | "EROGAMESCAPE" | "SEIYA" | "MOEPEDIA" | "OFFICIAL_PAGE" | "BRAND_LIST" | "DLSITE" | "PUBLISHER" | "BANGUMI" | "OPENBD" | "NDL";
+                key: "VNDB" | "BANGUMI" | "MOEPEDIA" | "OFFICIAL_PAGE" | "BRAND_LIST" | "STEAM" | "DLSITE" | "JPRO" | "PUBLISHER" | "OPENBD" | "NDL" | "EROGAMESCAPE" | "SEIYA";
             };
             cookie?: never;
         };
