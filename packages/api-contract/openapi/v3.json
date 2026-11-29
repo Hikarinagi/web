@@ -57147,12 +57147,6 @@
           },
           "usage": {
             "$ref": "#/components/schemas/TaskUsageDto"
-          },
-          "writes": {
-            "items": {
-              "$ref": "#/components/schemas/TaskWriteDto"
-            },
-            "type": "array"
           }
         },
         "required": [
@@ -57172,7 +57166,6 @@
           "paused",
           "last_edit_at",
           "usage",
-          "writes",
           "batches",
           "changes"
         ],
@@ -57295,17 +57288,6 @@
             "type": "number"
           }
         },
-        "required": [
-          "reasons",
-          "fresh_days",
-          "new_days",
-          "hot_count",
-          "recheck_days",
-          "fresh_recheck_days",
-          "gap_recheck_days",
-          "lead_days",
-          "batch"
-        ],
         "type": "object"
       },
       "TaskItemDto": {
@@ -57585,16 +57567,95 @@
                 "$ref": "#/components/schemas/TaskFilterViewDto"
               }
             ],
-            "description": "Filters with the defaults filled in"
+            "description": "The filters of the task's kind and no others, with the defaults filled in; the scope can be sent back to the update as it is"
           },
           "merges": {
             "type": "boolean"
           },
           "properties": {
-            "items": {
-              "$ref": "#/components/schemas/TaskPropertiesDto"
+            "additionalProperties": {
+              "items": {
+                "enum": [
+                  "TITLE",
+                  "READING",
+                  "CHINESE_TITLE",
+                  "ENGLISH_TITLE",
+                  "ALIAS",
+                  "ORIGINAL_INTRO",
+                  "CHINESE_INTRO",
+                  "INTRO",
+                  "GENRE_TEXT",
+                  "SAMPLE_IMAGE",
+                  "TITLE_LOGO",
+                  "WEBSITE",
+                  "JAN",
+                  "ISBN",
+                  "PRODUCT_CODE",
+                  "CHANNEL_CODE",
+                  "PLATFORM",
+                  "LANGUAGE",
+                  "PRICE",
+                  "RELEASE_DATE",
+                  "RELEASE_STATUS",
+                  "AGE_RATING",
+                  "BONUS",
+                  "SPECIFICATION",
+                  "COVER",
+                  "MEDIUM",
+                  "PUBLICATION_STATUS",
+                  "VOLUME_NUMBER",
+                  "VOLUME_COUNT",
+                  "ORDER",
+                  "BOOK_FORMAT",
+                  "EDITION",
+                  "PAGE_COUNT",
+                  "TRIM_SIZE",
+                  "NAME",
+                  "IDENTIFIER",
+                  "GENDER",
+                  "ORGANIZATION_TYPE",
+                  "LOCATION",
+                  "END_DATE",
+                  "FOUNDED_DATE",
+                  "BIRTH_DATE",
+                  "DEATH_DATE",
+                  "LABEL",
+                  "LABEL_NUMBER",
+                  "OFFICIAL_INTRO",
+                  "IMAGE",
+                  "AGE",
+                  "BIRTHDAY",
+                  "HEIGHT",
+                  "WEIGHT",
+                  "MEASUREMENTS",
+                  "BLOOD_TYPE",
+                  "SITE_GROUP",
+                  "CAST_ROLE",
+                  "PROTAGONIST",
+                  "CAPTURABLE",
+                  "SERIES",
+                  "VOLUME_SET",
+                  "INCLUDED_VOLUME",
+                  "INCLUDED_GAME",
+                  "WORK",
+                  "CHARACTER",
+                  "APPEARANCE",
+                  "CREDIT",
+                  "PARENT",
+                  "MEMBER",
+                  "GAME_RELATION",
+                  "SERIES_RELATION",
+                  "ADAPTATION",
+                  "APPEARANCE_RELATION",
+                  "CHARACTER_RELATION",
+                  "EXTERNAL_LINK"
+                ],
+                "type": "string"
+              },
+              "type": "array"
             },
-            "type": "array"
+            "description": "Properties the task fills and may write, by entry type",
+            "type": "object"
           }
         },
         "required": [
@@ -57630,7 +57691,7 @@
       "TaskWriteDto": {
         "properties": {
           "count": {
-            "description": "Statements this task wrote in the last 30 days",
+            "description": "Write operations of this task in the last 30 days",
             "type": "number"
           },
           "property": {
@@ -87173,6 +87234,39 @@
         "responses": {
           "202": {
             "description": "Brings the due items of the task forward; the bot takes them within its limit"
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/tasks/{id}/writes": {
+      "get": {
+        "operationId": "AdminTaskController_getWrites",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TaskWriteDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
           }
         },
         "tags": [

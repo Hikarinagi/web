@@ -7285,6 +7285,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/wiki/tasks/{id}/writes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminTaskController_getWrites"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/ai/models": {
         parameters: {
             query?: never;
@@ -31141,7 +31157,6 @@ export interface components {
             scope: components["schemas"]["TaskScopeViewDto"];
             stopped_reason: components["schemas"]["WikiTaskStop"] | null;
             usage: components["schemas"]["TaskUsageDto"];
-            writes: components["schemas"]["TaskWriteDto"][];
         };
         TaskEditsDto: {
             /** @description Edits in the last 24 hours */
@@ -31161,15 +31176,15 @@ export interface components {
             recheck_days?: number;
         };
         TaskFilterViewDto: {
-            batch: number;
-            fresh_days: number;
-            fresh_recheck_days: number;
-            gap_recheck_days: number;
-            hot_count: number;
-            lead_days: number;
-            new_days: number;
-            reasons: ("fresh" | "new" | "hot" | "gap")[];
-            recheck_days: number;
+            batch?: number;
+            fresh_days?: number;
+            fresh_recheck_days?: number;
+            gap_recheck_days?: number;
+            hot_count?: number;
+            lead_days?: number;
+            new_days?: number;
+            reasons?: ("fresh" | "new" | "hot" | "gap")[];
+            recheck_days?: number;
         };
         TaskItemDto: {
             bot: components["schemas"]["TaskBotDto"];
@@ -31240,10 +31255,13 @@ export interface components {
         };
         TaskScopeViewDto: {
             creates: components["schemas"]["EntryType"][];
-            /** @description Filters with the defaults filled in */
+            /** @description The filters of the task's kind and no others, with the defaults filled in; the scope can be sent back to the update as it is */
             filter: components["schemas"]["TaskFilterViewDto"];
             merges: boolean;
-            properties: components["schemas"]["TaskPropertiesDto"][];
+            /** @description Properties the task fills and may write, by entry type */
+            properties: {
+                [key: string]: ("TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK")[];
+            };
         };
         TaskUsageDto: {
             /** @description Items of the task that are requested or due now; entries not yet taken up by the task are not counted */
@@ -31254,7 +31272,7 @@ export interface components {
             spent_today: number;
         };
         TaskWriteDto: {
-            /** @description Statements this task wrote in the last 30 days */
+            /** @description Write operations of this task in the last 30 days */
             count: number;
             property: components["schemas"]["EntryProperty"];
             type: components["schemas"]["EntryType"];
@@ -46020,6 +46038,27 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    AdminTaskController_getWrites: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskWriteDto"][];
+                };
             };
         };
     };
