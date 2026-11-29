@@ -19,10 +19,7 @@ describe('groupsOf', () => {
   })
 
   it('keeps the properties the system maintains out of the form', () => {
-    const groups = groupsOf('APPEARANCE', ['WORK', 'CHARACTER', 'NAME'])
-    expect(groups.flatMap(group => group.properties)).toEqual(['WORK', 'NAME'])
-    expect(groupsOf('FORM', ['APPEARANCE', 'NAME']).flatMap(group => group.properties)).toEqual([
-      'NAME',
-    ])
+    const groups = groupsOf('APPEARANCE', ['WORK', 'CHARACTER', 'LABEL', 'LABEL_NUMBER'])
+    expect(groups.flatMap(group => group.properties)).toEqual(['WORK', 'LABEL'])
   })
 })

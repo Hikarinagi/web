@@ -50,7 +50,7 @@ describe('cast order in the save drawer', () => {
   const row = (id: number, property: string) =>
     ({ id, property, value: emptyValue() }) as unknown as ReviewGroup['rows'][number]
   const groups: ReviewGroup[] = [
-    { id: 11, type: 'APPEARANCE', created: false, rows: [row(1, 'ORDER'), row(2, 'NAME')] },
+    { id: 11, type: 'APPEARANCE', created: false, rows: [row(1, 'ORDER'), row(2, 'LABEL')] },
     { id: 12, type: 'APPEARANCE', created: false, rows: [row(3, 'ORDER')] },
     { id: -1, type: 'APPEARANCE', created: true, rows: [row(-2, 'ORDER')] },
   ]

@@ -30,8 +30,7 @@
 
   const loaded = ref<HikariImageSize | null>(null)
   const ratio = computed(() => logoRatio(props.producer.logo, loaded.value))
-  const { t } = useLocaleText()
-  const intro = computed(() => props.producer.shown_intro)
+  const intro = computed(() => props.producer.trans_intro || props.producer.intro)
 </script>
 
 <template>
@@ -47,7 +46,7 @@
       >
         <HikariImage
           :src="producer.logo"
-          :alt="t('entity.org.logo', { name: producer.name })"
+          :alt="`${producer.name}的标志`"
           :processing="LOGO_PROCESSING"
           fit="contain"
           class="size-full"
@@ -78,9 +77,7 @@
             </Text>
           </Link>
           <Inline v-if="newest" gap="xs" align="baseline" :wrap="false" class="min-w-0">
-            <Text as="span" size="sm" tone="muted" class="shrink-0">
-              {{ t('entity.org.newest') }}
-            </Text>
+            <Text as="span" size="sm" tone="muted" class="shrink-0">最新</Text>
             <Link
               :as="NuxtLink"
               :to="`/${KIND_PATHS[newest.kind]}/${newest.id}`"
@@ -94,7 +91,7 @@
             </Text>
           </Inline>
           <Inline v-if="score" gap="xs" align="center" :wrap="false">
-            <Text as="span" size="sm" tone="muted">{{ t('entity.org.average') }}</Text>
+            <Text as="span" size="sm" tone="muted">均分</Text>
             <Star class="size-3.5 fill-current text-warning" />
             <Text as="span" size="sm" weight="semibold" class="tabular-nums">
               {{ score.toFixed(1) }}
@@ -104,17 +101,13 @@
         <LineClamp
           v-if="intro"
           :lines="2"
-          :expand-label="t('common.expand')"
-          :collapse-label="t('common.collapse')"
+          expand-label="展开"
+          collapse-label="收起"
           class="max-w-3xl"
         >
-          <Text
-            size="sm"
-            tone="muted"
-            class="leading-relaxed whitespace-pre-line"
-            :lang="intro.language ?? 'ja'"
-            >{{ intro.text }}</Text
-          >
+          <Text size="sm" tone="muted" class="leading-relaxed whitespace-pre-line">{{
+            intro
+          }}</Text>
         </LineClamp>
       </Stack>
 
@@ -130,9 +123,9 @@
           size="sm"
         >
           <template #icon><ExternalLink /></template>
-          {{ t('entity.org.website') }}
+          官网
         </HnButton>
-        <ShareButton :to="`/producers/${producer.id}`" :tooltip="t('common.share')" size="sm" />
+        <ShareButton :to="`/producers/${producer.id}`" tooltip="分享" size="sm" />
       </Inline>
     </Stack>
   </Section>

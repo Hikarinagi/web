@@ -5,9 +5,7 @@ export interface NamedUser {
   nickname?: string | null
 }
 
-export function displayName(user: NamedUser): string
-export function displayName(user: NamedUser | null | undefined, fallback: string): string
-export function displayName(user: NamedUser | null | undefined, fallback = ''): string {
+export function displayName(user: NamedUser | null | undefined, fallback = '匿名用户'): string {
   return user ? user.nickname || user.name : fallback
 }
 

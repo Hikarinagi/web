@@ -3,7 +3,7 @@
   import { ChevronLeft, ChevronRight } from '@lucide/vue'
   import { NuxtLink } from '#components'
   import type { LightNovelVolumePageData } from '~~/server/api/pages/light-novel-volumes/[id].get'
-  import { dateText } from '~/features/entry/date'
+  import { dayText } from '~/features/entry/date'
   import { getLightNovelTitle, getLightNovelVolumeTitle } from '~/utils/media/light-novel'
 
   defineOptions({ name: 'LightNovelVolumeHero' })
@@ -137,7 +137,7 @@
             </Inline>
           </Inline>
           <Text v-if="volume.publication_date" size="sm" tone="muted" class="tabular-nums">
-            {{ dateText(volume.publication_date, volume.publication_date_precision) }}发售
+            {{ dayText(volume.publication_date) }}发售
           </Text>
         </Stack>
 

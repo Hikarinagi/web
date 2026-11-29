@@ -24,7 +24,6 @@
   const auth = useAuthStore()
   const { open: openLogout } = useLogout()
   const theme = useThemeMode()
-  const { t } = useLocaleText()
 
   const user = computed(() => auth.user)
   const roleLabel = computed(() => getUserRoleLabel(user.value?.role))
@@ -32,19 +31,13 @@
 </script>
 
 <template>
-  <DropdownMenu
-    v-if="user"
-    :label="t('layout.header.userMenu')"
-    align="start"
-    side="top"
-    class="w-48"
-  >
+  <DropdownMenu v-if="user" label="账号菜单" align="start" side="top" class="w-48">
     <Card
       v-tooltip="rail ? { content: displayName(user), side: 'right' } : null"
       as="button"
       type="button"
       :padded="false"
-      :aria-label="t('layout.header.openUserMenu', { name: displayName(user) })"
+      :aria-label="`${displayName(user)} 的账号菜单`"
       :class="
         cn(
           'hn-state-layer block w-full hn-interactive overflow-visible text-start hn-press-none',
@@ -69,31 +62,31 @@
     <template #content>
       <DropdownMenuItem @select="navigateTo(`/space/${user?.id}`)">
         <template #icon><UserRound /></template>
-        {{ t('layout.userMenu.space') }}
+        个人空间
       </DropdownMenuItem>
       <DropdownMenuItem @select="navigateTo('/setting')">
         <template #icon><Settings /></template>
-        {{ t('layout.userMenu.account') }}
+        账号设置
       </DropdownMenuItem>
-      <DropdownMenuSub :label="t('layout.userMenu.theme')">
+      <DropdownMenuSub label="主题">
         <template #icon><component :is="theme.current.value.icon" /></template>
         <DropdownMenuRadioGroup
           :model-value="theme.current.value.value"
           @update:model-value="theme.set"
         >
           <DropdownMenuRadioItem v-for="mode in theme.modes" :key="mode.value" :value="mode.value">
-            {{ t(mode.label) }}
+            {{ mode.label }}
           </DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
       </DropdownMenuSub>
       <DropdownMenuSeparator />
       <DropdownMenuItem @select="navigateTo('/')">
         <template #icon><House /></template>
-        {{ t('common.home') }}
+        返回首页
       </DropdownMenuItem>
       <DropdownMenuItem tone="danger" @select="openLogout">
         <template #icon><LogOut /></template>
-        {{ t('layout.userMenu.logout') }}
+        退出登录
       </DropdownMenuItem>
     </template>
   </DropdownMenu>

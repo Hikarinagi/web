@@ -17,7 +17,6 @@
 
   const route = useRoute()
   const navItems = useHeaderNav()
-  const { t } = useLocaleText()
 
   const navIconMap = {
     gamepad: GamepadDirectional,
@@ -42,15 +41,9 @@
 </script>
 
 <template>
-  <Drawer
-    v-model:open="open"
-    :title="t('layout.header.menu')"
-    side="start"
-    size="sm"
-    :header="false"
-  >
+  <Drawer v-model:open="open" title="菜单" side="start" size="sm" :header="false">
     <template #content>
-      <Stack as="nav" gap="xs" :aria-label="t('layout.header.mobileMenu')">
+      <Stack as="nav" gap="xs" aria-label="移动端菜单">
         <NavLink
           v-for="item in navItems"
           :key="item.to"
@@ -62,9 +55,9 @@
           <template #icon>
             <component :is="navIconMap[item.icon]" aria-hidden="true" />
           </template>
-          {{ t(item.label) }}
+          {{ item.label }}
           <Tag v-if="item.badge" size="sm" :tone="item.badge.tone ?? 'accent'" class="ms-1.5">
-            {{ t(item.badge.label) }}
+            {{ item.badge.label }}
           </Tag>
         </NavLink>
 

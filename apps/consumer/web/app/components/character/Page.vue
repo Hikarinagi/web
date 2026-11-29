@@ -42,7 +42,6 @@
       :external="external"
     />
     <Stack gap="xl" class="mx-auto w-full max-w-(--entry-container) px-4 py-8 lg:px-6 lg:py-10">
-      <CharacterRelations :character="data.character" :level="data.spoiler" />
       <CharacterAppearances
         v-if="list.length"
         :character="data.character"

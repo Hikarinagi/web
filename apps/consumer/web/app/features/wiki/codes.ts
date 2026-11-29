@@ -33,7 +33,7 @@ export const CODE_LABELS: Partial<Record<WikiProperty, Record<string, string>>> 
     CIRCLE: '同人社团',
     TRANSLATION_GROUP: '翻译团体',
   },
-  CHARACTER_RELATION: { SAME_PERSON: '同一人物' },
+  APPEARANCE_RELATION: { SAME_PERSON: '同一人物' },
   CAST_ROLE: { MAIN: '主角', SUPPORTING: '配角', CAMEO: '客串' },
   PROTAGONIST: { YES: '是', NO: '否' },
   CAPTURABLE: { YES: '是', NO: '否' },

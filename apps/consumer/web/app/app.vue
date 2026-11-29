@@ -6,12 +6,9 @@
   import { SITE_CONFIG } from '~/config/site'
   import { TRANSITION } from '~/lib/motion'
 
-  useLocaleRoot()
-  const { t } = useLocaleText()
-
   useHikariSeoMeta({
-    title: () => t('layout.site.title'),
-    description: () => t('layout.site.description'),
+    title: SITE_CONFIG.title,
+    description: SITE_CONFIG.description,
     appendSiteName: false,
   })
 

@@ -1,21 +1,15 @@
-import { translate } from '~/utils/i18n'
-
-const partsOf = (value: string | Date) =>
-  (typeof value === 'string' ? value : value.toISOString()).slice(0, 10).split('-').map(Number)
-
-export function dateText(value?: string | Date | null, precision?: string | null) {
+export function monthText(value?: string | Date | null) {
   if (!value) return ''
-  const [year, month, day] = partsOf(value)
-  if (precision === 'YEAR') return translate('time.year', { year })
-  if (precision === 'MONTH') return translate('time.yearMonth', { year, month })
-  if (precision === 'MONTH_DAY') return translate('time.monthDay', { month, day })
-  return translate('time.date', { year, month, day })
+  const [year, month] = (typeof value === 'string' ? value : value.toISOString())
+    .slice(0, 7)
+    .split('-')
+  return `${year} 年 ${Number(month)} 月`
 }
 
-export function monthText(value?: string | Date | null, precision?: string | null) {
+export function dayText(value?: string | Date | null) {
   if (!value) return ''
-  const [year, month] = partsOf(value)
-  return precision === 'YEAR'
-    ? translate('time.year', { year })
-    : translate('time.yearMonth', { year, month })
+  const [year, month, day] = (typeof value === 'string' ? value : value.toISOString())
+    .slice(0, 10)
+    .split('-')
+  return `${year} 年 ${Number(month)} 月 ${Number(day)} 日`
 }

@@ -2,7 +2,6 @@
   import { Button, Inline, Stack, Text } from '@hina-ui/vue'
   import type { ValueDraft } from '~/features/wiki/editor/draft'
   import type { WorkingValue } from '~/features/wiki/editor/working'
-  import { spoilerLabel } from '~/features/wiki/spoiler'
   import { qualifierText, valueText } from '~/features/wiki/values'
 
   defineOptions({ name: 'WikiFieldChange' })
@@ -11,18 +10,18 @@
   const emit = defineEmits<{ revert: [] }>()
 
   const compare = ref(false)
-  const { t } = useLocaleText()
-  const relevelled = computed(() => {
+  const disclosed = computed(() => {
     const before = props.item.before
-    return props.item.state === 'changed' && before && before.spoiler !== props.item.value.spoiler
-      ? t('wiki.spoiler.changed', { level: spoilerLabel(before.spoiler) })
+    return props.item.state === 'changed' &&
+      before &&
+      before.is_public !== props.item.value.is_public
+      ? before.is_public
+        ? '公开'
+        : '未公开'
       : null
   })
   const describe = (value: ValueDraft) => {
-    const qualifier = [
-      qualifierText(value),
-      value.spoiler === 'NONE' ? null : spoilerLabel(value.spoiler),
-    ]
+    const qualifier = [qualifierText(value), disclosed.value === '公开' ? '公开' : null]
       .filter(Boolean)
       .join('，')
     const text = valueText({ ...value, property: props.item.property })
@@ -43,7 +42,7 @@
       <Text v-if="item.state === 'changed' && !long && !image" as="span" size="xs" tone="muted">
         修改前：{{ item.before ? describe(item.before) || '空' : '空' }}
       </Text>
-      <Text v-else-if="relevelled" as="span" size="xs" tone="muted">{{ relevelled }}</Text>
+      <Text v-else-if="disclosed" as="span" size="xs" tone="muted">修改前：{{ disclosed }}</Text>
       <Text v-else-if="STATES[item.state]" as="span" size="xs" tone="muted">
         {{ STATES[item.state] }}
       </Text>

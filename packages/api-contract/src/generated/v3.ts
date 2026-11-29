@@ -1637,166 +1637,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v3/admin/lotteries": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminLotteryController_getList"];
-        put?: never;
-        post: operations["AdminLotteryController_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/lotteries/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminLotteryController_getById"];
-        put: operations["AdminLotteryController_update"];
-        post?: never;
-        delete: operations["AdminLotteryController_remove"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/lotteries/{id}/announce": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminLotteryController_announce"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/lotteries/{id}/checks": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminLotteryController_checks"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/lotteries/{id}/codes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminLotteryController_getCodes"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/lotteries/{id}/entries": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminLotteryController_getEntries"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/lotteries/{id}/publish": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminLotteryController_publish"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/lotteries/{id}/winners": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminLotteryController_getWinners"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/lotteries/{id}/winners/{winnerId}/deliver": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminLotteryController_deliver"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/lotteries/{id}/winners/{winnerId}/revoke": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminLotteryController_revoke"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v3/admin/manga/backfill": {
         parameters: {
             query?: never;
@@ -3363,22 +3203,6 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["AdminPromoBannerController_update"];
-        trace?: never;
-    };
-    "/api/v3/admin/promotions/dlsite": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminDlsiteController_get"];
-        put: operations["AdminDlsiteController_update"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
         trace?: never;
     };
     "/api/v3/admin/promotions/nav-items": {
@@ -6677,166 +6501,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v3/admin/wiki/runs": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminRunController_getList"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/runs/problems": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminRunController_getProblems"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/runs/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminRunController_getById"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/runs/{id}/events": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminRunController_getEvents"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/runs/{id}/events/{position}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminRunController_getEvent"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/runs/{id}/halt": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminRunController_halt"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/runs/{id}/messages": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminRunController_sendMessage"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/runs/{id}/revert": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminRunController_revert"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/runs/{id}/sources": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminRunController_getSources"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/runs/{id}/sources/{source_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminRunController_getSource"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v3/admin/wiki/sessions": {
         parameters: {
             query?: never;
@@ -8541,22 +8205,6 @@ export interface paths {
             cookie?: never;
         };
         get: operations["GalgameEntryController_getDisplay"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/galgames/{id}/dlsite": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["GalgameDlsiteController_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -10477,86 +10125,6 @@ export interface paths {
             cookie?: never;
         };
         get: operations["LightNovelController_getVolumes"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/lotteries": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["LotteryController_getList"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/lotteries/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["LotteryController_getById"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/lotteries/{id}/entries": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["LotteryController_join"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/lotteries/{id}/participants": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["LotteryController_getParticipants"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/lotteries/{id}/winners": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["LotteryController_getWinners"];
         put?: never;
         post?: never;
         delete?: never;
@@ -13366,22 +12934,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v3/posts/{id}/lottery": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["LotteryController_byPost"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v3/posts/{id}/publish": {
         parameters: {
             query?: never;
@@ -15560,54 +15112,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v3/user/me/lottery/prizes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["UserLotteryController_getList"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/user/me/lottery/prizes/{id}/account": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["UserLotteryController_submitAccount"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/user/me/lottery/prizes/{id}/code": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["UserLotteryController_revealCode"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v3/user/me/media": {
         parameters: {
             query?: never;
@@ -16944,131 +16448,6 @@ export interface components {
             verification_code_ttl_seconds: number;
             verification_ticket_ttl_seconds: number;
         };
-        AdminLotteryCheckDto: {
-            key: components["schemas"]["LotteryCheckKey"];
-            passed: boolean;
-        };
-        AdminLotteryDto: {
-            announce_hours: number;
-            /** Format: date-time */
-            announced_at: string | null;
-            claim_days: number;
-            condition_preset: components["schemas"]["AdminLotteryPresetDto"] | null;
-            condition_preset_id: number | null;
-            contact: string;
-            /** Format: date-time */
-            drawn_at: string | null;
-            /** Format: date-time */
-            draws_at: string;
-            entry_count: number;
-            id: number;
-            min_account_days: number;
-            organizer: components["schemas"]["UserRefDto"];
-            organizer_id: number;
-            post: components["schemas"]["AdminLotteryPostDto"] | null;
-            post_id: number | null;
-            prize_count: number;
-            prizes: components["schemas"]["AdminLotteryPrizeDto"][];
-            /** Format: date-time */
-            published_at: string | null;
-            refill: boolean;
-            require_comment: boolean;
-            require_follow: boolean;
-            seed_hash: string | null;
-            standby_count: number;
-            /** Format: date-time */
-            starts_at: string;
-            status: components["schemas"]["LotteryStatus"];
-            title: string;
-            /** Format: date-time */
-            updated_at: string;
-        };
-        AdminLotteryEntryDto: {
-            /** Format: date-time */
-            created_at: string;
-            exclusion: components["schemas"]["LotteryExclusion"] | null;
-            id: number;
-            user: components["schemas"]["UserRefDto"];
-        };
-        AdminLotteryListItemDto: {
-            /** Format: date-time */
-            draws_at: string;
-            entry_count: number;
-            id: number;
-            organizer: components["schemas"]["UserRefDto"];
-            post_id: number | null;
-            prize_count: number;
-            /** Format: date-time */
-            starts_at: string;
-            status: components["schemas"]["LotteryStatus"];
-            title: string;
-            /** Format: date-time */
-            updated_at: string;
-        };
-        AdminLotteryPostDto: {
-            content_text: string;
-            id: number;
-            title: string;
-        };
-        AdminLotteryPresetDto: {
-            id: number;
-            name: string;
-        };
-        AdminLotteryPrizeCodesDto: {
-            codes: string[];
-            prize_id: number;
-        };
-        AdminLotteryPrizeDto: {
-            account_label: string | null;
-            code_count: number;
-            decoration: components["schemas"]["EquippedFrameDto"] | null;
-            id: number;
-            image: components["schemas"]["MediaAssetDto"] | null;
-            kind: components["schemas"]["LotteryPrizeKind"];
-            name: string;
-            note: string;
-            points: number | null;
-            quantity: number;
-            redeem_hint: string | null;
-            tier: string;
-            value: number | null;
-        };
-        AdminLotteryWinnerDto: {
-            account: string | null;
-            /** Format: date-time */
-            claim_by: string | null;
-            /** Format: date-time */
-            claimed_at: string | null;
-            /** Format: date-time */
-            delivered_at: string | null;
-            id: number;
-            prize_id: number | null;
-            revoke_note: string | null;
-            standby_rank: number | null;
-            status: components["schemas"]["LotteryWinnerStatus"];
-            user: components["schemas"]["AdminLotteryWinnerUserDto"];
-        };
-        AdminLotteryWinnerUserDto: {
-            /** @description 头像 */
-            avatar: components["schemas"]["MediaAssetDto"] | null;
-            /** Format: date-time */
-            created_at: string;
-            /** @description 当前佩戴的徽章 */
-            equipped_badges: components["schemas"]["EquippedBadgeDto"][];
-            /** @description 当前佩戴的头像框 */
-            equipped_frame: components["schemas"]["EquippedFrameDto"] | null;
-            /** @description 用户 ID */
-            id: number;
-            /** @description 用户名 */
-            name: string;
-            /** @description 昵称 */
-            nickname: string | null;
-            /**
-             * @description 用户角色
-             * @enum {string}
-             */
-            role: "USER" | "ADMIN" | "SUPER_ADMIN";
-        };
         AdminMangaChapterRefDto: {
             chapter_number: string | null;
             chapter_type: components["schemas"]["MangaChapterType"];
@@ -17832,7 +17211,7 @@ export interface components {
             created_at: string;
             id: number;
             /** @enum {string} */
-            reason: "CHECK_IN_ADD" | "CHECK_IN_MILESTONE_ADD" | "CHECK_IN_MAKE_UP_SUBTRACT" | "DECORATION_PURCHASE_SUBTRACT" | "MAKE_UP_CARD_PURCHASE_SUBTRACT" | "DOWNLOAD_CARD_PURCHASE_SUBTRACT" | "SYSTEM_ADD" | "SYSTEM_SUBTRACT" | "RATE_ADD" | "REVIEW_ADD" | "CONTRIBUTION_ADD" | "READING_ADD" | "POST_ADD" | "ARTICLE_ADD" | "COMMENT_ADD" | "FIRST_TIME_ADD" | "TRANSLATION_ADD" | "EPUB_ADD" | "AI_QUOTA_PURCHASE_SUBTRACT" | "LOTTERY_ADD";
+            reason: "CHECK_IN_ADD" | "CHECK_IN_MILESTONE_ADD" | "CHECK_IN_MAKE_UP_SUBTRACT" | "DECORATION_PURCHASE_SUBTRACT" | "MAKE_UP_CARD_PURCHASE_SUBTRACT" | "DOWNLOAD_CARD_PURCHASE_SUBTRACT" | "SYSTEM_ADD" | "SYSTEM_SUBTRACT" | "RATE_ADD" | "REVIEW_ADD" | "CONTRIBUTION_ADD" | "READING_ADD" | "POST_ADD" | "ARTICLE_ADD" | "COMMENT_ADD" | "FIRST_TIME_ADD" | "TRANSLATION_ADD" | "EPUB_ADD" | "AI_QUOTA_PURCHASE_SUBTRACT";
             user: components["schemas"]["PointRecordUserDto"];
         };
         AdminPromoBannerDto: {
@@ -17923,7 +17302,6 @@ export interface components {
             /** @description 作品轮播项缺的资料：标题徽标、横幅图、文案；缺任一项时不在首页显示 */
             missing: ("LOGO" | "IMAGE" | "INTRO")[];
             open_in_new: boolean;
-            partner: components["schemas"]["PromoPartner"] | null;
             position: number;
             /** Format: date-time */
             start_at: string | null;
@@ -19060,11 +18438,9 @@ export interface components {
             rybbit_site_id: string | null;
         };
         ApmAlertDto: {
-            fault_rate?: components["schemas"]["ApmFaultRateDto"];
-            new_fault?: components["schemas"]["ApmNewFaultDto"];
+            message: string;
             recipient_ids: number[];
-            /** @enum {string} */
-            rule: "fault_rate" | "new_fault";
+            title: string;
             /** Format: uri */
             url?: string;
         };
@@ -19078,21 +18454,6 @@ export interface components {
         ApmAssigneesDto: {
             items: components["schemas"]["ApmAssigneeDto"][];
         };
-        ApmFaultDto: {
-            environment: string;
-            message?: string;
-            name: string;
-            occurrences: number;
-            service: string;
-        };
-        ApmFaultRateDto: {
-            baseline_rate: number;
-            environment: string;
-            faults: number;
-            rate: number;
-            service: string;
-            total: number;
-        };
         ApmIssueAssignedDto: {
             actor_id: number;
             assignee_id: number;
@@ -19101,10 +18462,6 @@ export interface components {
             message?: string;
             /** Format: uri */
             url: string;
-        };
-        ApmNewFaultDto: {
-            count: number;
-            faults: components["schemas"]["ApmFaultDto"][];
         };
         ApmNotifyQueuedDto: {
             queued: boolean;
@@ -19633,13 +18990,7 @@ export interface components {
             gender_label: "女" | "男" | "其他" | null;
             height: string | null;
             measurements: string | null;
-            /** @description The recorded birthday, height, weight and measurements read into numbers when they are written plainly; null where the text is to be shown as recorded */
-            shown: components["schemas"]["CharacterProfileShownDto"];
             weight: string | null;
-        };
-        CharacterBirthdayDto: {
-            day: number;
-            month: number;
         };
         CharacterCardSummaryResDto: {
             id: number;
@@ -19654,8 +19005,6 @@ export interface components {
             birthday_month: number | null;
             blood_type: string | null;
             bust: number | null;
-            /** @description Whether something about the character is above the spoiler level asked for */
-            concealed: boolean;
             /** Format: date-time */
             created_at: string;
             cup: string | null;
@@ -19677,12 +19026,8 @@ export interface components {
             /** @description 最早公开出场作品所载的资料，照录原文 */
             profile: components["schemas"]["CharacterProfileDto"];
             reading: string | null;
-            /** @description Other characters recorded as the same person, at the spoiler level asked for */
-            relations: components["schemas"]["CharacterRelationDto"][];
             /** Format: date-time */
             revised_at: string | null;
-            /** @description Introduction to show: Simplified Chinese, the original, Traditional Chinese, English, then any other */
-            shown_intro: components["schemas"]["ShownTextDto"] | null;
             /** @enum {string} */
             status: "PENDING" | "PUBLISHED" | "REJECTED" | "DRAFT";
             trans_intro: string | null;
@@ -19713,8 +19058,6 @@ export interface components {
             /** @description 记为这部作品的主人公 */
             protagonist: boolean;
             role: components["schemas"]["CharacterRole"];
-            /** @description Introduction to show: Simplified Chinese, the original, Traditional Chinese, English, then any other */
-            shown_intro: components["schemas"]["ShownTextDto"] | null;
             trans_intro: string | null;
             voices: components["schemas"]["CharacterVoiceDto"][];
         };
@@ -19737,10 +19080,7 @@ export interface components {
             /** @description 记为这部作品的主人公 */
             protagonist: boolean;
             role: components["schemas"]["CharacterRole"];
-            /** @description Introduction to show: Simplified Chinese, the original, Traditional Chinese, English, then any other */
-            shown_intro: components["schemas"]["ShownTextDto"] | null;
             trans_intro: string | null;
-            voices: components["schemas"]["CharacterVoiceDto"][];
         };
         CharacterMangaRelationDto: {
             /** @description 记为在这部作品的某个版本中可攻略 */
@@ -19761,16 +19101,7 @@ export interface components {
             /** @description 记为这部作品的主人公 */
             protagonist: boolean;
             role: components["schemas"]["CharacterRole"];
-            /** @description Introduction to show: Simplified Chinese, the original, Traditional Chinese, English, then any other */
-            shown_intro: components["schemas"]["ShownTextDto"] | null;
             trans_intro: string | null;
-            voices: components["schemas"]["CharacterVoiceDto"][];
-        };
-        CharacterMeasurementsDto: {
-            bust: number;
-            cup: string | null;
-            hips: number;
-            waist: number;
         };
         CharacterPreviewDto: {
             id: number;
@@ -19783,24 +19114,7 @@ export interface components {
             birthday: string | null;
             height: string | null;
             measurements: string | null;
-            /** @description The recorded birthday, height, weight and measurements read into numbers when they are written plainly; null where the text is to be shown as recorded */
-            shown: components["schemas"]["CharacterProfileShownDto"];
             weight: string | null;
-        };
-        CharacterProfileShownDto: {
-            birthday: components["schemas"]["CharacterBirthdayDto"] | null;
-            /** @description Height in centimetres */
-            height: number | null;
-            measurements: components["schemas"]["CharacterMeasurementsDto"] | null;
-            /** @description Weight in kilograms */
-            weight: number | null;
-        };
-        CharacterRelationDto: {
-            character_id: number;
-            code: string;
-            name: string;
-            /** @enum {string} */
-            spoiler: "NONE" | "MINOR" | "MAJOR";
         };
         /** @enum {string} */
         CharacterRole: "MAIN" | "PRIMARY" | "SUPPORTING" | "GUEST";
@@ -19876,15 +19190,12 @@ export interface components {
         CheckedStatementDto: {
             citations: components["schemas"]["CheckedCitationDto"][];
             entry_id: number;
+            /** @description Whether the value is recorded as a public record (A.9.5.5) */
+            is_public: boolean;
             /** @description Names of the entry the value points at, as the citation check compared them */
             names: string[];
             /** @enum {string} */
-            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
-            /**
-             * @description Spoiler level of the value (A.9.5.5)
-             * @enum {string}
-             */
-            spoiler: "NONE" | "MINOR" | "MAJOR";
+            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "EXTERNAL_LINK";
             statement_id: number;
             /** @enum {string} */
             status: "ACTIVE" | "DEPRECATED";
@@ -20028,11 +19339,12 @@ export interface components {
             currency: string | null;
             date: string | null;
             /** @enum {string|null} */
-            date_precision: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
+            date_precision: "YEAR" | "MONTH" | "DAY" | null;
             deprecation_note: string | null;
             /** @enum {string|null} */
             deprecation_reason: "CONTRADICTED" | "WRONG_ENTRY" | "DUPLICATE" | "RESCHEDULED" | "BAD_SOURCE" | "REVERTED" | null;
             id: number;
+            is_public: boolean;
             language: string | null;
             media: components["schemas"]["ScoredMediaAssetDto"] | null;
             number: number | null;
@@ -20040,19 +19352,17 @@ export interface components {
             part: string | null;
             period_from: string | null;
             /** @enum {string|null} */
-            period_from_precision: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
+            period_from_precision: "YEAR" | "MONTH" | "DAY" | null;
             period_to: string | null;
             /** @enum {string|null} */
-            period_to_precision: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
+            period_to_precision: "YEAR" | "MONTH" | "DAY" | null;
             position: number;
             /** @enum {string} */
-            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
+            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "EXTERNAL_LINK";
             reading: string | null;
             role: string | null;
             song: string | null;
             song_kind: string | null;
-            /** @enum {string} */
-            spoiler: "NONE" | "MINOR" | "MAJOR";
             /** @enum {string} */
             status: "ACTIVE" | "DEPRECATED";
             target: components["schemas"]["EntryRefDto"] | null;
@@ -20636,7 +19946,6 @@ export interface components {
             /** @description 自定义轮播项的标题图 */
             logo_id?: number | null;
             open_in_new?: boolean;
-            partner?: components["schemas"]["PromoPartner"] | null;
             start_at?: string | null;
             title?: string | null;
         };
@@ -20725,7 +20034,7 @@ export interface components {
          * @description 发行日期的精度；只到年或月的，release_date 是当年 1 月 1 日或当月 1 日
          * @enum {string}
          */
-        DatePrecision: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY";
+        DatePrecision: "YEAR" | "MONTH" | "DAY";
         DecorationConditionPresetRefDto: {
             id: number;
             name: string;
@@ -21114,16 +20423,6 @@ export interface components {
         DismissTodoDto: {
             reason: string;
         };
-        DlsiteLinkDto: {
-            /** @description DLsite product number, such as VJ01001234 */
-            code: string;
-            /** @description Product page, as an affiliate link once an affiliate id is set */
-            url: string;
-        };
-        DlsitePolicyDto: {
-            affiliate_id: string | null;
-            badge: string | null;
-        };
         DownloadCardsDto: {
             available: number;
             cards_used: number;
@@ -21385,26 +20684,25 @@ export interface components {
             entry_ref?: string;
             from?: number;
             into?: number;
+            is_public?: boolean;
             media?: number;
             note?: string;
             /** @enum {string} */
-            op: "create_entry" | "add" | "modify" | "cite" | "deprecate" | "restore" | "rate" | "move" | "transfer" | "merge" | "split" | "delete_entry" | "restore_entry" | "detach";
+            op: "create_entry" | "add" | "modify" | "cite" | "deprecate" | "restore" | "rate" | "move" | "merge" | "split" | "delete_entry" | "restore_entry" | "detach";
             position?: number;
             /** @enum {string} */
-            property?: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
+            property?: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "EXTERNAL_LINK";
             qualifiers?: components["schemas"]["EditQualifiersDto"];
             /** @enum {string} */
             reason?: "CONTRADICTED" | "WRONG_ENTRY" | "DUPLICATE" | "RESCHEDULED" | "BAD_SOURCE";
             ref?: string;
             sexual?: number;
-            /** @enum {string} */
-            spoiler?: "NONE" | "MINOR" | "MAJOR";
             statement?: number;
             statements?: number[];
             target?: number;
             target_ref?: string;
             /** @enum {string} */
-            type?: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
+            type?: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE";
             value?: components["schemas"]["EditValueDto"];
             violence?: number;
         };
@@ -21421,17 +20719,17 @@ export interface components {
             /** @description What the edit changed on this entry; empty when the edit summary covers it */
             summary: string | null;
             /** @enum {string} */
-            type: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
+            type: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE";
         };
         EditQualifiersDto: {
             language?: string | null;
             part?: string | null;
             period_from?: string | null;
             /** @enum {string|null} */
-            period_from_precision?: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
+            period_from_precision?: "YEAR" | "MONTH" | "DAY" | null;
             period_to?: string | null;
             /** @enum {string|null} */
-            period_to_precision?: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
+            period_to_precision?: "YEAR" | "MONTH" | "DAY" | null;
             version_refs?: string[];
             versions?: number[];
         };
@@ -21467,7 +20765,7 @@ export interface components {
             currency?: string | null;
             date?: string | null;
             /** @enum {string|null} */
-            date_precision?: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
+            date_precision?: "YEAR" | "MONTH" | "DAY" | null;
             media_id?: number | null;
             number?: number | null;
             original?: string | null;
@@ -21488,9 +20786,9 @@ export interface components {
             entry_id: number;
             other_entry_id?: number;
             /** @enum {string} */
-            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
+            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "EXTERNAL_LINK";
             /** @enum {string} */
-            reason: "required" | "single" | "period_overlap" | "duplicate" | "repeated" | "incomplete" | "relation_pair" | "version_scope" | "set_series";
+            reason: "required" | "single" | "period_overlap" | "duplicate" | "incomplete" | "relation_pair" | "version_scope" | "set_series";
             statement_id?: number;
         };
         EditableEntryDto: {
@@ -21504,7 +20802,7 @@ export interface components {
             revision: number;
             statements: components["schemas"]["StatementDto"][];
             /** @enum {string} */
-            type: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
+            type: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE";
         };
         EditorDocumentDto: {
             content?: components["schemas"]["EditorNodeDto"][];
@@ -21601,11 +20899,6 @@ export interface components {
             maintains_index: boolean;
             reachable: boolean;
         };
-        EntityDateDto: {
-            /** @description YYYY-MM-DD; the parts below the precision carry no meaning */
-            date: string;
-            precision: components["schemas"]["DatePrecision"];
-        };
         EntityLabelDto: {
             key: string;
             order: number;
@@ -21620,7 +20913,6 @@ export interface components {
             light_novel_rates: components["schemas"]["LightNovelRateCardSummaryResDto"][];
             light_novel_volumes: components["schemas"]["LightNovelVolumeCardSummaryResDto"][];
             light_novels: components["schemas"]["LightNovelCardSummaryResDto"][];
-            lotteries: components["schemas"]["LotteryDto"][];
             manga_rates: components["schemas"]["MangaRateCardSummaryResDto"][];
             mangas: components["schemas"]["MangaCardSummaryResDto"][];
             mention_users: components["schemas"]["MentionUserSummaryResDto"][];
@@ -21645,8 +20937,6 @@ export interface components {
         EntityWebsiteDto: {
             /** @description 网址种类，如 OFFICIAL_SITE、OFFICIAL_ACCOUNT */
             code: string;
-            /** @description Name that tells this site apart from the others of the person: the site and, for an account, the account handle */
-            name: string;
             url: string;
         };
         EntityWorkDto: {
@@ -21664,14 +20954,14 @@ export interface components {
             properties: components["schemas"]["PropertyValuesChangeDto"][];
             title: string;
             /** @enum {string} */
-            type: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
+            type: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE";
         };
         EntryDefinitionDto: {
             /** @description Name of the entry type */
             label: string;
             properties: components["schemas"]["PropertyDefinitionDto"][];
             /** @enum {string} */
-            type: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
+            type: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE";
         };
         EntryDraftDto: {
             clause: string;
@@ -21707,7 +20997,7 @@ export interface components {
             /** @description Deprecations that keep the values of the entry merged, built the same way as kept */
             merged: components["schemas"]["EditOperationDto"][] | null;
             /** @enum {string} */
-            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
+            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "EXTERNAL_LINK";
         };
         EntryMergeMovedDto: {
             count: number;
@@ -21761,7 +21051,7 @@ export interface components {
             properties: components["schemas"]["EntryPropertyDto"][];
         };
         /** @enum {string} */
-        EntryProperty: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
+        EntryProperty: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "EXTERNAL_LINK";
         EntryPropertyDto: {
             /** @description Name of the property as shown to people */
             label: string;
@@ -21793,7 +21083,7 @@ export interface components {
             id: number;
             label: string;
             /** @enum {string} */
-            type: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
+            type: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE";
         };
         EntryReferenceDto: {
             code: string | null;
@@ -21804,10 +21094,10 @@ export interface components {
             owner: components["schemas"]["EntryRefDto"] | null;
             period_from: string | null;
             /** @enum {string|null} */
-            period_from_precision: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
+            period_from_precision: "YEAR" | "MONTH" | "DAY" | null;
             period_to: string | null;
             /** @enum {string|null} */
-            period_to_precision: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
+            period_to_precision: "YEAR" | "MONTH" | "DAY" | null;
             /** @description Role as printed on a credit */
             role: string | null;
             /** @description The statement has a source other than an import */
@@ -21820,13 +21110,13 @@ export interface components {
             /** @description The first 100 references */
             items: components["schemas"]["EntryReferenceDto"][];
             /** @enum {string} */
-            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
+            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "EXTERNAL_LINK";
             total: number;
             /**
              * @description Type of the entries holding the statements
              * @enum {string}
              */
-            type: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
+            type: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE";
         };
         EntryResourceDto: {
             id: number;
@@ -21846,7 +21136,7 @@ export interface components {
             /** @description The work or volume a release, appearance, volume or book belongs to */
             owner: components["schemas"]["EntryRefDto"] | null;
             /** @enum {string} */
-            type: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
+            type: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE";
             /** @description Credited voices of an appearance */
             voices: string[];
             /** @description Up to two works a person or organization is credited on */
@@ -21861,7 +21151,7 @@ export interface components {
             types: components["schemas"]["TypeCountDto"][];
         };
         /** @enum {string} */
-        EntryType: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
+        EntryType: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE";
         EntryValueDto: {
             /** @description Object key of an image value */
             image: string | null;
@@ -22187,7 +21477,7 @@ export interface components {
             /** @description Name of the property */
             label: string;
             /** @enum {string} */
-            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
+            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "EXTERNAL_LINK";
             values: components["schemas"]["FactValueDto"][];
         };
         FactValueDto: {
@@ -22331,7 +21621,6 @@ export interface components {
             is_review: boolean;
             like_count: number;
             liked: boolean;
-            lottery: components["schemas"]["LotteryDto"] | null;
             pinned: boolean;
             poll: components["schemas"]["PollResDto"] | null;
             review_rate: number | null;
@@ -22498,7 +21787,6 @@ export interface components {
             id: number;
             like_count: number;
             liked: boolean;
-            lottery: components["schemas"]["LotteryDto"] | null;
             pinned: boolean;
             poll: components["schemas"]["PollResDto"] | null;
             /** Format: date-time */
@@ -22510,7 +21798,7 @@ export interface components {
             work_refs: components["schemas"]["FeedWorkRefDto"][];
         };
         FeedVolumeRefDto: {
-            /** @description Cover of this volume itself; empty when the volume has none */
+            /** @description 本卷的封面，本卷没有封面时为所属系列的封面 */
             cover: components["schemas"]["RatedMediaAssetDto"] | null;
             id: number;
             name: string | null;
@@ -22685,12 +21973,6 @@ export interface components {
          * @enum {string}
          */
         GalgameDevStatus: "RELEASED" | "IN_DEVELOPMENT" | "CANCELLED";
-        GalgameDlsiteDto: {
-            /** @description Campaign mark on the purchase button, absent outside a campaign */
-            badge: string | null;
-            /** @description Releases on DLsite, Chinese ones first and English ones last */
-            links: components["schemas"]["DlsiteLinkDto"][];
-        };
         GalgameDownloadFileDto: {
             file_hash: string | null;
             file_name: string;
@@ -23289,7 +22571,8 @@ export interface components {
         GalgameSlideDto: {
             /** @description 自定义轮播项的按钮文字 */
             action_label: string | null;
-            banner: components["schemas"]["MediaAssetDto"] | null;
+            /** @description 横幅图：运营指定的图，或作品的第一张公开示例 CG */
+            banner: components["schemas"]["MediaAssetDto"];
             /** @description 首屏文案：运营填写的文案，或作品简介的开头 */
             description: string | null;
             /** @description 这一项停留的秒数；为空时按首屏的默认时长 */
@@ -23302,10 +22585,8 @@ export interface components {
             /** @description 自定义轮播项的标题图 */
             logo: components["schemas"]["MediaAssetDto"] | null;
             open_in_new: boolean;
-            partner: components["schemas"]["PromoPartner"] | null;
             /** @description 自定义轮播项的标题 */
             title: string | null;
-            wall: components["schemas"]["MediaAssetDto"][];
             /** @description 作品轮播项的作品 */
             work: components["schemas"]["GalgameSlideWorkDto"] | null;
         };
@@ -23413,42 +22694,19 @@ export interface components {
         };
         GameDisplayDto: {
             brands: components["schemas"]["ProductCreditDto"][];
-            /** @description English title of the game */
-            english_title: string | null;
             intros: components["schemas"]["FactDto"][];
             /** @description Original title when the title differs */
             original_title: string | null;
             platforms: string[];
-            /** @description Publisher of the original release first, then the publishers of the other releases with what they published */
-            publishers: components["schemas"]["GamePublisherDto"][];
             release: components["schemas"]["GameReleaseDto"] | null;
             title: string;
-        };
-        GamePublisherDto: {
-            code: string;
-            /** @description Languages of the other releases it published that the original release lacks; empty for the original publisher */
-            languages: string[];
-            /** @description Publisher of the release the game takes its publisher from (rule A.4.5.6) */
-            original: boolean;
-            person_id: number | null;
-            /** @description Platforms of the other releases it published; empty for the original publisher */
-            platforms: string[];
-            producer_id: number | null;
-            /** @description Role as printed */
-            role: string | null;
-            /** @description Song title, for song credits */
-            song: string | null;
-            /** @description THEME or INSERT, for song credits */
-            song_kind: string | null;
-            /** @description Name as printed */
-            text: string;
         };
         GameReleaseDto: {
             date: string | null;
             /** @description The first release is not out yet */
             planned: boolean;
             /** @enum {string|null} */
-            precision: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
+            precision: "YEAR" | "MONTH" | "DAY" | null;
             /** @description Null while the date is not announced */
             text: string | null;
         };
@@ -23656,8 +22914,6 @@ export interface components {
             running: boolean;
             /** @description Search for new works that reported it */
             scout_id: number | null;
-            /** @description Scouting run that reported it */
-            scout_run_id: number | null;
             /** @description Sessions that checked the lead, latest first */
             sessions: components["schemas"]["SessionDto"][];
             /** Format: date-time */
@@ -23693,8 +22949,6 @@ export interface components {
             running: boolean;
             /** @description Search for new works that reported it */
             scout_id: number | null;
-            /** @description Scouting run that reported it */
-            scout_run_id: number | null;
             /** Format: date-time */
             settled_at: string | null;
             state: components["schemas"]["WikiLeadState"];
@@ -23747,8 +23001,6 @@ export interface components {
             covers: components["schemas"]["LightNovelCoverRelationDto"][];
             /** Format: date-time */
             created_at: string;
-            /** @description Credits of the series and its original books recorded only as a name */
-            credit_names: components["schemas"]["WorkCreditNameDto"][];
             download_times: number;
             /** @description 条目 ID */
             entry_id: number;
@@ -24252,7 +23504,7 @@ export interface components {
             ref: components["schemas"]["LandingRefDto"];
         };
         LightNovelStageVolumeDto: {
-            /** @description Cover of this volume itself; empty when the volume has none */
+            /** @description 本卷的封面，本卷没有封面时为所属系列的封面 */
             cover: components["schemas"]["RatedMediaAssetDto"] | null;
             id: number;
             intro: string | null;
@@ -24347,7 +23599,7 @@ export interface components {
             tag: components["schemas"]["TagPreviewDto"];
         };
         LightNovelVolumeBriefDto: {
-            /** @description Cover of this volume itself; empty when the volume has none */
+            /** @description 本卷的封面，本卷没有封面时为所属系列的封面 */
             cover: components["schemas"]["RatedMediaAssetDto"] | null;
             id: number;
             /** @description 卷号原文 */
@@ -24364,7 +23616,7 @@ export interface components {
             nsfw: boolean;
             publication_date: string | null;
             series_name: string | null;
-            /** @description Cover of this volume itself; empty when the volume has none */
+            /** @description 本卷的封面，本卷没有封面时为所属系列的封面 */
             top_cover: components["schemas"]["RatedMediaAssetDto"] | null;
             volume_label: string | null;
             volume_number: number | null;
@@ -24378,7 +23630,7 @@ export interface components {
             covers: components["schemas"]["LightNovelVolumeCoverRelationDto"][];
             /** Format: date-time */
             created_at: string;
-            /** @description Cover of this volume itself; empty when the volume has none */
+            /** @description 显示用的封面，本卷没有封面时为所属系列的封面 */
             display_cover: components["schemas"]["RatedMediaAssetDto"] | null;
             download_times: number;
             /** @description 条目 ID */
@@ -24387,8 +23639,6 @@ export interface components {
             epub_provider: components["schemas"]["UserRefDto"] | null;
             id: number;
             isbn: string | null;
-            /** @description Labels of the original book of this volume */
-            labels: components["schemas"]["WorkProducerRefDto"][];
             name: string | null;
             name_cn: string | null;
             online_reading_available: boolean;
@@ -24406,8 +23656,6 @@ export interface components {
             /** Format: date-time */
             publication_date: string | null;
             publication_date_precision: components["schemas"]["DatePrecision"] | null;
-            /** @description Publishers of the original book of this volume */
-            publishers: components["schemas"]["WorkProducerRefDto"][];
             read_times: number;
             relation: string;
             /** Format: date-time */
@@ -24443,7 +23691,7 @@ export interface components {
         };
         LightNovelVolumeListItemDto: {
             covers: components["schemas"]["LightNovelVolumeCoverRelationDto"][];
-            /** @description Cover of this volume itself; empty when the volume has none */
+            /** @description 显示用的封面，本卷没有封面时为所属系列的封面 */
             display_cover: components["schemas"]["RatedMediaAssetDto"] | null;
             has_epub: boolean;
             id: number;
@@ -24474,7 +23722,7 @@ export interface components {
         };
         LightNovelVolumeRelationDto: {
             covers: components["schemas"]["LightNovelVolumeCoverRelationDto"][];
-            /** @description Cover of this volume itself; empty when the volume has none */
+            /** @description 显示用的封面，本卷没有封面时为所属系列的封面 */
             display_cover: components["schemas"]["RatedMediaAssetDto"] | null;
             id: number;
             isbn: string | null;
@@ -24528,7 +23776,7 @@ export interface components {
         };
         LightNovelVolumeSummaryDto: {
             covers: components["schemas"]["LightNovelVolumeCoverRelationDto"][];
-            /** @description Cover of this volume itself; empty when the volume has none */
+            /** @description 显示用的封面，本卷没有封面时为所属系列的封面 */
             display_cover: components["schemas"]["RatedMediaAssetDto"] | null;
             id: number;
             name: string | null;
@@ -24550,7 +23798,7 @@ export interface components {
         };
         LightNovelVolumeWantedDto: {
             covers: components["schemas"]["LightNovelVolumeCoverRelationDto"][];
-            /** @description Cover of this volume itself; empty when the volume has none */
+            /** @description 显示用的封面，本卷没有封面时为所属系列的封面 */
             display_cover: components["schemas"]["RatedMediaAssetDto"] | null;
             id: number;
             name: string | null;
@@ -24721,15 +23969,11 @@ export interface components {
             reports: components["schemas"]["LookupReportDto"][];
             /** @description Model providers the lookup called */
             routes: components["schemas"]["LookupRouteDto"][];
-            /** @description Tool results longer than the tool shows the model at once, cut down to fit with what was left out named */
-            shortened: number;
             /** Format: date-time */
             started_at: string;
             state: components["schemas"]["WikiLookupState"];
             steps: number;
             suggestions: components["schemas"]["LookupSuggestionDto"][];
-            /** @description Times the older steps of the conversation were summarised */
-            summaries: number;
             task: components["schemas"]["LookupTaskDto"];
         };
         LookupEditDto: {
@@ -25054,6 +24298,8 @@ export interface components {
             reason: string | null;
             /** @description written, present, suggested or not_written; null while the call is running */
             result: string | null;
+            /** @description The bot marked the item as one it is unsure of */
+            unsure: boolean;
             /** @description The submitted value as one line of text; empty when the quote is the value */
             value: string;
         };
@@ -25071,110 +24317,6 @@ export interface components {
             id: number;
             name: string;
         };
-        /** @enum {string} */
-        LotteryCheckKey: "PRIZES" | "CONTENT" | "CODES" | "VALUES" | "CAP" | "CARRIER" | "SCHEDULE" | "CONTACT";
-        LotteryCodeDto: {
-            code: string;
-            redeem_hint: string | null;
-        };
-        LotteryConditionDto: {
-            kind: components["schemas"]["LotteryConditionKind"];
-            met: boolean | null;
-        };
-        /** @enum {string} */
-        LotteryConditionKind: "FOLLOW" | "COMMENT" | "PRESET";
-        LotteryDto: {
-            /** Format: date-time */
-            announce_by: string;
-            announce_hours: number;
-            claim_days: number;
-            conditions: components["schemas"]["LotteryConditionDto"][];
-            contact: string;
-            /** Format: date-time */
-            draws_at: string;
-            id: number;
-            min_account_days: number;
-            organizer: components["schemas"]["UserRefDto"];
-            participant_count: number;
-            phase: components["schemas"]["LotteryPhase"];
-            post_id: number | null;
-            preset_label: string | null;
-            prizes: components["schemas"]["LotteryPrizeDto"][];
-            /** Format: date-time */
-            published_at: string | null;
-            refill: boolean;
-            seed: string | null;
-            seed_hash: string | null;
-            standby_count: number;
-            /** Format: date-time */
-            starts_at: string;
-            title: string;
-            viewer: components["schemas"]["LotteryViewerDto"];
-        };
-        /** @enum {string} */
-        LotteryExclusion: "INACTIVE" | "STAFF" | "NEW_ACCOUNT" | "NOT_FOLLOWING" | "NO_COMMENT" | "PRESET_UNMET";
-        LotteryParticipantDto: {
-            counted: boolean;
-            user_id: number;
-        };
-        /** @enum {string} */
-        LotteryPhase: "SCHEDULED" | "OPEN" | "DRAWING" | "ANNOUNCED";
-        LotteryPrizeDto: {
-            account_label: string | null;
-            decoration: components["schemas"]["EquippedFrameDto"] | null;
-            id: number;
-            image: components["schemas"]["MediaAssetDto"] | null;
-            kind: components["schemas"]["LotteryPrizeKind"];
-            name: string;
-            note: string;
-            points: number | null;
-            quantity: number;
-            tier: string;
-            value: number | null;
-        };
-        LotteryPrizeInputDto: {
-            account_label?: string | null;
-            codes?: string[];
-            decoration_id?: number | null;
-            image_id?: number | null;
-            kind: components["schemas"]["LotteryPrizeKind"];
-            name: string;
-            note?: string;
-            points?: number | null;
-            quantity: number;
-            redeem_hint?: string | null;
-            tier: string;
-            value?: number | null;
-        };
-        /** @enum {string} */
-        LotteryPrizeKind: "POINTS" | "DECORATION" | "CODE" | "ACCOUNT";
-        LotteryResultDto: {
-            /** Format: date-time */
-            claim_by: string | null;
-            exclusion: components["schemas"]["LotteryExclusion"] | null;
-            kind: components["schemas"]["LotteryResultKind"];
-            prize_id: number | null;
-            revoke_note: string | null;
-            standby_rank: number | null;
-            status: components["schemas"]["LotteryWinnerStatus"] | null;
-            winner_id: number | null;
-        };
-        /** @enum {string} */
-        LotteryResultKind: "WON" | "STANDBY" | "LOST" | "EXCLUDED" | "REVOKED";
-        /** @enum {string} */
-        LotteryStatus: "DRAFT" | "PUBLISHED" | "DRAWN" | "ANNOUNCED";
-        LotteryViewerDto: {
-            ineligible: components["schemas"]["LotteryExclusion"] | null;
-            joined: boolean;
-            result: components["schemas"]["LotteryResultDto"] | null;
-        };
-        LotteryWinnerGroupDto: {
-            prize_id: number;
-            tier: string;
-            users: components["schemas"]["UserRefDto"][];
-        };
-        /** @enum {string} */
-        LotteryWinnerStatus: "STANDBY" | "PENDING" | "SUBMITTED" | "DONE" | "FORFEITED" | "REVOKED";
         MakeUpCardItemDto: {
             created_at: string;
             expires_at: string;
@@ -25436,8 +24578,6 @@ export interface components {
             covers: components["schemas"]["MangaCoverRelationDto"][];
             /** Format: date-time */
             created_at: string;
-            /** @description Credits of the series and its original books recorded only as a name */
-            credit_names: components["schemas"]["WorkCreditNameDto"][];
             editions: components["schemas"]["MangaEditionDto"][] | null;
             /** @description 条目 ID */
             entry_id: number;
@@ -26633,14 +25773,12 @@ export interface components {
             cover: components["schemas"]["RatedMediaAssetDto"] | null;
             /** Format: date-time */
             created_at: string;
-            /** @description Cover of this volume itself; empty when the volume has none */
+            /** @description 显示用的封面，本卷没有封面时为所属系列的封面 */
             display_cover: components["schemas"]["RatedMediaAssetDto"] | null;
             /** @description 条目 ID */
             entry_id: number;
             id: number;
             isbn: string | null;
-            /** @description Labels of the original book of this volume */
-            labels: components["schemas"]["WorkProducerRefDto"][];
             manga: components["schemas"]["MangaSummaryDto"];
             name: string | null;
             name_cn: string | null;
@@ -26654,8 +25792,6 @@ export interface components {
             publication_date: string | null;
             publication_date_precision: components["schemas"]["DatePrecision"] | null;
             publisher: string | null;
-            /** @description Publishers of the original book of this volume */
-            publishers: components["schemas"]["WorkProducerRefDto"][];
             read_times: number;
             /** Format: date-time */
             revised_at: string | null;
@@ -26668,13 +25804,11 @@ export interface components {
             /** Format: date-time */
             updated_at: string;
             views: number;
-            /** @description Volume number as recorded, such as 3, 8.5 or a word for the first or last part */
-            volume_label: string | null;
             volume_number: number | null;
         };
         MangaVolumeRelationDto: {
             cover: components["schemas"]["RatedMediaAssetDto"] | null;
-            /** @description Cover of this volume itself; empty when the volume has none */
+            /** @description 显示用的封面，本卷没有封面时为所属系列的封面 */
             display_cover: components["schemas"]["RatedMediaAssetDto"] | null;
             id: number;
             isbn: string | null;
@@ -26685,8 +25819,6 @@ export interface components {
             publication_date: string | null;
             publication_date_precision: components["schemas"]["DatePrecision"] | null;
             sort_key: number;
-            /** @description Volume number as recorded, such as 3, 8.5 or a word for the first or last part */
-            volume_label: string | null;
             volume_number: number | null;
         };
         MangaVolumeSetDto: {
@@ -27132,27 +26264,6 @@ export interface components {
             /** @description Values the edit added or changed that a later edit withdrew and that stay withdrawn */
             withdrawn: number;
         };
-        MyLotteryPrizeDto: {
-            account: string | null;
-            /** Format: date-time */
-            claim_by: string | null;
-            /** Format: date-time */
-            claimed_at: string | null;
-            /** Format: date-time */
-            created_at: string;
-            /** Format: date-time */
-            delivered_at: string | null;
-            id: number;
-            lottery: components["schemas"]["MyLotteryRefDto"];
-            prize: components["schemas"]["LotteryPrizeDto"];
-            revoke_note: string | null;
-            status: components["schemas"]["LotteryWinnerStatus"];
-        };
-        MyLotteryRefDto: {
-            id: number;
-            post_id: number | null;
-            title: string;
-        };
         MyPointRecordItemDto: {
             /** @enum {string} */
             action: "ADD" | "SUBTRACT";
@@ -27162,7 +26273,7 @@ export interface components {
             created_at: string;
             id: number;
             /** @enum {string} */
-            reason: "CHECK_IN_ADD" | "CHECK_IN_MILESTONE_ADD" | "CHECK_IN_MAKE_UP_SUBTRACT" | "DECORATION_PURCHASE_SUBTRACT" | "MAKE_UP_CARD_PURCHASE_SUBTRACT" | "DOWNLOAD_CARD_PURCHASE_SUBTRACT" | "SYSTEM_ADD" | "SYSTEM_SUBTRACT" | "RATE_ADD" | "REVIEW_ADD" | "CONTRIBUTION_ADD" | "READING_ADD" | "POST_ADD" | "ARTICLE_ADD" | "COMMENT_ADD" | "FIRST_TIME_ADD" | "TRANSLATION_ADD" | "EPUB_ADD" | "AI_QUOTA_PURCHASE_SUBTRACT" | "LOTTERY_ADD";
+            reason: "CHECK_IN_ADD" | "CHECK_IN_MILESTONE_ADD" | "CHECK_IN_MAKE_UP_SUBTRACT" | "DECORATION_PURCHASE_SUBTRACT" | "MAKE_UP_CARD_PURCHASE_SUBTRACT" | "DOWNLOAD_CARD_PURCHASE_SUBTRACT" | "SYSTEM_ADD" | "SYSTEM_SUBTRACT" | "RATE_ADD" | "REVIEW_ADD" | "CONTRIBUTION_ADD" | "READING_ADD" | "POST_ADD" | "ARTICLE_ADD" | "COMMENT_ADD" | "FIRST_TIME_ADD" | "TRANSLATION_ADD" | "EPUB_ADD" | "AI_QUOTA_PURCHASE_SUBTRACT";
         };
         MyTranslationTeamDto: {
             avatar: components["schemas"]["MediaAssetDto"] | null;
@@ -28691,28 +27802,12 @@ export interface components {
         PersonCharacterRelationDto: {
             character: components["schemas"]["CharacterPreviewDto"];
             galgames: components["schemas"]["PersonCharacterGalgameDto"][];
-            /** @description Light novels and manga in which the person voices the character, newest first */
-            series: components["schemas"]["PersonCharacterSeriesDto"][];
-        };
-        PersonCharacterSeriesDto: {
-            /** @description Id of the light novel or the manga */
-            id: number;
-            /** @enum {string} */
-            medium: "LIGHT_NOVEL" | "MANGA";
-            origin_title: string;
-            /** Format: date-time */
-            start_date: string | null;
-            trans_title: string | null;
         };
         PersonDetailDto: {
             aliases: string[];
             bangumi_id: string | null;
-            /** @description Birth date as recorded (A.9.4.6); a month and day without a year has MONTH_DAY */
-            birth_date: components["schemas"]["EntityDateDto"] | null;
             /** Format: date-time */
             created_at: string;
-            /** @description Date of death (A.9.4.6) */
-            death_date: components["schemas"]["EntityDateDto"] | null;
             gender: string | null;
             id: number;
             image: components["schemas"]["MediaAssetDto"] | null;
@@ -28723,8 +27818,6 @@ export interface components {
             reading: string | null;
             /** Format: date-time */
             revised_at: string | null;
-            /** @description Introduction to show: Simplified Chinese, the original, Traditional Chinese, English, then any other */
-            shown_intro: components["schemas"]["ShownTextDto"] | null;
             /** @enum {string} */
             status: "PENDING" | "PUBLISHED" | "REJECTED" | "DRAFT";
             trans_intro: string | null;
@@ -28842,7 +27935,7 @@ export interface components {
         };
         PointReasonTotalDto: {
             /** @enum {string} */
-            reason: "CHECK_IN_ADD" | "CHECK_IN_MILESTONE_ADD" | "CHECK_IN_MAKE_UP_SUBTRACT" | "DECORATION_PURCHASE_SUBTRACT" | "MAKE_UP_CARD_PURCHASE_SUBTRACT" | "DOWNLOAD_CARD_PURCHASE_SUBTRACT" | "SYSTEM_ADD" | "SYSTEM_SUBTRACT" | "RATE_ADD" | "REVIEW_ADD" | "CONTRIBUTION_ADD" | "READING_ADD" | "POST_ADD" | "ARTICLE_ADD" | "COMMENT_ADD" | "FIRST_TIME_ADD" | "TRANSLATION_ADD" | "EPUB_ADD" | "AI_QUOTA_PURCHASE_SUBTRACT" | "LOTTERY_ADD";
+            reason: "CHECK_IN_ADD" | "CHECK_IN_MILESTONE_ADD" | "CHECK_IN_MAKE_UP_SUBTRACT" | "DECORATION_PURCHASE_SUBTRACT" | "MAKE_UP_CARD_PURCHASE_SUBTRACT" | "DOWNLOAD_CARD_PURCHASE_SUBTRACT" | "SYSTEM_ADD" | "SYSTEM_SUBTRACT" | "RATE_ADD" | "REVIEW_ADD" | "CONTRIBUTION_ADD" | "READING_ADD" | "POST_ADD" | "ARTICLE_ADD" | "COMMENT_ADD" | "FIRST_TIME_ADD" | "TRANSLATION_ADD" | "EPUB_ADD" | "AI_QUOTA_PURCHASE_SUBTRACT";
             total: number;
         };
         PointRecordUserDto: {
@@ -28976,9 +28069,9 @@ export interface components {
         };
         PrefillValueDto: {
             /** @enum {string} */
-            entry_type: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
+            entry_type: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE";
             /** @enum {string} */
-            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
+            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "EXTERNAL_LINK";
             qualifiers: {
                 [key: string]: unknown;
             } | null;
@@ -29096,9 +28189,6 @@ export interface components {
             /** Format: date-time */
             created_at: string;
             en_intro: string | null;
-            /** @description Date the organization stopped its activity, cut to the year or month by ended_precision */
-            ended: string | null;
-            ended_precision: components["schemas"]["DatePrecision"] | null;
             /** @description 成立日期，按 established_precision 截到年或月 */
             established: string | null;
             established_precision: components["schemas"]["DatePrecision"] | null;
@@ -29108,8 +28198,6 @@ export interface components {
             /** @description 所在地，照录 */
             location: string | null;
             logo: components["schemas"]["MediaAssetDto"] | null;
-            /** @description Members of a circle or group */
-            members: components["schemas"]["PersonPreviewDto"][];
             name: string;
             /** @description 组织类型，取值为新的类型编码 */
             organization_type: string | null;
@@ -29117,8 +28205,6 @@ export interface components {
             reading: string | null;
             /** Format: date-time */
             revised_at: string | null;
-            /** @description Introduction to show: Simplified Chinese, the original, Traditional Chinese, English, then any other */
-            shown_intro: components["schemas"]["ShownTextDto"] | null;
             /** @enum {string} */
             status: "PENDING" | "PUBLISHED" | "REJECTED" | "DRAFT";
             trans_intro: string | null;
@@ -29308,7 +28394,7 @@ export interface components {
             max: number;
             min: number;
             /** @enum {string} */
-            unit: "items" | "series" | "chars" | "lines" | "tokens" | "days" | "hours" | "minutes" | "parts" | "percent";
+            unit: "items" | "series" | "chars" | "days" | "hours" | "minutes" | "parts" | "percent";
         };
         PromoBannerDto: {
             id: number;
@@ -29326,8 +28412,6 @@ export interface components {
             open_in_new: boolean;
         };
         /** @enum {string} */
-        PromoPartner: "DLSITE";
-        /** @enum {string} */
         PromoSlideKind: "GALGAME" | "CUSTOM";
         ProofreadMangaTranslationDto: {
             /** @description 传 null 清除校对稿 */
@@ -29339,7 +28423,7 @@ export interface components {
         };
         PropertyChangeDto: {
             /** @enum {string} */
-            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
+            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "EXTERNAL_LINK";
             statements: components["schemas"]["StatementChangeDto"][];
         };
         PropertyDefinitionDto: {
@@ -29363,30 +28447,28 @@ export interface components {
             /** @description Photos of the package or of the credits in the work can support it */
             package_image: boolean;
             /** @enum {string} */
-            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
+            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "EXTERNAL_LINK";
+            /** @description A value of this property cannot be recorded as not public */
+            public_only: boolean;
             qualifiers: string[];
             reading: boolean;
             required: boolean;
             /** @enum {string} */
             shape: "verbatim" | "text" | "date" | "money" | "integer" | "code" | "language" | "entry" | "image" | "url" | "identifier" | "credit";
             sources: number[];
-            /** @description A value of this property can carry a spoiler level */
-            spoilers: boolean;
             structural: boolean;
-            targets: ("GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM")[];
+            targets: ("GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE")[];
             unique: string | null;
             unique_codes: string[] | null;
             /** @description Screenshots of the work content, with the version and location, can support it */
             work_content: boolean;
-            /** @description A date of this property may omit the year */
-            yearless: boolean;
         };
         PropertyValuesChangeDto: {
             after: components["schemas"]["ComparedValueDto"][];
             before: components["schemas"]["ComparedValueDto"][];
             label: string;
             /** @enum {string} */
-            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
+            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "EXTERNAL_LINK";
         };
         ProposeWorkTagDto: {
             name: string;
@@ -29889,7 +28971,6 @@ export interface components {
             light_novel_ids?: number[];
             light_novel_rate_ids?: number[];
             light_novel_volume_ids?: number[];
-            lottery_ids?: number[];
             manga_ids?: number[];
             manga_rate_ids?: number[];
             media_asset_ids?: number[];
@@ -29929,7 +29010,7 @@ export interface components {
         ReleaseDto: {
             date: string;
             /** @enum {string} */
-            precision: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY";
+            precision: "YEAR" | "MONTH" | "DAY";
             text: string;
         };
         ReleaseNoteDto: {
@@ -30245,9 +29326,6 @@ export interface components {
             /** @description The new monotonic version number of the resource. */
             version: number;
         };
-        RevokeLotteryWinnerDto: {
-            note: string;
-        };
         RewriteSiteNoteDto: {
             text: string;
         };
@@ -30270,157 +29348,6 @@ export interface components {
             input: {
                 [key: string]: unknown;
             };
-        };
-        RunDetailDto: {
-            complete: boolean;
-            conclusion: string | null;
-            cost_usd: number;
-            edits: number[];
-            /** Format: date-time */
-            ended_at: string | null;
-            ended_by: components["schemas"]["WikiAgentEnd"] | null;
-            entry: components["schemas"]["RunEntryDto"] | null;
-            error: string | null;
-            halted_by: components["schemas"]["RunUserDto"] | null;
-            id: number;
-            input_tokens: number;
-            kind: components["schemas"]["WikiAgentKind"];
-            lead: components["schemas"]["RunLeadDto"] | null;
-            metrics: components["schemas"]["RunMetricsDto"] | null;
-            model: string;
-            output_tokens: number;
-            reports: components["schemas"]["RunReportDto"][];
-            /** Format: date-time */
-            started_at: string;
-            state: components["schemas"]["WikiAgentState"];
-            task: components["schemas"]["RunTaskDto"];
-        };
-        RunEntryDto: {
-            id: number;
-            label: string;
-            type: components["schemas"]["EntryType"];
-        };
-        RunEventDto: {
-            /** @description The event as stored; a tool result leaves out its full output, read it by position */
-            content: {
-                [key: string]: unknown;
-            };
-            /** Format: date-time */
-            created_at: string;
-            position: number;
-            step: number;
-            tokens: number;
-            type: components["schemas"]["WikiAgentEventType"];
-        };
-        RunEventsDto: {
-            items: components["schemas"]["RunEventDto"][];
-            /** @description Position to read on from, or null at the end */
-            next: number | null;
-        };
-        RunLeadDto: {
-            id: number;
-            title: string;
-        };
-        RunListItemDto: {
-            complete: boolean;
-            cost_usd: number;
-            /** Format: date-time */
-            ended_at: string | null;
-            ended_by: components["schemas"]["WikiAgentEnd"] | null;
-            entry: components["schemas"]["RunEntryDto"] | null;
-            id: number;
-            input_tokens: number;
-            kind: components["schemas"]["WikiAgentKind"];
-            lead: components["schemas"]["RunLeadDto"] | null;
-            metrics: components["schemas"]["RunMetricsDto"] | null;
-            model: string;
-            output_tokens: number;
-            /** Format: date-time */
-            started_at: string;
-            state: components["schemas"]["WikiAgentState"];
-            task: components["schemas"]["RunTaskDto"];
-        };
-        RunMessageDto: {
-            position: number;
-        };
-        RunMetricsDto: {
-            calls: {
-                [key: string]: number;
-            };
-            citations_failed: number;
-            /** @description Times the context was condensed */
-            condensed: number;
-            refused: {
-                [key: string]: number;
-            };
-            review_issues: number;
-            saved: number;
-            /** @description Tool results given in part with a note to read the rest */
-            shortened: number;
-            steps: number;
-            withheld: number;
-        };
-        RunProblemCountDto: {
-            count: number;
-            key: string;
-        };
-        RunProblemsDto: {
-            citations_failed: number;
-            condensed: number;
-            /** @description Runs by how they ended */
-            ended: components["schemas"]["RunProblemCountDto"][];
-            /** @description Refused tool calls by tool */
-            refused: components["schemas"]["RunProblemCountDto"][];
-            runs: number;
-            shortened: number;
-        };
-        RunReportDto: {
-            entry_id: number;
-            note: string;
-            outcome: components["schemas"]["WikiAgentOutcome"];
-            property: string;
-        };
-        RunSourceDto: {
-            address: string;
-            cleared: boolean;
-            /** Format: date-time */
-            fetched_at: string;
-            id: number;
-            images: components["schemas"]["RunSourceImageDto"][];
-            kind: components["schemas"]["WikiAgentSourceKind"];
-            line_count: number;
-            lines: string[];
-            links: components["schemas"]["RunSourceLinkDto"][];
-            screenshot: string | null;
-            title: string | null;
-        };
-        RunSourceImageDto: {
-            alt: string;
-            link?: string;
-            url: string;
-        };
-        RunSourceItemDto: {
-            address: string;
-            cleared: boolean;
-            /** Format: date-time */
-            fetched_at: string;
-            id: number;
-            kind: components["schemas"]["WikiAgentSourceKind"];
-            line_count: number;
-            screenshot: string | null;
-            title: string | null;
-        };
-        RunSourceLinkDto: {
-            text: string;
-            url: string;
-        };
-        RunTaskDto: {
-            id: number;
-            name: string;
-        };
-        RunUserDto: {
-            id: number;
-            name: string;
         };
         RybbitPublicConfigDto: {
             /** @description 自建实例 analyticsHost，如 https://rybbit.example.com/api */
@@ -30486,7 +29413,7 @@ export interface components {
             width: number | null;
         };
         SearchHitDto: {
-            /** @description Cover of a light novel volume itself; empty when the volume has none */
+            /** @description 轻小说卷没有封面时为所属系列的封面 */
             cover: components["schemas"]["SearchCoverDto"] | null;
             /** @description 开发厂商，仅 galgame 命中携带 */
             developer: string | null;
@@ -30551,9 +29478,6 @@ export interface components {
             content_json: {
                 [key: string]: unknown;
             };
-        };
-        SendRunMessageDto: {
-            text: string;
         };
         SessionDetailDto: {
             /** @description Tool calls made so far */
@@ -30641,11 +29565,6 @@ export interface components {
         SetUserRoleDto: {
             /** @enum {string} */
             role: "USER" | "ADMIN" | "SUPER_ADMIN";
-        };
-        ShownTextDto: {
-            /** @description Language of the text; empty for the original language */
-            language: string | null;
-            text: string;
         };
         SidebarTopicDto: {
             id: number;
@@ -30805,12 +29724,13 @@ export interface components {
             currency: string | null;
             date: string | null;
             /** @enum {string|null} */
-            date_precision: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
+            date_precision: "YEAR" | "MONTH" | "DAY" | null;
             deprecation_note: string | null;
             /** @enum {string|null} */
             deprecation_reason: "CONTRADICTED" | "WRONG_ENTRY" | "DUPLICATE" | "RESCHEDULED" | "BAD_SOURCE" | "REVERTED" | null;
             editor: components["schemas"]["UserRefDto"];
             id: number;
+            is_public: boolean;
             language: string | null;
             media: components["schemas"]["ScoredMediaAssetDto"] | null;
             number: number | null;
@@ -30818,19 +29738,17 @@ export interface components {
             part: string | null;
             period_from: string | null;
             /** @enum {string|null} */
-            period_from_precision: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
+            period_from_precision: "YEAR" | "MONTH" | "DAY" | null;
             period_to: string | null;
             /** @enum {string|null} */
-            period_to_precision: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
+            period_to_precision: "YEAR" | "MONTH" | "DAY" | null;
             position: number;
             /** @enum {string} */
-            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
+            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "EXTERNAL_LINK";
             reading: string | null;
             role: string | null;
             song: string | null;
             song_kind: string | null;
-            /** @enum {string} */
-            spoiler: "NONE" | "MINOR" | "MAJOR";
             /** @enum {string} */
             status: "ACTIVE" | "DEPRECATED";
             target: components["schemas"]["EntryRefDto"] | null;
@@ -30840,8 +29758,6 @@ export interface components {
             value_kind: "VALUE" | "UNKNOWN";
             versions: components["schemas"]["EntryRefDto"][];
         };
-        /** @enum {string} */
-        StatementSpoiler: "NONE" | "MINOR" | "MAJOR";
         SteamPriceDto: {
             app_id: number;
             /** @description 中国区价格的币种 */
@@ -30883,9 +29799,6 @@ export interface components {
             basis?: components["schemas"]["EditBasisInputDto"];
             note?: string;
             operations: components["schemas"]["EditOperationDto"][];
-        };
-        SubmitLotteryAccountDto: {
-            account: string;
         };
         SubmitReviewGroupApplicationDto: {
             homepage?: string;
@@ -30941,7 +29854,7 @@ export interface components {
             sent_at: string;
             target: components["schemas"]["SystemMessageTargetDto"] | null;
             template_key: string | null;
-            title: string;
+            title: string | null;
             /** @enum {string} */
             type: "SYSTEM" | "NOTIFICATION" | "INTERACTION";
         };
@@ -30956,7 +29869,7 @@ export interface components {
             sent_at: string;
             target: components["schemas"]["SystemMessageTargetDto"] | null;
             template_key: string | null;
-            title: string;
+            title: string | null;
             /** @enum {string} */
             type: "SYSTEM" | "NOTIFICATION" | "INTERACTION";
         };
@@ -31736,11 +30649,11 @@ export interface components {
             current: components["schemas"]["TodoStatementDto"] | null;
             date: string | null;
             /** @enum {string|null} */
-            date_precision: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
+            date_precision: "YEAR" | "MONTH" | "DAY" | null;
             entry_id: number;
             number: number | null;
             /** @enum {string} */
-            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
+            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "EXTERNAL_LINK";
             role: string | null;
             song: string | null;
             target: components["schemas"]["EntryRefDto"] | null;
@@ -31753,12 +30666,12 @@ export interface components {
             currency: string | null;
             date: string | null;
             /** @enum {string|null} */
-            date_precision: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
+            date_precision: "YEAR" | "MONTH" | "DAY" | null;
             entry_id: number;
             id: number;
             number: number | null;
             /** @enum {string} */
-            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
+            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "EXTERNAL_LINK";
             /** @enum {string} */
             status: "ACTIVE" | "DEPRECATED";
             target: components["schemas"]["EntryRefDto"] | null;
@@ -32112,10 +31025,6 @@ export interface components {
             permitted?: boolean;
             /** @description cron 表达式，含秒字段 */
             schedule?: string;
-        };
-        UpdateDlsitePolicyDto: {
-            affiliate_id: string | null;
-            badge: string | null;
         };
         UpdateDownloadPolicyDto: {
             card_price: number;
@@ -32606,7 +31515,6 @@ export interface components {
             /** @description 自定义轮播项的标题图 */
             logo_id?: number | null;
             open_in_new?: boolean;
-            partner?: components["schemas"]["PromoPartner"] | null;
             start_at?: string | null;
             title?: string | null;
         };
@@ -32854,25 +31762,6 @@ export interface components {
             rate?: number | null;
             rate_content?: string;
         };
-        UpsertLotteryDto: {
-            announce_hours: number;
-            claim_days: number;
-            condition_preset_id?: number | null;
-            contact: string;
-            /** Format: date-time */
-            draws_at: string;
-            min_account_days: number;
-            organizer_id: number;
-            post_id?: number | null;
-            prizes: components["schemas"]["LotteryPrizeInputDto"][];
-            refill: boolean;
-            require_comment: boolean;
-            require_follow: boolean;
-            standby_count: number;
-            /** Format: date-time */
-            starts_at: string;
-            title: string;
-        };
         UpsertMangaRateDto: {
             /** @description 短评是否含剧透 */
             is_spoiler?: boolean;
@@ -33102,18 +31991,6 @@ export interface components {
             watched_at: string;
         };
         /** @enum {string} */
-        WikiAgentEnd: "SELF" | "IDLE" | "OPERATOR" | "TIME" | "CALLS" | "OUTAGE" | "ERROR";
-        /** @enum {string} */
-        WikiAgentEventType: "SYSTEM" | "BRIEF" | "TEXT" | "REASONING" | "CALL" | "RESULT" | "CONDENSE" | "STATE" | "DRAFT" | "SAVE" | "REVIEW" | "MESSAGE" | "HALT" | "PAUSE" | "RESUME" | "ERROR";
-        /** @enum {string} */
-        WikiAgentKind: "ENTRY" | "LEAD" | "SCOUT";
-        /** @enum {string} */
-        WikiAgentOutcome: "WRITTEN" | "PRESENT" | "NOT_FOUND" | "UNSURE";
-        /** @enum {string} */
-        WikiAgentSourceKind: "PAGE" | "RECORD" | "SITE" | "RESULT";
-        /** @enum {string} */
-        WikiAgentState: "RUNNING" | "PAUSED" | "FINISHED" | "HALTED" | "FAILED";
-        /** @enum {string} */
         WikiLeadState: "OPEN" | "CREATED" | "EXISTING" | "REJECTED";
         /** @enum {string} */
         WikiLogAction: "LOCK" | "UNLOCK" | "GRANT" | "REVOKE" | "BAN" | "UNBAN" | "TASK_ENABLE" | "TASK_STOP" | "TASK_CREATE" | "TASK_UPDATE" | "BOT_CREATE" | "BOT_DISABLE" | "BOT_ENABLE" | "MERGE" | "DELETE" | "RESTORE";
@@ -33207,12 +32084,6 @@ export interface components {
             work_type: "GALGAME" | "LIGHT_NOVEL" | "MANGA";
             year: number | null;
         };
-        WorkCreditNameDto: {
-            /** @description Role code of the credit */
-            code: string;
-            /** @description Name as recorded, for a credit not linked to any entry */
-            name: string;
-        };
         WorkGroupDto: {
             /** @description 游戏按职责分组，书不分 */
             code: string | null;
@@ -33229,11 +32100,6 @@ export interface components {
             code: string;
             name: string;
             person_id: number;
-        };
-        WorkProducerRefDto: {
-            /** @description Producer id */
-            id: number;
-            name: string;
         };
         WorkRatingDto: {
             average: number | null;
@@ -35791,7 +34657,7 @@ export interface operations {
         parameters: {
             query: {
                 owner_id?: number;
-                reason?: "CHECK_IN_ADD" | "CHECK_IN_MILESTONE_ADD" | "CHECK_IN_MAKE_UP_SUBTRACT" | "DECORATION_PURCHASE_SUBTRACT" | "MAKE_UP_CARD_PURCHASE_SUBTRACT" | "DOWNLOAD_CARD_PURCHASE_SUBTRACT" | "SYSTEM_ADD" | "SYSTEM_SUBTRACT" | "RATE_ADD" | "REVIEW_ADD" | "CONTRIBUTION_ADD" | "READING_ADD" | "POST_ADD" | "ARTICLE_ADD" | "COMMENT_ADD" | "FIRST_TIME_ADD" | "TRANSLATION_ADD" | "EPUB_ADD" | "AI_QUOTA_PURCHASE_SUBTRACT" | "LOTTERY_ADD";
+                reason?: "CHECK_IN_ADD" | "CHECK_IN_MILESTONE_ADD" | "CHECK_IN_MAKE_UP_SUBTRACT" | "DECORATION_PURCHASE_SUBTRACT" | "MAKE_UP_CARD_PURCHASE_SUBTRACT" | "DOWNLOAD_CARD_PURCHASE_SUBTRACT" | "SYSTEM_ADD" | "SYSTEM_SUBTRACT" | "RATE_ADD" | "REVIEW_ADD" | "CONTRIBUTION_ADD" | "READING_ADD" | "POST_ADD" | "ARTICLE_ADD" | "COMMENT_ADD" | "FIRST_TIME_ADD" | "TRANSLATION_ADD" | "EPUB_ADD" | "AI_QUOTA_PURCHASE_SUBTRACT";
                 action?: "ADD" | "SUBTRACT";
                 from?: string;
                 to?: string;
@@ -36415,295 +35281,6 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["AdminSigningKeyDto"];
                 };
-            };
-        };
-    };
-    AdminLotteryController_getList: {
-        parameters: {
-            query: {
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["AdminLotteryListItemDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
-                };
-            };
-        };
-    };
-    AdminLotteryController_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpsertLotteryDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminLotteryDto"];
-                };
-            };
-        };
-    };
-    AdminLotteryController_getById: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminLotteryDto"];
-                };
-            };
-        };
-    };
-    AdminLotteryController_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpsertLotteryDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminLotteryDto"];
-                };
-            };
-        };
-    };
-    AdminLotteryController_remove: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AdminLotteryController_announce: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminLotteryDto"];
-                };
-            };
-        };
-    };
-    AdminLotteryController_checks: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminLotteryCheckDto"][];
-                };
-            };
-        };
-    };
-    AdminLotteryController_getCodes: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminLotteryPrizeCodesDto"][];
-                };
-            };
-        };
-    };
-    AdminLotteryController_getEntries: {
-        parameters: {
-            query: {
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["AdminLotteryEntryDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
-                };
-            };
-        };
-    };
-    AdminLotteryController_publish: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminLotteryDto"];
-                };
-            };
-        };
-    };
-    AdminLotteryController_getWinners: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminLotteryWinnerDto"][];
-                };
-            };
-        };
-    };
-    AdminLotteryController_deliver: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-                winnerId: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AdminLotteryController_revoke: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-                winnerId: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RevokeLotteryWinnerDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };
@@ -39414,48 +37991,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AdminPromoBannerDto"];
-                };
-            };
-        };
-    };
-    AdminDlsiteController_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DlsitePolicyDto"];
-                };
-            };
-        };
-    };
-    AdminDlsiteController_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateDlsitePolicyDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DlsitePolicyDto"];
                 };
             };
         };
@@ -44843,232 +43378,6 @@ export interface operations {
             };
         };
     };
-    AdminRunController_getList: {
-        parameters: {
-            query: {
-                kind?: components["schemas"]["WikiAgentKind"];
-                state?: components["schemas"]["WikiAgentState"];
-                entry_id?: number;
-                task_id?: number;
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["RunListItemDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
-                };
-            };
-        };
-    };
-    AdminRunController_getProblems: {
-        parameters: {
-            query?: {
-                days?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RunProblemsDto"];
-                };
-            };
-        };
-    };
-    AdminRunController_getById: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RunDetailDto"];
-                };
-            };
-        };
-    };
-    AdminRunController_getEvents: {
-        parameters: {
-            query?: {
-                /** @description Events after this position */
-                after?: number;
-                limit?: number;
-            };
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RunEventsDto"];
-                };
-            };
-        };
-    };
-    AdminRunController_getEvent: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-                position: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RunEventDto"];
-                };
-            };
-        };
-    };
-    AdminRunController_halt: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AdminRunController_sendMessage: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SendRunMessageDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RunMessageDto"];
-                };
-            };
-        };
-    };
-    AdminRunController_revert: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RevertOutcomeDto"];
-                };
-            };
-        };
-    };
-    AdminRunController_getSources: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RunSourceItemDto"][];
-                };
-            };
-        };
-    };
-    AdminRunController_getSource: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-                source_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RunSourceDto"];
-                };
-            };
-        };
-    };
     AdminSessionController_getList: {
         parameters: {
             query: {
@@ -46271,10 +44580,7 @@ export interface operations {
     };
     CharacterController_getById: {
         parameters: {
-            query?: {
-                /** @description Highest spoiler level the reader chose to see; none when left out */
-                spoiler?: components["schemas"]["StatementSpoiler"];
-            };
+            query?: never;
             header?: never;
             path: {
                 id: number;
@@ -46344,8 +44650,6 @@ export interface operations {
             query: {
                 sort?: "recent" | "views" | "publication";
                 role?: components["schemas"]["CharacterRole"];
-                /** @description Highest spoiler level the reader chose to see; none when left out */
-                spoiler?: components["schemas"]["StatementSpoiler"];
                 page: number;
                 page_size: number;
             };
@@ -46402,8 +44706,6 @@ export interface operations {
             query: {
                 sort?: "recent" | "views" | "publication";
                 role?: components["schemas"]["CharacterRole"];
-                /** @description Highest spoiler level the reader chose to see; none when left out */
-                spoiler?: components["schemas"]["StatementSpoiler"];
                 page: number;
                 page_size: number;
             };
@@ -46433,8 +44735,6 @@ export interface operations {
             query: {
                 sort?: "recent" | "views" | "publication";
                 role?: components["schemas"]["CharacterRole"];
-                /** @description Highest spoiler level the reader chose to see; none when left out */
-                spoiler?: components["schemas"]["StatementSpoiler"];
                 page: number;
                 page_size: number;
             };
@@ -48246,8 +46546,6 @@ export interface operations {
         parameters: {
             query?: {
                 role?: components["schemas"]["CharacterRole"];
-                /** @description Highest spoiler level the reader chose to see; none when left out */
-                spoiler?: components["schemas"]["StatementSpoiler"];
             };
             header?: never;
             path: {
@@ -48418,27 +46716,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["GameDisplayDto"];
-                };
-            };
-        };
-    };
-    GalgameDlsiteController_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["GalgameDlsiteDto"];
                 };
             };
         };
@@ -50700,8 +48977,6 @@ export interface operations {
         parameters: {
             query?: {
                 role?: components["schemas"]["CharacterRole"];
-                /** @description Highest spoiler level the reader chose to see; none when left out */
-                spoiler?: components["schemas"]["StatementSpoiler"];
             };
             header?: never;
             path: {
@@ -51370,122 +49645,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LightNovelVolumeRelationDto"][];
-                };
-            };
-        };
-    };
-    LotteryController_getList: {
-        parameters: {
-            query: {
-                q?: string;
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["LotteryDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
-                };
-            };
-        };
-    };
-    LotteryController_getById: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LotteryDto"];
-                };
-            };
-        };
-    };
-    LotteryController_join: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LotteryDto"];
-                };
-            };
-        };
-    };
-    LotteryController_getParticipants: {
-        parameters: {
-            query: {
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["LotteryParticipantDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
-                };
-            };
-        };
-    };
-    LotteryController_getWinners: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LotteryWinnerGroupDto"][];
                 };
             };
         };
@@ -52932,8 +51091,6 @@ export interface operations {
         parameters: {
             query?: {
                 role?: components["schemas"]["CharacterRole"];
-                /** @description Highest spoiler level the reader chose to see; none when left out */
-                spoiler?: components["schemas"]["StatementSpoiler"];
             };
             header?: never;
             path: {
@@ -54830,8 +52987,6 @@ export interface operations {
         parameters: {
             query?: {
                 role?: components["schemas"]["CharacterRole"];
-                /** @description Highest spoiler level the reader chose to see; none when left out */
-                spoiler?: components["schemas"]["StatementSpoiler"];
             };
             header?: never;
             path: {
@@ -54962,8 +53117,6 @@ export interface operations {
         parameters: {
             query?: {
                 role?: components["schemas"]["CharacterRole"];
-                /** @description Highest spoiler level the reader chose to see; none when left out */
-                spoiler?: components["schemas"]["StatementSpoiler"];
             };
             header?: never;
             path: {
@@ -55077,8 +53230,6 @@ export interface operations {
         parameters: {
             query?: {
                 role?: components["schemas"]["CharacterRole"];
-                /** @description Highest spoiler level the reader chose to see; none when left out */
-                spoiler?: components["schemas"]["StatementSpoiler"];
             };
             header?: never;
             path: {
@@ -56564,27 +54715,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PostLikeStateDto"];
-                };
-            };
-        };
-    };
-    LotteryController_byPost: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LotteryDto"] | null;
                 };
             };
         };
@@ -60752,75 +58882,6 @@ export interface operations {
             };
         };
     };
-    UserLotteryController_getList: {
-        parameters: {
-            query: {
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["MyLotteryPrizeDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
-                };
-            };
-        };
-    };
-    UserLotteryController_submitAccount: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SubmitLotteryAccountDto"];
-            };
-        };
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    UserLotteryController_revealCode: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LotteryCodeDto"];
-                };
-            };
-        };
-    };
     UserMediaController_getMine: {
         parameters: {
             query: {
@@ -61272,7 +59333,7 @@ export interface operations {
                 structural?: boolean;
                 bot?: boolean;
                 section?: components["schemas"]["WikiSection"];
-                entry_type?: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
+                entry_type?: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE";
                 entry_id?: number;
                 /** @description Edits on this entry or on its releases, appearances, volumes and the books of those volumes */
                 within?: number;
@@ -61803,7 +59864,7 @@ export interface operations {
                 structural?: boolean;
                 bot?: boolean;
                 section?: components["schemas"]["WikiSection"];
-                entry_type?: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
+                entry_type?: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE";
                 entry_id?: number;
                 /** @description Edits on this entry or on its releases, appearances, volumes and the books of those volumes */
                 within?: number;
@@ -62000,7 +60061,7 @@ export interface operations {
                 q?: string;
                 /** @description Entries to list by id instead of searching, in the given order */
                 ids?: number[];
-                types: ("GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM")[];
+                types: ("GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE")[];
             };
             header?: never;
             path?: never;
@@ -62472,7 +60533,7 @@ export interface operations {
                 kind?: "SUGGESTED_EDIT" | "NEW_BOOK_PLACEMENT" | "NEW_GAME_PLACEMENT" | "POSSIBLE_DUPLICATE" | "CONSTRAINT_VIOLATION" | "SOURCE_MISMATCH" | "CLUE" | "DOWNSTREAM_DIFF" | "APPEARANCE_LABEL_CONFLICT" | "CHARACTER_GROUP_CANDIDATE" | "CREDIT_LINK_CANDIDATE" | "IDENTIFIER_CONFLICT" | "IMPORTED_NEEDS_SOURCE";
                 status?: "OPEN" | "DONE" | "REJECTED";
                 section?: components["schemas"]["WikiSection"];
-                entry_type?: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
+                entry_type?: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE";
                 entry_id?: number;
                 /** @description An entry together with its products, appearances, volumes and books */
                 within?: number;

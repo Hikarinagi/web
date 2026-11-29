@@ -22,7 +22,8 @@ export interface Appearance {
   protagonist: boolean
   capturable: boolean
   image: Schemas['RatedMediaAssetDto'] | null
-  shown_intro: Schemas['ShownTextDto'] | null
+  intro: string | null
+  trans_intro: string | null
   profile: Profile
   voices: Schemas['CharacterVoiceDto'][]
 }
@@ -45,7 +46,7 @@ export const KIND_LABELS: Record<AppearanceKind, string> = {
   manga: '漫画',
 }
 
-export const APPEARANCE_PATHS: Record<AppearanceKind, string> = {
+const KIND_PATHS: Record<AppearanceKind, string> = {
   galgame: 'galgames',
   'light-novel': 'light-novels',
   manga: 'mangas',
@@ -60,16 +61,16 @@ export function appearancesOf(data: Lists): Appearance[] {
     key: `${kind}:${id}`,
     kind,
     id,
-    path: `/${APPEARANCE_PATHS[kind]}/${id}`,
+    path: `/${KIND_PATHS[kind]}/${id}`,
     label: item.label,
     group: item.group,
     cast_role: item.cast_role,
     protagonist: item.protagonist,
     capturable: item.capturable,
     image: item.image,
-    shown_intro: item.shown_intro,
+    intro: item.intro,
+    trans_intro: item.trans_intro,
     profile: item.profile,
-    voices: item.voices,
   })
   const list: Appearance[] = [
     ...(data.galgames?.items ?? []).map(item => ({
@@ -77,18 +78,21 @@ export function appearancesOf(data: Lists): Appearance[] {
       title: item.galgame.trans_title || item.galgame.origin_title,
       cover: topVotedMedia(item.galgame.covers),
       date: item.galgame.release_date,
+      voices: item.voices,
     })),
     ...(data.light_novels?.items ?? []).map(item => ({
       ...facts(item, 'light-novel', item.light_novel.id),
       title: item.light_novel.name_cn || item.light_novel.name,
       cover: topVotedMedia(item.light_novel.covers),
       date: item.light_novel.publication_date,
+      voices: [],
     })),
     ...(data.mangas?.items ?? []).map(item => ({
       ...facts(item, 'manga', item.manga.id),
       title: item.manga.name_cn || item.manga.name,
       cover: topVotedMedia(item.manga.covers),
       date: item.manga.publication_date,
+      voices: [],
     })),
   ]
   return list.sort((a, b) => (a.date ?? '').localeCompare(b.date ?? ''))
@@ -99,11 +103,6 @@ export function readWork(query: Record<string, unknown>) {
   return typeof value === 'string' && /^(galgame|light-novel|manga):[1-9]\d*$/.test(value)
     ? value
     : null
-}
-
-export function readSpoiler(query: Record<string, unknown>): 'MINOR' | 'MAJOR' | null {
-  const value = Array.isArray(query.spoiler) ? query.spoiler[0] : query.spoiler
-  return value === 'MINOR' || value === 'MAJOR' ? value : null
 }
 
 export const pickAppearance = (list: Appearance[], key: string | null) =>
@@ -117,6 +116,20 @@ export const characterPath = (id: number, work?: { kind: AppearanceKind; id: num
 
 export const yearOf = (date: string | null) => (date ? date.slice(0, 4) : '年份不详')
 
+const KANA = /^[\p{Script=Hiragana}\p{Script=Katakana}ー・\s]+$/u
+const compact = (text: string) => text.replace(/\s/g, '')
+const words = (text: string) => text.trim().split(/\s+/).length
+
+export function namesOf(character: Pick<CharacterDetail, 'name' | 'reading' | 'aliases'>) {
+  const aliases = character.aliases.filter(alias => compact(alias) !== compact(character.name))
+  const kana = aliases.filter(
+    alias =>
+      KANA.test(alias) && !KANA.test(character.name) && words(alias) === words(character.name),
+  )
+  const reading = character.reading ?? (kana.length === 1 ? (kana[0] ?? null) : null)
+  return { reading, aliases: aliases.filter(alias => alias !== reading) }
+}
+
 export function viewOf(character: CharacterDetail, list: Appearance[], work: Appearance | null) {
   const base: Profile = {
     ...character.profile,
@@ -124,32 +137,36 @@ export function viewOf(character: CharacterDetail, list: Appearance[], work: App
     gender_label: character.gender_label,
     blood_type: character.blood_type,
   }
-  const sourceOf = (key: keyof Profile) => (work?.profile[key] ? work.profile : base)
-  const profile = {
-    ...(Object.fromEntries(
-      Object.keys(base).map(key => [key, sourceOf(key as keyof Profile)[key as keyof Profile]]),
-    ) as Profile),
-    shown: {
-      birthday: sourceOf('birthday').shown.birthday,
-      height: sourceOf('height').shown.height,
-      weight: sourceOf('weight').shown.weight,
-      measurements: sourceOf('measurements').shown.measurements,
-    },
-  }
+  const profile = Object.fromEntries(
+    Object.entries(base).map(([key, value]) => [key, work?.profile[key as keyof Profile] || value]),
+  ) as Profile
   const time = (item: Appearance) => (item.date ? Date.parse(item.date) : 0)
   const from = work ? time(work) : 0
   const distance = (item: Appearance) =>
     time(item) <= from ? from - time(item) : (time(item) - from) * 2
-  const near = work?.shown_intro
-    ? null
-    : list.filter(item => item.shown_intro).sort((a, b) => distance(a) - distance(b))[0]
-  const source = work?.shown_intro ? work : (near ?? character)
+  const told = (item: Appearance) => item.trans_intro || item.intro
+  const near =
+    work && told(work) ? null : list.filter(told).sort((a, b) => distance(a) - distance(b))[0]
+  const source = work && told(work) ? work : (near ?? character)
   return {
     image: work?.image ?? character.image,
     profile,
-    intro: source.shown_intro,
+    intro: source.trans_intro || source.intro,
+    original: !source.trans_intro,
     introFrom: near ?? null,
   }
+}
+
+export function profileRows(profile: Profile) {
+  return [
+    { label: '性别', value: profile.gender_label },
+    { label: '生日', value: profile.birthday?.replace(/^(\d+)月(\d+)日$/, '$1 月 $2 日') },
+    { label: '年龄', value: profile.age },
+    { label: '身高', value: profile.height?.replace(/(\d+)cm$/, '$1 cm') },
+    { label: '体重', value: profile.weight?.replace(/(\d+)kg$/, '$1 kg') },
+    { label: '三围', value: profile.measurements?.replace(/\//g, ' ') },
+    { label: '血型', value: profile.blood_type },
+  ].flatMap(row => (row.value ? [{ label: row.label, value: row.value }] : []))
 }
 
 export function voiceSummary(list: Appearance[]) {

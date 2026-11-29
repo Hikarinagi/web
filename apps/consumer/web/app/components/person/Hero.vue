@@ -19,11 +19,13 @@
     person: PeoplePageData['person']
     roles: { code: string; label: string; count: number }[]
     known: KnownItem[]
+    voiced: boolean
   }>()
   defineEmits<{ role: [code: string] }>()
 
-  const { t } = useLocaleText()
-  const intro = computed(() => props.person.shown_intro)
+  const intro = computed(() => props.person.trans_intro || props.person.intro)
+  const original = computed(() => !props.person.trans_intro && Boolean(props.person.intro))
+  const avatar = computed(() => (props.voiced ? null : props.person.image))
 </script>
 
 <template>
@@ -35,9 +37,9 @@
       <Stack gap="lg" class="min-w-0">
         <Inline gap="lg" align="center" :wrap="false">
           <HikariImage
-            v-if="person.image"
-            :src="person.image"
-            :alt="t('entity.person.avatar', { name: person.name })"
+            v-if="avatar"
+            :src="avatar"
+            :alt="`${person.name}的头像`"
             :ratio="1"
             preset="thumbnail"
             image-class="object-cover"
@@ -48,7 +50,7 @@
               {{ person.name }}
             </Heading>
             <Inline v-if="person.gender" gap="xs" align="baseline" :wrap="false">
-              <Text as="span" size="sm" tone="muted">{{ t('entity.person.gender') }}</Text>
+              <Text as="span" size="sm" tone="muted">性别</Text>
               <Text as="span" size="sm">{{ person.gender }}</Text>
             </Inline>
           </Stack>
@@ -72,17 +74,17 @@
         <LineClamp
           v-if="intro"
           :lines="3"
-          :expand-label="t('common.expand')"
-          :collapse-label="t('common.collapse')"
+          expand-label="展开"
+          collapse-label="收起"
           class="max-w-2xl"
         >
           <Text
             size="sm"
             tone="muted"
             class="leading-relaxed whitespace-pre-line"
-            :lang="intro.language ?? 'ja'"
+            :lang="original ? 'ja' : undefined"
           >
-            {{ intro.text }}
+            {{ intro }}
           </Text>
         </LineClamp>
 
@@ -90,7 +92,6 @@
           <HnButton
             v-for="site in person.websites"
             :key="site.url"
-            v-tooltip="websiteLabel(site.code)"
             as="a"
             :href="site.url"
             target="_blank"
@@ -100,9 +101,9 @@
             size="sm"
           >
             <template #icon><ExternalLink /></template>
-            {{ site.name }}
+            {{ websiteLabel(site.code) }}
           </HnButton>
-          <ShareButton :to="`/people/${person.id}`" :tooltip="t('common.share')" size="sm" />
+          <ShareButton :to="`/people/${person.id}`" tooltip="分享" size="sm" />
         </Inline>
       </Stack>
 

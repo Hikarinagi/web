@@ -1,16 +1,9 @@
 <script setup lang="ts">
-  import {
-    DescriptionDetails,
-    DescriptionList,
-    DescriptionTerm,
-    Link,
-    Stack,
-    Text,
-  } from '@hina-ui/vue'
+  import { DescriptionDetails, DescriptionList, DescriptionTerm, Link, Stack } from '@hina-ui/vue'
   import { NuxtLink } from '#components'
   import type { ProducerPageData } from '~~/server/api/pages/producers/[id].get'
   import { producerRelationLabel } from '~/features/entity/labels'
-  import { dateText } from '~/features/entry/date'
+  import { establishedText } from '~/features/org/works'
 
   defineOptions({ name: 'OrgFacts' })
   const props = defineProps<{
@@ -19,7 +12,6 @@
     years: string | null
   }>()
 
-  const { t } = useLocaleText()
   const groups = computed(() => {
     const map = new Map<string, { id: number; name: string }[]>()
     for (const item of props.relations ?? []) {
@@ -29,9 +21,8 @@
     return [...map].map(([label, items]) => ({ label, items }))
   })
   const established = computed(() =>
-    dateText(props.producer.established, props.producer.established_precision),
+    establishedText(props.producer.established, props.producer.established_precision),
   )
-  const ended = computed(() => dateText(props.producer.ended, props.producer.ended_precision))
   const host = computed(() =>
     props.producer.website?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''),
   )
@@ -60,42 +51,20 @@
         </Stack>
       </DescriptionDetails>
     </template>
-    <template v-if="producer.members.length">
-      <DescriptionTerm>{{ t('entity.org.members') }}</DescriptionTerm>
-      <DescriptionDetails>
-        <Stack gap="none">
-          <Link
-            v-for="member in producer.members"
-            :key="member.id"
-            :as="NuxtLink"
-            :to="`/people/${member.id}`"
-            tone="neutral"
-            class="self-start"
-            lang="ja"
-          >
-            {{ member.name }}
-          </Link>
-        </Stack>
-      </DescriptionDetails>
-    </template>
     <template v-if="established">
-      <DescriptionTerm>{{ t('entity.org.established') }}</DescriptionTerm>
+      <DescriptionTerm>成立日期</DescriptionTerm>
       <DescriptionDetails class="tabular-nums">{{ established }}</DescriptionDetails>
     </template>
-    <template v-if="ended">
-      <DescriptionTerm>{{ t('entity.org.ended') }}</DescriptionTerm>
-      <DescriptionDetails class="tabular-nums">{{ ended }}</DescriptionDetails>
-    </template>
     <template v-if="producer.location">
-      <DescriptionTerm>{{ t('entity.org.location') }}</DescriptionTerm>
+      <DescriptionTerm>所在地</DescriptionTerm>
       <DescriptionDetails>{{ producer.location }}</DescriptionDetails>
     </template>
     <template v-if="years">
-      <DescriptionTerm>{{ t('entity.org.years') }}</DescriptionTerm>
+      <DescriptionTerm>作品年份</DescriptionTerm>
       <DescriptionDetails class="tabular-nums">{{ years }}</DescriptionDetails>
     </template>
     <template v-if="producer.website">
-      <DescriptionTerm>{{ t('entity.org.website') }}</DescriptionTerm>
+      <DescriptionTerm>官网</DescriptionTerm>
       <DescriptionDetails>
         <Link
           as="a"
@@ -110,14 +79,8 @@
       </DescriptionDetails>
     </template>
     <template v-if="producer.aliases.length">
-      <DescriptionTerm>{{ t('entity.org.aliases') }}</DescriptionTerm>
-      <DescriptionDetails>
-        <Stack gap="none">
-          <Text v-for="alias in producer.aliases" :key="alias" as="span" size="sm" lang="ja">
-            {{ alias }}
-          </Text>
-        </Stack>
-      </DescriptionDetails>
+      <DescriptionTerm>别名</DescriptionTerm>
+      <DescriptionDetails lang="ja">{{ producer.aliases.join('、') }}</DescriptionDetails>
     </template>
   </DescriptionList>
 </template>

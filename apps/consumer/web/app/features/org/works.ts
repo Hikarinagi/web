@@ -14,7 +14,6 @@ export interface OrgWork {
   original: string
   cover: Cover | null
   date: string | null
-  precision: string | null
   roles: string[]
   rating: { average: number | null; count: number }
   volumes: number | null
@@ -46,7 +45,6 @@ export function orgWork(
       original: item.galgame.origin_title,
       cover: topVotedMedia(item.galgame.covers),
       date: dayOf(item.galgame.release_date),
-      precision: item.galgame.release_date_precision,
       roles: item.codes,
       rating: item.rating,
       volumes: null,
@@ -62,7 +60,6 @@ export function orgWork(
       original: item.light_novel.name,
       cover: topVotedMedia(item.light_novel.covers),
       date: dayOf(item.light_novel.publication_date),
-      precision: item.light_novel.publication_date_precision,
       roles: item.codes,
       rating: item.rating,
       volumes,
@@ -78,7 +75,6 @@ export function orgWork(
       original: item.manga.name,
       cover: topVotedMedia(item.manga.covers),
       date: dayOf(item.manga.publication_date),
-      precision: item.manga.publication_date_precision,
       roles: item.codes,
       rating: item.rating,
       volumes,
@@ -151,6 +147,14 @@ export function workMonth(date: string | null) {
   return year === now.slice(0, 4)
     ? `${Number(month)} 月 ${Number(day)} 日发售`
     : `${year} 年 ${Number(month)} 月发售`
+}
+
+export function establishedText(value: string | null, precision: string | null) {
+  if (!value) return null
+  const [year, month, day] = value.slice(0, 10).split('-')
+  if (precision === 'YEAR' || !month) return `${year} 年`
+  if (precision === 'MONTH' || !day) return `${year} 年 ${Number(month)} 月`
+  return `${year} 年 ${Number(month)} 月 ${Number(day)} 日`
 }
 
 export const peopleNames = (work: OrgWork, code: string) =>

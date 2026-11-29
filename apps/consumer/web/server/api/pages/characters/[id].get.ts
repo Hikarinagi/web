@@ -3,7 +3,6 @@ import {
   appearancesOf,
   galgameCast,
   pickAppearance,
-  readSpoiler,
   readWork,
   seriesCast,
 } from '~/features/character/appearances'
@@ -13,11 +12,10 @@ import { readId } from '../../../utils/page-query'
 
 async function handler(event: H3Event) {
   const id = readId(event)
-  const spoiler = readSpoiler(getQuery(event)) ?? undefined
-  const query = { page: 1, page_size: 100, sort: 'recent', spoiler } as const
+  const query = { page: 1, page_size: 100, sort: 'recent' } as const
 
   const [character, galgames, light_novels, mangas, contributors] = await Promise.all([
-    fetchBackendData(event, '/api/v3/characters/{id}', { path: { id }, query: { spoiler } }),
+    fetchBackendData(event, '/api/v3/characters/{id}', { path: { id } }),
     fetchBackendData(event, '/api/v3/characters/{id}/galgames', { path: { id }, query }).catch(
       () => null,
     ),
@@ -37,20 +35,11 @@ async function handler(event: H3Event) {
   const path = { id: work?.id ?? 0 }
   const cast = await (
     work?.kind === 'galgame'
-      ? fetchBackendData(event, '/api/v3/galgames/{id}/characters', {
-          path,
-          query: { spoiler },
-        }).then(galgameCast)
+      ? fetchBackendData(event, '/api/v3/galgames/{id}/characters', { path }).then(galgameCast)
       : work?.kind === 'light-novel'
-        ? fetchBackendData(event, '/api/v3/light-novels/{id}/characters', {
-            path,
-            query: { spoiler },
-          }).then(seriesCast)
+        ? fetchBackendData(event, '/api/v3/light-novels/{id}/characters', { path }).then(seriesCast)
         : work?.kind === 'manga'
-          ? fetchBackendData(event, '/api/v3/mangas/{id}/characters', {
-              path,
-              query: { spoiler },
-            }).then(seriesCast)
+          ? fetchBackendData(event, '/api/v3/mangas/{id}/characters', { path }).then(seriesCast)
           : Promise.resolve([])
   ).catch(() => [])
 
@@ -62,7 +51,6 @@ async function handler(event: H3Event) {
     contributors,
     cast,
     selected: work?.key ?? null,
-    spoiler: spoiler ?? ('NONE' as const),
   }
 }
 

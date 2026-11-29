@@ -12,7 +12,6 @@
   } = defineProps<{ current: string; intro?: string; dismissableMask?: boolean }>()
   const visible = defineModel<boolean>('visible', { required: true })
 
-  const { t } = useLocaleText()
   const { form, values, submitting, confirmed, submit, reset } = useChangeUsernameForm(() => {
     visible.value = false
   })
@@ -25,7 +24,7 @@
 <template>
   <Dialog
     v-model:open="visible"
-    :title="t('setting.username.title')"
+    title="修改用户名"
     size="md"
     :locked="!dismissableMask || submitting"
   >
@@ -39,31 +38,29 @@
       >
         <Text v-if="intro" size="sm" tone="muted">{{ intro }}</Text>
 
-        <Alert tone="warning">{{ t('setting.username.warning') }}</Alert>
+        <Alert tone="warning">用户名只能修改一次，且无法撤销。请谨慎决定。</Alert>
 
-        <FormField :label="t('setting.username.current')">
+        <FormField label="当前用户名">
           <Input :model-value="current" disabled />
         </FormField>
 
-        <FormField name="username" :label="t('setting.username.next')" required>
+        <FormField name="username" label="新用户名" required>
           <Input
             v-model="values.username"
             autocomplete="off"
-            :placeholder="t('setting.username.placeholder')"
+            placeholder="字母、数字、下划线，3-20 位"
           />
         </FormField>
 
-        <Checkbox v-model="confirmed">{{ t('setting.username.confirm') }}</Checkbox>
+        <Checkbox v-model="confirmed">我已知晓用户名只能修改一次，确认后无法再次更改</Checkbox>
       </Form>
     </template>
 
     <template #footer>
       <Button variant="ghost" tone="neutral" :disabled="submitting" @click="visible = false">
-        {{ t('common.cancel') }}
+        取消
       </Button>
-      <Button :loading="submitting" :disabled="!confirmed" @click="form?.submit()">
-        {{ t('setting.username.submit') }}
-      </Button>
+      <Button :loading="submitting" :disabled="!confirmed" @click="form?.submit()">确认修改</Button>
     </template>
   </Dialog>
 </template>

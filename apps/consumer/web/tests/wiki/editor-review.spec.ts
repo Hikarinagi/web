@@ -14,7 +14,7 @@ const statement = (fields: Partial<EntryStatement>): EntryStatement =>
     property: 'WEBSITE',
     status: 'ACTIVE',
     position: 0,
-    spoiler: 'NONE',
+    is_public: true,
     deprecation_reason: null,
     deprecation_note: null,
     citations: [],

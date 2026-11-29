@@ -8,6 +8,7 @@ const PANELS = [
   'preview',
   'undo',
   'relation',
+  'same',
   'parent',
   'child',
   'member',

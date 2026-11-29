@@ -3,11 +3,8 @@
   import { Ellipsis } from '@lucide/vue'
   import type { PropertyDefinition, ValueDraft } from '~/features/wiki/editor/draft'
   import type { ExtraKind, QualifierKind } from '~/features/wiki/editor/inputs'
-  import { SPOILER_LEVELS, spoilerLabel, type SpoilerLevel } from '~/features/wiki/spoiler'
 
   defineOptions({ name: 'WikiFieldMenu' })
-
-  const { t } = useLocaleText()
 
   const props = defineProps<{
     label: string
@@ -25,7 +22,7 @@
     qualify: [kind: QualifierKind]
     extra: [kind: ExtraKind]
     unknown: [on: boolean]
-    spoiler: [level: SpoilerLevel]
+    conceal: [on: boolean]
     move: [step: -1 | 1]
     relocate: []
     remove: []
@@ -78,15 +75,9 @@
       >
         {{ value.value_kind === 'UNKNOWN' ? '取消未知' : '记为未知' }}
       </DropdownMenuItem>
-      <template v-if="definition.spoilers">
-        <DropdownMenuItem
-          v-for="level in SPOILER_LEVELS.filter(item => item !== value.spoiler)"
-          :key="level"
-          @select="emit('spoiler', level)"
-        >
-          {{ t('wiki.spoiler.mark', { level: spoilerLabel(level) }) }}
-        </DropdownMenuItem>
-      </template>
+      <DropdownMenuItem v-if="!definition.public_only" @select="emit('conceal', value.is_public)">
+        {{ value.is_public ? '记为未公开' : '取消未公开' }}
+      </DropdownMenuItem>
       <template v-if="multiple && !fixed && (up || down)">
         <DropdownMenuSeparator />
         <DropdownMenuItem :disabled="!up" @select="emit('move', -1)">上移</DropdownMenuItem>

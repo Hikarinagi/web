@@ -17,7 +17,6 @@
 
   const route = useRoute()
   const navItems = useHeaderNav()
-  const { t } = useLocaleText()
 
   const navIconMap = {
     gamepad: GamepadDirectional,
@@ -42,7 +41,7 @@
     align="center"
     :wrap="false"
     class="hidden lg:flex"
-    :aria-label="t('layout.nav.desktop')"
+    aria-label="主导航"
   >
     <Inline
       gap="xs"
@@ -65,7 +64,7 @@
           <template #icon>
             <component :is="navIconMap[item.icon]" aria-hidden="true" />
           </template>
-          {{ t(item.label) }}
+          {{ item.label }}
         </NavLink>
       </LayoutHeaderNavBadge>
 

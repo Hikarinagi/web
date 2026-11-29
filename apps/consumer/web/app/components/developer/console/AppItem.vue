@@ -7,8 +7,7 @@
 
   const props = defineProps<{ app: DevelopersConsolePageData['apps'][number] }>()
 
-  const { d } = useLocaleText()
-  const createdAt = computed(() => d(new Date(props.app.created_at), 'numeric'))
+  const createdAt = computed(() => new Date(props.app.created_at).toLocaleDateString('zh-CN'))
 </script>
 
 <template>

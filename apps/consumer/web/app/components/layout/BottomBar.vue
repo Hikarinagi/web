@@ -19,7 +19,6 @@
   defineOptions({ name: 'LayoutBottomBar' })
 
   const route = useRoute()
-  const { t } = useLocaleText()
 
   const composeOpen = ref(false)
   const composeMenuStyle = {
@@ -79,7 +78,7 @@
         composeOpen && 'z-60',
       )
     "
-    :aria-label="t('layout.nav.mobile')"
+    aria-label="移动端主导航"
   >
     <Flex class="mx-auto h-(--app-bottombar-height) w-full max-w-md px-1">
       <Flex class="flex-1">
@@ -94,7 +93,7 @@
             <component :is="navIconMap[item.icon]" class="size-5.5" aria-hidden="true" />
           </LayoutHeaderNavBadge>
           <Text as="span" size="xs" class="leading-none font-medium text-inherit">
-            {{ t(item.label) }}
+            {{ item.label }}
           </Text>
         </NuxtLink>
       </Flex>
@@ -102,7 +101,7 @@
       <Center class="shrink-0 px-3">
         <IconButton
           login-required
-          :label="t('layout.publish.label')"
+          label="发布"
           :tooltip="false"
           variant="solid"
           tone="accent"
@@ -134,7 +133,7 @@
             <component :is="navIconMap[item.icon]" class="size-5.5" aria-hidden="true" />
           </LayoutHeaderNavBadge>
           <Text as="span" size="xs" class="leading-none font-medium text-inherit">
-            {{ t(item.label) }}
+            {{ item.label }}
           </Text>
         </NuxtLink>
       </Flex>
@@ -162,7 +161,7 @@
           @click="go('/articles/new')"
         >
           <Ripple />
-          {{ t('layout.publish.article') }}
+          写文章
           <Center class="size-9 rounded-full bg-subtle text-accent-text">
             <FileText :size="17" />
           </Center>
@@ -175,7 +174,7 @@
           @click="go('/posts/new')"
         >
           <Ripple />
-          {{ t('layout.publish.post') }}
+          图文
           <Center class="size-9 rounded-full bg-subtle text-accent-text">
             <ImageIcon :size="17" />
           </Center>

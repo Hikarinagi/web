@@ -13,17 +13,16 @@ import {
 } from '@lucide/vue'
 import HikariPoint from '~/components/ui/HikariPoint.vue'
 import { useDownloadEngine } from '~/features/download/useDownloadEngine'
-import type { MessageKey } from '~~/i18n/keys'
 
 export interface UserMenuItem {
   key?: string
-  label?: MessageKey
+  label?: string
   iconComponent?: Component
   command?: () => void
   danger?: boolean
   separator?: boolean
   balance?: number
-  modeLabel?: MessageKey
+  modeLabel?: string
   trailing?: string
 }
 
@@ -33,7 +32,6 @@ export function useUserMenu() {
   const checkin = useCheckin()
   const ledger = useHikariPointLedger()
   const theme = useThemeMode()
-  const { t } = useLocaleText()
 
   const user = computed(() => auth.user)
   const roleLabel = computed(() => getUserRoleLabel(user.value?.role))
@@ -43,9 +41,7 @@ export function useUserMenu() {
     const total = engine.active.value.reduce((sum, run) => sum + run.total, 0)
     if (!engine.active.value.length || !total) return undefined
     const written = engine.active.value.reduce((sum, run) => sum + run.written, 0)
-    return t('layout.userMenu.downloading', {
-      percent: Math.min(100, Math.round((written / total) * 100)),
-    })
+    return `正在保存 ${Math.min(100, Math.round((written / total) * 100))}%`
   })
 
   onMounted(() => {
@@ -57,77 +53,77 @@ export function useUserMenu() {
     return [
       {
         key: 'hikari-points',
-        label: 'layout.userMenu.points',
+        label: '光点',
         balance: checkin.status.value?.points ?? 0,
         iconComponent: HikariPoint,
         command: () => void ledger.open(),
       },
       {
         key: 'checkin',
-        label: checkedInToday.value ? 'layout.userMenu.checkinCalendar' : 'layout.userMenu.checkin',
+        label: checkedInToday.value ? '签到日历' : '签到',
         iconComponent: checkedInToday.value ? CalendarCheck : Calendar,
         command: () => void checkin.open(),
       },
       {
         key: 'profile',
-        label: 'layout.userMenu.space',
+        label: '个人空间',
         iconComponent: UserRound,
         command: () => void navigateTo(`/space/${id}`),
       },
       {
         key: 'account',
-        label: 'layout.userMenu.account',
+        label: '账号设置',
         iconComponent: Settings,
         command: () => void navigateTo('/setting'),
       },
       {
         key: 'decoration',
-        label: 'layout.userMenu.decoration',
+        label: '我的装扮',
         iconComponent: Shirt,
         command: () => void navigateTo('/me/decoration'),
       },
       {
         key: 'items',
-        label: 'layout.userMenu.items',
+        label: '我的道具',
         iconComponent: Package,
         command: () => void navigateTo('/me/items'),
       },
       {
         key: 'downloads',
-        label: 'layout.userMenu.downloads',
+        label: '下载中心',
         iconComponent: Download,
         trailing: downloading.value,
         command: () => void navigateTo('/me/downloads'),
       },
       {
         key: 'site',
-        label: 'layout.userMenu.preference',
+        label: '偏好设置',
         iconComponent: Palette,
         command: () => void navigateTo('/setting/preference'),
       },
       {
         key: 'theme',
-        label: 'layout.userMenu.theme',
+        label: '外观',
         modeLabel: theme.current.value.label,
         iconComponent: theme.current.value.icon,
         command: () => theme.cycle(),
       },
       {
         key: 'creator',
-        label: 'common.section.creator',
+        label: '创作者中心',
         iconComponent: LayoutDashboard,
         command: () => void navigateTo('/create', { open: { target: '_blank' } }),
       },
       {
         key: 'developers',
-        label: 'common.section.developers',
+        label: '开发者平台',
         iconComponent: Terminal,
         command: () => void navigateTo('/developers'),
       },
       { separator: true },
       {
         key: 'logout',
-        label: 'layout.userMenu.logout',
+        label: '退出登录',
         iconComponent: LogOut,
         danger: true,
         command: openLogout,

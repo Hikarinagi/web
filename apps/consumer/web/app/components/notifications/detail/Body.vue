@@ -17,7 +17,6 @@
   }>()
   const emit = defineEmits<{ navigate: [] }>()
 
-  const { t } = useLocaleText()
   const hasBody = computed(() => {
     const content = (props.detail?.content_json as { content?: unknown[] } | null)?.content
     return Array.isArray(content) && content.length > 0
@@ -49,7 +48,7 @@
       size="sm"
       @click="emit('navigate')"
     >
-      {{ t('common.goTo') }}
+      前往
       <template #trailing><ArrowRight aria-hidden="true" /></template>
     </Button>
     <Button
@@ -61,7 +60,7 @@
       size="sm"
       @click="emit('navigate')"
     >
-      {{ t('inbox.viewProfile') }}
+      查看主页
     </Button>
   </Stack>
 </template>

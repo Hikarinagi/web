@@ -32,7 +32,6 @@
 
   const route = useRoute()
   const router = useRouter()
-  const { t } = useLocaleText()
   const { y } = useWindowScroll()
   const { actions, topHandlers, activeTop, elevated } = useFloatingToolbar()
 
@@ -48,7 +47,7 @@
   const defaultItems = computed<ToolbarItem[]>(() => [
     {
       id: 'scroll-top',
-      label: activeTop.value?.label ?? t('layout.toolbar.top'),
+      label: activeTop.value?.label ?? '回到顶部',
       icon: activeTop.value?.icon ?? ChevronUp,
       order: 0,
       visible: showTop.value,
@@ -56,7 +55,7 @@
     },
     {
       id: 'back',
-      label: t('common.back'),
+      label: '返回',
       icon: ArrowLeft,
       order: 10,
       visible: showBack.value,
@@ -141,7 +140,7 @@
       :initial="{ opacity: 1 }"
       :animate="{ opacity: 1 }"
       :transition="TRANSITION"
-      :aria-label="t('layout.toolbar.label')"
+      aria-label="页面工具栏"
     >
       <LayoutGroup id="floating-toolbar">
         <AnimatePresence :initial="false" mode="popLayout">

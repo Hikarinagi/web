@@ -3,6 +3,7 @@
   import { NuxtLink } from '#components'
   import type { CharacterPageData } from '~~/server/api/pages/characters/[id].get'
   import {
+    namesOf,
     voiceSummary,
     yearOf,
     type Appearance,
@@ -22,6 +23,7 @@
   }>()
   const selected = defineModel<string>({ required: true })
 
+  const names = computed(() => namesOf(props.character))
   const voices = computed(() => voiceSummary(props.appearances))
   const single = computed(() => props.appearances.length === 1)
   const options = computed(() =>
@@ -87,14 +89,14 @@
           </Inline>
 
           <Stack gap="xs">
-            <Text v-if="character.reading" size="sm" tone="muted" lang="ja" class="tracking-wider">
-              {{ character.reading }}
+            <Text v-if="names.reading" size="sm" tone="muted" lang="ja" class="tracking-wider">
+              {{ names.reading }}
             </Text>
             <Heading :level="1" lang="ja" class="text-4xl leading-tight font-semibold lg:text-5xl">
               {{ character.name }}
             </Heading>
-            <Text v-if="character.aliases.length" size="sm" tone="muted" lang="ja">
-              {{ formatList(character.aliases) }}
+            <Text v-if="names.aliases.length" size="sm" tone="muted" lang="ja">
+              {{ names.aliases.join('、') }}
             </Text>
           </Stack>
 
@@ -130,9 +132,12 @@
             <Text v-if="view.introFrom" size="xs" tone="muted">
               出自《{{ view.introFrom.title }}》
             </Text>
-            <LineClamp :key="view.intro.text" :lines="6" expand-label="展开" collapse-label="收起">
-              <Text class="leading-relaxed whitespace-pre-line" :lang="view.intro.language ?? 'ja'">
-                {{ view.intro.text }}
+            <LineClamp :key="view.intro" :lines="6" expand-label="展开" collapse-label="收起">
+              <Text
+                class="leading-relaxed whitespace-pre-line"
+                :lang="view.original ? 'ja' : undefined"
+              >
+                {{ view.intro }}
               </Text>
             </LineClamp>
           </Stack>

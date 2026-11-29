@@ -38,7 +38,9 @@
   const nameOf = (group: ReviewGroup) => {
     const loaded = editor.entries.value.get(group.id)?.label
     if (loaded) return loaded
-    const named = group.rows.find(row => ['TITLE', 'NAME'].includes(row.property) && row.value.text)
+    const named = group.rows.find(
+      row => ['TITLE', 'LABEL', 'NAME'].includes(row.property) && row.value.text,
+    )
     return named?.value.text ?? '未命名'
   }
   const titleOf = (group: ReviewGroup) => {

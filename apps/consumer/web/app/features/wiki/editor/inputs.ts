@@ -1,6 +1,6 @@
 import type { ValueDraft } from './draft'
 
-type Precision = NonNullable<ValueDraft['date_precision']>
+type Precision = 'YEAR' | 'MONTH' | 'DAY'
 
 export type QualifierKind = 'period' | 'version' | 'part' | 'language'
 export type ExtraKind = 'reading' | 'song' | 'archive'
@@ -48,21 +48,12 @@ export function dateInput(date: string | null, precision: Precision | null): str
   const [year, month, day] = date.split('-')
   if (precision === 'YEAR') return year ?? ''
   if (precision === 'MONTH') return `${year}-${month}`
-  if (precision === 'MONTH_DAY') return `${month}-${day}`
   return `${year}-${month}-${day}`
 }
 
 export function parseDate(text: string): { date: string | null; precision: Precision | null } {
   const raw = text.trim()
   if (!raw) return { date: null, precision: null }
-  const yearless = /^(\d{1,2})[-/.月](\d{1,2})日?$/.exec(raw)
-  if (yearless) {
-    const [month, day] = [Number(yearless[1]), Number(yearless[2])]
-    const value = new Date(Date.UTC(2000, month - 1, day))
-    if (value.getUTCMonth() !== month - 1 || value.getUTCDate() !== day)
-      return { date: raw, precision: null }
-    return { date: `0004-${pad(month)}-${pad(day)}`, precision: 'MONTH_DAY' }
-  }
   const match = /^(\d{4})(?:[-/.年](\d{1,2})月?(?:[-/.](\d{1,2})日?|(\d{1,2})日)?)?$/.exec(raw)
   if (!match) return { date: raw, precision: null }
   const year = Number(match[1])

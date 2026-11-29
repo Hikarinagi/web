@@ -7,7 +7,6 @@
 
   const { visible, item, close } = useNotificationDrawer()
   const narrow = useNarrow()
-  const { t } = useLocaleText()
 
   const detail = ref<SystemMessageDetail | null>(null)
   const loading = ref(false)
@@ -34,19 +33,14 @@
 </script>
 
 <template>
-  <Sheet
-    v-if="narrow"
-    v-model:open="visible"
-    :title="t('inbox.detailTitle')"
-    class="h-notification-sheet"
-  >
+  <Sheet v-if="narrow" v-model:open="visible" title="通知详情" class="h-[82dvh]">
     <template v-if="item" #title><NotificationsDetailTitle :item="item" /></template>
     <template #content>
       <NotificationsDetailBody :item="item" :detail="detail" :loading="loading" @navigate="close" />
     </template>
   </Sheet>
 
-  <Drawer v-else v-model:open="visible" side="end" size="lg" :title="t('inbox.detailTitle')">
+  <Drawer v-else v-model:open="visible" side="end" size="lg" title="通知详情">
     <template v-if="item" #title><NotificationsDetailTitle :item="item" /></template>
     <template #content>
       <NotificationsDetailBody :item="item" :detail="detail" :loading="loading" @navigate="close" />

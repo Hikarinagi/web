@@ -17,7 +17,7 @@ const statement = (fields: Partial<EntryStatement>): EntryStatement =>
     property: 'ALIAS',
     status: 'ACTIVE',
     position: 0,
-    spoiler: 'NONE',
+    is_public: true,
     deprecation_reason: null,
     deprecation_note: null,
     citations: [],
@@ -138,7 +138,7 @@ describe('operationsOf', () => {
     expect(operationsOf(draft, index)).toEqual([])
   })
 
-  it('sends a spoiler level only when a value is added above none or its level changed', () => {
+  it('sends whether a value is public only when it is added as not public or that changed', () => {
     const name = statement({ id: 31, property: 'NAME', text: 'アルトリア' })
     const names = new Map([[31, { entry: 7, statement: name }]])
     const draft = emptyDraft()
@@ -148,14 +148,14 @@ describe('operationsOf', () => {
         id: -2,
         entry: 7,
         property: 'NAME',
-        value: { ...emptyValue(), text: '真名', spoiler: 'MAJOR' },
+        value: { ...emptyValue(), text: '真名', is_public: false },
       },
     )
-    draft.changed[31] = { ...valueOf(name), spoiler: 'MINOR' }
+    draft.changed[31] = { ...valueOf(name), is_public: false }
     const [open, hidden, modify] = operationsOf(draft, names)
-    expect(open).not.toHaveProperty('spoiler')
-    expect(hidden).toMatchObject({ op: 'add', spoiler: 'MAJOR' })
-    expect(modify).toEqual({ op: 'modify', statement: 31, spoiler: 'MINOR' })
+    expect(open).not.toHaveProperty('is_public')
+    expect(hidden).toMatchObject({ op: 'add', is_public: false })
+    expect(modify).toEqual({ op: 'modify', statement: 31, is_public: false })
     expect(changeCount(draft)).toBe(3)
   })
 

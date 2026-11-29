@@ -1,5 +1,3 @@
-import type { MessageKey } from '~~/i18n/keys'
-
 export type HeaderNavIcon =
   'gamepad' | 'bookOpen' | 'bookImage' | 'bookUp' | 'messagesSquare' | 'smartphone'
 
@@ -8,12 +6,12 @@ export type FeatureFlagKey = 'manga_section' | 'app_download'
 export type HeaderNavBadgeTone = 'accent' | 'neutral' | 'success' | 'warning' | 'danger' | 'info'
 
 export interface HeaderNavBadge {
-  label: MessageKey
+  label: string
   tone?: HeaderNavBadgeTone
 }
 
 export interface HeaderNavItem {
-  label: MessageKey
+  label: string
   to: string
   icon: HeaderNavIcon
   match: 'exact' | 'prefix'
@@ -32,53 +30,57 @@ export interface FooterSocialItem {
 
 export interface SiteConfig {
   name: string
+  title: string
+  description: string
   headerNav: readonly HeaderNavItem[]
   footerSocial: readonly FooterSocialItem[]
 }
 
 export const SITE_CONFIG = {
   name: 'Hikarinagi',
+  title: 'Hikarinagi - 你和同好的ACGN社区',
+  description: '你和同好的ACGN社区',
   headerNav: [
     {
-      label: 'layout.nav.community',
+      label: '社区',
       to: '/',
       icon: 'messagesSquare',
       match: 'exact',
     },
     {
-      label: 'layout.nav.galgame',
+      label: 'Galgame',
       to: '/galgames',
       icon: 'gamepad',
       match: 'prefix',
     },
     {
-      label: 'layout.nav.lightNovel',
+      label: '轻小说',
       to: '/light-novels',
       icon: 'bookOpen',
       match: 'prefix',
     },
     {
-      label: 'layout.nav.manga',
+      label: '漫画',
       to: '/mangas',
       icon: 'bookImage',
       match: 'prefix',
       flag: 'manga_section',
     },
     {
-      label: 'layout.nav.contribute',
+      label: '投稿',
       to: '/contribute',
       icon: 'bookUp',
       match: 'prefix',
       desktopOnly: true,
     },
     {
-      label: 'layout.nav.app',
+      label: 'App',
       to: '/app',
       icon: 'smartphone',
       match: 'prefix',
       flag: 'app_download',
       desktopOnly: true,
-      badge: { label: 'layout.nav.beta', tone: 'accent' },
+      badge: { label: 'Beta', tone: 'accent' },
     },
   ],
   footerSocial: [

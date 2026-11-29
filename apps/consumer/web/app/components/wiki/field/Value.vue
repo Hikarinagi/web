@@ -11,7 +11,6 @@
     type QualifierKind,
   } from '~/features/wiki/editor/inputs'
   import type { WorkingValue } from '~/features/wiki/editor/working'
-  import { spoilerLabel, type SpoilerLevel } from '~/features/wiki/spoiler'
   import { LONG_PROPERTIES, valueText } from '~/features/wiki/values'
   import { cn } from '~/utils/cn'
 
@@ -107,7 +106,7 @@
     qualify: (kind: QualifierKind) => shown.value.push(kind),
     extra: (kind: ExtraKind) => extras.value.push(kind),
     unknown: (on: boolean) => patch({ value_kind: on ? 'UNKNOWN' : 'VALUE' }),
-    spoiler: (level: SpoilerLevel) => patch({ spoiler: level }),
+    conceal: (on: boolean) => patch({ is_public: !on }),
     move: (step: -1 | 1) =>
       editor.order(props.entry, props.definition.property, props.item.id, step),
     relocate: () =>
@@ -198,9 +197,7 @@
         </WikiFieldImage>
         <WikiFieldSimple v-else v-model="value" :definition="definition" :label="label" />
       </Stack>
-      <Tag v-if="value.spoiler !== 'NONE' && !card" tone="warning" size="sm" class="shrink-0">
-        {{ spoilerLabel(value.spoiler) }}
-      </Tag>
+      <Tag v-if="!value.is_public && !card" tone="warning" size="sm" class="shrink-0"> 未公开 </Tag>
       <WikiFieldMenu v-if="!card" v-bind="menu" v-on="actions" />
     </Inline>
     <WikiFieldExtras v-if="!inactive" v-model="value" v-model:extras="extras" />

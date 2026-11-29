@@ -9,7 +9,6 @@
     type ValueDraft,
   } from '~/features/wiki/editor/draft'
   import type { WorkingProperty } from '~/features/wiki/editor/working'
-  import { spoilerLabel } from '~/features/wiki/spoiler'
   import { LONG_PROPERTIES } from '~/features/wiki/values'
 
   defineOptions({ name: 'WikiFieldSingle' })
@@ -79,9 +78,7 @@
       :label="label"
       class="min-w-0 flex-1"
     />
-    <Tag v-if="value.spoiler !== 'NONE'" tone="warning" size="sm" class="shrink-0">
-      {{ spoilerLabel(value.spoiler) }}
-    </Tag>
+    <Tag v-if="!value.is_public" tone="warning" size="sm" class="shrink-0">未公开</Tag>
     <WikiFieldMenu
       fixed
       :label="label"
@@ -92,7 +89,7 @@
       :up="false"
       :down="false"
       @unknown="on => (value = { ...value, value_kind: on ? 'UNKNOWN' : 'VALUE' })"
-      @spoiler="level => (value = { ...value, spoiler: level })"
+      @conceal="on => (value = { ...value, is_public: !on })"
     />
   </Inline>
 </template>

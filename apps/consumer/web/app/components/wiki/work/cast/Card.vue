@@ -59,9 +59,9 @@
           <Stack gap="xs">
             <Input v-model="cast.name.value" placeholder="名字" aria-label="名字" lang="ja" />
             <WikiFieldBefore
-              v-if="cast.touched('NAME') && cast.field('NAME')"
-              :view="cast.view('NAME')"
-              :definition="cast.field('NAME')!"
+              v-if="cast.touched('LABEL') && cast.field('LABEL')"
+              :view="cast.view('LABEL')"
+              :definition="cast.field('LABEL')!"
             />
           </Stack>
           <WikiWorkCastVoices :appearance="appearance" />

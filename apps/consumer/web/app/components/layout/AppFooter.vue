@@ -5,12 +5,9 @@
   import { SITE_CONFIG } from '~/config/site'
 
   const flags = useFeatureFlags()
-  const { t } = useLocaleText()
   const year = new Date().getFullYear()
   const { appVersion, buildTime } = useRuntimeConfig().public
-  const buildLabel = computed(() =>
-    buildTime ? t('layout.footer.built', { time: buildTime }) : t('layout.footer.localBuild'),
-  )
+  const buildLabel = buildTime ? `Built ${buildTime}` : 'Local build'
   const changelogOpen = ref(false)
 </script>
 
@@ -31,13 +28,13 @@
             :skeleton="false"
           />
         </NuxtLink>
-        <Text as="p" size="sm" tone="muted">{{ t('layout.site.description') }}</Text>
+        <Text as="p" size="sm" tone="muted">{{ SITE_CONFIG.description }}</Text>
       </Stack>
 
       <Flex direction="col" gap="md" class="md:flex-row md:items-center md:gap-5">
         <Stack gap="xs" class="order-2 md:order-1 md:items-end">
           <Text as="p" size="sm" tone="muted">
-            {{ t('layout.footer.copyright', { year, name: SITE_CONFIG.name }) }}
+            © {{ year }} {{ SITE_CONFIG.name }} · Some Rights Reserved ·
             <Button
               v-tooltip="buildLabel"
               variant="link"
@@ -58,7 +55,7 @@
               :underline="false"
               class="w-fit text-sm text-muted"
             >
-              {{ t('layout.footer.downloadApp') }}
+              下载 App
             </Link>
             <Link
               :as="NuxtLink"
@@ -67,7 +64,7 @@
               :underline="false"
               class="w-fit text-sm text-muted"
             >
-              {{ t('common.section.developers') }}
+              开发者平台
             </Link>
           </Inline>
         </Stack>

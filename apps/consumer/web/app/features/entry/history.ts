@@ -1,5 +1,5 @@
 import type { BackendEntryHistory } from '~/features/entry/contract'
-import { TimeFormatEnum, formatDate, timeFormat } from '~/utils/time-format'
+import { TimeFormatEnum, timeFormat } from '~/utils/time-format'
 
 type Row = BackendEntryHistory['items'][number]
 
@@ -21,7 +21,10 @@ export function historyDays(rows: Row[]) {
       const sameYear = new Date(row.created_at).getFullYear() === year
       day = {
         key,
-        label: formatDate(row.created_at, sameYear ? 'monthDay' : 'date'),
+        label: timeFormat(
+          row.created_at,
+          sameYear ? TimeFormatEnum.M_D_CN : TimeFormatEnum.YYYY_M_D_CN,
+        ),
         batches: [],
       }
       days.push(day)
