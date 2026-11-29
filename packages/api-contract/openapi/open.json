@@ -430,7 +430,8 @@
         "enum": [
           "YEAR",
           "MONTH",
-          "DAY"
+          "DAY",
+          "MONTH_DAY"
         ],
         "type": "string"
       },
@@ -4792,6 +4793,14 @@
         ],
         "type": "object"
       },
+      "StatementSpoiler": {
+        "enum": [
+          "NONE",
+          "MINOR",
+          "MAJOR"
+        ],
+        "type": "string"
+      },
       "TopicRefDto": {
         "properties": {
           "id": {
@@ -5320,6 +5329,15 @@
             "schema": {
               "$ref": "#/components/schemas/CharacterRole"
             }
+          },
+          {
+            "description": "Highest spoiler level the reader chose to see; none when left out",
+            "in": "query",
+            "name": "spoiler",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/StatementSpoiler"
+            }
           }
         ],
         "responses": {
@@ -5555,6 +5573,15 @@
             "schema": {
               "$ref": "#/components/schemas/CharacterRole"
             }
+          },
+          {
+            "description": "Highest spoiler level the reader chose to see; none when left out",
+            "in": "query",
+            "name": "spoiler",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/StatementSpoiler"
+            }
           }
         ],
         "responses": {
@@ -5781,6 +5808,15 @@
             "required": false,
             "schema": {
               "$ref": "#/components/schemas/CharacterRole"
+            }
+          },
+          {
+            "description": "Highest spoiler level the reader chose to see; none when left out",
+            "in": "query",
+            "name": "spoiler",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/StatementSpoiler"
             }
           }
         ],

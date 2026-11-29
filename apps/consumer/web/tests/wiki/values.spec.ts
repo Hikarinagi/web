@@ -53,7 +53,7 @@ describe('valueText', () => {
 })
 
 describe('qualifierText', () => {
-  it('names what a value applies to and that it is not public', () => {
+  it('names what a value applies to', () => {
     const plain = {
       period_from: null,
       period_from_precision: null,
@@ -62,10 +62,7 @@ describe('qualifierText', () => {
       part: null,
     }
     expect(qualifierText(plain)).toBeNull()
-    expect(qualifierText({ ...plain, is_public: true })).toBeNull()
-    expect(qualifierText({ ...plain, part: '体验版', is_public: false })).toBe(
-      '适用于体验版，未公开',
-    )
+    expect(qualifierText({ ...plain, part: '体验版' })).toBe('适用于体验版')
   })
 })
 

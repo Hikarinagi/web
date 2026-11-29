@@ -3,6 +3,7 @@
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
   import type { PropertyDefinition } from '~/features/wiki/editor/draft'
   import type { WorkingProperty } from '~/features/wiki/editor/working'
+  import { spoilerLabel } from '~/features/wiki/spoiler'
   import { LONG_PROPERTIES, valueText } from '~/features/wiki/values'
 
   defineOptions({ name: 'WikiFieldBefore' })
@@ -25,10 +26,9 @@
       original.value
         .map(value => {
           const text = valueText({ ...value, property: props.definition.property })
-          const mark = !value.is_public
-            ? '未公开'
-            : current.value && !current.value.is_public
-              ? '公开'
+          const mark =
+            current.value && current.value.spoiler !== value.spoiler
+              ? spoilerLabel(value.spoiler)
               : null
           return text && mark ? `${text}（${mark}）` : text
         })

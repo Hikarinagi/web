@@ -31,7 +31,7 @@
     label: props.work.label,
   }))
   const COLUMNS = [
-    { property: 'LABEL', label: '名字' },
+    { property: 'NAME', label: '名字' },
     { property: 'CREDIT', label: '配音' },
     { property: 'CAST_ROLE', label: '定位' },
   ] as const
@@ -42,7 +42,7 @@
       void nav.query({ q: value || null }, 'replace')
     },
   })
-  const field = (property: 'LABEL' | 'CREDIT' | 'CAST_ROLE' | 'CAPTURABLE') =>
+  const field = (property: 'NAME' | 'CREDIT' | 'CAST_ROLE' | 'CAPTURABLE') =>
     editor.definitions.value.get('APPEARANCE')?.properties.find(item => item.property === property)
   const clausesOf = (property: (typeof COLUMNS)[number]['property']) => [
     ...new Set([
@@ -50,14 +50,19 @@
       ...(property === 'CAST_ROLE' && game.value ? (field('CAPTURABLE')?.clauses ?? []) : []),
     ]),
   ]
-  const texts = (id: number, property: 'LABEL' | 'CREDIT') =>
+  const texts = (id: number, property: 'NAME' | 'CREDIT') =>
     editor
       .property(id, property)
       .values.filter(item => item.state !== 'removed' && item.state !== 'moved_out')
       .map(item => item.value.text ?? item.value.target?.label ?? '')
       .filter(Boolean)
+  const names = (id: number) => {
+    const own = texts(id, 'NAME')
+    const label = editor.entries.value.get(id)?.label
+    return own.length ? own : label ? [label] : []
+  }
   const rows = computed(() =>
-    parts.entriesOf('APPEARANCE').map(item => ({ id: item.id, names: texts(item.id, 'LABEL') })),
+    parts.entriesOf('APPEARANCE').map(item => ({ id: item.id, names: names(item.id) })),
   )
   const groups = computed(() =>
     castGroups(
@@ -68,7 +73,7 @@
   const keyword = computed(() => filter.value.trim())
   const matches = (id: number) =>
     !keyword.value ||
-    [...texts(id, 'LABEL'), ...texts(id, 'CREDIT')].some(text => text.includes(keyword.value))
+    [...names(id), ...texts(id, 'CREDIT')].some(text => text.includes(keyword.value))
   const shown = computed(() =>
     groups.value
       .map(group => ({ ...group, ids: group.ids.filter(matches) }))

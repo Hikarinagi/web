@@ -10,7 +10,7 @@ describe('partOf', () => {
     expect(partOf('GAME', 'GAME', 'TITLE_LOGO')).toBe('images')
     expect(partOf('GAME', 'PRODUCT', 'COVER')).toBe('releases')
     expect(partOf('GAME', 'PRODUCT', 'PRICE')).toBe('releases')
-    expect(partOf('GAME', 'APPEARANCE', 'LABEL')).toBe('cast')
+    expect(partOf('GAME', 'APPEARANCE', 'NAME')).toBe('cast')
     expect(partOf('GAME', 'GAME', 'CREDIT')).toBe('basic')
     expect(partOf('GAME', 'GAME', 'GAME_RELATION')).toBe('relations')
     expect(partOf('SERIES', 'BOOK', 'ISBN')).toBe('volumes')

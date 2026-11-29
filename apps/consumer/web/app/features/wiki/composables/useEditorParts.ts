@@ -49,7 +49,6 @@ export function useEditorParts(editor: EntryEditor, owner: () => Ref) {
     return create('APPEARANCE', [
       ['WORK', { target: owner() }],
       ['CHARACTER', { target: { id: character, type: 'CHARACTER', label: '' } }],
-      ['LABEL', {}],
     ])
   }
 
