@@ -7253,6 +7253,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/wiki/tasks/{id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminTaskController_getReview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/wiki/tasks/{id}/runs": {
         parameters: {
             query?: never;
@@ -31120,17 +31136,11 @@ export interface components {
             paused: string | null;
             priority: number;
             quota: components["schemas"]["TaskQuotaViewDto"];
-            /** @description Applied edits counted for reverts, at most the stop window */
-            recent: number;
-            /** @description Reverted or corrected edits among the recent ones */
-            reverted: number;
             /** @description Collecting and image tasks: a six-field cron expression. Other tasks: a HH:MM-HH:MM window, or null for any time */
             schedule: string | null;
             scope: components["schemas"]["TaskScopeViewDto"];
             stopped_reason: components["schemas"]["WikiTaskStop"] | null;
             usage: components["schemas"]["TaskUsageDto"];
-            /** @description Open constraint violations raised after the recent edits on the entries those edits touched */
-            violations: number;
             writes: components["schemas"]["TaskWriteDto"][];
         };
         TaskEditsDto: {
@@ -31177,17 +31187,11 @@ export interface components {
             paused: string | null;
             priority: number;
             quota: components["schemas"]["TaskQuotaViewDto"];
-            /** @description Applied edits counted for reverts, at most the stop window */
-            recent: number;
-            /** @description Reverted or corrected edits among the recent ones */
-            reverted: number;
             /** @description Collecting and image tasks: a six-field cron expression. Other tasks: a HH:MM-HH:MM window, or null for any time */
             schedule: string | null;
             scope: components["schemas"]["TaskScopeViewDto"];
             stopped_reason: components["schemas"]["WikiTaskStop"] | null;
             usage: components["schemas"]["TaskUsageDto"];
-            /** @description Open constraint violations raised after the recent edits on the entries those edits touched */
-            violations: number;
         };
         TaskKindDto: {
             /** @description Filters this kind of task reads */
@@ -31217,6 +31221,14 @@ export interface components {
             runs: number | null;
             usd: number | null;
         };
+        TaskReviewDto: {
+            /** @description Applied edits counted for reverts, at most the stop window */
+            recent: number;
+            /** @description Reverted or corrected edits among the recent ones */
+            reverted: number;
+            /** @description Open constraint violations raised after the recent edits on the entries those edits touched */
+            violations: number;
+        };
         TaskScopeDto: {
             creates?: components["schemas"]["EntryType"][];
             filter?: components["schemas"]["TaskFilterDto"];
@@ -31234,7 +31246,7 @@ export interface components {
             properties: components["schemas"]["TaskPropertiesDto"][];
         };
         TaskUsageDto: {
-            /** @description Items due now */
+            /** @description Items of the task that are requested or due now; entries not yet taken up by the task are not counted */
             pending: number;
             /** @description Runs started today, Beijing time */
             runs_today: number;
@@ -45967,6 +45979,27 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    AdminTaskController_getReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskReviewDto"];
+                };
             };
         };
     };

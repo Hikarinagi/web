@@ -57129,14 +57129,6 @@
           "quota": {
             "$ref": "#/components/schemas/TaskQuotaViewDto"
           },
-          "recent": {
-            "description": "Applied edits counted for reverts, at most the stop window",
-            "type": "number"
-          },
-          "reverted": {
-            "description": "Reverted or corrected edits among the recent ones",
-            "type": "number"
-          },
           "schedule": {
             "description": "Collecting and image tasks: a six-field cron expression. Other tasks: a HH:MM-HH:MM window, or null for any time",
             "nullable": true,
@@ -57155,10 +57147,6 @@
           },
           "usage": {
             "$ref": "#/components/schemas/TaskUsageDto"
-          },
-          "violations": {
-            "description": "Open constraint violations raised after the recent edits on the entries those edits touched",
-            "type": "number"
           },
           "writes": {
             "items": {
@@ -57183,9 +57171,6 @@
           "enabled_at",
           "paused",
           "last_edit_at",
-          "recent",
-          "reverted",
-          "violations",
           "usage",
           "writes",
           "batches",
@@ -57377,14 +57362,6 @@
           "quota": {
             "$ref": "#/components/schemas/TaskQuotaViewDto"
           },
-          "recent": {
-            "description": "Applied edits counted for reverts, at most the stop window",
-            "type": "number"
-          },
-          "reverted": {
-            "description": "Reverted or corrected edits among the recent ones",
-            "type": "number"
-          },
           "schedule": {
             "description": "Collecting and image tasks: a six-field cron expression. Other tasks: a HH:MM-HH:MM window, or null for any time",
             "nullable": true,
@@ -57403,10 +57380,6 @@
           },
           "usage": {
             "$ref": "#/components/schemas/TaskUsageDto"
-          },
-          "violations": {
-            "description": "Open constraint violations raised after the recent edits on the entries those edits touched",
-            "type": "number"
           }
         },
         "required": [
@@ -57425,9 +57398,6 @@
           "enabled_at",
           "paused",
           "last_edit_at",
-          "recent",
-          "reverted",
-          "violations",
           "usage"
         ],
         "type": "object"
@@ -57552,6 +57522,28 @@
         ],
         "type": "object"
       },
+      "TaskReviewDto": {
+        "properties": {
+          "recent": {
+            "description": "Applied edits counted for reverts, at most the stop window",
+            "type": "number"
+          },
+          "reverted": {
+            "description": "Reverted or corrected edits among the recent ones",
+            "type": "number"
+          },
+          "violations": {
+            "description": "Open constraint violations raised after the recent edits on the entries those edits touched",
+            "type": "number"
+          }
+        },
+        "required": [
+          "recent",
+          "reverted",
+          "violations"
+        ],
+        "type": "object"
+      },
       "TaskScopeDto": {
         "properties": {
           "creates": {
@@ -57616,7 +57608,7 @@
       "TaskUsageDto": {
         "properties": {
           "pending": {
-            "description": "Items due now",
+            "description": "Items of the task that are requested or due now; entries not yet taken up by the task are not counted",
             "type": "number"
           },
           "runs_today": {
@@ -87127,6 +87119,36 @@
         },
         "responses": {
           "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/tasks/{id}/review": {
+      "get": {
+        "operationId": "AdminTaskController_getReview",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskReviewDto"
+                }
+              }
+            },
             "description": ""
           }
         },
