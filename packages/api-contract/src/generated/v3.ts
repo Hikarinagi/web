@@ -6533,6 +6533,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/wiki/patrol": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminPatrolController_getList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/wiki/programs": {
         parameters: {
             query?: never;
@@ -19895,6 +19911,8 @@ export interface components {
             number: number;
             series: string[];
         };
+        /** @enum {string} */
+        CitationMethod: "RECORD" | "EXCERPT" | "SCREENSHOT" | "MEMBER" | "IMPORT" | "DOWNSTREAM";
         CitationSummaryDto: {
             accessed_at: string | null;
             excerpt: string | null;
@@ -19908,6 +19926,8 @@ export interface components {
             title: string | null;
             url: string | null;
         };
+        /** @enum {string} */
+        CitationVerification: "UNCHECKED" | "PASSED" | "EXCERPT_NOT_FOUND" | "SOURCE_NOT_ALLOWED" | "VALUE_MISMATCH" | "UNREACHABLE" | "UNCONFIRMED_MATCH";
         CommentAttachmentInputDto: {
             media_asset_id: number;
             order?: number;
@@ -28646,6 +28666,30 @@ export interface components {
         };
         PatrolEditsDto: {
             edit_ids: number[];
+        };
+        PatrolEntryDto: {
+            id: number;
+            label: string;
+            type: components["schemas"]["EntryType"];
+        };
+        PatrolItemDto: {
+            entry: components["schemas"]["PatrolEntryDto"];
+            excerpt: string | null;
+            /** @description Citation id */
+            id: number;
+            method: components["schemas"]["CitationMethod"];
+            record_key: string | null;
+            statement: components["schemas"]["PatrolStatementDto"];
+            url: string | null;
+            verification: components["schemas"]["CitationVerification"];
+            /** Format: date-time */
+            verified_at: string | null;
+        };
+        PatrolStatementDto: {
+            id: number;
+            property: components["schemas"]["EntryProperty"];
+            /** @description The value as text */
+            text: string;
         };
         PermissionCatalogDto: {
             permissions: components["schemas"]["PermissionCatalogEntryDto"][];
@@ -44534,6 +44578,33 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["OverviewDto"];
+                };
+            };
+        };
+    };
+    AdminPatrolController_getList: {
+        parameters: {
+            query: {
+                verification?: components["schemas"]["CitationVerification"];
+                type?: components["schemas"]["EntryType"];
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["PatrolItemDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
                 };
             };
         };

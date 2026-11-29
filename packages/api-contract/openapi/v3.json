@@ -12968,6 +12968,17 @@
         ],
         "type": "object"
       },
+      "CitationMethod": {
+        "enum": [
+          "RECORD",
+          "EXCERPT",
+          "SCREENSHOT",
+          "MEMBER",
+          "IMPORT",
+          "DOWNSTREAM"
+        ],
+        "type": "string"
+      },
       "CitationSummaryDto": {
         "properties": {
           "accessed_at": {
@@ -13020,6 +13031,18 @@
           "member"
         ],
         "type": "object"
+      },
+      "CitationVerification": {
+        "enum": [
+          "UNCHECKED",
+          "PASSED",
+          "EXCERPT_NOT_FOUND",
+          "SOURCE_NOT_ALLOWED",
+          "VALUE_MISMATCH",
+          "UNREACHABLE",
+          "UNCONFIRMED_MATCH"
+        ],
+        "type": "string"
       },
       "CommentAttachmentInputDto": {
         "properties": {
@@ -46814,6 +46837,110 @@
         },
         "required": [
           "edit_ids"
+        ],
+        "type": "object"
+      },
+      "PatrolEntryDto": {
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "label": {
+            "type": "string"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EntryType"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "label"
+        ],
+        "type": "object"
+      },
+      "PatrolItemDto": {
+        "properties": {
+          "entry": {
+            "$ref": "#/components/schemas/PatrolEntryDto"
+          },
+          "excerpt": {
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Citation id",
+            "type": "number"
+          },
+          "method": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CitationMethod"
+              }
+            ]
+          },
+          "record_key": {
+            "nullable": true,
+            "type": "string"
+          },
+          "statement": {
+            "$ref": "#/components/schemas/PatrolStatementDto"
+          },
+          "url": {
+            "nullable": true,
+            "type": "string"
+          },
+          "verification": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CitationVerification"
+              }
+            ]
+          },
+          "verified_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "verification",
+          "method",
+          "url",
+          "record_key",
+          "excerpt",
+          "verified_at",
+          "statement",
+          "entry"
+        ],
+        "type": "object"
+      },
+      "PatrolStatementDto": {
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "property": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EntryProperty"
+              }
+            ]
+          },
+          "text": {
+            "description": "The value as text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "property",
+          "text"
         ],
         "type": "object"
       },
@@ -84568,6 +84695,80 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/OverviewDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/patrol": {
+      "get": {
+        "operationId": "AdminPatrolController_getList",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "verification",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/CitationVerification"
+            }
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/EntryType"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "$ref": "#/components/schemas/PatrolItemDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageMetaDto"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "meta"
+                  ],
+                  "type": "object"
                 }
               }
             },
