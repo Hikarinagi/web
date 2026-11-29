@@ -49,4 +49,8 @@ export default {
     newest: '最新',
     average: '均分',
   },
+  citation: {
+    importedFrom: '从 {source} 导入',
+    member: '成员录入',
+  },
 }

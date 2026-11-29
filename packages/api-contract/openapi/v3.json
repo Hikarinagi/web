@@ -12985,13 +12985,6 @@
             },
             "type": "array"
           },
-          "kind": {
-            "enum": [
-              "first_hand",
-              "clue"
-            ],
-            "type": "string"
-          },
           "member": {
             "allOf": [
               {
@@ -13018,7 +13011,6 @@
           }
         },
         "required": [
-          "kind",
           "source",
           "title",
           "excerpt",

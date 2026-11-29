@@ -9,13 +9,17 @@
   type Value = Entry['properties'][number]['before'][number]
 
   defineProps<{ entry: Entry }>()
+  const { t } = useLocaleText()
 
   const note = (value: Value) => {
-    const citation = value.citations.find(item => item.kind === 'first_hand') ?? value.citations[0]
+    const citation = value.citations[0]
     if (!citation) return ''
-    if (citation.kind === 'first_hand') return citation.source ?? ''
-    if (citation.imported_from.length) return `从 ${importSourceText(citation.imported_from)} 导入`
-    return citation.member ? '成员录入' : (citation.source ?? '')
+    if (citation.source) return citation.source
+    if (citation.imported_from.length)
+      return t('entity.citation.importedFrom', {
+        source: importSourceText(citation.imported_from),
+      })
+    return citation.member ? t('entity.citation.member') : ''
   }
   const items = (property: Property, values: Value[], other: Value[]) => {
     const keys = new Set(other.map(value => `${factText(property, value)}|${note(value)}`))

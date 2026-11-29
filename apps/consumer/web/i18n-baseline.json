@@ -145,7 +145,6 @@
   "app/components/entry/history/Header.vue",
   "app/components/entry/history/List.vue",
   "app/components/entry/history/Row.vue",
-  "app/components/entry/history/comparison/Entry.vue",
   "app/components/entry/review/Like.vue",
   "app/components/entry/tags/Dialog.vue",
   "app/components/entry/tags/Rows.vue",

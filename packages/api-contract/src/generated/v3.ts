@@ -19900,8 +19900,6 @@ export interface components {
             excerpt: string | null;
             /** @description Sources an imported value came from, such as VNDB, BANGUMI or V2 */
             imported_from: string[];
-            /** @enum {string} */
-            kind: "first_hand" | "clue";
             /** @description Member who entered the value */
             member: components["schemas"]["UserRefDto"] | null;
             /** @description Record source name or page host */
