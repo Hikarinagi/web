@@ -18,6 +18,7 @@
     single: '这一项只能有一个值',
     period_overlap: '期间与另一个值重叠',
     duplicate: '这个编号已被另一个条目使用',
+    repeated: '与已有的一个值是同一件事；要补出处，请在已有的值上添加',
     incomplete: '还没有填写完整',
     relation_pair: '两部作品之间已有一种关系',
     version_scope: '适用版本不属于本作',

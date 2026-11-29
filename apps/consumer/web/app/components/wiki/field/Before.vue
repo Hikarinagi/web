@@ -4,7 +4,8 @@
   import type { PropertyDefinition } from '~/features/wiki/editor/draft'
   import type { WorkingProperty } from '~/features/wiki/editor/working'
   import { spoilerLabel } from '~/features/wiki/spoiler'
-  import { LONG_PROPERTIES, valueText } from '~/features/wiki/values'
+  import { valueText } from '~/features/wiki/value-text'
+  import { LONG_PROPERTIES } from '~/features/wiki/values'
 
   defineOptions({ name: 'WikiFieldBefore' })
 

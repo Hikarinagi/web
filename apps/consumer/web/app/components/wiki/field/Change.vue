@@ -3,7 +3,8 @@
   import type { ValueDraft } from '~/features/wiki/editor/draft'
   import type { WorkingValue } from '~/features/wiki/editor/working'
   import { spoilerLabel } from '~/features/wiki/spoiler'
-  import { qualifierText, valueText } from '~/features/wiki/values'
+  import { valueText } from '~/features/wiki/value-text'
+  import { qualifierText } from '~/features/wiki/values'
 
   defineOptions({ name: 'WikiFieldChange' })
 

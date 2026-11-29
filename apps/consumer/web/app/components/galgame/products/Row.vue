@@ -13,6 +13,7 @@
 
   defineOptions({ name: 'GalgameProductsRow' })
   const props = defineProps<{ product: GalgamePageData['products'][number] }>()
+  const { t } = useLocaleText()
   defineEmits<{ select: [] }>()
 
   const PC = ['win', 'mac', 'lin']
@@ -65,8 +66,13 @@
           <Tag v-if="product.age_rating">{{ ageRatingLabel(product.age_rating) }}</Tag>
         </Inline>
         <Text v-if="product.price" weight="semibold" class="relative z-10 shrink-0 tabular-nums">
-          {{ product.price.text }}
-          <Text v-if="product.price.tax_included !== null" as="span" size="xs" tone="muted">
+          {{ product.price.text ?? t('common.free') }}
+          <Text
+            v-if="product.price.text !== null && product.price.tax_included !== null"
+            as="span"
+            size="xs"
+            tone="muted"
+          >
             {{ product.price.tax_included ? '含税' : '不含税' }}
           </Text>
         </Text>

@@ -69,9 +69,13 @@
   const book = computed(() =>
     [
       props.manga.pages ? `${props.manga.pages} 页` : '',
-      props.manga.price_amount
-        ? `${props.manga.price_currency ?? ''} ${props.manga.price_amount}`.trim()
-        : '',
+      props.manga.price_amount !== null &&
+      Number(props.manga.price_amount) === 0 &&
+      !props.manga.price_currency
+        ? t('common.free')
+        : props.manga.price_amount
+          ? `${props.manga.price_currency ?? ''} ${props.manga.price_amount}`.trim()
+          : '',
     ]
       .filter(Boolean)
       .join('，'),

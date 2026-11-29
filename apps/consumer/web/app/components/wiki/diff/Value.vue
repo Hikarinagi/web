@@ -6,10 +6,10 @@
     LONG_PROPERTIES,
     qualifierText,
     sourceText,
-    valueText,
     type ComparedStatement,
     type WikiProperty,
   } from '~/features/wiki/values'
+  import { valueText } from '~/features/wiki/value-text'
 
   defineOptions({ name: 'WikiDiffValue' })
 

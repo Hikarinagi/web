@@ -21554,6 +21554,10 @@ export interface components {
         };
         EditViolationDto: {
             entry_id: number;
+            /** @description For repeated: the value already there that the written one says again */
+            existing_statement_id?: number;
+            /** @description For incomplete: the field the value lacks */
+            missing?: string;
             other_entry_id?: number;
             /** @enum {string} */
             property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
@@ -29099,9 +29103,11 @@ export interface components {
         };
         PriceDto: {
             amount: string;
-            currency: string;
+            /** @description Empty when free of charge */
+            currency: string | null;
             tax_included: boolean | null;
-            text: string;
+            /** @description Empty when free of charge */
+            text: string | null;
         };
         PrivateMessageAttachmentInputDto: {
             media_asset_id: number;
@@ -32095,7 +32101,7 @@ export interface components {
             output_chars: number;
             /** @description Lines a tool result shows at most */
             output_lines: number;
-            /** @description Tool calls the bot may make while reviewing a saved edit */
+            /** @description Tool calls the bot may make while reviewing a saved edit, for each entry it touched */
             review_calls: number;
             /** @enum {string} */
             scene: "novel_translate" | "manga_translate" | "manga_vision" | "moderation" | "image_moderation" | "epub_judge" | "telegram_chat" | "telegram_private" | "novel_volume_align" | "novel_content_gate" | "manga_credit_check" | "manga_chapter_plan" | "manga_place" | "wiki_image_check" | "entry_check" | "wiki_agent";

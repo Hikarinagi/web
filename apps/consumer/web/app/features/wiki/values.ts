@@ -3,10 +3,9 @@ import {
   channelLabel,
   creditRoleLabel,
   releaseStatusLabel,
-  SONG_KIND_LABELS,
   versionKindLabel,
 } from '~/features/entry/labels'
-import { CURRENCY_SYMBOL, RELATION_LABELS, langLabel } from '~/features/galgame/labels'
+import { RELATION_LABELS, langLabel } from '~/features/galgame/labels'
 import { platformLabel } from '~/features/galgame/platforms'
 import type { components } from '@hikarinagi/api-contract/v3'
 import { CODE_LABELS, identifierLabel } from './codes'
@@ -65,50 +64,6 @@ export function relationPhrase(
   const label = codeLabel(property, code)
   if (code === 'SAME_SERIES') return side === 'other' ? '它与本作同系列' : '本作与它同系列'
   return side === 'other' ? `它是本作的${label}` : `本作是它的${label}`
-}
-
-export function valueText(
-  statement: Partial<ComparedStatement> & Pick<ComparedStatement, 'property'>,
-): string {
-  if (statement.value_kind === 'UNKNOWN') return '存在，但值未知'
-  if (statement.date) return dateText(statement.date, statement.date_precision ?? null)
-  if (statement.amount && statement.currency) {
-    const value = Number(statement.amount)
-    const number = value.toLocaleString('en-US', {
-      maximumFractionDigits: Number.isInteger(value) ? 0 : 2,
-    })
-    const symbol = CURRENCY_SYMBOL[statement.currency]
-    const tax =
-      statement.tax_included === true
-        ? '（含税）'
-        : statement.tax_included === false
-          ? '（不含税）'
-          : ''
-    return (symbol ? `${symbol}${number}` : `${number} ${statement.currency}`) + tax
-  }
-  if (statement.property === 'CREDIT') {
-    const song = [statement.song, statement.song_kind && SONG_KIND_LABELS[statement.song_kind]]
-      .filter(Boolean)
-      .join('，')
-    return `${statement.text ?? statement.target?.label ?? ''}（${codeLabel('CREDIT', statement.code ?? '')}${song ? `：${song}` : ''}）`
-  }
-  if (statement.property === 'GAME_RELATION' && statement.target && statement.code)
-    return statement.code === 'SAME_SERIES'
-      ? `与《${statement.target.label}》同系列`
-      : `是《${statement.target.label}》的${codeLabel('GAME_RELATION', statement.code)}`
-  if (statement.target)
-    return statement.code
-      ? `${statement.target.label}（${codeLabel(statement.property, statement.code)}）`
-      : statement.target.label
-  const code = statement.code
-  if (code) {
-    if (['CHANNEL_CODE', 'EXTERNAL_LINK', 'IDENTIFIER'].includes(statement.property))
-      return `${codeLabel(statement.property, code)} ${statement.text ?? ''}`
-    if (!statement.text) return codeLabel(statement.property, code)
-  }
-  const text = statement.text?.replace(/\r\n?/g, '\n')
-  const reading = statement.reading && statement.reading !== text ? `（${statement.reading}）` : ''
-  return text ? `${text}${reading}` : statement.number == null ? '' : String(statement.number)
 }
 
 export function sourceText(statement: Pick<ComparedStatement, 'citations'>): string {

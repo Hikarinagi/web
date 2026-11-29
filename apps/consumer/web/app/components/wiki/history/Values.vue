@@ -1,7 +1,8 @@
 <script setup lang="ts">
   import { Empty, Inline, Panel, Stack, Text } from '@hina-ui/vue'
   import type { RevisionComparison } from '~/features/wiki/changes'
-  import { qualifierText, valueText, type ComparedStatement } from '~/features/wiki/values'
+  import { valueText } from '~/features/wiki/value-text'
+  import { qualifierText, type ComparedStatement } from '~/features/wiki/values'
 
   defineOptions({ name: 'WikiHistoryValues' })
 

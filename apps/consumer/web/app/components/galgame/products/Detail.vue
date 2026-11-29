@@ -11,6 +11,7 @@
     dlsite: GalgamePageData['dlsite']
   }>()
 
+  const { t } = useLocaleText()
   const ratio = computed(() => getCoverMediaLayout(props.product.cover).ratio)
   const wide = computed(() => ratio.value > 1)
   const tags = computed(() => {
@@ -52,8 +53,13 @@
       </Inline>
       <Inline gap="md" align="baseline" justify="between">
         <Text v-if="product.price" class="text-2xl font-semibold tabular-nums">
-          {{ product.price.text }}
-          <Text v-if="product.price.tax_included !== null" as="span" size="xs" tone="muted">
+          {{ product.price.text ?? t('common.free') }}
+          <Text
+            v-if="product.price.text !== null && product.price.tax_included !== null"
+            as="span"
+            size="xs"
+            tone="muted"
+          >
             {{ product.price.tax_included ? '含税' : '不含税' }}
           </Text>
         </Text>

@@ -4,12 +4,8 @@
   import type { DeprecationReason, ValueDraft } from '~/features/wiki/editor/draft'
   import type { ReviewRow } from '~/features/wiki/editor/review'
   import { RATING_LABELS } from '~/utils/media/image'
-  import {
-    DEPRECATION_REASONS,
-    LONG_PROPERTIES,
-    qualifierText,
-    valueText,
-  } from '~/features/wiki/values'
+  import { valueText } from '~/features/wiki/value-text'
+  import { DEPRECATION_REASONS, LONG_PROPERTIES, qualifierText } from '~/features/wiki/values'
 
   defineOptions({ name: 'WikiSaveRow' })
 

@@ -19400,6 +19400,14 @@
           "entry_id": {
             "type": "number"
           },
+          "existing_statement_id": {
+            "description": "For repeated: the value already there that the written one says again",
+            "type": "number"
+          },
+          "missing": {
+            "description": "For incomplete: the field the value lacks",
+            "type": "string"
+          },
           "other_entry_id": {
             "type": "number"
           },
@@ -48533,6 +48541,8 @@
             "type": "string"
           },
           "currency": {
+            "description": "Empty when free of charge",
+            "nullable": true,
             "type": "string"
           },
           "tax_included": {
@@ -48540,6 +48550,8 @@
             "type": "boolean"
           },
           "text": {
+            "description": "Empty when free of charge",
+            "nullable": true,
             "type": "string"
           }
         },
@@ -61206,7 +61218,7 @@
             "type": "number"
           },
           "review_calls": {
-            "description": "Tool calls the bot may make while reviewing a saved edit",
+            "description": "Tool calls the bot may make while reviewing a saved edit, for each entry it touched",
             "maximum": 200,
             "minimum": 0,
             "type": "number"

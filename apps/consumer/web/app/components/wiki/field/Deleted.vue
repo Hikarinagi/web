@@ -3,7 +3,8 @@
   import { ChevronDown, ChevronRight } from '@lucide/vue'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
   import type { EntryStatement, PropertyDefinition } from '~/features/wiki/editor/draft'
-  import { DEPRECATION_REASONS, qualifierText, valueText } from '~/features/wiki/values'
+  import { valueText } from '~/features/wiki/value-text'
+  import { DEPRECATION_REASONS, qualifierText } from '~/features/wiki/values'
 
   defineOptions({ name: 'WikiFieldDeleted' })
 

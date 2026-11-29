@@ -14,6 +14,7 @@ export default {
   collapse: '收起',
   share: '分享',
   anonymous: '匿名用户',
+  free: '免费',
   section: {
     creator: '创作者中心',
     developers: '开发者平台',

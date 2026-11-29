@@ -12,7 +12,8 @@
   } from '~/features/wiki/editor/inputs'
   import type { WorkingValue } from '~/features/wiki/editor/working'
   import { spoilerLabel, type SpoilerLevel } from '~/features/wiki/spoiler'
-  import { LONG_PROPERTIES, valueText } from '~/features/wiki/values'
+  import { valueText } from '~/features/wiki/value-text'
+  import { LONG_PROPERTIES } from '~/features/wiki/values'
   import { cn } from '~/utils/cn'
 
   defineOptions({ name: 'WikiFieldValue' })

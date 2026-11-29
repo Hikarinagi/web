@@ -1,0 +1,58 @@
+import { SONG_KIND_LABELS } from '~/features/entry/labels'
+import { CURRENCY_SYMBOL } from '~/features/galgame/labels'
+import { translate } from '~/utils/i18n'
+import { codeLabel, dateText, type ComparedStatement } from './values'
+
+export function valueText(
+  statement: Partial<ComparedStatement> & Pick<ComparedStatement, 'property'>,
+): string {
+  if (statement.value_kind === 'UNKNOWN') return translate('wiki.value.unknown')
+  if (statement.date) return dateText(statement.date, statement.date_precision ?? null)
+  if (statement.amount && Number(statement.amount) === 0 && !statement.currency)
+    return translate('common.free')
+  if (statement.amount && statement.currency) {
+    const value = Number(statement.amount)
+    const number = value.toLocaleString('en-US', {
+      maximumFractionDigits: Number.isInteger(value) ? 0 : 2,
+    })
+    const symbol = CURRENCY_SYMBOL[statement.currency]
+    const price = symbol ? `${symbol}${number}` : `${number} ${statement.currency}`
+    if (statement.tax_included === true) return translate('wiki.value.taxIncluded', { price })
+    if (statement.tax_included === false) return translate('wiki.value.taxExcluded', { price })
+    return price
+  }
+  if (statement.property === 'CREDIT') {
+    const song = [statement.song, statement.song_kind && SONG_KIND_LABELS[statement.song_kind]]
+      .filter(Boolean)
+      .join(translate('wiki.value.separator'))
+    const name = statement.text ?? statement.target?.label ?? ''
+    const role = codeLabel('CREDIT', statement.code ?? '')
+    return song
+      ? translate('wiki.value.creditSong', { name, role, song })
+      : translate('wiki.value.credit', { name, role })
+  }
+  if (statement.property === 'GAME_RELATION' && statement.target && statement.code)
+    return statement.code === 'SAME_SERIES'
+      ? translate('wiki.value.sameSeries', { title: statement.target.label })
+      : translate('wiki.value.relation', {
+          title: statement.target.label,
+          relation: codeLabel('GAME_RELATION', statement.code),
+        })
+  if (statement.target)
+    return statement.code
+      ? translate('wiki.value.coded', {
+          label: statement.target.label,
+          code: codeLabel(statement.property, statement.code),
+        })
+      : statement.target.label
+  const code = statement.code
+  if (code) {
+    if (['CHANNEL_CODE', 'EXTERNAL_LINK', 'IDENTIFIER'].includes(statement.property))
+      return `${codeLabel(statement.property, code)} ${statement.text ?? ''}`
+    if (!statement.text) return codeLabel(statement.property, code)
+  }
+  const text = statement.text?.replace(/\r\n?/g, '\n')
+  if (text && statement.reading && statement.reading !== text)
+    return translate('wiki.value.reading', { text, reading: statement.reading })
+  return text ? text : statement.number == null ? '' : String(statement.number)
+}

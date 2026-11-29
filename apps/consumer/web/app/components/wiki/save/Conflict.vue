@@ -3,7 +3,8 @@
   import { Button, Dialog, Inline, SegmentedControl, Skeleton, Stack, Text } from '@hina-ui/vue'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
   import { valueOf, type EditableEntry, type ValueDraft } from '~/features/wiki/editor/draft'
-  import { qualifierText, valueText } from '~/features/wiki/values'
+  import { valueText } from '~/features/wiki/value-text'
+  import { qualifierText } from '~/features/wiki/values'
 
   defineOptions({ name: 'WikiSaveConflict' })
 

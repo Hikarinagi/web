@@ -14,4 +14,16 @@ export default {
   date: {
     monthDay: '只有月日',
   },
+  value: {
+    unknown: '存在，但值未知',
+    taxIncluded: '{price}（含税）',
+    taxExcluded: '{price}（不含税）',
+    separator: '，',
+    credit: '{name}（{role}）',
+    creditSong: '{name}（{role}：{song}）',
+    sameSeries: '与《{title}》同系列',
+    relation: '是《{title}》的{relation}',
+    coded: '{label}（{code}）',
+    reading: '{text}（{reading}）',
+  },
 }

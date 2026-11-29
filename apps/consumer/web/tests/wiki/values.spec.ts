@@ -1,5 +1,21 @@
 import { describe, expect, it } from 'vitest'
-import { codeLabel, qualifierText, relationPhrase, valueText } from '~/features/wiki/values'
+import { volumePrice } from '~/features/light-novel-volume/price'
+import { valueText } from '~/features/wiki/value-text'
+import { codeLabel, qualifierText, relationPhrase } from '~/features/wiki/values'
+
+describe('a free price', () => {
+  it('reads as free in the editor and on volume pages, and other prices as before', () => {
+    expect(valueText({ property: 'PRICE', amount: '0.00', currency: null })).toBe('免费')
+    expect(
+      valueText({ property: 'PRICE', amount: '0.00', currency: null, tax_included: false }),
+    ).toBe('免费')
+    expect(
+      valueText({ property: 'PRICE', amount: '1800.00', currency: 'JPY', tax_included: true }),
+    ).toBe('¥1,800（含税）')
+    expect(volumePrice({ price_amount: 0, price_currency: null })).toBe('免费')
+    expect(volumePrice({ price_amount: 700, price_currency: 'JPY' })).toBe('700 日元')
+  })
+})
 
 describe('codeLabel', () => {
   it('names the edition of a volume set in Chinese', () => {
