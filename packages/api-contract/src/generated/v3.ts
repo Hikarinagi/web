@@ -5973,6 +5973,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/wiki/bots/{id}/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminBotController_getSettings"];
+        put: operations["AdminBotController_updateSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/wiki/bots/{id}/suspension": {
         parameters: {
             query?: never;
@@ -6541,22 +6557,6 @@ export interface paths {
             cookie?: never;
         };
         get: operations["AdminPatrolController_getList"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/programs": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminTaskController_getPrograms"];
         put?: never;
         post?: never;
         delete?: never;
@@ -7189,6 +7189,22 @@ export interface paths {
         patch: operations["AdminTagController_setStatus"];
         trace?: never;
     };
+    "/api/v3/admin/wiki/task-kinds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminTaskController_getKinds"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/wiki/tasks": {
         parameters: {
             query?: never;
@@ -7205,22 +7221,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v3/admin/wiki/tasks/states": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminTaskController_getStates"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v3/admin/wiki/tasks/{id}": {
         parameters: {
             query?: never;
@@ -7231,7 +7231,7 @@ export interface paths {
         get: operations["AdminTaskController_getById"];
         put?: never;
         post?: never;
-        delete?: never;
+        delete: operations["AdminTaskController_remove"];
         options?: never;
         head?: never;
         patch: operations["AdminTaskController_update"];
@@ -19528,6 +19528,22 @@ export interface components {
             tasks_enabled: number;
             user: components["schemas"]["UserRefDto"];
         };
+        BotSceneDto: {
+            key: string;
+            label: string;
+        };
+        BotSettingsDto: {
+            concurrency: number;
+            context_budget: number;
+            context_tail: number;
+            id: number;
+            image_distance: number;
+            output_chars: number;
+            output_lines: number;
+            review_calls: number;
+            scene: string;
+            scenes: components["schemas"]["BotSceneDto"][];
+        };
         BulkAdjustPointDto: {
             /** @enum {string} */
             action: "ADD" | "SUBTRACT";
@@ -20696,9 +20712,8 @@ export interface components {
         CreateTaskDto: {
             bot_id: number;
             description?: string;
+            kind: components["schemas"]["WikiAgentKind"];
             name: string;
-            /** @enum {string} */
-            program: "record_link" | "record_follow" | "credit_link" | "game_link" | "basis_cite" | "character_merge" | "fourth_tier" | "route_pages" | "import_fill" | "identifier_merge" | "constraint_check" | "agent" | "scout" | "lead" | "image_rating";
         };
         CreateTelegramScheduleDto: {
             chat_id: number;
@@ -20770,6 +20785,7 @@ export interface components {
              */
             due_at: string;
             entry_ids: number[];
+            task_id: number;
         };
         DeletedChangeDto: {
             after: boolean;
@@ -20915,7 +20931,7 @@ export interface components {
         DirectEditDto: {
             resource_id: number;
             /** @enum {string} */
-            resource_type: "PERSON" | "CHARACTER" | "LIGHT_NOVEL" | "MANGA" | "GALGAME" | "PRODUCER" | "LIGHT_NOVEL_VOLUME" | "MANGA_VOLUME" | "MANGA_CHAPTER" | "TAG";
+            resource_type: "PERSON" | "CHARACTER" | "MANGA" | "LIGHT_NOVEL" | "GALGAME" | "PRODUCER" | "LIGHT_NOVEL_VOLUME" | "MANGA_VOLUME" | "MANGA_CHAPTER" | "TAG";
             snapshot: {
                 [key: string]: unknown;
             };
@@ -21608,8 +21624,6 @@ export interface components {
         };
         EnableTaskDto: {
             reason: string;
-            /** @description Edits allowed before the task stops on its own; null for no limit */
-            trial_limit?: number | null;
         };
         EngineStatusDto: {
             active: boolean;
@@ -23526,6 +23540,7 @@ export interface components {
         HoldLookupsDto: {
             entry_ids: number[];
             reason: string;
+            task_id: number;
         };
         IdentitySessionDto: {
             /** Format: date-time */
@@ -23662,6 +23677,8 @@ export interface components {
             entry: components["schemas"]["LookupEntryDto"] | null;
             /** @description Lines of that page that carry the title */
             excerpt: string;
+            /** @description Whether it is open and has been checked as many times as a lead may be */
+            exhausted: boolean;
             id: number;
             /** @description Latest session that checked it */
             lookup_id: number | null;
@@ -23699,6 +23716,8 @@ export interface components {
             entry: components["schemas"]["LookupEntryDto"] | null;
             /** @description Lines of that page that carry the title */
             excerpt: string;
+            /** @description Whether it is open and has been checked as many times as a lead may be */
+            exhausted: boolean;
             id: number;
             /** @description Latest session that checked it */
             lookup_id: number | null;
@@ -28625,7 +28644,6 @@ export interface components {
             enabled: number;
             stopped: number;
             total: number;
-            trial: number;
         };
         OwnedDecorationDto: {
             /** Format: date-time */
@@ -29325,32 +29343,6 @@ export interface components {
         ProductRefDto: {
             id: number;
             title: string;
-        };
-        ProgramDto: {
-            /** @description Calls a model and spends from the budget */
-            budgeted: boolean;
-            creates: components["schemas"]["EntryType"][];
-            description: string;
-            key: string;
-            label: string;
-            merges: boolean;
-            params: components["schemas"]["ProgramParamDto"][];
-            properties: components["schemas"]["TaskPropertiesDto"][];
-            rate: number;
-            schedule: string;
-        };
-        ProgramListDto: {
-            items: components["schemas"]["ProgramDto"][];
-            /** @description Properties a wiki bot may write, by entry type */
-            writable: components["schemas"]["TaskPropertiesDto"][];
-        };
-        ProgramParamDto: {
-            default: number;
-            key: string;
-            max: number;
-            min: number;
-            /** @enum {string} */
-            unit: "items" | "series" | "chars" | "lines" | "tokens" | "days" | "hours" | "minutes" | "parts" | "percent";
         };
         PromoBannerDto: {
             id: number;
@@ -31100,24 +31092,6 @@ export interface components {
             id: number;
             user: components["schemas"]["UserRefDto"];
         };
-        TaskBudgetDto: {
-            /** @description Average USD of the recent entries */
-            average: number | null;
-            /** @description Average USD of the recent entries spent on the limited channels this task is paced by */
-            charged: number | null;
-            /** @description USD per hour for this task now on the limited channels its scenes go through; null when none of them has a limit */
-            hourly: number | null;
-            /** @description Entries maintained today, Beijing time */
-            items_today: number;
-            /** @description Entries due for maintenance */
-            pending: number | null;
-            /** @description USD spent today, Beijing time */
-            spent_today: number;
-            /** @enum {string|null} */
-            state: "waiting" | "peak" | null;
-            /** @description Sum of the weights of the running tasks sharing a limited channel with this one, or of every running task when this one is not running */
-            weights: number;
-        };
         TaskChangeDto: {
             action: components["schemas"]["WikiLogAction"];
             actor: components["schemas"]["UserRefDto"];
@@ -31135,41 +31109,30 @@ export interface components {
         TaskDetailDto: {
             batches: components["schemas"]["TaskBatchDto"][];
             bot: components["schemas"]["TaskBotDto"];
-            /** @description Null for programs that do not call a model */
-            budget: components["schemas"]["TaskBudgetDto"] | null;
-            budget_weight: number;
             changes: components["schemas"]["TaskChangeDto"][];
-            creates: components["schemas"]["EntryType"][];
-            deferrable: boolean;
             description: string;
             enabled: boolean;
             /** Format: date-time */
             enabled_at: string | null;
             enabled_by: components["schemas"]["UserRefDto"] | null;
             id: number;
+            kind: components["schemas"]["WikiAgentKind"];
             /** Format: date-time */
             last_edit_at: string | null;
-            merges: boolean;
             name: string;
-            params: {
-                [key: string]: number;
-            };
-            program: string;
-            properties: components["schemas"]["TaskPropertiesDto"][];
-            /** @description Edits allowed per rate window */
-            rate: number;
+            /** @description Why the bot starts nothing at the moment, such as a fault of the page rendering service */
+            paused: string | null;
+            priority: number;
+            quota: components["schemas"]["TaskQuotaViewDto"];
             /** @description Applied edits counted for reverts, at most the stop window */
             recent: number;
-            /** @description Reverted edits among the recent ones */
+            /** @description Reverted or corrected edits among the recent ones */
             reverted: number;
-            /** @description Six-field cron expression in Asia/Shanghai */
-            schedule: string;
+            /** @description Collecting and image tasks: a six-field cron expression. Other tasks: a HH:MM-HH:MM window, or null for any time */
+            schedule: string | null;
+            scope: components["schemas"]["TaskScopeViewDto"];
             stopped_reason: components["schemas"]["WikiTaskStop"] | null;
-            trial_limit: number | null;
-            /** @description Edits made since the task was enabled */
-            trial_used: number;
-            /** @description Statements last written by the recent edits that failed citation verification and stayed unsourced */
-            unverified: number;
+            usage: components["schemas"]["TaskUsageDto"];
             /** @description Open constraint violations raised after the recent edits on the entries those edits touched */
             violations: number;
             writes: components["schemas"]["TaskWriteDto"][];
@@ -31180,73 +31143,107 @@ export interface components {
             id: number;
             name: string;
         };
+        TaskFilterDto: {
+            batch?: number;
+            fresh_days?: number;
+            fresh_recheck_days?: number;
+            gap_recheck_days?: number;
+            hot_count?: number;
+            lead_days?: number;
+            new_days?: number;
+            reasons?: ("fresh" | "new" | "hot" | "gap")[];
+            recheck_days?: number;
+        };
+        TaskFilterViewDto: {
+            batch: number;
+            fresh_days: number;
+            fresh_recheck_days: number;
+            gap_recheck_days: number;
+            hot_count: number;
+            lead_days: number;
+            new_days: number;
+            reasons: ("fresh" | "new" | "hot" | "gap")[];
+            recheck_days: number;
+        };
         TaskItemDto: {
             bot: components["schemas"]["TaskBotDto"];
-            /** @description Null for programs that do not call a model */
-            budget: components["schemas"]["TaskBudgetDto"] | null;
-            budget_weight: number;
-            creates: components["schemas"]["EntryType"][];
-            deferrable: boolean;
             description: string;
             enabled: boolean;
             /** Format: date-time */
             enabled_at: string | null;
             enabled_by: components["schemas"]["UserRefDto"] | null;
             id: number;
+            kind: components["schemas"]["WikiAgentKind"];
             /** Format: date-time */
             last_edit_at: string | null;
-            merges: boolean;
             name: string;
-            program: string;
-            properties: components["schemas"]["TaskPropertiesDto"][];
-            /** @description Edits allowed per rate window */
-            rate: number;
+            /** @description Why the bot starts nothing at the moment, such as a fault of the page rendering service */
+            paused: string | null;
+            priority: number;
+            quota: components["schemas"]["TaskQuotaViewDto"];
             /** @description Applied edits counted for reverts, at most the stop window */
             recent: number;
-            /** @description Reverted edits among the recent ones */
+            /** @description Reverted or corrected edits among the recent ones */
             reverted: number;
-            /** @description Six-field cron expression in Asia/Shanghai */
-            schedule: string;
+            /** @description Collecting and image tasks: a six-field cron expression. Other tasks: a HH:MM-HH:MM window, or null for any time */
+            schedule: string | null;
+            scope: components["schemas"]["TaskScopeViewDto"];
             stopped_reason: components["schemas"]["WikiTaskStop"] | null;
-            trial_limit: number | null;
-            /** @description Edits made since the task was enabled */
-            trial_used: number;
-            /** @description Statements last written by the recent edits that failed citation verification and stayed unsourced */
-            unverified: number;
+            usage: components["schemas"]["TaskUsageDto"];
             /** @description Open constraint violations raised after the recent edits on the entries those edits touched */
             violations: number;
+        };
+        TaskKindDto: {
+            /** @description Filters this kind of task reads */
+            filters: string[];
+            kind: components["schemas"]["WikiAgentKind"];
+            /** @enum {string} */
+            schedule: "cron" | "window";
+            /** @description Scope a new task of this kind starts with */
+            scope: components["schemas"]["TaskScopeViewDto"];
+        };
+        TaskKindListDto: {
+            items: components["schemas"]["TaskKindDto"][];
+            /** @description Properties of each entry type a task can be given */
+            writable: components["schemas"]["TaskPropertiesDto"][];
         };
         TaskPropertiesDto: {
             properties: components["schemas"]["EntryProperty"][];
             type: components["schemas"]["EntryType"];
         };
-        TaskStateDto: {
-            bot: components["schemas"]["TaskBotDto"];
-            budget_weight: number;
-            creates: components["schemas"]["EntryType"][];
-            deferrable: boolean;
-            description: string;
-            enabled: boolean;
-            /** Format: date-time */
-            enabled_at: string | null;
-            enabled_by: components["schemas"]["UserRefDto"] | null;
-            id: number;
-            merges: boolean;
-            name: string;
-            /** @description Parameters of the program, defaults filled in */
-            params: {
-                [key: string]: number;
+        TaskQuotaDto: {
+            /** @description Runs allowed per day */
+            runs?: number | null;
+            /** @description Model spend allowed per day, in USD */
+            usd?: number | null;
+        };
+        TaskQuotaViewDto: {
+            runs: number | null;
+            usd: number | null;
+        };
+        TaskScopeDto: {
+            creates?: components["schemas"]["EntryType"][];
+            filter?: components["schemas"]["TaskFilterDto"];
+            merges?: boolean;
+            /** @description Properties the task fills and may write, by entry type */
+            properties?: {
+                [key: string]: string[];
             };
-            /** @description Why the program starts nothing and holds what it was doing at the moment, such as a fault of the page rendering service; null while nothing holds it back */
-            paused: string | null;
-            program: string;
+        };
+        TaskScopeViewDto: {
+            creates: components["schemas"]["EntryType"][];
+            /** @description Filters with the defaults filled in */
+            filter: components["schemas"]["TaskFilterViewDto"];
+            merges: boolean;
             properties: components["schemas"]["TaskPropertiesDto"][];
-            /** @description Edits allowed per rate window */
-            rate: number;
-            /** @description Six-field cron expression in Asia/Shanghai */
-            schedule: string;
-            stopped_reason: components["schemas"]["WikiTaskStop"] | null;
-            trial_limit: number | null;
+        };
+        TaskUsageDto: {
+            /** @description Items due now */
+            pending: number;
+            /** @description Runs started today, Beijing time */
+            runs_today: number;
+            /** @description USD spent on runs today, Beijing time */
+            spent_today: number;
         };
         TaskWriteDto: {
             /** @description Statements this task wrote in the last 30 days */
@@ -32059,6 +32056,24 @@ export interface components {
             client_id: string;
             client_secret: string;
         };
+        UpdateBotSettingsDto: {
+            /** @description Runs at the same time across all tasks of the bot */
+            concurrency: number;
+            /** @description Tokens of context before the run is condensed */
+            context_budget: number;
+            /** @description Tokens of the latest steps kept as they are when condensing */
+            context_tail: number;
+            /** @description Largest perceptual hash distance at which two images count as near */
+            image_distance: number;
+            /** @description Characters a tool result shows at most */
+            output_chars: number;
+            /** @description Lines a tool result shows at most */
+            output_lines: number;
+            /** @description Tool calls the bot may make while reviewing a saved edit */
+            review_calls: number;
+            /** @enum {string} */
+            scene: "novel_translate" | "manga_translate" | "manga_vision" | "moderation" | "image_moderation" | "epub_judge" | "telegram_chat" | "telegram_private" | "novel_volume_align" | "novel_content_gate" | "manga_credit_check" | "manga_chapter_plan" | "manga_place" | "wiki_image_check" | "entry_check" | "wiki_agent";
+        };
         UpdateCheckInSettingsDto: {
             check_in_daily_point_max?: number;
             check_in_daily_point_min?: number;
@@ -32731,26 +32746,14 @@ export interface components {
             spoiler?: boolean;
         };
         UpdateTaskDto: {
-            /** @description Share of the hourly model budget, by weight */
-            budget_weight?: number;
-            creates?: components["schemas"]["EntryType"][];
-            /** @description Does not run during peak hours */
-            deferrable?: boolean;
             description?: string;
-            merges?: boolean;
             name?: string;
-            /** @description Program parameters by key */
-            params?: {
-                [key: string]: number;
-            };
-            /** @description Writable properties by entry type */
-            properties?: {
-                [key: string]: string[];
-            };
-            /** @description Edits allowed per rate window */
-            rate?: number;
-            /** @description Six-field cron expression in Asia/Shanghai, seconds first */
-            schedule?: string;
+            /** @description Higher runs first when tasks compete for the bot */
+            priority?: number;
+            quota?: components["schemas"]["TaskQuotaDto"];
+            /** @description Collecting and image tasks: a six-field cron expression in Asia/Shanghai. Other tasks: a HH:MM-HH:MM window, or null for any time */
+            schedule?: string | null;
+            scope?: components["schemas"]["TaskScopeDto"];
         };
         UpdateTelegramGroupDto: {
             chat_enabled: boolean;
@@ -33146,9 +33149,9 @@ export interface components {
         /** @enum {string} */
         WikiAgentEnd: "SELF" | "IDLE" | "OPERATOR" | "TIME" | "CALLS" | "OUTAGE" | "ERROR";
         /** @enum {string} */
-        WikiAgentEventType: "SYSTEM" | "BRIEF" | "TEXT" | "REASONING" | "CALL" | "RESULT" | "CONDENSE" | "STATE" | "DRAFT" | "SAVE" | "REVIEW" | "MESSAGE" | "HALT" | "PAUSE" | "RESUME" | "ERROR";
+        WikiAgentEventType: "SYSTEM" | "BRIEF" | "TEXT" | "REASONING" | "CALL" | "RESULT" | "CONDENSE" | "STATE" | "DRAFT" | "SAVE" | "FINISH" | "REVIEW" | "MESSAGE" | "HALT" | "PAUSE" | "RESUME" | "ERROR";
         /** @enum {string} */
-        WikiAgentKind: "ENTRY" | "LEAD" | "SCOUT";
+        WikiAgentKind: "ENTRY" | "LEAD" | "SCOUT" | "IMAGE" | "PATROL";
         /** @enum {string} */
         WikiAgentOutcome: "WRITTEN" | "PRESENT" | "NOT_FOUND" | "UNSURE";
         /** @enum {string} */
@@ -33158,7 +33161,7 @@ export interface components {
         /** @enum {string} */
         WikiLeadState: "OPEN" | "CREATED" | "EXISTING" | "REJECTED";
         /** @enum {string} */
-        WikiLogAction: "LOCK" | "UNLOCK" | "GRANT" | "REVOKE" | "BAN" | "UNBAN" | "TASK_ENABLE" | "TASK_STOP" | "TASK_CREATE" | "TASK_UPDATE" | "BOT_CREATE" | "BOT_DISABLE" | "BOT_ENABLE" | "MERGE" | "DELETE" | "RESTORE";
+        WikiLogAction: "LOCK" | "UNLOCK" | "GRANT" | "REVOKE" | "BAN" | "UNBAN" | "TASK_ENABLE" | "TASK_STOP" | "TASK_CREATE" | "TASK_UPDATE" | "TASK_DELETE" | "BOT_CREATE" | "BOT_DISABLE" | "BOT_ENABLE" | "BOT_UPDATE" | "MERGE" | "DELETE" | "RESTORE";
         /** @enum {string} */
         WikiLookupCallState: "RUNNING" | "OK" | "FAILED";
         /** @enum {string} */
@@ -43660,6 +43663,50 @@ export interface operations {
             };
         };
     };
+    AdminBotController_getSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BotSettingsDto"];
+                };
+            };
+        };
+    };
+    AdminBotController_updateSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateBotSettingsDto"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     AdminBotController_suspend: {
         parameters: {
             query?: never;
@@ -44609,25 +44656,6 @@ export interface operations {
             };
         };
     };
-    AdminTaskController_getPrograms: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProgramListDto"];
-                };
-            };
-        };
-    };
     AdminQueueController_getDue: {
         parameters: {
             query: {
@@ -44752,6 +44780,7 @@ export interface operations {
     AdminQueueController_release: {
         parameters: {
             query: {
+                task_id: number;
                 /** @description Entry ids; repeat the parameter or separate with commas */
                 entry_ids: number[];
             };
@@ -44848,9 +44877,9 @@ export interface operations {
     };
     AdminQueueController_withdraw: {
         parameters: {
-            query?: {
+            query: {
                 /** @description Withdraws every request of this task when no entry ids are given */
-                task_id?: number;
+                task_id: number;
                 /** @description Entry ids; repeat the parameter or separate with commas */
                 entry_ids?: number[];
             };
@@ -45774,12 +45803,30 @@ export interface operations {
             };
         };
     };
+    AdminTaskController_getKinds: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskKindListDto"];
+                };
+            };
+        };
+    };
     AdminTaskController_getList: {
         parameters: {
             query?: {
                 bot_id?: number;
-                /** @description Only the tasks of this program */
-                program?: "record_link" | "record_follow" | "credit_link" | "game_link" | "basis_cite" | "character_merge" | "fourth_tier" | "route_pages" | "import_fill" | "identifier_merge" | "constraint_check" | "agent" | "scout" | "lead" | "image_rating";
+                kind?: components["schemas"]["WikiAgentKind"];
             };
             header?: never;
             path?: never;
@@ -45820,29 +45867,6 @@ export interface operations {
             };
         };
     };
-    AdminTaskController_getStates: {
-        parameters: {
-            query?: {
-                bot_id?: number;
-                /** @description Only the tasks of this program */
-                program?: "record_link" | "record_follow" | "credit_link" | "game_link" | "basis_cite" | "character_merge" | "fourth_tier" | "route_pages" | "import_fill" | "identifier_merge" | "constraint_check" | "agent" | "scout" | "lead" | "image_rating";
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TaskStateDto"][];
-                };
-            };
-        };
-    };
     AdminTaskController_getById: {
         parameters: {
             query?: never;
@@ -45861,6 +45885,25 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["TaskDetailDto"];
                 };
+            };
+        };
+    };
+    AdminTaskController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -45942,7 +45985,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description A run of the task has started */
+            /** @description Brings the due items of the task forward; the bot takes them within its limit */
             202: {
                 headers: {
                     [name: string]: unknown;
@@ -45955,7 +45998,7 @@ export interface operations {
         parameters: {
             query: {
                 /** @description AI 用途 */
-                scene: "novel_translate" | "manga_translate" | "manga_vision" | "moderation" | "image_moderation" | "epub_judge" | "telegram_chat" | "telegram_private" | "novel_volume_align" | "novel_content_gate" | "manga_credit_check" | "manga_chapter_plan" | "manga_place" | "wiki_image_check" | "entry_check" | "wiki_agent" | "wiki_scout" | "wiki_lead";
+                scene: "novel_translate" | "manga_translate" | "manga_vision" | "moderation" | "image_moderation" | "epub_judge" | "telegram_chat" | "telegram_private" | "novel_volume_align" | "novel_content_gate" | "manga_credit_check" | "manga_chapter_plan" | "manga_place" | "wiki_image_check" | "entry_check" | "wiki_agent";
                 /** @description 只列出能识别图片的模型 */
                 vision?: boolean;
             };

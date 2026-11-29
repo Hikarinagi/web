@@ -11285,6 +11285,71 @@
         ],
         "type": "object"
       },
+      "BotSceneDto": {
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label"
+        ],
+        "type": "object"
+      },
+      "BotSettingsDto": {
+        "properties": {
+          "concurrency": {
+            "type": "number"
+          },
+          "context_budget": {
+            "type": "number"
+          },
+          "context_tail": {
+            "type": "number"
+          },
+          "id": {
+            "type": "number"
+          },
+          "image_distance": {
+            "type": "number"
+          },
+          "output_chars": {
+            "type": "number"
+          },
+          "output_lines": {
+            "type": "number"
+          },
+          "review_calls": {
+            "type": "number"
+          },
+          "scene": {
+            "type": "string"
+          },
+          "scenes": {
+            "items": {
+              "$ref": "#/components/schemas/BotSceneDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "scene",
+          "context_budget",
+          "context_tail",
+          "output_lines",
+          "output_chars",
+          "review_calls",
+          "concurrency",
+          "image_distance",
+          "scenes"
+        ],
+        "type": "object"
+      },
       "BulkAdjustPointDto": {
         "properties": {
           "action": {
@@ -16129,34 +16194,21 @@
             "maxLength": 500,
             "type": "string"
           },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentKind"
+              }
+            ]
+          },
           "name": {
             "maxLength": 100,
             "minLength": 1,
             "type": "string"
-          },
-          "program": {
-            "enum": [
-              "record_link",
-              "record_follow",
-              "credit_link",
-              "game_link",
-              "basis_cite",
-              "character_merge",
-              "fourth_tier",
-              "route_pages",
-              "import_fill",
-              "identifier_merge",
-              "constraint_check",
-              "agent",
-              "scout",
-              "lead",
-              "image_rating"
-            ],
-            "type": "string"
           }
         },
         "required": [
-          "program",
+          "kind",
           "bot_id",
           "name"
         ],
@@ -16418,9 +16470,14 @@
             "maxItems": 500,
             "minItems": 1,
             "type": "array"
+          },
+          "task_id": {
+            "minimum": 1,
+            "type": "number"
           }
         },
         "required": [
+          "task_id",
           "entry_ids",
           "due_at"
         ],
@@ -16857,8 +16914,8 @@
             "enum": [
               "PERSON",
               "CHARACTER",
-              "LIGHT_NOVEL",
               "MANGA",
+              "LIGHT_NOVEL",
               "GALGAME",
               "PRODUCER",
               "LIGHT_NOVEL_VOLUME",
@@ -19841,13 +19898,6 @@
             "maxLength": 1000,
             "minLength": 1,
             "type": "string"
-          },
-          "trial_limit": {
-            "description": "Edits allowed before the task stops on its own; null for no limit",
-            "maximum": 100000,
-            "minimum": 1,
-            "nullable": true,
-            "type": "number"
           }
         },
         "required": [
@@ -27728,9 +27778,14 @@
             "maxLength": 500,
             "minLength": 1,
             "type": "string"
+          },
+          "task_id": {
+            "minimum": 1,
+            "type": "number"
           }
         },
         "required": [
+          "task_id",
           "entry_ids",
           "reason"
         ],
@@ -28195,6 +28250,10 @@
             "description": "Lines of that page that carry the title",
             "type": "string"
           },
+          "exhausted": {
+            "description": "Whether it is open and has been checked as many times as a lead may be",
+            "type": "boolean"
+          },
           "id": {
             "type": "number"
           },
@@ -28291,6 +28350,7 @@
           "scout_run_id",
           "user",
           "attempts",
+          "exhausted",
           "running",
           "lookup_id",
           "created_at",
@@ -28326,6 +28386,10 @@
           "excerpt": {
             "description": "Lines of that page that carry the title",
             "type": "string"
+          },
+          "exhausted": {
+            "description": "Whether it is open and has been checked as many times as a lead may be",
+            "type": "boolean"
           },
           "id": {
             "type": "number"
@@ -28416,6 +28480,7 @@
           "scout_run_id",
           "user",
           "attempts",
+          "exhausted",
           "running",
           "lookup_id",
           "created_at",
@@ -46669,15 +46734,11 @@
           },
           "total": {
             "type": "number"
-          },
-          "trial": {
-            "type": "number"
           }
         },
         "required": [
           "total",
           "enabled",
-          "trial",
           "stopped",
           "auto_stopped"
         ],
@@ -49655,124 +49716,6 @@
         "required": [
           "id",
           "title"
-        ],
-        "type": "object"
-      },
-      "ProgramDto": {
-        "properties": {
-          "budgeted": {
-            "description": "Calls a model and spends from the budget",
-            "type": "boolean"
-          },
-          "creates": {
-            "items": {
-              "$ref": "#/components/schemas/EntryType"
-            },
-            "type": "array"
-          },
-          "description": {
-            "type": "string"
-          },
-          "key": {
-            "type": "string"
-          },
-          "label": {
-            "type": "string"
-          },
-          "merges": {
-            "type": "boolean"
-          },
-          "params": {
-            "items": {
-              "$ref": "#/components/schemas/ProgramParamDto"
-            },
-            "type": "array"
-          },
-          "properties": {
-            "items": {
-              "$ref": "#/components/schemas/TaskPropertiesDto"
-            },
-            "type": "array"
-          },
-          "rate": {
-            "type": "number"
-          },
-          "schedule": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "key",
-          "label",
-          "description",
-          "budgeted",
-          "schedule",
-          "rate",
-          "params",
-          "creates",
-          "properties",
-          "merges"
-        ],
-        "type": "object"
-      },
-      "ProgramListDto": {
-        "properties": {
-          "items": {
-            "items": {
-              "$ref": "#/components/schemas/ProgramDto"
-            },
-            "type": "array"
-          },
-          "writable": {
-            "description": "Properties a wiki bot may write, by entry type",
-            "items": {
-              "$ref": "#/components/schemas/TaskPropertiesDto"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "items",
-          "writable"
-        ],
-        "type": "object"
-      },
-      "ProgramParamDto": {
-        "properties": {
-          "default": {
-            "type": "number"
-          },
-          "key": {
-            "type": "string"
-          },
-          "max": {
-            "type": "number"
-          },
-          "min": {
-            "type": "number"
-          },
-          "unit": {
-            "enum": [
-              "items",
-              "series",
-              "chars",
-              "lines",
-              "tokens",
-              "days",
-              "hours",
-              "minutes",
-              "parts",
-              "percent"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "key",
-          "default",
-          "min",
-          "max",
-          "unit"
         ],
         "type": "object"
       },
@@ -57096,61 +57039,6 @@
         ],
         "type": "object"
       },
-      "TaskBudgetDto": {
-        "properties": {
-          "average": {
-            "description": "Average USD of the recent entries",
-            "nullable": true,
-            "type": "number"
-          },
-          "charged": {
-            "description": "Average USD of the recent entries spent on the limited channels this task is paced by",
-            "nullable": true,
-            "type": "number"
-          },
-          "hourly": {
-            "description": "USD per hour for this task now on the limited channels its scenes go through; null when none of them has a limit",
-            "nullable": true,
-            "type": "number"
-          },
-          "items_today": {
-            "description": "Entries maintained today, Beijing time",
-            "type": "number"
-          },
-          "pending": {
-            "description": "Entries due for maintenance",
-            "nullable": true,
-            "type": "number"
-          },
-          "spent_today": {
-            "description": "USD spent today, Beijing time",
-            "type": "number"
-          },
-          "state": {
-            "enum": [
-              "waiting",
-              "peak"
-            ],
-            "nullable": true,
-            "type": "string"
-          },
-          "weights": {
-            "description": "Sum of the weights of the running tasks sharing a limited channel with this one, or of every running task when this one is not running",
-            "type": "number"
-          }
-        },
-        "required": [
-          "hourly",
-          "weights",
-          "average",
-          "charged",
-          "spent_today",
-          "items_today",
-          "pending",
-          "state"
-        ],
-        "type": "object"
-      },
       "TaskChangeDto": {
         "properties": {
           "action": {
@@ -57211,33 +57099,11 @@
           "bot": {
             "$ref": "#/components/schemas/TaskBotDto"
           },
-          "budget": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/TaskBudgetDto"
-              }
-            ],
-            "description": "Null for programs that do not call a model",
-            "nullable": true,
-            "type": "object"
-          },
-          "budget_weight": {
-            "type": "number"
-          },
           "changes": {
             "items": {
               "$ref": "#/components/schemas/TaskChangeDto"
             },
             "type": "array"
-          },
-          "creates": {
-            "items": {
-              "$ref": "#/components/schemas/EntryType"
-            },
-            "type": "array"
-          },
-          "deferrable": {
-            "type": "boolean"
           },
           "description": {
             "type": "string"
@@ -57262,47 +57128,47 @@
           "id": {
             "type": "number"
           },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentKind"
+              }
+            ]
+          },
           "last_edit_at": {
             "format": "date-time",
             "nullable": true,
             "type": "string"
           },
-          "merges": {
-            "type": "boolean"
-          },
           "name": {
             "type": "string"
           },
-          "params": {
-            "additionalProperties": {
-              "type": "integer"
-            },
-            "type": "object"
-          },
-          "program": {
+          "paused": {
+            "description": "Why the bot starts nothing at the moment, such as a fault of the page rendering service",
+            "nullable": true,
             "type": "string"
           },
-          "properties": {
-            "items": {
-              "$ref": "#/components/schemas/TaskPropertiesDto"
-            },
-            "type": "array"
-          },
-          "rate": {
-            "description": "Edits allowed per rate window",
+          "priority": {
             "type": "number"
+          },
+          "quota": {
+            "$ref": "#/components/schemas/TaskQuotaViewDto"
           },
           "recent": {
             "description": "Applied edits counted for reverts, at most the stop window",
             "type": "number"
           },
           "reverted": {
-            "description": "Reverted edits among the recent ones",
+            "description": "Reverted or corrected edits among the recent ones",
             "type": "number"
           },
           "schedule": {
-            "description": "Six-field cron expression in Asia/Shanghai",
+            "description": "Collecting and image tasks: a six-field cron expression. Other tasks: a HH:MM-HH:MM window, or null for any time",
+            "nullable": true,
             "type": "string"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/TaskScopeViewDto"
           },
           "stopped_reason": {
             "allOf": [
@@ -57312,17 +57178,8 @@
             ],
             "nullable": true
           },
-          "trial_limit": {
-            "nullable": true,
-            "type": "number"
-          },
-          "trial_used": {
-            "description": "Edits made since the task was enabled",
-            "type": "number"
-          },
-          "unverified": {
-            "description": "Statements last written by the recent edits that failed citation verification and stayed unsourced",
-            "type": "number"
+          "usage": {
+            "$ref": "#/components/schemas/TaskUsageDto"
           },
           "violations": {
             "description": "Open constraint violations raised after the recent edits on the entries those edits touched",
@@ -57337,30 +57194,24 @@
         },
         "required": [
           "id",
-          "program",
+          "kind",
           "name",
           "description",
           "bot",
-          "creates",
-          "properties",
-          "merges",
+          "scope",
           "schedule",
-          "rate",
+          "priority",
+          "quota",
           "enabled",
-          "trial_limit",
-          "trial_used",
           "stopped_reason",
           "enabled_by",
           "enabled_at",
+          "paused",
           "last_edit_at",
           "recent",
           "reverted",
-          "unverified",
           "violations",
-          "budget_weight",
-          "deferrable",
-          "budget",
-          "params",
+          "usage",
           "writes",
           "batches",
           "changes"
@@ -57387,32 +57238,120 @@
         ],
         "type": "object"
       },
+      "TaskFilterDto": {
+        "properties": {
+          "batch": {
+            "maximum": 1000,
+            "minimum": 1,
+            "type": "number"
+          },
+          "fresh_days": {
+            "maximum": 365,
+            "minimum": 1,
+            "type": "number"
+          },
+          "fresh_recheck_days": {
+            "maximum": 60,
+            "minimum": 1,
+            "type": "number"
+          },
+          "gap_recheck_days": {
+            "maximum": 730,
+            "minimum": 1,
+            "type": "number"
+          },
+          "hot_count": {
+            "maximum": 100000,
+            "minimum": 0,
+            "type": "number"
+          },
+          "lead_days": {
+            "maximum": 365,
+            "minimum": 1,
+            "type": "number"
+          },
+          "new_days": {
+            "maximum": 365,
+            "minimum": 1,
+            "type": "number"
+          },
+          "reasons": {
+            "items": {
+              "enum": [
+                "fresh",
+                "new",
+                "hot",
+                "gap"
+              ],
+              "type": "string"
+            },
+            "type": "array",
+            "uniqueItems": true
+          },
+          "recheck_days": {
+            "maximum": 365,
+            "minimum": 1,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "TaskFilterViewDto": {
+        "properties": {
+          "batch": {
+            "type": "number"
+          },
+          "fresh_days": {
+            "type": "number"
+          },
+          "fresh_recheck_days": {
+            "type": "number"
+          },
+          "gap_recheck_days": {
+            "type": "number"
+          },
+          "hot_count": {
+            "type": "number"
+          },
+          "lead_days": {
+            "type": "number"
+          },
+          "new_days": {
+            "type": "number"
+          },
+          "reasons": {
+            "items": {
+              "enum": [
+                "fresh",
+                "new",
+                "hot",
+                "gap"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "recheck_days": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "reasons",
+          "fresh_days",
+          "new_days",
+          "hot_count",
+          "recheck_days",
+          "fresh_recheck_days",
+          "gap_recheck_days",
+          "lead_days",
+          "batch"
+        ],
+        "type": "object"
+      },
       "TaskItemDto": {
         "properties": {
           "bot": {
             "$ref": "#/components/schemas/TaskBotDto"
-          },
-          "budget": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/TaskBudgetDto"
-              }
-            ],
-            "description": "Null for programs that do not call a model",
-            "nullable": true,
-            "type": "object"
-          },
-          "budget_weight": {
-            "type": "number"
-          },
-          "creates": {
-            "items": {
-              "$ref": "#/components/schemas/EntryType"
-            },
-            "type": "array"
-          },
-          "deferrable": {
-            "type": "boolean"
           },
           "description": {
             "type": "string"
@@ -57437,41 +57376,47 @@
           "id": {
             "type": "number"
           },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentKind"
+              }
+            ]
+          },
           "last_edit_at": {
             "format": "date-time",
             "nullable": true,
             "type": "string"
           },
-          "merges": {
-            "type": "boolean"
-          },
           "name": {
             "type": "string"
           },
-          "program": {
+          "paused": {
+            "description": "Why the bot starts nothing at the moment, such as a fault of the page rendering service",
+            "nullable": true,
             "type": "string"
           },
-          "properties": {
-            "items": {
-              "$ref": "#/components/schemas/TaskPropertiesDto"
-            },
-            "type": "array"
-          },
-          "rate": {
-            "description": "Edits allowed per rate window",
+          "priority": {
             "type": "number"
+          },
+          "quota": {
+            "$ref": "#/components/schemas/TaskQuotaViewDto"
           },
           "recent": {
             "description": "Applied edits counted for reverts, at most the stop window",
             "type": "number"
           },
           "reverted": {
-            "description": "Reverted edits among the recent ones",
+            "description": "Reverted or corrected edits among the recent ones",
             "type": "number"
           },
           "schedule": {
-            "description": "Six-field cron expression in Asia/Shanghai",
+            "description": "Collecting and image tasks: a six-field cron expression. Other tasks: a HH:MM-HH:MM window, or null for any time",
+            "nullable": true,
             "type": "string"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/TaskScopeViewDto"
           },
           "stopped_reason": {
             "allOf": [
@@ -57481,17 +57426,8 @@
             ],
             "nullable": true
           },
-          "trial_limit": {
-            "nullable": true,
-            "type": "number"
-          },
-          "trial_used": {
-            "description": "Edits made since the task was enabled",
-            "type": "number"
-          },
-          "unverified": {
-            "description": "Statements last written by the recent edits that failed citation verification and stayed unsourced",
-            "type": "number"
+          "usage": {
+            "$ref": "#/components/schemas/TaskUsageDto"
           },
           "violations": {
             "description": "Open constraint violations raised after the recent edits on the entries those edits touched",
@@ -57500,29 +57436,86 @@
         },
         "required": [
           "id",
-          "program",
+          "kind",
           "name",
           "description",
           "bot",
-          "creates",
-          "properties",
-          "merges",
+          "scope",
           "schedule",
-          "rate",
+          "priority",
+          "quota",
           "enabled",
-          "trial_limit",
-          "trial_used",
           "stopped_reason",
           "enabled_by",
           "enabled_at",
+          "paused",
           "last_edit_at",
           "recent",
           "reverted",
-          "unverified",
           "violations",
-          "budget_weight",
-          "deferrable",
-          "budget"
+          "usage"
+        ],
+        "type": "object"
+      },
+      "TaskKindDto": {
+        "properties": {
+          "filters": {
+            "description": "Filters this kind of task reads",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentKind"
+              }
+            ]
+          },
+          "schedule": {
+            "enum": [
+              "cron",
+              "window"
+            ],
+            "type": "string"
+          },
+          "scope": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaskScopeViewDto"
+              }
+            ],
+            "description": "Scope a new task of this kind starts with"
+          }
+        },
+        "required": [
+          "kind",
+          "filters",
+          "schedule",
+          "scope"
+        ],
+        "type": "object"
+      },
+      "TaskKindListDto": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TaskKindDto"
+            },
+            "type": "array"
+          },
+          "writable": {
+            "description": "Properties of each entry type a task can be given",
+            "items": {
+              "$ref": "#/components/schemas/TaskPropertiesDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "items",
+          "writable"
         ],
         "type": "object"
       },
@@ -57548,114 +57541,122 @@
         ],
         "type": "object"
       },
-      "TaskStateDto": {
+      "TaskQuotaDto": {
         "properties": {
-          "bot": {
-            "$ref": "#/components/schemas/TaskBotDto"
-          },
-          "budget_weight": {
+          "runs": {
+            "description": "Runs allowed per day",
+            "maximum": 100000,
+            "minimum": 1,
+            "nullable": true,
             "type": "number"
           },
+          "usd": {
+            "description": "Model spend allowed per day, in USD",
+            "maximum": 100000,
+            "minimum": 0.01,
+            "nullable": true,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "TaskQuotaViewDto": {
+        "properties": {
+          "runs": {
+            "nullable": true,
+            "type": "number"
+          },
+          "usd": {
+            "nullable": true,
+            "type": "number"
+          }
+        },
+        "required": [
+          "runs",
+          "usd"
+        ],
+        "type": "object"
+      },
+      "TaskScopeDto": {
+        "properties": {
           "creates": {
             "items": {
               "$ref": "#/components/schemas/EntryType"
             },
             "type": "array"
           },
-          "deferrable": {
-            "type": "boolean"
-          },
-          "description": {
-            "type": "string"
-          },
-          "enabled": {
-            "type": "boolean"
-          },
-          "enabled_at": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "enabled_by": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UserRefDto"
-              }
-            ],
-            "nullable": true,
-            "type": "object"
-          },
-          "id": {
-            "type": "number"
+          "filter": {
+            "$ref": "#/components/schemas/TaskFilterDto"
           },
           "merges": {
             "type": "boolean"
           },
-          "name": {
-            "type": "string"
-          },
-          "params": {
+          "properties": {
             "additionalProperties": {
-              "type": "integer"
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             },
-            "description": "Parameters of the program, defaults filled in",
+            "description": "Properties the task fills and may write, by entry type",
             "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "TaskScopeViewDto": {
+        "properties": {
+          "creates": {
+            "items": {
+              "$ref": "#/components/schemas/EntryType"
+            },
+            "type": "array"
           },
-          "paused": {
-            "description": "Why the program starts nothing and holds what it was doing at the moment, such as a fault of the page rendering service; null while nothing holds it back",
-            "nullable": true,
-            "type": "string"
+          "filter": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaskFilterViewDto"
+              }
+            ],
+            "description": "Filters with the defaults filled in"
           },
-          "program": {
-            "type": "string"
+          "merges": {
+            "type": "boolean"
           },
           "properties": {
             "items": {
               "$ref": "#/components/schemas/TaskPropertiesDto"
             },
             "type": "array"
-          },
-          "rate": {
-            "description": "Edits allowed per rate window",
+          }
+        },
+        "required": [
+          "creates",
+          "properties",
+          "merges",
+          "filter"
+        ],
+        "type": "object"
+      },
+      "TaskUsageDto": {
+        "properties": {
+          "pending": {
+            "description": "Items due now",
             "type": "number"
           },
-          "schedule": {
-            "description": "Six-field cron expression in Asia/Shanghai",
-            "type": "string"
+          "runs_today": {
+            "description": "Runs started today, Beijing time",
+            "type": "number"
           },
-          "stopped_reason": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/WikiTaskStop"
-              }
-            ],
-            "nullable": true
-          },
-          "trial_limit": {
-            "nullable": true,
+          "spent_today": {
+            "description": "USD spent on runs today, Beijing time",
             "type": "number"
           }
         },
         "required": [
-          "id",
-          "program",
-          "name",
-          "description",
-          "bot",
-          "creates",
-          "properties",
-          "merges",
-          "schedule",
-          "rate",
-          "enabled",
-          "trial_limit",
-          "stopped_reason",
-          "paused",
-          "enabled_by",
-          "enabled_at",
-          "budget_weight",
-          "deferrable",
-          "params"
+          "runs_today",
+          "spent_today",
+          "pending"
         ],
         "type": "object"
       },
@@ -61138,6 +61139,84 @@
         ],
         "type": "object"
       },
+      "UpdateBotSettingsDto": {
+        "properties": {
+          "concurrency": {
+            "description": "Runs at the same time across all tasks of the bot",
+            "maximum": 64,
+            "minimum": 1,
+            "type": "number"
+          },
+          "context_budget": {
+            "description": "Tokens of context before the run is condensed",
+            "maximum": 2000000,
+            "minimum": 20000,
+            "type": "number"
+          },
+          "context_tail": {
+            "description": "Tokens of the latest steps kept as they are when condensing",
+            "maximum": 200000,
+            "minimum": 1000,
+            "type": "number"
+          },
+          "image_distance": {
+            "description": "Largest perceptual hash distance at which two images count as near",
+            "maximum": 32,
+            "minimum": 0,
+            "type": "number"
+          },
+          "output_chars": {
+            "description": "Characters a tool result shows at most",
+            "maximum": 500000,
+            "minimum": 2000,
+            "type": "number"
+          },
+          "output_lines": {
+            "description": "Lines a tool result shows at most",
+            "maximum": 20000,
+            "minimum": 50,
+            "type": "number"
+          },
+          "review_calls": {
+            "description": "Tool calls the bot may make while reviewing a saved edit",
+            "maximum": 200,
+            "minimum": 0,
+            "type": "number"
+          },
+          "scene": {
+            "enum": [
+              "novel_translate",
+              "manga_translate",
+              "manga_vision",
+              "moderation",
+              "image_moderation",
+              "epub_judge",
+              "telegram_chat",
+              "telegram_private",
+              "novel_volume_align",
+              "novel_content_gate",
+              "manga_credit_check",
+              "manga_chapter_plan",
+              "manga_place",
+              "wiki_image_check",
+              "entry_check",
+              "wiki_agent"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "scene",
+          "context_budget",
+          "context_tail",
+          "output_lines",
+          "output_chars",
+          "review_calls",
+          "concurrency",
+          "image_distance"
+        ],
+        "type": "object"
+      },
       "UpdateCheckInSettingsDto": {
         "properties": {
           "check_in_daily_point_max": {
@@ -63644,62 +63723,33 @@
       },
       "UpdateTaskDto": {
         "properties": {
-          "budget_weight": {
-            "description": "Share of the hourly model budget, by weight",
-            "maximum": 1000,
-            "minimum": 1,
-            "type": "number"
-          },
-          "creates": {
-            "items": {
-              "$ref": "#/components/schemas/EntryType"
-            },
-            "type": "array"
-          },
-          "deferrable": {
-            "description": "Does not run during peak hours",
-            "type": "boolean"
-          },
           "description": {
             "maxLength": 500,
             "type": "string"
-          },
-          "merges": {
-            "type": "boolean"
           },
           "name": {
             "maxLength": 100,
             "minLength": 1,
             "type": "string"
           },
-          "params": {
-            "additionalProperties": {
-              "type": "integer"
-            },
-            "description": "Program parameters by key",
-            "type": "object"
-          },
-          "properties": {
-            "additionalProperties": {
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
-            },
-            "description": "Writable properties by entry type",
-            "type": "object"
-          },
-          "rate": {
-            "description": "Edits allowed per rate window",
-            "maximum": 100000,
-            "minimum": 1,
+          "priority": {
+            "description": "Higher runs first when tasks compete for the bot",
+            "maximum": 1000,
+            "minimum": -1000,
             "type": "number"
           },
+          "quota": {
+            "$ref": "#/components/schemas/TaskQuotaDto"
+          },
           "schedule": {
-            "description": "Six-field cron expression in Asia/Shanghai, seconds first",
+            "description": "Collecting and image tasks: a six-field cron expression in Asia/Shanghai. Other tasks: a HH:MM-HH:MM window, or null for any time",
             "maxLength": 100,
             "minLength": 9,
+            "nullable": true,
             "type": "string"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/TaskScopeDto"
           }
         },
         "type": "object"
@@ -65168,6 +65218,7 @@
           "STATE",
           "DRAFT",
           "SAVE",
+          "FINISH",
           "REVIEW",
           "MESSAGE",
           "HALT",
@@ -65181,7 +65232,9 @@
         "enum": [
           "ENTRY",
           "LEAD",
-          "SCOUT"
+          "SCOUT",
+          "IMAGE",
+          "PATROL"
         ],
         "type": "string"
       },
@@ -65234,9 +65287,11 @@
           "TASK_STOP",
           "TASK_CREATE",
           "TASK_UPDATE",
+          "TASK_DELETE",
           "BOT_CREATE",
           "BOT_DISABLE",
           "BOT_ENABLE",
+          "BOT_UPDATE",
           "MERGE",
           "DELETE",
           "RESTORE"
@@ -82947,6 +83002,67 @@
         ]
       }
     },
+    "/api/v3/admin/wiki/bots/{id}/settings": {
+      "get": {
+        "operationId": "AdminBotController_getSettings",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotSettingsDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      },
+      "put": {
+        "operationId": "AdminBotController_updateSettings",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateBotSettingsDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
     "/api/v3/admin/wiki/bots/{id}/suspension": {
       "delete": {
         "operationId": "AdminBotController_resume",
@@ -84780,27 +84896,6 @@
         ]
       }
     },
-    "/api/v3/admin/wiki/programs": {
-      "get": {
-        "operationId": "AdminTaskController_getPrograms",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProgramListDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
     "/api/v3/admin/wiki/queue": {
       "get": {
         "operationId": "AdminQueueController_getDue",
@@ -84950,6 +85045,15 @@
       "delete": {
         "operationId": "AdminQueueController_release",
         "parameters": [
+          {
+            "in": "query",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "minimum": 1,
+              "type": "number"
+            }
+          },
           {
             "description": "Entry ids; repeat the parameter or separate with commas",
             "in": "query",
@@ -85146,7 +85250,7 @@
             "description": "Withdraws every request of this task when no entry ids are given",
             "in": "query",
             "name": "task_id",
-            "required": false,
+            "required": true,
             "schema": {
               "minimum": 1,
               "type": "number"
@@ -86818,6 +86922,27 @@
         ]
       }
     },
+    "/api/v3/admin/wiki/task-kinds": {
+      "get": {
+        "operationId": "AdminTaskController_getKinds",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskKindListDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
     "/api/v3/admin/wiki/tasks": {
       "get": {
         "operationId": "AdminTaskController_getList",
@@ -86832,29 +86957,11 @@
             }
           },
           {
-            "description": "Only the tasks of this program",
             "in": "query",
-            "name": "program",
+            "name": "kind",
             "required": false,
             "schema": {
-              "enum": [
-                "record_link",
-                "record_follow",
-                "credit_link",
-                "game_link",
-                "basis_cite",
-                "character_merge",
-                "fourth_tier",
-                "route_pages",
-                "import_fill",
-                "identifier_merge",
-                "constraint_check",
-                "agent",
-                "scout",
-                "lead",
-                "image_rating"
-              ],
-              "type": "string"
+              "$ref": "#/components/schemas/WikiAgentKind"
             }
           }
         ],
@@ -86907,67 +87014,28 @@
         ]
       }
     },
-    "/api/v3/admin/wiki/tasks/states": {
-      "get": {
-        "operationId": "AdminTaskController_getStates",
+    "/api/v3/admin/wiki/tasks/{id}": {
+      "delete": {
+        "operationId": "AdminTaskController_remove",
         "parameters": [
           {
-            "in": "query",
-            "name": "bot_id",
-            "required": false,
+            "in": "path",
+            "name": "id",
+            "required": true,
             "schema": {
-              "minimum": 1,
               "type": "number"
-            }
-          },
-          {
-            "description": "Only the tasks of this program",
-            "in": "query",
-            "name": "program",
-            "required": false,
-            "schema": {
-              "enum": [
-                "record_link",
-                "record_follow",
-                "credit_link",
-                "game_link",
-                "basis_cite",
-                "character_merge",
-                "fourth_tier",
-                "route_pages",
-                "import_fill",
-                "identifier_merge",
-                "constraint_check",
-                "agent",
-                "scout",
-                "lead",
-                "image_rating"
-              ],
-              "type": "string"
             }
           }
         ],
         "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/TaskStateDto"
-                  },
-                  "type": "array"
-                }
-              }
-            },
+          "204": {
             "description": ""
           }
         },
         "tags": [
           "Admin Wiki"
         ]
-      }
-    },
-    "/api/v3/admin/wiki/tasks/{id}": {
+      },
       "get": {
         "operationId": "AdminTaskController_getById",
         "parameters": [
@@ -87107,7 +87175,7 @@
         ],
         "responses": {
           "202": {
-            "description": "A run of the task has started"
+            "description": "Brings the due items of the task forward; the bot takes them within its limit"
           }
         },
         "tags": [
@@ -87141,9 +87209,7 @@
                 "manga_place",
                 "wiki_image_check",
                 "entry_check",
-                "wiki_agent",
-                "wiki_scout",
-                "wiki_lead"
+                "wiki_agent"
               ],
               "type": "string"
             }
