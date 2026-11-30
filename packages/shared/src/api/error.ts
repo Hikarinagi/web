@@ -118,11 +118,11 @@ export const HIKARI_BIZ_CODE = {
   /** A new work entry (a game or a series) is created without a basis: give the address or images it rests on. */
   WIKI_BASIS_REQUIRED: 'WIKI_BASIS_REQUIRED',
   WIKI_BOT_NOT_FOUND: 'WIKI_BOT_NOT_FOUND',
-  WIKI_LOOKUP_NOT_FOUND: 'WIKI_LOOKUP_NOT_FOUND',
-  /** The lookup has ended: it takes no message and cannot be halted. */
-  WIKI_LOOKUP_ENDED: 'WIKI_LOOKUP_ENDED',
-  /** The lookup is still running: what it wrote cannot be reverted as a whole yet. */
-  WIKI_LOOKUP_RUNNING: 'WIKI_LOOKUP_RUNNING',
+  WIKI_RUN_NOT_FOUND: 'WIKI_RUN_NOT_FOUND',
+  /** The bot run has ended: it takes no message and cannot be halted. */
+  WIKI_RUN_ENDED: 'WIKI_RUN_ENDED',
+  /** The bot run is still running: what it wrote cannot be reverted as a whole yet. */
+  WIKI_RUN_RUNNING: 'WIKI_RUN_RUNNING',
   WIKI_NOTE_NOT_FOUND: 'WIKI_NOTE_NOT_FOUND',
   WIKI_LEAD_NOT_FOUND: 'WIKI_LEAD_NOT_FOUND',
   /** The lead has been settled: it can no longer be rejected or checked again. */
