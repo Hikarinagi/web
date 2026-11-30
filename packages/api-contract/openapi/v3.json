@@ -48617,6 +48617,10 @@
           "original": {
             "type": "boolean"
           },
+          "overrides_character": {
+            "description": "Recorded here only where it differs from the same property of the character this belongs to; a value the same as the character’s goes on the character",
+            "type": "boolean"
+          },
           "property": {
             "enum": [
               "TITLE",
@@ -48786,6 +48790,7 @@
           "move_only",
           "spoilers",
           "yearless",
+          "overrides_character",
           "unique",
           "unique_codes",
           "clauses"

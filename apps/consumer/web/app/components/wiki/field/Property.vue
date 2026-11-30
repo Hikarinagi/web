@@ -26,7 +26,11 @@
     bare?: boolean
   }>()
   const editor = inject(ENTRY_EDITOR)!
+  const { t } = useLocaleText()
   const name = computed(() => props.label ?? props.definition.label)
+  const hint = computed(() =>
+    props.definition.overrides_character ? t('wiki.field.overridesCharacter') : undefined,
+  )
   const view = computed(() => editor.property(props.entry, props.definition.property))
   const live = computed(() =>
     view.value.values.filter(item => item.state !== 'removed' && item.state !== 'moved_out'),
@@ -102,6 +106,8 @@
   <component
     :is="bare ? Stack : FormField"
     :required="bare ? undefined : definition.required"
+    :description="bare ? undefined : hint"
+    :description-placement="bare ? undefined : 'control'"
     :class="
       bare
         ? undefined
@@ -113,6 +119,7 @@
       <WikiFieldRule v-if="definition.clauses.length" :label="name" :clauses="definition.clauses" />
     </template>
     <Stack gap="xs" class="min-w-0">
+      <Text v-if="bare && hint" size="xs" tone="muted">{{ hint }}</Text>
       <Inline v-if="mode === 'tags'" gap="xs" align="center" :wrap="false">
         <TagsInput
           :model-value="live.map(item => item.value.text ?? '')"

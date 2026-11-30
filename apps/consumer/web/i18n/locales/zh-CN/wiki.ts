@@ -14,6 +14,9 @@ export default {
   date: {
     monthDay: '只有月日',
   },
+  field: {
+    overridesCharacter: '与所属角色相同的记在角色上，这里只记本作与角色不同的。',
+  },
   value: {
     unknown: '存在，但值未知',
     taxIncluded: '{price}（含税）',
