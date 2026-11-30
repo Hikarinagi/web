@@ -262,7 +262,7 @@ importers:
         version: 2.8.9(vue@3.5.46(typescript@6.0.3))
       vue-router:
         specifier: ^5.0.6
-        version: 5.5.3(@vue/compiler-sfc@3.5.46)(esbuild@0.27.7)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(rolldown@1.2.19)(rollup@4.69.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.27.7)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
+        version: 5.6.0(@vue/compiler-sfc@3.5.46)(esbuild@0.27.7)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(rolldown@1.2.19)(rollup@4.69.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.27.7)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
     devDependencies:
       '@iconify-json/simple-icons':
         specifier: ^1.2.82
@@ -4206,8 +4206,8 @@ packages:
     resolution: {integrity: sha512-g9XerViJ/paZujufXYcu5XYI2vU2rtB4sgdpjUHde5RnOkdmpu0ngH46LCFGHoPXO/C+qDPSczIHIRN+8Q2YKQ==}
     engines: {node: '>= 18'}
 
-  '@vercel/nft@1.11.16':
-    resolution: {integrity: sha512-xbFSa9AD75QuT8XSWDR/3M3CWk5XFw3gXiDp4bJXy0EEAc7fa8G6NGgXX/FHuX90R8s2JkQrlTYH/FZ+kmqXHg==}
+  '@vercel/nft@1.11.18':
+    resolution: {integrity: sha512-JsdMFaGZeRKH5yuX5UnrAUimE875BrzZyn/uzlpn+ovDE/eAUXxcXsIP3ZXu13dTxyQaY3gYq29DyoNjduXWzA==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -8962,10 +8962,10 @@ packages:
     peerDependencies:
       vue: ^3.0.0
 
-  vue-router@5.5.3:
-    resolution: {integrity: sha512-F3uyE2siuOC8QLxR3YAdqtxTEgLM/+rc0Fvej7/DVo6YTY5RgLBQpm1+fYP26ITjD3Fg5rDWuzBKxIB6rjlt1w==}
+  vue-router@5.6.0:
+    resolution: {integrity: sha512-hOoP9WhMwSI7mJrXMw82OYiKxFsUv4EXjSD6p9Hti81uRtSxgOousPOqnCvEbFfUHtW5XOQl49Tl6mzrvbsHaw==}
     peerDependencies:
-      '@pinia/colada': '>=0.21.2'
+      '@pinia/colada': ^1.4.9
       '@vue/compiler-sfc': ^3.5.34 || ^3.6.0-0 || ^4.0.0
       pinia: ^3.0.4 || ^4.0.2
       vite: ^7.3.0 || ^8.0.0
@@ -11807,7 +11807,7 @@ snapshots:
       unplugin: 3.7.0(esbuild@0.27.7)(rolldown@1.2.19)(rollup@4.69.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.27.7)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       unrouting: 0.3.3
       vue-i18n: 11.4.24(vue@3.5.46(typescript@6.0.3))
-      vue-router: 5.5.3(@vue/compiler-sfc@3.5.46)(esbuild@0.27.7)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(rolldown@1.2.19)(rollup@4.69.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.27.7)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
+      vue-router: 5.6.0(@vue/compiler-sfc@3.5.46)(esbuild@0.27.7)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(rolldown@1.2.19)(rollup@4.69.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.27.7)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@nuxt/schema'
@@ -13780,7 +13780,7 @@ snapshots:
     dependencies:
       execa: 5.1.1
 
-  '@vercel/nft@1.11.16(rollup@4.69.1)':
+  '@vercel/nft@1.11.18(rollup@4.69.1)':
     dependencies:
       '@mapbox/node-pre-gyp': 2.0.3
       '@rollup/pluginutils': 5.5.1(rollup@4.69.1)
@@ -17449,7 +17449,7 @@ snapshots:
       '@rollup/plugin-node-resolve': 16.0.3(rollup@4.69.1)
       '@rollup/plugin-replace': 6.0.3(rollup@4.69.1)
       '@rollup/plugin-terser': 1.0.2(rollup@4.69.1)
-      '@vercel/nft': 1.11.16(rollup@4.69.1)
+      '@vercel/nft': 1.11.18(rollup@4.69.1)
       archiver: 8.0.0(bare-buffer@3.7.4)
       c12: 3.3.4(magicast@0.5.5)
       chokidar: 5.0.0
@@ -17563,7 +17563,7 @@ snapshots:
       '@rollup/plugin-node-resolve': 16.0.3(rollup@4.69.1)
       '@rollup/plugin-replace': 6.0.3(rollup@4.69.1)
       '@rollup/plugin-terser': 1.0.2(rollup@4.69.1)
-      '@vercel/nft': 1.11.16(rollup@4.69.1)
+      '@vercel/nft': 1.11.18(rollup@4.69.1)
       archiver: 8.0.0(bare-buffer@3.7.4)
       c12: 3.3.4(magicast@0.5.5)
       chokidar: 5.0.0
@@ -17900,7 +17900,7 @@ snapshots:
       vue: 3.5.46(typescript@6.0.3)
       vue-bundle-renderer: 2.5.0
       vue-component-type-helpers: 3.3.14
-      vue-router: 5.5.3(@vue/compiler-sfc@3.5.46)(esbuild@0.27.7)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(rolldown@1.2.19)(rollup@4.69.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.27.7)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
+      vue-router: 5.6.0(@vue/compiler-sfc@3.5.46)(esbuild@0.27.7)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(rolldown@1.2.19)(rollup@4.69.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.27.7)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
     optionalDependencies:
       '@types/node': 22.20.7
     transitivePeerDependencies:
@@ -18056,7 +18056,7 @@ snapshots:
       vue: 3.5.46(typescript@6.0.3)
       vue-bundle-renderer: 2.5.0
       vue-component-type-helpers: 3.3.14
-      vue-router: 5.5.3(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(rolldown@1.3.4)(rollup@4.69.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
+      vue-router: 5.6.0(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(rolldown@1.3.4)(rollup@4.69.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
     optionalDependencies:
       '@types/node': 22.20.7
     transitivePeerDependencies:
@@ -20446,7 +20446,7 @@ snapshots:
       '@vue/devtools-api': 6.6.4
       vue: 3.5.46(typescript@6.0.3)
 
-  vue-router@5.5.3(@vue/compiler-sfc@3.5.46)(esbuild@0.27.7)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(rolldown@1.2.19)(rollup@4.69.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.27.7)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3)):
+  vue-router@5.6.0(@vue/compiler-sfc@3.5.46)(esbuild@0.27.7)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(rolldown@1.2.19)(rollup@4.69.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.27.7)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3)):
     dependencies:
       '@vue-macros/common': 3.1.4(vue@3.5.46(typescript@6.0.3))
       '@vue/devtools-api': 8.2.1
@@ -20480,7 +20480,7 @@ snapshots:
       - unloader
       - webpack
 
-  vue-router@5.5.3(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(rolldown@1.3.4)(rollup@4.69.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3)):
+  vue-router@5.6.0(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(rolldown@1.3.4)(rollup@4.69.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3)):
     dependencies:
       '@vue-macros/common': 3.1.4(vue@3.5.46(typescript@6.0.3))
       '@vue/devtools-api': 8.2.1

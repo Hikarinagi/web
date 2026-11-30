@@ -6277,198 +6277,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v3/admin/wiki/lookups": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminLookupController_getList"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/lookups/overview": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminLookupController_getOverview"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/lookups/problems": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminLookupController_getProblems"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/lookups/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminLookupController_getById"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/lookups/{id}/calls/{call_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminLookupController_getCall"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/lookups/{id}/halt": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminLookupController_halt"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/lookups/{id}/messages": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminLookupController_sendMessage"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/lookups/{id}/pages": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminLookupController_getPages"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/lookups/{id}/pages/{page_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminLookupController_getPage"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/lookups/{id}/revert": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminLookupController_revert"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/lookups/{id}/steps": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminLookupController_getSteps"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/lookups/{id}/submissions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminLookupController_getSubmissions"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v3/admin/wiki/merges": {
         parameters: {
             query?: never;
@@ -6709,6 +6517,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/wiki/runs/issues": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRunController_getIssues"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/runs/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRunController_getOverview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/wiki/runs/problems": {
         parameters: {
             query?: never;
@@ -6845,38 +6685,6 @@ export interface paths {
             cookie?: never;
         };
         get: operations["AdminRunController_getSource"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/sessions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminSessionController_getList"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/sessions/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminSessionController_getById"];
         put?: never;
         post?: never;
         delete?: never;
@@ -21825,7 +21633,7 @@ export interface components {
         };
         EntryPropertiesDto: {
             entry: components["schemas"]["LookupEntryDto"];
-            /** @description Entries looked up together with it: releases and appearances, volumes and books */
+            /** @description Entries the bot works on together with it: releases and appearances, volumes and books */
             parts: components["schemas"]["EntryPartDto"][];
             /** @description The properties of the entry the task covers */
             properties: components["schemas"]["EntryPropertyDto"][];
@@ -21836,7 +21644,7 @@ export interface components {
             /** @description Name of the property as shown to people */
             label: string;
             property: components["schemas"]["EntryProperty"];
-            /** @description What the latest lookup that reported on the property concluded */
+            /** @description What the latest run that reported on the property concluded */
             report: components["schemas"]["EntryPropertyReportDto"] | null;
             /** @description Values the entry has now */
             values: components["schemas"]["EntryValueDto"][];
@@ -21844,9 +21652,9 @@ export interface components {
         EntryPropertyReportDto: {
             /** Format: date-time */
             ended_at: string | null;
-            lookup_id: number;
             note: string;
-            outcome: components["schemas"]["WikiLookupOutcome"];
+            outcome: components["schemas"]["WikiAgentOutcome"];
+            run_id: number;
         };
         /** @enum {string} */
         EntryProtection: "LOCKED";
@@ -23718,21 +23526,19 @@ export interface components {
             /** @description Whether it is open and has been checked as many times as a lead may be */
             exhausted: boolean;
             id: number;
-            /** @description Latest session that checked it */
-            lookup_id: number | null;
             note: string;
             /** @description Why it was settled this way */
             reason: string | null;
             /** @description Release date as the source states it */
             release: string | null;
+            /** @description Latest run that checked it */
+            run_id: number | null;
             /** @description Whether it is being checked at the moment */
             running: boolean;
-            /** @description Search for new works that reported it */
-            scout_id: number | null;
+            /** @description Runs that checked the lead, latest first */
+            runs: components["schemas"]["RunListItemDto"][];
             /** @description Scouting run that reported it */
             scout_run_id: number | null;
-            /** @description Sessions that checked the lead, latest first */
-            sessions: components["schemas"]["SessionDto"][];
             /** Format: date-time */
             settled_at: string | null;
             state: components["schemas"]["WikiLeadState"];
@@ -23757,17 +23563,15 @@ export interface components {
             /** @description Whether it is open and has been checked as many times as a lead may be */
             exhausted: boolean;
             id: number;
-            /** @description Latest session that checked it */
-            lookup_id: number | null;
             note: string;
             /** @description Why it was settled this way */
             reason: string | null;
             /** @description Release date as the source states it */
             release: string | null;
+            /** @description Latest run that checked it */
+            run_id: number | null;
             /** @description Whether it is being checked at the moment */
             running: boolean;
-            /** @description Search for new works that reported it */
-            scout_id: number | null;
             /** @description Scouting run that reported it */
             scout_run_id: number | null;
             /** Format: date-time */
@@ -24704,123 +24508,6 @@ export interface components {
          * @enum {string}
          */
         LogoDisplay: "ORIGINAL" | "INVERTED" | "HIDDEN";
-        LookupCallDto: {
-            /** @description A few fields of the output, by tool: counts of results, the page number and title of an opened page, the label of a read entry, the results of a submit */
-            digest: {
-                [key: string]: unknown;
-            } | null;
-            /** Format: date-time */
-            ended_at: string | null;
-            error: string | null;
-            id: number;
-            input: {
-                [key: string]: unknown;
-            };
-            output: {
-                [key: string]: unknown;
-            } | null;
-            position: number;
-            /** @description What the bot said this call is for; empty for calls made without one */
-            purpose: string;
-            /** Format: date-time */
-            started_at: string;
-            state: components["schemas"]["WikiLookupCallState"];
-            tool: string;
-        };
-        LookupCallItemDto: {
-            /** @description A few fields of the output, by tool: counts of results, the page number and title of an opened page, the label of a read entry, the results of a submit */
-            digest: {
-                [key: string]: unknown;
-            } | null;
-            /** Format: date-time */
-            ended_at: string | null;
-            error: string | null;
-            id: number;
-            input: {
-                [key: string]: unknown;
-            };
-            position: number;
-            /** @description What the bot said this call is for; empty for calls made without one */
-            purpose: string;
-            /** Format: date-time */
-            started_at: string;
-            state: components["schemas"]["WikiLookupCallState"];
-            tool: string;
-        };
-        LookupCurrentDto: {
-            /** @description Whether the latest call is still running */
-            busy: boolean;
-            /** @description The page opened last */
-            page: components["schemas"]["LookupCurrentPageDto"] | null;
-            /** @description What the bot said the latest call is for */
-            purpose: string;
-            /** @description Tool of the latest call */
-            tool: string | null;
-        };
-        LookupCurrentPageDto: {
-            id: number;
-            /** @description Object key of a small picture of the top of the page */
-            screenshot_thumb: string | null;
-            title: string | null;
-            url: string;
-        };
-        LookupDetailDto: {
-            /** @description Tool calls made so far */
-            calls: number;
-            cost_usd: number;
-            /**
-             * Format: date-time
-             * @description When the entry is due again
-             */
-            due_at: string | null;
-            edits: components["schemas"]["LookupEditDto"][];
-            /** Format: date-time */
-            ended_at: string | null;
-            ended_by: components["schemas"]["WikiLookupEnd"] | null;
-            entry: components["schemas"]["LookupEntryCardDto"];
-            error: string | null;
-            /** @description Properties the lookup was asked to fill, by entry type */
-            goal: {
-                [key: string]: string[];
-            };
-            halted_by: components["schemas"]["UserRefDto"] | null;
-            id: number;
-            input_tokens: number;
-            /** @description Submitted items of the lookup by result */
-            items: components["schemas"]["LookupItemsDto"];
-            messages: components["schemas"]["LookupMessageDto"][];
-            model: string;
-            /** @description Report items of the lookup by outcome */
-            outcomes: components["schemas"]["LookupOutcomesDto"];
-            output_tokens: number;
-            reports: components["schemas"]["LookupReportDto"][];
-            /** @description Model providers the lookup called */
-            routes: components["schemas"]["LookupRouteDto"][];
-            /** @description Tool results longer than the tool shows the model at once, cut down to fit with what was left out named */
-            shortened: number;
-            /** Format: date-time */
-            started_at: string;
-            state: components["schemas"]["WikiLookupState"];
-            steps: number;
-            suggestions: components["schemas"]["LookupSuggestionDto"][];
-            /** @description Times the older steps of the conversation were summarised */
-            summaries: number;
-            task: components["schemas"]["LookupTaskDto"];
-        };
-        LookupEditDto: {
-            /** Format: date-time */
-            created_at: string;
-            id: number;
-            /** Format: date-time */
-            reverted_at: string | null;
-            summary: string;
-        };
-        LookupEndedDto: {
-            ended_by: components["schemas"]["WikiLookupEnd"] | null;
-            entry: components["schemas"]["LookupEntryDto"];
-            id: number;
-            state: components["schemas"]["WikiLookupState"];
-        };
         LookupEntryCardDto: {
             /** @description Cover of a game or a series */
             cover: string | null;
@@ -24837,161 +24524,11 @@ export interface components {
             label: string;
             type: components["schemas"]["EntryType"];
         };
-        LookupFaultDto: {
-            count: number;
-            error_kind: components["schemas"]["AiErrorKind"] | null;
-            /** Format: date-time */
-            first_at: string;
-            /** Format: date-time */
-            last_at: string;
-            provider: string | null;
-            provider_id: number | null;
-        };
-        LookupItemsDto: {
-            /** @description Submitted items already present */
-            present: number;
-            /** @description Properties left unwritten: every item submitted for them was refused, counting an item retried and then written as written */
-            refused: number;
-            /** @description Submitted items turned into suggestions */
-            suggested: number;
-            /** @description Submitted items written */
-            written: number;
-        };
-        LookupListItemDto: {
-            /** @description Tool calls made so far */
-            calls: number;
-            cost_usd: number;
-            /** @description What a running lookup is doing at the moment; null once it has ended */
-            current: components["schemas"]["LookupCurrentDto"] | null;
-            /** Format: date-time */
-            ended_at: string | null;
-            ended_by: components["schemas"]["WikiLookupEnd"] | null;
-            entry: components["schemas"]["LookupEntryCardDto"];
-            id: number;
-            input_tokens: number;
-            /** @description Submitted items of the lookup by result */
-            items: components["schemas"]["LookupItemsDto"];
-            /** @description Report items of the lookup by outcome */
-            outcomes: components["schemas"]["LookupOutcomesDto"];
-            output_tokens: number;
-            /** Format: date-time */
-            started_at: string;
-            state: components["schemas"]["WikiLookupState"];
-            steps: number;
-            task: components["schemas"]["LookupTaskDto"];
-        };
-        LookupMessageDto: {
-            /** Format: date-time */
-            created_at: string;
-            /** @description Position of the step the message was handed to the model at; null while waiting */
-            delivered_at_step: number | null;
-            id: number;
-            text: string;
-            user: components["schemas"]["UserRefDto"];
-        };
-        LookupNewEntryDto: {
-            /** @description Name the call gave the entry */
-            name: string;
-            type: components["schemas"]["EntryType"];
-        };
         LookupOutcomesDto: {
             not_found: number;
             present: number;
             unsure: number;
             written: number;
-        };
-        LookupOverviewDto: {
-            /** @description Cost of the lookups ended in the period */
-            cost_usd: number;
-            /** @description Lookups ended in the period */
-            ended: number;
-            /** @description Failed model requests by provider */
-            faults: components["schemas"]["LookupFaultDto"][];
-            /** @description Items submitted by the lookups ended */
-            items: components["schemas"]["LookupItemsDto"];
-            /** @description Reasons items were not written */
-            refusals: components["schemas"]["LookupRefusalDto"][];
-            /** @description Sites opened, those with failures first */
-            sites: components["schemas"]["LookupSiteDto"][];
-        };
-        LookupPageDto: {
-            browser_error: string | null;
-            /** @description What was clicked on the page after it loaded, when the page is what a click showed */
-            clicked: string | null;
-            cut: boolean;
-            /** Format: date-time */
-            fetched_at: string;
-            id: number;
-            images: components["schemas"]["LookupPageImageDto"][];
-            /** @description Line 1 is the first element */
-            lines: string[];
-            links: components["schemas"]["LookupPageLinkDto"][];
-            loaded: boolean;
-            pending_images: number;
-            requested_url: string;
-            /** @description Object key of the page screenshot */
-            screenshot: string | null;
-            /** @description Object key of a small picture of the top of the page */
-            screenshot_thumb: string | null;
-            title: string | null;
-            url: string;
-        };
-        LookupPageImageDto: {
-            alt?: string;
-            link?: string;
-            /** @description Number drawn on the screenshot */
-            n?: number;
-            url: string;
-        };
-        LookupPageItemDto: {
-            browser_error: string | null;
-            /** @description What was clicked on the page after it loaded, when the page is what a click showed */
-            clicked: string | null;
-            cut: boolean;
-            /** Format: date-time */
-            fetched_at: string;
-            id: number;
-            loaded: boolean;
-            pending_images: number;
-            requested_url: string;
-            /** @description Object key of the page screenshot */
-            screenshot: string | null;
-            /** @description Object key of a small picture of the top of the page */
-            screenshot_thumb: string | null;
-            title: string | null;
-            url: string;
-        };
-        LookupPageLinkDto: {
-            text: string;
-            url: string;
-        };
-        LookupProblemCountsDto: {
-            fault: number;
-            refusal: number;
-            site: number;
-            unreported: number;
-        };
-        LookupProblemDto: {
-            /** @description Given for failed model requests */
-            fault?: components["schemas"]["LookupFaultDto"];
-            /**
-             * @description A lookup that ran out of time or calls or failed before it reported, a site that failed or gave no text and is not excluded, a reason submitted items were not written, or failed model requests of one provider
-             * @enum {string}
-             */
-            kind: "unreported" | "site" | "refusal" | "fault";
-            /** @description Given for an unreported lookup */
-            lookup?: components["schemas"]["LookupEndedDto"];
-            /** @description Given for a refusal reason */
-            refusal?: components["schemas"]["LookupRefusalDto"];
-            /** @description Given for a site */
-            site?: components["schemas"]["LookupSiteDto"];
-        };
-        LookupProblemsDto: {
-            /** @description Problems of each kind in the period, whichever kind is asked for */
-            counts: components["schemas"]["LookupProblemCountsDto"];
-            /** @description Unreported lookups, the latest ended first, then sites, refusals and faults */
-            items: components["schemas"]["LookupProblemDto"][];
-            meta: components["schemas"]["PageMetaDto"];
         };
         LookupQueueDto: {
             items: components["schemas"]["LookupQueueItemDto"][];
@@ -25005,7 +24542,7 @@ export interface components {
             entry: components["schemas"]["LookupEntryCardDto"];
             /**
              * Format: date-time
-             * @description Set aside, not to be looked up, at
+             * @description Set aside, not to be run on, at
              */
             held_at: string | null;
             held_reason: string | null;
@@ -25014,137 +24551,31 @@ export interface components {
             last: components["schemas"]["LookupQueueLastDto"] | null;
             /** @description Basic facts the work lacks: of a game its cover, introduction, platforms or release date; of a series the cover or the release date of some volume */
             missing: ("cover" | "intro" | "platform" | "release_date" | "volume_cover" | "volume_release_date")[];
-            /** @description Never looked up */
+            /** @description The bot has never run on it */
             never: boolean;
             /**
-             * @description Why the bot looks this entry up: a work released within the recent period, an entry made lately and not imported, a work among the most viewed, or a work lacking basic facts; null when it is in none of these
+             * @description Why the bot looks this entry up: a work released within the recent period, an entry made lately and not imported, an entry with member edits not yet checked, a work among the most viewed, or a work lacking basic facts; null when it is in none of these
              * @enum {string|null}
              */
-            reason: "fresh" | "new" | "hot" | "gap" | null;
+            reason: "fresh" | "new" | "edited" | "hot" | "gap" | null;
             /**
              * Format: date-time
-             * @description Asked to be looked up first at
+             * @description Asked to be run on first at
              */
             requested_at: string | null;
             /** @description Operator who asked for it */
             requester: components["schemas"]["UserRefDto"] | null;
-            /** @description A lookup of the entry is running */
+            /** @description A run on the entry is going on */
             running: boolean;
             views: number | null;
         };
         LookupQueueLastDto: {
             /** Format: date-time */
             ended_at: string | null;
-            ended_by: components["schemas"]["WikiLookupEnd"] | null;
+            ended_by: components["schemas"]["WikiAgentEnd"] | null;
             id: number;
             outcomes: components["schemas"]["LookupOutcomesDto"];
-            state: components["schemas"]["WikiLookupState"];
-        };
-        LookupRefDto: {
-            entry: components["schemas"]["LookupEntryDto"];
-            id: number;
-        };
-        LookupRefusalDto: {
-            count: number;
-            /** Format: date-time */
-            last_at: string;
-            /** @description The latest lookups refused for it */
-            lookups: components["schemas"]["LookupRefDto"][];
-            reason: string;
-        };
-        LookupReportDto: {
-            entry: components["schemas"]["LookupEntryDto"];
-            id: number;
-            note: string;
-            outcome: components["schemas"]["WikiLookupOutcome"];
-            property: string;
-            /** @description Name of the property as shown to people */
-            property_label: string;
-        };
-        LookupRouteDto: {
-            failed: number;
-            provider: string | null;
-            provider_id: number | null;
-            requests: number;
-        };
-        LookupSiteDto: {
-            /** @description Pages opened whose text was missing or nearly empty */
-            empty: number;
-            /** @description An operator has excluded the site */
-            excluded: boolean;
-            /** @description Openings that failed */
-            failed: number;
-            host: string;
-            /** Format: date-time */
-            last_at: string;
-            /** @description The latest error or browser error */
-            last_error: string | null;
-            /** @description The latest lookups in which the site failed or gave no text */
-            lookups: components["schemas"]["LookupRefDto"][];
-            /** @description Pages of the site opened, not counting reopened copies */
-            opened: number;
-        };
-        LookupStepDto: {
-            calls: components["schemas"]["LookupCallItemDto"][];
-            /** Format: date-time */
-            ended_at: string | null;
-            id: number;
-            input_tokens: number;
-            output_tokens: number;
-            position: number;
-            reasoning: string;
-            /** Format: date-time */
-            started_at: string;
-            text: string;
-        };
-        LookupStepsDto: {
-            state: components["schemas"]["WikiLookupState"];
-            steps: components["schemas"]["LookupStepDto"][];
-        };
-        LookupSubmissionDto: {
-            /** @description The submit call the item was handed in with */
-            call_id: number;
-            /** @description The entry already had the value and the cited source was added to it */
-            cited: boolean;
-            /** @description Entry the item is for */
-            entry: components["schemas"]["LookupEntryDto"] | null;
-            /** @description Address of a submitted image, or of the image the quote was read from */
-            image: string | null;
-            /** @description First and last cited line of the page, from 1 */
-            lines: number[] | null;
-            /** @description The entry the same call asks to create, when the item is for that entry */
-            new_entry: components["schemas"]["LookupNewEntryDto"] | null;
-            /** @description Wording of the source for the value */
-            original: string | null;
-            /** @description The page cited */
-            page: components["schemas"]["LookupCurrentPageDto"] | null;
-            /** @description Place of the item among the items of that call, from 0 */
-            position: number;
-            property: string;
-            /** @description Name of the property as shown to people */
-            property_label: string;
-            /** @description Text of the cited lines, or the words the bot read on the cited image */
-            quote: string;
-            /** @description Why the item was not written */
-            reason: string | null;
-            /** @description written, present, suggested or not_written; null while the call is running */
-            result: string | null;
-            /** @description The submitted value as one line of text; empty when the quote is the value */
-            value: string;
-        };
-        LookupSuggestionDto: {
-            /** Format: date-time */
-            created_at: string;
-            /** @description Entry the suggested value is for */
-            entry_id: number | null;
-            id: number;
-            problem: string;
-            property: components["schemas"]["EntryProperty"] | null;
-            status: components["schemas"]["WikiTodoStatus"];
-        };
-        LookupTaskDto: {
-            id: number;
-            name: string;
+            state: components["schemas"]["WikiAgentState"];
         };
         /** @enum {string} */
         LotteryCheckKey: "PRIZES" | "CONTENT" | "CODES" | "VALUES" | "CAP" | "CARRIER" | "SCHEDULE" | "CONTACT";
@@ -29552,7 +28983,7 @@ export interface components {
             entry: components["schemas"]["LookupEntryCardDto"];
             /**
              * Format: date-time
-             * @description Set aside, not to be looked up, at
+             * @description Set aside, not to be run on, at
              */
             held_at: string | null;
             held_reason: string | null;
@@ -29561,16 +28992,16 @@ export interface components {
             last: components["schemas"]["LookupQueueLastDto"] | null;
             /** @description Basic facts the work lacks: of a game its cover, introduction, platforms or release date; of a series the cover or the release date of some volume */
             missing: ("cover" | "intro" | "platform" | "release_date" | "volume_cover" | "volume_release_date")[];
-            /** @description Never looked up */
+            /** @description The bot has never run on it */
             never: boolean;
             /**
-             * @description Why the bot looks this entry up: a work released within the recent period, an entry made lately and not imported, a work among the most viewed, or a work lacking basic facts; null when it is in none of these
+             * @description Why the bot looks this entry up: a work released within the recent period, an entry made lately and not imported, an entry with member edits not yet checked, a work among the most viewed, or a work lacking basic facts; null when it is in none of these
              * @enum {string|null}
              */
-            reason: "fresh" | "new" | "hot" | "gap" | null;
+            reason: "fresh" | "new" | "edited" | "hot" | "gap" | null;
             /**
              * Format: date-time
-             * @description Asked to be looked up first at
+             * @description Asked to be run on first at
              */
             requested_at: string | null;
             /** @description Properties the pending request is limited to; null when it covers everything */
@@ -29579,10 +29010,10 @@ export interface components {
             requested_note: string | null;
             /** @description Operator who asked for it */
             requester: components["schemas"]["UserRefDto"] | null;
-            /** @description A lookup of the entry is running */
+            /** @description The run going on for the entry */
+            run_id: number | null;
+            /** @description A run on the entry is going on */
             running: boolean;
-            /** @description The lookup running for the entry */
-            running_lookup_id: number | null;
             views: number | null;
         };
         QueueMatchDto: {
@@ -30340,10 +29771,31 @@ export interface components {
                 [key: string]: unknown;
             };
         };
+        RunCurrentDto: {
+            /** @description Whether the latest call is still running */
+            busy: boolean;
+            /** @description The page opened last */
+            page: components["schemas"]["RunCurrentPageDto"] | null;
+            /** @description Edits saved so far */
+            saved: number;
+            /** @description The address or search words of the latest call */
+            target: string | null;
+            /** @description Tool of the latest call */
+            tool: string | null;
+        };
+        RunCurrentPageDto: {
+            id: number;
+            /** @description Object key of the screenshot */
+            screenshot: string | null;
+            title: string | null;
+            url: string;
+        };
         RunDetailDto: {
             complete: boolean;
             conclusion: string | null;
             cost_usd: number;
+            /** @description What a run still going is doing, given in the list of runs */
+            current?: components["schemas"]["RunCurrentDto"];
             edits: number[];
             /** Format: date-time */
             ended_at: string | null;
@@ -30355,10 +29807,14 @@ export interface components {
             input_tokens: number;
             kind: components["schemas"]["WikiAgentKind"];
             lead: components["schemas"]["RunLeadDto"] | null;
+            /** @description Leads the run reported */
+            leads_reported: number;
             metrics: components["schemas"]["RunMetricsDto"] | null;
             model: string;
             output_tokens: number;
             reports: components["schemas"]["RunReportDto"][];
+            /** @description Sources the run kept */
+            sources: number;
             /** Format: date-time */
             started_at: string;
             state: components["schemas"]["WikiAgentState"];
@@ -30386,24 +29842,70 @@ export interface components {
             /** @description Position to read on from, or null at the end */
             next: number | null;
         };
+        RunFaultDto: {
+            count: number;
+            error_kind: components["schemas"]["AiErrorKind"] | null;
+            /** Format: date-time */
+            first_at: string;
+            /** Format: date-time */
+            last_at: string;
+            provider: string | null;
+            provider_id: number | null;
+        };
+        RunIssueCountsDto: {
+            fault: number;
+            refusal: number;
+            site: number;
+            unreported: number;
+        };
+        RunIssueDto: {
+            /** @description Given for failed model requests */
+            fault?: components["schemas"]["RunFaultDto"];
+            /**
+             * @description A run that stopped without finishing, ran out of time or calls, or failed before it reported, a site that failed or gave no text and is not excluded, a tool whose calls were refused, or failed model requests of one provider
+             * @enum {string}
+             */
+            kind: "unreported" | "site" | "refusal" | "fault";
+            /** @description Given for refused calls of a tool */
+            refusal?: components["schemas"]["RunRefusalDto"];
+            /** @description Given for an unreported run */
+            run?: components["schemas"]["RunListItemDto"];
+            /** @description Given for a site */
+            site?: components["schemas"]["RunSiteDto"];
+        };
+        RunIssuesDto: {
+            /** @description Issues of each kind in the period, whichever kind is asked for */
+            counts: components["schemas"]["RunIssueCountsDto"];
+            /** @description Unreported runs, the latest ended first, then sites, refusals and faults */
+            items: components["schemas"]["RunIssueDto"][];
+            meta: components["schemas"]["PageMetaDto"];
+        };
         RunLeadDto: {
             id: number;
             title: string;
         };
         RunListItemDto: {
             complete: boolean;
+            conclusion: string | null;
             cost_usd: number;
+            /** @description What a run still going is doing, given in the list of runs */
+            current?: components["schemas"]["RunCurrentDto"];
             /** Format: date-time */
             ended_at: string | null;
             ended_by: components["schemas"]["WikiAgentEnd"] | null;
             entry: components["schemas"]["RunEntryDto"] | null;
+            error: string | null;
             id: number;
             input_tokens: number;
             kind: components["schemas"]["WikiAgentKind"];
             lead: components["schemas"]["RunLeadDto"] | null;
+            /** @description Leads the run reported */
+            leads_reported: number;
             metrics: components["schemas"]["RunMetricsDto"] | null;
             model: string;
             output_tokens: number;
+            /** @description Sources the run kept */
+            sources: number;
             /** Format: date-time */
             started_at: string;
             state: components["schemas"]["WikiAgentState"];
@@ -30429,6 +29931,20 @@ export interface components {
             steps: number;
             withheld: number;
         };
+        RunOverviewDto: {
+            /** @description Cost of the runs ended in the period */
+            cost_usd: number;
+            /** @description Runs ended in the period */
+            ended: number;
+            /** @description Tool calls of those runs that were refused */
+            refused: number;
+            /** @description Edits the runs ended in the period saved */
+            saved: number;
+            /** @description Sites opened, those with failures first */
+            sites: components["schemas"]["RunSiteDto"][];
+            /** @description Properties those runs reported written */
+            written: number;
+        };
         RunProblemCountDto: {
             count: number;
             key: string;
@@ -30443,11 +29959,45 @@ export interface components {
             runs: number;
             shortened: number;
         };
+        RunRefDto: {
+            entry: components["schemas"]["RunEntryDto"] | null;
+            id: number;
+            kind: components["schemas"]["WikiAgentKind"];
+            lead: components["schemas"]["RunLeadDto"] | null;
+        };
+        RunRefusalDto: {
+            count: number;
+            /** Format: date-time */
+            last_at: string;
+            /** @description What the latest refusal said */
+            last_reason: string | null;
+            /** @description The latest runs with such refusals */
+            runs: components["schemas"]["RunRefDto"][];
+            /** @description The tool whose calls were refused */
+            tool: string;
+        };
         RunReportDto: {
             entry_id: number;
             note: string;
             outcome: components["schemas"]["WikiAgentOutcome"];
             property: string;
+        };
+        RunSiteDto: {
+            /** @description Pages opened whose text was missing or nearly empty */
+            empty: number;
+            /** @description An operator has excluded the site */
+            excluded: boolean;
+            /** @description Openings that failed */
+            failed: number;
+            host: string;
+            /** Format: date-time */
+            last_at: string;
+            /** @description The latest failure */
+            last_error: string | null;
+            /** @description Pages of the site the runs asked to open */
+            opened: number;
+            /** @description The latest runs in which the site failed or gave no text */
+            runs: components["schemas"]["RunRefDto"][];
         };
         RunSourceDto: {
             address: string;
@@ -30611,9 +30161,6 @@ export interface components {
             /** @description 板块信息 */
             section: components["schemas"]["SectionRefDto"];
         };
-        SendLookupMessageDto: {
-            text: string;
-        };
         SendMessageDto: {
             attachments?: components["schemas"]["PrivateMessageAttachmentInputDto"][];
             /** @description 编辑器文档(text+emoji) */
@@ -30623,62 +30170,6 @@ export interface components {
         };
         SendRunMessageDto: {
             text: string;
-        };
-        SessionDetailDto: {
-            /** @description Tool calls made so far */
-            calls: number;
-            cost_usd: number;
-            /** @description What a running session is doing at the moment; null once it has ended */
-            current: components["schemas"]["LookupCurrentDto"] | null;
-            /** Format: date-time */
-            ended_at: string | null;
-            ended_by: components["schemas"]["WikiLookupEnd"] | null;
-            error: string | null;
-            halted_by: components["schemas"]["UserRefDto"] | null;
-            id: number;
-            kind: components["schemas"]["WikiLookupKind"];
-            /** @description The lead a checking session is on */
-            lead: components["schemas"]["LeadDto"] | null;
-            /** @description Leads a search for new works reported */
-            leads: number;
-            messages: components["schemas"]["LookupMessageDto"][];
-            model: string;
-            /** @description Pages opened so far */
-            pages: number;
-            /** @description Model providers the session called */
-            routes: components["schemas"]["LookupRouteDto"][];
-            /** Format: date-time */
-            started_at: string;
-            state: components["schemas"]["WikiLookupState"];
-            steps: number;
-            /** @description What a search for new works said it covered when it ended */
-            summary: string | null;
-            task: components["schemas"]["LookupTaskDto"];
-        };
-        SessionDto: {
-            /** @description Tool calls made so far */
-            calls: number;
-            cost_usd: number;
-            /** @description What a running session is doing at the moment; null once it has ended */
-            current: components["schemas"]["LookupCurrentDto"] | null;
-            /** Format: date-time */
-            ended_at: string | null;
-            ended_by: components["schemas"]["WikiLookupEnd"] | null;
-            error: string | null;
-            id: number;
-            kind: components["schemas"]["WikiLookupKind"];
-            /** @description Leads a search for new works reported */
-            leads: number;
-            model: string;
-            /** @description Pages opened so far */
-            pages: number;
-            /** Format: date-time */
-            started_at: string;
-            state: components["schemas"]["WikiLookupState"];
-            steps: number;
-            /** @description What a search for new works said it covered when it ended */
-            summary: string | null;
-            task: components["schemas"]["LookupTaskDto"];
         };
         SetMangaListingDto: {
             listing: components["schemas"]["MangaListing"];
@@ -30745,10 +30236,10 @@ export interface components {
             created_at: string;
             host: string;
             id: number;
-            /** @description Lookup, search for new works or check of a lead that last wrote the note */
-            lookup: components["schemas"]["SiteNoteLookupDto"] | null;
             /** Format: date-time */
             retired_at: string | null;
+            /** @description Run that last wrote the note */
+            run: components["schemas"]["SiteNoteRunDto"] | null;
             text: string;
             /** @description Operator who last rewrote it */
             user: components["schemas"]["UserRefDto"] | null;
@@ -30762,17 +30253,17 @@ export interface components {
             excluded: boolean;
             host: string;
             id: number;
-            /** @description Lookup, search for new works or check of a lead that last wrote the note */
-            lookup: components["schemas"]["SiteNoteLookupDto"] | null;
             /** Format: date-time */
             retired_at: string | null;
+            /** @description Run that last wrote the note */
+            run: components["schemas"]["SiteNoteRunDto"] | null;
             text: string;
             /** @description Operator who last rewrote it */
             user: components["schemas"]["UserRefDto"] | null;
         };
-        SiteNoteLookupDto: {
+        SiteNoteRunDto: {
             id: number;
-            kind: components["schemas"]["WikiLookupKind"];
+            kind: components["schemas"]["WikiAgentKind"];
         };
         SitemapEntryDto: {
             id: number;
@@ -33194,16 +32685,6 @@ export interface components {
         WikiLeadState: "OPEN" | "CREATED" | "EXISTING" | "REJECTED";
         /** @enum {string} */
         WikiLogAction: "LOCK" | "UNLOCK" | "GRANT" | "REVOKE" | "BAN" | "UNBAN" | "TASK_ENABLE" | "TASK_STOP" | "TASK_CREATE" | "TASK_UPDATE" | "TASK_DELETE" | "BOT_CREATE" | "BOT_DISABLE" | "BOT_ENABLE" | "BOT_UPDATE" | "MERGE" | "DELETE" | "RESTORE";
-        /** @enum {string} */
-        WikiLookupCallState: "RUNNING" | "OK" | "FAILED";
-        /** @enum {string} */
-        WikiLookupEnd: "SELF" | "OPERATOR" | "TIME" | "CALLS" | "OUTAGE" | "ERROR";
-        /** @enum {string} */
-        WikiLookupKind: "ENTRY" | "LEAD" | "SCOUT";
-        /** @enum {string} */
-        WikiLookupOutcome: "WRITTEN" | "PRESENT" | "NOT_FOUND" | "UNSURE";
-        /** @enum {string} */
-        WikiLookupState: "RUNNING" | "PAUSED" | "FINISHED" | "HALTED" | "FAILED";
         WikiRulesDto: {
             /** @description 修订说明，按修订日期列出每次改动的条文（Markdown） */
             amendments: string;
@@ -33244,8 +32725,6 @@ export interface components {
         WikiTaskStop: "MANUAL" | "TRIAL" | "AUTO" | "SUGGESTED";
         /** @enum {string} */
         WikiTodoKind: "SUGGESTED_EDIT" | "NEW_BOOK_PLACEMENT" | "NEW_GAME_PLACEMENT" | "POSSIBLE_DUPLICATE" | "CONSTRAINT_VIOLATION" | "SOURCE_MISMATCH" | "CLUE" | "DOWNSTREAM_DIFF" | "APPEARANCE_LABEL_CONFLICT" | "CHARACTER_GROUP_CANDIDATE" | "CREDIT_LINK_CANDIDATE" | "IDENTIFIER_CONFLICT" | "IMPORTED_NEEDS_SOURCE";
-        /** @enum {string} */
-        WikiTodoStatus: "OPEN" | "DONE" | "REJECTED";
         WithdrawalDto: {
             /** @description The later edit that withdrew the value */
             edit_id: number;
@@ -44025,8 +43504,8 @@ export interface operations {
         parameters: {
             query: {
                 state?: components["schemas"]["WikiLeadState"];
-                /** @description Only leads reported by this search for new works */
-                scout_id?: number;
+                /** @description Only leads reported by this scouting run */
+                scout_run_id?: number;
                 page: number;
                 page_size: number;
             };
@@ -44259,295 +43738,6 @@ export interface operations {
             };
         };
     };
-    AdminLookupController_getList: {
-        parameters: {
-            query: {
-                task_id?: number;
-                entry_id?: number;
-                state?: components["schemas"]["WikiLookupState"];
-                /** @description Ended in one of these ways; repeat the parameter or separate with commas */
-                ended_by?: components["schemas"]["WikiLookupEnd"][];
-                /** @description Only lookups that have ended, the latest ended first */
-                ended?: boolean;
-                type?: components["schemas"]["EntryType"];
-                /** @description Only lookups with submitted items that were not written */
-                refused?: boolean;
-                /** @description Only lookups whose report holds an unsure item */
-                unsure?: boolean;
-                /** @description Part of the entry label, or the entry id */
-                q?: string;
-                /** @description Started at or after this time */
-                from?: string;
-                /** @description Started before this time */
-                to?: string;
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["LookupListItemDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
-                };
-            };
-        };
-    };
-    AdminLookupController_getOverview: {
-        parameters: {
-            query: {
-                task_id?: number;
-                /** @description Count what happened at or after this time */
-                from: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LookupOverviewDto"];
-                };
-            };
-        };
-    };
-    AdminLookupController_getProblems: {
-        parameters: {
-            query: {
-                task_id?: number;
-                /** @description Count what happened at or after this time; omit for all time */
-                from?: string;
-                /** @description Only problems of this kind */
-                kind?: "unreported" | "site" | "refusal" | "fault";
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LookupProblemsDto"];
-                };
-            };
-        };
-    };
-    AdminLookupController_getById: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LookupDetailDto"];
-                };
-            };
-        };
-    };
-    AdminLookupController_getCall: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-                call_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LookupCallDto"];
-                };
-            };
-        };
-    };
-    AdminLookupController_halt: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AdminLookupController_sendMessage: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SendLookupMessageDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LookupMessageDto"];
-                };
-            };
-        };
-    };
-    AdminLookupController_getPages: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LookupPageItemDto"][];
-                };
-            };
-        };
-    };
-    AdminLookupController_getPage: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-                page_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LookupPageDto"];
-                };
-            };
-        };
-    };
-    AdminLookupController_revert: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RevertOutcomeDto"];
-                };
-            };
-        };
-    };
-    AdminLookupController_getSteps: {
-        parameters: {
-            query?: {
-                /** @description Return the steps after this position; omit for all of them */
-                after?: number;
-            };
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LookupStepsDto"];
-                };
-            };
-        };
-    };
-    AdminLookupController_getSubmissions: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LookupSubmissionDto"][];
-                };
-            };
-        };
-    };
     AdminCandidateController_merge: {
         parameters: {
             query?: never;
@@ -44694,7 +43884,7 @@ export interface operations {
                 task_id: number;
                 type: components["schemas"]["EntryType"];
                 /** @description Only entries the bot looks up for this reason */
-                reason?: "fresh" | "new" | "hot" | "gap";
+                reason?: "fresh" | "new" | "edited" | "hot" | "gap";
                 page: number;
                 page_size: number;
             };
@@ -45002,6 +44192,56 @@ export interface operations {
             };
         };
     };
+    AdminRunController_getIssues: {
+        parameters: {
+            query: {
+                task_id?: number;
+                /** @description Count what happened at or after this time; omit for all time */
+                from?: string;
+                /** @description Only issues of this kind */
+                kind?: "unreported" | "site" | "refusal" | "fault";
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunIssuesDto"];
+                };
+            };
+        };
+    };
+    AdminRunController_getOverview: {
+        parameters: {
+            query: {
+                task_id?: number;
+                /** @description Count what happened at or after this time */
+                from: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunOverviewDto"];
+                };
+            };
+        };
+    };
     AdminRunController_getProblems: {
         parameters: {
             query?: {
@@ -45195,54 +44435,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RunSourceDto"];
-                };
-            };
-        };
-    };
-    AdminSessionController_getList: {
-        parameters: {
-            query: {
-                /** @description Searches for new works, or sessions that checked a lead */
-                kind: "SCOUT" | "LEAD";
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["SessionDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
-                };
-            };
-        };
-    };
-    AdminSessionController_getById: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SessionDetailDto"];
                 };
             };
         };
