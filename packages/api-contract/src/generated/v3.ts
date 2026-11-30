@@ -31178,7 +31178,7 @@ export interface components {
             hot_count?: number;
             lead_days?: number;
             new_days?: number;
-            reasons?: ("fresh" | "new" | "hot" | "gap")[];
+            reasons?: ("fresh" | "new" | "edited" | "hot" | "gap")[];
             recheck_days?: number;
         };
         TaskFilterViewDto: {
@@ -31189,7 +31189,7 @@ export interface components {
             hot_count?: number;
             lead_days?: number;
             new_days?: number;
-            reasons?: ("fresh" | "new" | "hot" | "gap")[];
+            reasons?: ("fresh" | "new" | "edited" | "hot" | "gap")[];
             recheck_days?: number;
         };
         TaskItemDto: {

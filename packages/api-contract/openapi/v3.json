@@ -57245,6 +57245,7 @@
               "enum": [
                 "fresh",
                 "new",
+                "edited",
                 "hot",
                 "gap"
               ],
@@ -57289,6 +57290,7 @@
               "enum": [
                 "fresh",
                 "new",
+                "edited",
                 "hot",
                 "gap"
               ],
