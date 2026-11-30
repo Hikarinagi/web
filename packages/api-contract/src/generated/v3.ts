@@ -21362,7 +21362,7 @@ export interface components {
         };
         EditViolationDto: {
             entry_id: number;
-            /** @description For repeated: the value already there that the written one says again */
+            /** @description For repeated: the value already there that the written one says again; for inherited: the value of the character, other_entry_id, that the value written on the appearance says again */
             existing_statement_id?: number;
             /** @description For incomplete: the field the value lacks */
             missing?: string;
@@ -21370,7 +21370,7 @@ export interface components {
             /** @enum {string} */
             property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
             /** @enum {string} */
-            reason: "required" | "single" | "period_overlap" | "duplicate" | "repeated" | "incomplete" | "relation_pair" | "version_scope" | "set_series";
+            reason: "required" | "single" | "period_overlap" | "duplicate" | "repeated" | "incomplete" | "relation_pair" | "version_scope" | "set_series" | "inherited";
             statement_id?: number;
         };
         EditableEntryDto: {

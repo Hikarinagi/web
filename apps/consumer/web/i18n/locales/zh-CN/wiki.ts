@@ -17,6 +17,9 @@ export default {
   field: {
     overridesCharacter: '与所属角色相同的记在角色上，这里只记本作与角色不同的。',
   },
+  violation: {
+    inherited: '与所属角色上的同一项相同；依 {clauses}，相同的只记在角色上',
+  },
   value: {
     unknown: '存在，但值未知',
     taxIncluded: '{price}（含税）',

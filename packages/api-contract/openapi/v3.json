@@ -19401,7 +19401,7 @@
             "type": "number"
           },
           "existing_statement_id": {
-            "description": "For repeated: the value already there that the written one says again",
+            "description": "For repeated: the value already there that the written one says again; for inherited: the value of the character, other_entry_id, that the value written on the appearance says again",
             "type": "number"
           },
           "missing": {
@@ -19499,7 +19499,8 @@
               "incomplete",
               "relation_pair",
               "version_scope",
-              "set_series"
+              "set_series",
+              "inherited"
             ],
             "type": "string"
           },

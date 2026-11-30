@@ -12,6 +12,7 @@
   const props = defineProps<{ problems: Problem[]; check: Check | null }>()
   const editor = inject(ENTRY_EDITOR)!
   const nav = usePageNav()
+  const { t } = useLocaleText()
 
   const VIOLATIONS: Record<string, string> = {
     required: '必填项为空',
@@ -30,7 +31,16 @@
       entry: item.entry_id,
       property: item.property,
       id: null,
-      message: VIOLATIONS[item.reason] ?? '这一项不符合规则',
+      message:
+        item.reason === 'inherited'
+          ? t('wiki.violation.inherited', {
+              clauses: (
+                editor.definitions.value
+                  .get('APPEARANCE')
+                  ?.properties.find(property => property.property === item.property)?.clauses ?? []
+              ).join('、'),
+            })
+          : (VIOLATIONS[item.reason] ?? '这一项不符合规则'),
     })),
     ...(props.check?.locked ?? []).map(entry => ({
       entry,
