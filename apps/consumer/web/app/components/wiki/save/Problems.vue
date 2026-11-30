@@ -40,7 +40,9 @@
                   ?.properties.find(property => property.property === item.property)?.clauses ?? []
               ).join('、'),
             })
-          : (VIOLATIONS[item.reason] ?? '这一项不符合规则'),
+          : item.reason === 'volumeless'
+            ? t('wiki.violation.volumeless')
+            : (VIOLATIONS[item.reason] ?? '这一项不符合规则'),
     })),
     ...(props.check?.locked ?? []).map(entry => ({
       entry,

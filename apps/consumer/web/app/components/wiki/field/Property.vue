@@ -33,7 +33,9 @@
       ? props.definition.shape === 'image'
         ? t('wiki.field.overridesCharacterImage')
         : t('wiki.field.overridesCharacter')
-      : undefined,
+      : props.definition.volumeless
+        ? t('wiki.field.volumeless')
+        : undefined,
   )
   const view = computed(() => editor.property(props.entry, props.definition.property))
   const live = computed(() =>

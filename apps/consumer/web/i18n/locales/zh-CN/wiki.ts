@@ -16,11 +16,13 @@ export default {
   },
   field: {
     overridesCharacter: '与所属角色相同的记在角色上，这里只记本作与角色不同的。',
+    volumeless: '已有卷的系列不记封面，系列的封面由第一卷读出；只有尚无单行本的系列才记在这里。',
     overridesCharacterImage:
       '与所属角色造型相同的立绘记在角色上，这里只记本作造型不同的立绘；同一张画的不同尺寸、裁切或更清晰的副本不算不同。',
   },
   violation: {
     inherited: '与所属角色上的同一项相同；依 {clauses}，相同的只记在角色上',
+    volumeless: '这个系列已有卷，系列的封面即第一卷的封面，由第一卷读出，不另记在系列上',
   },
   value: {
     unknown: '存在，但值未知',

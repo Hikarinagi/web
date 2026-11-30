@@ -19500,7 +19500,8 @@
               "relation_pair",
               "version_scope",
               "set_series",
-              "inherited"
+              "inherited",
+              "volumeless"
             ],
             "type": "string"
           },
@@ -48766,6 +48767,10 @@
             "nullable": true,
             "type": "array"
           },
+          "volumeless": {
+            "description": "Recorded only on a series with no volumes; the cover of a series with volumes is read from its first volume (A.6.6.2)",
+            "type": "boolean"
+          },
           "yearless": {
             "description": "A date of this property may omit the year",
             "type": "boolean"
@@ -48792,6 +48797,7 @@
           "spoilers",
           "yearless",
           "overrides_character",
+          "volumeless",
           "unique",
           "unique_codes",
           "clauses"
