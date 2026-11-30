@@ -31,13 +31,6 @@ export const LONG_PROPERTIES: readonly WikiProperty[] = [
   'OFFICIAL_INTRO',
 ]
 
-export function dateText(date: string, precision: string | null): string {
-  const [year, month, day] = date.split('-').map(Number)
-  if (precision === 'YEAR') return `${year} 年`
-  if (precision === 'MONTH') return `${year} 年 ${month} 月`
-  return `${year} 年 ${month} 月 ${day} 日`
-}
-
 export function codeLabel(property: WikiProperty, code: string): string {
   if (property === 'PLATFORM') return platformLabel(code)
   if (property === 'LANGUAGE') return langLabel(code)
@@ -77,29 +70,4 @@ export function sourceText(statement: Pick<ComparedStatement, 'citations'>): str
         citation.source ?? citation.url ?? (citation.method === 'SCREENSHOT' ? '作品截图' : ''),
     )
   return [...new Set(names.filter(Boolean))].join('、')
-}
-
-export function qualifierText(
-  statement: Pick<
-    ComparedStatement,
-    'period_from' | 'period_from_precision' | 'period_to' | 'period_to_precision' | 'part'
-  > &
-    Partial<Pick<ComparedStatement, 'language' | 'versions'>>,
-): string | null {
-  const from = statement.period_from
-    ? dateText(statement.period_from, statement.period_from_precision)
-    : null
-  const to = statement.period_to
-    ? dateText(statement.period_to, statement.period_to_precision)
-    : null
-  const period = from && to ? `${from} 至 ${to}` : from ? `${from} 起` : to ? `至 ${to}` : null
-  const parts = [
-    statement.part ? `适用于${statement.part}` : null,
-    statement.versions?.length
-      ? `适用于${statement.versions.map(version => version.label).join('、')}`
-      : null,
-    statement.language ? langLabel(statement.language) : null,
-    period,
-  ].filter(Boolean)
-  return parts.length ? parts.join('，') : null
 }

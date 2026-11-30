@@ -1,7 +1,44 @@
+import { dateText } from '~/features/entry/date'
 import { SONG_KIND_LABELS } from '~/features/entry/labels'
-import { CURRENCY_SYMBOL } from '~/features/galgame/labels'
+import { CURRENCY_SYMBOL, langLabel } from '~/features/galgame/labels'
 import { translate } from '~/utils/i18n'
-import { codeLabel, dateText, type ComparedStatement } from './values'
+import { codeLabel, type ComparedStatement } from './values'
+
+export function qualifierText(
+  statement: Pick<
+    ComparedStatement,
+    'period_from' | 'period_from_precision' | 'period_to' | 'period_to_precision' | 'part'
+  > &
+    Partial<Pick<ComparedStatement, 'language' | 'versions'>>,
+): string | null {
+  const from = statement.period_from
+    ? dateText(statement.period_from, statement.period_from_precision)
+    : null
+  const to = statement.period_to
+    ? dateText(statement.period_to, statement.period_to_precision)
+    : null
+  const period =
+    from && to
+      ? translate('wiki.qualifier.period', { from, to })
+      : from
+        ? translate('wiki.qualifier.from', { from })
+        : to
+          ? translate('wiki.qualifier.to', { to })
+          : null
+  const parts = [
+    statement.part ? translate('wiki.qualifier.applies', { scope: statement.part }) : null,
+    statement.versions?.length
+      ? translate('wiki.qualifier.applies', {
+          scope: statement.versions
+            .map(version => version.label)
+            .join(translate('wiki.qualifier.listSeparator')),
+        })
+      : null,
+    statement.language ? langLabel(statement.language) : null,
+    period,
+  ].filter(Boolean)
+  return parts.length ? parts.join(translate('wiki.value.separator')) : null
+}
 
 export function valueText(
   statement: Partial<ComparedStatement> & Pick<ComparedStatement, 'property'>,

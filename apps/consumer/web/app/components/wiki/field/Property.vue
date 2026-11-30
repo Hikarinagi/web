@@ -29,7 +29,11 @@
   const { t } = useLocaleText()
   const name = computed(() => props.label ?? props.definition.label)
   const hint = computed(() =>
-    props.definition.overrides_character ? t('wiki.field.overridesCharacter') : undefined,
+    props.definition.overrides_character
+      ? props.definition.shape === 'image'
+        ? t('wiki.field.overridesCharacterImage')
+        : t('wiki.field.overridesCharacter')
+      : undefined,
   )
   const view = computed(() => editor.property(props.entry, props.definition.property))
   const live = computed(() =>

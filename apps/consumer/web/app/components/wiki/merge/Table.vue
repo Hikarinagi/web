@@ -19,8 +19,7 @@
   import { ArrowLeft } from '@lucide/vue'
   import { NuxtLink } from '#components'
   import type { EntryStatement } from '~/features/wiki/editor/draft'
-  import { valueText } from '~/features/wiki/value-text'
-  import { qualifierText } from '~/features/wiki/values'
+  import { qualifierText, valueText } from '~/features/wiki/value-text'
   import type { MergePageData } from '~~/server/api/pages/entries/[id]/merge/[other].get'
 
   defineOptions({ name: 'WikiMergeTable' })

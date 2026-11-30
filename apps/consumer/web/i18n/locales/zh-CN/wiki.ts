@@ -16,6 +16,8 @@ export default {
   },
   field: {
     overridesCharacter: '与所属角色相同的记在角色上，这里只记本作与角色不同的。',
+    overridesCharacterImage:
+      '与所属角色造型相同的立绘记在角色上，这里只记本作造型不同的立绘；同一张画的不同尺寸、裁切或更清晰的副本不算不同。',
   },
   violation: {
     inherited: '与所属角色上的同一项相同；依 {clauses}，相同的只记在角色上',
@@ -31,5 +33,12 @@ export default {
     relation: '是《{title}》的{relation}',
     coded: '{label}（{code}）',
     reading: '{text}（{reading}）',
+  },
+  qualifier: {
+    applies: '适用于{scope}',
+    period: '{from} 至 {to}',
+    from: '{from} 起',
+    to: '至 {to}',
+    listSeparator: '、',
   },
 }

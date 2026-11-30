@@ -22,7 +22,7 @@
   import type { EditableEntry } from '~/features/wiki/editor/draft'
   import type { RelationRow, RelationSide } from '~/features/wiki/editor/relations'
   import type { EditorPanel } from '~/features/wiki/editor/route'
-  import { qualifierText } from '~/features/wiki/values'
+  import { qualifierText } from '~/features/wiki/value-text'
   import { cn } from '~/utils/cn'
 
   defineOptions({ name: 'WikiOrganizationLinks' })

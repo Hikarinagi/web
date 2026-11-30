@@ -48619,7 +48619,7 @@
             "type": "boolean"
           },
           "overrides_character": {
-            "description": "Recorded here only where it differs from the same property of the character this belongs to; a value the same as the character’s goes on the character",
+            "description": "Recorded here only where it differs from the same property of the character this belongs to; a value the same as the character’s goes on the character. For an image, differs means a different design drawn, not a different file",
             "type": "boolean"
           },
           "property": {

@@ -5,10 +5,12 @@ const partsOf = (value: string | Date) =>
 
 export function dateText(value?: string | Date | null, precision?: string | null) {
   if (!value) return ''
-  const [year, month, day] = partsOf(value)
+  const parts = partsOf(value)
+  const [year, month, day] = parts
   if (precision === 'YEAR') return translate('time.year', { year })
   if (precision === 'MONTH') return translate('time.yearMonth', { year, month })
-  if (precision === 'MONTH_DAY') return translate('time.monthDay', { month, day })
+  if (precision === 'MONTH_DAY')
+    return translate('time.monthDay', { month: parts.at(-2), day: parts.at(-1) })
   return translate('time.date', { year, month, day })
 }
 
