@@ -28896,6 +28896,8 @@ export interface components {
             spoilers: boolean;
             structural: boolean;
             targets: ("GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM")[];
+            /** @description Orders an appearance only among those of the same tier: the reader page puts capturable characters first, the protagonist next and then each cast role, and this number orders the appearances within one of them; the number imported or the one the source lists will do */
+            tiered: boolean;
             unique: string | null;
             unique_codes: string[] | null;
             /** @description Recorded only on a series with no volumes; the cover of a series with volumes is read from its first volume (A.6.6.2) */

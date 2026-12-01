@@ -35,7 +35,9 @@
         : t('wiki.field.overridesCharacter')
       : props.definition.volumeless
         ? t('wiki.field.volumeless')
-        : undefined,
+        : props.definition.tiered
+          ? t('wiki.field.tiered')
+          : undefined,
   )
   const view = computed(() => editor.property(props.entry, props.definition.property))
   const live = computed(() =>
