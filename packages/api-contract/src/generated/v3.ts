@@ -21284,6 +21284,7 @@ export interface components {
             position?: number;
             /** @enum {string} */
             property?: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
+            /** @description For modify, only the qualifiers given change: a qualifier left out keeps its current value, a qualifier given as null is cleared, and versions given as an empty list clears the versions. */
             qualifiers?: components["schemas"]["EditQualifiersDto"];
             /** @enum {string} */
             reason?: "CONTRADICTED" | "WRONG_ENTRY" | "DUPLICATE" | "RESCHEDULED";
@@ -21297,6 +21298,7 @@ export interface components {
             target_ref?: string;
             /** @enum {string} */
             type?: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
+            /** @description For add, the whole value. For modify, only the fields given change: a field left out keeps its current value, including target, and a field given as null is cleared. */
             value?: components["schemas"]["EditValueDto"];
             violence?: number;
         };
@@ -30461,6 +30463,7 @@ export interface components {
             base: components["schemas"]["BaseRevisionDto"][];
             basis?: components["schemas"]["EditBasisInputDto"];
             note?: string;
+            /** @description Operations on one statement may not conflict: it takes at most one modify, deprecate, move, transfer or reset, a deprecate comes with no other change, and only a restore followed by one change, or a modify together with a move or transfer, may share a statement. A conflict is refused with the reason conflicting_operations and a field error on each of the two operations. */
             operations: components["schemas"]["EditOperationDto"][];
         };
         SubmitLotteryAccountDto: {

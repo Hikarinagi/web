@@ -52,7 +52,7 @@ importers:
         version: 1.7.16(tailwindcss@4.3.5)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3))
       '@lucide/vue':
         specifier: ^1.14.0
-        version: 1.84.0(vue@3.5.46(typescript@6.0.3))
+        version: 1.85.0(vue@3.5.46(typescript@6.0.3))
       '@nuxt/content':
         specifier: ^3.16.0
         version: 3.17.0(@nuxt/schema@4.7.1)(@oxc-project/types@0.160.0)(confbox@0.3.2)(dotenv@17.4.2)(esbuild@0.27.7)(giget@3.3.1)(magic-string@1.4.5)(magicast@0.5.5)(mlly@1.8.2)(oxc-parser@0.141.0)(rolldown@1.3.4)(rollup@4.69.1)(valibot@1.5.0(typescript@6.0.3))(vite@8.4.0(@types/node@22.20.7)(esbuild@0.27.7)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
@@ -1786,8 +1786,8 @@ packages:
   '@js-sdsl/ordered-map@4.4.2':
     resolution: {integrity: sha512-iUKgm52T8HOE/makSxjqoWhe95ZJA1/G1sYsGev2JDKUSS14KAgg1LHb+Ba+IPow0xflbnSkOsZcO08C7w1gYw==}
 
-  '@lucide/vue@1.84.0':
-    resolution: {integrity: sha512-vZ3zqp8djXeuphloLxcFuQ2ehHdorPBIHXUy6H70Z62zxUoufQOqqo+pFyQRgMiZSvVtr5oCUeF45WynvBJfbw==}
+  '@lucide/vue@1.85.0':
+    resolution: {integrity: sha512-y8KW08BgJqxE0TZOWihjWB8Ku5M/m/Odto2q7rdhXsxb7OhJrMWkNKYcz3zb4xZE0S+U2cOHFwZ/NYER/W5Crg==}
     peerDependencies:
       vue: '>=3.0.1'
 
@@ -7828,8 +7828,8 @@ packages:
     resolution: {integrity: sha512-FqlEuoTq/zRmA4Lg6aOqyH3lCHbUtCB0bmHCeFniX2GBdDqMJM3FwdvEhlE5Pim1dlt2FfBdVPmUNNiGhhKqpw==}
     engines: {node: '>=20.0.0'}
 
-  seroval@1.8.2:
-    resolution: {integrity: sha512-zmMxi/9MdLK1MKazLmIP6Rk39RuK0Xydd+QHeOYntS37olJeTjB3+nwVj4ce/ZWiZJeRhcO5htfxt0mUzQBscQ==}
+  seroval@1.8.3:
+    resolution: {integrity: sha512-9rx30nsFFRbzDx6Vdky87kv0S2/IGXhWwd8qH6V2O2/cdbtBNChE0qemRW+lFAN4uOPOgMbAw5cSsW/L6o9wIw==}
     engines: {node: '>=20'}
 
   serve-placeholder@2.0.2:
@@ -7894,8 +7894,8 @@ packages:
   sisteransi@1.0.5:
     resolution: {integrity: sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg==}
 
-  sisteransi@2.0.0:
-    resolution: {integrity: sha512-2WCqLdt12eN6ehLI50S2/ZxoowXU3DD1KVPRyVP0WEsFahrGZZmCdq1K59qjJljMRIDTwx1D9YaRK+hDneBUMg==}
+  sisteransi@2.0.1:
+    resolution: {integrity: sha512-Xeg0ma58PRiVJnAZKotI4Re8LKcjRIvle3ynYviPguyb7NVYgMqnhCf0zQxxkKj26vxL0ZPsC9cicDyRDeZbwA==}
     engines: {node: '>=20'}
 
   site-config-stack@4.2.3:
@@ -9396,14 +9396,14 @@ snapshots:
     dependencies:
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.2
-      sisteransi: 2.0.0
+      sisteransi: 2.0.1
 
   '@clack/prompts@1.9.0':
     dependencies:
       '@clack/core': 1.6.0
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.2
-      sisteransi: 2.0.0
+      sisteransi: 2.0.1
 
   '@cloudflare/kv-asset-handler@0.4.2': {}
 
@@ -9909,7 +9909,7 @@ snapshots:
       '@floating-ui/vue': 1.1.11(vue@3.5.46(typescript@6.0.3))
       '@internationalized/date': 3.12.4
       '@internationalized/number': 3.6.9
-      '@lucide/vue': 1.84.0(vue@3.5.46(typescript@6.0.3))
+      '@lucide/vue': 1.85.0(vue@3.5.46(typescript@6.0.3))
       '@tanstack/vue-table': 9.3.1(vue@3.5.46(typescript@6.0.3))
       '@tanstack/vue-virtual': 3.13.57(vue@3.5.46(typescript@6.0.3))
       '@vueuse/core': 12.8.2(typescript@6.0.3)
@@ -10397,7 +10397,7 @@ snapshots:
 
   '@js-sdsl/ordered-map@4.4.2': {}
 
-  '@lucide/vue@1.84.0(vue@3.5.46(typescript@6.0.3))':
+  '@lucide/vue@1.85.0(vue@3.5.46(typescript@6.0.3))':
     dependencies:
       vue: 3.5.46(typescript@6.0.3)
 
@@ -11410,7 +11410,7 @@ snapshots:
       pkg-types: 2.4.0
       postcss: 8.5.34
       rolldown-string: 0.3.1(rolldown@1.3.4)
-      seroval: 1.8.2
+      seroval: 1.8.3
       std-env: 4.3.0
       tinyglobby: 0.2.17
       ufo: 1.6.4
@@ -11481,7 +11481,7 @@ snapshots:
       pkg-types: 2.4.0
       postcss: 8.5.34
       rolldown-string: 0.3.1(rolldown@1.3.4)
-      seroval: 1.8.2
+      seroval: 1.8.3
       std-env: 4.3.0
       tinyglobby: 0.2.17
       ufo: 1.6.4
@@ -18814,7 +18814,7 @@ snapshots:
 
   serialize-javascript@7.1.4: {}
 
-  seroval@1.8.2: {}
+  seroval@1.8.3: {}
 
   serve-placeholder@2.0.2:
     dependencies:
@@ -18928,7 +18928,7 @@ snapshots:
 
   sisteransi@1.0.5: {}
 
-  sisteransi@2.0.0: {}
+  sisteransi@2.0.1: {}
 
   site-config-stack@4.2.3(vue@3.5.46(typescript@6.0.3)):
     dependencies:

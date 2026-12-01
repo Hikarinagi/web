@@ -29,5 +29,7 @@ export const validation = {
   whitelistValidation: '没有这一栏，去掉它',
   nestedValidation: '要是对象或列表',
   unknownValue: '无法识别',
+  conflictingOperations:
+    '同一次修改中另有操作针对同一条值，与此项冲突；对同一条值的改动应合并为一项',
   separator: '、',
 }
