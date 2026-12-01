@@ -2,6 +2,7 @@
   import type { ApiData } from '@hikarinagi/api-contract/v3'
   import { Button, Card, Dialog, Heading, Skeleton, Stack, Text, toast } from '@hina-ui/vue'
   import { shownEntries } from '~/features/wiki/changes'
+  import { refusalText } from '~/features/wiki/editor/issues'
   import type { ChangePageData } from '~~/server/api/pages/create/wiki/changes/[id].get'
 
   defineOptions({ name: 'WikiChangesUndo' })
@@ -13,6 +14,7 @@
   }>()
   const emit = defineEmits<{ done: [] }>()
   const open = defineModel<boolean>('open', { required: true })
+  const { t } = useLocaleText()
 
   const plan = shallowRef<ApiData<'/api/v3/wiki/edits/{id}/revert', 'get'> | null>(null)
   const submitting = ref(false)
@@ -92,13 +94,27 @@
           </Card>
         </Stack>
         <Text v-if="rest" size="sm" tone="muted">另有 {{ rest }} 个条目上的修改一并撤销</Text>
+        <Text v-if="!plan.preview" size="sm" tone="muted">{{ t('wiki.check.nothingToUndo') }}</Text>
+        <Text
+          v-for="(violation, index) in plan.preview?.violations ?? []"
+          :key="index"
+          size="sm"
+          tone="danger"
+        >
+          {{ refusalText(violation.reason) }}
+        </Text>
       </Stack>
     </template>
     <template #footer>
       <Button variant="ghost" tone="neutral" :disabled="submitting" @click="open = false">
         取消
       </Button>
-      <Button tone="danger" :loading="submitting" :disabled="!plan || plan.empty" @click="confirm">
+      <Button
+        tone="danger"
+        :loading="submitting"
+        :disabled="!plan?.preview || plan.preview.violations.length > 0"
+        @click="confirm"
+      >
         撤销
       </Button>
     </template>

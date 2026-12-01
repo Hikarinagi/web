@@ -2,6 +2,7 @@
   import { Button as HnButton, Center, Inline, Link, Stack, Tag, Text } from '@hina-ui/vue'
   import { ExternalLink, Gamepad2, Monitor } from '@lucide/vue'
   import type { GalgamePageData } from '~~/server/api/pages/galgames/[id].get'
+  import { dateText } from '~/features/entry/date'
   import {
     ageRatingLabel,
     channelLabel,
@@ -25,7 +26,7 @@
   const details = computed(() =>
     [
       props.product.platforms.map(platformLabel).join('、'),
-      props.product.release?.text ?? '发售日不详',
+      dateText(props.product.release?.date, props.product.release?.precision) || '发售日不详',
       props.product.languages.map(langLabel).join('、'),
       props.product.publishers.map(credit => credit.text).join('、'),
     ].filter(Boolean),

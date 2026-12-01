@@ -15,8 +15,8 @@
   import { WIKI_PERMISSIONS } from '@hikarinagi/shared'
   import { ChevronDown, Plus } from '@lucide/vue'
   import { NuxtLink } from '#components'
-  import { useEditorParts } from '~/features/wiki/composables/useEditorParts'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
+  import { composer } from '~/features/wiki/editor/compose'
   import { entryState, type EditableEntry } from '~/features/wiki/editor/draft'
   import { dateText } from '~/features/entry/date'
   import { codeLabel } from '~/features/wiki/values'
@@ -25,11 +25,7 @@
 
   const props = defineProps<{ game: EditableEntry; selected: number | null }>()
   const editor = inject(ENTRY_EDITOR)!
-  const parts = useEditorParts(editor, () => ({
-    id: props.game.id,
-    type: props.game.type,
-    label: props.game.label,
-  }))
+  const parts = composer(editor)
   const route = useRoute()
   const nav = usePageNav()
   const { can } = useCreatorPermissions()
@@ -45,7 +41,7 @@
   const link = (id: number) => ({ path: `${base.value}/${id}`, query: route.query })
 
   function drop(id: number) {
-    editor.uncreate(id)
+    parts.erase(id, true)
     void nav.push({ path: base.value, query: route.query })
   }
   const definition = computed(() => editor.definitions.value.get('PRODUCT'))
@@ -115,7 +111,7 @@
               :release="item.id"
               :deleted="deleted(item.id)"
               :deletable="deletable"
-              @erase="on => editor.erase(item.id, on)"
+              @erase="on => parts.erase(item.id, on)"
               @drop="drop(item.id)"
             />
           </template>
@@ -144,7 +140,7 @@
               size="sm"
               variant="ghost"
               tone="neutral"
-              @click="editor.erase(current.id, false)"
+              @click="parts.erase(current.id, false)"
             >
               撤销删除
             </Button>
@@ -153,7 +149,7 @@
               size="sm"
               variant="ghost"
               tone="danger"
-              @click="editor.erase(current.id, true)"
+              @click="parts.erase(current.id, true)"
             >
               删除发行版本
             </Button>

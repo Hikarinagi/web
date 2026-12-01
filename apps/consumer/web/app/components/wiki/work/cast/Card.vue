@@ -28,6 +28,8 @@
   }>()
   const emit = defineEmits<{ step: [delta: -1 | 1] }>()
   const cast = useCastEntry(() => props.appearance)
+  const nav = usePageNav()
+  const { t } = useLocaleText()
   const { can } = useCreatorPermissions()
   const deletable = computed(() => can(WIKI_PERMISSIONS.DELETE))
   const roles = computed(() =>
@@ -58,11 +60,7 @@
         <Stack gap="sm" :inert="cast.deleted.value || undefined">
           <Stack gap="xs">
             <Input v-model="cast.name.value" placeholder="名字" aria-label="名字" lang="ja" />
-            <WikiFieldBefore
-              v-if="cast.touched('NAME') && cast.field('NAME')"
-              :view="cast.view('NAME')"
-              :definition="cast.field('NAME')!"
-            />
+            <WikiWorkCastNotes :appearance="appearance" :twins="[]" />
           </Stack>
           <WikiWorkCastVoices :appearance="appearance" />
           <Inline gap="sm" align="center">
@@ -110,6 +108,12 @@
               @select="navigateTo(`/entries/${appearance}/edit`)"
             >
               编辑全部资料
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              :disabled="cast.deleted.value"
+              @select="nav.query({ link: String(appearance) })"
+            >
+              {{ t('wiki.compose.relink') }}
             </DropdownMenuItem>
             <DropdownMenuItem
               :disabled="cast.created.value"

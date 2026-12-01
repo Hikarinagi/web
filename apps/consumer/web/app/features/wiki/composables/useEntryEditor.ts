@@ -1,15 +1,16 @@
 import type { InjectionKey, MaybeRefOrGetter } from 'vue'
 import {
+  dropCreated,
   emptyDraft,
-  operationsOf,
-  sameValue,
-  valueOf,
+  setValue,
   type DeprecationReason,
   type EditableEntry,
   type EditorDraft,
   type EntryDefinition,
   type ValueDraft,
 } from '~/features/wiki/editor/draft'
+import { issuesOf, type Checked } from '~/features/wiki/editor/issues'
+import { toOperations, type Trace } from '~/features/wiki/editor/operations'
 import { reviewCount, reviewOf } from '~/features/wiki/editor/review'
 import { propertyOf } from '~/features/wiki/editor/working'
 
@@ -86,6 +87,10 @@ export function useEntryEditor(page: {
   )
   let next = -1
   watch(count, shown => store.show(key.value, shown), { immediate: true })
+  const checked = shallowRef<{ preview: Checked; trace: Trace[] } | null>(null)
+  const issues = computed(() =>
+    checked.value ? issuesOf(checked.value.preview, checked.value.trace) : [],
+  )
 
   watch(
     [statements, () => store.read(key.value)],
@@ -108,7 +113,6 @@ export function useEntryEditor(page: {
         ) ||
         stored.restored.some(id => !kept.has(id)) ||
         Object.keys(stored.rated).some(id => !media.has(Number(id))) ||
-        stored.detached.some(id => !owners.has(id)) ||
         Object.keys(stored.deleted).some(id => !owners.has(Number(id)))
       if (!stale) return
       store.update(key.value, { title: toValue(page.title), path: route.fullPath }, current => {
@@ -124,7 +128,6 @@ export function useEntryEditor(page: {
         current.rated = Object.fromEntries(
           Object.entries(current.rated).filter(([id]) => media.has(Number(id))),
         )
-        current.detached = current.detached.filter(id => owners.has(id))
         current.deleted = Object.fromEntries(
           Object.entries(current.deleted).filter(([id]) => owners.has(Number(id))),
         )
@@ -186,17 +189,7 @@ export function useEntryEditor(page: {
     set(id: number, value: ValueDraft) {
       const entry = ownerOf(id)
       if (entry === undefined) return
-      edit(entry, current => {
-        const added = current.added.find(item => item.id === id)
-        if (added) {
-          added.value = value
-          return
-        }
-        const statement = statements.value.get(id)?.statement
-        if (statement && sameValue(valueOf(statement), value))
-          current.changed = omit(current.changed, id)
-        else current.changed[id] = value
-      })
+      edit(entry, current => setValue(current, statements.value.get(id)?.statement, id, value))
     },
     add(entry: number, property: Property, value: ValueDraft) {
       const id = freshId()
@@ -297,24 +290,7 @@ export function useEntryEditor(page: {
       })
     },
     uncreate(id: number) {
-      edit(id, current => {
-        const owned = current.added
-          .filter(item => item.entry === id)
-          .flatMap(item =>
-            item.value.target && item.value.target.id < 0 ? [item.value.target.id] : [],
-          )
-          .filter(target =>
-            current.created.some(entry => entry.id === target && entry.type === 'CHARACTER'),
-          )
-        const gone = new Set([id, ...owned])
-        current.created = current.created.filter(entry => !gone.has(entry.id))
-        current.added = current.added.filter(
-          item => !gone.has(item.entry) && !(item.value.target && gone.has(item.value.target.id)),
-        )
-        current.moved = Object.fromEntries(
-          Object.entries(current.moved).filter(([, target]) => !gone.has(target)),
-        )
-      })
+      edit(id, current => dropCreated(current, id))
     },
     rebase(entry: number, revision: number) {
       edit(entry, current => (current.base[entry] = revision))
@@ -322,13 +298,6 @@ export function useEntryEditor(page: {
     basis(basis: EditorDraft['basis']) {
       store.update(key.value, { title: toValue(page.title), path: route.fullPath }, current => {
         current.basis = basis
-      })
-    },
-    detach(entry: number, on: boolean) {
-      edit(entry, current => {
-        current.detached = on
-          ? [...current.detached.filter(item => item !== entry), entry]
-          : current.detached.filter(item => item !== entry)
       })
     },
     erase(entry: number, on: boolean) {
@@ -361,10 +330,13 @@ export function useEntryEditor(page: {
     },
     discard() {
       store.discard(key.value)
+      checked.value = null
     },
     operations() {
-      return operationsOf(draft.value, statements.value)
+      return toOperations(draft.value, statements.value)
     },
+    checked,
+    issues,
   }
 }
 

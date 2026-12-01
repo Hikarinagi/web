@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { Center, Inline, Stack, Tag, Text } from '@hina-ui/vue'
   import type { ApiData } from '@hikarinagi/api-contract/v3'
+  import { dateText } from '~/features/entry/date'
   import { ageRatingLabel, releaseStatusLabel, versionKindLabel } from '~/features/entry/labels'
   import { getCoverMediaLayout } from '~/utils/media/layout'
   import type { GalgamePageData } from '~~/server/api/pages/galgames/[id].get'
@@ -27,7 +28,9 @@
     ].filter(tag => tag.label)
   })
   const released = computed(() =>
-    props.product.release?.text ? `${props.product.release.text}发售` : '发售日不详',
+    props.product.release
+      ? `${dateText(props.product.release.date, props.product.release.precision)}发售`
+      : '发售日不详',
   )
 </script>
 

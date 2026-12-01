@@ -1,6 +1,8 @@
 <script setup lang="ts">
   import { Button, Checkbox, Combobox, Dialog, Empty, Inline, Stack, Text } from '@hina-ui/vue'
   import { NuxtLink } from '#components'
+  import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
+  import { composer } from '~/features/wiki/editor/compose'
   import type { ValueDraft } from '~/features/wiki/editor/draft'
   import { useEntryNames } from '~/features/wiki/composables/useEntryNames'
   import { useEntrySearch } from '~/features/wiki/composables/useEntrySearch'
@@ -14,6 +16,8 @@
     link: [target: NonNullable<ValueDraft['target']>, addName: boolean]
   }>()
   const { typeName } = useWikiDefinitions()
+  const { t } = useLocaleText()
+  const editor = inject(ENTRY_EDITOR, null)
 
   const query = ref('')
   const picked = shallowRef<WikiSearchItem | null>(null)
@@ -48,7 +52,7 @@
 
   watch(open, next => {
     if (!next) return
-    query.value = ''
+    query.value = props.current === null ? props.credited : ''
     picked.value = null
     addName.value = true
   })
@@ -61,6 +65,13 @@
     const item = picked.value
     if (!item) return
     emit('link', { id: item.id, type: item.type, label: item.label }, offer.value && addName.value)
+    open.value = false
+  }
+
+  function create() {
+    const name = query.value.trim()
+    if (!editor || !name) return
+    emit('link', composer(editor).person(name), false)
     open.value = false
   }
 </script>
@@ -91,9 +102,18 @@
             </Stack>
           </template>
         </Combobox>
-        <Empty v-if="missing" size="sm" title="未找到">
+        <Empty
+          v-if="missing"
+          size="sm"
+          title="未找到"
+          :description="editor ? t('wiki.compose.newPersonHint') : undefined"
+        >
           <template #actions>
+            <Button v-if="editor" size="sm" variant="outline" tone="neutral" @click="create">
+              {{ t('wiki.compose.newPerson', { name: query.trim() }) }}
+            </Button>
             <Button
+              v-else
               :as="NuxtLink"
               :to="{ path: '/create/wiki/new', query: { type: 'PERSON', q: query.trim() } }"
               target="_blank"
@@ -101,10 +121,19 @@
               variant="outline"
               tone="neutral"
             >
-              新建人物「{{ query.trim() }}」
+              {{ t('wiki.compose.newPerson', { name: query.trim() }) }}
             </Button>
           </template>
         </Empty>
+        <Button
+          v-else-if="editor && query.trim() && !loading && !picked"
+          variant="link"
+          size="sm"
+          class="self-start"
+          @click="create"
+        >
+          {{ t('wiki.compose.newPerson', { name: query.trim() }) }}
+        </Button>
         <Checkbox v-if="offer && picked" v-model="addName">
           将「{{ credited }}」添加为{{ picked.label }}的其他名字
         </Checkbox>

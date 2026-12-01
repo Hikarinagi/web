@@ -4,6 +4,7 @@
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
   import type { EditResult } from '~/features/wiki/composables/useSaveFlow'
   import { emptyValue, type EntryDefinition } from '~/features/wiki/editor/draft'
+  import { refOf } from '~/features/wiki/editor/operations'
 
   defineOptions({ name: 'WikiNewEntry' })
 
@@ -36,7 +37,8 @@
   }
 
   async function saved(result?: EditResult) {
-    const id = result ? Math.max(...result.entries) : null
+    const ref = created.value ? refOf(created.value.id).ref : null
+    const id = result && ref ? result.created[ref] : null
     if (id) await nav.finish(`/entries/${id}/edit`)
   }
 </script>

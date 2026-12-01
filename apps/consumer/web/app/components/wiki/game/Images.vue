@@ -1,20 +1,16 @@
 <script setup lang="ts">
   import { AspectRatio, Card, Empty, Panel, SimpleGrid, Text } from '@hina-ui/vue'
   import { NuxtLink } from '#components'
-  import { useEditorParts } from '~/features/wiki/composables/useEditorParts'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
+  import { composer } from '~/features/wiki/editor/compose'
   import type { EditableEntry } from '~/features/wiki/editor/draft'
 
   defineOptions({ name: 'WikiGameImages' })
 
-  const props = defineProps<{ game: EditableEntry }>()
+  defineProps<{ game: EditableEntry }>()
   const editor = inject(ENTRY_EDITOR)!
   const route = useRoute()
-  const parts = useEditorParts(editor, () => ({
-    id: props.game.id,
-    type: props.game.type,
-    label: props.game.label,
-  }))
+  const parts = composer(editor)
   const releases = computed(() => parts.entriesOf('PRODUCT'))
   const cover = computed(() =>
     editor.definitions.value.get('PRODUCT')?.properties.find(item => item.property === 'COVER'),

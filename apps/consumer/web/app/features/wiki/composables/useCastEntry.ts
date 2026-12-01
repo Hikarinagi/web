@@ -1,5 +1,6 @@
 import type { MaybeRefOrGetter } from 'vue'
 import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
+import { composer } from '~/features/wiki/editor/compose'
 import { emptyValue, isBlank, type ValueDraft } from '~/features/wiki/editor/draft'
 
 type Field = 'NAME' | 'CREDIT'
@@ -40,6 +41,23 @@ export function useCastEntry(appearance: MaybeRefOrGetter<number>) {
       (['NAME', 'CREDIT', 'CAST_ROLE', 'PROTAGONIST', 'CAPTURABLE'] as const).some(touched),
   )
   const deleted = computed(() => id.value in editor.draft.value.deleted)
+  const linked = computed(() => {
+    const item = live('CHARACTER')[0]
+    const target = item?.value.target
+    if (
+      !item ||
+      !target ||
+      (item.state !== 'changed' && !(item.state === 'added' && target.id > 0))
+    )
+      return null
+    return { id: item.id, target, changed: item.state === 'changed' }
+  })
+  function unlink() {
+    const current = linked.value
+    if (!current?.changed) return
+    if (current.target.id < 0) editor.uncreate(current.target.id)
+    else editor.revert(current.id)
+  }
 
   function write(
     property: Tracked,
@@ -124,7 +142,9 @@ export function useCastEntry(appearance: MaybeRefOrGetter<number>) {
     touched,
     dirty,
     deleted,
-    erase: (on: boolean) => editor.erase(id.value, on),
+    linked,
+    unlink,
+    erase: (on: boolean) => composer(editor).erase(id.value, on),
     name,
     setVoice,
     setVersions,

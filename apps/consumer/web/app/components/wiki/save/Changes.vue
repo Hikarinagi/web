@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { Button, Empty, Heading, Inline, Stack, Text } from '@hina-ui/vue'
+  import { Button, Empty, Heading, Inline, Stack } from '@hina-ui/vue'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
   import { castOrderRows, reviewOf, type ReviewGroup } from '~/features/wiki/editor/review'
 
@@ -22,13 +22,7 @@
     const merged = new Set(orders.value)
     return all.value
       .map(group => ({ ...group, rows: group.rows.filter(row => !merged.has(row)) }))
-      .filter(
-        group =>
-          group.created ||
-          group.rows.length ||
-          editor.draft.value.detached.includes(group.id) ||
-          group.id in editor.draft.value.deleted,
-      )
+      .filter(group => group.created || group.rows.length || group.id in editor.draft.value.deleted)
       .map(group =>
         group.id in editor.draft.value.deleted
           ? { ...group, rows: [] as ReviewGroup['rows'] }
@@ -82,13 +76,6 @@
         <WikiSaveSource :entry="group.id" />
       </Stack>
       <Stack v-else gap="none" class="rounded-md border border-line">
-        <Text
-          v-if="editor.draft.value.detached.includes(group.id)"
-          size="sm"
-          class="border-b border-line px-4 py-3 last:border-b-0"
-        >
-          移出其他作品中的出场
-        </Text>
         <WikiSaveRow v-for="row in group.rows" :key="row.id" :row="row" />
       </Stack>
     </Stack>

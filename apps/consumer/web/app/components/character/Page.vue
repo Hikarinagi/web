@@ -11,7 +11,7 @@
   const list = computed(() => appearancesOf(props.data))
   const selected = ref(props.data.selected ?? '')
   const work = computed(() => list.value.find(item => item.key === selected.value) ?? null)
-  const view = computed(() => viewOf(props.data.character, list.value, work.value))
+  const view = computed(() => viewOf(props.data.character, work.value))
   const cast = useCast(props.data.cast, work)
   watch(selected, () => void router.replace(characterPath(props.data.character.id, work.value)))
 

@@ -1,103 +1,92 @@
 <script setup lang="ts">
-  import type { ApiData } from '@hikarinagi/api-contract/v3'
   import { Alert, Button, Inline, Stack, Text } from '@hina-ui/vue'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
+  import { refusalText } from '~/features/wiki/editor/issues'
   import { partOf } from '~/features/wiki/editor/parts'
   import type { Problem } from '~/features/wiki/editor/problems'
 
   defineOptions({ name: 'WikiSaveProblems' })
 
-  type Check = ApiData<'/api/v3/wiki/edits/checks', 'post'>
-
-  const props = defineProps<{ problems: Problem[]; check: Check | null }>()
+  const props = defineProps<{ problems: Problem[] }>()
   const editor = inject(ENTRY_EDITOR)!
   const nav = usePageNav()
   const { t } = useLocaleText()
 
-  const VIOLATIONS: Record<string, string> = {
-    required: '必填项为空',
-    single: '这一项只能有一个值',
-    period_overlap: '期间与另一个值重叠',
-    duplicate: '这个编号已被另一个条目使用',
-    repeated: '与已有的一个值是同一件事；要补出处，请在已有的值上添加',
-    incomplete: '还没有填写完整',
-    relation_pair: '两部作品之间已有一种关系',
-    version_scope: '适用版本不属于本作',
-  }
   const typeOf = (id: number) => editor.members.value.find(item => item.id === id)?.type
-  const all = computed<Problem[]>(() => [
-    ...props.problems,
-    ...(props.check?.violations ?? []).map(item => ({
-      entry: item.entry_id,
+  const all = computed(() => [
+    ...props.problems.map(item => ({
+      entry: item.entry,
       property: item.property,
-      id: null,
-      message:
-        item.reason === 'inherited'
-          ? t('wiki.violation.inherited', {
-              clauses: (
-                editor.definitions.value
-                  .get('APPEARANCE')
-                  ?.properties.find(property => property.property === item.property)?.clauses ?? []
-              ).join('、'),
-            })
-          : item.reason === 'volumeless'
-            ? t('wiki.violation.volumeless')
-            : (VIOLATIONS[item.reason] ?? '这一项不符合规则'),
+      value: item.id,
+      text: item.message,
     })),
-    ...(props.check?.locked ?? []).map(entry => ({
-      entry,
-      property: null,
-      id: null,
-      message: '条目已锁定，只有管理员能修改',
+    ...editor.issues.value.map(item => ({
+      entry: item.entry,
+      property: item.property,
+      value: item.value,
+      text: refusalText(item.reason),
     })),
   ])
-  const where = (problem: Problem) => {
-    const type = typeOf(problem.entry)
-    const label = problem.property
+  type Row = (typeof all.value)[number]
+
+  const nameOf = (id: number) => {
+    const loaded = editor.entries.value.get(id)?.label
+    if (loaded) return loaded
+    const titled = ['TITLE', 'NAME'] as const
+    for (const property of titled) {
+      const text = editor.property(id, property).values[0]?.value.text
+      if (text) return text
+    }
+    return t('wiki.check.untitled')
+  }
+  const where = (row: Row) => {
+    if (row.entry === null) return t('wiki.save.basis')
+    const type = typeOf(row.entry)
+    const label = row.property
       ? editor.definitions.value
           .get(type ?? 'GAME')
-          ?.properties.find(item => item.property === problem.property)?.label
+          ?.properties.find(item => item.property === row.property)?.label
       : null
-    return label ?? '依据'
+    const place = row.entry === editor.root ? null : nameOf(row.entry)
+    if (place && label) return t('wiki.check.place', { entry: place, property: label })
+    return place || label || t('wiki.save.basis')
   }
 
-  function go(problem: Problem) {
-    const root = [...editor.entries.value.values()][0]
-    const type = typeOf(problem.entry)
-    if (!root || !type || !problem.property) return
-    const part = partOf(root.type, type, problem.property)
-    const volume = editor.property(problem.entry, 'INCLUDED_VOLUME').values[0]?.value.target?.id
+  function go(row: Row) {
+    const root = editor.root === null ? undefined : editor.entries.value.get(editor.root)
+    const type = row.entry === null ? undefined : typeOf(row.entry)
+    if (!root || !type || row.entry === null) return
+    const part = partOf(root.type, type, row.property ?? 'TITLE')
+    const volume = editor.property(row.entry, 'INCLUDED_VOLUME').values[0]?.value.target?.id
     const selection =
-      type === 'PRODUCT' && part === 'releases'
-        ? `/${problem.entry}`
-        : type === 'VOLUME'
-          ? `/${problem.entry}`
-          : type === 'BOOK' && volume
-            ? `/${volume}/${problem.entry}`
-            : ''
+      (type === 'PRODUCT' && part === 'releases') || type === 'VOLUME'
+        ? `/${row.entry}`
+        : type === 'BOOK' && volume
+          ? `/${volume}/${row.entry}`
+          : ''
     const path = root.type === 'GAME' || root.type === 'SERIES' ? `/${part}${selection}` : ''
     void nav.push({
       path: `/entries/${root.id}/edit${path}`,
-      query: problem.id === null ? {} : { focus: String(problem.id) },
+      query: row.value === null ? {} : { focus: String(row.value) },
     })
   }
 </script>
 
 <template>
-  <Alert :open="all.length > 0" tone="danger" title="以下问题需要先处理">
+  <Alert :open="all.length > 0" tone="danger" :title="t('wiki.check.title')">
     <Stack gap="xs">
-      <Inline v-for="(problem, index) in all" :key="index" gap="sm" align="center" :wrap="false">
+      <Inline v-for="(row, index) in all" :key="index" gap="sm" align="center" :wrap="false">
         <Text as="span" size="sm" class="min-w-0 flex-1">
-          {{ where(problem) }}：{{ problem.message }}
+          {{ t('wiki.check.line', { where: where(row), text: row.text }) }}
         </Text>
         <Button
-          v-if="problem.property"
+          v-if="row.entry !== null && editor.root !== null"
           variant="link"
           size="sm"
           class="shrink-0"
-          @click="go(problem)"
+          @click="go(row)"
         >
-          前往修改
+          {{ t('wiki.check.go') }}
         </Button>
       </Inline>
     </Stack>

@@ -212,6 +212,7 @@
       :versions="editor.versions.value"
     />
     <Text v-if="repeated && !inactive" size="xs" tone="warning">职责与名字都与另一行相同</Text>
+    <WikiFieldIssues :entry="entry" :value="item.id" />
     <WikiFieldChange
       v-if="!inactive"
       :item="item"

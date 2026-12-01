@@ -3,6 +3,7 @@
   import { Building, CalendarDays, Languages, MonitorSmartphone } from '@lucide/vue'
   import { NuxtLink } from '#components'
   import type { GalgamePageData } from '~~/server/api/pages/galgames/[id].get'
+  import { dateText } from '~/features/entry/date'
   import { stageLogo } from '~/features/galgame/logo'
   import { platformLabel } from '~/features/galgame/platforms'
   import { cn } from '~/utils/cn'
@@ -15,7 +16,7 @@
   const meta = computed(() => {
     const { display } = props.data
     return [
-      { icon: CalendarDays, text: display.release?.text ?? '' },
+      { icon: CalendarDays, text: dateText(display.release?.date, display.release?.precision) },
       { icon: MonitorSmartphone, text: display.platforms.map(platformLabel).join('、') },
       { icon: Languages, text: props.languages.join('、') },
     ].filter(item => item.text)

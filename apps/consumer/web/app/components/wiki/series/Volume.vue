@@ -2,8 +2,8 @@
   import { Button, Heading, Inline, Link, Panel, SimpleGrid, Stack } from '@hina-ui/vue'
   import { Plus } from '@lucide/vue'
   import { NuxtLink } from '#components'
-  import { useEditorParts } from '~/features/wiki/composables/useEditorParts'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
+  import { composer } from '~/features/wiki/editor/compose'
   import { entryState, type EditableEntry } from '~/features/wiki/editor/draft'
   import { dateText } from '~/features/entry/date'
   import { codeLabel } from '~/features/wiki/values'
@@ -18,11 +18,7 @@
   const editor = inject(ENTRY_EDITOR)!
   const route = useRoute()
   const nav = usePageNav()
-  const parts = useEditorParts(editor, () => ({
-    id: props.series.id,
-    type: props.series.type,
-    label: props.series.label,
-  }))
+  const parts = composer(editor)
   const base = computed(() => `/entries/${props.series.id}/edit/volumes/${props.volume.id}`)
   const books = computed(() =>
     parts
@@ -58,7 +54,7 @@
   }
 
   function drop(id: number, to: string) {
-    editor.uncreate(id)
+    parts.erase(id, true)
     void nav.push({ path: to, query: route.query })
   }
 </script>

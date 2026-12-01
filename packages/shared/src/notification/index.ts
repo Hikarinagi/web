@@ -2,12 +2,18 @@ import { TYPE, parse, type MessageFormatElement } from '@formatjs/icu-messagefor
 import { IntlMessageFormat } from 'intl-messageformat'
 import type { MessageKeyOf, MessagesOf, SharedLocale } from '../locales'
 import { date } from '../locales/zh-CN/date'
+import { editSummary } from '../locales/zh-CN/edit-summary'
 import { notification } from '../locales/zh-CN/notification'
 import { review } from '../locales/zh-CN/review'
 
 export const NOTIFICATION_MESSAGES = { 'zh-CN': notification } satisfies Record<
   SharedLocale,
   MessagesOf<typeof notification>
+>
+
+export const EDIT_SUMMARY_MESSAGES = { 'zh-CN': editSummary } satisfies Record<
+  SharedLocale,
+  MessagesOf<typeof editSummary>
 >
 
 export const REVIEW_MESSAGES = { 'zh-CN': review } satisfies Record<

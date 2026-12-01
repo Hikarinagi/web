@@ -2,8 +2,8 @@
   import { AspectRatio, Button, Card, Empty, Inline, SimpleGrid, Stack, Text } from '@hina-ui/vue'
   import { Plus } from '@lucide/vue'
   import { NuxtLink } from '#components'
-  import { useEditorParts } from '~/features/wiki/composables/useEditorParts'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
+  import { composer } from '~/features/wiki/editor/compose'
   import { entryState, type EditableEntry } from '~/features/wiki/editor/draft'
   import { cn } from '~/utils/cn'
 
@@ -13,11 +13,7 @@
   const editor = inject(ENTRY_EDITOR)!
   const route = useRoute()
   const nav = usePageNav()
-  const parts = useEditorParts(editor, () => ({
-    id: props.series.id,
-    type: props.series.type,
-    label: props.series.label,
-  }))
+  const parts = composer(editor)
   const base = computed(() => `/entries/${props.series.id}/edit/volumes`)
   const volumes = computed(() => parts.entriesOf('VOLUME'))
   const current = computed(

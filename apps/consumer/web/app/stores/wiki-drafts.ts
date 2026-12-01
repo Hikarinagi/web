@@ -95,7 +95,13 @@ export const useWikiDraftsStore = defineStore('wiki-drafts', () => {
     load()
     const draft: StoredDraft = read(key) ?? { ...emptyDraft(), ...page, updated_at: '' }
     change(draft)
-    if (!changeCount(draft) && !draft.note && !draft.basis.url && !draft.basis.media.length) {
+    if (
+      !changeCount(draft) &&
+      !draft.created.length &&
+      !draft.note &&
+      !draft.basis.url &&
+      !draft.basis.media.length
+    ) {
       write(key, null)
       return
     }

@@ -4,7 +4,7 @@
       "AcceptTodoDto": {
         "properties": {
           "edit": {
-            "$ref": "#/components/schemas/SubmitEditDto"
+            "$ref": "#/components/schemas/SaveEditDto"
           }
         },
         "type": "object"
@@ -63,6 +63,23 @@
         ],
         "type": "object"
       },
+      "AddCitationsDto": {
+        "properties": {
+          "add": {
+            "description": "Citations put after the current ones",
+            "items": {
+              "$ref": "#/components/schemas/CitationInputDto"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "add"
+        ],
+        "type": "object"
+      },
       "AddMangaProjectMemberDto": {
         "properties": {
           "role": {
@@ -106,6 +123,142 @@
         "required": [
           "user_id",
           "role"
+        ],
+        "type": "object"
+      },
+      "AddOperationDto": {
+        "properties": {
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/CitationInputDto"
+            },
+            "maxItems": 20,
+            "type": "array"
+          },
+          "entry": {
+            "oneOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "$ref": "#/components/schemas/CreatedRefDto"
+              }
+            ]
+          },
+          "op": {
+            "enum": [
+              "add"
+            ],
+            "type": "string"
+          },
+          "position": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "property": {
+            "enum": [
+              "TITLE",
+              "READING",
+              "CHINESE_TITLE",
+              "ENGLISH_TITLE",
+              "ALIAS",
+              "ORIGINAL_INTRO",
+              "CHINESE_INTRO",
+              "INTRO",
+              "GENRE_TEXT",
+              "SAMPLE_IMAGE",
+              "TITLE_LOGO",
+              "WEBSITE",
+              "JAN",
+              "ISBN",
+              "PRODUCT_CODE",
+              "CHANNEL_CODE",
+              "PLATFORM",
+              "LANGUAGE",
+              "PRICE",
+              "RELEASE_DATE",
+              "RELEASE_STATUS",
+              "AGE_RATING",
+              "BONUS",
+              "SPECIFICATION",
+              "COVER",
+              "MEDIUM",
+              "PUBLICATION_STATUS",
+              "VOLUME_NUMBER",
+              "VOLUME_COUNT",
+              "ORDER",
+              "BOOK_FORMAT",
+              "EDITION",
+              "PAGE_COUNT",
+              "TRIM_SIZE",
+              "NAME",
+              "IDENTIFIER",
+              "GENDER",
+              "ORGANIZATION_TYPE",
+              "LOCATION",
+              "END_DATE",
+              "FOUNDED_DATE",
+              "BIRTH_DATE",
+              "DEATH_DATE",
+              "LABEL",
+              "LABEL_NUMBER",
+              "OFFICIAL_INTRO",
+              "IMAGE",
+              "AGE",
+              "BIRTHDAY",
+              "HEIGHT",
+              "WEIGHT",
+              "MEASUREMENTS",
+              "BLOOD_TYPE",
+              "SITE_GROUP",
+              "CAST_ROLE",
+              "PROTAGONIST",
+              "CAPTURABLE",
+              "SERIES",
+              "VOLUME_SET",
+              "INCLUDED_VOLUME",
+              "INCLUDED_GAME",
+              "WORK",
+              "CHARACTER",
+              "APPEARANCE",
+              "CREDIT",
+              "PARENT",
+              "MEMBER",
+              "GAME_RELATION",
+              "SERIES_RELATION",
+              "ADAPTATION",
+              "APPEARANCE_RELATION",
+              "CHARACTER_RELATION",
+              "EXTERNAL_LINK"
+            ],
+            "type": "string"
+          },
+          "qualifiers": {
+            "$ref": "#/components/schemas/QualifierInputDto"
+          },
+          "spoiler": {
+            "enum": [
+              "NONE",
+              "MINOR",
+              "MAJOR"
+            ],
+            "type": "string"
+          },
+          "value": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ValueInputDto"
+              }
+            ],
+            "description": "The whole value"
+          }
+        },
+        "required": [
+          "op",
+          "entry",
+          "property",
+          "value"
         ],
         "type": "object"
       },
@@ -11690,6 +11843,67 @@
         ],
         "type": "string"
       },
+      "ChangeOperationDto": {
+        "properties": {
+          "citations": {
+            "description": "One of add, remove or set",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AddCitationsDto"
+              },
+              {
+                "$ref": "#/components/schemas/RemoveCitationsDto"
+              },
+              {
+                "$ref": "#/components/schemas/SetCitationsDto"
+              }
+            ]
+          },
+          "op": {
+            "enum": [
+              "change"
+            ],
+            "type": "string"
+          },
+          "position": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "qualifiers": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/QualifierPatchDto"
+              }
+            ],
+            "description": "Only the qualifiers given change; a qualifier given as null is cleared"
+          },
+          "spoiler": {
+            "enum": [
+              "NONE",
+              "MINOR",
+              "MAJOR"
+            ],
+            "type": "string"
+          },
+          "statement": {
+            "minimum": 1,
+            "type": "number"
+          },
+          "value": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ValueInputDto"
+              }
+            ],
+            "description": "Only the fields given change: a field left out keeps its value, target and media_id included, and a field given as null is cleared"
+          }
+        },
+        "required": [
+          "op",
+          "statement"
+        ],
+        "type": "object"
+      },
       "ChangeRequestSourceDto": {
         "properties": {
           "excluded": {
@@ -11871,15 +12085,14 @@
             "nullable": true,
             "type": "string"
           },
-          "gender_label": {
-            "description": "显示用的性别：照录的性别归为女、男或其他",
-            "enum": [
-              "女",
-              "男",
-              "其他"
+          "gender_code": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GenderCode"
+              }
             ],
-            "nullable": true,
-            "type": "string"
+            "description": "显示用的性别：照录的性别归为女、男或其他，按代码给出",
+            "nullable": true
           },
           "height": {
             "nullable": true,
@@ -11910,7 +12123,7 @@
           "weight",
           "measurements",
           "gender",
-          "gender_label",
+          "gender_code",
           "blood_type"
         ],
         "type": "object"
@@ -12011,15 +12224,14 @@
             "nullable": true,
             "type": "string"
           },
-          "gender_label": {
-            "description": "显示用的性别：照录的性别归为女、男或其他",
-            "enum": [
-              "女",
-              "男",
-              "其他"
+          "gender_code": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GenderCode"
+              }
             ],
-            "nullable": true,
-            "type": "string"
+            "description": "显示用的性别：照录的性别归为女、男或其他，按代码给出",
+            "nullable": true
           },
           "height": {
             "nullable": true,
@@ -12134,7 +12346,7 @@
           "shown_intro",
           "image",
           "gender",
-          "gender_label",
+          "gender_code",
           "blood_type",
           "birthday_month",
           "birthday_day",
@@ -12201,13 +12413,23 @@
             "nullable": true,
             "type": "string"
           },
+          "intro_from": {
+            "description": "Title of the work the shown introduction is taken from, when it is another work",
+            "nullable": true,
+            "type": "string"
+          },
           "label": {
             "description": "这部作品名单中的名字；对角色最早出场的作品是剧透时为空",
             "nullable": true,
             "type": "string"
           },
           "profile": {
-            "$ref": "#/components/schemas/CharacterAppearanceProfileDto"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CharacterAppearanceProfileDto"
+              }
+            ],
+            "description": "Profile to show for this work: what the work records, else what the character records, else what its first appearance records"
           },
           "protagonist": {
             "description": "记为这部作品的主人公",
@@ -12232,7 +12454,7 @@
                 "$ref": "#/components/schemas/ShownTextDto"
               }
             ],
-            "description": "Introduction to show: Simplified Chinese, the original, Traditional Chinese, English, then any other",
+            "description": "Introduction to show: Simplified Chinese, the original, Traditional Chinese, English, then any other; when this work and the character record none, the one of the nearest work that does",
             "nullable": true,
             "type": "object"
           },
@@ -12258,6 +12480,7 @@
           "intro",
           "trans_intro",
           "shown_intro",
+          "intro_from",
           "profile",
           "voices",
           "actors",
@@ -12299,6 +12522,11 @@
             "nullable": true,
             "type": "string"
           },
+          "intro_from": {
+            "description": "Title of the work the shown introduction is taken from, when it is another work",
+            "nullable": true,
+            "type": "string"
+          },
           "label": {
             "description": "这部作品名单中的名字；对角色最早出场的作品是剧透时为空",
             "nullable": true,
@@ -12308,7 +12536,12 @@
             "$ref": "#/components/schemas/LightNovelSummaryDto"
           },
           "profile": {
-            "$ref": "#/components/schemas/CharacterAppearanceProfileDto"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CharacterAppearanceProfileDto"
+              }
+            ],
+            "description": "Profile to show for this work: what the work records, else what the character records, else what its first appearance records"
           },
           "protagonist": {
             "description": "记为这部作品的主人公",
@@ -12333,7 +12566,7 @@
                 "$ref": "#/components/schemas/ShownTextDto"
               }
             ],
-            "description": "Introduction to show: Simplified Chinese, the original, Traditional Chinese, English, then any other",
+            "description": "Introduction to show: Simplified Chinese, the original, Traditional Chinese, English, then any other; when this work and the character record none, the one of the nearest work that does",
             "nullable": true,
             "type": "object"
           },
@@ -12359,6 +12592,7 @@
           "intro",
           "trans_intro",
           "shown_intro",
+          "intro_from",
           "profile",
           "voices",
           "light_novel"
@@ -12399,6 +12633,11 @@
             "nullable": true,
             "type": "string"
           },
+          "intro_from": {
+            "description": "Title of the work the shown introduction is taken from, when it is another work",
+            "nullable": true,
+            "type": "string"
+          },
           "label": {
             "description": "这部作品名单中的名字；对角色最早出场的作品是剧透时为空",
             "nullable": true,
@@ -12408,7 +12647,12 @@
             "$ref": "#/components/schemas/MangaSummaryDto"
           },
           "profile": {
-            "$ref": "#/components/schemas/CharacterAppearanceProfileDto"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CharacterAppearanceProfileDto"
+              }
+            ],
+            "description": "Profile to show for this work: what the work records, else what the character records, else what its first appearance records"
           },
           "protagonist": {
             "description": "记为这部作品的主人公",
@@ -12433,7 +12677,7 @@
                 "$ref": "#/components/schemas/ShownTextDto"
               }
             ],
-            "description": "Introduction to show: Simplified Chinese, the original, Traditional Chinese, English, then any other",
+            "description": "Introduction to show: Simplified Chinese, the original, Traditional Chinese, English, then any other; when this work and the character record none, the one of the nearest work that does",
             "nullable": true,
             "type": "object"
           },
@@ -12459,6 +12703,7 @@
           "intro",
           "trans_intro",
           "shown_intro",
+          "intro_from",
           "profile",
           "voices",
           "manga"
@@ -12894,10 +13139,46 @@
         ],
         "type": "object"
       },
-      "CheckedCitationDto": {
+      "CitationInputDto": {
         "properties": {
-          "position": {
-            "type": "number"
+          "archive_url": {
+            "maxLength": 2000,
+            "nullable": true,
+            "type": "string"
+          },
+          "excerpt": {
+            "maxLength": 5000,
+            "nullable": true,
+            "type": "string"
+          },
+          "location": {
+            "maxLength": 500,
+            "nullable": true,
+            "type": "string"
+          },
+          "media": {
+            "items": {
+              "minimum": 1,
+              "type": "number"
+            },
+            "maxItems": 20,
+            "type": "array"
+          },
+          "method": {
+            "enum": [
+              "RECORD",
+              "EXCERPT",
+              "SCREENSHOT",
+              "MEMBER",
+              "IMPORT",
+              "DOWNSTREAM"
+            ],
+            "type": "string"
+          },
+          "record_key": {
+            "maxLength": 200,
+            "nullable": true,
+            "type": "string"
           },
           "role": {
             "enum": [
@@ -12907,179 +13188,36 @@
             ],
             "type": "string"
           },
-          "verification": {
+          "subject": {
             "enum": [
-              "UNCHECKED",
-              "PASSED",
-              "EXCERPT_NOT_FOUND",
-              "SOURCE_NOT_ALLOWED",
-              "VALUE_MISMATCH",
-              "UNREACHABLE",
-              "UNCONFIRMED_MATCH"
+              "PACKAGE",
+              "MANUAL",
+              "CREDITS",
+              "CONTENT"
             ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "position",
-          "role",
-          "verification"
-        ],
-        "type": "object"
-      },
-      "CheckedStatementDto": {
-        "properties": {
-          "citations": {
-            "items": {
-              "$ref": "#/components/schemas/CheckedCitationDto"
-            },
-            "type": "array"
-          },
-          "entry_id": {
-            "type": "number"
-          },
-          "names": {
-            "description": "Names of the entry the value points at, as the citation check compared them",
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "property": {
-            "enum": [
-              "TITLE",
-              "READING",
-              "CHINESE_TITLE",
-              "ENGLISH_TITLE",
-              "ALIAS",
-              "ORIGINAL_INTRO",
-              "CHINESE_INTRO",
-              "INTRO",
-              "GENRE_TEXT",
-              "SAMPLE_IMAGE",
-              "TITLE_LOGO",
-              "WEBSITE",
-              "JAN",
-              "ISBN",
-              "PRODUCT_CODE",
-              "CHANNEL_CODE",
-              "PLATFORM",
-              "LANGUAGE",
-              "PRICE",
-              "RELEASE_DATE",
-              "RELEASE_STATUS",
-              "AGE_RATING",
-              "BONUS",
-              "SPECIFICATION",
-              "COVER",
-              "MEDIUM",
-              "PUBLICATION_STATUS",
-              "VOLUME_NUMBER",
-              "VOLUME_COUNT",
-              "ORDER",
-              "BOOK_FORMAT",
-              "EDITION",
-              "PAGE_COUNT",
-              "TRIM_SIZE",
-              "NAME",
-              "IDENTIFIER",
-              "GENDER",
-              "ORGANIZATION_TYPE",
-              "LOCATION",
-              "END_DATE",
-              "FOUNDED_DATE",
-              "BIRTH_DATE",
-              "DEATH_DATE",
-              "LABEL",
-              "LABEL_NUMBER",
-              "OFFICIAL_INTRO",
-              "IMAGE",
-              "AGE",
-              "BIRTHDAY",
-              "HEIGHT",
-              "WEIGHT",
-              "MEASUREMENTS",
-              "BLOOD_TYPE",
-              "SITE_GROUP",
-              "CAST_ROLE",
-              "PROTAGONIST",
-              "CAPTURABLE",
-              "SERIES",
-              "VOLUME_SET",
-              "INCLUDED_VOLUME",
-              "INCLUDED_GAME",
-              "WORK",
-              "CHARACTER",
-              "APPEARANCE",
-              "CREDIT",
-              "PARENT",
-              "MEMBER",
-              "GAME_RELATION",
-              "SERIES_RELATION",
-              "ADAPTATION",
-              "APPEARANCE_RELATION",
-              "CHARACTER_RELATION",
-              "EXTERNAL_LINK"
-            ],
-            "type": "string"
-          },
-          "spoiler": {
-            "description": "Spoiler level of the value (A.9.5.5)",
-            "enum": [
-              "NONE",
-              "MINOR",
-              "MAJOR"
-            ],
-            "type": "string"
-          },
-          "statement_id": {
-            "type": "number"
-          },
-          "status": {
-            "enum": [
-              "ACTIVE",
-              "DEPRECATED"
-            ],
-            "type": "string"
-          },
-          "volume": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/CheckedVolumeDto"
-              }
-            ],
-            "description": "Series names and volume number of the volume the value points at, as the citation check compared them",
             "nullable": true,
-            "type": "object"
-          }
-        },
-        "required": [
-          "entry_id",
-          "statement_id",
-          "property",
-          "status",
-          "spoiler",
-          "citations",
-          "names",
-          "volume"
-        ],
-        "type": "object"
-      },
-      "CheckedVolumeDto": {
-        "properties": {
-          "number": {
-            "type": "number"
+            "type": "string"
           },
-          "series": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
+          "url": {
+            "maxLength": 2000,
+            "nullable": true,
+            "type": "string"
+          },
+          "version": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "$ref": "#/components/schemas/CreatedRefDto"
+              }
+            ]
           }
         },
         "required": [
-          "series",
-          "number"
+          "method"
         ],
         "type": "object"
       },
@@ -13093,6 +13231,110 @@
           "DOWNSTREAM"
         ],
         "type": "string"
+      },
+      "CitationStateDto": {
+        "properties": {
+          "accessed_at": {
+            "nullable": true,
+            "type": "string"
+          },
+          "archive_url": {
+            "nullable": true,
+            "type": "string"
+          },
+          "excerpt": {
+            "nullable": true,
+            "type": "string"
+          },
+          "location": {
+            "nullable": true,
+            "type": "string"
+          },
+          "media": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "method": {
+            "enum": [
+              "RECORD",
+              "EXCERPT",
+              "SCREENSHOT",
+              "MEMBER",
+              "IMPORT",
+              "DOWNSTREAM"
+            ],
+            "type": "string"
+          },
+          "origin": {
+            "nullable": true,
+            "type": "string"
+          },
+          "record_key": {
+            "nullable": true,
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "SUPPORT",
+              "CONTRADICT",
+              "LINK"
+            ],
+            "type": "string"
+          },
+          "subject": {
+            "enum": [
+              "PACKAGE",
+              "MANUAL",
+              "CREDITS",
+              "CONTENT"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "url": {
+            "nullable": true,
+            "type": "string"
+          },
+          "verification": {
+            "enum": [
+              "UNCHECKED",
+              "PASSED",
+              "EXCERPT_NOT_FOUND",
+              "SOURCE_NOT_ALLOWED",
+              "VALUE_MISMATCH",
+              "UNREACHABLE",
+              "UNCONFIRMED_MATCH"
+            ],
+            "type": "string"
+          },
+          "verified_at": {
+            "nullable": true,
+            "type": "string"
+          },
+          "version_id": {
+            "nullable": true,
+            "type": "number"
+          }
+        },
+        "required": [
+          "role",
+          "method",
+          "url",
+          "record_key",
+          "accessed_at",
+          "archive_url",
+          "excerpt",
+          "location",
+          "subject",
+          "version_id",
+          "origin",
+          "verification",
+          "verified_at",
+          "media"
+        ],
+        "type": "object"
       },
       "CitationSummaryDto": {
         "properties": {
@@ -13715,6 +13957,7 @@
               "WRONG_ENTRY",
               "DUPLICATE",
               "RESCHEDULED",
+              "MALFORMED",
               "BAD_SOURCE",
               "REVERTED"
             ],
@@ -13983,6 +14226,7 @@
             "type": "number"
           },
           "text": {
+            "description": "The value as text; a date is given as its ISO date, shown by release",
             "type": "string"
           }
         },
@@ -14078,6 +14322,25 @@
           "is_active",
           "created_at",
           "updated_at"
+        ],
+        "type": "object"
+      },
+      "ConflictDto": {
+        "properties": {
+          "entry_id": {
+            "type": "number"
+          },
+          "statements": {
+            "description": "Values changed since the revision read; empty when the entry itself changed",
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "entry_id",
+          "statements"
         ],
         "type": "object"
       },
@@ -15828,6 +16091,44 @@
         ],
         "type": "object"
       },
+      "CreateOperationDto": {
+        "properties": {
+          "op": {
+            "enum": [
+              "create"
+            ],
+            "type": "string"
+          },
+          "ref": {
+            "description": "Unique within the edit; other operations name the entry by it",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "GAME",
+              "PRODUCT",
+              "SERIES",
+              "VOLUME",
+              "VOLUME_SET",
+              "BOOK",
+              "PERSON",
+              "ORGANIZATION",
+              "CHARACTER",
+              "APPEARANCE",
+              "FORM"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "op",
+          "ref",
+          "type"
+        ],
+        "type": "object"
+      },
       "CreatePermissionGroupDto": {
         "properties": {
           "description": {
@@ -16351,6 +16652,20 @@
         ],
         "type": "object"
       },
+      "CreatedRefDto": {
+        "properties": {
+          "ref": {
+            "description": "The ref a create operation of the same edit gave the entry",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref"
+        ],
+        "type": "object"
+      },
       "CreditCountDto": {
         "properties": {
           "code": {
@@ -16538,6 +16853,32 @@
           "task_id",
           "entry_ids",
           "due_at"
+        ],
+        "type": "object"
+      },
+      "DeleteOperationDto": {
+        "properties": {
+          "entry": {
+            "minimum": 1,
+            "type": "number"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/CitationInputDto"
+            },
+            "maxItems": 20,
+            "type": "array"
+          },
+          "op": {
+            "enum": [
+              "delete"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "op",
+          "entry"
         ],
         "type": "object"
       },
@@ -16970,12 +17311,12 @@
           },
           "resource_type": {
             "enum": [
-              "MANGA",
-              "LIGHT_NOVEL",
               "PERSON",
               "CHARACTER",
-              "GALGAME",
+              "LIGHT_NOVEL",
+              "MANGA",
               "PRODUCER",
+              "GALGAME",
               "LIGHT_NOVEL_VOLUME",
               "MANGA_VOLUME",
               "MANGA_CHAPTER",
@@ -18612,149 +18953,6 @@
         ],
         "type": "object"
       },
-      "EditCheckDto": {
-        "properties": {
-          "conflicts": {
-            "items": {
-              "$ref": "#/components/schemas/EditConflictDto"
-            },
-            "type": "array"
-          },
-          "locked": {
-            "items": {
-              "type": "number"
-            },
-            "type": "array"
-          },
-          "orphan": {
-            "description": "A character the edit creates without any appearance pointing to it",
-            "nullable": true,
-            "type": "number"
-          },
-          "statements": {
-            "items": {
-              "$ref": "#/components/schemas/CheckedStatementDto"
-            },
-            "type": "array"
-          },
-          "summary": {
-            "description": "Summary the edit will be saved with",
-            "type": "string"
-          },
-          "violations": {
-            "items": {
-              "$ref": "#/components/schemas/EditViolationDto"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "summary",
-          "locked",
-          "statements",
-          "violations",
-          "conflicts",
-          "orphan"
-        ],
-        "type": "object"
-      },
-      "EditCitationDto": {
-        "properties": {
-          "archive_url": {
-            "maxLength": 2000,
-            "nullable": true,
-            "type": "string"
-          },
-          "excerpt": {
-            "maxLength": 5000,
-            "nullable": true,
-            "type": "string"
-          },
-          "location": {
-            "maxLength": 500,
-            "nullable": true,
-            "type": "string"
-          },
-          "media": {
-            "items": {
-              "minimum": 1,
-              "type": "number"
-            },
-            "maxItems": 20,
-            "type": "array"
-          },
-          "method": {
-            "enum": [
-              "RECORD",
-              "EXCERPT",
-              "SCREENSHOT",
-              "MEMBER",
-              "IMPORT",
-              "DOWNSTREAM"
-            ],
-            "type": "string"
-          },
-          "record_key": {
-            "maxLength": 200,
-            "nullable": true,
-            "type": "string"
-          },
-          "role": {
-            "enum": [
-              "SUPPORT",
-              "CONTRADICT",
-              "LINK"
-            ],
-            "type": "string"
-          },
-          "subject": {
-            "enum": [
-              "PACKAGE",
-              "MANUAL",
-              "CREDITS",
-              "CONTENT"
-            ],
-            "nullable": true,
-            "type": "string"
-          },
-          "url": {
-            "maxLength": 2000,
-            "nullable": true,
-            "type": "string"
-          },
-          "version": {
-            "minimum": 1,
-            "nullable": true,
-            "type": "number"
-          },
-          "version_ref": {
-            "maxLength": 100,
-            "type": "string"
-          }
-        },
-        "required": [
-          "method"
-        ],
-        "type": "object"
-      },
-      "EditConflictDto": {
-        "properties": {
-          "entry_id": {
-            "type": "number"
-          },
-          "statements": {
-            "items": {
-              "type": "number"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "entry_id",
-          "statements"
-        ],
-        "type": "object"
-      },
       "EditDetailDto": {
         "properties": {
           "applied_at": {
@@ -18932,229 +19130,6 @@
         ],
         "type": "object"
       },
-      "EditOperationDto": {
-        "properties": {
-          "citations": {
-            "items": {
-              "$ref": "#/components/schemas/EditCitationDto"
-            },
-            "maxItems": 20,
-            "type": "array"
-          },
-          "entry": {
-            "minimum": 1,
-            "type": "number"
-          },
-          "entry_ref": {
-            "maxLength": 100,
-            "type": "string"
-          },
-          "from": {
-            "minimum": 1,
-            "type": "number"
-          },
-          "into": {
-            "minimum": 1,
-            "type": "number"
-          },
-          "media": {
-            "minimum": 1,
-            "type": "number"
-          },
-          "note": {
-            "maxLength": 1000,
-            "type": "string"
-          },
-          "op": {
-            "enum": [
-              "create_entry",
-              "add",
-              "modify",
-              "cite",
-              "deprecate",
-              "restore",
-              "rate",
-              "move",
-              "transfer",
-              "merge",
-              "split",
-              "delete_entry",
-              "restore_entry",
-              "detach"
-            ],
-            "type": "string"
-          },
-          "position": {
-            "minimum": 0,
-            "type": "number"
-          },
-          "property": {
-            "enum": [
-              "TITLE",
-              "READING",
-              "CHINESE_TITLE",
-              "ENGLISH_TITLE",
-              "ALIAS",
-              "ORIGINAL_INTRO",
-              "CHINESE_INTRO",
-              "INTRO",
-              "GENRE_TEXT",
-              "SAMPLE_IMAGE",
-              "TITLE_LOGO",
-              "WEBSITE",
-              "JAN",
-              "ISBN",
-              "PRODUCT_CODE",
-              "CHANNEL_CODE",
-              "PLATFORM",
-              "LANGUAGE",
-              "PRICE",
-              "RELEASE_DATE",
-              "RELEASE_STATUS",
-              "AGE_RATING",
-              "BONUS",
-              "SPECIFICATION",
-              "COVER",
-              "MEDIUM",
-              "PUBLICATION_STATUS",
-              "VOLUME_NUMBER",
-              "VOLUME_COUNT",
-              "ORDER",
-              "BOOK_FORMAT",
-              "EDITION",
-              "PAGE_COUNT",
-              "TRIM_SIZE",
-              "NAME",
-              "IDENTIFIER",
-              "GENDER",
-              "ORGANIZATION_TYPE",
-              "LOCATION",
-              "END_DATE",
-              "FOUNDED_DATE",
-              "BIRTH_DATE",
-              "DEATH_DATE",
-              "LABEL",
-              "LABEL_NUMBER",
-              "OFFICIAL_INTRO",
-              "IMAGE",
-              "AGE",
-              "BIRTHDAY",
-              "HEIGHT",
-              "WEIGHT",
-              "MEASUREMENTS",
-              "BLOOD_TYPE",
-              "SITE_GROUP",
-              "CAST_ROLE",
-              "PROTAGONIST",
-              "CAPTURABLE",
-              "SERIES",
-              "VOLUME_SET",
-              "INCLUDED_VOLUME",
-              "INCLUDED_GAME",
-              "WORK",
-              "CHARACTER",
-              "APPEARANCE",
-              "CREDIT",
-              "PARENT",
-              "MEMBER",
-              "GAME_RELATION",
-              "SERIES_RELATION",
-              "ADAPTATION",
-              "APPEARANCE_RELATION",
-              "CHARACTER_RELATION",
-              "EXTERNAL_LINK"
-            ],
-            "type": "string"
-          },
-          "qualifiers": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EditQualifiersDto"
-              }
-            ],
-            "description": "For modify, only the qualifiers given change: a qualifier left out keeps its current value, a qualifier given as null is cleared, and versions given as an empty list clears the versions."
-          },
-          "reason": {
-            "enum": [
-              "CONTRADICTED",
-              "WRONG_ENTRY",
-              "DUPLICATE",
-              "RESCHEDULED"
-            ],
-            "type": "string"
-          },
-          "ref": {
-            "maxLength": 100,
-            "type": "string"
-          },
-          "sexual": {
-            "maximum": 2,
-            "minimum": 0,
-            "type": "number"
-          },
-          "spoiler": {
-            "enum": [
-              "NONE",
-              "MINOR",
-              "MAJOR"
-            ],
-            "type": "string"
-          },
-          "statement": {
-            "minimum": 1,
-            "type": "number"
-          },
-          "statements": {
-            "items": {
-              "minimum": 1,
-              "type": "number"
-            },
-            "maxItems": 500,
-            "type": "array"
-          },
-          "target": {
-            "minimum": 1,
-            "type": "number"
-          },
-          "target_ref": {
-            "maxLength": 100,
-            "type": "string"
-          },
-          "type": {
-            "enum": [
-              "GAME",
-              "PRODUCT",
-              "SERIES",
-              "VOLUME",
-              "VOLUME_SET",
-              "BOOK",
-              "PERSON",
-              "ORGANIZATION",
-              "CHARACTER",
-              "APPEARANCE",
-              "FORM"
-            ],
-            "type": "string"
-          },
-          "value": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EditValueDto"
-              }
-            ],
-            "description": "For add, the whole value. For modify, only the fields given change: a field left out keeps its current value, including target, and a field given as null is cleared."
-          },
-          "violence": {
-            "maximum": 2,
-            "minimum": 0,
-            "type": "number"
-          }
-        },
-        "required": [
-          "op"
-        ],
-        "type": "object"
-      },
       "EditPartDto": {
         "properties": {
           "id": {
@@ -19206,72 +19181,107 @@
         ],
         "type": "object"
       },
-      "EditQualifiersDto": {
+      "EditPreviewDto": {
         "properties": {
-          "language": {
-            "maxLength": 20,
-            "nullable": true,
-            "type": "string"
-          },
-          "part": {
-            "maxLength": 500,
-            "nullable": true,
-            "type": "string"
-          },
-          "period_from": {
-            "maxLength": 10,
-            "nullable": true,
-            "type": "string"
-          },
-          "period_from_precision": {
-            "enum": [
-              "YEAR",
-              "MONTH",
-              "DAY",
-              "MONTH_DAY"
-            ],
-            "nullable": true,
-            "type": "string"
-          },
-          "period_to": {
-            "maxLength": 10,
-            "nullable": true,
-            "type": "string"
-          },
-          "period_to_precision": {
-            "enum": [
-              "YEAR",
-              "MONTH",
-              "DAY",
-              "MONTH_DAY"
-            ],
-            "nullable": true,
-            "type": "string"
-          },
-          "version_refs": {
+          "conflicts": {
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/ConflictDto"
             },
-            "maxItems": 50,
             "type": "array"
           },
-          "versions": {
+          "entries": {
+            "description": "Every entry the edit changes",
             "items": {
-              "minimum": 1,
+              "$ref": "#/components/schemas/EntryDiffDto"
+            },
+            "type": "array"
+          },
+          "locked": {
+            "description": "Locked entries the editor cannot change",
+            "items": {
               "type": "number"
             },
-            "maxItems": 50,
+            "type": "array"
+          },
+          "merge_conflicts": {
+            "items": {
+              "$ref": "#/components/schemas/MergeConflictDto"
+            },
+            "type": "array"
+          },
+          "merged": {
+            "items": {
+              "$ref": "#/components/schemas/MergedEntryDto"
+            },
+            "type": "array"
+          },
+          "refs": {
+            "description": "The entries the values before and after point at",
+            "items": {
+              "$ref": "#/components/schemas/EntryRefDto"
+            },
+            "type": "array"
+          },
+          "summary": {
+            "description": "Summary the edit will be saved with",
+            "type": "string"
+          },
+          "verified": {
+            "items": {
+              "$ref": "#/components/schemas/VerifiedValueDto"
+            },
+            "type": "array"
+          },
+          "violations": {
+            "description": "Every reason the edit would be refused",
+            "items": {
+              "$ref": "#/components/schemas/ViolationDto"
+            },
+            "type": "array"
+          },
+          "withdrawn": {
+            "description": "Values the edit withdraws by itself",
+            "items": {
+              "$ref": "#/components/schemas/WithdrawnValueDto"
+            },
             "type": "array"
           }
         },
+        "required": [
+          "summary",
+          "entries",
+          "refs",
+          "violations",
+          "conflicts",
+          "withdrawn",
+          "merged",
+          "merge_conflicts",
+          "locked",
+          "verified"
+        ],
         "type": "object"
       },
       "EditResultDto": {
         "properties": {
+          "added": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "The id of the value each add operation wrote, by the position of the operation",
+            "type": "object"
+          },
+          "created": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "The id of the entry each create operation made, by its ref",
+            "type": "object"
+          },
           "edit_id": {
             "type": "number"
           },
           "entries": {
+            "description": "Every entry the edit changed",
             "items": {
               "type": "number"
             },
@@ -19280,7 +19290,9 @@
         },
         "required": [
           "edit_id",
-          "entries"
+          "entries",
+          "created",
+          "added"
         ],
         "type": "object"
       },
@@ -19360,228 +19372,6 @@
           "reverted_at",
           "entry_count",
           "entries"
-        ],
-        "type": "object"
-      },
-      "EditValueDto": {
-        "properties": {
-          "amount": {
-            "maxLength": 20,
-            "nullable": true,
-            "type": "string"
-          },
-          "archive_url": {
-            "maxLength": 2000,
-            "nullable": true,
-            "type": "string"
-          },
-          "code": {
-            "maxLength": 100,
-            "nullable": true,
-            "type": "string"
-          },
-          "currency": {
-            "maxLength": 3,
-            "nullable": true,
-            "type": "string"
-          },
-          "date": {
-            "maxLength": 10,
-            "nullable": true,
-            "type": "string"
-          },
-          "date_precision": {
-            "enum": [
-              "YEAR",
-              "MONTH",
-              "DAY",
-              "MONTH_DAY"
-            ],
-            "nullable": true,
-            "type": "string"
-          },
-          "media_id": {
-            "minimum": 1,
-            "nullable": true,
-            "type": "number"
-          },
-          "number": {
-            "nullable": true,
-            "type": "number"
-          },
-          "original": {
-            "maxLength": 500,
-            "nullable": true,
-            "type": "string"
-          },
-          "reading": {
-            "maxLength": 500,
-            "nullable": true,
-            "type": "string"
-          },
-          "role": {
-            "maxLength": 500,
-            "nullable": true,
-            "type": "string"
-          },
-          "song": {
-            "description": "Song title",
-            "maxLength": 500,
-            "nullable": true,
-            "type": "string"
-          },
-          "song_kind": {
-            "description": "THEME or INSERT",
-            "maxLength": 20,
-            "nullable": true,
-            "type": "string"
-          },
-          "target": {
-            "minimum": 1,
-            "nullable": true,
-            "type": "number"
-          },
-          "target_ref": {
-            "maxLength": 100,
-            "type": "string"
-          },
-          "tax_included": {
-            "nullable": true,
-            "type": "boolean"
-          },
-          "text": {
-            "maxLength": 20000,
-            "nullable": true,
-            "type": "string"
-          },
-          "value_kind": {
-            "enum": [
-              "VALUE",
-              "UNKNOWN"
-            ],
-            "type": "string"
-          }
-        },
-        "type": "object"
-      },
-      "EditViolationDto": {
-        "properties": {
-          "entry_id": {
-            "type": "number"
-          },
-          "existing_statement_id": {
-            "description": "For repeated: the value already there that the written one says again; for inherited: the value of the character, other_entry_id, that the value written on the appearance says again",
-            "type": "number"
-          },
-          "missing": {
-            "description": "For incomplete: the field the value lacks",
-            "type": "string"
-          },
-          "other_entry_id": {
-            "type": "number"
-          },
-          "property": {
-            "enum": [
-              "TITLE",
-              "READING",
-              "CHINESE_TITLE",
-              "ENGLISH_TITLE",
-              "ALIAS",
-              "ORIGINAL_INTRO",
-              "CHINESE_INTRO",
-              "INTRO",
-              "GENRE_TEXT",
-              "SAMPLE_IMAGE",
-              "TITLE_LOGO",
-              "WEBSITE",
-              "JAN",
-              "ISBN",
-              "PRODUCT_CODE",
-              "CHANNEL_CODE",
-              "PLATFORM",
-              "LANGUAGE",
-              "PRICE",
-              "RELEASE_DATE",
-              "RELEASE_STATUS",
-              "AGE_RATING",
-              "BONUS",
-              "SPECIFICATION",
-              "COVER",
-              "MEDIUM",
-              "PUBLICATION_STATUS",
-              "VOLUME_NUMBER",
-              "VOLUME_COUNT",
-              "ORDER",
-              "BOOK_FORMAT",
-              "EDITION",
-              "PAGE_COUNT",
-              "TRIM_SIZE",
-              "NAME",
-              "IDENTIFIER",
-              "GENDER",
-              "ORGANIZATION_TYPE",
-              "LOCATION",
-              "END_DATE",
-              "FOUNDED_DATE",
-              "BIRTH_DATE",
-              "DEATH_DATE",
-              "LABEL",
-              "LABEL_NUMBER",
-              "OFFICIAL_INTRO",
-              "IMAGE",
-              "AGE",
-              "BIRTHDAY",
-              "HEIGHT",
-              "WEIGHT",
-              "MEASUREMENTS",
-              "BLOOD_TYPE",
-              "SITE_GROUP",
-              "CAST_ROLE",
-              "PROTAGONIST",
-              "CAPTURABLE",
-              "SERIES",
-              "VOLUME_SET",
-              "INCLUDED_VOLUME",
-              "INCLUDED_GAME",
-              "WORK",
-              "CHARACTER",
-              "APPEARANCE",
-              "CREDIT",
-              "PARENT",
-              "MEMBER",
-              "GAME_RELATION",
-              "SERIES_RELATION",
-              "ADAPTATION",
-              "APPEARANCE_RELATION",
-              "CHARACTER_RELATION",
-              "EXTERNAL_LINK"
-            ],
-            "type": "string"
-          },
-          "reason": {
-            "enum": [
-              "required",
-              "single",
-              "period_overlap",
-              "duplicate",
-              "repeated",
-              "incomplete",
-              "relation_pair",
-              "version_scope",
-              "set_series",
-              "inherited",
-              "volumeless"
-            ],
-            "type": "string"
-          },
-          "statement_id": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "entry_id",
-          "property",
-          "reason"
         ],
         "type": "object"
       },
@@ -20369,6 +20159,76 @@
         ],
         "type": "object"
       },
+      "EntryDiffDto": {
+        "properties": {
+          "deleted_after": {
+            "type": "boolean"
+          },
+          "deleted_before": {
+            "type": "boolean"
+          },
+          "entry_id": {
+            "description": "Negative for an entry the edit creates",
+            "type": "number"
+          },
+          "label_after": {
+            "type": "string"
+          },
+          "label_before": {
+            "nullable": true,
+            "type": "string"
+          },
+          "redirect_after": {
+            "nullable": true,
+            "type": "number"
+          },
+          "redirect_before": {
+            "nullable": true,
+            "type": "number"
+          },
+          "ref": {
+            "description": "Ref of an entry the edit creates",
+            "nullable": true,
+            "type": "string"
+          },
+          "statements": {
+            "description": "Only the values that change",
+            "items": {
+              "$ref": "#/components/schemas/StatementDiffDto"
+            },
+            "type": "array"
+          },
+          "type": {
+            "enum": [
+              "GAME",
+              "PRODUCT",
+              "SERIES",
+              "VOLUME",
+              "VOLUME_SET",
+              "BOOK",
+              "PERSON",
+              "ORGANIZATION",
+              "CHARACTER",
+              "APPEARANCE",
+              "FORM"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "entry_id",
+          "ref",
+          "type",
+          "label_before",
+          "label_after",
+          "deleted_before",
+          "deleted_after",
+          "redirect_before",
+          "redirect_after",
+          "statements"
+        ],
+        "type": "object"
+      },
       "EntryDraftDto": {
         "properties": {
           "clause": {
@@ -20381,7 +20241,41 @@
           "operations": {
             "description": "Operations that create the entry; empty until the medium of a new series is set",
             "items": {
-              "$ref": "#/components/schemas/EditOperationDto"
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/CreateOperationDto"
+                },
+                {
+                  "$ref": "#/components/schemas/AddOperationDto"
+                },
+                {
+                  "$ref": "#/components/schemas/ChangeOperationDto"
+                },
+                {
+                  "$ref": "#/components/schemas/WithdrawOperationDto"
+                },
+                {
+                  "$ref": "#/components/schemas/ReinstateOperationDto"
+                },
+                {
+                  "$ref": "#/components/schemas/RelocateOperationDto"
+                },
+                {
+                  "$ref": "#/components/schemas/DeleteOperationDto"
+                },
+                {
+                  "$ref": "#/components/schemas/UndeleteOperationDto"
+                },
+                {
+                  "$ref": "#/components/schemas/MergeOperationDto"
+                },
+                {
+                  "$ref": "#/components/schemas/SplitOperationDto"
+                },
+                {
+                  "$ref": "#/components/schemas/RateOperationDto"
+                }
+              ]
             },
             "type": "array"
           },
@@ -20500,108 +20394,6 @@
         ],
         "type": "object"
       },
-      "EntryMergeConflictDto": {
-        "properties": {
-          "kept": {
-            "description": "Deprecations that keep the values of the entry kept: a clashing value is deprecated as contradicted by the sources of the values it clashes with, or as a duplicate when those values have no source",
-            "items": {
-              "$ref": "#/components/schemas/EditOperationDto"
-            },
-            "type": "array"
-          },
-          "merged": {
-            "description": "Deprecations that keep the values of the entry merged, built the same way as kept",
-            "items": {
-              "$ref": "#/components/schemas/EditOperationDto"
-            },
-            "type": "array"
-          },
-          "property": {
-            "enum": [
-              "TITLE",
-              "READING",
-              "CHINESE_TITLE",
-              "ENGLISH_TITLE",
-              "ALIAS",
-              "ORIGINAL_INTRO",
-              "CHINESE_INTRO",
-              "INTRO",
-              "GENRE_TEXT",
-              "SAMPLE_IMAGE",
-              "TITLE_LOGO",
-              "WEBSITE",
-              "JAN",
-              "ISBN",
-              "PRODUCT_CODE",
-              "CHANNEL_CODE",
-              "PLATFORM",
-              "LANGUAGE",
-              "PRICE",
-              "RELEASE_DATE",
-              "RELEASE_STATUS",
-              "AGE_RATING",
-              "BONUS",
-              "SPECIFICATION",
-              "COVER",
-              "MEDIUM",
-              "PUBLICATION_STATUS",
-              "VOLUME_NUMBER",
-              "VOLUME_COUNT",
-              "ORDER",
-              "BOOK_FORMAT",
-              "EDITION",
-              "PAGE_COUNT",
-              "TRIM_SIZE",
-              "NAME",
-              "IDENTIFIER",
-              "GENDER",
-              "ORGANIZATION_TYPE",
-              "LOCATION",
-              "END_DATE",
-              "FOUNDED_DATE",
-              "BIRTH_DATE",
-              "DEATH_DATE",
-              "LABEL",
-              "LABEL_NUMBER",
-              "OFFICIAL_INTRO",
-              "IMAGE",
-              "AGE",
-              "BIRTHDAY",
-              "HEIGHT",
-              "WEIGHT",
-              "MEASUREMENTS",
-              "BLOOD_TYPE",
-              "SITE_GROUP",
-              "CAST_ROLE",
-              "PROTAGONIST",
-              "CAPTURABLE",
-              "SERIES",
-              "VOLUME_SET",
-              "INCLUDED_VOLUME",
-              "INCLUDED_GAME",
-              "WORK",
-              "CHARACTER",
-              "APPEARANCE",
-              "CREDIT",
-              "PARENT",
-              "MEMBER",
-              "GAME_RELATION",
-              "SERIES_RELATION",
-              "ADAPTATION",
-              "APPEARANCE_RELATION",
-              "CHARACTER_RELATION",
-              "EXTERNAL_LINK"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "property",
-          "kept",
-          "merged"
-        ],
-        "type": "object"
-      },
       "EntryMergeMovedDto": {
         "properties": {
           "count": {
@@ -20624,32 +20416,25 @@
             "description": "Comments moved to the entry kept",
             "type": "number"
           },
-          "conflicts": {
-            "description": "Properties where both entries hold different sourced values, or include different entries",
-            "items": {
-              "$ref": "#/components/schemas/EntryMergeConflictDto"
-            },
-            "type": "array"
+          "edit": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EditPreviewDto"
+              }
+            ],
+            "description": "Preview of the merge as an edit: the values it withdraws as duplicates, the values that clash and need one side withdrawn first, and the reasons it would be refused"
           },
           "moved": {
             "items": {
               "$ref": "#/components/schemas/EntryMergeMovedDto"
             },
             "type": "array"
-          },
-          "operations": {
-            "description": "Operations of the merge: the repeated values deprecated, then the merge",
-            "items": {
-              "$ref": "#/components/schemas/EditOperationDto"
-            },
-            "type": "array"
           }
         },
         "required": [
-          "operations",
           "moved",
           "comments",
-          "conflicts"
+          "edit"
         ],
         "type": "object"
       },
@@ -22694,6 +22479,7 @@
             "type": "number"
           },
           "text": {
+            "description": "The value as text; a date is given as its ISO date, shown by release",
             "type": "string"
           }
         },
@@ -27634,20 +27420,23 @@
             ],
             "nullable": true,
             "type": "string"
-          },
-          "text": {
-            "description": "Null while the date is not announced",
-            "nullable": true,
-            "type": "string"
           }
         },
         "required": [
           "date",
           "precision",
-          "text",
           "planned"
         ],
         "type": "object"
+      },
+      "GenderCode": {
+        "description": "显示用的性别：照录的性别归为女、男或其他，按代码给出",
+        "enum": [
+          "FEMALE",
+          "MALE",
+          "OTHER"
+        ],
+        "type": "string"
       },
       "GrantDecorationDto": {
         "properties": {
@@ -28145,7 +27934,17 @@
       "KeptValueDto": {
         "properties": {
           "entry_id": {
+            "nullable": true,
             "type": "number"
+          },
+          "media_id": {
+            "description": "The image whose rating is kept",
+            "nullable": true,
+            "type": "number"
+          },
+          "reason": {
+            "description": "Why it is left as it is; its text is the validation message wikiWrite.<reason>",
+            "type": "string"
           },
           "statement_id": {
             "description": "The value changed since; empty when the entry itself changed since",
@@ -28155,7 +27954,9 @@
         },
         "required": [
           "entry_id",
-          "statement_id"
+          "statement_id",
+          "media_id",
+          "reason"
         ],
         "type": "object"
       },
@@ -39552,6 +39353,112 @@
         ],
         "type": "object"
       },
+      "MergeConflictDto": {
+        "properties": {
+          "from": {
+            "type": "number"
+          },
+          "into": {
+            "type": "number"
+          },
+          "operation": {
+            "type": "number"
+          },
+          "property": {
+            "enum": [
+              "TITLE",
+              "READING",
+              "CHINESE_TITLE",
+              "ENGLISH_TITLE",
+              "ALIAS",
+              "ORIGINAL_INTRO",
+              "CHINESE_INTRO",
+              "INTRO",
+              "GENRE_TEXT",
+              "SAMPLE_IMAGE",
+              "TITLE_LOGO",
+              "WEBSITE",
+              "JAN",
+              "ISBN",
+              "PRODUCT_CODE",
+              "CHANNEL_CODE",
+              "PLATFORM",
+              "LANGUAGE",
+              "PRICE",
+              "RELEASE_DATE",
+              "RELEASE_STATUS",
+              "AGE_RATING",
+              "BONUS",
+              "SPECIFICATION",
+              "COVER",
+              "MEDIUM",
+              "PUBLICATION_STATUS",
+              "VOLUME_NUMBER",
+              "VOLUME_COUNT",
+              "ORDER",
+              "BOOK_FORMAT",
+              "EDITION",
+              "PAGE_COUNT",
+              "TRIM_SIZE",
+              "NAME",
+              "IDENTIFIER",
+              "GENDER",
+              "ORGANIZATION_TYPE",
+              "LOCATION",
+              "END_DATE",
+              "FOUNDED_DATE",
+              "BIRTH_DATE",
+              "DEATH_DATE",
+              "LABEL",
+              "LABEL_NUMBER",
+              "OFFICIAL_INTRO",
+              "IMAGE",
+              "AGE",
+              "BIRTHDAY",
+              "HEIGHT",
+              "WEIGHT",
+              "MEASUREMENTS",
+              "BLOOD_TYPE",
+              "SITE_GROUP",
+              "CAST_ROLE",
+              "PROTAGONIST",
+              "CAPTURABLE",
+              "SERIES",
+              "VOLUME_SET",
+              "INCLUDED_VOLUME",
+              "INCLUDED_GAME",
+              "WORK",
+              "CHARACTER",
+              "APPEARANCE",
+              "CREDIT",
+              "PARENT",
+              "MEMBER",
+              "GAME_RELATION",
+              "SERIES_RELATION",
+              "ADAPTATION",
+              "APPEARANCE_RELATION",
+              "CHARACTER_RELATION",
+              "EXTERNAL_LINK"
+            ],
+            "type": "string"
+          },
+          "statements": {
+            "description": "The two values, both with a source that checked out; one must be withdrawn",
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "from",
+          "into",
+          "property",
+          "statements",
+          "operation"
+        ],
+        "type": "object"
+      },
       "MergeCountsDto": {
         "properties": {
           "sections": {
@@ -39752,6 +39659,42 @@
         ],
         "type": "object"
       },
+      "MergeOperationDto": {
+        "properties": {
+          "from": {
+            "description": "The entry merged away",
+            "minimum": 1,
+            "type": "number"
+          },
+          "into": {
+            "description": "The entry kept",
+            "minimum": 1,
+            "type": "number"
+          },
+          "keep": {
+            "description": "Values to keep where the two entries clash with a passed source on both sides; the side not kept is withdrawn as contradicted by the sources of the side kept",
+            "items": {
+              "minimum": 1,
+              "type": "number"
+            },
+            "maxItems": 200,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "op": {
+            "enum": [
+              "merge"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "op",
+          "from",
+          "into"
+        ],
+        "type": "object"
+      },
       "MergePairDto": {
         "properties": {
           "keep": {
@@ -39817,6 +39760,37 @@
           "canonical_id",
           "loser_id",
           "undo_id"
+        ],
+        "type": "object"
+      },
+      "MergedEntryDto": {
+        "properties": {
+          "cause": {
+            "description": "A merge asked for, the merge of a parent that goes first, two children that became one, or a character left without appearances",
+            "enum": [
+              "operation",
+              "parent",
+              "collapse",
+              "orphan"
+            ],
+            "type": "string"
+          },
+          "from": {
+            "type": "number"
+          },
+          "into": {
+            "type": "number"
+          },
+          "operation": {
+            "description": "Position of the operation it follows from",
+            "type": "number"
+          }
+        },
+        "required": [
+          "from",
+          "into",
+          "cause",
+          "operation"
         ],
         "type": "object"
       },
@@ -49317,6 +49291,128 @@
         },
         "type": "object"
       },
+      "QualifierInputDto": {
+        "properties": {
+          "language": {
+            "maxLength": 20,
+            "nullable": true,
+            "type": "string"
+          },
+          "part": {
+            "maxLength": 500,
+            "nullable": true,
+            "type": "string"
+          },
+          "period_from": {
+            "maxLength": 10,
+            "nullable": true,
+            "type": "string"
+          },
+          "period_from_precision": {
+            "enum": [
+              "YEAR",
+              "MONTH",
+              "DAY",
+              "MONTH_DAY"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "period_to": {
+            "maxLength": 10,
+            "nullable": true,
+            "type": "string"
+          },
+          "period_to_precision": {
+            "enum": [
+              "YEAR",
+              "MONTH",
+              "DAY",
+              "MONTH_DAY"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "versions": {
+            "items": {
+              "oneOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "$ref": "#/components/schemas/CreatedRefDto"
+                }
+              ]
+            },
+            "maxItems": 50,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "QualifierPatchDto": {
+        "properties": {
+          "language": {
+            "maxLength": 20,
+            "nullable": true,
+            "type": "string"
+          },
+          "part": {
+            "maxLength": 500,
+            "nullable": true,
+            "type": "string"
+          },
+          "period_from": {
+            "maxLength": 10,
+            "nullable": true,
+            "type": "string"
+          },
+          "period_from_precision": {
+            "enum": [
+              "YEAR",
+              "MONTH",
+              "DAY",
+              "MONTH_DAY"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "period_to": {
+            "maxLength": 10,
+            "nullable": true,
+            "type": "string"
+          },
+          "period_to_precision": {
+            "enum": [
+              "YEAR",
+              "MONTH",
+              "DAY",
+              "MONTH_DAY"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "versions": {
+            "description": "Null or an empty list clears the versions",
+            "items": {
+              "oneOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "$ref": "#/components/schemas/CreatedRefDto"
+                }
+              ]
+            },
+            "maxItems": 50,
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "QueueCountDto": {
         "properties": {
           "count": {
@@ -49654,6 +49750,46 @@
         "required": [
           "id",
           "title"
+        ],
+        "type": "object"
+      },
+      "RateOperationDto": {
+        "properties": {
+          "media": {
+            "minimum": 1,
+            "type": "number"
+          },
+          "op": {
+            "enum": [
+              "rate"
+            ],
+            "type": "string"
+          },
+          "sexual": {
+            "description": "Null with violence null as well clears the rating",
+            "enum": [
+              0,
+              1,
+              2
+            ],
+            "nullable": true,
+            "type": "number"
+          },
+          "violence": {
+            "enum": [
+              0,
+              1,
+              2
+            ],
+            "nullable": true,
+            "type": "number"
+          }
+        },
+        "required": [
+          "op",
+          "media",
+          "sexual",
+          "violence"
         ],
         "type": "object"
       },
@@ -50957,6 +51093,25 @@
         },
         "type": "object"
       },
+      "ReinstateOperationDto": {
+        "properties": {
+          "op": {
+            "enum": [
+              "reinstate"
+            ],
+            "type": "string"
+          },
+          "statement": {
+            "minimum": 1,
+            "type": "number"
+          }
+        },
+        "required": [
+          "op",
+          "statement"
+        ],
+        "type": "object"
+      },
       "RejectLeadDto": {
         "properties": {
           "reason": {
@@ -51038,15 +51193,11 @@
               "MONTH_DAY"
             ],
             "type": "string"
-          },
-          "text": {
-            "type": "string"
           }
         },
         "required": [
           "date",
-          "precision",
-          "text"
+          "precision"
         ],
         "type": "object"
       },
@@ -51167,6 +51318,55 @@
         "required": [
           "type",
           "items"
+        ],
+        "type": "object"
+      },
+      "RelocateOperationDto": {
+        "properties": {
+          "entry": {
+            "oneOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "$ref": "#/components/schemas/CreatedRefDto"
+              }
+            ]
+          },
+          "op": {
+            "enum": [
+              "relocate"
+            ],
+            "type": "string"
+          },
+          "statement": {
+            "minimum": 1,
+            "type": "number"
+          }
+        },
+        "required": [
+          "op",
+          "statement",
+          "entry"
+        ],
+        "type": "object"
+      },
+      "RemoveCitationsDto": {
+        "properties": {
+          "remove": {
+            "description": "Positions, from 0, of the current citations of the value to take off",
+            "items": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "remove"
         ],
         "type": "object"
       },
@@ -51715,11 +51915,18 @@
           },
           "edit_id": {
             "type": "number"
+          },
+          "violations": {
+            "items": {
+              "$ref": "#/components/schemas/ViolationDto"
+            },
+            "type": "array"
           }
         },
         "required": [
           "edit_id",
-          "code"
+          "code",
+          "violations"
         ],
         "type": "object"
       },
@@ -51759,37 +51966,58 @@
       },
       "RevertPreviewDto": {
         "properties": {
-          "empty": {
-            "description": "Nothing of the edit is left to undo",
-            "type": "boolean"
-          },
           "kept": {
-            "description": "Values that changed after the edit and will be left as they are",
+            "description": "What changed after the edit and will be left as it is",
             "items": {
               "$ref": "#/components/schemas/KeptValueDto"
             },
             "type": "array"
+          },
+          "preview": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EditPreviewDto"
+              }
+            ],
+            "description": "The edit the revert makes; empty when nothing of the edit is left to undo",
+            "nullable": true,
+            "type": "object"
           }
         },
         "required": [
           "kept",
-          "empty"
+          "preview"
         ],
         "type": "object"
       },
       "RevertResultDto": {
         "properties": {
+          "added": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "The id of the value each add operation wrote, by the position of the operation",
+            "type": "object"
+          },
+          "created": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "The id of the entry each create operation made, by its ref",
+            "type": "object"
+          },
           "edit_id": {
             "type": "number"
           },
           "entries": {
+            "description": "Every entry the edit changed",
             "items": {
               "type": "number"
             },
             "type": "array"
           },
           "kept": {
-            "description": "Values that changed after the edit, left as they are",
+            "description": "What changed after the edit, left as it is",
             "items": {
               "$ref": "#/components/schemas/KeptValueDto"
             },
@@ -51799,6 +52027,8 @@
         "required": [
           "edit_id",
           "entries",
+          "created",
+          "added",
           "kept"
         ],
         "type": "object"
@@ -53504,6 +53734,77 @@
         ],
         "type": "object"
       },
+      "SaveEditDto": {
+        "properties": {
+          "base": {
+            "description": "The revision read of every existing entry an operation names directly: the entry of an add, delete or undelete, the entry holding the value of a change, withdraw, reinstate or relocate, both ends of a merge and the source of a split",
+            "items": {
+              "$ref": "#/components/schemas/BaseRevisionDto"
+            },
+            "maxItems": 200,
+            "type": "array"
+          },
+          "basis": {
+            "$ref": "#/components/schemas/EditBasisInputDto"
+          },
+          "note": {
+            "maxLength": 500,
+            "type": "string"
+          },
+          "operations": {
+            "description": "Operations in order. One value takes at most one change; a reinstate may be followed by a withdraw, and a reinstate goes first whatever its place among a change or relocate of the same value.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/CreateOperationDto"
+                },
+                {
+                  "$ref": "#/components/schemas/AddOperationDto"
+                },
+                {
+                  "$ref": "#/components/schemas/ChangeOperationDto"
+                },
+                {
+                  "$ref": "#/components/schemas/WithdrawOperationDto"
+                },
+                {
+                  "$ref": "#/components/schemas/ReinstateOperationDto"
+                },
+                {
+                  "$ref": "#/components/schemas/RelocateOperationDto"
+                },
+                {
+                  "$ref": "#/components/schemas/DeleteOperationDto"
+                },
+                {
+                  "$ref": "#/components/schemas/UndeleteOperationDto"
+                },
+                {
+                  "$ref": "#/components/schemas/MergeOperationDto"
+                },
+                {
+                  "$ref": "#/components/schemas/SplitOperationDto"
+                },
+                {
+                  "$ref": "#/components/schemas/RateOperationDto"
+                }
+              ]
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "type": "array"
+          },
+          "watch": {
+            "description": "Watch the entries the edit changes; defaults to true",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "operations",
+          "base"
+        ],
+        "type": "object"
+      },
       "SaveMangaRegionsDto": {
         "properties": {
           "deletes": {
@@ -53979,6 +54280,22 @@
         },
         "required": [
           "text"
+        ],
+        "type": "object"
+      },
+      "SetCitationsDto": {
+        "properties": {
+          "set": {
+            "description": "The whole list of citations of the value; a citation the value already has, the same in every field, keeps its check result",
+            "items": {
+              "$ref": "#/components/schemas/CitationInputDto"
+            },
+            "maxItems": 20,
+            "type": "array"
+          }
+        },
+        "required": [
+          "set"
         ],
         "type": "object"
       },
@@ -54575,6 +54892,42 @@
         },
         "type": "object"
       },
+      "SplitOperationDto": {
+        "properties": {
+          "from": {
+            "minimum": 1,
+            "type": "number"
+          },
+          "op": {
+            "enum": [
+              "split"
+            ],
+            "type": "string"
+          },
+          "ref": {
+            "description": "Ref of the new entry, unique within the edit",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "statements": {
+            "items": {
+              "minimum": 1,
+              "type": "number"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "op",
+          "from",
+          "ref",
+          "statements"
+        ],
+        "type": "object"
+      },
       "SplitSourceLinkDto": {
         "properties": {
           "group": {
@@ -54734,6 +55087,33 @@
         ],
         "type": "object"
       },
+      "StatementDiffDto": {
+        "properties": {
+          "after": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StatementStateDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "before": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StatementStateDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "before",
+          "after"
+        ],
+        "type": "object"
+      },
       "StatementDto": {
         "properties": {
           "amount": {
@@ -54782,6 +55162,7 @@
               "WRONG_ENTRY",
               "DUPLICATE",
               "RESCHEDULED",
+              "MALFORMED",
               "BAD_SOURCE",
               "REVERTED"
             ],
@@ -55035,6 +55416,292 @@
         ],
         "type": "string"
       },
+      "StatementStateDto": {
+        "properties": {
+          "amount": {
+            "nullable": true,
+            "type": "string"
+          },
+          "archive_url": {
+            "nullable": true,
+            "type": "string"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/CitationStateDto"
+            },
+            "type": "array"
+          },
+          "code": {
+            "nullable": true,
+            "type": "string"
+          },
+          "currency": {
+            "nullable": true,
+            "type": "string"
+          },
+          "date": {
+            "nullable": true,
+            "type": "string"
+          },
+          "date_precision": {
+            "enum": [
+              "YEAR",
+              "MONTH",
+              "DAY",
+              "MONTH_DAY"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "deprecation_note": {
+            "nullable": true,
+            "type": "string"
+          },
+          "deprecation_reason": {
+            "enum": [
+              "CONTRADICTED",
+              "WRONG_ENTRY",
+              "DUPLICATE",
+              "RESCHEDULED",
+              "MALFORMED",
+              "BAD_SOURCE",
+              "REVERTED"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "entry_id": {
+            "description": "Negative for an entry the edit creates",
+            "type": "number"
+          },
+          "id": {
+            "description": "Negative for a value the edit writes",
+            "type": "number"
+          },
+          "language": {
+            "nullable": true,
+            "type": "string"
+          },
+          "media_id": {
+            "nullable": true,
+            "type": "number"
+          },
+          "number": {
+            "nullable": true,
+            "type": "number"
+          },
+          "original": {
+            "nullable": true,
+            "type": "string"
+          },
+          "part": {
+            "nullable": true,
+            "type": "string"
+          },
+          "period_from": {
+            "nullable": true,
+            "type": "string"
+          },
+          "period_from_precision": {
+            "enum": [
+              "YEAR",
+              "MONTH",
+              "DAY",
+              "MONTH_DAY"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "period_to": {
+            "nullable": true,
+            "type": "string"
+          },
+          "period_to_precision": {
+            "enum": [
+              "YEAR",
+              "MONTH",
+              "DAY",
+              "MONTH_DAY"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "position": {
+            "type": "number"
+          },
+          "property": {
+            "enum": [
+              "TITLE",
+              "READING",
+              "CHINESE_TITLE",
+              "ENGLISH_TITLE",
+              "ALIAS",
+              "ORIGINAL_INTRO",
+              "CHINESE_INTRO",
+              "INTRO",
+              "GENRE_TEXT",
+              "SAMPLE_IMAGE",
+              "TITLE_LOGO",
+              "WEBSITE",
+              "JAN",
+              "ISBN",
+              "PRODUCT_CODE",
+              "CHANNEL_CODE",
+              "PLATFORM",
+              "LANGUAGE",
+              "PRICE",
+              "RELEASE_DATE",
+              "RELEASE_STATUS",
+              "AGE_RATING",
+              "BONUS",
+              "SPECIFICATION",
+              "COVER",
+              "MEDIUM",
+              "PUBLICATION_STATUS",
+              "VOLUME_NUMBER",
+              "VOLUME_COUNT",
+              "ORDER",
+              "BOOK_FORMAT",
+              "EDITION",
+              "PAGE_COUNT",
+              "TRIM_SIZE",
+              "NAME",
+              "IDENTIFIER",
+              "GENDER",
+              "ORGANIZATION_TYPE",
+              "LOCATION",
+              "END_DATE",
+              "FOUNDED_DATE",
+              "BIRTH_DATE",
+              "DEATH_DATE",
+              "LABEL",
+              "LABEL_NUMBER",
+              "OFFICIAL_INTRO",
+              "IMAGE",
+              "AGE",
+              "BIRTHDAY",
+              "HEIGHT",
+              "WEIGHT",
+              "MEASUREMENTS",
+              "BLOOD_TYPE",
+              "SITE_GROUP",
+              "CAST_ROLE",
+              "PROTAGONIST",
+              "CAPTURABLE",
+              "SERIES",
+              "VOLUME_SET",
+              "INCLUDED_VOLUME",
+              "INCLUDED_GAME",
+              "WORK",
+              "CHARACTER",
+              "APPEARANCE",
+              "CREDIT",
+              "PARENT",
+              "MEMBER",
+              "GAME_RELATION",
+              "SERIES_RELATION",
+              "ADAPTATION",
+              "APPEARANCE_RELATION",
+              "CHARACTER_RELATION",
+              "EXTERNAL_LINK"
+            ],
+            "type": "string"
+          },
+          "reading": {
+            "nullable": true,
+            "type": "string"
+          },
+          "role": {
+            "nullable": true,
+            "type": "string"
+          },
+          "song": {
+            "nullable": true,
+            "type": "string"
+          },
+          "song_kind": {
+            "nullable": true,
+            "type": "string"
+          },
+          "spoiler": {
+            "enum": [
+              "NONE",
+              "MINOR",
+              "MAJOR"
+            ],
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ACTIVE",
+              "DEPRECATED"
+            ],
+            "type": "string"
+          },
+          "target_id": {
+            "nullable": true,
+            "type": "number"
+          },
+          "tax_included": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "text": {
+            "nullable": true,
+            "type": "string"
+          },
+          "value_kind": {
+            "enum": [
+              "VALUE",
+              "UNKNOWN"
+            ],
+            "type": "string"
+          },
+          "versions": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "entry_id",
+          "property",
+          "status",
+          "spoiler",
+          "position",
+          "deprecation_reason",
+          "deprecation_note",
+          "value_kind",
+          "text",
+          "reading",
+          "original",
+          "code",
+          "role",
+          "song",
+          "song_kind",
+          "target_id",
+          "date",
+          "date_precision",
+          "amount",
+          "currency",
+          "tax_included",
+          "number",
+          "media_id",
+          "archive_url",
+          "period_from",
+          "period_from_precision",
+          "period_to",
+          "period_to_precision",
+          "part",
+          "language",
+          "versions",
+          "citations"
+        ],
+        "type": "object"
+      },
       "SteamPriceDto": {
         "properties": {
           "app_id": {
@@ -55150,38 +55817,6 @@
           "channel",
           "code",
           "url"
-        ],
-        "type": "object"
-      },
-      "SubmitEditDto": {
-        "properties": {
-          "base": {
-            "items": {
-              "$ref": "#/components/schemas/BaseRevisionDto"
-            },
-            "maxItems": 200,
-            "type": "array"
-          },
-          "basis": {
-            "$ref": "#/components/schemas/EditBasisInputDto"
-          },
-          "note": {
-            "maxLength": 500,
-            "type": "string"
-          },
-          "operations": {
-            "description": "Operations on one statement may not conflict: it takes at most one modify, deprecate, move, transfer or reset, a deprecate comes with no other change, and only a restore followed by one change, or a modify together with a move or transfer, may share a statement. A conflict is refused with the reason conflicting_operations and a field error on each of the two operations.",
-            "items": {
-              "$ref": "#/components/schemas/EditOperationDto"
-            },
-            "maxItems": 200,
-            "minItems": 1,
-            "type": "array"
-          }
-        },
-        "required": [
-          "operations",
-          "base"
         ],
         "type": "object"
       },
@@ -59570,6 +60205,25 @@
           "needs_human",
           "failed",
           "recent_audit"
+        ],
+        "type": "object"
+      },
+      "UndeleteOperationDto": {
+        "properties": {
+          "entry": {
+            "minimum": 1,
+            "type": "number"
+          },
+          "op": {
+            "enum": [
+              "undelete"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "op",
+          "entry"
         ],
         "type": "object"
       },
@@ -63965,6 +64619,280 @@
         ],
         "type": "object"
       },
+      "ValueInputDto": {
+        "properties": {
+          "amount": {
+            "maxLength": 20,
+            "nullable": true,
+            "type": "string"
+          },
+          "archive_url": {
+            "maxLength": 2000,
+            "nullable": true,
+            "type": "string"
+          },
+          "code": {
+            "maxLength": 100,
+            "nullable": true,
+            "type": "string"
+          },
+          "currency": {
+            "maxLength": 3,
+            "nullable": true,
+            "type": "string"
+          },
+          "date": {
+            "maxLength": 10,
+            "nullable": true,
+            "type": "string"
+          },
+          "date_precision": {
+            "enum": [
+              "YEAR",
+              "MONTH",
+              "DAY",
+              "MONTH_DAY"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "media_id": {
+            "minimum": 1,
+            "nullable": true,
+            "type": "number"
+          },
+          "number": {
+            "nullable": true,
+            "type": "number"
+          },
+          "original": {
+            "maxLength": 500,
+            "nullable": true,
+            "type": "string"
+          },
+          "reading": {
+            "maxLength": 500,
+            "nullable": true,
+            "type": "string"
+          },
+          "role": {
+            "maxLength": 500,
+            "nullable": true,
+            "type": "string"
+          },
+          "song": {
+            "maxLength": 500,
+            "nullable": true,
+            "type": "string"
+          },
+          "song_kind": {
+            "maxLength": 20,
+            "nullable": true,
+            "type": "string"
+          },
+          "target": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "$ref": "#/components/schemas/CreatedRefDto"
+              }
+            ]
+          },
+          "tax_included": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "text": {
+            "maxLength": 20000,
+            "nullable": true,
+            "type": "string"
+          },
+          "value_kind": {
+            "enum": [
+              "VALUE",
+              "UNKNOWN"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "VerifiedCitationDto": {
+        "properties": {
+          "position": {
+            "description": "Position of the citation on the value",
+            "type": "number"
+          },
+          "role": {
+            "enum": [
+              "SUPPORT",
+              "CONTRADICT",
+              "LINK"
+            ],
+            "type": "string"
+          },
+          "verification": {
+            "enum": [
+              "UNCHECKED",
+              "PASSED",
+              "EXCERPT_NOT_FOUND",
+              "SOURCE_NOT_ALLOWED",
+              "VALUE_MISMATCH",
+              "UNREACHABLE",
+              "UNCONFIRMED_MATCH"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "position",
+          "role",
+          "verification"
+        ],
+        "type": "object"
+      },
+      "VerifiedValueDto": {
+        "properties": {
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/VerifiedCitationDto"
+            },
+            "type": "array"
+          },
+          "entry_id": {
+            "type": "number"
+          },
+          "names": {
+            "description": "Names of the entry the value points at, as the check compared them",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "property": {
+            "enum": [
+              "TITLE",
+              "READING",
+              "CHINESE_TITLE",
+              "ENGLISH_TITLE",
+              "ALIAS",
+              "ORIGINAL_INTRO",
+              "CHINESE_INTRO",
+              "INTRO",
+              "GENRE_TEXT",
+              "SAMPLE_IMAGE",
+              "TITLE_LOGO",
+              "WEBSITE",
+              "JAN",
+              "ISBN",
+              "PRODUCT_CODE",
+              "CHANNEL_CODE",
+              "PLATFORM",
+              "LANGUAGE",
+              "PRICE",
+              "RELEASE_DATE",
+              "RELEASE_STATUS",
+              "AGE_RATING",
+              "BONUS",
+              "SPECIFICATION",
+              "COVER",
+              "MEDIUM",
+              "PUBLICATION_STATUS",
+              "VOLUME_NUMBER",
+              "VOLUME_COUNT",
+              "ORDER",
+              "BOOK_FORMAT",
+              "EDITION",
+              "PAGE_COUNT",
+              "TRIM_SIZE",
+              "NAME",
+              "IDENTIFIER",
+              "GENDER",
+              "ORGANIZATION_TYPE",
+              "LOCATION",
+              "END_DATE",
+              "FOUNDED_DATE",
+              "BIRTH_DATE",
+              "DEATH_DATE",
+              "LABEL",
+              "LABEL_NUMBER",
+              "OFFICIAL_INTRO",
+              "IMAGE",
+              "AGE",
+              "BIRTHDAY",
+              "HEIGHT",
+              "WEIGHT",
+              "MEASUREMENTS",
+              "BLOOD_TYPE",
+              "SITE_GROUP",
+              "CAST_ROLE",
+              "PROTAGONIST",
+              "CAPTURABLE",
+              "SERIES",
+              "VOLUME_SET",
+              "INCLUDED_VOLUME",
+              "INCLUDED_GAME",
+              "WORK",
+              "CHARACTER",
+              "APPEARANCE",
+              "CREDIT",
+              "PARENT",
+              "MEMBER",
+              "GAME_RELATION",
+              "SERIES_RELATION",
+              "ADAPTATION",
+              "APPEARANCE_RELATION",
+              "CHARACTER_RELATION",
+              "EXTERNAL_LINK"
+            ],
+            "type": "string"
+          },
+          "statement_id": {
+            "type": "number"
+          },
+          "volume": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VerifiedVolumeDto"
+              }
+            ],
+            "description": "Series names and number of the volume the value points at, as the check compared them",
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "entry_id",
+          "statement_id",
+          "property",
+          "citations",
+          "names",
+          "volume"
+        ],
+        "type": "object"
+      },
+      "VerifiedVolumeDto": {
+        "properties": {
+          "number": {
+            "type": "number"
+          },
+          "series": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "series",
+          "number"
+        ],
+        "type": "object"
+      },
       "VersionRefDto": {
         "properties": {
           "id": {
@@ -63984,6 +64912,129 @@
           "id",
           "title",
           "platforms"
+        ],
+        "type": "object"
+      },
+      "ViolationDto": {
+        "properties": {
+          "edit_id": {
+            "type": "number"
+          },
+          "entry_id": {
+            "type": "number"
+          },
+          "existing_statement_id": {
+            "description": "The value already there that the written one clashes with",
+            "type": "number"
+          },
+          "field": {
+            "description": "operations.<position>.<field>, or operations.<position>.citations.<position>.<field>",
+            "type": "string"
+          },
+          "media_id": {
+            "type": "number"
+          },
+          "operation": {
+            "description": "Position of the operation",
+            "type": "number"
+          },
+          "other_entry_id": {
+            "description": "The entry at the other end",
+            "type": "number"
+          },
+          "other_operation": {
+            "description": "Position of the other operation of a conflicting pair",
+            "type": "number"
+          },
+          "property": {
+            "enum": [
+              "TITLE",
+              "READING",
+              "CHINESE_TITLE",
+              "ENGLISH_TITLE",
+              "ALIAS",
+              "ORIGINAL_INTRO",
+              "CHINESE_INTRO",
+              "INTRO",
+              "GENRE_TEXT",
+              "SAMPLE_IMAGE",
+              "TITLE_LOGO",
+              "WEBSITE",
+              "JAN",
+              "ISBN",
+              "PRODUCT_CODE",
+              "CHANNEL_CODE",
+              "PLATFORM",
+              "LANGUAGE",
+              "PRICE",
+              "RELEASE_DATE",
+              "RELEASE_STATUS",
+              "AGE_RATING",
+              "BONUS",
+              "SPECIFICATION",
+              "COVER",
+              "MEDIUM",
+              "PUBLICATION_STATUS",
+              "VOLUME_NUMBER",
+              "VOLUME_COUNT",
+              "ORDER",
+              "BOOK_FORMAT",
+              "EDITION",
+              "PAGE_COUNT",
+              "TRIM_SIZE",
+              "NAME",
+              "IDENTIFIER",
+              "GENDER",
+              "ORGANIZATION_TYPE",
+              "LOCATION",
+              "END_DATE",
+              "FOUNDED_DATE",
+              "BIRTH_DATE",
+              "DEATH_DATE",
+              "LABEL",
+              "LABEL_NUMBER",
+              "OFFICIAL_INTRO",
+              "IMAGE",
+              "AGE",
+              "BIRTHDAY",
+              "HEIGHT",
+              "WEIGHT",
+              "MEASUREMENTS",
+              "BLOOD_TYPE",
+              "SITE_GROUP",
+              "CAST_ROLE",
+              "PROTAGONIST",
+              "CAPTURABLE",
+              "SERIES",
+              "VOLUME_SET",
+              "INCLUDED_VOLUME",
+              "INCLUDED_GAME",
+              "WORK",
+              "CHARACTER",
+              "APPEARANCE",
+              "CREDIT",
+              "PARENT",
+              "MEMBER",
+              "GAME_RELATION",
+              "SERIES_RELATION",
+              "ADAPTATION",
+              "APPEARANCE_RELATION",
+              "CHARACTER_RELATION",
+              "EXTERNAL_LINK"
+            ],
+            "type": "string"
+          },
+          "reason": {
+            "description": "Reason code; its text is the validation message wikiWrite.<reason>",
+            "type": "string"
+          },
+          "statement_id": {
+            "description": "The value the edit writes",
+            "type": "number"
+          }
+        },
+        "required": [
+          "reason"
         ],
         "type": "object"
       },
@@ -64372,6 +65423,49 @@
         ],
         "type": "string"
       },
+      "WithdrawOperationDto": {
+        "properties": {
+          "evidence": {
+            "description": "Sources that refute the value, for a value contradicted or on the wrong entry",
+            "items": {
+              "$ref": "#/components/schemas/CitationInputDto"
+            },
+            "maxItems": 20,
+            "type": "array"
+          },
+          "note": {
+            "maxLength": 1000,
+            "type": "string"
+          },
+          "op": {
+            "enum": [
+              "withdraw"
+            ],
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "CONTRADICTED",
+              "WRONG_ENTRY",
+              "DUPLICATE",
+              "RESCHEDULED",
+              "MALFORMED",
+              "REVERTED"
+            ],
+            "type": "string"
+          },
+          "statement": {
+            "minimum": 1,
+            "type": "number"
+          }
+        },
+        "required": [
+          "op",
+          "statement",
+          "reason"
+        ],
+        "type": "object"
+      },
       "WithdrawalDto": {
         "properties": {
           "edit_id": {
@@ -64396,6 +65490,7 @@
               "WRONG_ENTRY",
               "DUPLICATE",
               "RESCHEDULED",
+              "MALFORMED",
               "BAD_SOURCE",
               "REVERTED"
             ],
@@ -64445,6 +65540,45 @@
         "required": [
           "url",
           "excerpt"
+        ],
+        "type": "object"
+      },
+      "WithdrawnValueDto": {
+        "properties": {
+          "entry_id": {
+            "type": "number"
+          },
+          "kept": {
+            "description": "The value kept in its place",
+            "nullable": true,
+            "type": "number"
+          },
+          "operation": {
+            "description": "Position of the operation it follows from",
+            "type": "number"
+          },
+          "reason": {
+            "enum": [
+              "CONTRADICTED",
+              "WRONG_ENTRY",
+              "DUPLICATE",
+              "RESCHEDULED",
+              "MALFORMED",
+              "BAD_SOURCE",
+              "REVERTED"
+            ],
+            "type": "string"
+          },
+          "statement_id": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "statement_id",
+          "entry_id",
+          "reason",
+          "kept",
+          "operation"
         ],
         "type": "object"
       },
@@ -68063,15 +69197,15 @@
             "required": true,
             "schema": {
               "enum": [
+                "STEAM",
+                "DLSITE",
+                "PUBLISHER",
                 "VNDB",
                 "BANGUMI",
                 "MOEPEDIA",
                 "OFFICIAL_PAGE",
                 "BRAND_LIST",
-                "STEAM",
-                "DLSITE",
                 "JPRO",
-                "PUBLISHER",
                 "OPENBD",
                 "NDL",
                 "EROGAMESCAPE",
@@ -68118,15 +69252,15 @@
             "required": true,
             "schema": {
               "enum": [
+                "STEAM",
+                "DLSITE",
+                "PUBLISHER",
                 "VNDB",
                 "BANGUMI",
                 "MOEPEDIA",
                 "OFFICIAL_PAGE",
                 "BRAND_LIST",
-                "STEAM",
-                "DLSITE",
                 "JPRO",
-                "PUBLISHER",
                 "OPENBD",
                 "NDL",
                 "EROGAMESCAPE",
@@ -90632,7 +91766,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SubmitEditDto"
+                "$ref": "#/components/schemas/SaveEditDto"
               }
             }
           },
@@ -114061,7 +115195,7 @@
     },
     "/api/v3/wiki/batches/{id}/revert": {
       "post": {
-        "operationId": "WikiPatrolController_revertBatch",
+        "operationId": "RevertController_revertBatch",
         "parameters": [
           {
             "in": "path",
@@ -114095,7 +115229,7 @@
           }
         },
         "tags": [
-          "WikiPatrol"
+          "Revert"
         ]
       }
     },
@@ -114306,13 +115440,13 @@
     },
     "/api/v3/wiki/edits": {
       "post": {
-        "operationId": "WikiEditController_create",
+        "operationId": "WriteController_create",
         "parameters": [],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SubmitEditDto"
+                "$ref": "#/components/schemas/SaveEditDto"
               }
             }
           },
@@ -114331,38 +115465,7 @@
           }
         },
         "tags": [
-          "WikiEdit"
-        ]
-      }
-    },
-    "/api/v3/wiki/edits/checks": {
-      "post": {
-        "operationId": "WikiEditController_check",
-        "parameters": [],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SubmitEditDto"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "201": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/EditCheckDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "WikiEdit"
+          "Write"
         ]
       }
     },
@@ -114387,6 +115490,37 @@
         },
         "tags": [
           "WikiEdit"
+        ]
+      }
+    },
+    "/api/v3/wiki/edits/previews": {
+      "post": {
+        "operationId": "WriteController_preview",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveEditDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EditPreviewDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Write"
         ]
       }
     },
@@ -114453,7 +115587,7 @@
     },
     "/api/v3/wiki/edits/{id}/revert": {
       "get": {
-        "operationId": "WikiEditController_previewRevert",
+        "operationId": "RevertController_preview",
         "parameters": [
           {
             "in": "path",
@@ -114487,11 +115621,11 @@
           }
         },
         "tags": [
-          "WikiEdit"
+          "Revert"
         ]
       },
       "post": {
-        "operationId": "WikiEditController_revert",
+        "operationId": "RevertController_revert",
         "parameters": [
           {
             "in": "path",
@@ -114525,7 +115659,7 @@
           }
         },
         "tags": [
-          "WikiEdit"
+          "Revert"
         ]
       }
     },
@@ -114916,7 +116050,7 @@
     },
     "/api/v3/wiki/entries/{id}/restoration": {
       "post": {
-        "operationId": "WikiEntryController_restore",
+        "operationId": "RevertController_restore",
         "parameters": [
           {
             "in": "path",
@@ -114950,7 +116084,7 @@
           }
         },
         "tags": [
-          "WikiEntry"
+          "Revert"
         ]
       }
     },
@@ -115060,7 +116194,7 @@
     },
     "/api/v3/wiki/entries/{id}/rollback": {
       "post": {
-        "operationId": "WikiEntryController_rollback",
+        "operationId": "RevertController_rollback",
         "parameters": [
           {
             "in": "path",
@@ -115094,7 +116228,7 @@
           }
         },
         "tags": [
-          "WikiEntry"
+          "Revert"
         ]
       }
     },
@@ -115549,7 +116683,7 @@
     },
     "/api/v3/wiki/users/{id}/revert": {
       "post": {
-        "operationId": "WikiPatrolController_revertEditor",
+        "operationId": "RevertController_revertEditor",
         "parameters": [
           {
             "in": "path",
@@ -115583,7 +116717,7 @@
           }
         },
         "tags": [
-          "WikiPatrol"
+          "Revert"
         ]
       }
     },

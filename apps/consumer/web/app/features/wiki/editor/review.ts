@@ -70,13 +70,7 @@ export function reviewOf(
         return rows
       }),
     }))
-    .filter(
-      group =>
-        group.created ||
-        group.rows.length ||
-        draft.detached.includes(group.id) ||
-        group.id in draft.deleted,
-    )
+    .filter(group => group.created || group.rows.length || group.id in draft.deleted)
 }
 
 export function castOrderRows(groups: ReviewGroup[], root: EntryType | undefined): ReviewRow[] {
@@ -92,11 +86,7 @@ export function reviewCount(groups: ReviewGroup[], draft: EditorDraft, root?: En
   const orders = castOrderRows(groups, root).length
   return (
     groups.reduce(
-      (sum, group) =>
-        sum +
-        (group.id in draft.deleted
-          ? 1
-          : (group.created ? 1 : group.rows.length) + (draft.detached.includes(group.id) ? 1 : 0)),
+      (sum, group) => sum + (group.id in draft.deleted ? 1 : group.created ? 1 : group.rows.length),
       0,
     ) -
     orders +

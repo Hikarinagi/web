@@ -18,6 +18,11 @@ export default {
   },
   character: {
     gender: '性别',
+    genders: {
+      FEMALE: '女',
+      MALE: '男',
+      OTHER: '其他',
+    },
     birthday: '生日',
     age: '年龄',
     height: '身高',

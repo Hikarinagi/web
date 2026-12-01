@@ -23,6 +23,7 @@ export interface Appearance {
   capturable: boolean
   image: Schemas['RatedMediaAssetDto'] | null
   shown_intro: Schemas['ShownTextDto'] | null
+  intro_from: string | null
   profile: Profile
   voices: Schemas['CharacterVoiceDto'][]
 }
@@ -68,6 +69,7 @@ export function appearancesOf(data: Lists): Appearance[] {
     capturable: item.capturable,
     image: item.image,
     shown_intro: item.shown_intro,
+    intro_from: item.intro_from,
     profile: item.profile,
     voices: item.voices,
   })
@@ -117,39 +119,25 @@ export const characterPath = (id: number, work?: { kind: AppearanceKind; id: num
 
 export const yearOf = (date: string | null) => (date ? date.slice(0, 4) : '年份不详')
 
-export function viewOf(character: CharacterDetail, list: Appearance[], work: Appearance | null) {
-  const base: Profile = {
-    ...character.profile,
-    gender: character.gender,
-    gender_label: character.gender_label,
-    blood_type: character.blood_type,
-  }
-  const sourceOf = (key: keyof Profile) => (work?.profile[key] ? work.profile : base)
-  const profile = {
-    ...(Object.fromEntries(
-      Object.keys(base).map(key => [key, sourceOf(key as keyof Profile)[key as keyof Profile]]),
-    ) as Profile),
-    shown: {
-      birthday: sourceOf('birthday').shown.birthday,
-      height: sourceOf('height').shown.height,
-      weight: sourceOf('weight').shown.weight,
-      measurements: sourceOf('measurements').shown.measurements,
-    },
-  }
-  const time = (item: Appearance) => (item.date ? Date.parse(item.date) : 0)
-  const from = work ? time(work) : 0
-  const distance = (item: Appearance) =>
-    time(item) <= from ? from - time(item) : (time(item) - from) * 2
-  const near = work?.shown_intro
-    ? null
-    : list.filter(item => item.shown_intro).sort((a, b) => distance(a) - distance(b))[0]
-  const source = work?.shown_intro ? work : (near ?? character)
-  return {
-    image: work?.image ?? character.image,
-    profile,
-    intro: source.shown_intro,
-    introFrom: near ?? null,
-  }
+export function viewOf(character: CharacterDetail, work: Appearance | null) {
+  return work
+    ? {
+        image: work.image,
+        profile: work.profile,
+        intro: work.shown_intro,
+        introFrom: work.intro_from,
+      }
+    : {
+        image: character.image,
+        profile: {
+          ...character.profile,
+          gender: character.gender,
+          gender_code: character.gender_code,
+          blood_type: character.blood_type,
+        } satisfies Profile,
+        intro: character.shown_intro,
+        introFrom: null,
+      }
 }
 
 export function voiceSummary(list: Appearance[]) {

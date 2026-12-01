@@ -11,16 +11,26 @@ import type { components } from '@hikarinagi/api-contract/v3'
 import { CODE_LABELS, identifierLabel } from './codes'
 
 export type WikiProperty = components['schemas']['PropertyDefinitionDto']['property']
+type DeprecationReason = components['schemas']['WithdrawOperationDto']['reason']
 export type ComparedStatement = components['schemas']['ComparedStatementDto']
 
-export const DEPRECATION_REASONS: Record<string, string> = {
-  CONTRADICTED: '内容有误',
-  WRONG_ENTRY: '不属于此条目',
-  DUPLICATE: '与另一个值重复',
-  RESCHEDULED: '发售日已改期',
-  BAD_SOURCE: '无从查证',
-  REVERTED: '已撤销',
-}
+export const DEPRECATION_REASONS = [
+  'CONTRADICTED',
+  'WRONG_ENTRY',
+  'DUPLICATE',
+  'RESCHEDULED',
+  'MALFORMED',
+  'BAD_SOURCE',
+  'REVERTED',
+] as const
+
+export const CHOSEN_REASONS: readonly DeprecationReason[] = [
+  'CONTRADICTED',
+  'WRONG_ENTRY',
+  'DUPLICATE',
+  'RESCHEDULED',
+  'MALFORMED',
+]
 
 export const LONG_PROPERTIES: readonly WikiProperty[] = [
   'ORIGINAL_INTRO',

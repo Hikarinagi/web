@@ -9,7 +9,7 @@ function render(light: Display | null, dark: Display = 'ORIGINAL') {
   const data = {
     display: {
       brands: [{ text: 'sprite', producer_id: 31 }],
-      release: { text: '2026 年 11 月 26 日' },
+      release: { date: '2026-11-26', precision: 'DAY' },
       platforms: [],
     },
     galgame: {

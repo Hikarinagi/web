@@ -92,7 +92,7 @@ export const notification = {
       value: '{property}「{value}」',
       property: '{property}',
       reason:
-        '理由：{reason, select, CONTRADICTED {内容有误} WRONG_ENTRY {不属于此条目} DUPLICATE {与另一个值重复} RESCHEDULED {发售日已改期} BAD_SOURCE {无从查证} other {已撤销}}',
+        '理由：{reason, select, CONTRADICTED {内容有误} WRONG_ENTRY {不属于此条目} DUPLICATE {与另一个值重复} RESCHEDULED {发售日已改期} MALFORMED {不是这一项的值} BAD_SOURCE {无从查证} other {已撤销}}',
       value_note: '说明：{note}',
       source: '与之矛盾的来源：{url}',
       excerpt: '摘录：「{excerpt}」',

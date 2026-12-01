@@ -10,6 +10,7 @@
   } from '@hina-ui/vue'
   import { NuxtLink } from '#components'
   import type { GalgamePageData } from '~~/server/api/pages/galgames/[id].get'
+  import { dateText } from '~/features/entry/date'
   import { langLabel } from '~/features/galgame/labels'
   import { platformLabel } from '~/features/galgame/platforms'
 
@@ -25,6 +26,9 @@
     props.data.facts.find(fact => fact.property === property)?.values ?? []
   const scopeOf = (publisher: GalgamePageData['display']['publishers'][number]) =>
     formatList([...publisher.platforms.map(platformLabel), ...publisher.languages.map(langLabel)])
+  const released = computed(() =>
+    dateText(props.data.display.release?.date, props.data.display.release?.precision),
+  )
   const genre = computed(() => values('GENRE_TEXT')[0]?.text)
   const aliases = computed(() => values('ALIAS').map(value => value.text))
   const allAliases = ref(false)
@@ -86,9 +90,9 @@
         </Stack>
       </DescriptionDetails>
     </template>
-    <template v-if="data.display.release?.text">
+    <template v-if="released">
       <DescriptionTerm>{{ t('galgame.facts.release') }}</DescriptionTerm>
-      <DescriptionDetails class="tabular-nums">{{ data.display.release?.text }}</DescriptionDetails>
+      <DescriptionDetails class="tabular-nums">{{ released }}</DescriptionDetails>
     </template>
     <template v-if="genre">
       <DescriptionTerm>{{ t('galgame.facts.genre') }}</DescriptionTerm>

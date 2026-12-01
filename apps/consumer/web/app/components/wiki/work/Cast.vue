@@ -3,6 +3,8 @@
     Affix,
     Button,
     Card,
+    DropdownMenu,
+    DropdownMenuItem,
     Heading,
     Inline,
     SearchInput,
@@ -13,10 +15,10 @@
     TableRow,
     Text,
   } from '@hina-ui/vue'
-  import { Plus } from '@lucide/vue'
-  import { useEditorParts } from '~/features/wiki/composables/useEditorParts'
+  import { ChevronDown, Plus } from '@lucide/vue'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
   import { castFacts, castGroups, placeCast, type CastGroup } from '~/features/wiki/editor/cast'
+  import { composer } from '~/features/wiki/editor/compose'
   import type { EditableEntry } from '~/features/wiki/editor/draft'
 
   defineOptions({ name: 'WikiWorkCast' })
@@ -25,7 +27,9 @@
   const editor = inject(ENTRY_EDITOR)!
   const route = useRoute()
   const nav = usePageNav()
-  const parts = useEditorParts(editor, () => ({
+  const { t } = useLocaleText()
+  const parts = composer(editor)
+  const owner = computed(() => ({
     id: props.work.id,
     type: props.work.type,
     label: props.work.label,
@@ -134,18 +138,24 @@
           placeholder="按名字或配音筛选"
           class="min-w-0 flex-1 max-md:order-last max-md:basis-full"
         />
-        <Button
-          size="sm"
-          variant="outline"
-          tone="neutral"
-          class="shrink-0 max-md:ml-auto"
-          @click="parts.cast()"
-        >
-          <template #icon><Plus /></template>
-          添加出场角色
-        </Button>
+        <DropdownMenu align="end">
+          <Button size="sm" variant="outline" tone="neutral" class="shrink-0 max-md:ml-auto">
+            <template #icon><Plus /></template>
+            {{ t('wiki.compose.addCast') }}
+            <template #trailing><ChevronDown /></template>
+          </Button>
+          <template #content>
+            <DropdownMenuItem @select="parts.cast(owner)">
+              {{ t('wiki.compose.newCharacter') }}
+            </DropdownMenuItem>
+            <DropdownMenuItem @select="nav.query({ link: 'new' })">
+              {{ t('wiki.compose.existingCharacter') }}
+            </DropdownMenuItem>
+          </template>
+        </DropdownMenu>
       </Inline>
     </Affix>
+    <WikiWorkCastRelink :work="owner" :exclude="rows.map(row => row.id)" />
     <Text v-if="filter && !shown.length" size="sm" tone="muted">无符合条件的出场角色</Text>
     <template v-else>
       <Card :padded="false" class="overflow-x-auto max-md:hidden">

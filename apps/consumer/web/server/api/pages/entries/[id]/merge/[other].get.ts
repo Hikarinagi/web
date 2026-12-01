@@ -10,7 +10,7 @@ async function handler(event: H3Event) {
   if (!Number.isInteger(id) || id < 1 || !Number.isInteger(other) || other < 1 || id === other) {
     throw createError({ statusCode: 400, statusMessage: 'Bad Request' })
   }
-  const [kept, merged, definitions, preview] = await Promise.all([
+  const [kept, merged, definitions, merging] = await Promise.all([
     fetchBackendData(event, '/api/v3/wiki/entries/{id}', { path: { id } }),
     fetchBackendData(event, '/api/v3/wiki/entries/{id}', { path: { id: other } }),
     fetchBackendData(event, '/api/v3/wiki/definitions'),
@@ -30,7 +30,7 @@ async function handler(event: H3Event) {
   return {
     kept: visible(kept),
     merged: visible(merged),
-    preview,
+    preview: merging.edit,
     definition: definitions.find(item => item.type === kept.type) ?? null,
   }
 }

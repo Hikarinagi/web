@@ -15,7 +15,7 @@ import {
 
 const blankProfile = {
   gender: null,
-  gender_label: null,
+  gender_code: null,
   age: null,
   birthday: null,
   height: null,
@@ -71,7 +71,7 @@ const character = {
   shown_intro: shownText('base'),
   image: null,
   gender: '♀',
-  gender_label: '女',
+  gender_code: 'FEMALE',
   blood_type: 'O',
   profile: {
     age: null,
@@ -172,71 +172,34 @@ describe('characterPath', () => {
 })
 
 describe('viewOf', () => {
-  it('lets the work override the profile and keeps the rest of the character', () => {
+  it('shows for a work what the read layer gives for that work, the borrowed intro and its source included', () => {
+    const profile = { ...blankProfile, height: '150cm', gender: '雄', gender_code: 'MALE' }
     const list = appearancesOf(
       lists([
-        game(1, '2001-01-01', {
-          profile: {
-            ...blankProfile,
-            height: '150cm',
-            shown: { ...blankProfile.shown, height: 150 },
-          },
+        game(1, '2010-01-01', {
+          profile,
+          shown_intro: shownText('old'),
+          intro_from: 'game0',
         }),
       ]),
     )
-    const view = viewOf(character, list, list[0] ?? null)
-    expect(view.profile).toMatchObject({
-      height: '150cm',
-      birthday: '9月4日',
-      gender: '♀',
-      gender_label: '女',
-      shown: { height: 150, birthday: { month: 9, day: 4 } },
+    expect(viewOf(character, list[0] ?? null)).toEqual({
+      image: null,
+      profile,
+      intro: shownText('old'),
+      introFrom: 'game0',
     })
   })
 
-  it('takes the gender a work records over that of the character', () => {
-    const list = appearancesOf(
-      lists([
-        game(1, '2001-01-01', { profile: { ...blankProfile, gender: '雄', gender_label: '男' } }),
-      ]),
-    )
-    expect(viewOf(character, list, list[0] ?? null).profile).toMatchObject({
-      gender: '雄',
-      gender_label: '男',
-    })
-  })
-
-  it('borrows the intro of the nearest work and says which one', () => {
-    const list = appearancesOf(
-      lists([
-        game(1, '2005-01-01', { shown_intro: shownText('old') }),
-        game(2, '2010-01-01'),
-        game(3, '2014-01-01', { shown_intro: shownText('new') }),
-      ]),
-    )
-    const view = viewOf(character, list, list[1] ?? null)
-    expect(view.intro).toEqual(shownText('old'))
-    expect(view.introFrom?.id).toBe(1)
-  })
-
-  it('uses the character intro when no work has one', () => {
-    const list = appearancesOf(lists([game(1, '2001-01-01')]))
-    const view = viewOf(character, list, list[0] ?? null)
-    expect(view.intro).toEqual(shownText('base'))
-    expect(view.introFrom).toBeNull()
-  })
-
-  it('shows the intro the work chose to show, in the language it was chosen in', () => {
-    const list = appearancesOf(
-      lists([game(1, '2001-01-01', { shown_intro: shownText('zh', 'zh-Hans') })]),
-    )
-    expect(viewOf(character, list, list[0] ?? null)).toMatchObject({
-      intro: shownText('zh', 'zh-Hans'),
+  it('shows the character itself when no work is chosen', () => {
+    expect(viewOf(character, null)).toMatchObject({
+      profile: { birthday: '9月4日', gender: '♀', gender_code: 'FEMALE' },
+      intro: shownText('base'),
       introFrom: null,
     })
   })
 
-  it('falls back to the image of the character with its own rating', () => {
+  it('shows the image of the character with its own rating', () => {
     const limits: ContentLimits = {
       sexual_1_limit: 'JUST_SHOW',
       sexual_2_limit: 'SHOW_WITH_SPOILER',
@@ -252,10 +215,9 @@ describe('viewOf', () => {
       violence: 0,
       ...fields,
     })
-    const list = appearancesOf(lists([game(1, '2001-01-01')]))
     const limitOf = (fields: { nsfw: boolean; sexual: number }) => {
       const own = { ...character, image: image(fields) } as Parameters<typeof viewOf>[0]
-      return imageLimit(imageSourceSafety(viewOf(own, list, list[0] ?? null).image), limits)
+      return imageLimit(imageSourceSafety(viewOf(own, null).image), limits)
     }
     expect(limitOf({ nsfw: false, sexual: 0 })).toBe('JUST_SHOW')
     expect(limitOf({ nsfw: true, sexual: 0 })).toBe('SHOW_WITH_SPOILER')

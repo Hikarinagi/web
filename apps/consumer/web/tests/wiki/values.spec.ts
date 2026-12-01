@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { volumePrice } from '~/features/light-novel-volume/price'
-import { qualifierText, valueText } from '~/features/wiki/value-text'
+import { qualifierText, reasonLabel, valueText } from '~/features/wiki/value-text'
 import { codeLabel, relationPhrase } from '~/features/wiki/values'
 
 describe('a free price', () => {
@@ -79,6 +79,14 @@ describe('qualifierText', () => {
     }
     expect(qualifierText(plain)).toBeNull()
     expect(qualifierText({ ...plain, part: '体验版' })).toBe('适用于体验版')
+  })
+})
+
+describe('reasonLabel', () => {
+  it('names every withdrawal reason, the malformed one included', () => {
+    expect(reasonLabel('MALFORMED')).toBe('取值不合格式')
+    expect(reasonLabel('CONTRADICTED')).toBe('内容有误')
+    expect(reasonLabel('UNHEARD_OF')).toBe('UNHEARD_OF')
   })
 })
 

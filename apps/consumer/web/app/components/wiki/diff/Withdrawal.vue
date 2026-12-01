@@ -3,7 +3,7 @@
   import { NuxtLink } from '#components'
   import { revisionTime } from '~/features/entry/time'
   import type { Withdrawal } from '~/features/wiki/changes'
-  import { DEPRECATION_REASONS } from '~/features/wiki/values'
+  import { reasonLabel } from '~/features/wiki/value-text'
   import { displayName } from '~/utils/user'
 
   defineOptions({ name: 'WikiDiffWithdrawal' })
@@ -22,7 +22,7 @@
     </Text>
     <Text size="xs" tone="muted">作废人：{{ displayName(withdrawal.editor) }}</Text>
     <Text v-if="withdrawal.reason" size="xs" tone="muted">
-      理由：{{ DEPRECATION_REASONS[withdrawal.reason] ?? withdrawal.reason }}
+      理由：{{ reasonLabel(withdrawal.reason) }}
     </Text>
     <Text v-if="withdrawal.note" size="xs" tone="muted">说明：{{ withdrawal.note }}</Text>
     <template v-for="(source, index) in withdrawal.sources" :key="index">

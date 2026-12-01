@@ -89,6 +89,7 @@
         "WRONG_ENTRY": {},
         "DUPLICATE": {},
         "RESCHEDULED": {},
+        "MALFORMED": {},
         "BAD_SOURCE": {},
         "other": {}
       }

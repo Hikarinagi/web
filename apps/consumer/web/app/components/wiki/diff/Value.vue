@@ -2,13 +2,12 @@
   import { Stack, Text } from '@hina-ui/vue'
   import type { Withdrawal } from '~/features/wiki/changes'
   import {
-    DEPRECATION_REASONS,
     LONG_PROPERTIES,
     sourceText,
     type ComparedStatement,
     type WikiProperty,
   } from '~/features/wiki/values'
-  import { qualifierText, valueText } from '~/features/wiki/value-text'
+  import { qualifierText, reasonLabel, valueText } from '~/features/wiki/value-text'
 
   defineOptions({ name: 'WikiDiffValue' })
 
@@ -33,7 +32,7 @@
   const note = computed(() => {
     const reason = props.after?.deprecation_reason
     if (removed(props.after) && !removed(props.before))
-      return reason ? `已作废，理由：${DEPRECATION_REASONS[reason] ?? reason}` : '已作废'
+      return reason ? `已作废，理由：${reasonLabel(reason)}` : '已作废'
     if (removed(props.before) && !removed(props.after)) return '已恢复'
     return null
   })

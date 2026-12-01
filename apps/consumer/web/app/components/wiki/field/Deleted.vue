@@ -3,8 +3,7 @@
   import { ChevronDown, ChevronRight } from '@lucide/vue'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
   import type { EntryStatement, PropertyDefinition } from '~/features/wiki/editor/draft'
-  import { qualifierText, valueText } from '~/features/wiki/value-text'
-  import { DEPRECATION_REASONS } from '~/features/wiki/values'
+  import { qualifierText, reasonLabel, valueText } from '~/features/wiki/value-text'
 
   defineOptions({ name: 'WikiFieldDeleted' })
 
@@ -41,7 +40,7 @@
           {{ describe(item) || '空' }}
         </Text>
         <Text v-if="item.deprecation_reason" as="span" size="xs" tone="faint" class="shrink-0">
-          {{ DEPRECATION_REASONS[item.deprecation_reason] }}
+          {{ reasonLabel(item.deprecation_reason) }}
         </Text>
         <Button variant="link" size="sm" class="shrink-0" @click="editor.restore(item.id)"
           >恢复</Button

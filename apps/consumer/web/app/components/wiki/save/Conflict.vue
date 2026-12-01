@@ -7,7 +7,7 @@
 
   defineOptions({ name: 'WikiSaveConflict' })
 
-  type Conflict = ApiData<'/api/v3/wiki/edits/checks', 'post'>['conflicts'][number]
+  type Conflict = ApiData<'/api/v3/wiki/edits/previews', 'post'>['conflicts'][number]
 
   const props = defineProps<{ conflicts: Conflict[] }>()
   const emit = defineEmits<{ resolved: [] }>()

@@ -197,6 +197,15 @@
         </Button>
       </template>
       <WikiFieldBefore v-if="mode !== 'rows' && dirty" :view="view" :definition="definition" />
+      <WikiFieldIssues :entry="entry" :property="definition.property" />
+      <template v-if="mode !== 'rows'">
+        <WikiFieldIssues
+          v-for="item in view.values"
+          :key="item.id"
+          :entry="entry"
+          :value="item.id"
+        />
+      </template>
       <WikiFieldDeleted
         v-if="view.deprecated.length"
         :items="view.deprecated"

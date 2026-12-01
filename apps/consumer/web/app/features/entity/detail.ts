@@ -45,8 +45,8 @@ export function entityImage(kind: EntityKind, entity: EntityDetail): EntityMedia
   return (entity as PersonDetail).image
 }
 
-export function entityGender(entity: EntityDetail): string | null {
-  return 'gender_label' in entity ? entity.gender_label : null
+export function entityGender(entity: EntityDetail) {
+  return 'gender_code' in entity ? entity.gender_code : null
 }
 
 export function entityHeroMeta(kind: EntityKind, entity: EntityDetail): string | null {

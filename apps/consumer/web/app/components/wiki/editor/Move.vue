@@ -45,8 +45,7 @@
 
   function confirm() {
     if (!asked.value || !item.value || target.value === null) return
-    editor.remove(asked.value.statement, 'WRONG_ENTRY')
-    editor.add(target.value, asked.value.property, item.value.value)
+    editor.move(asked.value.statement, target.value)
     open.value = false
   }
 </script>

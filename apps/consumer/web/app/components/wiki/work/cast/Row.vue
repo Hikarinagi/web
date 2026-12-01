@@ -12,7 +12,7 @@
     Tag,
     Text,
   } from '@hina-ui/vue'
-  import { ChevronRight, GripVertical, Trash2, Undo2, X } from '@lucide/vue'
+  import { ChevronRight, GripVertical, Link2, Trash2, Undo2, X } from '@lucide/vue'
   import { WIKI_PERMISSIONS } from '@hikarinagi/shared'
   import { NuxtLink } from '#components'
   import { codeLabel } from '~/features/wiki/values'
@@ -30,6 +30,8 @@
   }>()
   const emit = defineEmits<{ step: [delta: -1 | 1] }>()
   const cast = useCastEntry(() => props.appearance)
+  const nav = usePageNav()
+  const { t } = useLocaleText()
   const { can } = useCreatorPermissions()
   const deletable = computed(() => can(WIKI_PERMISSIONS.DELETE))
   const roles = computed(() =>
@@ -175,6 +177,16 @@
           @click="cast.erase(true)"
         >
           <Trash2 />
+        </IconButton>
+        <IconButton
+          v-if="!cast.deleted.value"
+          :label="t('wiki.compose.relink')"
+          variant="ghost"
+          tone="neutral"
+          size="sm"
+          @click="nav.query({ link: String(appearance) })"
+        >
+          <Link2 />
         </IconButton>
         <IconButton
           :as="NuxtLink"

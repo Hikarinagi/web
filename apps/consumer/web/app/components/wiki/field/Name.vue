@@ -102,7 +102,7 @@
   }
 
   async function addName(id: number, name: string) {
-    if (!editor || !(await editor.borrow(id))) return
+    if (!editor || (id > 0 && !(await editor.borrow(id)))) return
     editor.add(id, 'NAME', { ...emptyValue(), text: name })
   }
 
@@ -133,7 +133,10 @@
             <Ellipsis />
           </IconButton>
           <template #content>
-            <DropdownMenuItem @select="navigateTo(`/entries/${target.id}/edit`)">
+            <DropdownMenuItem
+              v-if="target.id > 0"
+              @select="navigateTo(`/entries/${target.id}/edit`)"
+            >
               打开「{{ target.label }}」
             </DropdownMenuItem>
             <DropdownMenuItem @select="find">改为关联其他人</DropdownMenuItem>

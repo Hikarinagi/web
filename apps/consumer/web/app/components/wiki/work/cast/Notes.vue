@@ -1,11 +1,12 @@
 <script setup lang="ts">
-  import { Inline, Link, Stack, Text } from '@hina-ui/vue'
+  import { Button, Inline, Link, Stack, Text } from '@hina-ui/vue'
   import { NuxtLink } from '#components'
 
   defineOptions({ name: 'WikiWorkCastNotes' })
 
   const props = defineProps<{ appearance: number; twins: number[] }>()
   const cast = useCastEntry(() => props.appearance)
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -16,17 +17,32 @@
       :definition="cast.field('NAME')!"
     />
     <Text v-if="cast.others.value" size="xs" tone="muted">
-      另有 {{ cast.others.value }} 个名字
+      {{ t('wiki.compose.otherNames', { count: cast.others.value }) }}
     </Text>
+    <Inline v-if="cast.linked.value" gap="sm" align="baseline">
+      <Text size="xs" tone="accent" lang="ja">
+        {{
+          cast.linked.value.target.id < 0
+            ? t('wiki.compose.detachedNote')
+            : t('wiki.compose.linkedNote', { name: cast.linked.value.target.label })
+        }}
+      </Text>
+      <Button v-if="cast.linked.value.changed" size="sm" variant="link" @click="cast.unlink()">
+        {{ t('wiki.compose.unlink') }}
+      </Button>
+    </Inline>
+    <WikiFieldIssues :entry="appearance" />
     <Inline v-if="twins.length && cast.name.value" gap="sm" align="baseline">
-      <Text size="xs" tone="warning">本作中另有 {{ twins.length }} 个同名的出场角色</Text>
+      <Text size="xs" tone="warning">
+        {{ t('wiki.compose.twins', { count: twins.length }) }}
+      </Text>
       <Link
         v-if="appearance > 0 && twins[0]! > 0"
         :as="NuxtLink"
         :to="`/entries/${appearance}/merge/${twins[0]}`"
         class="text-xs"
       >
-        合并
+        {{ t('wiki.compose.merge') }}
       </Link>
     </Inline>
   </Stack>

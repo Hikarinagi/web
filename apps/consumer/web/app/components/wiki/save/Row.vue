@@ -4,13 +4,14 @@
   import type { DeprecationReason, ValueDraft } from '~/features/wiki/editor/draft'
   import type { ReviewRow } from '~/features/wiki/editor/review'
   import { RATING_LABELS } from '~/utils/media/image'
-  import { qualifierText, valueText } from '~/features/wiki/value-text'
-  import { DEPRECATION_REASONS, LONG_PROPERTIES } from '~/features/wiki/values'
+  import { qualifierText, reasonLabel, valueText } from '~/features/wiki/value-text'
+  import { CHOSEN_REASONS, LONG_PROPERTIES } from '~/features/wiki/values'
 
   defineOptions({ name: 'WikiSaveRow' })
 
   const props = defineProps<{ row: ReviewRow }>()
   const editor = inject(ENTRY_EDITOR)!
+  const { t } = useLocaleText()
 
   const describe = (value: ValueDraft | null) => {
     if (!value) return ''
@@ -30,13 +31,16 @@
   )
   const linked = computed(() => {
     const target = props.row.value.target
-    return props.row.shape === 'credit' && target && target.id !== props.row.before?.target?.id
-      ? target.label
+    if (!target || target.id === props.row.before?.target?.id) return null
+    if (props.row.property === 'CHARACTER')
+      return target.id < 0
+        ? t('wiki.compose.detachedNote')
+        : t('wiki.compose.linkedNote', { name: target.label })
+    return props.row.shape === 'credit'
+      ? t('wiki.compose.creditNote', { name: target.label })
       : null
   })
-  const reasons = Object.entries(DEPRECATION_REASONS)
-    .filter(([value]) => value !== 'REVERTED' && value !== 'BAD_SOURCE')
-    .map(([value, label]) => ({ value, label }))
+  const reasons = CHOSEN_REASONS.map(value => ({ value, label: reasonLabel(value) }))
   function choose(value: string | number | null | undefined) {
     if (value) editor.reason(props.row.id, String(value) as DeprecationReason)
   }
@@ -70,7 +74,7 @@
         :after="row.value.text ?? ''"
       />
       <WikiDiffText v-else :before="before" :after="after" />
-      <Text v-if="linked" size="xs" tone="muted">关联到 {{ linked }}</Text>
+      <Text v-if="linked" size="xs" tone="muted">{{ linked }}</Text>
       <Text v-if="NOTES[row.state]" size="xs" tone="muted">{{ NOTES[row.state] }}</Text>
       <Text v-if="row.rating" size="xs" tone="muted">
         成人内容 {{ level('sexual', row.rating.before.sexual) }} →

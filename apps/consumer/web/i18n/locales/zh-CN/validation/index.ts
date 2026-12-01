@@ -1,3 +1,4 @@
+import { SHARED_MESSAGES } from '@hikarinagi/shared'
 import developer from './developer'
 import editor from './editor'
 import emoji from './emoji'
@@ -34,4 +35,5 @@ export default {
   user,
   wiki,
   workbench,
+  wikiWrite: SHARED_MESSAGES['zh-CN'].validation.wikiWrite,
 }

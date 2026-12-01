@@ -16,7 +16,11 @@
     const { profile } = props
     const { birthday, height, weight, measurements } = profile.shown
     return [
-      { key: 'gender', label: t('entity.character.gender'), value: profile.gender_label },
+      {
+        key: 'gender',
+        label: t('entity.character.gender'),
+        value: profile.gender_code ? t(`entity.character.genders.${profile.gender_code}`) : null,
+      },
       {
         key: 'birthday',
         label: t('entity.character.birthday'),

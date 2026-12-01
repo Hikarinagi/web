@@ -75,7 +75,7 @@
     @select="selection => pick(selection.option.value)"
   >
     <template v-if="target" #leading><Link2 class="size-4 text-accent-text" /></template>
-    <template v-if="target" #trailing>
+    <template v-if="target && target.id > 0" #trailing>
       <IconButton
         :as="NuxtLink"
         :to="`/entries/${target.id}/edit`"

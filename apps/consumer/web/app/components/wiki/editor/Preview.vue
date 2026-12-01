@@ -26,7 +26,7 @@
     const next = await hikariRequest('/api/v3/galgames/{id}/previews', {
       method: 'POST',
       path: { id: props.galgame },
-      body: editBody(editor),
+      body: editBody(editor, editor.operations().operations),
     }).catch(() => null)
     if (current === sequence && next) derived.value = next
   }

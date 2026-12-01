@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import {
+    Button,
     Empty,
     IconButton,
     Inline,
@@ -14,35 +15,42 @@
     TableRow,
     Text,
   } from '@hina-ui/vue'
-  import { Undo2, X } from '@lucide/vue'
+  import { Link2, Undo2, X } from '@lucide/vue'
   import { NuxtLink } from '#components'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
   import { useEntryCards } from '~/features/wiki/composables/useEntryCards'
+  import { composer } from '~/features/wiki/editor/compose'
   import type { EditableEntry, EntryStatement } from '~/features/wiki/editor/draft'
 
   defineOptions({ name: 'WikiAppearanceOthers' })
 
   const props = defineProps<{ appearance: number; base: string }>()
   const editor = inject(ENTRY_EDITOR)!
+  const parts = composer(editor)
+  const nav = usePageNav()
+  const { t } = useLocaleText()
   const live = (entry: EditableEntry, property: EntryStatement['property']) =>
     entry.statements.filter(item => item.property === property && item.status !== 'DEPRECATED')
   const siblings = computed(() =>
     [...editor.entries.value.values()].filter(
-      entry => entry.type === 'APPEARANCE' && entry.id !== props.appearance,
+      entry =>
+        entry.type === 'APPEARANCE' &&
+        entry.id !== props.appearance &&
+        live(entry, 'CHARACTER').length > 0,
     ),
   )
   const cards = useEntryCards(() => siblings.value.map(entry => entry.id), ['APPEARANCE'])
   const rows = computed(() =>
     siblings.value
       .map(entry => {
-        const detached = editor.draft.value.detached.includes(entry.id)
+        const detached = parts.detachedOf(entry.id)
         return {
           key: entry.id,
           work: live(entry, 'WORK')[0]?.target ?? null,
           name: live(entry, 'NAME')[0]?.text || entry.label,
           voices: live(entry, 'CREDIT').flatMap(item => item.text ?? item.target?.label ?? []),
-          detached,
-          act: () => editor.detach(entry.id, !detached),
+          detached: detached !== null,
+          act: () => (detached === null ? parts.detach(entry.id) : editor.uncreate(detached)),
         }
       })
       .sort(
@@ -53,14 +61,25 @@
 </script>
 
 <template>
-  <Panel title="其他作品中的出场" :count="count">
-    <Empty v-if="!rows.length" title="暂无其他作品中的出场" />
+  <Panel :title="t('wiki.compose.others')" :count="count">
+    <template #actions>
+      <Button
+        size="sm"
+        variant="ghost"
+        tone="neutral"
+        @click="nav.query({ link: String(appearance) })"
+      >
+        <template #icon><Link2 /></template>
+        {{ t('wiki.compose.relink') }}
+      </Button>
+    </template>
+    <Empty v-if="!rows.length" :title="t('wiki.compose.noOthers')" />
     <Table v-else>
       <TableHeader>
         <TableRow>
-          <TableHead>作品</TableHead>
-          <TableHead class="max-sm:hidden">名字</TableHead>
-          <TableHead class="max-sm:hidden">配音</TableHead>
+          <TableHead>{{ t('wiki.compose.work') }}</TableHead>
+          <TableHead class="max-sm:hidden">{{ t('wiki.compose.name') }}</TableHead>
+          <TableHead class="max-sm:hidden">{{ t('wiki.compose.voice') }}</TableHead>
           <TableHead class="w-12" />
         </TableRow>
       </TableHeader>
@@ -84,9 +103,14 @@
                   {{ row.name }}
                 </Link>
                 <Text size="sm" lang="ja" truncate :tone="row.voices.length ? undefined : 'muted'">
-                  {{ row.voices.join('、') || '配音未记录' }}
+                  {{
+                    row.voices.join(t('wiki.qualifier.listSeparator')) || t('wiki.compose.noVoice')
+                  }}
                 </Text>
               </Inline>
+              <Text v-if="row.detached" size="xs" tone="danger">
+                {{ t('wiki.compose.detachedNote') }}
+              </Text>
             </Stack>
           </TableCell>
           <TableCell class="py-2.5 whitespace-nowrap max-sm:hidden">
@@ -96,13 +120,15 @@
           </TableCell>
           <TableCell class="py-2.5 whitespace-nowrap max-sm:hidden">
             <Text size="sm" lang="ja" :tone="row.voices.length ? undefined : 'muted'">
-              {{ row.voices.join('、') || '未记录' }}
+              {{
+                row.voices.join(t('wiki.qualifier.listSeparator')) || t('wiki.compose.unrecorded')
+              }}
             </Text>
           </TableCell>
           <TableCell class="py-2.5">
             <Inline justify="end" align="center" :wrap="false">
               <IconButton
-                :label="row.detached ? '撤回' : '移出'"
+                :label="row.detached ? t('wiki.compose.undoDetach') : t('wiki.compose.detach')"
                 variant="ghost"
                 tone="neutral"
                 size="sm"
@@ -117,4 +143,5 @@
       </TableBody>
     </Table>
   </Panel>
+  <WikiWorkCastRelink :work="null" :exclude="[appearance, ...rows.map(row => row.key)]" />
 </template>

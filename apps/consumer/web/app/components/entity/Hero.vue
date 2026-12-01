@@ -23,7 +23,11 @@
   const image = computed(() => entityImage(props.kind, props.entity))
   const hasImage = computed(() => Boolean(image.value?.src))
   const typeLabel = computed(() => heroTypeLabel(props.kind, props.entity))
-  const gender = computed(() => (props.kind === 'character' ? entityGender(props.entity) : null))
+  const { t } = useLocaleText()
+  const gender = computed(() => {
+    const code = props.kind === 'character' ? entityGender(props.entity) : null
+    return code ? t(`entity.character.genders.${code}`) : null
+  })
   const meta = computed(() => entityHeroMeta(props.kind, props.entity))
   const aliases = computed(() => cleanAliases(props.entity.aliases))
   const coverLayout = computed(() => getCoverMediaLayout(image.value))

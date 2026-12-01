@@ -25,7 +25,7 @@
       const result = await hikariRequest('/api/v3/wiki/edits', {
         method: 'POST',
         body: {
-          operations: [{ op: 'restore_entry', entry: props.entry.id }],
+          operations: [{ op: 'undelete', entry: props.entry.id }],
           base: [{ entry_id: props.entry.id, revision: props.entry.revision }],
           note: values.reason.trim(),
         },

@@ -16049,7 +16049,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["WikiPatrolController_revertBatch"];
+        post: operations["RevertController_revertBatch"];
         delete?: never;
         options?: never;
         head?: never;
@@ -16097,23 +16097,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["WikiEditController_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/wiki/edits/checks": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["WikiEditController_check"];
+        post: operations["WriteController_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -16130,6 +16114,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["WikiEditController_patrol"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/wiki/edits/previews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["WriteController_preview"];
         delete?: never;
         options?: never;
         head?: never;
@@ -16159,9 +16159,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["WikiEditController_previewRevert"];
+        get: operations["RevertController_preview"];
         put?: never;
-        post: operations["WikiEditController_revert"];
+        post: operations["RevertController_revert"];
         delete?: never;
         options?: never;
         head?: never;
@@ -16321,7 +16321,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["WikiEntryController_restore"];
+        post: operations["RevertController_restore"];
         delete?: never;
         options?: never;
         head?: never;
@@ -16369,7 +16369,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["WikiEntryController_rollback"];
+        post: operations["RevertController_rollback"];
         delete?: never;
         options?: never;
         head?: never;
@@ -16529,7 +16529,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["WikiPatrolController_revertEditor"];
+        post: operations["RevertController_revertEditor"];
         delete?: never;
         options?: never;
         head?: never;
@@ -16557,7 +16557,7 @@ export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         AcceptTodoDto: {
-            edit?: components["schemas"]["SubmitEditDto"];
+            edit?: components["schemas"]["SaveEditDto"];
         };
         AddAiModelRouteDto: {
             /** @description 每百万 token 美元 */
@@ -16573,6 +16573,10 @@ export interface components {
         AddAiRoutesDto: {
             items: components["schemas"]["AiRouteItemDto"][];
         };
+        AddCitationsDto: {
+            /** @description Citations put after the current ones */
+            add: components["schemas"]["CitationInputDto"][];
+        };
         AddMangaProjectMemberDto: {
             /** @enum {string} */
             role: "MANAGER" | "TRANSLATOR" | "PROOFREADER" | "TYPESETTER" | "REDRAWER" | "REVIEWER";
@@ -16582,6 +16586,20 @@ export interface components {
             /** @enum {string} */
             role: "MANAGER" | "TRANSLATOR" | "PROOFREADER" | "REVIEWER";
             user_id: number;
+        };
+        AddOperationDto: {
+            citations?: components["schemas"]["CitationInputDto"][];
+            entry: number | components["schemas"]["CreatedRefDto"];
+            /** @enum {string} */
+            op: "add";
+            position?: number;
+            /** @enum {string} */
+            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
+            qualifiers?: components["schemas"]["QualifierInputDto"];
+            /** @enum {string} */
+            spoiler?: "NONE" | "MINOR" | "MAJOR";
+            /** @description The whole value */
+            value: components["schemas"]["ValueInputDto"];
         };
         AddPermissionGroupMemberDto: {
             user_id: number;
@@ -19472,6 +19490,20 @@ export interface components {
         CatalogSyncStatus: "RUNNING" | "SUCCEEDED" | "FAILED";
         /** @enum {string} */
         CatalogSyncTrigger: "CRON" | "MANUAL";
+        ChangeOperationDto: {
+            /** @description One of add, remove or set */
+            citations?: components["schemas"]["AddCitationsDto"] | components["schemas"]["RemoveCitationsDto"] | components["schemas"]["SetCitationsDto"];
+            /** @enum {string} */
+            op: "change";
+            position?: number;
+            /** @description Only the qualifiers given change; a qualifier given as null is cleared */
+            qualifiers?: components["schemas"]["QualifierPatchDto"];
+            /** @enum {string} */
+            spoiler?: "NONE" | "MINOR" | "MAJOR";
+            statement: number;
+            /** @description Only the fields given change: a field left out keeps its value, target and media_id included, and a field given as null is cleared */
+            value?: components["schemas"]["ValueInputDto"];
+        };
         ChangeRequestSourceDto: {
             excluded: boolean;
             outcome: components["schemas"]["DiscoveryOutcome"] | null;
@@ -19514,11 +19546,8 @@ export interface components {
             birthday: string | null;
             blood_type: string | null;
             gender: string | null;
-            /**
-             * @description 显示用的性别：照录的性别归为女、男或其他
-             * @enum {string|null}
-             */
-            gender_label: "女" | "男" | "其他" | null;
+            /** @description 显示用的性别：照录的性别归为女、男或其他，按代码给出 */
+            gender_code: components["schemas"]["GenderCode"] | null;
             height: string | null;
             measurements: string | null;
             /** @description The recorded birthday, height, weight and measurements read into numbers when they are written plainly; null where the text is to be shown as recorded */
@@ -19550,11 +19579,8 @@ export interface components {
             en_intro: string | null;
             en_name: string | null;
             gender: string | null;
-            /**
-             * @description 显示用的性别：照录的性别归为女、男或其他
-             * @enum {string|null}
-             */
-            gender_label: "女" | "男" | "其他" | null;
+            /** @description 显示用的性别：照录的性别归为女、男或其他，按代码给出 */
+            gender_code: components["schemas"]["GenderCode"] | null;
             height: number | null;
             hips: number | null;
             id: number;
@@ -19595,13 +19621,16 @@ export interface components {
             group: string | null;
             image: components["schemas"]["RatedMediaAssetDto"] | null;
             intro: string | null;
+            /** @description Title of the work the shown introduction is taken from, when it is another work */
+            intro_from: string | null;
             /** @description 这部作品名单中的名字；对角色最早出场的作品是剧透时为空 */
             label: string | null;
+            /** @description Profile to show for this work: what the work records, else what the character records, else what its first appearance records */
             profile: components["schemas"]["CharacterAppearanceProfileDto"];
             /** @description 记为这部作品的主人公 */
             protagonist: boolean;
             role: components["schemas"]["CharacterRole"];
-            /** @description Introduction to show: Simplified Chinese, the original, Traditional Chinese, English, then any other */
+            /** @description Introduction to show: Simplified Chinese, the original, Traditional Chinese, English, then any other; when this work and the character record none, the one of the nearest work that does */
             shown_intro: components["schemas"]["ShownTextDto"] | null;
             trans_intro: string | null;
             voices: components["schemas"]["CharacterVoiceDto"][];
@@ -19618,14 +19647,17 @@ export interface components {
             group: string | null;
             image: components["schemas"]["RatedMediaAssetDto"] | null;
             intro: string | null;
+            /** @description Title of the work the shown introduction is taken from, when it is another work */
+            intro_from: string | null;
             /** @description 这部作品名单中的名字；对角色最早出场的作品是剧透时为空 */
             label: string | null;
             light_novel: components["schemas"]["LightNovelSummaryDto"];
+            /** @description Profile to show for this work: what the work records, else what the character records, else what its first appearance records */
             profile: components["schemas"]["CharacterAppearanceProfileDto"];
             /** @description 记为这部作品的主人公 */
             protagonist: boolean;
             role: components["schemas"]["CharacterRole"];
-            /** @description Introduction to show: Simplified Chinese, the original, Traditional Chinese, English, then any other */
+            /** @description Introduction to show: Simplified Chinese, the original, Traditional Chinese, English, then any other; when this work and the character record none, the one of the nearest work that does */
             shown_intro: components["schemas"]["ShownTextDto"] | null;
             trans_intro: string | null;
             voices: components["schemas"]["CharacterVoiceDto"][];
@@ -19642,14 +19674,17 @@ export interface components {
             group: string | null;
             image: components["schemas"]["RatedMediaAssetDto"] | null;
             intro: string | null;
+            /** @description Title of the work the shown introduction is taken from, when it is another work */
+            intro_from: string | null;
             /** @description 这部作品名单中的名字；对角色最早出场的作品是剧透时为空 */
             label: string | null;
             manga: components["schemas"]["MangaSummaryDto"];
+            /** @description Profile to show for this work: what the work records, else what the character records, else what its first appearance records */
             profile: components["schemas"]["CharacterAppearanceProfileDto"];
             /** @description 记为这部作品的主人公 */
             protagonist: boolean;
             role: components["schemas"]["CharacterRole"];
-            /** @description Introduction to show: Simplified Chinese, the original, Traditional Chinese, English, then any other */
+            /** @description Introduction to show: Simplified Chinese, the original, Traditional Chinese, English, then any other; when this work and the character record none, the one of the nearest work that does */
             shown_intro: components["schemas"]["ShownTextDto"] | null;
             trans_intro: string | null;
             voices: components["schemas"]["CharacterVoiceDto"][];
@@ -19754,37 +19789,43 @@ export interface components {
             points: number;
             streak: number;
         };
-        CheckedCitationDto: {
-            position: number;
+        CitationInputDto: {
+            archive_url?: string | null;
+            excerpt?: string | null;
+            location?: string | null;
+            media?: number[];
             /** @enum {string} */
-            role: "SUPPORT" | "CONTRADICT" | "LINK";
+            method: "RECORD" | "EXCERPT" | "SCREENSHOT" | "MEMBER" | "IMPORT" | "DOWNSTREAM";
+            record_key?: string | null;
             /** @enum {string} */
-            verification: "UNCHECKED" | "PASSED" | "EXCERPT_NOT_FOUND" | "SOURCE_NOT_ALLOWED" | "VALUE_MISMATCH" | "UNREACHABLE" | "UNCONFIRMED_MATCH";
-        };
-        CheckedStatementDto: {
-            citations: components["schemas"]["CheckedCitationDto"][];
-            entry_id: number;
-            /** @description Names of the entry the value points at, as the citation check compared them */
-            names: string[];
-            /** @enum {string} */
-            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
-            /**
-             * @description Spoiler level of the value (A.9.5.5)
-             * @enum {string}
-             */
-            spoiler: "NONE" | "MINOR" | "MAJOR";
-            statement_id: number;
-            /** @enum {string} */
-            status: "ACTIVE" | "DEPRECATED";
-            /** @description Series names and volume number of the volume the value points at, as the citation check compared them */
-            volume: components["schemas"]["CheckedVolumeDto"] | null;
-        };
-        CheckedVolumeDto: {
-            number: number;
-            series: string[];
+            role?: "SUPPORT" | "CONTRADICT" | "LINK";
+            /** @enum {string|null} */
+            subject?: "PACKAGE" | "MANUAL" | "CREDITS" | "CONTENT" | null;
+            url?: string | null;
+            version?: (number | components["schemas"]["CreatedRefDto"]) | null;
         };
         /** @enum {string} */
         CitationMethod: "RECORD" | "EXCERPT" | "SCREENSHOT" | "MEMBER" | "IMPORT" | "DOWNSTREAM";
+        CitationStateDto: {
+            accessed_at: string | null;
+            archive_url: string | null;
+            excerpt: string | null;
+            location: string | null;
+            media: number[];
+            /** @enum {string} */
+            method: "RECORD" | "EXCERPT" | "SCREENSHOT" | "MEMBER" | "IMPORT" | "DOWNSTREAM";
+            origin: string | null;
+            record_key: string | null;
+            /** @enum {string} */
+            role: "SUPPORT" | "CONTRADICT" | "LINK";
+            /** @enum {string|null} */
+            subject: "PACKAGE" | "MANUAL" | "CREDITS" | "CONTENT" | null;
+            url: string | null;
+            /** @enum {string} */
+            verification: "UNCHECKED" | "PASSED" | "EXCERPT_NOT_FOUND" | "SOURCE_NOT_ALLOWED" | "VALUE_MISMATCH" | "UNREACHABLE" | "UNCONFIRMED_MATCH";
+            verified_at: string | null;
+            version_id: number | null;
+        };
         CitationSummaryDto: {
             accessed_at: string | null;
             excerpt: string | null;
@@ -19921,7 +19962,7 @@ export interface components {
             date_precision: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
             deprecation_note: string | null;
             /** @enum {string|null} */
-            deprecation_reason: "CONTRADICTED" | "WRONG_ENTRY" | "DUPLICATE" | "RESCHEDULED" | "BAD_SOURCE" | "REVERTED" | null;
+            deprecation_reason: "CONTRADICTED" | "WRONG_ENTRY" | "DUPLICATE" | "RESCHEDULED" | "MALFORMED" | "BAD_SOURCE" | "REVERTED" | null;
             id: number;
             language: string | null;
             media: components["schemas"]["ScoredMediaAssetDto"] | null;
@@ -19958,6 +19999,7 @@ export interface components {
             release: components["schemas"]["ReleaseDto"] | null;
             /** @description Entry the value links to */
             target_id: number | null;
+            /** @description The value as text; a date is given as its ISO date, shown by release */
             text: string;
         };
         ConditionCatalogDto: {
@@ -19980,6 +20022,11 @@ export interface components {
             rule_description: string | null;
             /** Format: date-time */
             updated_at: string;
+        };
+        ConflictDto: {
+            entry_id: number;
+            /** @description Values changed since the revision read; empty when the entry itself changed */
+            statements: number[];
         };
         ContentBulkDto: {
             ids: number[];
@@ -20462,6 +20509,14 @@ export interface components {
             /** @enum {string} */
             token_endpoint_auth_method?: "none" | "client_secret_basic" | "client_secret_post";
         };
+        CreateOperationDto: {
+            /** @enum {string} */
+            op: "create";
+            /** @description Unique within the edit; other operations name the entry by it */
+            ref: string;
+            /** @enum {string} */
+            type: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
+        };
         CreatePermissionGroupDto: {
             description?: string;
             name: string;
@@ -20593,6 +20648,10 @@ export interface components {
             /** @description 团队名称 */
             name: string;
         };
+        CreatedRefDto: {
+            /** @description The ref a create operation of the same edit gave the entry */
+            ref: string;
+        };
         CreditCountDto: {
             code: string;
             count: number;
@@ -20644,6 +20703,12 @@ export interface components {
             due_at: string;
             entry_ids: number[];
             task_id: number;
+        };
+        DeleteOperationDto: {
+            entry: number;
+            evidence?: components["schemas"]["CitationInputDto"][];
+            /** @enum {string} */
+            op: "delete";
         };
         DeletedChangeDto: {
             after: boolean;
@@ -20789,7 +20854,7 @@ export interface components {
         DirectEditDto: {
             resource_id: number;
             /** @enum {string} */
-            resource_type: "MANGA" | "LIGHT_NOVEL" | "PERSON" | "CHARACTER" | "GALGAME" | "PRODUCER" | "LIGHT_NOVEL_VOLUME" | "MANGA_VOLUME" | "MANGA_CHAPTER" | "TAG";
+            resource_type: "PERSON" | "CHARACTER" | "LIGHT_NOVEL" | "MANGA" | "PRODUCER" | "GALGAME" | "LIGHT_NOVEL_VOLUME" | "MANGA_VOLUME" | "MANGA_CHAPTER" | "TAG";
             snapshot: {
                 [key: string]: unknown;
             };
@@ -21197,36 +21262,6 @@ export interface components {
             id: number;
             name: string;
         };
-        EditCheckDto: {
-            conflicts: components["schemas"]["EditConflictDto"][];
-            locked: number[];
-            /** @description A character the edit creates without any appearance pointing to it */
-            orphan: number | null;
-            statements: components["schemas"]["CheckedStatementDto"][];
-            /** @description Summary the edit will be saved with */
-            summary: string;
-            violations: components["schemas"]["EditViolationDto"][];
-        };
-        EditCitationDto: {
-            archive_url?: string | null;
-            excerpt?: string | null;
-            location?: string | null;
-            media?: number[];
-            /** @enum {string} */
-            method: "RECORD" | "EXCERPT" | "SCREENSHOT" | "MEMBER" | "IMPORT" | "DOWNSTREAM";
-            record_key?: string | null;
-            /** @enum {string} */
-            role?: "SUPPORT" | "CONTRADICT" | "LINK";
-            /** @enum {string|null} */
-            subject?: "PACKAGE" | "MANUAL" | "CREDITS" | "CONTENT" | null;
-            url?: string | null;
-            version?: number | null;
-            version_ref?: string;
-        };
-        EditConflictDto: {
-            entry_id: number;
-            statements: number[];
-        };
         EditDetailDto: {
             /** Format: date-time */
             applied_at: string | null;
@@ -21271,37 +21306,6 @@ export interface components {
             title?: string | null;
             volume_id?: number | null;
         };
-        EditOperationDto: {
-            citations?: components["schemas"]["EditCitationDto"][];
-            entry?: number;
-            entry_ref?: string;
-            from?: number;
-            into?: number;
-            media?: number;
-            note?: string;
-            /** @enum {string} */
-            op: "create_entry" | "add" | "modify" | "cite" | "deprecate" | "restore" | "rate" | "move" | "transfer" | "merge" | "split" | "delete_entry" | "restore_entry" | "detach";
-            position?: number;
-            /** @enum {string} */
-            property?: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
-            /** @description For modify, only the qualifiers given change: a qualifier left out keeps its current value, a qualifier given as null is cleared, and versions given as an empty list clears the versions. */
-            qualifiers?: components["schemas"]["EditQualifiersDto"];
-            /** @enum {string} */
-            reason?: "CONTRADICTED" | "WRONG_ENTRY" | "DUPLICATE" | "RESCHEDULED";
-            ref?: string;
-            sexual?: number;
-            /** @enum {string} */
-            spoiler?: "NONE" | "MINOR" | "MAJOR";
-            statement?: number;
-            statements?: number[];
-            target?: number;
-            target_ref?: string;
-            /** @enum {string} */
-            type?: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
-            /** @description For add, the whole value. For modify, only the fields given change: a field left out keeps its current value, including target, and a field given as null is cleared. */
-            value?: components["schemas"]["EditValueDto"];
-            violence?: number;
-        };
         EditPartDto: {
             id: number;
             label: string;
@@ -21317,20 +21321,35 @@ export interface components {
             /** @enum {string} */
             type: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
         };
-        EditQualifiersDto: {
-            language?: string | null;
-            part?: string | null;
-            period_from?: string | null;
-            /** @enum {string|null} */
-            period_from_precision?: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
-            period_to?: string | null;
-            /** @enum {string|null} */
-            period_to_precision?: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
-            version_refs?: string[];
-            versions?: number[];
+        EditPreviewDto: {
+            conflicts: components["schemas"]["ConflictDto"][];
+            /** @description Every entry the edit changes */
+            entries: components["schemas"]["EntryDiffDto"][];
+            /** @description Locked entries the editor cannot change */
+            locked: number[];
+            merge_conflicts: components["schemas"]["MergeConflictDto"][];
+            merged: components["schemas"]["MergedEntryDto"][];
+            /** @description The entries the values before and after point at */
+            refs: components["schemas"]["EntryRefDto"][];
+            /** @description Summary the edit will be saved with */
+            summary: string;
+            verified: components["schemas"]["VerifiedValueDto"][];
+            /** @description Every reason the edit would be refused */
+            violations: components["schemas"]["ViolationDto"][];
+            /** @description Values the edit withdraws by itself */
+            withdrawn: components["schemas"]["WithdrawnValueDto"][];
         };
         EditResultDto: {
+            /** @description The id of the value each add operation wrote, by the position of the operation */
+            added: {
+                [key: string]: number;
+            };
+            /** @description The id of the entry each create operation made, by its ref */
+            created: {
+                [key: string]: number;
+            };
             edit_id: number;
+            /** @description Every entry the edit changed */
             entries: number[];
         };
         EditSummaryDto: {
@@ -21353,43 +21372,6 @@ export interface components {
             /** Format: date-time */
             reverted_at: string | null;
             summary: string;
-        };
-        EditValueDto: {
-            amount?: string | null;
-            archive_url?: string | null;
-            code?: string | null;
-            currency?: string | null;
-            date?: string | null;
-            /** @enum {string|null} */
-            date_precision?: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
-            media_id?: number | null;
-            number?: number | null;
-            original?: string | null;
-            reading?: string | null;
-            role?: string | null;
-            /** @description Song title */
-            song?: string | null;
-            /** @description THEME or INSERT */
-            song_kind?: string | null;
-            target?: number | null;
-            target_ref?: string;
-            tax_included?: boolean | null;
-            text?: string | null;
-            /** @enum {string} */
-            value_kind?: "VALUE" | "UNKNOWN";
-        };
-        EditViolationDto: {
-            entry_id: number;
-            /** @description For repeated: the value already there that the written one says again; for inherited: the value of the character, other_entry_id, that the value written on the appearance says again */
-            existing_statement_id?: number;
-            /** @description For incomplete: the field the value lacks */
-            missing?: string;
-            other_entry_id?: number;
-            /** @enum {string} */
-            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
-            /** @enum {string} */
-            reason: "required" | "single" | "period_overlap" | "duplicate" | "repeated" | "incomplete" | "relation_pair" | "version_scope" | "set_series" | "inherited" | "volumeless";
-            statement_id?: number;
         };
         EditableEntryDto: {
             deleted: boolean;
@@ -21569,11 +21551,27 @@ export interface components {
             /** @enum {string} */
             type: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
         };
+        EntryDiffDto: {
+            deleted_after: boolean;
+            deleted_before: boolean;
+            /** @description Negative for an entry the edit creates */
+            entry_id: number;
+            label_after: string;
+            label_before: string | null;
+            redirect_after: number | null;
+            redirect_before: number | null;
+            /** @description Ref of an entry the edit creates */
+            ref: string | null;
+            /** @description Only the values that change */
+            statements: components["schemas"]["StatementDiffDto"][];
+            /** @enum {string} */
+            type: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
+        };
         EntryDraftDto: {
             clause: string;
             medium: string | null;
             /** @description Operations that create the entry; empty until the medium of a new series is set */
-            operations: components["schemas"]["EditOperationDto"][];
+            operations: (components["schemas"]["CreateOperationDto"] | components["schemas"]["AddOperationDto"] | components["schemas"]["ChangeOperationDto"] | components["schemas"]["WithdrawOperationDto"] | components["schemas"]["ReinstateOperationDto"] | components["schemas"]["RelocateOperationDto"] | components["schemas"]["DeleteOperationDto"] | components["schemas"]["UndeleteOperationDto"] | components["schemas"]["MergeOperationDto"] | components["schemas"]["SplitOperationDto"] | components["schemas"]["RateOperationDto"])[];
             /** @enum {string} */
             placement: "new_series" | "series" | "volume" | "new_game" | "version" | "addon" | "page";
             target: components["schemas"]["EntryRefDto"] | null;
@@ -21597,14 +21595,6 @@ export interface components {
             similar: components["schemas"]["EntryRefDto"][];
             source: components["schemas"]["SourceDto"] | null;
         };
-        EntryMergeConflictDto: {
-            /** @description Deprecations that keep the values of the entry kept: a clashing value is deprecated as contradicted by the sources of the values it clashes with, or as a duplicate when those values have no source */
-            kept: components["schemas"]["EditOperationDto"][];
-            /** @description Deprecations that keep the values of the entry merged, built the same way as kept */
-            merged: components["schemas"]["EditOperationDto"][];
-            /** @enum {string} */
-            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
-        };
         EntryMergeMovedDto: {
             count: number;
             /** @description Legacy table whose rows move to the entry kept */
@@ -21613,11 +21603,9 @@ export interface components {
         EntryMergePreviewDto: {
             /** @description Comments moved to the entry kept */
             comments: number;
-            /** @description Properties where both entries hold different sourced values, or include different entries */
-            conflicts: components["schemas"]["EntryMergeConflictDto"][];
+            /** @description Preview of the merge as an edit: the values it withdraws as duplicates, the values that clash and need one side withdrawn first, and the reasons it would be refused */
+            edit: components["schemas"]["EditPreviewDto"];
             moved: components["schemas"]["EntryMergeMovedDto"][];
-            /** @description Operations of the merge: the repeated values deprecated, then the merge */
-            operations: components["schemas"]["EditOperationDto"][];
         };
         EntryNoteDto: {
             /** Format: date-time */
@@ -22091,6 +22079,7 @@ export interface components {
             release: components["schemas"]["ReleaseDto"] | null;
             /** @description Entry the value links to */
             target_id: number | null;
+            /** @description The value as text; a date is given as its ISO date, shown by release */
             text: string;
         };
         FavoriteCollectionDto: {
@@ -23345,9 +23334,12 @@ export interface components {
             planned: boolean;
             /** @enum {string|null} */
             precision: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
-            /** @description Null while the date is not announced */
-            text: string | null;
         };
+        /**
+         * @description 显示用的性别：照录的性别归为女、男或其他，按代码给出
+         * @enum {string}
+         */
+        GenderCode: "FEMALE" | "MALE" | "OTHER";
         GrantDecorationDto: {
             user_id: number;
         };
@@ -23487,7 +23479,11 @@ export interface components {
             id: number;
         };
         KeptValueDto: {
-            entry_id: number;
+            entry_id: number | null;
+            /** @description The image whose rating is kept */
+            media_id: number | null;
+            /** @description Why it is left as it is; its text is the validation message wikiWrite.<reason> */
+            reason: string;
             /** @description The value changed since; empty when the entry itself changed since */
             statement_id: number | null;
         };
@@ -26429,6 +26425,15 @@ export interface components {
             /** @enum {string} */
             source: "bot" | "legacy";
         };
+        MergeConflictDto: {
+            from: number;
+            into: number;
+            operation: number;
+            /** @enum {string} */
+            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
+            /** @description The two values, both with a source that checked out; one must be withdrawn */
+            statements: number[];
+        };
         MergeCountsDto: {
             sections: components["schemas"]["SectionCountDto"][];
             total: number;
@@ -26493,6 +26498,16 @@ export interface components {
              */
             key: "covers" | "images" | "volumes" | "chapters" | "characters" | "staff" | "producers" | "works" | "voices" | "tagged" | "rates" | "favorites" | "progress" | "sources" | "projects";
         };
+        MergeOperationDto: {
+            /** @description The entry merged away */
+            from: number;
+            /** @description The entry kept */
+            into: number;
+            /** @description Values to keep where the two entries clash with a passed source on both sides; the side not kept is withdrawn as contradicted by the sources of the side kept */
+            keep?: number[];
+            /** @enum {string} */
+            op: "merge";
+        };
         MergePairDto: {
             /** @description The entry that stays */
             keep: number;
@@ -26511,6 +26526,17 @@ export interface components {
             loser_id: number;
             /** @description The record that undoes this merge, when this kind of merge can be undone. */
             undo_id: number | null;
+        };
+        MergedEntryDto: {
+            /**
+             * @description A merge asked for, the merge of a parent that goes first, two children that became one, or a character left without appearances
+             * @enum {string}
+             */
+            cause: "operation" | "parent" | "collapse" | "orphan";
+            from: number;
+            into: number;
+            /** @description Position of the operation it follows from */
+            operation: number;
         };
         MessageHistoryDto: {
             /** @description 渲染本页 emoji 所需的集合 */
@@ -29000,6 +29026,29 @@ export interface components {
             /** @default 1 */
             quantity: number;
         };
+        QualifierInputDto: {
+            language?: string | null;
+            part?: string | null;
+            period_from?: string | null;
+            /** @enum {string|null} */
+            period_from_precision?: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
+            period_to?: string | null;
+            /** @enum {string|null} */
+            period_to_precision?: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
+            versions?: (number | components["schemas"]["CreatedRefDto"])[];
+        };
+        QualifierPatchDto: {
+            language?: string | null;
+            part?: string | null;
+            period_from?: string | null;
+            /** @enum {string|null} */
+            period_from_precision?: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
+            period_to?: string | null;
+            /** @enum {string|null} */
+            period_to_precision?: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
+            /** @description Null or an empty list clears the versions */
+            versions?: (number | components["schemas"]["CreatedRefDto"])[] | null;
+        };
         QueueCountDto: {
             count: number;
         };
@@ -29097,6 +29146,18 @@ export interface components {
         RateLongReviewRefDto: {
             id: number;
             title: string;
+        };
+        RateOperationDto: {
+            media: number;
+            /** @enum {string} */
+            op: "rate";
+            /**
+             * @description Null with violence null as well clears the rating
+             * @enum {number|null}
+             */
+            sexual: 0 | 1 | 2 | null;
+            /** @enum {number|null} */
+            violence: 0 | 1 | 2 | null;
         };
         RateStatusBucketsDto: {
             all: number;
@@ -29434,6 +29495,11 @@ export interface components {
             engine?: "pg_trgm" | "manticore" | "opensearch";
             fresh?: boolean;
         };
+        ReinstateOperationDto: {
+            /** @enum {string} */
+            op: "reinstate";
+            statement: number;
+        };
         RejectLeadDto: {
             reason: string;
         };
@@ -29456,7 +29522,6 @@ export interface components {
             date: string;
             /** @enum {string} */
             precision: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY";
-            text: string;
         };
         ReleaseNoteDto: {
             /** Format: date-time */
@@ -29485,6 +29550,16 @@ export interface components {
         ReleaseNoteSectionInputDto: {
             items: components["schemas"]["ReleaseNoteItemInputDto"][];
             type: string;
+        };
+        RelocateOperationDto: {
+            entry: number | components["schemas"]["CreatedRefDto"];
+            /** @enum {string} */
+            op: "relocate";
+            statement: number;
+        };
+        RemoveCitationsDto: {
+            /** @description Positions, from 0, of the current citations of the value to take off */
+            remove: number[];
         };
         ReorderMangaPagesDto: {
             /** @description 按新顺序排列的全部页面 ID */
@@ -29614,6 +29689,7 @@ export interface components {
         RevertFailureDto: {
             code: string;
             edit_id: number;
+            violations: components["schemas"]["ViolationDto"][];
         };
         RevertNoteDto: {
             note?: string;
@@ -29624,15 +29700,24 @@ export interface components {
             reverted: components["schemas"]["RevertResultDto"][];
         };
         RevertPreviewDto: {
-            /** @description Nothing of the edit is left to undo */
-            empty: boolean;
-            /** @description Values that changed after the edit and will be left as they are */
+            /** @description What changed after the edit and will be left as it is */
             kept: components["schemas"]["KeptValueDto"][];
+            /** @description The edit the revert makes; empty when nothing of the edit is left to undo */
+            preview: components["schemas"]["EditPreviewDto"] | null;
         };
         RevertResultDto: {
+            /** @description The id of the value each add operation wrote, by the position of the operation */
+            added: {
+                [key: string]: number;
+            };
+            /** @description The id of the entry each create operation made, by its ref */
+            created: {
+                [key: string]: number;
+            };
             edit_id: number;
+            /** @description Every entry the edit changed */
             entries: number[];
-            /** @description Values that changed after the edit, left as they are */
+            /** @description What changed after the edit, left as it is */
             kept: components["schemas"]["KeptValueDto"][];
         };
         ReviewGroupApplicationDto: {
@@ -30073,6 +30158,16 @@ export interface components {
             /** @description Rybbit site_id（公开值） */
             site_id: string;
         };
+        SaveEditDto: {
+            /** @description The revision read of every existing entry an operation names directly: the entry of an add, delete or undelete, the entry holding the value of a change, withdraw, reinstate or relocate, both ends of a merge and the source of a split */
+            base: components["schemas"]["BaseRevisionDto"][];
+            basis?: components["schemas"]["EditBasisInputDto"];
+            note?: string;
+            /** @description Operations in order. One value takes at most one change; a reinstate may be followed by a withdraw, and a reinstate goes first whatever its place among a change or relocate of the same value. */
+            operations: (components["schemas"]["CreateOperationDto"] | components["schemas"]["AddOperationDto"] | components["schemas"]["ChangeOperationDto"] | components["schemas"]["WithdrawOperationDto"] | components["schemas"]["ReinstateOperationDto"] | components["schemas"]["RelocateOperationDto"] | components["schemas"]["DeleteOperationDto"] | components["schemas"]["UndeleteOperationDto"] | components["schemas"]["MergeOperationDto"] | components["schemas"]["SplitOperationDto"] | components["schemas"]["RateOperationDto"])[];
+            /** @description Watch the entries the edit changes; defaults to true */
+            watch?: boolean;
+        };
         SaveMangaRegionsDto: {
             deletes: components["schemas"]["MangaRegionDeleteDto"][];
             upserts: components["schemas"]["MangaRegionUpsertDto"][];
@@ -30196,6 +30291,10 @@ export interface components {
         };
         SendRunMessageDto: {
             text: string;
+        };
+        SetCitationsDto: {
+            /** @description The whole list of citations of the value; a citation the value already has, the same in every field, keeps its check result */
+            set: components["schemas"]["CitationInputDto"][];
         };
         SetMangaListingDto: {
             listing: components["schemas"]["MangaListing"];
@@ -30352,6 +30451,14 @@ export interface components {
         SourceLinkDecisionDto: {
             notes?: string;
         };
+        SplitOperationDto: {
+            from: number;
+            /** @enum {string} */
+            op: "split";
+            /** @description Ref of the new entry, unique within the edit */
+            ref: string;
+            statements: number[];
+        };
         SplitSourceLinkDto: {
             group: string;
             manga_id: number;
@@ -30382,6 +30489,10 @@ export interface components {
             verified_at: string | null;
             version: components["schemas"]["EntryRefDto"] | null;
         };
+        StatementDiffDto: {
+            after: components["schemas"]["StatementStateDto"] | null;
+            before: components["schemas"]["StatementStateDto"] | null;
+        };
         StatementDto: {
             amount: string | null;
             archive_url: string | null;
@@ -30393,7 +30504,7 @@ export interface components {
             date_precision: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
             deprecation_note: string | null;
             /** @enum {string|null} */
-            deprecation_reason: "CONTRADICTED" | "WRONG_ENTRY" | "DUPLICATE" | "RESCHEDULED" | "BAD_SOURCE" | "REVERTED" | null;
+            deprecation_reason: "CONTRADICTED" | "WRONG_ENTRY" | "DUPLICATE" | "RESCHEDULED" | "MALFORMED" | "BAD_SOURCE" | "REVERTED" | null;
             editor: components["schemas"]["UserRefDto"];
             id: number;
             language: string | null;
@@ -30427,6 +30538,51 @@ export interface components {
         };
         /** @enum {string} */
         StatementSpoiler: "NONE" | "MINOR" | "MAJOR";
+        StatementStateDto: {
+            amount: string | null;
+            archive_url: string | null;
+            citations: components["schemas"]["CitationStateDto"][];
+            code: string | null;
+            currency: string | null;
+            date: string | null;
+            /** @enum {string|null} */
+            date_precision: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
+            deprecation_note: string | null;
+            /** @enum {string|null} */
+            deprecation_reason: "CONTRADICTED" | "WRONG_ENTRY" | "DUPLICATE" | "RESCHEDULED" | "MALFORMED" | "BAD_SOURCE" | "REVERTED" | null;
+            /** @description Negative for an entry the edit creates */
+            entry_id: number;
+            /** @description Negative for a value the edit writes */
+            id: number;
+            language: string | null;
+            media_id: number | null;
+            number: number | null;
+            original: string | null;
+            part: string | null;
+            period_from: string | null;
+            /** @enum {string|null} */
+            period_from_precision: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
+            period_to: string | null;
+            /** @enum {string|null} */
+            period_to_precision: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
+            position: number;
+            /** @enum {string} */
+            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
+            reading: string | null;
+            role: string | null;
+            song: string | null;
+            song_kind: string | null;
+            /** @enum {string} */
+            spoiler: "NONE" | "MINOR" | "MAJOR";
+            /** @enum {string} */
+            status: "ACTIVE" | "DEPRECATED";
+            target_id: number | null;
+            tax_included: boolean | null;
+            text: string | null;
+            /** @enum {string} */
+            value_kind: "VALUE" | "UNKNOWN";
+            versions: number[];
+        };
         SteamPriceDto: {
             app_id: number;
             /** @description 中国区价格的币种 */
@@ -30462,13 +30618,6 @@ export interface components {
             code: string;
             /** @description Store page of the product */
             url: string | null;
-        };
-        SubmitEditDto: {
-            base: components["schemas"]["BaseRevisionDto"][];
-            basis?: components["schemas"]["EditBasisInputDto"];
-            note?: string;
-            /** @description Operations on one statement may not conflict: it takes at most one modify, deprecate, move, transfer or reset, a deprecate comes with no other change, and only a restore followed by one change, or a modify together with a move or transfer, may share a statement. A conflict is refused with the reason conflicting_operations and a field error on each of the two operations. */
-            operations: components["schemas"]["EditOperationDto"][];
         };
         SubmitLotteryAccountDto: {
             account: string;
@@ -31458,6 +31607,11 @@ export interface components {
             needs_human: number;
             pending: number;
             recent_audit: components["schemas"]["AdminAuditEventDto"][];
+        };
+        UndeleteOperationDto: {
+            entry: number;
+            /** @enum {string} */
+            op: "undelete";
         };
         UnreadSummaryDto: {
             interaction: number;
@@ -32644,10 +32798,75 @@ export interface components {
             system_message_count: number;
             total_count: number;
         };
+        ValueInputDto: {
+            amount?: string | null;
+            archive_url?: string | null;
+            code?: string | null;
+            currency?: string | null;
+            date?: string | null;
+            /** @enum {string|null} */
+            date_precision?: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY" | null;
+            media_id?: number | null;
+            number?: number | null;
+            original?: string | null;
+            reading?: string | null;
+            role?: string | null;
+            song?: string | null;
+            song_kind?: string | null;
+            target?: (number | components["schemas"]["CreatedRefDto"]) | null;
+            tax_included?: boolean | null;
+            text?: string | null;
+            /** @enum {string} */
+            value_kind?: "VALUE" | "UNKNOWN";
+        };
+        VerifiedCitationDto: {
+            /** @description Position of the citation on the value */
+            position: number;
+            /** @enum {string} */
+            role: "SUPPORT" | "CONTRADICT" | "LINK";
+            /** @enum {string} */
+            verification: "UNCHECKED" | "PASSED" | "EXCERPT_NOT_FOUND" | "SOURCE_NOT_ALLOWED" | "VALUE_MISMATCH" | "UNREACHABLE" | "UNCONFIRMED_MATCH";
+        };
+        VerifiedValueDto: {
+            citations: components["schemas"]["VerifiedCitationDto"][];
+            entry_id: number;
+            /** @description Names of the entry the value points at, as the check compared them */
+            names: string[];
+            /** @enum {string} */
+            property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
+            statement_id: number;
+            /** @description Series names and number of the volume the value points at, as the check compared them */
+            volume: components["schemas"]["VerifiedVolumeDto"] | null;
+        };
+        VerifiedVolumeDto: {
+            number: number;
+            series: string[];
+        };
         VersionRefDto: {
             id: number;
             platforms: string[];
             title: string;
+        };
+        ViolationDto: {
+            edit_id?: number;
+            entry_id?: number;
+            /** @description The value already there that the written one clashes with */
+            existing_statement_id?: number;
+            /** @description operations.<position>.<field>, or operations.<position>.citations.<position>.<field> */
+            field?: string;
+            media_id?: number;
+            /** @description Position of the operation */
+            operation?: number;
+            /** @description The entry at the other end */
+            other_entry_id?: number;
+            /** @description Position of the other operation of a conflicting pair */
+            other_operation?: number;
+            /** @enum {string} */
+            property?: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
+            /** @description Reason code; its text is the validation message wikiWrite.<reason> */
+            reason: string;
+            /** @description The value the edit writes */
+            statement_id?: number;
         };
         VoiceDto: {
             /** @description Chinese name of the person */
@@ -32754,6 +32973,16 @@ export interface components {
         WikiTaskStop: "MANUAL" | "TRIAL" | "AUTO" | "SUGGESTED";
         /** @enum {string} */
         WikiTodoKind: "SUGGESTED_EDIT" | "NEW_BOOK_PLACEMENT" | "NEW_GAME_PLACEMENT" | "POSSIBLE_DUPLICATE" | "CONSTRAINT_VIOLATION" | "SOURCE_MISMATCH" | "CLUE" | "DOWNSTREAM_DIFF" | "APPEARANCE_LABEL_CONFLICT" | "CHARACTER_GROUP_CANDIDATE" | "CREDIT_LINK_CANDIDATE" | "IDENTIFIER_CONFLICT" | "IMPORTED_NEEDS_SOURCE";
+        WithdrawOperationDto: {
+            /** @description Sources that refute the value, for a value contradicted or on the wrong entry */
+            evidence?: components["schemas"]["CitationInputDto"][];
+            note?: string;
+            /** @enum {string} */
+            op: "withdraw";
+            /** @enum {string} */
+            reason: "CONTRADICTED" | "WRONG_ENTRY" | "DUPLICATE" | "RESCHEDULED" | "MALFORMED" | "REVERTED";
+            statement: number;
+        };
         WithdrawalDto: {
             /** @description The later edit that withdrew the value */
             edit_id: number;
@@ -32761,7 +32990,7 @@ export interface components {
             editor: components["schemas"]["UserRefDto"];
             note: string | null;
             /** @enum {string|null} */
-            reason: "CONTRADICTED" | "WRONG_ENTRY" | "DUPLICATE" | "RESCHEDULED" | "BAD_SOURCE" | "REVERTED" | null;
+            reason: "CONTRADICTED" | "WRONG_ENTRY" | "DUPLICATE" | "RESCHEDULED" | "MALFORMED" | "BAD_SOURCE" | "REVERTED" | null;
             /** @description Sources that contradict the value */
             sources: components["schemas"]["WithdrawalSourceDto"][];
             /** @description The value the edit added or changed */
@@ -32776,6 +33005,16 @@ export interface components {
             excerpt: string | null;
             /** @description The page that contradicts the value */
             url: string | null;
+        };
+        WithdrawnValueDto: {
+            entry_id: number;
+            /** @description The value kept in its place */
+            kept: number | null;
+            /** @description Position of the operation it follows from */
+            operation: number;
+            /** @enum {string} */
+            reason: "CONTRADICTED" | "WRONG_ENTRY" | "DUPLICATE" | "RESCHEDULED" | "MALFORMED" | "BAD_SOURCE" | "REVERTED";
+            statement_id: number;
         };
         WorkCardDto: {
             aliases: string[];
@@ -34805,7 +35044,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                key: "VNDB" | "BANGUMI" | "MOEPEDIA" | "OFFICIAL_PAGE" | "BRAND_LIST" | "STEAM" | "DLSITE" | "JPRO" | "PUBLISHER" | "OPENBD" | "NDL" | "EROGAMESCAPE" | "SEIYA";
+                key: "STEAM" | "DLSITE" | "PUBLISHER" | "VNDB" | "BANGUMI" | "MOEPEDIA" | "OFFICIAL_PAGE" | "BRAND_LIST" | "JPRO" | "OPENBD" | "NDL" | "EROGAMESCAPE" | "SEIYA";
             };
             cookie?: never;
         };
@@ -34830,7 +35069,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                key: "VNDB" | "BANGUMI" | "MOEPEDIA" | "OFFICIAL_PAGE" | "BRAND_LIST" | "STEAM" | "DLSITE" | "JPRO" | "PUBLISHER" | "OPENBD" | "NDL" | "EROGAMESCAPE" | "SEIYA";
+                key: "STEAM" | "DLSITE" | "PUBLISHER" | "VNDB" | "BANGUMI" | "MOEPEDIA" | "OFFICIAL_PAGE" | "BRAND_LIST" | "JPRO" | "OPENBD" | "NDL" | "EROGAMESCAPE" | "SEIYA";
             };
             cookie?: never;
         };
@@ -48000,7 +48239,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["SubmitEditDto"];
+                "application/json": components["schemas"]["SaveEditDto"];
             };
         };
         responses: {
@@ -61175,7 +61414,7 @@ export interface operations {
             };
         };
     };
-    WikiPatrolController_revertBatch: {
+    RevertController_revertBatch: {
         parameters: {
             query?: never;
             header?: never;
@@ -61259,7 +61498,7 @@ export interface operations {
             };
         };
     };
-    WikiEditController_create: {
+    WriteController_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -61268,7 +61507,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["SubmitEditDto"];
+                "application/json": components["schemas"]["SaveEditDto"];
             };
         };
         responses: {
@@ -61278,29 +61517,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EditResultDto"];
-                };
-            };
-        };
-    };
-    WikiEditController_check: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SubmitEditDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EditCheckDto"];
                 };
             };
         };
@@ -61323,6 +61539,29 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    WriteController_preview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveEditDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EditPreviewDto"];
+                };
             };
         };
     };
@@ -61352,7 +61591,7 @@ export interface operations {
             };
         };
     };
-    WikiEditController_previewRevert: {
+    RevertController_preview: {
         parameters: {
             query?: {
                 /** @description Undo only the part of the edit on this entry */
@@ -61376,7 +61615,7 @@ export interface operations {
             };
         };
     };
-    WikiEditController_revert: {
+    RevertController_revert: {
         parameters: {
             query?: never;
             header?: never;
@@ -61628,7 +61867,7 @@ export interface operations {
             };
         };
     };
-    WikiEntryController_restore: {
+    RevertController_restore: {
         parameters: {
             query?: never;
             header?: never;
@@ -61702,7 +61941,7 @@ export interface operations {
             };
         };
     };
-    WikiEntryController_rollback: {
+    RevertController_rollback: {
         parameters: {
             query?: never;
             header?: never;
@@ -61974,7 +62213,7 @@ export interface operations {
             };
         };
     };
-    WikiPatrolController_revertEditor: {
+    RevertController_revertEditor: {
         parameters: {
             query?: never;
             header?: never;

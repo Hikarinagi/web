@@ -2,7 +2,12 @@ import { dateText } from '~/features/entry/date'
 import { SONG_KIND_LABELS } from '~/features/entry/labels'
 import { CURRENCY_SYMBOL, langLabel } from '~/features/galgame/labels'
 import { translate } from '~/utils/i18n'
-import { codeLabel, type ComparedStatement } from './values'
+import { codeLabel, DEPRECATION_REASONS, type ComparedStatement } from './values'
+
+export function reasonLabel(reason: string): string {
+  const known = DEPRECATION_REASONS.find(item => item === reason)
+  return known ? translate(`wiki.reason.${known}`) : reason
+}
 
 export function qualifierText(
   statement: Pick<

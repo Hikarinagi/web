@@ -2,6 +2,7 @@
   import { Drawer, Inline, Stack, Tag, Text } from '@hina-ui/vue'
   import { NuxtLink } from '#components'
   import type { GalgamePageData } from '~~/server/api/pages/galgames/[id].get'
+  import { dateText } from '~/features/entry/date'
   import { titleText } from '~/features/entry/labels'
   import { COVER_KIND_LABELS, langLabel } from '~/features/galgame/labels'
   import { platformLabel } from '~/features/galgame/platforms'
@@ -31,7 +32,7 @@
         id,
         title: titleText(release?.title),
         details: [
-          release?.release?.text,
+          dateText(release?.release?.date, release?.release?.precision),
           release?.platforms.map(platformLabel).join('、'),
           release?.languages.map(langLabel).join('、'),
         ]

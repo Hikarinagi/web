@@ -7,7 +7,7 @@ export function useEntryNames(target: () => number | null, enabled: () => boolea
   watch(
     [target, enabled],
     async ([id, on]) => {
-      if (!id || !on || editor?.entries.value.has(id) || fetched.value?.id === id) return
+      if (!id || id < 0 || !on || editor?.entries.value.has(id) || fetched.value?.id === id) return
       const entry = await hikariRequest('/api/v3/wiki/entries/{id}', {
         path: { id },
         toast: false,
@@ -26,7 +26,7 @@ export function useEntryNames(target: () => number | null, enabled: () => boolea
   return computed(() => {
     const id = target()
     if (!id) return null
-    if (editor?.entries.value.has(id))
+    if (editor && (id < 0 || editor.entries.value.has(id)))
       return editor
         .property(id, 'NAME')
         .values.filter(item => item.state !== 'removed' && item.state !== 'moved_out')
