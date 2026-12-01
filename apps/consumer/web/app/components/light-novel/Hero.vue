@@ -19,6 +19,7 @@
     rating?: EntryRating
   }>()
 
+  const { t } = useLocaleText()
   const title = computed(() => getLightNovelTitle(props.lightNovel))
   const parts = computed(() => {
     const match = /^(.+?)\s*([～~].+[～~])$/.exec(title.value)
@@ -37,10 +38,13 @@
   const latest = computed(() => shown.value.at(-1)?.display_cover ?? cover.value)
   const first = computed(() => shown.value.find(volume => volume.publication_date))
   const last = computed(() => shown.value.findLast(volume => volume.publication_date))
-  const finished = computed(() => props.lightNovel.novel_status === 'FINISHED')
-  const statusLabel = computed(() =>
-    props.lightNovel.novel_status ? getNovelStatusLabel(props.lightNovel.novel_status) : '',
-  )
+  const finished = computed(() => props.lightNovel.publication_status === 'COMPLETED')
+  const statusLabel = computed(() => {
+    const code = props.lightNovel.publication_status
+    return code === 'ONGOING' || code === 'COMPLETED' || code === 'HIATUS'
+      ? t(`book.status.${code}`)
+      : null
+  })
   const credits = computed(() =>
     props.people
       .filter(item => ['author', 'illustrator'].includes(item.relation))

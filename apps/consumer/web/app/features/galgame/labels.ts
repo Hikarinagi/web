@@ -104,7 +104,3 @@ export function relationLabel(code: string | null | undefined): string {
 export function producerRoleLabel(code: string | null | undefined): string {
   return (code && PRODUCER_ROLE_LABELS[code]) || code || ''
 }
-
-export function staffRoleLabel(code: string | null | undefined): string {
-  return (code && STAFF_ROLE_LABELS[code as keyof typeof STAFF_ROLE_LABELS]) || code || ''
-}

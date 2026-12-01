@@ -49,10 +49,6 @@ export const NOVEL_RELATION_LABELS: Record<string, string> = {
   ANTHOLOGY_SOURCE: '原作',
 }
 
-export function getNovelStatusLabel(value: string) {
-  return NOVEL_STATUS_LABELS[value] ?? value
-}
-
 export function characterRoleLabel(value: string | null | undefined) {
   return (
     (value && CHARACTER_ROLE_LABELS[value as keyof typeof CHARACTER_ROLE_LABELS]) || value || ''

@@ -1,5 +1,29 @@
 import { describe, expect, it } from 'vitest'
-import { mapVoiceItems } from '../../../app/features/entity/relations'
+import { mapVoiceItems, mapWorkItems } from '../../../app/features/entity/relations'
+
+describe('mapWorkItems', () => {
+  const series = {
+    id: 7,
+    name: '作品',
+    name_cn: null,
+    covers: [],
+    publication_date: null,
+  }
+
+  it('names a book credit by its role code, whatever the old role vocabulary held', () => {
+    const [novel] = mapWorkItems(
+      [{ codes: ['AUTHOR', 'EDITOR'], relation: 'other', note: null, light_novel: series }],
+      'person-light-novel',
+    )
+    const [manga] = mapWorkItems(
+      [{ codes: ['ART_BY', 'CHARACTER_DESIGN'], roles: ['ART'], manga: series }],
+      'person-manga',
+    )
+
+    expect(novel?.rolePill).toBe('作者 / 编者')
+    expect(manga?.rolePill).toBe('作画 / 人物设定')
+  })
+})
 
 describe('mapVoiceItems', () => {
   it('summarizes all works on one unique character card', () => {

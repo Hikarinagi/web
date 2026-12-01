@@ -94,7 +94,7 @@
           :chapters="data.chapters"
           :sets="data.sets"
           :progress="data.progress"
-          :finished="data.manga.serial_status === 'FINISHED'"
+          :finished="data.manga.publication_status === 'COMPLETED'"
           :latest-chapter-at="data.manga.latest_chapter_at"
           @refresh="$emit('refresh')"
         />

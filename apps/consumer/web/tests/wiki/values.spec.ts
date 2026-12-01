@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { volumePrice } from '~/features/light-novel-volume/price'
-import { valueText } from '~/features/wiki/value-text'
-import { codeLabel, qualifierText, relationPhrase } from '~/features/wiki/values'
+import { qualifierText, valueText } from '~/features/wiki/value-text'
+import { codeLabel, relationPhrase } from '~/features/wiki/values'
 
 describe('a free price', () => {
   it('reads as free in the editor and on volume pages, and other prices as before', () => {

@@ -59,12 +59,6 @@ export function mangaSerialStatusLabel(value: string | null | undefined) {
   )
 }
 
-export function mangaStaffRoleLabel(value: string | null | undefined) {
-  return (
-    (value && MANGA_STAFF_ROLE_LABELS[value as keyof typeof MANGA_STAFF_ROLE_LABELS]) || value || ''
-  )
-}
-
 export function mangaProducerRoleLabel(value: string | null | undefined) {
   return (
     (value && MANGA_PRODUCER_ROLE_LABELS[value as keyof typeof MANGA_PRODUCER_ROLE_LABELS]) ||

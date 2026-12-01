@@ -13,12 +13,7 @@ export function workYear(date: string | null | undefined): number | null {
   return Number.isNaN(parsed.getTime()) ? null : parsed.getFullYear()
 }
 
-const PERSON_LN_RELATION_LABELS: Record<string, string> = { author: '作者', illustrator: '插画' }
 const PRODUCER_LN_RELATION_LABELS: Record<string, string> = { publisher: '出版', bunko: '文库' }
-
-export function personLnRelationLabel(relation: string): string {
-  return PERSON_LN_RELATION_LABELS[relation] ?? relation
-}
 
 export function producerLnRelationLabel(relation: string): string {
   return PRODUCER_LN_RELATION_LABELS[relation] ?? relation

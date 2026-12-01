@@ -1,6 +1,6 @@
 import type { LightNovelPageData } from '~~/server/api/pages/light-novels/[id].get'
 import { getLightNovelTitle } from '~/utils/media/light-novel'
-import { getNovelStatusLabel } from '~/labels/work'
+import { tryTranslate } from '~/utils/i18n'
 import { breadcrumbNode, ratingNode } from './shared'
 import { zhText } from '~/utils/seo'
 
@@ -12,7 +12,7 @@ export function lightNovelSeo(data: LightNovelPageData) {
     data.producers.find(p => p.relation === 'bunko')?.producer.name ||
     data.producers.find(p => p.relation === 'publisher')?.producer.name
   const total = ln.total_volumes || data.volumes.length
-  const status = ln.novel_status ? getNovelStatusLabel(ln.novel_status) : ''
+  const status = ln.publication_status ? tryTranslate(`book.status.${ln.publication_status}`) : null
   const readable = data.volumes.some(volume => volume.online_reading_available)
 
   const parts = [author ? `${author}创作` : '', bunko ? `${bunko}出版` : '']

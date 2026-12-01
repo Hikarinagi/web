@@ -64,9 +64,6 @@
     return [...map].map(([label, items]) => ({ label, items }))
   })
   const several = computed(() => props.sets.length > 1)
-  const first = computed(() =>
-    several.value ? undefined : props.volumes.find(volume => volume.publication_date),
-  )
   const last = computed(() =>
     several.value ? undefined : props.volumes.findLast(volume => volume.publication_date),
   )
@@ -138,10 +135,10 @@
         <LightNovelFactsVolumes :sets="sets" />
       </DescriptionDetails>
     </template>
-    <template v-if="first">
+    <template v-if="!several && lightNovel.publication_date">
       <DescriptionTerm>首卷</DescriptionTerm>
       <DescriptionDetails class="tabular-nums">
-        {{ dateText(first.publication_date, first.publication_date_precision) }}
+        {{ dateText(lightNovel.publication_date, lightNovel.publication_date_precision) }}
       </DescriptionDetails>
     </template>
     <template v-if="last">

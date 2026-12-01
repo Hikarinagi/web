@@ -4,8 +4,8 @@
   import type { EntryRating } from '~/components/entry/RatingCard.vue'
   import type { MangaPageData } from '~~/server/api/pages/mangas/[id].get'
   import { dateText } from '~/features/entry/date'
+  import { creditRoleLabel } from '~/features/entry/labels'
   import { contentsStatus, contentsUnits } from '~/features/manga/contents'
-  import { mangaSerialStatusLabel, mangaStaffRoleLabel } from '~/features/manga/labels'
   import { getMangaCover, getMangaTitle } from '~/utils/media/manga'
 
   defineOptions({ name: 'MangaHero' })
@@ -23,6 +23,7 @@
     rating?: EntryRating
   }>()
 
+  const { t } = useLocaleText()
   const STRIP = 12
   const title = computed(() => getMangaTitle(props.manga))
   const original = computed(() =>
@@ -31,25 +32,30 @@
   const cover = computed(() => getMangaCover(props.manga))
   const strip = computed(() => props.volumes.filter(volume => volume.cover).slice(-STRIP))
   const front = computed(() => strip.value.at(-1)?.cover ?? cover.value)
-  const finished = computed(() => props.manga.serial_status === 'FINISHED')
-  const statusLabel = computed(() => mangaSerialStatusLabel(props.manga.serial_status))
+  const finished = computed(() => props.manga.publication_status === 'COMPLETED')
+  const statusLabel = computed(() => {
+    const code = props.manga.publication_status
+    return code === 'ONGOING' || code === 'COMPLETED' || code === 'HIATUS'
+      ? t(`book.status.${code}`)
+      : null
+  })
   const update = computed(() => {
     const text = contentsStatus(contentsUnits(props.chapters, props.sets), finished.value)
     return text?.replace('更新至 ', '更新至')
   })
   const credits = computed(() =>
     props.people.map(item => ({
-      key: `${item.role}-${item.person.id}`,
+      key: `${item.code}-${item.person.id}`,
       to: `/people/${item.person.id}`,
       name: item.person.name,
-      label: item.note || mangaStaffRoleLabel(item.role),
+      label: item.note || creditRoleLabel(item.code),
     })),
   )
   const magazine = computed(
-    () => props.producers.find(item => item.role === 'MAGAZINE')?.producer ?? null,
+    () => props.producers.find(item => item.code === 'MAGAZINE')?.producer ?? null,
   )
   const publisher = computed(
-    () => props.producers.find(item => item.role === 'PUBLISHER')?.producer ?? null,
+    () => props.producers.find(item => item.code === 'PUBLISHER')?.producer ?? null,
   )
 </script>
 

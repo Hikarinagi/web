@@ -4,7 +4,7 @@
   import { NuxtLink } from '#components'
   import type { MangaVolumePageData } from '~~/server/api/pages/manga-volumes/[id].get'
   import { dateText } from '~/features/entry/date'
-  import { mangaStaffRoleLabel } from '~/features/manga/labels'
+  import { creditRoleLabel } from '~/features/entry/labels'
   import type { HikariImageSource } from '~/utils/media/image'
   import { getMangaVolumeTitle } from '~/utils/media/manga'
 
@@ -31,13 +31,13 @@
   )
   const credits = computed(() => [
     ...props.people.map(item => ({
-      key: `${item.role}-${item.person.id}`,
+      key: `${item.code}-${item.person.id}`,
       to: `/people/${item.person.id}`,
       name: item.person.name,
-      label: item.note || mangaStaffRoleLabel(item.role),
+      label: item.note || creditRoleLabel(item.code),
     })),
     ...props.producers
-      .filter(item => item.role === 'MAGAZINE')
+      .filter(item => item.code === 'MAGAZINE')
       .map(item => ({
         key: `magazine-${item.producer.id}`,
         to: `/producers/${item.producer.id}`,

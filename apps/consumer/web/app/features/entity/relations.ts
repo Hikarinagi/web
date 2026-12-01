@@ -2,9 +2,9 @@ import type { components } from '@hikarinagi/api-contract/v3'
 import { topVotedMedia } from '~/utils/media/image'
 import { characterPath } from '~/features/character/appearances'
 import type { EntityKind, VoiceCardItem, WorkCardItem } from './entity'
-import { personLnRelationLabel, producerLnRelationLabel, workYear } from './labels'
-import { staffRoleLabel } from '~/features/galgame/labels'
-import { mangaProducerRoleLabel, mangaStaffRoleLabel } from '~/features/manga/labels'
+import { producerLnRelationLabel, workYear } from './labels'
+import { creditRoleLabel } from '~/features/entry/labels'
+import { mangaProducerRoleLabel } from '~/features/manga/labels'
 import { characterRoleLabel } from '~/labels/work'
 
 type GalgameSummary = components['schemas']['GalgameSummaryDto']
@@ -17,11 +17,7 @@ type PersonLnRel = components['schemas']['PersonLightNovelRelationDto']
 type CharacterLnRel = components['schemas']['CharacterLightNovelRelationDto']
 type ProducerLnRel = components['schemas']['ProducerLightNovelRelationDto']
 type PersonCharacterRel = components['schemas']['PersonCharacterRelationDto']
-
-export interface PersonMangaRelationItem {
-  roles: components['schemas']['MangaStaffRole'][]
-  manga: MangaSummary
-}
+type PersonMangaRel = components['schemas']['PersonMangaRelationDto']
 
 export interface CharacterMangaRelationItem {
   role: components['schemas']['CharacterRole']
@@ -99,7 +95,7 @@ export function mapWorkItems(items: readonly unknown[], variant: WorkVariant): W
       return (items as PersonGalgameRel[]).map(item =>
         galgameCard(
           item.galgame,
-          item.roles.length ? item.roles.map(staffRoleLabel).join(' / ') : null,
+          item.codes.length ? item.codes.map(creditRoleLabel).join(' / ') : null,
           null,
         ),
       )
@@ -111,7 +107,10 @@ export function mapWorkItems(items: readonly unknown[], variant: WorkVariant): W
       return (items as ProducerGalgameRel[]).map(item => galgameCard(item.galgame, null, null))
     case 'person-light-novel':
       return (items as PersonLnRel[]).map(item =>
-        lightNovelCard(item.light_novel, personLnRelationLabel(item.relation)),
+        lightNovelCard(
+          item.light_novel,
+          item.codes.length ? item.codes.map(creditRoleLabel).join(' / ') : null,
+        ),
       )
     case 'character-light-novel':
       return (items as CharacterLnRel[]).map(item =>
@@ -122,10 +121,10 @@ export function mapWorkItems(items: readonly unknown[], variant: WorkVariant): W
         lightNovelCard(item.light_novel, producerLnRelationLabel(item.relation)),
       )
     case 'person-manga':
-      return (items as PersonMangaRelationItem[]).map(item =>
+      return (items as PersonMangaRel[]).map(item =>
         mangaCard(
           item.manga,
-          item.roles.length ? item.roles.map(mangaStaffRoleLabel).join(' / ') : null,
+          item.codes.length ? item.codes.map(creditRoleLabel).join(' / ') : null,
         ),
       )
     case 'character-manga':

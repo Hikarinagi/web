@@ -1,17 +1,19 @@
 import type { MangaPageData } from '~~/server/api/pages/mangas/[id].get'
 import { getMangaTitle } from '~/utils/media/manga'
-import { mangaSerialStatusLabel } from '~/features/manga/labels'
+import { tryTranslate } from '~/utils/i18n'
 import { breadcrumbNode, ratingNode } from './shared'
 import { zhText } from '~/utils/seo'
 
 export function mangaSeo(data: MangaPageData) {
   const manga = data.manga
   const name = getMangaTitle(manga)
-  const author = data.people.find(p => p.role === 'AUTHOR')?.person.name
-  const magazine = data.producers.find(p => p.role === 'MAGAZINE')?.producer.name
-  const publisher = data.producers.find(p => p.role === 'PUBLISHER')?.producer.name
+  const author = data.people.find(p => p.code === 'AUTHOR')?.person.name
+  const magazine = data.producers.find(p => p.code === 'MAGAZINE')?.producer.name
+  const publisher = data.producers.find(p => p.code === 'PUBLISHER')?.producer.name
   const volumeCount = data.volumes.length
-  const status = mangaSerialStatusLabel(manga.serial_status)
+  const status = manga.publication_status
+    ? tryTranslate(`book.status.${manga.publication_status}`)
+    : null
   const readable = data.chapters.some(chapter => chapter.readable)
 
   const parts = [
