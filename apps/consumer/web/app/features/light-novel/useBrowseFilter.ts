@@ -2,7 +2,8 @@ import type { InjectionKey } from 'vue'
 import type { BrowseChip, BrowseFilterRecall } from '~/features/browse/filter'
 import { tagConditionLabel, tagConditions, withoutCondition } from '~/features/browse/tag-groups'
 import { rangeText, yearRanges } from '~/features/browse/years'
-import { statusText, type LightNovelBrowseState } from './explore'
+import { publicationStatusLabel } from '~/features/entry/status'
+import type { LightNovelBrowseState } from './explore'
 
 export function useBrowseFilter(
   state: () => LightNovelBrowseState,
@@ -18,7 +19,7 @@ export function useBrowseFilter(
     return labels.get(`${kind}:${id}`) ?? `#${id}`
   }
 
-  const more = computed(() => (state().novel_status ? 1 : 0) + (state().bunko_id ? 1 : 0))
+  const more = computed(() => (state().publication_status ? 1 : 0) + (state().bunko_id ? 1 : 0))
 
   const chips = computed<BrowseChip[]>(() => {
     const s = state()
@@ -42,11 +43,11 @@ export function useBrowseFilter(
         label: '可在站内阅读',
         remove: () => update({ readable: false }),
       })
-    if (s.novel_status)
+    if (s.publication_status)
       out.push({
         key: 'status',
-        label: statusText(s.novel_status),
-        remove: () => update({ novel_status: undefined }),
+        label: publicationStatusLabel(s.publication_status) ?? s.publication_status,
+        remove: () => update({ publication_status: undefined }),
       })
     if (s.bunko_id) {
       const id = s.bunko_id
@@ -60,12 +61,12 @@ export function useBrowseFilter(
   })
 
   function clearMore() {
-    update({ novel_status: undefined, bunko_id: undefined })
+    update({ publication_status: undefined, bunko_id: undefined })
   }
 
   function clear() {
     update({
-      novel_status: undefined,
+      publication_status: undefined,
       bunko_id: undefined,
       readable: false,
       years: [],

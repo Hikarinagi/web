@@ -1,8 +1,9 @@
 <script setup lang="ts">
   import { Inline, Text } from '@hina-ui/vue'
   import { BookOpen } from '@lucide/vue'
-  import { statusText, type LightNovelSummary } from '~/features/light-novel/explore'
+  import type { LightNovelSummary } from '~/features/light-novel/explore'
   import { dateText } from '~/features/entry/date'
+  import { publicationStatusLabel } from '~/features/entry/status'
   import { topVotedMedia } from '~/utils/media/image'
 
   defineOptions({ name: 'LightNovelBrowseRow' })
@@ -17,6 +18,7 @@
     const { average, count } = props.item.rating
     return count >= 3 && average !== null ? { average, count } : null
   })
+  const status = computed(() => publicationStatusLabel(props.item.publication_status))
 </script>
 
 <template>
@@ -53,9 +55,7 @@
       <Text v-if="latest" size="xs" tone="muted" class="shrink-0 tabular-nums">
         <Text as="span" size="xs" tone="muted" class="max-sm:hidden">最新一卷 </Text>{{ latest }}
       </Text>
-      <Text v-if="item.novel_status" size="xs" tone="muted" truncate class="min-w-0">
-        {{ statusText(item.novel_status) }}
-      </Text>
+      <Text v-if="status" size="xs" tone="muted" truncate class="min-w-0">{{ status }}</Text>
     </template>
   </BrowseRow>
 </template>

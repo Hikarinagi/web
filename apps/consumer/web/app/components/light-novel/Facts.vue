@@ -12,6 +12,7 @@
   import type { LightNovelPageData } from '~~/server/api/pages/light-novels/[id].get'
   import { dateText } from '~/features/entry/date'
   import { creditRoleLabel } from '~/features/entry/labels'
+  import { publicationStatusLabel } from '~/features/entry/status'
 
   defineOptions({ name: 'LightNovelFacts' })
   const props = defineProps<{
@@ -67,17 +68,14 @@
   const last = computed(() =>
     several.value ? undefined : props.volumes.findLast(volume => volume.publication_date),
   )
-  const status = computed(() => {
-    const code = props.lightNovel.publication_status
-    return [
-      code === 'ONGOING' || code === 'COMPLETED' || code === 'HIATUS'
-        ? t(`book.status.${code}`)
-        : '',
+  const status = computed(() =>
+    [
+      publicationStatusLabel(props.lightNovel.publication_status),
       props.volumes.length && !several.value ? `全 ${props.volumes.length} 卷` : '',
     ]
       .filter(Boolean)
-      .join('，')
-  })
+      .join('，'),
+  )
 </script>
 
 <template>

@@ -40,6 +40,9 @@ export default defineConfig({
       h3,
       '#components': fileURLToPath(new URL('./tests/stubs/components.ts', import.meta.url)),
       '#imports': fileURLToPath(new URL('./tests/stubs/imports.ts', import.meta.url)),
+      '@unhead/schema-org/vue': fileURLToPath(
+        new URL('./tests/stubs/schema-org.ts', import.meta.url),
+      ),
       '#shared': fileURLToPath(new URL('./shared', import.meta.url)),
       '~': fileURLToPath(new URL('./app', import.meta.url)),
       '~~': fileURLToPath(new URL('.', import.meta.url)),

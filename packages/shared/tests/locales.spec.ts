@@ -191,7 +191,7 @@ describe('SHARED_MESSAGES', () => {
   })
 
   it('leaves the server-rendered templates out of the client-facing pack', () => {
-    expect(Object.keys(SHARED_MESSAGES['zh-CN'])).toEqual(['bizCode'])
+    expect(Object.keys(SHARED_MESSAGES['zh-CN'])).toEqual(['bizCode', 'book', 'validation'])
   })
 })
 

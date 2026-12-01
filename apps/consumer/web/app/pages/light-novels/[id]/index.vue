@@ -18,7 +18,8 @@
   useNsfwDetailGate(() => data.value?.light_novel.nsfw)
   useViewPing('light_novel', lightNovelId)
 
-  const seo = computed(() => (data.value ? lightNovelSeo(data.value) : null))
+  const { t } = useLocaleText()
+  const seo = computed(() => (data.value ? lightNovelSeo(data.value, t) : null))
 
   useHikariSeoMeta({
     title: () => seo.value?.title ?? '轻小说',

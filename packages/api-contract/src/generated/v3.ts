@@ -28986,6 +28986,8 @@ export interface components {
             status: "ACTIVE" | "INACTIVE" | "BANNED";
         };
         /** @enum {string} */
+        PublicationStatus: "ONGOING" | "COMPLETED" | "HIATUS";
+        /** @enum {string} */
         PublishStatus: "PENDING" | "PUBLISHED" | "REJECTED" | "DRAFT";
         PurchaseAiCreditsDto: {
             /** @description 购买份数 */
@@ -49836,7 +49838,7 @@ export interface operations {
                 sort_field?: "publication_date" | "revised_at" | "created_at" | "views" | "read_times" | "download_times";
                 sort_order?: "asc" | "desc";
                 search?: string;
-                novel_status?: "SERIALIZING" | "FINISHED" | "PAUSED" | "ABANDONED";
+                publication_status?: components["schemas"]["PublicationStatus"];
                 /** @description 只看站内可读(有 epub 卷)的系列 */
                 readable?: boolean;
                 /** @description 只看有封面的系列 */
@@ -49926,7 +49928,7 @@ export interface operations {
             query?: {
                 /** @description 题材 genre key，多个之间 OR。例：romance,isekai */
                 genre?: string[];
-                novel_status?: "SERIALIZING" | "FINISHED" | "PAUSED" | "ABANDONED";
+                publication_status?: components["schemas"]["PublicationStatus"];
                 /** @description 只看含某标签的系列 */
                 tag_id?: number;
                 /** @description 只看站内可读(有 epub 卷)的系列 */
@@ -52092,7 +52094,7 @@ export interface operations {
                 sort_field?: "latest_chapter_at" | "created_at" | "publication_date" | "views" | "name" | "bangumi_rank" | "heat";
                 sort_order?: "asc" | "desc";
                 search?: string;
-                serial_status?: components["schemas"]["MangaSerialStatus"];
+                publication_status?: components["schemas"]["PublicationStatus"];
                 audience?: components["schemas"]["MangaAudience"];
                 /** @description 按发源地区过滤 */
                 region?: "jp" | "kr" | "cn" | "cjk" | "other";

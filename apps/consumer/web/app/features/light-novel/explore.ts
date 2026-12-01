@@ -1,4 +1,3 @@
-import { NOVEL_STATUS_CN } from '@hikarinagi/shared'
 import type { ApiData, ApiQuery } from '@hikarinagi/api-contract/v3'
 import { readPageQuery } from '#shared/utils/query'
 import type { TagFilterGroup } from '~/features/browse/filter'
@@ -10,7 +9,9 @@ export const LIGHT_NOVEL_BROWSE_PAGE_SIZE = 40
 export type LightNovelSummary = ApiData<'/api/v3/light-novels', 'get'>['items'][number]
 export type LightNovelSortField = NonNullable<ApiQuery<'/api/v3/light-novels', 'get'>['sort_field']>
 export type LightNovelSortOrder = NonNullable<ApiQuery<'/api/v3/light-novels', 'get'>['sort_order']>
-export type LightNovelStatus = NonNullable<ApiQuery<'/api/v3/light-novels', 'get'>['novel_status']>
+export type LightNovelStatus = NonNullable<
+  ApiQuery<'/api/v3/light-novels', 'get'>['publication_status']
+>
 export type { TagFilterGroup, TagFilterOp, TagMatchMode } from '~/features/browse/filter'
 export { encodeTagGroup, tagIdsOf } from '~/features/browse/tag-groups'
 
@@ -19,7 +20,7 @@ export interface LightNovelBrowseState {
   page_size: number
   sort_field: LightNovelSortField
   sort_order: LightNovelSortOrder
-  novel_status?: LightNovelStatus
+  publication_status?: LightNovelStatus
   readable: boolean
   years: number[]
   bunko_id?: number
@@ -69,11 +70,7 @@ export const LIGHT_NOVEL_SORT_OPTIONS: {
   { label: '最新收录', sort_field: 'created_at', sort_order: 'desc', value: 'created_at:desc' },
 ]
 
-export const LIGHT_NOVEL_STATUS_OPTIONS: { label: string; value: LightNovelStatus }[] = [
-  { label: '连载中', value: 'SERIALIZING' },
-  { label: '已完结', value: 'FINISHED' },
-  { label: '休刊', value: 'PAUSED' },
-]
+export const LIGHT_NOVEL_STATUS_FILTERS: LightNovelStatus[] = ['ONGOING', 'COMPLETED', 'HIATUS']
 
 const SORT_FIELDS: LightNovelSortField[] = [
   'publication_date',
@@ -84,15 +81,12 @@ const SORT_FIELDS: LightNovelSortField[] = [
   'download_times',
 ]
 const SORT_ORDERS: LightNovelSortOrder[] = ['asc', 'desc']
-const STATUSES: LightNovelStatus[] = ['SERIALIZING', 'FINISHED', 'PAUSED', 'ABANDONED']
 const LEGACY_DECADES: Record<string, string> = {
   '2020s': '2020-2029',
   '2010s': '2010-2019',
   '2000s': '2000-2009',
   earlier: '1900-1999',
 }
-
-const STATUS_TEXT: Record<string, string> = NOVEL_STATUS_CN
 
 export function titleOf(item: SeriesCardItem): string {
   return item.name_cn || item.name || `轻小说 #${item.id}`
@@ -102,16 +96,6 @@ export function yearOf(item: SeriesCardItem): number | null {
   if (!item.publication_date) return null
   const date = new Date(item.publication_date)
   return Number.isNaN(date.getTime()) ? null : date.getUTCFullYear()
-}
-
-export function statusText(status: LightNovelStatus | null): string {
-  return status ? (STATUS_TEXT[status] ?? '') : ''
-}
-
-export function overlayText(item: LightNovelSummary): string | undefined {
-  return !item.novel_status || item.novel_status === 'SERIALIZING'
-    ? undefined
-    : statusText(item.novel_status)
 }
 
 export function subText(item: LightNovelSummary): string {
@@ -134,7 +118,9 @@ export function readBrowseQuery(query: Record<string, unknown>): LightNovelBrows
     page_size: LIGHT_NOVEL_BROWSE_PAGE_SIZE,
     sort_field,
     sort_order,
-    novel_status: STATUSES.find(item => item === readString(query.status)?.toUpperCase()),
+    publication_status: LIGHT_NOVEL_STATUS_FILTERS.find(
+      item => item === readString(query.status)?.toUpperCase(),
+    ),
     readable: readBool(query.readable),
     years: readYears(
       [readString(query.years), LEGACY_DECADES[readString(query.decade) ?? '']]
@@ -169,7 +155,7 @@ function buildPath(base: string, state: LightNovelBrowseState): string {
   const query = new URLSearchParams()
   if (state.page > 1) query.set('page', String(state.page))
   if (sortValue(state) !== 'publication_date:desc') query.set('sort', sortValue(state))
-  if (state.novel_status) query.set('status', state.novel_status.toLowerCase())
+  if (state.publication_status) query.set('status', state.publication_status.toLowerCase())
   if (state.readable) query.set('readable', '1')
   const years = writeYears(state.years)
   if (years) query.set('years', years)

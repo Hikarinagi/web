@@ -12,7 +12,7 @@ export type MangaSortField = NonNullable<ApiQuery<'/api/v3/mangas', 'get'>['sort
 export type MangaSortOrder = NonNullable<ApiQuery<'/api/v3/mangas', 'get'>['sort_order']>
 export type MangaRegion = NonNullable<ApiQuery<'/api/v3/mangas', 'get'>['region']>
 export type MangaAudience = NonNullable<ApiQuery<'/api/v3/mangas', 'get'>['audience']>
-export type MangaSerialStatus = NonNullable<ApiQuery<'/api/v3/mangas', 'get'>['serial_status']>
+export type MangaPublicationStatus = components['schemas']['PublicationStatus']
 export type { TagFilterGroup, TagFilterOp, TagMatchMode } from '~/features/browse/filter'
 export { encodeTagGroup, tagIdsOf } from '~/features/browse/tag-groups'
 
@@ -23,7 +23,7 @@ export interface MangaBrowseState {
   sort_order: MangaSortOrder
   region?: MangaRegion
   audience?: MangaAudience
-  serial_status?: MangaSerialStatus
+  publication_status?: MangaPublicationStatus
   years: number[]
   magazine_id?: number
   tag?: string
@@ -74,11 +74,7 @@ export const MANGA_AUDIENCE_OPTIONS: { label: string; value: MangaAudience }[] =
   { label: '女性', value: 'JOSEI' },
 ]
 
-export const MANGA_STATUS_OPTIONS: { label: string; value: MangaSerialStatus }[] = [
-  { label: '连载中', value: 'SERIALIZING' },
-  { label: '已完结', value: 'FINISHED' },
-  { label: '休刊', value: 'PAUSED' },
-]
+export const MANGA_STATUS_FILTERS: MangaPublicationStatus[] = ['ONGOING', 'COMPLETED', 'HIATUS']
 
 const SORT_FIELDS: MangaSortField[] = [
   'latest_chapter_at',
@@ -92,19 +88,11 @@ const SORT_FIELDS: MangaSortField[] = [
 const SORT_ORDERS: MangaSortOrder[] = ['asc', 'desc']
 const REGIONS: MangaRegion[] = ['jp', 'kr', 'cn', 'other']
 const AUDIENCES: MangaAudience[] = ['SHONEN', 'SEINEN', 'SHOJO', 'JOSEI']
-const STATUS_FILTERS: MangaSerialStatus[] = ['SERIALIZING', 'FINISHED', 'PAUSED']
 const LEGACY_DECADES: Record<string, string> = {
   '2020s': '2020-2029',
   '2010s': '2010-2019',
   '2000s': '2000-2009',
   earlier: '1900-1999',
-}
-
-const SERIAL_STATUS_TEXT: Record<MangaSerialStatus, string> = {
-  SERIALIZING: '连载中',
-  FINISHED: '已完结',
-  PAUSED: '休刊',
-  ABANDONED: '休刊',
 }
 
 export function readBrowseQuery(query: Record<string, unknown>): MangaBrowseState {
@@ -124,7 +112,9 @@ export function readBrowseQuery(query: Record<string, unknown>): MangaBrowseStat
     sort_order,
     region: REGIONS.find(item => item === readString(query.region)),
     audience: AUDIENCES.find(item => item === readString(query.audience)?.toUpperCase()),
-    serial_status: STATUS_FILTERS.find(item => item === readString(query.status)?.toUpperCase()),
+    publication_status: MANGA_STATUS_FILTERS.find(
+      item => item === readString(query.status)?.toUpperCase(),
+    ),
     years: readYears(
       [readString(query.years), LEGACY_DECADES[readString(query.decade) ?? '']]
         .filter(Boolean)
@@ -160,30 +150,13 @@ export function titleOf(manga: Pick<MangaSummary, 'name' | 'name_cn'>): string {
   return manga.name_cn || manga.name
 }
 
-export function statusText(status: MangaSerialStatus | null): string {
-  return status ? SERIAL_STATUS_TEXT[status] : ''
-}
-
-export function overlayText(manga: Pick<MangaSummary, 'serial_status'>): string | undefined {
-  return !manga.serial_status || manga.serial_status === 'SERIALIZING'
-    ? undefined
-    : statusText(manga.serial_status)
-}
-
-export function subText(manga: Pick<MangaSummary, 'publication_date' | 'serial_status'>): string {
-  const year = manga.publication_date ? new Date(manga.publication_date).getFullYear() : Number.NaN
-  return [Number.isFinite(year) ? String(year) : undefined, statusText(manga.serial_status)]
-    .filter(Boolean)
-    .join(' ')
-}
-
 function buildPath(base: string, state: MangaBrowseState): string {
   const query = new URLSearchParams()
   if (state.page > 1) query.set('page', String(state.page))
   if (sortValue(state) !== 'latest_chapter_at:desc') query.set('sort', sortValue(state))
   if (state.region) query.set('region', state.region)
   if (state.audience) query.set('audience', state.audience.toLowerCase())
-  if (state.serial_status) query.set('status', state.serial_status.toLowerCase())
+  if (state.publication_status) query.set('status', state.publication_status.toLowerCase())
   const years = writeYears(state.years)
   if (years) query.set('years', years)
   if (state.magazine_id) query.set('magazine_id', String(state.magazine_id))

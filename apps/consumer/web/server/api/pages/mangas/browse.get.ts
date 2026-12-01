@@ -16,7 +16,7 @@ async function handler(event: H3Event) {
         sort_order: state.sort_order,
         region: state.region,
         audience: state.audience,
-        serial_status: state.serial_status,
+        publication_status: state.publication_status,
         years: state.years.length ? state.years : undefined,
         magazine_id: state.magazine_id,
         tag: state.tag,

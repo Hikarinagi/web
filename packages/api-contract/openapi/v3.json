@@ -49264,6 +49264,14 @@
         ],
         "type": "object"
       },
+      "PublicationStatus": {
+        "enum": [
+          "ONGOING",
+          "COMPLETED",
+          "HIATUS"
+        ],
+        "type": "string"
+      },
       "PublishStatus": {
         "enum": [
           "PENDING",
@@ -93547,16 +93555,10 @@
           },
           {
             "in": "query",
-            "name": "novel_status",
+            "name": "publication_status",
             "required": false,
             "schema": {
-              "enum": [
-                "SERIALIZING",
-                "FINISHED",
-                "PAUSED",
-                "ABANDONED"
-              ],
-              "type": "string"
+              "$ref": "#/components/schemas/PublicationStatus"
             }
           },
           {
@@ -93803,16 +93805,10 @@
           },
           {
             "in": "query",
-            "name": "novel_status",
+            "name": "publication_status",
             "required": false,
             "schema": {
-              "enum": [
-                "SERIALIZING",
-                "FINISHED",
-                "PAUSED",
-                "ABANDONED"
-              ],
-              "type": "string"
+              "$ref": "#/components/schemas/PublicationStatus"
             }
           },
           {
@@ -97606,10 +97602,10 @@
           },
           {
             "in": "query",
-            "name": "serial_status",
+            "name": "publication_status",
             "required": false,
             "schema": {
-              "$ref": "#/components/schemas/MangaSerialStatus"
+              "$ref": "#/components/schemas/PublicationStatus"
             }
           },
           {

@@ -15,20 +15,18 @@ export function getMangaCover(manga: MangaDetail): MangaCover | null {
 
 type MangaVolumeNumber = { volume_label?: string | null; volume_number?: number | null }
 
-export function getMangaVolumeLabel(volume: MangaVolumeNumber) {
+export function getMangaVolumeLabel(volume: MangaVolumeNumber, t: typeof translate = translate) {
   const label = volume.volume_label?.trim() || null
   if (label && !/^\d+(\.\d+)?$/.test(label)) return label
   const number = label ?? volume.volume_number
-  return number != null ? translate('book.volume.number', { number }) : null
+  return number != null ? t('book.volume.number', { number }) : null
 }
 
 export function getMangaVolumeTitle(
   volume: MangaVolumeNumber & { name?: string | null; name_cn?: string | null },
+  t: typeof translate = translate,
 ) {
   return (
-    volume.name_cn ||
-    volume.name ||
-    getMangaVolumeLabel(volume) ||
-    translate('book.volume.untitled')
+    volume.name_cn || volume.name || getMangaVolumeLabel(volume, t) || t('book.volume.untitled')
   )
 }

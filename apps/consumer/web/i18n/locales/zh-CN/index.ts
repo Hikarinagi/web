@@ -22,7 +22,7 @@ import workbench from './workbench'
 
 export default {
   article,
-  book,
+  book: { ...book, status: SHARED_MESSAGES['zh-CN'].book.status },
   common,
   contribute,
   download,

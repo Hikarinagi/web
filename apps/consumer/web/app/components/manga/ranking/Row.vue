@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { chapterLabel, dayLabel } from '~/features/landing/labels'
   import { mangaWork } from '~/features/landing/works'
-  import { mangaSerialStatusLabel } from '~/features/manga/labels'
+  import { publicationStatusLabel } from '~/features/entry/status'
   import type { BackendMangaRankingItem } from '~/features/ranking/ranking'
 
   defineOptions({ name: 'MangaRankingRow' })
@@ -9,10 +9,10 @@
 
   const work = computed(() => mangaWork(props.item))
   const note = computed(() => {
-    const { chapter, serial_status } = props.item
+    const { chapter, publication_status } = props.item
     if (!chapter) return ''
-    return serial_status && serial_status !== 'SERIALIZING'
-      ? mangaSerialStatusLabel(serial_status)
+    return publication_status && publication_status !== 'ONGOING'
+      ? (publicationStatusLabel(publication_status) ?? '')
       : dayLabel(chapter.at.slice(0, 10))
   })
 </script>

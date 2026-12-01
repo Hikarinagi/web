@@ -2,12 +2,13 @@ import type { MangaVolumePageData } from '~~/server/api/pages/manga-volumes/[id]
 import { getMangaVolumeTitle } from '~/utils/media/manga'
 import { breadcrumbNode } from './shared'
 import { zhText } from '~/utils/seo'
+import type { translate } from '~/utils/i18n'
 
-export function mangaVolumeSeo(data: MangaVolumePageData) {
+export function mangaVolumeSeo(data: MangaVolumePageData, t: typeof translate) {
   const volume = data.volume
   const manga = volume.manga
   const seriesName = manga.name_cn || manga.name
-  const volTitle = getMangaVolumeTitle(volume)
+  const volTitle = getMangaVolumeTitle(volume, t)
   const year = volume.publication_date ? new Date(volume.publication_date).getFullYear() : undefined
 
   const releaseText = year ? `${year} 年发售，` : ''

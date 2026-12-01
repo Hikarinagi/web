@@ -5,6 +5,7 @@
   import type { MangaPageData } from '~~/server/api/pages/mangas/[id].get'
   import { dateText } from '~/features/entry/date'
   import { creditRoleLabel } from '~/features/entry/labels'
+  import { publicationStatusLabel } from '~/features/entry/status'
   import { contentsStatus, contentsUnits } from '~/features/manga/contents'
   import { getMangaCover, getMangaTitle } from '~/utils/media/manga'
 
@@ -23,7 +24,6 @@
     rating?: EntryRating
   }>()
 
-  const { t } = useLocaleText()
   const STRIP = 12
   const title = computed(() => getMangaTitle(props.manga))
   const original = computed(() =>
@@ -33,12 +33,7 @@
   const strip = computed(() => props.volumes.filter(volume => volume.cover).slice(-STRIP))
   const front = computed(() => strip.value.at(-1)?.cover ?? cover.value)
   const finished = computed(() => props.manga.publication_status === 'COMPLETED')
-  const statusLabel = computed(() => {
-    const code = props.manga.publication_status
-    return code === 'ONGOING' || code === 'COMPLETED' || code === 'HIATUS'
-      ? t(`book.status.${code}`)
-      : null
-  })
+  const statusLabel = computed(() => publicationStatusLabel(props.manga.publication_status))
   const update = computed(() => {
     const text = contentsStatus(contentsUnits(props.chapters, props.sets), finished.value)
     return text?.replace('更新至 ', '更新至')

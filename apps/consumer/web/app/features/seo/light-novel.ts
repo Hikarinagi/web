@@ -1,10 +1,11 @@
 import type { LightNovelPageData } from '~~/server/api/pages/light-novels/[id].get'
 import { getLightNovelTitle } from '~/utils/media/light-novel'
-import { tryTranslate } from '~/utils/i18n'
+import { publicationStatusLabel } from '~/features/entry/status'
 import { breadcrumbNode, ratingNode } from './shared'
 import { zhText } from '~/utils/seo'
+import type { translate } from '~/utils/i18n'
 
-export function lightNovelSeo(data: LightNovelPageData) {
+export function lightNovelSeo(data: LightNovelPageData, t: typeof translate) {
   const ln = data.light_novel
   const name = getLightNovelTitle(ln)
   const author = data.people.find(p => p.relation === 'author')?.person.name
@@ -12,7 +13,7 @@ export function lightNovelSeo(data: LightNovelPageData) {
     data.producers.find(p => p.relation === 'bunko')?.producer.name ||
     data.producers.find(p => p.relation === 'publisher')?.producer.name
   const total = ln.total_volumes || data.volumes.length
-  const status = ln.publication_status ? tryTranslate(`book.status.${ln.publication_status}`) : null
+  const status = publicationStatusLabel(ln.publication_status, t)
   const readable = data.volumes.some(volume => volume.online_reading_available)
 
   const parts = [author ? `${author}创作` : '', bunko ? `${bunko}出版` : '']

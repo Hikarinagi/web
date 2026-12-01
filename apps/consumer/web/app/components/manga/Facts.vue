@@ -12,6 +12,7 @@
   import type { MangaPageData } from '~~/server/api/pages/mangas/[id].get'
   import { dateText } from '~/features/entry/date'
   import { creditRoleLabel } from '~/features/entry/labels'
+  import { publicationStatusLabel } from '~/features/entry/status'
   import { MANGA_AUDIENCE_LABELS, MANGA_READING_MODE_LABELS } from '~/features/manga/labels'
 
   defineOptions({ name: 'MangaFacts' })
@@ -60,12 +61,7 @@
       { label: creditRoleLabel('CHINESE_PUBLISHER'), items: organizations('CHINESE_PUBLISHER') },
     ].filter(group => group.items.length),
   )
-  const status = computed(() => {
-    const code = props.manga.publication_status
-    return code === 'ONGOING' || code === 'COMPLETED' || code === 'HIATUS'
-      ? t(`book.status.${code}`)
-      : null
-  })
+  const status = computed(() => publicationStatusLabel(props.manga.publication_status))
   const book = computed(() =>
     [
       props.manga.pages ? `${props.manga.pages} 页` : '',

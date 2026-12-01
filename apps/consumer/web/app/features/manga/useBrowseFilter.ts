@@ -2,12 +2,8 @@ import type { InjectionKey } from 'vue'
 import type { BrowseChip, BrowseFilterRecall } from '~/features/browse/filter'
 import { tagConditionLabel, tagConditions, withoutCondition } from '~/features/browse/tag-groups'
 import { rangeText, yearRanges } from '~/features/browse/years'
-import {
-  MANGA_AUDIENCE_OPTIONS,
-  MANGA_REGION_OPTIONS,
-  statusText,
-  type MangaBrowseState,
-} from './explore'
+import { publicationStatusLabel } from '~/features/entry/status'
+import { MANGA_AUDIENCE_OPTIONS, MANGA_REGION_OPTIONS, type MangaBrowseState } from './explore'
 
 export function useBrowseFilter(
   state: () => MangaBrowseState,
@@ -44,11 +40,11 @@ export function useBrowseFilter(
         tag: true,
         remove: () => update({ tag: undefined }),
       })
-    if (s.serial_status)
+    if (s.publication_status)
       out.push({
         key: 'status',
-        label: statusText(s.serial_status),
-        remove: () => update({ serial_status: undefined }),
+        label: publicationStatusLabel(s.publication_status) ?? s.publication_status,
+        remove: () => update({ publication_status: undefined }),
       })
     for (const range of yearRanges(s.years)) {
       out.push({
@@ -101,7 +97,7 @@ export function useBrowseFilter(
   }
 
   function clear() {
-    update({ ...hidden, serial_status: undefined, years: [], tag: undefined, tag_groups: [] })
+    update({ ...hidden, publication_status: undefined, years: [], tag: undefined, tag_groups: [] })
   }
 
   return {

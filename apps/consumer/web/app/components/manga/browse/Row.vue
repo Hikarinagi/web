@@ -1,7 +1,8 @@
 <script setup lang="ts">
   import { Text } from '@hina-ui/vue'
-  import { statusText, type MangaListItem } from '~/features/manga/explore'
+  import type { MangaListItem } from '~/features/manga/explore'
   import { dateText } from '~/features/entry/date'
+  import { publicationStatusLabel } from '~/features/entry/status'
   import { topVotedMedia } from '~/utils/media/image'
 
   defineOptions({ name: 'MangaBrowseRow' })
@@ -16,6 +17,7 @@
     const { average, count } = props.item.rating
     return count >= 3 && average !== null ? { average, count } : null
   })
+  const status = computed(() => publicationStatusLabel(props.item.publication_status))
 </script>
 
 <template>
@@ -34,7 +36,7 @@
         {{ item.label.name }}
       </Text>
     </template>
-    <template v-if="rated || item.volume_count || latest || item.serial_status" #extra>
+    <template v-if="rated || item.volume_count || latest || status" #extra>
       <LandingScore v-if="rated" :score="rated.average" :rated="rated.count" class="shrink-0" />
       <Text v-if="item.volume_count" size="xs" tone="muted" class="shrink-0 tabular-nums">
         {{ item.volume_count }} 卷
@@ -42,9 +44,7 @@
       <Text v-if="latest" size="xs" tone="muted" class="shrink-0 tabular-nums">
         <Text as="span" size="xs" tone="muted" class="max-sm:hidden">最新一卷 </Text>{{ latest }}
       </Text>
-      <Text v-if="item.serial_status" size="xs" tone="muted" truncate class="min-w-0">
-        {{ statusText(item.serial_status) }}
-      </Text>
+      <Text v-if="status" size="xs" tone="muted" truncate class="min-w-0">{{ status }}</Text>
     </template>
   </BrowseRow>
 </template>

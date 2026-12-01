@@ -2,7 +2,8 @@
   import { Grid, Heading, Inline, SegmentedControl, Stack, Text } from '@hina-ui/vue'
   import type { PageResult } from '@hikarinagi/shared'
   import { CATALOG_SORTS, type CatalogSort } from '~/features/manga/catalog'
-  import { overlayText, subText, titleOf, type MangaSummary } from '~/features/manga/explore'
+  import { titleOf, type MangaSummary } from '~/features/manga/explore'
+  import { publicationStatusLabel } from '~/features/entry/status'
   import { topVotedMedia } from '~/utils/media/image'
   import { usePagedList } from '~/features/space/usePagedList'
 
@@ -19,6 +20,15 @@
   const { list, pending, loadPage } = usePagedList(props.initial, page =>
     props.load(page, sort.value),
   )
+
+  const subOf = (manga: MangaSummary) =>
+    [manga.publication_date?.slice(0, 4), publicationStatusLabel(manga.publication_status)]
+      .filter(Boolean)
+      .join(' ')
+  const overlayOf = (manga: MangaSummary) =>
+    manga.publication_status === 'ONGOING'
+      ? undefined
+      : (publicationStatusLabel(manga.publication_status) ?? undefined)
 
   function changeSort(value: CatalogSort) {
     if (value === sort.value) return
@@ -54,9 +64,9 @@
           :key="item.manga.id"
           :to="`/mangas/${item.manga.id}`"
           :title="titleOf(item.manga)"
-          :sub="subText(item.manga)"
+          :sub="subOf(item.manga)"
           :cover="topVotedMedia(item.manga.covers)"
-          :overlay="overlayText(item.manga)"
+          :overlay="overlayOf(item.manga)"
         />
         <LoadingOverlay :visible="pending" />
       </Grid>

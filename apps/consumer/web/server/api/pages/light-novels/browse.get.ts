@@ -14,7 +14,7 @@ async function handler(event: H3Event) {
         page_size: state.page_size,
         sort_field: state.sort_field,
         sort_order: state.sort_order,
-        novel_status: state.novel_status,
+        publication_status: state.publication_status,
         readable: state.readable || undefined,
         bunko_id: state.bunko_id,
         years: state.years.length ? state.years : undefined,

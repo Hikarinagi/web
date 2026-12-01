@@ -3,10 +3,11 @@
   import type { MangasBrowsePageData } from '~~/server/api/pages/mangas/browse.get'
   import {
     MANGA_SORT_OPTIONS,
-    MANGA_STATUS_OPTIONS,
+    MANGA_STATUS_FILTERS,
     sortValue,
     type MangaBrowseState,
   } from '~/features/manga/explore'
+  import { publicationStatusLabel } from '~/features/entry/status'
   import { BROWSE_FILTER_KEY, useBrowseFilter } from '~/features/manga/useBrowseFilter'
   import { BROWSE_FILTER_RECALL_KEY } from '~/features/browse/filter'
   import { tagIdsOf } from '~/features/browse/tag-groups'
@@ -49,10 +50,16 @@
     const [only, ...rest] = spans.value
     return only && !rest.length ? rangeText(only) : '开始年份'
   })
+  const statusOptions = MANGA_STATUS_FILTERS.map(value => ({
+    value,
+    label: publicationStatusLabel(value) ?? value,
+  }))
   const status = computed({
-    get: () => (props.state.serial_status ? [props.state.serial_status] : []),
+    get: () => (props.state.publication_status ? [props.state.publication_status] : []),
     set: values =>
-      emit('update', { serial_status: values[0] as MangaBrowseState['serial_status'] }),
+      emit('update', {
+        publication_status: values[0] as MangaBrowseState['publication_status'],
+      }),
   })
 
   function sort(value: string) {
@@ -96,7 +103,7 @@
         :count="status.length"
         :count-label="`已选 ${status.length} 项`"
       >
-        <BrowseChoices v-model="status" single :options="MANGA_STATUS_OPTIONS" class="w-64" />
+        <BrowseChoices v-model="status" single :options="statusOptions" class="w-64" />
       </BrowseFilterPopover>
       <BrowseFilterPopover
         v-model:open="yearOpen"
@@ -137,7 +144,7 @@
         </Stack>
         <Stack gap="sm">
           <Text size="sm" weight="medium">连载状态</Text>
-          <BrowseChoices v-model="status" single :options="MANGA_STATUS_OPTIONS" />
+          <BrowseChoices v-model="status" single :options="statusOptions" />
         </Stack>
         <Stack gap="sm">
           <Text size="sm" weight="medium">开始年份</Text>

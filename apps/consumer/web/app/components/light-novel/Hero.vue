@@ -4,6 +4,7 @@
   import type { EntryRating } from '~/components/entry/RatingCard.vue'
   import type { LightNovelPageData } from '~~/server/api/pages/light-novels/[id].get'
   import { monthText } from '~/features/entry/date'
+  import { publicationStatusLabel } from '~/features/entry/status'
   import { shelfGroups } from '~/features/light-novel/sets'
   import { getLightNovelCover, getLightNovelTitle } from '~/utils/media/light-novel'
 
@@ -19,7 +20,6 @@
     rating?: EntryRating
   }>()
 
-  const { t } = useLocaleText()
   const title = computed(() => getLightNovelTitle(props.lightNovel))
   const parts = computed(() => {
     const match = /^(.+?)\s*([～~].+[～~])$/.exec(title.value)
@@ -39,12 +39,7 @@
   const first = computed(() => shown.value.find(volume => volume.publication_date))
   const last = computed(() => shown.value.findLast(volume => volume.publication_date))
   const finished = computed(() => props.lightNovel.publication_status === 'COMPLETED')
-  const statusLabel = computed(() => {
-    const code = props.lightNovel.publication_status
-    return code === 'ONGOING' || code === 'COMPLETED' || code === 'HIATUS'
-      ? t(`book.status.${code}`)
-      : null
-  })
+  const statusLabel = computed(() => publicationStatusLabel(props.lightNovel.publication_status))
   const credits = computed(() =>
     props.people
       .filter(item => ['author', 'illustrator'].includes(item.relation))

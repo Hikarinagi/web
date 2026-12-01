@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { novelWork } from '~/features/landing/works'
-  import { statusText } from '~/features/light-novel/explore'
+  import { publicationStatusLabel } from '~/features/entry/status'
   import type { BackendNovelRankingItem } from '~/features/ranking/ranking'
 
   defineOptions({ name: 'LightNovelRankingRow' })
@@ -8,8 +8,8 @@
 
   const work = computed(() => novelWork(props.item))
   const note = computed(() =>
-    props.item.novel_status && props.item.novel_status !== 'SERIALIZING'
-      ? statusText(props.item.novel_status)
+    props.item.publication_status && props.item.publication_status !== 'ONGOING'
+      ? (publicationStatusLabel(props.item.publication_status) ?? '')
       : '',
   )
 </script>

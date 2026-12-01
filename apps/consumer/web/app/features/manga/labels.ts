@@ -51,14 +51,6 @@ export const MANGA_RELATION_LABELS = {
   ANTHOLOGY_SOURCE: '原作',
 } satisfies Record<components['schemas']['MangaRelationType'], string>
 
-export function mangaSerialStatusLabel(value: string | null | undefined) {
-  return (
-    (value && MANGA_SERIAL_STATUS_LABELS[value as keyof typeof MANGA_SERIAL_STATUS_LABELS]) ||
-    value ||
-    ''
-  )
-}
-
 export function mangaProducerRoleLabel(value: string | null | undefined) {
   return (
     (value && MANGA_PRODUCER_ROLE_LABELS[value as keyof typeof MANGA_PRODUCER_ROLE_LABELS]) ||
