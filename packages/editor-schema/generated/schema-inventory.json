@@ -67,6 +67,9 @@
       "light_novel_volume_id"
     ],
     "list_item": [],
+    "lottery_card": [
+      "lottery_id"
+    ],
     "manga_card": [
       "manga_id"
     ],
@@ -147,6 +150,7 @@
         "light_novel_rate_card",
         "light_novel_volume_card",
         "list_item",
+        "lottery_card",
         "manga_card",
         "manga_rate_card",
         "mention_user",
@@ -176,6 +180,7 @@
         "light_novel_card",
         "light_novel_rate_card",
         "light_novel_volume_card",
+        "lottery_card",
         "manga_card",
         "manga_rate_card",
         "ordered_list",
@@ -215,6 +220,7 @@
         "light_novel_rate_card",
         "light_novel_volume_card",
         "list_item",
+        "lottery_card",
         "manga_card",
         "manga_rate_card",
         "mention_user",
@@ -240,6 +246,7 @@
         "light_novel_card",
         "light_novel_rate_card",
         "light_novel_volume_card",
+        "lottery_card",
         "manga_card",
         "manga_rate_card",
         "ordered_list",
