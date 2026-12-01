@@ -7321,6 +7321,41 @@
         ],
         "type": "string"
       },
+      "AiProviderBodyFieldDto": {
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "value"
+        ],
+        "type": "object"
+      },
+      "AiProviderBodyFieldItemDto": {
+        "properties": {
+          "path": {
+            "description": "Dotted path of the field in the request body, e.g. metadata.session_id",
+            "maxLength": 200,
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z_][A-Za-z0-9_]*)*$",
+            "type": "string"
+          },
+          "value": {
+            "description": "Value of the field; {call_id} stands for the id of the call",
+            "maxLength": 2000,
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "value"
+        ],
+        "type": "object"
+      },
       "AiProviderCatalogRefDto": {
         "properties": {
           "id": {
@@ -7341,6 +7376,13 @@
           "base_url": {
             "nullable": true,
             "type": "string"
+          },
+          "body_fields": {
+            "description": "Fields set in the body of every request; {call_id} stands for the id of the call",
+            "items": {
+              "$ref": "#/components/schemas/AiProviderBodyFieldDto"
+            },
+            "type": "array"
           },
           "catalog_provider": {
             "allOf": [
@@ -7464,6 +7506,7 @@
           "base_url",
           "key_hint",
           "headers",
+          "body_fields",
           "price_multiplier",
           "enabled",
           "catalog_provider",
@@ -7488,6 +7531,13 @@
           "base_url": {
             "nullable": true,
             "type": "string"
+          },
+          "body_fields": {
+            "description": "Fields set in the body of every request; {call_id} stands for the id of the call",
+            "items": {
+              "$ref": "#/components/schemas/AiProviderBodyFieldDto"
+            },
+            "type": "array"
           },
           "catalog_provider": {
             "allOf": [
@@ -7605,6 +7655,7 @@
           "base_url",
           "key_hint",
           "headers",
+          "body_fields",
           "price_multiplier",
           "enabled",
           "catalog_provider",
@@ -14597,6 +14648,14 @@
             "maxLength": 500,
             "nullable": true,
             "type": "string"
+          },
+          "body_fields": {
+            "description": "Fields set in the body of every request sent through the channel",
+            "items": {
+              "$ref": "#/components/schemas/AiProviderBodyFieldItemDto"
+            },
+            "maxItems": 20,
+            "type": "array"
           },
           "catalog_provider_id": {
             "description": "模型目录中的服务商",
@@ -59568,6 +59627,14 @@
             "maxLength": 500,
             "nullable": true,
             "type": "string"
+          },
+          "body_fields": {
+            "description": "Fields set in the body of every request sent through the channel",
+            "items": {
+              "$ref": "#/components/schemas/AiProviderBodyFieldItemDto"
+            },
+            "maxItems": 20,
+            "type": "array"
           },
           "catalog_provider_id": {
             "description": "模型目录中的服务商",

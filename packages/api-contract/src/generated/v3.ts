@@ -18347,12 +18347,24 @@ export interface components {
          * @enum {string}
          */
         AiProtocol: "CHAT" | "RESPONSES" | "MESSAGES" | "GEMINI" | "DECISION";
+        AiProviderBodyFieldDto: {
+            path: string;
+            value: string;
+        };
+        AiProviderBodyFieldItemDto: {
+            /** @description Dotted path of the field in the request body, e.g. metadata.session_id */
+            path: string;
+            /** @description Value of the field; {call_id} stands for the id of the call */
+            value: string;
+        };
         AiProviderCatalogRefDto: {
             id: string;
             name: string;
         };
         AiProviderDetailDto: {
             base_url: string | null;
+            /** @description Fields set in the body of every request; {call_id} stands for the id of the call */
+            body_fields: components["schemas"]["AiProviderBodyFieldDto"][];
             catalog_provider: components["schemas"]["AiProviderCatalogRefDto"] | null;
             /** Format: date-time */
             created_at: string;
@@ -18395,6 +18407,8 @@ export interface components {
         };
         AiProviderDto: {
             base_url: string | null;
+            /** @description Fields set in the body of every request; {call_id} stands for the id of the call */
+            body_fields: components["schemas"]["AiProviderBodyFieldDto"][];
             catalog_provider: components["schemas"]["AiProviderCatalogRefDto"] | null;
             /** Format: date-time */
             created_at: string;
@@ -20100,6 +20114,8 @@ export interface components {
             api_key: string;
             /** Format: uri */
             base_url?: string | null;
+            /** @description Fields set in the body of every request sent through the channel */
+            body_fields?: components["schemas"]["AiProviderBodyFieldItemDto"][];
             /** @description 模型目录中的服务商 */
             catalog_provider_id?: string | null;
             /** @description 每次请求附带的请求头 */
@@ -31460,6 +31476,8 @@ export interface components {
             api_key?: string;
             /** Format: uri */
             base_url?: string | null;
+            /** @description Fields set in the body of every request sent through the channel */
+            body_fields?: components["schemas"]["AiProviderBodyFieldItemDto"][];
             /** @description 模型目录中的服务商 */
             catalog_provider_id?: string | null;
             enabled?: boolean;
