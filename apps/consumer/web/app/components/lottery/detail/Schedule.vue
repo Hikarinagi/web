@@ -16,12 +16,6 @@
       { id: 'start', title: t('lottery.schedule.start'), at: l.starts_at, note: '' },
       { id: 'draw', title: t('lottery.schedule.draw'), at: l.draws_at, note: '' },
       {
-        id: 'announce',
-        title: t('lottery.schedule.announce'),
-        at: null,
-        note: t('lottery.schedule.announceWithin', { hours: l.announce_hours }),
-      },
-      {
         id: 'claim',
         title: t('lottery.schedule.claim'),
         at: null,

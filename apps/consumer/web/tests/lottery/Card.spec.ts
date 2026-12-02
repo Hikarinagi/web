@@ -57,8 +57,6 @@ const base: BackendLottery = {
   published_at: '2026-11-01T00:00:00.000Z',
   starts_at: '2026-11-01T00:00:00.000Z',
   draws_at: '2026-11-20T12:00:00.000Z',
-  announce_by: '2026-11-21T12:00:00.000Z',
-  announce_hours: 24,
   claim_days: 7,
   standby_count: 0,
   refill: false,
@@ -122,7 +120,7 @@ describe('LotteryCard', () => {
       props: { initial: { ...base, viewer: { ...base.viewer, ineligible: 'STAFF' } } },
       global,
     })
-    expect(wrapper.text()).not.toContain('不能参与')
+    expect(wrapper.text()).not.toContain('无法参与')
     expect(wrapper.text()).toContain('10 人参与')
     expect(wrapper.findComponent({ name: 'Button' }).exists()).toBe(false)
   })
@@ -149,7 +147,7 @@ describe('LotteryCard', () => {
       },
       global,
     })
-    expect(wrapper.text()).toContain('不能参与：截至开奖时注册不满 7 天')
+    expect(wrapper.text()).toContain('无法参与：截至开奖时注册不满 7 天')
     expect(wrapper.findComponent({ name: 'Button' }).exists()).toBe(false)
   })
 

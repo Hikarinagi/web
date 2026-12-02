@@ -103,18 +103,24 @@ export function usePollCard(props: {
   const voters = computed(() => livePoll.value?.voters ?? [])
   const footerText = computed(() => {
     const p = livePoll.value
-    if (!p) return '发布后可参与投票'
+    if (!p) return translate('poll.draft')
     const parts: string[] = []
     if (p.results_visible) {
-      parts.push(`${p.voter_count ?? 0} 人投票`)
+      parts.push(translate('poll.voterCount', { count: p.voter_count ?? 0 }))
     } else {
-      if (!p.anonymous) parts.push('公开投票')
-      parts.push('投票后查看结果')
+      if (!p.anonymous) parts.push(translate('poll.public'))
+      parts.push(translate('poll.resultsAfterVote'))
     }
-    if (p.allow_multiple) parts.push(p.max_choices ? `最多选 ${p.max_choices} 项` : '可多选')
-    if (!p.allow_change) parts.push('不能修改')
-    if (p.closed) parts.push('投票已结束')
-    return parts.join('·')
+    if (p.allow_multiple) {
+      parts.push(
+        p.max_choices
+          ? translate('poll.maxChoices', { count: p.max_choices })
+          : translate('poll.multiple'),
+      )
+    }
+    if (!p.allow_change) parts.push(translate('poll.noChange'))
+    if (p.closed) parts.push(translate('poll.closed'))
+    return parts.join(translate('poll.separator'))
   })
 
   const hasContent = computed(() => question.value.length > 0 && rows.value.length > 0)

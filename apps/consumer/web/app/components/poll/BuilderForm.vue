@@ -29,6 +29,7 @@
   const emit = defineEmits<{ submit: [PollEditorDef] }>()
 
   const MAX_OPTIONS = 10
+  const { t } = useLocaleText()
 
   const values = reactive<PollValues>({
     question: '',
@@ -90,27 +91,27 @@
     :disabled="submitting"
     @submit="onSubmit"
   >
-    <FormField name="question" label="问题">
-      <Input v-model="values.question" maxlength="120" placeholder="想问大家什么？" />
+    <FormField name="question" :label="t('poll.form.question')">
+      <Input v-model="values.question" maxlength="120" :placeholder="t('poll.form.questionHint')" />
     </FormField>
 
     <FormField
       name="options"
-      label="选项"
+      :label="t('poll.form.options')"
       description-placement="label"
-      :description="locked ? '已经有人投票啦，选项已锁定' : undefined"
+      :description="locked ? t('poll.form.optionsLocked') : undefined"
     >
       <Stack gap="sm">
         <InputGroup v-for="(_, index) in values.options" :key="index" :disabled="locked">
           <Input
             v-model="values.options[index]"
-            :placeholder="`选项 ${index + 1}`"
+            :placeholder="t('poll.form.option', { index: index + 1 })"
             maxlength="80"
             @keydown.enter.prevent="index === values.options.length - 1 ? addOption() : undefined"
           />
           <IconButton
             v-if="!locked"
-            label="移除选项"
+            :label="t('poll.form.removeOption')"
             variant="ghost"
             tone="neutral"
             :disabled="values.options.length <= 2"
@@ -128,22 +129,22 @@
           @click="addOption"
         >
           <template #icon><Plus /></template>
-          添加选项
+          {{ t('poll.form.addOption') }}
         </Button>
       </Stack>
     </FormField>
 
     <Switch v-model="values.allow_multiple" control-placement="end" block :disabled="locked">
-      允许多选
+      {{ t('poll.form.allowMultiple') }}
     </Switch>
 
-    <FormField v-if="values.allow_multiple" name="max_choices" label="最多可选">
+    <FormField v-if="values.allow_multiple" name="max_choices" :label="t('poll.form.maxChoices')">
       <NumberInput
         v-model="values.max_choices"
         :min="2"
         :max="maxChoicesCap"
         :disabled="locked"
-        placeholder="不限"
+        :placeholder="t('poll.form.unlimited')"
       />
     </FormField>
 
@@ -151,26 +152,26 @@
       v-model="values.is_public"
       control-placement="end"
       block
-      description="开启后展示参与者头像"
+      :description="t('poll.form.publicVotersHint')"
     >
-      公开投票人
+      {{ t('poll.form.publicVoters') }}
     </Switch>
 
     <Switch
       v-model="values.allow_change"
       control-placement="end"
       block
-      description="关闭后投票一旦提交不可更改"
+      :description="t('poll.form.allowChangeHint')"
     >
-      允许修改投票
+      {{ t('poll.form.allowChange') }}
     </Switch>
 
-    <FormField name="closes_at" label="截止时间（可选）">
+    <FormField name="closes_at" :label="t('poll.form.closesAt')">
       <DateTimePicker
         v-model="values.closes_at"
         clearable
         :hour-cycle="24"
-        placeholder="不设置则长期开放"
+        :placeholder="t('poll.form.closesAtHint')"
       />
     </FormField>
   </Form>

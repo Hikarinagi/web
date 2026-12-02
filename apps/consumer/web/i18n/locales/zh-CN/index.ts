@@ -12,6 +12,7 @@ import inbox from './inbox'
 import landing from './landing'
 import layout from './layout'
 import lottery from './lottery'
+import poll from './poll'
 import reader from './reader'
 import setting from './setting'
 import space from './space'
@@ -34,6 +35,7 @@ export default {
   landing,
   layout,
   lottery,
+  poll,
   reader,
   setting,
   space,

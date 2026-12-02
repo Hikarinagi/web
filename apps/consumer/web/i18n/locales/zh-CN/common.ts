@@ -5,6 +5,7 @@ export default {
   goTo: '前往',
   home: '返回首页',
   cancel: '取消',
+  save: '保存',
   submit: '提交',
   close: '关闭',
   modify: '修改',

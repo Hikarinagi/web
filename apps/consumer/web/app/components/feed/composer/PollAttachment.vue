@@ -7,6 +7,7 @@
 
   defineProps<{ poll: PollNodeAttrs }>()
   const emit = defineEmits<{ edit: []; remove: [] }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -15,12 +16,20 @@
       <Vote class="size-4 shrink-0 text-muted" />
       <Text as="span" size="sm" truncate class="min-w-0 flex-1">
         {{ poll.question }}
-        <Text as="span" size="sm" tone="muted">· {{ poll.options.length }} 个选项</Text>
+        <Text as="span" size="sm" tone="muted" class="ml-1">
+          {{ t('poll.optionCount', { count: poll.options.length }) }}
+        </Text>
       </Text>
-      <IconButton label="编辑投票" size="sm" class="shrink-0" @click="emit('edit')">
+      <IconButton :label="t('poll.edit')" size="sm" class="shrink-0" @click="emit('edit')">
         <Pencil />
       </IconButton>
-      <IconButton label="移除投票" tone="danger" size="sm" class="shrink-0" @click="emit('remove')">
+      <IconButton
+        :label="t('poll.remove')"
+        tone="danger"
+        size="sm"
+        class="shrink-0"
+        @click="emit('remove')"
+      >
         <X />
       </IconButton>
     </Inline>

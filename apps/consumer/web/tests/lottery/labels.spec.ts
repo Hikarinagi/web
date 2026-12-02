@@ -25,7 +25,7 @@ describe('lottery home labels', () => {
 
   it('explains a missing comment with the same kind of content', () => {
     expect(exclusionReason(lottery({ article_id: 4 }), 'NO_COMMENT')).toBe(
-      '开奖时在抽奖文章下没有通过审核的评论',
+      '开奖时在抽奖文章下没有已通过审核的评论',
     )
     expect(exclusionReason(lottery({ post_id: 3 }), 'NEW_ACCOUNT')).toBe('截至开奖时注册不满 30 天')
   })

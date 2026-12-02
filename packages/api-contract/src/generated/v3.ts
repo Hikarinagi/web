@@ -1685,22 +1685,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v3/admin/lotteries/{id}/announce": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminLotteryController_announce"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v3/admin/lotteries/{id}/cancel": {
         parameters: {
             query?: never;
@@ -16903,11 +16887,6 @@ export interface components {
             passed: boolean;
         };
         AdminLotteryDto: {
-            /** Format: date-time */
-            announce_by: string;
-            announce_hours: number;
-            /** Format: date-time */
-            announced_at: string | null;
             article: components["schemas"]["AdminLotteryHomeDto"] | null;
             article_id: number | null;
             beacon: components["schemas"]["LotteryBeaconDto"] | null;
@@ -24730,9 +24709,6 @@ export interface components {
         /** @enum {string} */
         LotteryConditionKind: "FOLLOW" | "COMMENT" | "PRESET";
         LotteryDto: {
-            /** Format: date-time */
-            announce_by: string;
-            announce_hours: number;
             article_id: number | null;
             beacon: components["schemas"]["LotteryBeaconDto"] | null;
             cancel_reason: string | null;
@@ -32739,7 +32715,6 @@ export interface components {
             rate_content?: string;
         };
         UpsertLotteryDto: {
-            announce_hours: number;
             article_id?: number | null;
             claim_days: number;
             condition_preset_id?: number | null;
@@ -36505,27 +36480,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
-            };
-        };
-    };
-    AdminLotteryController_announce: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminLotteryDto"];
-                };
             };
         };
     };

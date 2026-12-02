@@ -1121,18 +1121,6 @@
       },
       "AdminLotteryDto": {
         "properties": {
-          "announce_by": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "announce_hours": {
-            "type": "number"
-          },
-          "announced_at": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
           "article": {
             "allOf": [
               {
@@ -1303,7 +1291,6 @@
           "condition_preset",
           "preset_label",
           "min_account_days",
-          "announce_hours",
           "claim_days",
           "standby_count",
           "refill",
@@ -1312,8 +1299,6 @@
           "published_at",
           "frozen_at",
           "drawn_at",
-          "announced_at",
-          "announce_by",
           "stalled",
           "cancelled_at",
           "cancel_reason",
@@ -32432,13 +32417,6 @@
       },
       "LotteryDto": {
         "properties": {
-          "announce_by": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "announce_hours": {
-            "type": "number"
-          },
           "article_id": {
             "nullable": true,
             "type": "number"
@@ -32542,8 +32520,6 @@
           "published_at",
           "starts_at",
           "draws_at",
-          "announce_by",
-          "announce_hours",
           "claim_days",
           "standby_count",
           "refill",
@@ -64150,11 +64126,6 @@
       },
       "UpsertLotteryDto": {
         "properties": {
-          "announce_hours": {
-            "maximum": 168,
-            "minimum": 1,
-            "type": "number"
-          },
           "article_id": {
             "nullable": true,
             "type": "number"
@@ -64226,7 +64197,6 @@
           "min_account_days",
           "starts_at",
           "draws_at",
-          "announce_hours",
           "claim_days",
           "standby_count",
           "refill",
@@ -71560,36 +71530,6 @@
           },
           "required": true
         },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdminLotteryDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "admin/lotteries"
-        ]
-      }
-    },
-    "/api/v3/admin/lotteries/{id}/announce": {
-      "post": {
-        "operationId": "AdminLotteryController_announce",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {

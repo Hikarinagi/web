@@ -13,6 +13,7 @@
   const panelProps = computed(() => (asSheet.value ? { class: 'h-[70dvh]' } : { size: 'md' }))
 
   const { state, close } = usePollEditor()
+  const { t } = useLocaleText()
   const submitting = ref(false)
   const form = useTemplateRef<InstanceType<typeof PollBuilderForm>>('form')
 
@@ -41,7 +42,7 @@
   <component
     :is="panel"
     v-model:open="visible"
-    :title="state.mode === 'edit' ? '编辑投票' : '创建投票'"
+    :title="state.mode === 'edit' ? t('poll.edit') : t('poll.create')"
     :locked="submitting"
     v-bind="panelProps"
   >
@@ -56,8 +57,10 @@
     </template>
 
     <template #footer>
-      <Button variant="ghost" tone="neutral" :disabled="submitting" @click="close">取消</Button>
-      <Button :loading="submitting" @click="form?.submit()">保存</Button>
+      <Button variant="ghost" tone="neutral" :disabled="submitting" @click="close">
+        {{ t('common.cancel') }}
+      </Button>
+      <Button :loading="submitting" @click="form?.submit()">{{ t('common.save') }}</Button>
     </template>
   </component>
 </template>

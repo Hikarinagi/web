@@ -26,14 +26,14 @@ const render = (value: BackendLottery) =>
 describe('LotteryDetailFairness', () => {
   it('holds back the drand link until the round has been produced', () => {
     const wrapper = render(lottery('2099-01-01T00:00:00.000Z', null))
-    expect(wrapper.text()).toContain('这一轮将于')
-    expect(wrapper.text()).not.toContain('在 drand 查看这一轮')
+    expect(wrapper.text()).toContain('该轮随机数将于')
+    expect(wrapper.text()).not.toContain('在 drand 查看该轮随机数')
     expect(wrapper.find('a[href^="https://api.drand.sh"]').exists()).toBe(false)
   })
 
   it('links to the round once it has been produced', () => {
     const wrapper = render(lottery('2026-11-01T00:00:00.000Z', 'ab'.repeat(32)))
-    expect(wrapper.text()).toContain('这一轮于')
-    expect(wrapper.get('a[href^="https://api.drand.sh"]').text()).toBe('在 drand 查看这一轮')
+    expect(wrapper.text()).toContain('该轮随机数已于')
+    expect(wrapper.get('a[href^="https://api.drand.sh"]').text()).toBe('在 drand 查看该轮随机数')
   })
 })

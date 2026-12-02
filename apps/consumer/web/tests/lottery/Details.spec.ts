@@ -65,8 +65,6 @@ const base: BackendLottery = {
   published_at: '2026-11-01T00:00:00.000Z',
   starts_at: '2026-11-01T00:00:00.000Z',
   draws_at: '2026-12-02T17:07:00.000Z',
-  announce_by: '2026-12-03T17:07:00.000Z',
-  announce_hours: 24,
   claim_days: 7,
   standby_count: 0,
   refill: false,

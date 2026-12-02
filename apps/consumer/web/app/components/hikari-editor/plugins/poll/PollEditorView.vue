@@ -17,6 +17,7 @@
   const poll = usePollView(pollKey.value, () => summaries.value.polls.get(pollKey.value) ?? null)
   const { apply } = usePoll()
   const { open } = usePollEditor()
+  const { t } = useLocaleText()
 
   const adaptedNode = computed(() => ({ type: props.node.type.name, attrs: props.node.attrs }))
 
@@ -119,10 +120,10 @@
           : 'opacity-100 md:opacity-0 md:group-hover/card:opacity-100 md:focus-within:opacity-100'
       "
     >
-      <HikariEditorNodeViewChromeButton label="编辑投票" @click="openEdit">
+      <HikariEditorNodeViewChromeButton :label="t('poll.edit')" @click="openEdit">
         <Pencil />
       </HikariEditorNodeViewChromeButton>
-      <HikariEditorNodeViewChromeButton label="删除投票" tone="danger" @click="deleteNode">
+      <HikariEditorNodeViewChromeButton :label="t('poll.delete')" tone="danger" @click="deleteNode">
         <Trash2 />
       </HikariEditorNodeViewChromeButton>
     </Inline>

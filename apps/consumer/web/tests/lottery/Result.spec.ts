@@ -23,8 +23,6 @@ const lottery: BackendLottery = {
   published_at: '2026-11-01T00:00:00.000Z',
   starts_at: '2026-11-01T00:00:00.000Z',
   draws_at: '2026-11-20T12:00:00.000Z',
-  announce_by: '2026-11-21T12:00:00.000Z',
-  announce_hours: 24,
   claim_days: 7,
   standby_count: 0,
   refill: false,
@@ -59,7 +57,7 @@ const render = (value: NonNullable<BackendLottery['viewer']['result']>) =>
 describe('LotteryDetailResult', () => {
   it('explains an exclusion from its enum with the lottery data it depends on', () => {
     const age = render(result({ kind: 'EXCLUDED', exclusion: 'NEW_ACCOUNT' }))
-    expect(age.text()).toContain('没有中奖资格')
+    expect(age.text()).toContain('不具备中奖资格')
     expect(age.text()).toContain('截至开奖时注册不满 30 天')
 
     const preset = render(result({ kind: 'EXCLUDED', exclusion: 'PRESET_UNMET' }))
@@ -70,10 +68,10 @@ describe('LotteryDetailResult', () => {
     const wrapper = render(result({ kind: 'REVOKED', revoke_note: '重复账号' }))
     expect(wrapper.text()).toContain('中奖资格已取消')
     expect(wrapper.text()).toContain('重复账号')
-    expect(wrapper.text()).not.toContain('没有中奖')
+    expect(wrapper.text()).not.toContain('未中奖')
   })
 
   it('falls back to a plain line when nothing was won', () => {
-    expect(render(result({ kind: 'LOST' })).text()).toBe('没有中奖')
+    expect(render(result({ kind: 'LOST' })).text()).toBe('未中奖')
   })
 })

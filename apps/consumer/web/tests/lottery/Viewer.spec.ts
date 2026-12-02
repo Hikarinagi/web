@@ -34,8 +34,6 @@ const base: BackendLottery = {
   published_at: '2026-11-01T00:00:00.000Z',
   starts_at: '2026-11-01T00:00:00.000Z',
   draws_at: '2026-12-02T17:07:00.000Z',
-  announce_by: '2026-12-03T17:07:00.000Z',
-  announce_hours: 24,
   claim_days: 7,
   standby_count: 0,
   refill: false,
@@ -74,14 +72,14 @@ describe('LotteryDetailViewer', () => {
 
   it('tells a new account why it cannot take part', () => {
     const wrapper = render({ ...base, viewer: { ...base.viewer, ineligible: 'NEW_ACCOUNT' } })
-    expect(wrapper.text()).toContain('不能参与')
+    expect(wrapper.text()).toContain('无法参与')
     expect(wrapper.text()).toContain('截至开奖时注册不满 30 天')
   })
 
   it('tells a participant what comes next without repeating the draw time', () => {
     const wrapper = render({ ...base, viewer: { ...base.viewer, joined: true } })
     expect(wrapper.text()).toContain('你已参与')
-    expect(wrapper.text()).toContain('中奖后会通过系统消息通知你。')
+    expect(wrapper.text()).toContain('中奖后将通过系统消息通知你。')
     expect(wrapper.text()).not.toContain('2026')
   })
 })

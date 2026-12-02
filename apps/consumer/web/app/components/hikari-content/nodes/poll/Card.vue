@@ -24,6 +24,7 @@
     footerText,
     hasContent,
   } = usePollCard(props)
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -34,13 +35,13 @@
     :class="interactive ? 'my-hikari-node' : ''"
   >
     <Stack v-if="canEdit" gap="none" class="absolute top-4 right-4 z-10">
-      <IconButton login-required label="编辑投票" size="sm" @click="openEdit">
+      <IconButton login-required :label="t('poll.edit')" size="sm" @click="openEdit">
         <Pencil />
       </IconButton>
     </Stack>
 
     <Text as="p" size="sm" weight="semibold" class="mt-0! mb-2!" :class="canEdit ? 'pr-8' : ''">
-      <Tag tone="neutral" size="md" class="mr-2">投票</Tag>
+      <Tag tone="neutral" size="md" class="mr-2">{{ t('poll.tag') }}</Tag>
       {{ question }}
     </Text>
 
@@ -65,6 +66,6 @@
   </Card>
 
   <Card v-else :padded="false" class="my-hikari-node rounded-xl p-4">
-    <Text as="span" size="sm" tone="muted">投票不可用</Text>
+    <Text as="span" size="sm" tone="muted">{{ t('poll.unavailable') }}</Text>
   </Card>
 </template>
