@@ -83,6 +83,9 @@ export function encodeLogs(resource: Attributes, scope: string, logs: LogRecord[
             scope: { name: scope },
             logRecords: logs.map(log => ({
               timeUnixNano: nanos(log.timeMs),
+              ...(log.observedMs !== undefined
+                ? { observedTimeUnixNano: nanos(log.observedMs) }
+                : {}),
               severityNumber: log.severity,
               ...(log.body !== undefined ? { body: { stringValue: log.body } } : {}),
               ...(log.eventName ? { eventName: log.eventName } : {}),

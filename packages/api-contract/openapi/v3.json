@@ -9880,6 +9880,9 @@
       },
       "ApmAlertDto": {
         "properties": {
+          "edge_failure": {
+            "$ref": "#/components/schemas/ApmEdgeFailureDto"
+          },
           "fault_rate": {
             "$ref": "#/components/schemas/ApmFaultRateDto"
           },
@@ -9898,7 +9901,8 @@
           "rule": {
             "enum": [
               "fault_rate",
-              "new_fault"
+              "new_fault",
+              "edge_failure"
             ],
             "type": "string"
           },
@@ -9951,6 +9955,44 @@
         },
         "required": [
           "items"
+        ],
+        "type": "object"
+      },
+      "ApmEdgeFailureDto": {
+        "properties": {
+          "environment": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "requests": {
+            "minimum": 1,
+            "type": "number"
+          },
+          "routes": {
+            "items": {
+              "$ref": "#/components/schemas/ApmRouteCountDto"
+            },
+            "maxItems": 5,
+            "type": "array"
+          },
+          "statuses": {
+            "items": {
+              "$ref": "#/components/schemas/ApmStatusCountDto"
+            },
+            "maxItems": 20,
+            "type": "array"
+          },
+          "users": {
+            "minimum": 1,
+            "type": "number"
+          }
+        },
+        "required": [
+          "environment",
+          "requests",
+          "users",
+          "statuses",
+          "routes"
         ],
         "type": "object"
       },
@@ -10087,6 +10129,41 @@
         },
         "required": [
           "queued"
+        ],
+        "type": "object"
+      },
+      "ApmRouteCountDto": {
+        "properties": {
+          "count": {
+            "minimum": 1,
+            "type": "number"
+          },
+          "name": {
+            "maxLength": 512,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "count"
+        ],
+        "type": "object"
+      },
+      "ApmStatusCountDto": {
+        "properties": {
+          "count": {
+            "minimum": 1,
+            "type": "number"
+          },
+          "status": {
+            "maximum": 599,
+            "minimum": 100,
+            "type": "number"
+          }
+        },
+        "required": [
+          "status",
+          "count"
         ],
         "type": "object"
       },

@@ -190,6 +190,7 @@ export default defineNuxtConfig({
       appVersion: process.env.APP_VERSION || 'dev',
       buildTime: process.env.BUILD_TIME || '',
       ritoVersion,
+      apm: { endpoint: '/nagi' },
     },
   },
 

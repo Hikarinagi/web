@@ -32,6 +32,7 @@ import {
   SCOPE,
   type SampleRates,
 } from './entry'
+import { ChildSampleProcessor } from './sample'
 
 export {
   ATTR_CALLER,
@@ -48,6 +49,7 @@ export {
 } from './entry'
 export { captureError, errorParts, failSpan, log, nameRoute, track, type LogLevel } from './api'
 export { tick } from './schedule'
+export { ATTR_SAMPLE_WEIGHT } from './sample'
 
 export const ATTR_REQUEST_ID = 'hikari.request_id'
 export const ATTR_OUTCOME = 'hikari.outcome'
@@ -60,6 +62,8 @@ export interface NodeTelemetryOptions {
   key: string
   sampleRate?: number
   sampleRates?: SampleRates
+  childSampleRate?: number
+  keepSlowMs?: number
   instrumentations?: Instrumentation[]
   resourceAttributes?: Attributes
   ignoreIncomingPaths?: string[]
@@ -105,9 +109,13 @@ export function startNodeTelemetry(options: NodeTelemetryOptions): NodeTelemetry
     return ignored.some(prefix => path === prefix || path.startsWith(`${prefix}/`))
   }
   const delay = options.flushIntervalMs ?? 2000
-  const spanProcessor = new BatchSpanProcessor(
-    new OTLPTraceExporter({ url: `${endpoint}/v1/traces`, headers }),
-    { scheduledDelayMillis: delay },
+  const queueSize = 8192
+  const spanProcessor = new ChildSampleProcessor(
+    new BatchSpanProcessor(new OTLPTraceExporter({ url: `${endpoint}/v1/traces`, headers }), {
+      scheduledDelayMillis: delay,
+      maxQueueSize: queueSize,
+    }),
+    { rate: options.childSampleRate, keepSlowMs: options.keepSlowMs, maxBuffered: queueSize },
   )
   const logProcessor = new BatchLogRecordProcessor({
     exporter: new OTLPLogExporter({ url: `${endpoint}/v1/logs`, headers }),
@@ -153,7 +161,10 @@ export function startNodeTelemetry(options: NodeTelemetryOptions): NodeTelemetry
           if (requestId) span.setAttribute(ATTR_REQUEST_ID, requestId)
         },
       }),
-      new UndiciInstrumentation(),
+      new UndiciInstrumentation({
+        ignoreRequestHook: request =>
+          `${request.origin}${request.path}`.startsWith(`${endpoint}/v1/`),
+      }),
       ...(options.instrumentations ?? []),
     ],
   })

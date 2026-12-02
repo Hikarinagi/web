@@ -23,6 +23,7 @@ export interface SpanRecord {
 
 export interface LogRecord {
   timeMs: number
+  observedMs?: number
   severity: number
   body?: string
   eventName?: string
@@ -89,6 +90,7 @@ export interface Apm {
   identify(userId: string | null): void
   captureError(error: unknown, context?: Attributes): void
   installGlobalHandlers(): () => void
+  installPresence(): () => void
   flush(): Promise<void>
   shutdown(): Promise<void>
 }

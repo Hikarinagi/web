@@ -222,6 +222,12 @@ export const notification = {
         fault_message: '{service}（{environment}）{name}：{message}，{occurrences} 次',
         unlisted: '另有 {unlisted} 个未列出',
       },
+      edge_failure: {
+        title: '回源失败突增（{environment}）',
+        body: '最近 5 分钟有 {users} 位用户的 {requests} 次请求在到达后端服务之前失败。',
+        status: '状态码 {status}：{count} 次',
+        route: '{name}：{count} 次',
+      },
       link: '查看：{url}',
     },
     issue_assigned: {

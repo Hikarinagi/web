@@ -198,6 +198,10 @@
     "service": "argument"
   },
   "apm.alert.new_fault.unlisted": { "unlisted": "argument" },
+  "apm.alert.edge_failure.title": { "environment": "argument" },
+  "apm.alert.edge_failure.body": { "requests": "argument", "users": "argument" },
+  "apm.alert.edge_failure.status": { "count": "argument", "status": "argument" },
+  "apm.alert.edge_failure.route": { "count": "argument", "name": "argument" },
   "apm.alert.link": { "url": "argument" },
   "apm.issue_assigned.title": {},
   "apm.issue_assigned.error": { "error_name": "argument" },

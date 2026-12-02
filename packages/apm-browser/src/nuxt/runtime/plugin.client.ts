@@ -14,7 +14,7 @@ export default defineNuxtPlugin({
     const config = useRuntimeConfig().public.apm as Partial<ApmRuntimeConfig> | undefined
     if (!config?.endpoint || !config.key) return
 
-    const endpoint = config.endpoint.replace(/\/$/, '')
+    const endpoint = new URL(config.endpoint, window.location.origin).href.replace(/\/$/, '')
     const apm: Apm = createApm({
       endpoint,
       key: config.key,
@@ -25,9 +25,10 @@ export default defineNuxtPlugin({
     })
     installApm(apm)
     apm.installGlobalHandlers()
+    apm.installPresence()
     instrumentFetch(apm, {
       origin: window.location.origin,
-      ignore: url => url.startsWith(endpoint),
+      ignore: url => url.startsWith(`${endpoint}/`),
     })
 
     nuxtApp.hook('vue:error', (error, _instance, info) => {

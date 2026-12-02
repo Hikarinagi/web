@@ -16,6 +16,12 @@ export function newSpanId(): string {
   return randomHex(8)
 }
 
+export function newUuid(): string {
+  const hex = randomHex(16)
+  const variant = HEX[(parseInt(hex[16]!, 16) & 3) | 8]!
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-${variant}${hex.slice(17, 20)}-${hex.slice(20)}`
+}
+
 export function traceparent(traceId: string, spanId: string, sampled: boolean): string {
   return `00-${traceId}-${spanId}-${sampled ? '01' : '00'}`
 }

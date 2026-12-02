@@ -1,6 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createApm, nanos, newSpanId, newTraceId, redactQuery, traceparent } from '../src/index.js'
+import { DEVICE_STORAGE_KEY } from '../src/device.js'
+import { newUuid } from '../src/ids.js'
 import { SESSION_IDLE_MS, SESSION_STORAGE_KEY } from '../src/session.js'
+
+const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 
 type Sent = { url: string; body: any; init: RequestInit }
 
@@ -66,6 +70,12 @@ describe('ids', () => {
     expect(traceparent(t, s, true)).toBe(`00-${t}-${s}-01`)
     expect(traceparent(t, s, false)).toBe(`00-${t}-${s}-00`)
     expect(newTraceId()).not.toBe(t)
+  })
+
+  it('generates random v4 uuids', () => {
+    const ids = Array.from({ length: 200 }, () => newUuid())
+    expect(ids.every(id => UUID_V4.test(id))).toBe(true)
+    expect(new Set(ids).size).toBe(ids.length)
   })
 
   it('converts milliseconds to exact nanosecond strings', () => {
@@ -289,6 +299,89 @@ describe('session', () => {
   it('works without storage', () => {
     const { apm } = build({ storage: null })
     expect(apm.sessionId).toMatch(/^[0-9a-f]{16}$/)
+  })
+})
+
+describe('device', () => {
+  it('generates a v4 device id once and keeps it across loads and idle session rotation', async () => {
+    const storage = memoryStorage()
+    const { apm, sent, tick } = build({ storage })
+    const device = storage.map.get(DEVICE_STORAGE_KEY)!
+    expect(device).toMatch(UUID_V4)
+    apm.track('first')
+    const firstSession = apm.sessionId
+    tick(SESSION_IDLE_MS + 1)
+    apm.track('second')
+    expect(apm.sessionId).not.toBe(firstSession)
+    await apm.flush()
+    expect(logsOf(sent).map(record => attr(record, 'device.id'))).toEqual([
+      { stringValue: device },
+      { stringValue: device },
+    ])
+    expect(storage.map.get(DEVICE_STORAGE_KEY)).toBe(device)
+
+    const next = build({ storage })
+    next.apm.track('reloaded')
+    await next.apm.flush()
+    expect(attr(logsOf(next.sent)[0], 'device.id')).toEqual({ stringValue: device })
+  })
+
+  it('generates a fresh id per page load when storage is unavailable', async () => {
+    const first = build({ storage: null })
+    const second = build({ storage: null })
+    first.apm.track('a')
+    second.apm.track('b')
+    await first.apm.flush()
+    await second.apm.flush()
+    const a = attr(logsOf(first.sent)[0], 'device.id').stringValue
+    const b = attr(logsOf(second.sent)[0], 'device.id').stringValue
+    expect(a).toMatch(UUID_V4)
+    expect(b).toMatch(UUID_V4)
+    expect(a).not.toBe(b)
+  })
+
+  it('works when storage throws', async () => {
+    const broken = {
+      getItem: () => {
+        throw new Error('SecurityError')
+      },
+      setItem: () => {
+        throw new Error('QuotaExceededError')
+      },
+      removeItem: () => undefined,
+    }
+    const { apm, sent } = build({ storage: broken })
+    apm.track('a')
+    await apm.flush()
+    expect(attr(logsOf(sent)[0], 'device.id').stringValue).toMatch(UUID_V4)
+  })
+
+  it('replaces a stored value that is not a v4 uuid', () => {
+    const storage = memoryStorage()
+    storage.map.set(DEVICE_STORAGE_KEY, 'not-a-uuid')
+    build({ storage })
+    expect(storage.map.get(DEVICE_STORAGE_KEY)).toMatch(UUID_V4)
+  })
+
+  it('stamps device.id on every span and log record and never on the resource', async () => {
+    const storage = memoryStorage()
+    const { apm, sent } = build({ storage, random: () => 0.01 })
+    apm.startSpan('GET /a').end({ status: 'ok' })
+    apm.pageView({ path: '/galgames/1', route: '/galgames/:id' })
+    apm.track('favorite_add')
+    apm.captureError(new Error('boom'))
+    await apm.flush()
+    const device = { stringValue: storage.map.get(DEVICE_STORAGE_KEY) }
+    const records = [...spansOf(sent), ...logsOf(sent)]
+    expect(records).toHaveLength(4)
+    expect(
+      records.every(record => attr(record, 'device.id')?.stringValue === device.stringValue),
+    ).toBe(true)
+    const resources = sent.flatMap(s =>
+      (s.body.resourceSpans ?? s.body.resourceLogs).map((r: any) => r.resource.attributes),
+    )
+    expect(resources.length).toBeGreaterThan(0)
+    expect(resources.every((attrs: any[]) => attrs.every(kv => kv.key !== 'device.id'))).toBe(true)
   })
 })
 

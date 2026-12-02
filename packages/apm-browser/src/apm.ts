@@ -1,5 +1,7 @@
+import { loadDeviceId } from './device.js'
 import { Exporter } from './exporter.js'
 import { newSpanId, newTraceId, traceparent } from './ids.js'
+import { ATTR_PRESENCE, EVENT_PRESENCE, watchPresence } from './presence.js'
 import { DEFAULT_QUERY_ALLOW_LIST, pathOf, redactQuery, truncate } from './redact.js'
 import { Session, type SessionStorageLike } from './session.js'
 import type {
@@ -46,10 +48,9 @@ export function createApm(options: ApmOptions): Apm {
   const random = options.random ?? Math.random
   const sampleRate = options.sampleRate ?? 0.05
   const queryAllow = options.queryAllowList ?? DEFAULT_QUERY_ALLOW_LIST
-  const session = new Session(
-    options.storage === undefined ? defaultStorage() : options.storage,
-    now,
-  )
+  const storage = options.storage === undefined ? defaultStorage() : options.storage
+  const session = new Session(storage, now)
+  const deviceId = loadDeviceId(storage)
   const resource: Attributes = {
     'service.name': options.service,
     'service.version': options.version,
@@ -65,6 +66,7 @@ export function createApm(options: ApmOptions): Apm {
     scope: SCOPE,
     resource,
     fetch: options.fetch ?? globalThis.fetch.bind(globalThis),
+    now,
     flushIntervalMs: options.flushIntervalMs ?? 5000,
     maxQueue: options.maxQueue ?? 500,
     maxBatch: options.maxBatch ?? 50,
@@ -77,6 +79,7 @@ export function createApm(options: ApmOptions): Apm {
 
   function identity(): Attributes {
     return {
+      'device.id': deviceId,
       'session.id': session.id,
       ...(userId ? { 'user.id': userId } : {}),
       ...(currentPath ? { 'url.path': currentPath } : {}),
@@ -216,6 +219,17 @@ export function createApm(options: ApmOptions): Apm {
         window.removeEventListener('pagehide', onHide)
         document.removeEventListener('visibilitychange', onHide)
       }
+    },
+
+    installPresence(): () => void {
+      return watchPresence(now, state =>
+        exporter.sendNow({
+          timeMs: now(),
+          severity: SEVERITY.info,
+          eventName: EVENT_PRESENCE,
+          attributes: { ...identity(), [ATTR_PRESENCE]: state },
+        }),
+      )
     },
 
     flush: () => exporter.flush(),

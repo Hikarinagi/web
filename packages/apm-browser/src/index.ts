@@ -1,5 +1,6 @@
 export { createApm, EVENT_PAGE_VIEW, SEVERITY } from './apm.js'
 export { nanos, newSpanId, newTraceId, traceparent } from './ids.js'
+export { ATTR_PRESENCE, EVENT_PRESENCE } from './presence.js'
 export { DEFAULT_QUERY_ALLOW_LIST, pathOf, redactQuery } from './redact.js'
 export type {
   Apm,

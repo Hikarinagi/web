@@ -72,6 +72,7 @@ describe('node telemetry', () => {
       key: 'hkapm_node',
       sampleRate: 1,
       requestIdHeader: 'hikari-request-id',
+      ignoreIncomingPaths: ['/health', '/nagi'],
     })
     expect(t.enabled).toBe(true)
 
@@ -121,6 +122,15 @@ describe('node telemetry', () => {
       failSpan(new Error('HTTP 400 invalid_grant'), { 'bangumi.stage': 'refresh' })
     })()
 
+    await (await fetch(`http://127.0.0.1:${upstreamPort}/nagi/v1/logs`)).text()
+    await (
+      await fetch(`http://127.0.0.1:${ingestPort}/v1/logs`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: '{"resourceLogs":[]}',
+      })
+    ).text()
+
     track('user.registered', { 'user.id': '42' })
     t.captureError(new RangeError('bad range'), { where: 'test' })
     await t.flush()
@@ -162,6 +172,11 @@ describe('node telemetry', () => {
     expect(attr(rootClient, 'hikari.entry')).toBe('unknown')
     expect(attr(rootClient, 'hikari.origin')).toBe('unknown')
     expect(attr(rootClient, 'hikari.entry_name')).toBeTruthy()
+
+    expect(serverOf('/nagi/v1/logs')).toBeUndefined()
+    expect(
+      spans.filter((s: any) => s.kind === 3 && attr(s, 'url.path')?.startsWith('/v1/')),
+    ).toEqual([])
 
     const fromBrowser = serverOf('/api/v3/galgames')
     expect(attr(fromBrowser, 'hikari.origin')).toBe('browser')

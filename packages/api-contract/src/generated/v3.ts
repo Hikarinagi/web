@@ -19046,11 +19046,12 @@ export interface components {
             rybbit_site_id: string | null;
         };
         ApmAlertDto: {
+            edge_failure?: components["schemas"]["ApmEdgeFailureDto"];
             fault_rate?: components["schemas"]["ApmFaultRateDto"];
             new_fault?: components["schemas"]["ApmNewFaultDto"];
             recipient_ids: number[];
             /** @enum {string} */
-            rule: "fault_rate" | "new_fault";
+            rule: "fault_rate" | "new_fault" | "edge_failure";
             /** Format: uri */
             url?: string;
         };
@@ -19063,6 +19064,13 @@ export interface components {
         };
         ApmAssigneesDto: {
             items: components["schemas"]["ApmAssigneeDto"][];
+        };
+        ApmEdgeFailureDto: {
+            environment: string;
+            requests: number;
+            routes: components["schemas"]["ApmRouteCountDto"][];
+            statuses: components["schemas"]["ApmStatusCountDto"][];
+            users: number;
         };
         ApmFaultDto: {
             environment: string;
@@ -19094,6 +19102,14 @@ export interface components {
         };
         ApmNotifyQueuedDto: {
             queued: boolean;
+        };
+        ApmRouteCountDto: {
+            count: number;
+            name: string;
+        };
+        ApmStatusCountDto: {
+            count: number;
+            status: number;
         };
         AppReleaseAndroidDto: {
             abi: string;

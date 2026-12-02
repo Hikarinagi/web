@@ -10,7 +10,10 @@ export const PRESETS = ['fastify', 'graphql', 'prisma', 'ioredis', 'schedule'] a
 
 export type Preset = (typeof PRESETS)[number]
 
-export function optionsFromEnv(env: NodeJS.ProcessEnv): NodeTelemetryOptions | null {
+export function optionsFromEnv(
+  env: NodeJS.ProcessEnv,
+  warn: (message: string) => void = message => process.stderr.write(`[apm] ${message}\n`),
+): NodeTelemetryOptions | null {
   const endpoint = env.APM_ENDPOINT?.trim()
   const key = env.APM_INGEST_KEY?.trim()
   const service = env.APM_SERVICE_NAME?.trim()
@@ -23,8 +26,24 @@ export function optionsFromEnv(env: NodeJS.ProcessEnv): NodeTelemetryOptions | n
     key,
     sampleRate: rateOf(env.APM_SAMPLE_RATE) ?? 1,
     sampleRates: sampleRatesFromEnv(env),
+    childSampleRate: childRateOf(env.APM_CHILD_SAMPLE_RATE, warn),
+    keepSlowMs: slowMsOf(env.APM_KEEP_SLOW_MS, warn),
     requestIdHeader: env.APM_REQUEST_ID_HEADER?.trim() || DEFAULT_REQUEST_ID_HEADER,
+    ignoreIncomingPaths: pathsOf(env.APM_IGNORE_INCOMING_PATHS, warn),
   }
+}
+
+function pathsOf(raw: string | undefined, warn: (message: string) => void): string[] | undefined {
+  const paths = (raw ?? '')
+    .split(',')
+    .map(path => path.trim().replace(/\/+$/, ''))
+    .filter(path => path.length > 0)
+  if (paths.length === 0) return undefined
+  const valid = paths.filter(path => path.startsWith('/'))
+  if (valid.length < paths.length) {
+    warn(`APM_IGNORE_INCOMING_PATHS "${raw}" has entries that do not start with "/"; skipping them`)
+  }
+  return valid.length > 0 ? valid : undefined
 }
 
 export function sampleRatesFromEnv(env: NodeJS.ProcessEnv): SampleRates {
@@ -42,6 +61,28 @@ function rateOf(raw: string | undefined): number | undefined {
   if (raw === undefined || raw.trim() === '') return undefined
   const rate = Number(raw)
   return Number.isFinite(rate) && rate >= 0 && rate <= 1 ? rate : undefined
+}
+
+function childRateOf(raw: string | undefined, warn: (message: string) => void): number | undefined {
+  if (raw === undefined || raw.trim() === '') return undefined
+  const rate = Number(raw)
+  if (!Number.isFinite(rate) || rate <= 0 || rate > 1) {
+    warn(`APM_CHILD_SAMPLE_RATE "${raw}" is not a rate in (0, 1]; keeping every child span`)
+    return undefined
+  }
+  const weight = Math.round(1 / rate)
+  if (Math.abs(weight * rate - 1) > 1e-9) {
+    warn(`APM_CHILD_SAMPLE_RATE "${raw}" is not of the form 1/N; using 1/${weight}`)
+  }
+  return 1 / weight
+}
+
+function slowMsOf(raw: string | undefined, warn: (message: string) => void): number | undefined {
+  if (raw === undefined || raw.trim() === '') return undefined
+  const ms = Number(raw)
+  if (Number.isFinite(ms) && ms >= 0) return ms
+  warn(`APM_KEEP_SLOW_MS "${raw}" is not a non-negative number; ignoring it`)
+  return undefined
 }
 
 export function presetsFromEnv(env: NodeJS.ProcessEnv): string[] {

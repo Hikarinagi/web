@@ -38,6 +38,73 @@ describe('optionsFromEnv', () => {
       })?.sampleRate,
     ).toBe(1)
   })
+
+  const base = { APM_ENDPOINT: 'x', APM_INGEST_KEY: 'k', APM_SERVICE_NAME: 's' }
+
+  it('reads child sampling and the slow threshold', () => {
+    const warn = vi.fn()
+    expect(
+      optionsFromEnv({ ...base, APM_CHILD_SAMPLE_RATE: '0.1', APM_KEEP_SLOW_MS: '2500' }, warn),
+    ).toMatchObject({ childSampleRate: 0.1, keepSlowMs: 2500 })
+    expect(optionsFromEnv({ ...base, APM_CHILD_SAMPLE_RATE: '1' }, warn)?.childSampleRate).toBe(1)
+    expect(optionsFromEnv({ ...base, APM_CHILD_SAMPLE_RATE: '0.05' }, warn)?.childSampleRate).toBe(
+      0.05,
+    )
+    const unset = optionsFromEnv({ ...base, APM_CHILD_SAMPLE_RATE: ' ' }, warn)
+    expect(unset?.childSampleRate).toBeUndefined()
+    expect(unset?.keepSlowMs).toBeUndefined()
+    expect(warn).not.toHaveBeenCalled()
+  })
+
+  it('reads the incoming paths to ignore', () => {
+    const warn = vi.fn()
+    expect(
+      optionsFromEnv({ ...base, APM_IGNORE_INCOMING_PATHS: ' /health, /nagi/ ,' }, warn)
+        ?.ignoreIncomingPaths,
+    ).toEqual(['/health', '/nagi'])
+    expect(optionsFromEnv({ ...base }, warn)?.ignoreIncomingPaths).toBeUndefined()
+    expect(
+      optionsFromEnv({ ...base, APM_IGNORE_INCOMING_PATHS: ' , ' }, warn)?.ignoreIncomingPaths,
+    ).toBeUndefined()
+    expect(warn).not.toHaveBeenCalled()
+    expect(
+      optionsFromEnv({ ...base, APM_IGNORE_INCOMING_PATHS: '/health,nagi' }, warn)
+        ?.ignoreIncomingPaths,
+    ).toEqual(['/health'])
+    expect(
+      optionsFromEnv({ ...base, APM_IGNORE_INCOMING_PATHS: 'nagi' }, warn)?.ignoreIncomingPaths,
+    ).toBeUndefined()
+    expect(warn).toHaveBeenCalledTimes(2)
+  })
+
+  it('rounds a rate that is not 1/N to the nearest one and warns', () => {
+    const warn = vi.fn()
+    expect(optionsFromEnv({ ...base, APM_CHILD_SAMPLE_RATE: '0.3' }, warn)?.childSampleRate).toBe(
+      1 / 3,
+    )
+    expect(warn).toHaveBeenCalledTimes(1)
+    expect(warn.mock.calls[0]![0]).toContain('1/3')
+    expect(optionsFromEnv({ ...base, APM_CHILD_SAMPLE_RATE: '0.7' }, warn)?.childSampleRate).toBe(1)
+    expect(warn).toHaveBeenCalledTimes(2)
+    expect(warn.mock.calls[1]![0]).toContain('1/1')
+  })
+
+  it('ignores invalid child rates and slow thresholds with a warning', () => {
+    for (const raw of ['0', '-0.1', '1.5', 'abc', 'Infinity']) {
+      const warn = vi.fn()
+      expect(
+        optionsFromEnv({ ...base, APM_CHILD_SAMPLE_RATE: raw }, warn)?.childSampleRate,
+      ).toBeUndefined()
+      expect(warn).toHaveBeenCalledTimes(1)
+      expect(warn.mock.calls[0]![0]).toContain('APM_CHILD_SAMPLE_RATE')
+    }
+    for (const raw of ['-1', 'slow']) {
+      const warn = vi.fn()
+      expect(optionsFromEnv({ ...base, APM_KEEP_SLOW_MS: raw }, warn)?.keepSlowMs).toBeUndefined()
+      expect(warn).toHaveBeenCalledTimes(1)
+      expect(warn.mock.calls[0]![0]).toContain('APM_KEEP_SLOW_MS')
+    }
+  })
 })
 
 describe('presets', () => {

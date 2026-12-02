@@ -7,6 +7,7 @@ export interface ExporterOptions {
   scope: string
   resource: Attributes
   fetch: typeof fetch
+  now: () => number
   flushIntervalMs: number
   maxQueue: number
   maxBatch: number
@@ -52,6 +53,19 @@ class Lane<T> {
     for (const batch of batches) await this.send(batch)
   }
 
+  deliver(item: T): void {
+    void this.post(this.encode([item])).catch(() => undefined)
+  }
+
+  private post(body: string): Promise<Response> {
+    return this.opts.fetch(`${this.opts.endpoint}${this.path}`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${this.opts.key}`, 'Content-Type': 'application/json' },
+      body,
+      keepalive: true,
+    })
+  }
+
   private async send(batch: Batch<T>): Promise<void> {
     const body = this.encode(batch.items)
     if (body.length > this.opts.maxBatchBytes && batch.items.length > 1) {
@@ -62,13 +76,7 @@ class Lane<T> {
     }
     let retry = false
     try {
-      const response = await this.opts.fetch(`${this.opts.endpoint}${this.path}`, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${this.opts.key}`, 'Content-Type': 'application/json' },
-        body,
-        keepalive: true,
-      })
-      retry = RETRYABLE.has(response.status)
+      retry = RETRYABLE.has((await this.post(body)).status)
     } catch {
       retry = true
     }
@@ -104,6 +112,11 @@ export class Exporter {
     if (this.stopped) return
     this.logs.enqueue(record)
     this.schedule()
+  }
+
+  sendNow(record: LogRecord): void {
+    if (this.stopped) return
+    this.logs.deliver({ ...record, observedMs: this.opts.now() })
   }
 
   get pending(): number {
