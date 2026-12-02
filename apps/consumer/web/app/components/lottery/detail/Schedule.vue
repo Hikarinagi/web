@@ -1,13 +1,17 @@
 <script setup lang="ts">
   import { Time, Timeline } from '@hina-ui/vue'
-  import type { LotteryPageData } from '~~/server/api/pages/lotteries/[id].get'
+  import type { BackendLottery } from '~/features/lottery/lottery'
 
-  const props = defineProps<{ lottery: LotteryPageData['lottery'] }>()
+  const props = defineProps<{ lottery: BackendLottery }>()
 
   const { t } = useLocaleText()
   const steps = computed(() => {
     const l = props.lottery
-    const reached = { SCHEDULED: 0, OPEN: 1, DRAWING: 2, ANNOUNCED: 3 }[l.phase]
+    const started = Date.parse(l.starts_at) <= Date.parse(l.cancelled_at ?? '') ? 1 : 0
+    const reached =
+      l.phase === 'CANCELLED'
+        ? started
+        : { SCHEDULED: 0, OPEN: 1, DRAWING: 2, ANNOUNCED: 3 }[l.phase]
     return [
       { id: 'start', title: t('lottery.schedule.start'), at: l.starts_at, note: '' },
       { id: 'draw', title: t('lottery.schedule.draw'), at: l.draws_at, note: '' },

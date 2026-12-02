@@ -9,10 +9,10 @@
   const { t } = useLocaleText()
 
   const items = [
-    { label: '我的装扮', icon: Shirt, to: '/me/decoration' },
-    { label: '我的道具', icon: Package, to: '/me/items' },
+    { label: t('layout.userMenu.decoration'), icon: Shirt, to: '/me/decoration' },
+    { label: t('layout.userMenu.items'), icon: Package, to: '/me/items' },
     { label: t('lottery.myPrizes'), icon: Gift, to: '/me/prizes' },
-    { label: '下载中心', icon: Download, to: '/me/downloads' },
+    { label: t('layout.userMenu.downloads'), icon: Download, to: '/me/downloads' },
   ]
 </script>
 

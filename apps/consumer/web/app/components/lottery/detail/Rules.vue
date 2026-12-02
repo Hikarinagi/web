@@ -1,29 +1,35 @@
 <script setup lang="ts">
   import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
+    Collapsible,
+    CollapsibleContent,
+    CollapsibleTrigger,
+    DisclosureIcon,
     Heading,
     Stack,
     Text,
     Time,
   } from '@hina-ui/vue'
-  import type { LotteryPageData } from '~~/server/api/pages/lotteries/[id].get'
+  import { conditionLabel } from '~/features/lottery/labels'
+  import type { BackendLottery } from '~/features/lottery/lottery'
 
-  defineProps<{ lottery: LotteryPageData['lottery'] }>()
+  defineProps<{ lottery: BackendLottery }>()
 
   const { t } = useLocaleText()
 </script>
 
 <template>
-  <Stack as="section" gap="md">
-    <Heading :level="2" size="lg">{{ t('lottery.rules.title') }}</Heading>
-    <Accordion type="multiple">
-      <AccordionItem value="join">
-        <AccordionTrigger>{{ t('lottery.rules.conditions') }}</AccordionTrigger>
-        <AccordionContent>
+  <Collapsible>
+    <Stack gap="md" align="start">
+      <CollapsibleTrigger as-child>
+        <Button variant="link" size="sm" tone="neutral">
+          <template #trailing><DisclosureIcon /></template>
+          {{ t('lottery.rules.title') }}
+        </Button>
+      </CollapsibleTrigger>
+      <CollapsibleContent class="w-full">
+        <Stack gap="lg">
           <Stack gap="xs">
+            <Heading :level="3" size="sm">{{ t('lottery.rules.conditions') }}</Heading>
             <Text
               v-for="(item, index) in lottery.conditions"
               :key="item.kind"
@@ -31,12 +37,9 @@
               size="sm"
               class="m-0!"
             >
-              {{ index + 1 }}.
-              {{
-                item.kind === 'PRESET' ? lottery.preset_label : t(`lottery.condition.${item.kind}`)
-              }}
+              {{ index + 1 }}. {{ conditionLabel(lottery, item.kind) }}
             </Text>
-            <Text as="p" size="sm" tone="muted" class="m-0! pt-1 leading-relaxed">
+            <Text as="p" size="sm" tone="muted" class="m-0! leading-relaxed">
               {{
                 lottery.min_account_days > 0
                   ? t('lottery.rules.limitsWithAge', { days: lottery.min_account_days })
@@ -44,18 +47,12 @@
               }}
             </Text>
           </Stack>
-        </AccordionContent>
-      </AccordionItem>
-      <AccordionItem value="time">
-        <AccordionTrigger>{{ t('lottery.rules.time') }}</AccordionTrigger>
-        <AccordionContent>
-          <LotteryDetailSchedule :lottery="lottery" />
-        </AccordionContent>
-      </AccordionItem>
-      <AccordionItem value="draw">
-        <AccordionTrigger>{{ t('lottery.claim') }}</AccordionTrigger>
-        <AccordionContent>
-          <Stack gap="sm">
+          <Stack gap="xs">
+            <Heading :level="3" size="sm">{{ t('lottery.rules.time') }}</Heading>
+            <LotteryDetailSchedule :lottery="lottery" />
+          </Stack>
+          <Stack gap="xs">
+            <Heading :level="3" size="sm">{{ t('lottery.rules.claim') }}</Heading>
             <Text as="p" size="sm" tone="muted" class="m-0! leading-relaxed">
               {{ t('lottery.rules.delivery', { days: lottery.claim_days }) }}
             </Text>
@@ -73,25 +70,21 @@
               }}
             </Text>
           </Stack>
-        </AccordionContent>
-      </AccordionItem>
-      <AccordionItem value="fair">
-        <AccordionTrigger>{{ t('lottery.rules.method') }}</AccordionTrigger>
-        <AccordionContent>
-          <LotteryDetailFairness :lottery="lottery" />
-        </AccordionContent>
-      </AccordionItem>
-      <AccordionItem value="host">
-        <AccordionTrigger>{{ t('lottery.rules.contact') }}</AccordionTrigger>
-        <AccordionContent>
-          <Text as="p" size="sm" tone="muted" class="m-0!">{{ lottery.contact }}</Text>
-        </AccordionContent>
-      </AccordionItem>
-    </Accordion>
-    <Text as="p" size="xs" tone="faint" class="m-0!">
-      <LocaleMessage keypath="lottery.rules.locked">
-        <template #time><Time :value="lottery.published_at" /></template>
-      </LocaleMessage>
-    </Text>
-  </Stack>
+          <Stack gap="xs">
+            <Heading :level="3" size="sm">{{ t('lottery.rules.method') }}</Heading>
+            <LotteryDetailFairness :lottery="lottery" />
+          </Stack>
+          <Stack gap="xs">
+            <Heading :level="3" size="sm">{{ t('lottery.rules.contact') }}</Heading>
+            <Text as="p" size="sm" tone="muted" class="m-0!">{{ lottery.contact }}</Text>
+          </Stack>
+          <Text as="p" size="xs" tone="faint" class="m-0!">
+            <LocaleMessage keypath="lottery.rules.locked">
+              <template #time><Time :value="lottery.published_at" /></template>
+            </LocaleMessage>
+          </Text>
+        </Stack>
+      </CollapsibleContent>
+    </Stack>
+  </Collapsible>
 </template>

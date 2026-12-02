@@ -1653,6 +1653,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/lotteries/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminLotteryController_getOptions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/lotteries/{id}": {
         parameters: {
             query?: never;
@@ -1679,6 +1695,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["AdminLotteryController_announce"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/lotteries/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminLotteryController_cancel"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1717,6 +1749,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/lotteries/{id}/draw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminLotteryController_draw"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/lotteries/{id}/entries": {
         parameters: {
             query?: never;
@@ -1743,6 +1791,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["AdminLotteryController_publish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/lotteries/{id}/refill": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminLotteryController_refill"];
         delete?: never;
         options?: never;
         head?: never;
@@ -7231,6 +7295,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["ArticleController_toggleLike"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/articles/{id}/lottery": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["LotteryController_byArticle"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -16823,9 +16903,17 @@ export interface components {
             passed: boolean;
         };
         AdminLotteryDto: {
+            /** Format: date-time */
+            announce_by: string;
             announce_hours: number;
             /** Format: date-time */
             announced_at: string | null;
+            article: components["schemas"]["AdminLotteryHomeDto"] | null;
+            article_id: number | null;
+            beacon: components["schemas"]["LotteryBeaconDto"] | null;
+            cancel_reason: string | null;
+            /** Format: date-time */
+            cancelled_at: string | null;
             claim_days: number;
             condition_preset: components["schemas"]["AdminLotteryPresetDto"] | null;
             condition_preset_id: number | null;
@@ -16835,12 +16923,15 @@ export interface components {
             /** Format: date-time */
             draws_at: string;
             entry_count: number;
+            /** Format: date-time */
+            frozen_at: string | null;
             id: number;
             min_account_days: number;
             organizer: components["schemas"]["UserRefDto"];
             organizer_id: number;
-            post: components["schemas"]["AdminLotteryPostDto"] | null;
+            post: components["schemas"]["AdminLotteryHomeDto"] | null;
             post_id: number | null;
+            preset_label: string | null;
             prize_count: number;
             prizes: components["schemas"]["AdminLotteryPrizeDto"][];
             /** Format: date-time */
@@ -16848,7 +16939,7 @@ export interface components {
             refill: boolean;
             require_comment: boolean;
             require_follow: boolean;
-            seed_hash: string | null;
+            stalled: components["schemas"]["LotteryStall"] | null;
             standby_count: number;
             /** Format: date-time */
             starts_at: string;
@@ -16864,7 +16955,13 @@ export interface components {
             id: number;
             user: components["schemas"]["UserRefDto"];
         };
+        AdminLotteryHomeDto: {
+            content_text: string;
+            id: number;
+            title: string;
+        };
         AdminLotteryListItemDto: {
+            article_id: number | null;
             /** Format: date-time */
             draws_at: string;
             entry_count: number;
@@ -16879,10 +16976,9 @@ export interface components {
             /** Format: date-time */
             updated_at: string;
         };
-        AdminLotteryPostDto: {
-            content_text: string;
-            id: number;
-            title: string;
+        AdminLotteryOptionsDto: {
+            decorations: components["schemas"]["AdminLotteryPresetDto"][];
+            presets: components["schemas"]["AdminLotteryPresetDto"][];
         };
         AdminLotteryPresetDto: {
             id: number;
@@ -19434,6 +19530,9 @@ export interface components {
             failed_ids: number[];
             succeeded: number;
         };
+        CancelLotteryDto: {
+            reason: string;
+        };
         CandidateEntryDto: {
             id: number;
             label: string;
@@ -20723,6 +20822,9 @@ export interface components {
             reason: string;
             revision: number;
             type: components["schemas"]["EntryType"];
+        };
+        DeliverLotteryWinnerDto: {
+            account: string;
         };
         DeveloperAppCreatedDto: {
             /**
@@ -24591,6 +24693,14 @@ export interface components {
             outcomes: components["schemas"]["LookupOutcomesDto"];
             state: components["schemas"]["WikiAgentState"];
         };
+        LotteryBeaconDto: {
+            /** Format: date-time */
+            at: string;
+            chain_hash: string;
+            randomness: string | null;
+            round: number;
+            url: string;
+        };
         /** @enum {string} */
         LotteryCheckKey: "PRIZES" | "CONTENT" | "CODES" | "VALUES" | "CAP" | "CARRIER" | "SCHEDULE" | "CONTACT";
         LotteryCodeDto: {
@@ -24607,6 +24717,11 @@ export interface components {
             /** Format: date-time */
             announce_by: string;
             announce_hours: number;
+            article_id: number | null;
+            beacon: components["schemas"]["LotteryBeaconDto"] | null;
+            cancel_reason: string | null;
+            /** Format: date-time */
+            cancelled_at: string | null;
             claim_days: number;
             conditions: components["schemas"]["LotteryConditionDto"][];
             contact: string;
@@ -24623,8 +24738,6 @@ export interface components {
             /** Format: date-time */
             published_at: string | null;
             refill: boolean;
-            seed: string | null;
-            seed_hash: string | null;
             standby_count: number;
             /** Format: date-time */
             starts_at: string;
@@ -24638,7 +24751,7 @@ export interface components {
             user_id: number;
         };
         /** @enum {string} */
-        LotteryPhase: "SCHEDULED" | "OPEN" | "DRAWING" | "ANNOUNCED";
+        LotteryPhase: "SCHEDULED" | "OPEN" | "DRAWING" | "ANNOUNCED" | "CANCELLED";
         LotteryPrizeDto: {
             account_label: string | null;
             decoration: components["schemas"]["EquippedFrameDto"] | null;
@@ -24669,6 +24782,7 @@ export interface components {
         /** @enum {string} */
         LotteryPrizeKind: "POINTS" | "DECORATION" | "CODE" | "ACCOUNT";
         LotteryResultDto: {
+            account: string | null;
             /** Format: date-time */
             claim_by: string | null;
             exclusion: components["schemas"]["LotteryExclusion"] | null;
@@ -24682,7 +24796,9 @@ export interface components {
         /** @enum {string} */
         LotteryResultKind: "WON" | "STANDBY" | "LOST" | "EXCLUDED" | "REVOKED";
         /** @enum {string} */
-        LotteryStatus: "DRAFT" | "PUBLISHED" | "DRAWN" | "ANNOUNCED";
+        LotteryStall: "FREEZE" | "PICK";
+        /** @enum {string} */
+        LotteryStatus: "DRAFT" | "PUBLISHED" | "DRAWN" | "ANNOUNCED" | "CANCELLED";
         LotteryViewerDto: {
             ineligible: components["schemas"]["LotteryExclusion"] | null;
             joined: boolean;
@@ -26699,6 +26815,7 @@ export interface components {
             status: components["schemas"]["LotteryWinnerStatus"];
         };
         MyLotteryRefDto: {
+            article_id: number | null;
             id: number;
             post_id: number | null;
             title: string;
@@ -32607,6 +32724,7 @@ export interface components {
         };
         UpsertLotteryDto: {
             announce_hours: number;
+            article_id?: number | null;
             claim_days: number;
             condition_preset_id?: number | null;
             contact: string;
@@ -36290,6 +36408,25 @@ export interface operations {
             };
         };
     };
+    AdminLotteryController_getOptions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminLotteryOptionsDto"];
+                };
+            };
+        };
+    };
     AdminLotteryController_getById: {
         parameters: {
             query?: never;
@@ -36376,6 +36513,31 @@ export interface operations {
             };
         };
     };
+    AdminLotteryController_cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CancelLotteryDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminLotteryDto"];
+                };
+            };
+        };
+    };
     AdminLotteryController_checks: {
         parameters: {
             query?: never;
@@ -36414,6 +36576,27 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AdminLotteryPrizeCodesDto"][];
+                };
+            };
+        };
+    };
+    AdminLotteryController_draw: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminLotteryDto"];
                 };
             };
         };
@@ -36466,6 +36649,27 @@ export interface operations {
             };
         };
     };
+    AdminLotteryController_refill: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminLotteryWinnerDto"][];
+                };
+            };
+        };
+    };
     AdminLotteryController_getWinners: {
         parameters: {
             query?: never;
@@ -36497,7 +36701,11 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeliverLotteryWinnerDto"];
+            };
+        };
         responses: {
             200: {
                 headers: {
@@ -45780,6 +45988,27 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ArticleLikeStateDto"];
+                };
+            };
+        };
+    };
+    LotteryController_byArticle: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LotteryDto"] | null;
                 };
             };
         };

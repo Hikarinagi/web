@@ -211,6 +211,8 @@
   "lottery.remind.body": { "prize_name": "argument", "claim_by": "date" },
   "lottery.delivered.title": { "lottery_title": "argument" },
   "lottery.delivered.body": { "prize_name": "argument", "account": "argument" },
+  "lottery.cancelled.title": { "lottery_title": "argument" },
+  "lottery.cancelled.body": { "reason": "argument" },
   "review.reason.bundle": {},
   "review.reason.chinese_script": {},
   "review.reason.unsettled": {},

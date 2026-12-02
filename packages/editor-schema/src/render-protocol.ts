@@ -75,10 +75,10 @@ export const RENDERER_OUTPUT_DATA_ATTRS: readonly RenderedDataAttr[] = [
 ]
 
 export const SAFE_INTERNAL_LINK_REGEX =
-  /^\/(?:articles|posts|galgames|light-novels|light-novel-volumes|mangas|manga-volumes|people|producers|characters|tags|users|sections|topics|lotteries)(?:\/|$|\?|#)/i
+  /^\/(?:articles|posts|galgames|light-novels|light-novel-volumes|mangas|manga-volumes|people|producers|characters|tags|users|sections|topics)(?:\/|$|\?|#)/i
 
 export const ALLOWED_LINK_URI_REGEXP =
-  /^(?:https:\/\/|\/(?:articles|posts|galgames|light-novels|light-novel-volumes|mangas|manga-volumes|people|producers|characters|tags|users|sections|topics|lotteries))/i
+  /^(?:https:\/\/|\/(?:articles|posts|galgames|light-novels|light-novel-volumes|mangas|manga-volumes|people|producers|characters|tags|users|sections|topics))/i
 
 export const FORBIDDEN_MEDIA_SRC_SCHEME_REGEX = /^(?:javascript|data|vbscript|file):/i
 

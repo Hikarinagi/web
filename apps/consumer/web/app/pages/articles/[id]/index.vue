@@ -20,6 +20,12 @@
   )
   useViewPing('article', articleId)
 
+  const carriedLottery = computed(() => {
+    const lottery = data.value?.lottery
+    const inBody = data.value?.article.entity_summaries.lotteries.some(l => l.id === lottery?.id)
+    return lottery && !inBody ? lottery : null
+  })
+
   const seo = computed(() => (data.value ? articleSeo(data.value) : null))
 
   useHikariSeoMeta({
@@ -57,6 +63,7 @@
         preset="article"
         class="mt-8"
       />
+      <LotteryCard v-if="carriedLottery" :initial="carriedLottery" class="mt-8" />
       <ArticleFooter
         :article="data.article"
         :favorited="data.favorite?.favorited ?? false"

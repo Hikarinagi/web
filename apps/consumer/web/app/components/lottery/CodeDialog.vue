@@ -2,11 +2,7 @@
   import { Button, CopyButton, Dialog, Inline, Spinner, Stack, Text } from '@hina-ui/vue'
   import type { BackendLotteryPrize } from '~/features/lottery/lottery'
 
-  const props = defineProps<{
-    winnerId: number
-    prize: BackendLotteryPrize
-    lotteryTitle: string
-  }>()
+  const props = defineProps<{ winnerId: number; prize: BackendLotteryPrize }>()
   const emit = defineEmits<{ claimed: [] }>()
 
   const { t } = useLocaleText()
@@ -28,15 +24,14 @@
 </script>
 
 <template>
-  <Dialog v-model:open="open" :title="t('lottery.code.title')" size="sm">
+  <Dialog
+    v-model:open="open"
+    :title="t('lottery.code.title')"
+    :description="t('lottery.prize.title', { tier: prize.tier, name: prize.name })"
+    size="sm"
+  >
     <template #content>
       <Stack gap="md">
-        <Stack gap="none">
-          <Text as="span" size="sm" weight="medium">
-            {{ t('lottery.prize.title', { tier: prize.tier, name: prize.name }) }}
-          </Text>
-          <Text as="span" size="xs" tone="muted">{{ lotteryTitle }}</Text>
-        </Stack>
         <Inline
           gap="sm"
           align="center"

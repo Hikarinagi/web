@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { Button, Dialog, Form, FormField, Input, Text, toast } from '@hina-ui/vue'
+  import { Button, Dialog, Form, FormField, Input, toast } from '@hina-ui/vue'
   import type { BackendLotteryPrize } from '~/features/lottery/lottery'
   import { claimAccountSchema } from '~/features/lottery/schemas/claim.schema'
   import { getFieldErrors } from '~/utils/api/error'
@@ -46,13 +46,11 @@
   <Dialog
     v-model:open="open"
     :title="initial ? t('lottery.account.edit') : t('lottery.account.fill')"
+    :description="t('lottery.prize.title', { tier: prize.tier, name: prize.name })"
     size="sm"
     :locked="submitting"
   >
     <template #content>
-      <Text as="p" size="sm" tone="muted" class="mt-0! mb-4!">
-        {{ t('lottery.prize.title', { tier: prize.tier, name: prize.name }) }}
-      </Text>
       <Form
         ref="form"
         :values="values"

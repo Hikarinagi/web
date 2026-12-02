@@ -6,6 +6,7 @@
   definePageMeta({ layout: 'default', middleware: 'auth' })
 
   const auth = useAuthStore()
+  const { t } = useLocaleText()
 
   const { data } = await useHikariApiData('/api/pages/me', { fatal: true })
 
@@ -20,14 +21,14 @@
     },
   )
 
-  useHikariSeoMeta({ title: '我的', appendSiteName: true })
+  useHikariSeoMeta({ title: t('layout.me.title'), appendSiteName: true })
 </script>
 
 <template>
   <Stack v-if="data" gap="lg" class="py-8">
     <Stack as="header" gap="xs">
-      <Heading :level="1" size="2xl" class="font-bold">我的</Heading>
-      <Text size="sm" tone="muted">装扮、道具与下载</Text>
+      <Heading :level="1" size="2xl" class="font-bold">{{ t('layout.me.title') }}</Heading>
+      <Text size="sm" tone="muted">{{ t('layout.me.subtitle') }}</Text>
     </Stack>
 
     <Flex direction="col" gap="lg" class="lg:flex-row lg:items-start lg:gap-8">

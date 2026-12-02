@@ -17,6 +17,9 @@ const lottery: BackendLottery = {
     role: 'USER',
   },
   post_id: 3,
+  article_id: null,
+  cancelled_at: null,
+  cancel_reason: null,
   published_at: '2026-11-01T00:00:00.000Z',
   starts_at: '2026-11-01T00:00:00.000Z',
   draws_at: '2026-11-20T12:00:00.000Z',
@@ -28,8 +31,7 @@ const lottery: BackendLottery = {
   min_account_days: 30,
   contact: 'host@example.com',
   participant_count: 10,
-  seed_hash: null,
-  seed: null,
+  beacon: null,
   prizes: [],
   conditions: [],
   preset_label: '发表过 3 篇评分',
@@ -47,6 +49,7 @@ const result = (
   standby_rank: null,
   exclusion: null,
   revoke_note: null,
+  account: null,
   ...overrides,
 })
 

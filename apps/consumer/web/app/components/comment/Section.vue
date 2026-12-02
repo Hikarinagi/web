@@ -109,9 +109,9 @@
   async function focusRoot(scroll: boolean) {
     if (!props.allowComment) return
     setReplyTarget(null)
-    if (scroll) unrefElement(sectionRef)?.scrollIntoView({ block: 'start', behavior: 'smooth' })
     await nextTick()
     rootComposer.value?.focus()
+    if (scroll) unrefElement(sectionRef)?.scrollIntoView({ block: 'start', behavior: 'smooth' })
   }
 
   function handleHash(hash: string) {

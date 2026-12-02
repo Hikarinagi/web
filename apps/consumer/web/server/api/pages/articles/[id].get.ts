@@ -16,7 +16,7 @@ async function handler(event: H3Event) {
   const article = await fetchBackendData(event, '/api/v3/articles/{id}', { path: { id } })
   const authorId = article.creator?.id ?? null
 
-  const [author, recent_articles, other_reviews, comments, favorite] = await Promise.all([
+  const [author, recent_articles, other_reviews, comments, favorite, lottery] = await Promise.all([
     authorId
       ? fetchBackendData(event, '/api/v3/user/{id}', { path: { id: authorId } }).catch(() => null)
       : null,
@@ -35,9 +35,10 @@ async function handler(event: H3Event) {
     fetchBackendData(event, '/api/v3/user/me/favorite/articles/{article_id}', {
       path: { article_id: id },
     }).catch(() => null),
+    fetchBackendData(event, '/api/v3/articles/{id}/lottery', { path: { id } }).catch(() => null),
   ])
 
-  return { article, author, recent_articles, other_reviews, comments, favorite }
+  return { article, author, recent_articles, other_reviews, comments, favorite, lottery }
 }
 
 export type ArticlePageData = Awaited<ReturnType<typeof handler>>

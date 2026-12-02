@@ -1,18 +1,24 @@
 <script setup lang="ts">
-  import { Button, CopyButton, Inline, Stack, Text } from '@hina-ui/vue'
+  import { Button, CopyButton, Inline, Link, Stack, Text, Time } from '@hina-ui/vue'
   import { Download } from '@lucide/vue'
-  import type { LotteryPageData } from '~~/server/api/pages/lotteries/[id].get'
+  import type { BackendLottery } from '~/features/lottery/lottery'
 
-  const props = defineProps<{ lottery: LotteryPageData['lottery'] }>()
+  const props = defineProps<{ lottery: BackendLottery }>()
 
   const { t } = useLocaleText()
   const downloading = ref(false)
-  const values = computed(() =>
-    [
-      { label: t('lottery.fairness.seedHash'), value: props.lottery.seed_hash },
-      { label: t('lottery.fairness.seed'), value: props.lottery.seed },
-    ].flatMap(item => (item.value ? [{ label: item.label, value: item.value }] : [])),
-  )
+  const produced = computed(() => {
+    const at = props.lottery.beacon?.at
+    return at ? Date.parse(at) <= Date.now() : false
+  })
+  const values = computed(() => {
+    const { beacon } = props.lottery
+    if (!beacon) return []
+    return [
+      { label: t('lottery.fairness.round'), value: String(beacon.round) },
+      { label: t('lottery.fairness.randomness'), value: beacon.randomness },
+    ].flatMap(item => (item.value ? [{ label: item.label, value: item.value }] : []))
+  })
 
   async function download() {
     downloading.value = true
@@ -57,8 +63,18 @@
         <Text as="span" size="sm" truncate class="min-w-0 flex-1 font-mono">{{ item.value }}</Text>
         <CopyButton :text="item.value" :label="t('lottery.fairness.copy', { label: item.label })" />
       </Inline>
+      <Text v-if="lottery.beacon" as="p" size="sm" tone="muted" class="m-0! leading-relaxed">
+        <LocaleMessage
+          :keypath="produced ? 'lottery.fairness.produced' : 'lottery.fairness.pending'"
+        >
+          <template #time><Time :value="lottery.beacon.at" /></template>
+        </LocaleMessage>
+        <Link v-if="produced" :href="lottery.beacon.url" target="_blank" rel="noopener noreferrer">
+          {{ t('lottery.fairness.check') }}
+        </Link>
+      </Text>
     </Stack>
-    <Stack v-if="lottery.seed" gap="sm">
+    <Stack v-if="lottery.beacon?.randomness" gap="sm">
       <Text as="p" size="sm" tone="muted" class="m-0! leading-relaxed">
         {{ t('lottery.fairness.verify') }}
       </Text>

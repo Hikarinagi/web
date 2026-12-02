@@ -1,6 +1,7 @@
 <script setup lang="ts">
-  import { Card, Stack, Tag, Text, Time } from '@hina-ui/vue'
-  import { NuxtLink } from '#components'
+  import { Card, Divider, Inline, Spinner, Stack, Text } from '@hina-ui/vue'
+  import { Check, ChevronRight } from '@lucide/vue'
+  import { prizeSummary } from '~/features/lottery/labels'
   import type { BackendLottery } from '~/features/lottery/lottery'
   import { useLotteryEntry } from '~/features/lottery/useLotteryEntry'
 
@@ -10,163 +11,103 @@
 
   const { t } = useLocaleText()
   const entry = useLotteryEntry(() => props.initial)
-  const { lottery, joining, join } = entry
+  const {
+    lottery,
+    ineligible,
+    joinable,
+    result,
+    prize,
+    action,
+    opening,
+    claimOpen,
+    joining,
+    show,
+    join,
+    refresh,
+  } = entry
 
-  const claimOpen = ref(false)
   const lead = computed(() => lottery.value.prizes[0] ?? null)
-  const total = computed(() => lottery.value.prizes.reduce((sum, item) => sum + item.quantity, 0))
-  const result = computed(() => lottery.value.viewer.result)
-  const prize = computed(() =>
-    result.value?.kind === 'WON'
-      ? (lottery.value.prizes.find(item => item.id === result.value?.prize_id) ?? null)
-      : null,
-  )
-  const claimable = computed(
+  const summary = computed(() => prizeSummary(lottery.value.prizes))
+  const joined = computed(
     () =>
-      prize.value &&
-      (prize.value.kind === 'CODE' || prize.value.kind === 'ACCOUNT') &&
-      result.value?.status === 'PENDING',
-  )
-  const reason = computed(() =>
-    result.value?.exclusion
-      ? t(`lottery.exclusion.${result.value.exclusion}`, {
-          days: lottery.value.min_account_days,
-          preset: lottery.value.preset_label,
-        })
-      : '',
+      lottery.value.viewer.joined &&
+      (lottery.value.phase === 'OPEN' || lottery.value.phase === 'DRAWING'),
   )
 </script>
 
 <template>
   <Card
     :padded="false"
-    class="hn-state-layer relative flex hn-interactive items-center gap-3 rounded-xl p-3 shadow-xs hn-press-none"
+    class="hn-state-layer relative hn-interactive rounded-xl [text-spacing-trim:trim-start] hn-press-none"
   >
-    <NuxtLink
-      :to="`/lotteries/${lottery.id}`"
+    <button
+      type="button"
       class="absolute inset-0 rounded-xl"
-      :aria-label="lottery.title"
+      :aria-label="t('lottery.view', { title: lottery.title })"
+      :aria-busy="opening"
+      :disabled="opening"
+      @click="show"
     />
 
-    <LotteryPrizeImage v-if="lead" :prize="lead" class="size-16" />
+    <Inline gap="none" align="center" :wrap="false" class="gap-3 p-3">
+      <LotteryPrizeImage v-if="lead" :prize="lead" class="size-14" />
+      <Stack gap="none" class="min-w-0 flex-1 gap-1">
+        <Text as="p" weight="semibold" truncate class="m-0!">{{ lottery.title }}</Text>
+        <Text v-if="summary" as="p" size="sm" tone="muted" truncate class="m-0!">
+          {{ summary }}
+        </Text>
+      </Stack>
+    </Inline>
 
-    <Stack gap="none" justify="between" class="min-w-0 flex-1 self-stretch">
-      <Text as="p" size="sm" weight="semibold" truncate class="m-0!">{{ lottery.title }}</Text>
-      <Text v-if="lead" as="p" size="xs" tone="muted" truncate class="m-0!">
-        {{
-          total > lead.quantity
-            ? t('lottery.prize.summary', { name: lead.name, total })
-            : t('lottery.prize.summaryOne', { name: lead.name, quantity: lead.quantity })
-        }}
-      </Text>
-      <Text v-if="prize" as="p" size="xs" tone="accent" weight="medium" truncate class="m-0!">
-        {{ t('lottery.result.wonTier', { tier: prize.tier }) }}
-      </Text>
-      <Text
-        v-else-if="result?.kind === 'STANDBY'"
-        as="p"
-        size="xs"
-        tone="muted"
-        truncate
-        class="m-0!"
-      >
-        {{ t('lottery.result.standby', { rank: result.standby_rank }) }}
-      </Text>
-      <Text
-        v-else-if="result?.kind === 'EXCLUDED'"
-        as="p"
-        size="xs"
-        tone="warning"
-        truncate
-        class="m-0!"
-      >
-        {{ t('lottery.result.excludedReason', { reason }) }}
-      </Text>
-      <Text
-        v-else-if="result?.kind === 'REVOKED'"
-        as="p"
-        size="xs"
-        tone="danger"
-        truncate
-        class="m-0!"
-      >
-        {{ t('lottery.result.revokedNote', { note: result.revoke_note }) }}
-      </Text>
-      <Text v-else-if="result?.kind === 'LOST'" as="p" size="xs" tone="faint" truncate class="m-0!">
-        {{ t('lottery.result.lost') }}
-      </Text>
-      <Text
-        v-else-if="lottery.phase === 'SCHEDULED'"
-        as="p"
-        size="xs"
-        tone="faint"
-        truncate
-        class="m-0!"
-      >
-        <LocaleMessage keypath="lottery.phase.scheduled">
-          <template #time><Time :value="lottery.starts_at" /></template>
-        </LocaleMessage>
-      </Text>
-      <Text
-        v-else-if="lottery.phase === 'OPEN'"
-        as="p"
-        size="xs"
-        tone="faint"
-        truncate
-        class="m-0!"
-      >
-        <LocaleMessage keypath="lottery.phase.open" :params="{ count: lottery.participant_count }">
-          <template #time><Time :value="lottery.draws_at" />{{ ' ' }}</template>
-        </LocaleMessage>
-      </Text>
-      <Text
-        v-else-if="lottery.phase === 'DRAWING'"
-        as="p"
-        size="xs"
-        tone="faint"
-        truncate
-        class="m-0!"
-      >
-        <LocaleMessage keypath="lottery.phase.drawing">
-          <template #time><Time :value="lottery.announce_by" /></template>
-        </LocaleMessage>
-      </Text>
-      <Text v-else as="p" size="xs" tone="faint" truncate class="m-0!">
-        {{ t('lottery.phase.announced') }}
-      </Text>
-    </Stack>
+    <Divider />
 
-    <Stack gap="none" class="relative z-1 shrink-0">
-      <Button v-if="claimable" size="sm" @click="claimOpen = true">{{ t('lottery.claim') }}</Button>
-      <Tag v-else-if="lottery.phase === 'OPEN' && lottery.viewer.joined" tone="success">
-        {{ t('lottery.joined') }}
-      </Tag>
-      <Button
-        v-else-if="lottery.phase === 'OPEN' && !lottery.viewer.ineligible"
-        size="sm"
-        login-required
-        :loading="joining"
-        @click="join"
-      >
-        {{ t('lottery.join') }}
-      </Button>
-    </Stack>
+    <Inline
+      gap="none"
+      align="center"
+      justify="between"
+      :wrap="false"
+      class="min-h-12 gap-3 py-2 pr-2 pl-3"
+    >
+      <Stack gap="none" class="min-w-0">
+        <LotteryCardStatus :lottery="lottery" :prize="prize" :ineligible="ineligible" />
+      </Stack>
+      <Inline gap="none" align="center" :wrap="false" class="relative z-1 shrink-0">
+        <Spinner v-if="opening" size="sm" class="mx-2" />
+        <Button
+          v-else-if="action"
+          size="sm"
+          :variant="result?.status === 'PENDING' ? 'solid' : 'soft'"
+          :tone="result?.status === 'PENDING' ? 'accent' : 'neutral'"
+          @click="claimOpen = true"
+        >
+          {{ t(`lottery.action.${action}`) }}
+        </Button>
+        <Button v-else-if="joinable" size="sm" login-required :loading="joining" @click="join">
+          {{ t('lottery.joinTitle') }}
+        </Button>
+        <Inline v-else-if="joined" gap="none" align="center" class="gap-1 px-1">
+          <Check class="size-4 text-success-text" />
+          <Text as="span" size="sm" weight="medium" tone="success">{{ t('lottery.joined') }}</Text>
+        </Inline>
+        <ChevronRight v-else class="pointer-events-none size-4 text-faint" />
+      </Inline>
+    </Inline>
 
-    <LotteryJoinDialog v-if="lottery.phase === 'OPEN' && !lottery.viewer.joined" :entry="entry" />
+    <LotteryDetails :entry="entry" />
     <LotteryCodeDialog
-      v-if="claimable && prize?.kind === 'CODE' && result?.winner_id"
+      v-if="prize?.kind === 'CODE' && result?.winner_id"
       v-model:open="claimOpen"
       :winner-id="result.winner_id"
       :prize="prize"
-      :lottery-title="lottery.title"
-      @claimed="entry.refresh"
+      @claimed="refresh"
     />
     <LotteryAccountDialog
-      v-else-if="claimable && prize?.kind === 'ACCOUNT' && result?.winner_id"
+      v-else-if="prize?.kind === 'ACCOUNT' && result?.winner_id"
       v-model:open="claimOpen"
       :winner-id="result.winner_id"
       :prize="prize"
-      @submitted="entry.refresh"
+      :initial="result.account"
+      @submitted="refresh"
     />
   </Card>
 </template>

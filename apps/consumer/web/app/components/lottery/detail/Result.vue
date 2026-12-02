@@ -2,6 +2,7 @@
   import { Callout, Link, Text, Time } from '@hina-ui/vue'
   import { Gift } from '@lucide/vue'
   import { NuxtLink } from '#components'
+  import { exclusionReason } from '~/features/lottery/labels'
   import type { BackendLottery, BackendLotteryPrize } from '~/features/lottery/lottery'
 
   const props = defineProps<{
@@ -12,12 +13,7 @@
 
   const { t } = useLocaleText()
   const reason = computed(() =>
-    props.result.exclusion
-      ? t(`lottery.exclusion.${props.result.exclusion}`, {
-          days: props.lottery.min_account_days,
-          preset: props.lottery.preset_label,
-        })
-      : '',
+    props.result.exclusion ? exclusionReason(props.lottery, props.result.exclusion) : '',
   )
 </script>
 
@@ -65,7 +61,5 @@
   <Callout v-else-if="result.kind === 'REVOKED'" tone="danger" :title="t('lottery.result.revoked')">
     {{ result.revoke_note }}
   </Callout>
-  <Text v-else as="p" size="sm" tone="muted" class="m-0!">
-    {{ t('lottery.result.lost') }}
-  </Text>
+  <Callout v-else tone="neutral" :title="t('lottery.result.lost')" />
 </template>

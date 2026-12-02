@@ -20,22 +20,22 @@ describe('LocaleMessage', () => {
     const wrapper = render(() =>
       h(
         Message,
-        { keypath: 'lottery.phase.open', params: { count: 12 } },
-        { time: () => h('time', '明天') },
+        { keypath: 'error.maintenance.eta', params: { date: '12 月 1 日' } },
+        { time: () => h('time', '10:00') },
       ),
     )
-    expect(wrapper.html()).toBe('<p><time>明天</time>开奖，已有 12 人参与</p>')
+    expect(wrapper.html()).toBe('<p>预计 12 月 1 日 <time>10:00</time> 恢复</p>')
   })
 
   it('keeps the spacing a caller puts inside a slot', () => {
     const wrapper = render(() =>
       h(
         Message,
-        { keypath: 'lottery.phase.open', params: { count: 3 } },
+        { keypath: 'lottery.card.draws' },
         { time: () => [h('time', '11 月 30 日 20:00'), createTextVNode(' ')] },
       ),
     )
-    expect(wrapper.text()).toBe('11 月 30 日 20:00 开奖，已有 3 人参与')
+    expect(wrapper.text()).toBe('11 月 30 日 20:00 开奖')
   })
 
   it('prints params verbatim even when they look like message syntax', () => {

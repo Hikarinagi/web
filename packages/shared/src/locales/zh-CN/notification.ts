@@ -248,5 +248,9 @@ export const notification = {
       title: '「{lottery_title}」的奖品已发放',
       body: '{prize_name}已发放到你填写的账号 {account}，请查收。',
     },
+    cancelled: {
+      title: '你参与的「{lottery_title}」已中止',
+      body: '本次抽奖不再开奖。中止原因：{reason}',
+    },
   },
 } as const

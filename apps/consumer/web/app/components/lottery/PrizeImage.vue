@@ -7,16 +7,28 @@
 </script>
 
 <template>
-  <Center class="shrink-0 overflow-hidden rounded-lg bg-subtle">
-    <HikariImage
-      v-if="prize.image"
-      :src="prize.image.src"
-      :alt="prize.name"
-      :preview="false"
-      class="size-full"
-      image-class="size-full object-cover"
-      preset="small"
-    />
+  <Center class="relative isolate aspect-square shrink-0 overflow-hidden rounded-lg bg-subtle">
+    <template v-if="prize.image">
+      <HikariImage
+        :src="prize.image"
+        alt=""
+        aria-hidden="true"
+        :preview="false"
+        :skeleton="false"
+        :thumbhash="false"
+        preset="small"
+        class="absolute! inset-0 -z-10 size-full scale-125 opacity-60 blur-md"
+        image-class="size-full object-cover"
+      />
+      <HikariImage
+        :src="prize.image"
+        :alt="prize.name"
+        :preview="false"
+        preset="small"
+        class="size-full"
+        image-class="size-full object-contain"
+      />
+    </template>
     <HikariImage
       v-else-if="prize.decoration"
       :src="prize.decoration.image.src"
@@ -27,7 +39,7 @@
       image-class="size-full object-contain"
       preset="small"
     />
-    <HikariPoint v-else-if="prize.kind === 'POINTS'" class="size-8" />
-    <Gift v-else class="size-6 text-muted" />
+    <HikariPoint v-else-if="prize.kind === 'POINTS'" class="size-1/2" />
+    <Gift v-else class="size-2/5 text-muted" />
   </Center>
 </template>

@@ -1121,10 +1121,45 @@
       },
       "AdminLotteryDto": {
         "properties": {
+          "announce_by": {
+            "format": "date-time",
+            "type": "string"
+          },
           "announce_hours": {
             "type": "number"
           },
           "announced_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "article": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AdminLotteryHomeDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "article_id": {
+            "nullable": true,
+            "type": "number"
+          },
+          "beacon": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LotteryBeaconDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "cancel_reason": {
+            "nullable": true,
+            "type": "string"
+          },
+          "cancelled_at": {
             "format": "date-time",
             "nullable": true,
             "type": "string"
@@ -1160,6 +1195,11 @@
           "entry_count": {
             "type": "number"
           },
+          "frozen_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
           "id": {
             "type": "number"
           },
@@ -1175,7 +1215,7 @@
           "post": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/AdminLotteryPostDto"
+                "$ref": "#/components/schemas/AdminLotteryHomeDto"
               }
             ],
             "nullable": true,
@@ -1184,6 +1224,10 @@
           "post_id": {
             "nullable": true,
             "type": "number"
+          },
+          "preset_label": {
+            "nullable": true,
+            "type": "string"
           },
           "prize_count": {
             "type": "number"
@@ -1208,9 +1252,13 @@
           "require_follow": {
             "type": "boolean"
           },
-          "seed_hash": {
-            "nullable": true,
-            "type": "string"
+          "stalled": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LotteryStall"
+              }
+            ],
+            "nullable": true
           },
           "standby_count": {
             "type": "number"
@@ -1241,26 +1289,34 @@
           "starts_at",
           "draws_at",
           "post_id",
+          "article_id",
           "organizer",
           "entry_count",
           "prize_count",
           "updated_at",
           "organizer_id",
           "post",
+          "article",
           "require_follow",
           "require_comment",
           "condition_preset_id",
           "condition_preset",
+          "preset_label",
           "min_account_days",
           "announce_hours",
           "claim_days",
           "standby_count",
           "refill",
           "contact",
-          "seed_hash",
+          "beacon",
           "published_at",
+          "frozen_at",
           "drawn_at",
           "announced_at",
+          "announce_by",
+          "stalled",
+          "cancelled_at",
+          "cancel_reason",
           "prizes"
         ],
         "type": "object"
@@ -1294,8 +1350,31 @@
         ],
         "type": "object"
       },
+      "AdminLotteryHomeDto": {
+        "properties": {
+          "content_text": {
+            "type": "string"
+          },
+          "id": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "content_text"
+        ],
+        "type": "object"
+      },
       "AdminLotteryListItemDto": {
         "properties": {
+          "article_id": {
+            "nullable": true,
+            "type": "number"
+          },
           "draws_at": {
             "format": "date-time",
             "type": "string"
@@ -1342,6 +1421,7 @@
           "starts_at",
           "draws_at",
           "post_id",
+          "article_id",
           "organizer",
           "entry_count",
           "prize_count",
@@ -1349,22 +1429,24 @@
         ],
         "type": "object"
       },
-      "AdminLotteryPostDto": {
+      "AdminLotteryOptionsDto": {
         "properties": {
-          "content_text": {
-            "type": "string"
+          "decorations": {
+            "items": {
+              "$ref": "#/components/schemas/AdminLotteryPresetDto"
+            },
+            "type": "array"
           },
-          "id": {
-            "type": "number"
-          },
-          "title": {
-            "type": "string"
+          "presets": {
+            "items": {
+              "$ref": "#/components/schemas/AdminLotteryPresetDto"
+            },
+            "type": "array"
           }
         },
         "required": [
-          "id",
-          "title",
-          "content_text"
+          "presets",
+          "decorations"
         ],
         "type": "object"
       },
@@ -11627,6 +11709,18 @@
         ],
         "type": "object"
       },
+      "CancelLotteryDto": {
+        "properties": {
+          "reason": {
+            "maxLength": 200,
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "type": "object"
+      },
       "CandidateEntryDto": {
         "properties": {
           "id": {
@@ -16940,6 +17034,18 @@
           "deleted_at",
           "deleted_by",
           "reason"
+        ],
+        "type": "object"
+      },
+      "DeliverLotteryWinnerDto": {
+        "properties": {
+          "account": {
+            "maxLength": 200,
+            "type": "string"
+          }
+        },
+        "required": [
+          "account"
         ],
         "type": "object"
       },
@@ -32161,6 +32267,35 @@
         ],
         "type": "object"
       },
+      "LotteryBeaconDto": {
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "chain_hash": {
+            "type": "string"
+          },
+          "randomness": {
+            "nullable": true,
+            "type": "string"
+          },
+          "round": {
+            "type": "number"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chain_hash",
+          "round",
+          "at",
+          "url",
+          "randomness"
+        ],
+        "type": "object"
+      },
       "LotteryCheckKey": {
         "enum": [
           "PRIZES",
@@ -32227,6 +32362,28 @@
           "announce_hours": {
             "type": "number"
           },
+          "article_id": {
+            "nullable": true,
+            "type": "number"
+          },
+          "beacon": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LotteryBeaconDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "cancel_reason": {
+            "nullable": true,
+            "type": "string"
+          },
+          "cancelled_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
           "claim_days": {
             "type": "number"
           },
@@ -32284,14 +32441,6 @@
           "refill": {
             "type": "boolean"
           },
-          "seed": {
-            "nullable": true,
-            "type": "string"
-          },
-          "seed_hash": {
-            "nullable": true,
-            "type": "string"
-          },
           "standby_count": {
             "type": "number"
           },
@@ -32312,6 +32461,7 @@
           "phase",
           "organizer",
           "post_id",
+          "article_id",
           "published_at",
           "starts_at",
           "draws_at",
@@ -32323,11 +32473,12 @@
           "min_account_days",
           "contact",
           "participant_count",
-          "seed_hash",
-          "seed",
+          "beacon",
           "prizes",
           "conditions",
           "preset_label",
+          "cancelled_at",
+          "cancel_reason",
           "viewer"
         ],
         "type": "object"
@@ -32363,7 +32514,8 @@
           "SCHEDULED",
           "OPEN",
           "DRAWING",
-          "ANNOUNCED"
+          "ANNOUNCED",
+          "CANCELLED"
         ],
         "type": "string"
       },
@@ -32520,6 +32672,10 @@
       },
       "LotteryResultDto": {
         "properties": {
+          "account": {
+            "nullable": true,
+            "type": "string"
+          },
           "claim_by": {
             "format": "date-time",
             "nullable": true,
@@ -32573,7 +32729,8 @@
           "claim_by",
           "standby_rank",
           "exclusion",
-          "revoke_note"
+          "revoke_note",
+          "account"
         ],
         "type": "object"
       },
@@ -32587,12 +32744,20 @@
         ],
         "type": "string"
       },
+      "LotteryStall": {
+        "enum": [
+          "FREEZE",
+          "PICK"
+        ],
+        "type": "string"
+      },
       "LotteryStatus": {
         "enum": [
           "DRAFT",
           "PUBLISHED",
           "DRAWN",
-          "ANNOUNCED"
+          "ANNOUNCED",
+          "CANCELLED"
         ],
         "type": "string"
       },
@@ -40451,6 +40616,10 @@
       },
       "MyLotteryRefDto": {
         "properties": {
+          "article_id": {
+            "nullable": true,
+            "type": "number"
+          },
           "id": {
             "type": "number"
           },
@@ -40465,7 +40634,8 @@
         "required": [
           "id",
           "title",
-          "post_id"
+          "post_id",
+          "article_id"
         ],
         "type": "object"
       },
@@ -63908,6 +64078,10 @@
             "minimum": 1,
             "type": "number"
           },
+          "article_id": {
+            "nullable": true,
+            "type": "number"
+          },
           "claim_days": {
             "maximum": 30,
             "minimum": 1,
@@ -71216,6 +71390,27 @@
         ]
       }
     },
+    "/api/v3/admin/lotteries/options": {
+      "get": {
+        "operationId": "AdminLotteryController_getOptions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLotteryOptionsDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/lotteries"
+        ]
+      }
+    },
     "/api/v3/admin/lotteries/{id}": {
       "delete": {
         "operationId": "AdminLotteryController_remove",
@@ -71335,6 +71530,46 @@
         ]
       }
     },
+    "/api/v3/admin/lotteries/{id}/cancel": {
+      "post": {
+        "operationId": "AdminLotteryController_cancel",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelLotteryDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLotteryDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/lotteries"
+        ]
+      }
+    },
     "/api/v3/admin/lotteries/{id}/checks": {
       "get": {
         "operationId": "AdminLotteryController_checks",
@@ -71390,6 +71625,36 @@
                     "$ref": "#/components/schemas/AdminLotteryPrizeCodesDto"
                   },
                   "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/lotteries"
+        ]
+      }
+    },
+    "/api/v3/admin/lotteries/{id}/draw": {
+      "post": {
+        "operationId": "AdminLotteryController_draw",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLotteryDto"
                 }
               }
             },
@@ -71497,6 +71762,39 @@
         ]
       }
     },
+    "/api/v3/admin/lotteries/{id}/refill": {
+      "post": {
+        "operationId": "AdminLotteryController_refill",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AdminLotteryWinnerDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/lotteries"
+        ]
+      }
+    },
     "/api/v3/admin/lotteries/{id}/winners": {
       "get": {
         "operationId": "AdminLotteryController_getWinners",
@@ -71551,6 +71849,16 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeliverLotteryWinnerDto"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
             "description": ""
@@ -87152,6 +87460,43 @@
         },
         "tags": [
           "articles"
+        ]
+      }
+    },
+    "/api/v3/articles/{id}/lottery": {
+      "get": {
+        "operationId": "LotteryController_byArticle",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/LotteryDto"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "lotteries"
         ]
       }
     },

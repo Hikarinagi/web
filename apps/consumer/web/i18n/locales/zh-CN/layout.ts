@@ -71,4 +71,8 @@ export default {
   messages: {
     subtitle: '互动、系统消息',
   },
+  me: {
+    title: '我的',
+    subtitle: '装扮、道具、奖品与下载',
+  },
 }
