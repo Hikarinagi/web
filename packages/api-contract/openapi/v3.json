@@ -14305,13 +14305,6 @@
             "nullable": true,
             "type": "string"
           },
-          "value_kind": {
-            "enum": [
-              "VALUE",
-              "UNKNOWN"
-            ],
-            "type": "string"
-          },
           "versions": {
             "items": {
               "$ref": "#/components/schemas/EntryRefDto"
@@ -14323,7 +14316,6 @@
           "id",
           "property",
           "status",
-          "value_kind",
           "text",
           "reading",
           "original",
@@ -16855,6 +16847,52 @@
         ],
         "type": "object"
       },
+      "CreditedWorkDto": {
+        "properties": {
+          "codes": {
+            "description": "Credit codes the entry holds on this work",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "id": {
+            "type": "number"
+          },
+          "label": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "GAME",
+              "PRODUCT",
+              "SERIES",
+              "VOLUME",
+              "VOLUME_SET",
+              "BOOK",
+              "PERSON",
+              "ORGANIZATION",
+              "CHARACTER",
+              "APPEARANCE",
+              "FORM"
+            ],
+            "type": "string"
+          },
+          "year": {
+            "description": "Release year of the game or start year of the series",
+            "nullable": true,
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "label",
+          "codes",
+          "year"
+        ],
+        "type": "object"
+      },
       "CursorMetaDto": {
         "properties": {
           "has_more": {
@@ -19337,6 +19375,16 @@
               "FORM"
             ],
             "type": "string"
+          },
+          "work": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EntryRefDto"
+              }
+            ],
+            "description": "The game or series this entry belongs to; empty for a work itself and for entries outside any work",
+            "nullable": true,
+            "type": "object"
           }
         },
         "required": [
@@ -19345,7 +19393,8 @@
           "label",
           "summary",
           "reverted_at",
-          "revision"
+          "revision",
+          "work"
         ],
         "type": "object"
       },
@@ -21187,6 +21236,11 @@
       },
       "EntrySearchItemDto": {
         "properties": {
+          "character_id": {
+            "description": "The character an appearance belongs to",
+            "nullable": true,
+            "type": "number"
+          },
           "chinese_title": {
             "nullable": true,
             "type": "string"
@@ -21203,6 +21257,16 @@
           },
           "id": {
             "type": "number"
+          },
+          "image": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ScoredMediaAssetDto"
+              }
+            ],
+            "description": "Standing art of an appearance in its work, or of its character when the work records none",
+            "nullable": true,
+            "type": "object"
           },
           "label": {
             "type": "string"
@@ -21253,9 +21317,9 @@
             "type": "array"
           },
           "works": {
-            "description": "Up to two works a person or organization is credited on",
+            "description": "Up to three works a person or organization is credited on, main credits first, with the codes held on each",
             "items": {
-              "$ref": "#/components/schemas/EntryRefDto"
+              "$ref": "#/components/schemas/CreditedWorkDto"
             },
             "type": "array"
           },
@@ -21274,6 +21338,8 @@
           "owner",
           "works",
           "cover",
+          "image",
+          "character_id",
           "year",
           "makers",
           "voices"
@@ -48834,6 +48900,91 @@
       },
       "PropertyDefinitionDto": {
         "properties": {
+          "agree": {
+            "description": "Paths of properties followed from the entry that have to end at one entry; the first path starts with this property",
+            "items": {
+              "items": {
+                "enum": [
+                  "TITLE",
+                  "READING",
+                  "CHINESE_TITLE",
+                  "ENGLISH_TITLE",
+                  "ALIAS",
+                  "ORIGINAL_INTRO",
+                  "CHINESE_INTRO",
+                  "INTRO",
+                  "GENRE_TEXT",
+                  "SAMPLE_IMAGE",
+                  "TITLE_LOGO",
+                  "WEBSITE",
+                  "JAN",
+                  "ISBN",
+                  "PRODUCT_CODE",
+                  "CHANNEL_CODE",
+                  "PLATFORM",
+                  "LANGUAGE",
+                  "PRICE",
+                  "RELEASE_DATE",
+                  "RELEASE_STATUS",
+                  "AGE_RATING",
+                  "BONUS",
+                  "SPECIFICATION",
+                  "COVER",
+                  "MEDIUM",
+                  "PUBLICATION_STATUS",
+                  "VOLUME_NUMBER",
+                  "VOLUME_COUNT",
+                  "ORDER",
+                  "BOOK_FORMAT",
+                  "EDITION",
+                  "PAGE_COUNT",
+                  "TRIM_SIZE",
+                  "NAME",
+                  "IDENTIFIER",
+                  "GENDER",
+                  "ORGANIZATION_TYPE",
+                  "LOCATION",
+                  "END_DATE",
+                  "FOUNDED_DATE",
+                  "BIRTH_DATE",
+                  "DEATH_DATE",
+                  "LABEL",
+                  "LABEL_NUMBER",
+                  "OFFICIAL_INTRO",
+                  "IMAGE",
+                  "AGE",
+                  "BIRTHDAY",
+                  "HEIGHT",
+                  "WEIGHT",
+                  "MEASUREMENTS",
+                  "BLOOD_TYPE",
+                  "SITE_GROUP",
+                  "CAST_ROLE",
+                  "PROTAGONIST",
+                  "CAPTURABLE",
+                  "SERIES",
+                  "VOLUME_SET",
+                  "INCLUDED_VOLUME",
+                  "INCLUDED_GAME",
+                  "WORK",
+                  "CHARACTER",
+                  "APPEARANCE",
+                  "CREDIT",
+                  "PARENT",
+                  "MEMBER",
+                  "GAME_RELATION",
+                  "SERIES_RELATION",
+                  "ADAPTATION",
+                  "APPEARANCE_RELATION",
+                  "CHARACTER_RELATION",
+                  "EXTERNAL_LINK"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
           "archive": {
             "type": "boolean"
           },
@@ -48979,6 +49130,13 @@
           "required": {
             "type": "boolean"
           },
+          "scoped_codes": {
+            "description": "Codes whose value also names, among the targets, the entry it is scoped to",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "shape": {
             "enum": [
               "verbatim",
@@ -49056,7 +49214,9 @@
           "codes",
           "code_notes",
           "optional_code",
+          "scoped_codes",
           "targets",
+          "agree",
           "reading",
           "original",
           "note",
@@ -55580,13 +55740,6 @@
             "nullable": true,
             "type": "string"
           },
-          "value_kind": {
-            "enum": [
-              "VALUE",
-              "UNKNOWN"
-            ],
-            "type": "string"
-          },
           "versions": {
             "items": {
               "$ref": "#/components/schemas/EntryRefDto"
@@ -55598,7 +55751,6 @@
           "id",
           "property",
           "status",
-          "value_kind",
           "text",
           "reading",
           "original",
@@ -55874,13 +56026,6 @@
             "nullable": true,
             "type": "string"
           },
-          "value_kind": {
-            "enum": [
-              "VALUE",
-              "UNKNOWN"
-            ],
-            "type": "string"
-          },
           "versions": {
             "items": {
               "type": "number"
@@ -55897,7 +56042,6 @@
           "position",
           "deprecation_reason",
           "deprecation_note",
-          "value_kind",
           "text",
           "reading",
           "original",
@@ -59976,13 +60120,6 @@
           "text": {
             "nullable": true,
             "type": "string"
-          },
-          "value_kind": {
-            "enum": [
-              "VALUE",
-              "UNKNOWN"
-            ],
-            "type": "string"
           }
         },
         "required": [
@@ -59990,7 +60127,6 @@
           "entry_id",
           "property",
           "status",
-          "value_kind",
           "text",
           "code",
           "date",
@@ -64930,13 +65066,6 @@
           "text": {
             "maxLength": 20000,
             "nullable": true,
-            "type": "string"
-          },
-          "value_kind": {
-            "enum": [
-              "VALUE",
-              "UNKNOWN"
-            ],
             "type": "string"
           }
         },
@@ -116050,6 +116179,20 @@
                 "type": "number"
               },
               "maxItems": 100,
+              "type": "array"
+            }
+          },
+          {
+            "description": "Works whose appearances to list instead of searching",
+            "in": "query",
+            "name": "works",
+            "required": false,
+            "schema": {
+              "items": {
+                "minimum": 1,
+                "type": "number"
+              },
+              "maxItems": 20,
               "type": "array"
             }
           },

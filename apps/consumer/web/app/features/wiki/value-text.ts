@@ -48,7 +48,6 @@ export function qualifierText(
 export function valueText(
   statement: Partial<ComparedStatement> & Pick<ComparedStatement, 'property'>,
 ): string {
-  if (statement.value_kind === 'UNKNOWN') return translate('wiki.value.unknown')
   if (statement.date) return dateText(statement.date, statement.date_precision ?? null)
   if (statement.amount && Number(statement.amount) === 0 && !statement.currency)
     return translate('common.free')

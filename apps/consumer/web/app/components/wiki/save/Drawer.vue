@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import {
     Button,
+    Callout,
     Checkbox,
     Drawer,
     Form,
@@ -146,13 +147,11 @@
                 @update:model-value="value => editor.note(String(value))"
               />
             </FormField>
-            <FormField
-              name="url"
-              :label="t('wiki.save.basis')"
-              :description="t('wiki.save.basisHint')"
-              description-placement="control"
-            >
-              <WikiSaveBasis />
+            <FormField name="url" :label="t('wiki.save.basis')">
+              <Stack gap="sm">
+                <Callout>{{ t('wiki.save.basisHint') }}</Callout>
+                <WikiSaveBasis />
+              </Stack>
             </FormField>
           </Stack>
         </Form>

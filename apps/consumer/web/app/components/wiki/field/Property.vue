@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import {
     Button,
+    Center,
     FormField,
     Inline,
     MultiSelect,
@@ -10,8 +11,11 @@
     Text,
   } from '@hina-ui/vue'
   import { Plus } from '@lucide/vue'
+  import type { ComponentPublicInstance } from 'vue'
   import { LANGUAGE_LABELS } from '~/features/galgame/labels'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
+  import { useSortableList } from '~/features/wiki/composables/useSortableList'
+  import { repeatedCredits } from '~/features/wiki/editor/credits'
   import { emptyValue, type PropertyDefinition } from '~/features/wiki/editor/draft'
   import type { QualifierKind } from '~/features/wiki/editor/inputs'
   import { codeLabel } from '~/features/wiki/values'
@@ -29,15 +33,11 @@
   const { t } = useLocaleText()
   const name = computed(() => props.label ?? props.definition.label)
   const hint = computed(() =>
-    props.definition.overrides_character
-      ? props.definition.shape === 'image'
-        ? t('wiki.field.overridesCharacterImage')
-        : t('wiki.field.overridesCharacter')
-      : props.definition.volumeless
-        ? t('wiki.field.volumeless')
-        : props.definition.tiered
-          ? t('wiki.field.tiered')
-          : undefined,
+    props.definition.volumeless
+      ? t('wiki.field.volumeless')
+      : props.definition.tiered
+        ? t('wiki.field.tiered')
+        : undefined,
   )
   const view = computed(() => editor.property(props.entry, props.definition.property))
   const live = computed(() =>
@@ -77,14 +77,18 @@
         !live.value.length),
   )
   const opened = ref<Record<number, QualifierKind[]>>({})
-  const repeated = computed(() => {
-    if (props.definition.shape !== 'credit') return new Set<number>()
-    const key = (value: (typeof live.value)[number]['value']) =>
-      `${value.code ?? ''}|${value.target?.id ?? (value.text ?? '').trim()}|${value.part ?? ''}`
-    const seen = new Map<string, number[]>()
-    for (const item of live.value)
-      seen.set(key(item.value), [...(seen.get(key(item.value)) ?? []), item.id])
-    return new Set([...seen.values()].filter(ids => ids.length > 1).flat())
+  const repeated = computed(() =>
+    props.definition.shape === 'credit' ? repeatedCredits(view.value.values) : new Set<number>(),
+  )
+  const sortable = computed(
+    () => props.definition.cardinality === 'multiple' && !props.definition.move_only,
+  )
+  const body = useTemplateRef<ComponentPublicInstance>('body')
+  const { step } = useSortableList(body, {
+    attribute: 'data-value',
+    enabled: sortable,
+    ids: () => view.value.values.map(item => item.id),
+    arrange: ids => editor.arrange(props.entry, props.definition.property, ids),
   })
 
   function sync(next: string[], field: 'text' | 'code') {
@@ -116,11 +120,6 @@
     :required="bare ? undefined : definition.required"
     :description="bare ? undefined : hint"
     :description-placement="bare ? undefined : 'control'"
-    :class="
-      bare
-        ? undefined
-        : cn('-ml-3 border-l-2 pl-2.5', dirty ? 'border-accent' : 'border-transparent')
-    "
   >
     <template v-if="!bare" #label>
       {{ name }}
@@ -165,33 +164,47 @@
       />
       <template v-else>
         <Stack
+          ref="body"
           :gap="table ? 'none' : 'sm'"
-          :class="cn(table && view.values.length && 'rounded-md border border-line')"
+          :class="
+            cn(table && view.values.length && 'divide-y divide-line rounded-md border border-line')
+          "
         >
           <Inline
-            v-if="table && view.values.length"
-            gap="md"
-            :wrap="false"
-            class="border-b border-line px-3 py-2 max-md:hidden"
-          >
-            <Text size="xs" tone="muted" class="w-48 shrink-0">职责</Text>
-            <Text size="xs" tone="muted" class="flex-1">名字</Text>
-          </Inline>
-          <WikiFieldValue
-            v-for="(item, index) in view.values"
+            v-for="item in view.values"
             :key="item.id"
-            :item="item"
-            :entry="entry"
-            :definition="definition"
-            :label="name"
-            :table="table"
-            :up="item.id > 0 && index > 0 && (view.values[index - 1]?.id ?? 0) > 0"
-            :down="item.id > 0 && (view.values[index + 1]?.id ?? 0) > 0"
-            :open="opened[item.id]"
-            :repeated="repeated.has(item.id)"
-          />
+            :data-value="item.id"
+            :gap="bare ? 'md' : 'none'"
+            align="start"
+            :wrap="false"
+            class="group/sort relative min-w-0"
+          >
+            <Center
+              v-if="sortable"
+              :class="
+                cn(
+                  'h-9 shrink-0',
+                  table && 'ms-1 mt-2.5',
+                  !bare &&
+                    'absolute top-0 -left-9 opacity-0 hn-transition group-focus-within/sort:opacity-100 group-hover/sort:opacity-100 max-md:opacity-100',
+                )
+              "
+            >
+              <WikiFieldGrip :disabled="item.id < 0" @step="delta => step(item.id, delta)" />
+            </Center>
+            <WikiFieldValue
+              :item="item"
+              :entry="entry"
+              :definition="definition"
+              :label="name"
+              :table="table"
+              :open="opened[item.id]"
+              :repeated="repeated.has(item.id)"
+              class="min-w-0 flex-1"
+            />
+          </Inline>
         </Stack>
-        <Button v-if="addable" variant="ghost" size="sm" class="self-start" @click="add">
+        <Button v-if="addable" variant="link" size="sm" class="self-start" @click="add">
           <template #icon><Plus /></template>
           {{ live.length || definition.cardinality === 'multiple' ? `添加${name}` : `填写${name}` }}
         </Button>

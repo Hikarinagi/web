@@ -21,6 +21,13 @@ function cloneWithComputedStyle(source: HTMLElement): HTMLElement {
   return clone
 }
 
+export interface DragPreviewClasses {
+  host: string
+  settling: string
+  lift: string
+  lifted: string
+}
+
 export interface DragPreview {
   height: number
   moveTo: (clientX: number, clientY: number) => void
@@ -28,38 +35,56 @@ export interface DragPreview {
   destroy: () => void
 }
 
-export function createDragPreview(source: HTMLElement, grabX: number, grabY: number): DragPreview {
+export function createDragPreview(
+  source: HTMLElement,
+  grabX: number,
+  grabY: number,
+  options: { classes: DragPreviewClasses; styles: boolean },
+): DragPreview {
+  const { classes } = options
   const box = source.getBoundingClientRect()
-  const clone = cloneWithComputedStyle(source)
+  const clone = options.styles
+    ? cloneWithComputedStyle(source)
+    : (source.cloneNode(true) as HTMLElement)
   clone.style.margin = '0'
+  clone.style.visibility = 'visible'
+  const fields = source.querySelectorAll<HTMLInputElement>('input, textarea, select')
+  const copies = clone.querySelectorAll<HTMLInputElement>('input, textarea, select')
+  fields.forEach((field, index) => {
+    const copy = copies[index]
+    if (copy) copy.value = field.value
+  })
 
   const lift = document.createElement('div')
-  lift.className = 'hikari-block-drag-preview__lift'
+  lift.className = classes.lift
   lift.append(clone)
 
   const host = document.createElement('div')
-  host.className = 'hikari-block-drag-preview'
+  host.className = classes.host
   host.style.width = `${box.width}px`
   host.append(lift)
   document.body.append(host)
 
   const offsetX = grabX - box.left
   const offsetY = grabY - box.top
+  const toggle = (element: HTMLElement, names: string, on: boolean) => {
+    for (const name of names.split(' ').filter(Boolean)) element.classList.toggle(name, on)
+  }
 
   const place = (left: number, top: number) => {
     host.style.transform = `translate3d(${Math.round(left)}px, ${Math.round(top)}px, 0)`
   }
 
   place(box.left, box.top)
-  requestAnimationFrame(() => lift.classList.add('is-lifted'))
+  requestAnimationFrame(() => toggle(lift, classes.lifted, true))
 
   return {
     height: box.height,
     moveTo: (clientX, clientY) => place(clientX - offsetX, clientY - offsetY),
     settleTo: (left, top) =>
       new Promise(resolve => {
-        host.classList.add('is-settling')
-        lift.classList.remove('is-lifted')
+        toggle(host, classes.settling, true)
+        toggle(lift, classes.lifted, false)
         place(left, top)
         const done = () => {
           host.removeEventListener('transitionend', done)

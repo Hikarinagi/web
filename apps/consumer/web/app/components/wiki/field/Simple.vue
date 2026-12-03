@@ -64,7 +64,13 @@
     :aria-label="label"
     @update:model-value="value => patch({ number: Number.isFinite(value) ? value : null })"
   />
-  <Inline v-else-if="definition.shape === 'money'" gap="sm" align="center" :wrap="false">
+  <Inline
+    v-else-if="definition.shape === 'money'"
+    gap="sm"
+    align="center"
+    :wrap="false"
+    class="@max-md:flex-wrap"
+  >
     <NumberInput
       :model-value="model.amount ? Number(model.amount) : null"
       :min="0"

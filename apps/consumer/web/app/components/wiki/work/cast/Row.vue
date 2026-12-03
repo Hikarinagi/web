@@ -1,21 +1,21 @@
 <script setup lang="ts">
   import {
+    Center,
     Chip,
+    DropdownMenu,
+    DropdownMenuItem,
     IconButton,
     Inline,
-    Input,
     Link,
-    Select,
     Stack,
-    TableCell,
-    TableRow,
     Tag,
     Text,
   } from '@hina-ui/vue'
-  import { ChevronRight, GripVertical, Link2, Trash2, Undo2, X } from '@lucide/vue'
+  import { Ellipsis } from '@lucide/vue'
   import { WIKI_PERMISSIONS } from '@hikarinagi/shared'
-  import { NuxtLink } from '#components'
-  import { codeLabel } from '~/features/wiki/values'
+  import { EDITOR_SIDE } from '~/features/wiki/composables/useEditorSide'
+  import { composer } from '~/features/wiki/editor/compose'
+  import type { ValueDraft } from '~/features/wiki/editor/draft'
   import { cn } from '~/utils/cn'
 
   defineOptions({ name: 'WikiWorkCastRow' })
@@ -27,98 +27,109 @@
     sortable: boolean
     game: boolean
     flash: boolean
+    fallback: ValueDraft['media']
   }>()
   const emit = defineEmits<{ step: [delta: -1 | 1] }>()
   const cast = useCastEntry(() => props.appearance)
-  const nav = usePageNav()
+  const side = inject(EDITOR_SIDE)!
   const { t } = useLocaleText()
   const { can } = useCreatorPermissions()
   const deletable = computed(() => can(WIKI_PERMISSIONS.DELETE))
-  const roles = computed(() =>
-    (cast.field('CAST_ROLE')?.codes ?? []).map(value => ({
-      value,
-      label: codeLabel('CAST_ROLE', value),
-    })),
+  const active = computed(() => side.isOpen(props.appearance))
+  const state = computed(() =>
+    cast.deleted.value
+      ? 'deleted'
+      : cast.dirty.value
+        ? cast.created.value
+          ? 'created'
+          : 'changed'
+        : null,
+  )
+  const voices = computed(() =>
+    cast.voices.value
+      .map(item => item.value.text || item.value.target?.label || '')
+      .filter(Boolean)
+      .join(t('wiki.qualifier.listSeparator')),
+  )
+  const forms = computed(
+    () =>
+      composer(cast.editor)
+        .entriesOf('FORM')
+        .filter(entry =>
+          cast.editor
+            .property(entry.id, 'APPEARANCE')
+            .values.some(
+              item => item.state !== 'removed' && item.value.target?.id === props.appearance,
+            ),
+        ).length,
   )
   const marks = computed(() => [
     {
       key: 'protagonist',
-      label: '主人公',
+      label: t('wiki.cast.protagonist'),
       model: cast.protagonist,
       partial: cast.partialProtagonist,
     },
-    { key: 'capturable', label: '可攻略', model: cast.capturable, partial: cast.partialCapturable },
+    {
+      key: 'capturable',
+      label: t('wiki.cast.capturable'),
+      model: cast.capturable,
+      partial: cast.partialCapturable,
+    },
   ])
-
-  function key(event: KeyboardEvent) {
-    if (!event.altKey || !props.sortable) return
-    if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return
-    event.preventDefault()
-    emit('step', event.key === 'ArrowUp' ? -1 : 1)
+  function open() {
+    if (!cast.deleted.value) side.open(props.appearance)
   }
 </script>
 
 <template>
-  <TableRow
+  <WikiEditorRow
     :data-cast="appearance"
-    :class="
-      cn(
-        'transition-colors duration-700 [&_input]:w-full',
-        cast.deleted.value
-          ? 'bg-danger-soft'
-          : cast.dirty.value && (cast.created.value ? 'bg-success-soft' : 'bg-accent-soft'),
-        flash && 'bg-accent-soft',
-      )
-    "
+    :label="cast.name.value || t('wiki.check.untitled')"
+    :state="state"
+    :active="active"
+    :class="cn('group/cast', flash && 'bg-accent-soft')"
+    @open="open"
   >
-    <TableCell class="py-2.5 pr-0 align-top">
-      <Inline gap="none" align="center" :wrap="false">
-        <IconButton
-          data-drag
-          label="调整顺序"
-          variant="ghost"
-          tone="neutral"
-          size="sm"
-          :disabled="!sortable"
-          class="cursor-grab"
-          @keydown="key"
+    <template #leading>
+      <Center class="relative size-6">
+        <Text
+          size="xs"
+          tone="faint"
+          class="tabular-nums hn-transition group-focus-within/cast:opacity-0 group-hover/cast:opacity-0 max-md:opacity-0"
         >
-          <GripVertical />
-        </IconButton>
-        <Text size="xs" tone="faint" class="w-5 text-right tabular-nums">{{ position }}</Text>
-      </Inline>
-    </TableCell>
-    <TableCell class="py-2.5 align-top">
-      <Stack gap="xs">
-        <Inline gap="md" align="center" :wrap="false" :inert="cast.deleted.value || undefined">
-          <WikiWorkCastAvatar :image="cast.image.value" :name="cast.name.value" />
-          <Input
-            v-model="cast.name.value"
-            placeholder="名字"
-            aria-label="名字"
-            lang="ja"
-            class="min-w-40 flex-1"
-          />
-        </Inline>
-        <Tag v-if="cast.deleted.value" tone="danger" class="ml-11 self-start">将删除</Tag>
-        <WikiWorkCastNotes :appearance="appearance" :twins="twins" class="pl-11" />
-      </Stack>
-    </TableCell>
-    <TableCell class="py-2.5 align-top">
-      <WikiWorkCastVoices :appearance="appearance" :inert="cast.deleted.value || undefined" />
-    </TableCell>
-    <TableCell class="py-2.5 align-top">
-      <Stack gap="xs" :inert="cast.deleted.value || undefined">
-        <Select
-          :model-value="cast.role.value"
-          :options="roles"
-          aria-label="定位"
-          placeholder="定位"
-          clearable
-          class="w-36"
-          @update:model-value="value => (cast.role.value = value ? String(value) : null)"
+          {{ position }}
+        </Text>
+        <WikiFieldGrip
+          :disabled="!sortable"
+          class="absolute inset-0 opacity-0 hn-transition group-focus-within/cast:opacity-100 group-hover/cast:opacity-100 max-md:opacity-100"
+          @step="delta => emit('step', delta)"
         />
-        <Inline v-if="game" gap="sm" :wrap="false">
+      </Center>
+    </template>
+    <WikiWorkCastAvatar :image="cast.image.value ?? fallback" :name="cast.name.value" />
+    <Stack gap="none" class="min-w-0 flex-1">
+      <Text
+        size="sm"
+        weight="medium"
+        lang="ja"
+        truncate
+        :class="cn(cast.deleted.value && 'line-through')"
+      >
+        {{ cast.name.value || t('wiki.check.untitled') }}
+      </Text>
+      <Inline gap="sm" align="center" :wrap="false" class="min-w-0">
+        <Text size="xs" :tone="voices ? 'muted' : 'faint'" lang="ja" truncate class="min-w-0">
+          {{ voices || t('wiki.compose.noVoice') }}
+        </Text>
+        <Tag v-if="forms" size="sm" class="shrink-0">
+          {{ t('wiki.cast.forms', { count: forms }) }}
+        </Tag>
+      </Inline>
+    </Stack>
+    <template #trailing>
+      <Stack gap="xs" align="end" :inert="cast.deleted.value || undefined">
+        <Inline v-if="game" gap="xs" :wrap="false">
           <Chip
             v-for="mark in marks"
             :key="mark.key"
@@ -133,73 +144,49 @@
         <template v-for="mark in marks" :key="mark.key">
           <Link
             v-if="game && mark.partial.value"
-            v-tooltip="mark.partial.value.versions.join('、')"
-            :as="NuxtLink"
-            :to="{
-              path: `/entries/${appearance}/edit`,
-              query: { focus: String(mark.partial.value.focus) },
-            }"
+            v-tooltip="mark.partial.value.versions.join(t('wiki.qualifier.listSeparator'))"
+            as="button"
+            type="button"
             class="text-xs"
+            @click="open"
           >
-            {{ mark.label }}：部分版本
+            {{ t('wiki.cast.partial', { mark: mark.label }) }}
           </Link>
         </template>
       </Stack>
-    </TableCell>
-    <TableCell class="py-2.5 align-top">
-      <Inline gap="none" justify="end" align="center" :wrap="false">
-        <IconButton
-          v-if="cast.created.value"
-          label="取消添加"
-          variant="ghost"
-          tone="neutral"
-          size="sm"
-          @click="cast.editor.uncreate(appearance)"
-        >
-          <X />
+      <Tag v-if="cast.deleted.value" tone="danger" size="sm">
+        {{ t('wiki.cast.deleting') }}
+      </Tag>
+    </template>
+    <template #menu>
+      <DropdownMenu align="end">
+        <IconButton :label="t('wiki.cast.more')" variant="ghost" tone="neutral" size="sm">
+          <Ellipsis />
         </IconButton>
-        <IconButton
-          v-else-if="cast.deleted.value"
-          label="撤销删除"
-          variant="ghost"
-          tone="neutral"
-          size="sm"
-          @click="cast.erase(false)"
-        >
-          <Undo2 />
-        </IconButton>
-        <IconButton
-          v-else-if="deletable"
-          label="删除出场角色"
-          variant="ghost"
-          tone="neutral"
-          size="sm"
-          @click="cast.erase(true)"
-        >
-          <Trash2 />
-        </IconButton>
-        <IconButton
-          v-if="!cast.deleted.value"
-          :label="t('wiki.compose.relink')"
-          variant="ghost"
-          tone="neutral"
-          size="sm"
-          @click="nav.query({ link: String(appearance) })"
-        >
-          <Link2 />
-        </IconButton>
-        <IconButton
-          :as="NuxtLink"
-          :to="`/entries/${appearance}/edit`"
-          label="编辑全部资料"
-          :disabled="cast.created.value"
-          variant="ghost"
-          tone="neutral"
-          size="sm"
-        >
-          <ChevronRight />
-        </IconButton>
-      </Inline>
-    </TableCell>
-  </TableRow>
+        <template #content>
+          <DropdownMenuItem v-if="cast.created.value" @select="cast.editor.uncreate(appearance)">
+            {{ t('wiki.cast.uncreate') }}
+          </DropdownMenuItem>
+          <DropdownMenuItem v-else-if="cast.deleted.value" @select="cast.erase(false)">
+            {{ t('wiki.cast.undoDelete') }}
+          </DropdownMenuItem>
+          <template v-else>
+            <DropdownMenuItem @select="side.choose({ kind: 'character', appearance })">
+              {{ t('wiki.side.changeCharacter') }}
+            </DropdownMenuItem>
+            <DropdownMenuItem v-if="deletable" @select="cast.erase(true)">
+              {{ t('wiki.cast.delete') }}
+            </DropdownMenuItem>
+          </template>
+        </template>
+      </DropdownMenu>
+    </template>
+    <template #below>
+      <WikiWorkCastNotes
+        :appearance="appearance"
+        :twins="twins"
+        class="relative z-1 ps-18 empty:hidden"
+      />
+    </template>
+  </WikiEditorRow>
 </template>

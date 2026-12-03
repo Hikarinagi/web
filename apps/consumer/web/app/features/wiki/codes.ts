@@ -47,6 +47,7 @@ export const CODE_LABELS: Partial<Record<WikiProperty, Record<string, string>>> 
     NDL_AUTHORITY: '作者编号',
     NLC_AUTHORITY: '作者编号（中国大陆）',
     NCL_AUTHORITY: '作者编号（台湾）',
+    PLATFORM_AUTHOR: '平台作者编号',
     CORPORATE_NUMBER: '公司编号',
     COMPANY_REGISTRY: '公司注册编号',
     LABEL_NAME: '文库名称',

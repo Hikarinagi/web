@@ -16,7 +16,7 @@
     Text,
   } from '@hina-ui/vue'
   import { Link2, Undo2, X } from '@lucide/vue'
-  import { NuxtLink } from '#components'
+  import { EDITOR_SIDE } from '~/features/wiki/composables/useEditorSide'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
   import { useEntryCards } from '~/features/wiki/composables/useEntryCards'
   import { composer } from '~/features/wiki/editor/compose'
@@ -24,10 +24,12 @@
 
   defineOptions({ name: 'WikiAppearanceOthers' })
 
+  const side = inject(EDITOR_SIDE, null)
+  const open = (id: number) => (side ? side.push(id) : navigateTo(`/entries/${id}/edit`))
+
   const props = defineProps<{ appearance: number; base: string }>()
   const editor = inject(ENTRY_EDITOR)!
   const parts = composer(editor)
-  const nav = usePageNav()
   const { t } = useLocaleText()
   const live = (entry: EditableEntry, property: EntryStatement['property']) =>
     entry.statements.filter(item => item.property === property && item.status !== 'DEPRECATED')
@@ -67,7 +69,7 @@
         size="sm"
         variant="ghost"
         tone="neutral"
-        @click="nav.query({ link: String(appearance) })"
+        @click="side?.choose({ kind: 'character', appearance })"
       >
         <template #icon><Link2 /></template>
         {{ t('wiki.compose.relink') }}
@@ -99,7 +101,7 @@
                 :strike="row.detached"
               />
               <Inline gap="md" :wrap="false" class="min-w-0 sm:hidden">
-                <Link :as="NuxtLink" :to="`/entries/${row.key}/edit`" lang="ja" class="text-sm">
+                <Link as="button" type="button" lang="ja" class="text-sm" @click="open(row.key)">
                   {{ row.name }}
                 </Link>
                 <Text size="sm" lang="ja" truncate :tone="row.voices.length ? undefined : 'muted'">
@@ -114,7 +116,7 @@
             </Stack>
           </TableCell>
           <TableCell class="py-2.5 whitespace-nowrap max-sm:hidden">
-            <Link :as="NuxtLink" :to="`/entries/${row.key}/edit`" lang="ja" class="text-sm">
+            <Link as="button" type="button" lang="ja" class="text-sm" @click="open(row.key)">
               {{ row.name }}
             </Link>
           </TableCell>
@@ -143,5 +145,4 @@
       </TableBody>
     </Table>
   </Panel>
-  <WikiWorkCastRelink :work="null" :exclude="[appearance, ...rows.map(row => row.key)]" />
 </template>

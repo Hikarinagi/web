@@ -17,11 +17,13 @@ export function useEntryCards(ids: () => number[], types: WikiSearchItem['type']
     async missing => {
       if (!import.meta.client || !missing.length) return
       for (const id of missing) asked.add(id)
-      const items = await hikariRequest('/api/v3/wiki/entries', {
-        query: { ids: missing.slice(0, 100), types },
-        toast: false,
-      }).catch(() => [])
-      later.value = new Map([...later.value, ...items.map(item => [item.id, item] as const)])
+      for (let index = 0; index < missing.length; index += 100) {
+        const items = await hikariRequest('/api/v3/wiki/entries', {
+          query: { ids: missing.slice(index, index + 100), types },
+          toast: false,
+        }).catch(() => [])
+        later.value = new Map([...later.value, ...items.map(item => [item.id, item] as const)])
+      }
     },
     { immediate: true },
   )

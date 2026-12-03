@@ -69,5 +69,13 @@
       </Stack>
     </Stack>
     <CreatorShellFinder />
+    <LoadingOverlay
+      fixed
+      :visible="!mounted"
+      :delay="0"
+      :class="
+        cn('bg-canvas', state === 'expanded' ? 'lg:left-64' : state === 'rail' && 'lg:left-14')
+      "
+    />
   </AppShell>
 </template>

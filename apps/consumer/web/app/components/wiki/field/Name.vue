@@ -14,8 +14,8 @@
     type AutocompleteSelection,
     type CompletionContext,
   } from '@hina-ui/vue'
-  import { Ellipsis, Link2, Search } from '@lucide/vue'
-  import { NuxtLink } from '#components'
+  import { Link2, Search, UserRound } from '@lucide/vue'
+  import { EDITOR_SIDE } from '~/features/wiki/composables/useEditorSide'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
   import { useEntryNames } from '~/features/wiki/composables/useEntryNames'
   import { useEntrySearch } from '~/features/wiki/composables/useEntrySearch'
@@ -24,20 +24,20 @@
 
   defineOptions({ name: 'WikiFieldName' })
 
-  type Target = NonNullable<ValueDraft['target']>
-
-  const props = defineProps<{ label: string; placeholder?: string }>()
+  const props = defineProps<{ label: string; value: number; placeholder?: string }>()
   const model = defineModel<Pick<ValueDraft, 'text' | 'target'>>({ required: true })
   const editor = inject(ENTRY_EDITOR, null)
+  const side = inject(EDITOR_SIDE, null)
+  const open = (id: number) => (side ? side.push(id) : navigateTo(`/entries/${id}/edit`))
   const { typeName } = useWikiDefinitions()
+  const { t } = useLocaleText()
 
   const text = computed(() => model.value.text ?? '')
   const target = computed(() => model.value.target)
   const edited = ref(false)
-  const finding = ref(false)
 
   function find() {
-    finding.value = true
+    side?.choose({ kind: 'person', value: props.value })
   }
 
   const { found, loading } = useEntrySearch(() => text.value, ['PERSON', 'ORGANIZATION'])
@@ -50,7 +50,7 @@
         ? `以「${item.matched}」署名`
         : describeFound(item, typeName(item.type)),
     })),
-    ...(text.value.trim() ? [{ value: FIND, label: '按其他名字查找' }] : []),
+    ...(text.value.trim() && side ? [{ value: FIND, label: '按其他名字查找' }] : []),
   ])
   const differs = computed(
     () => Boolean(target.value && text.value.trim()) && !sameName(text.value, target.value!.label),
@@ -105,13 +105,6 @@
     if (!editor || (id > 0 && !(await editor.borrow(id)))) return
     editor.add(id, 'NAME', { ...emptyValue(), text: name })
   }
-
-  function link(next: Target, add: boolean) {
-    const credited = text.value.trim() ? text.value : next.label
-    edited.value = false
-    model.value = { text: credited, target: next }
-    if (add) void addName(next.id, credited.trim())
-  }
 </script>
 
 <template>
@@ -129,17 +122,19 @@
     >
       <template #trailing>
         <DropdownMenu v-if="target" align="end">
-          <IconButton :label="`${props.label}的更多操作`" variant="ghost" tone="neutral" size="xs">
-            <Ellipsis />
+          <IconButton
+            :label="t('wiki.credit.linked', { name: target.label })"
+            variant="ghost"
+            tone="accent"
+            size="xs"
+          >
+            <UserRound />
           </IconButton>
           <template #content>
-            <DropdownMenuItem
-              v-if="target.id > 0"
-              @select="navigateTo(`/entries/${target.id}/edit`)"
-            >
+            <DropdownMenuItem v-if="target.id > 0 || side" @select="open(target.id)">
               打开「{{ target.label }}」
             </DropdownMenuItem>
-            <DropdownMenuItem @select="find">改为关联其他人</DropdownMenuItem>
+            <DropdownMenuItem v-if="side" @select="find">改为关联其他人</DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem @select="model = { ...model, target: null }">
               解除关联
@@ -147,8 +142,8 @@
           </template>
         </DropdownMenu>
         <IconButton
-          v-else-if="text.trim()"
-          label="关联人物或组织"
+          v-else-if="text.trim() && side"
+          :label="t('wiki.credit.link')"
           variant="ghost"
           tone="neutral"
           size="xs"
@@ -172,7 +167,7 @@
     </Autocomplete>
     <Text v-if="differs && target" size="xs" tone="muted">
       即
-      <Link :as="NuxtLink" :to="`/entries/${target.id}/edit`" lang="ja">{{ target.label }}</Link>
+      <Link as="button" type="button" lang="ja" @click="open(target.id)">{{ target.label }}</Link>
     </Text>
     <Inline v-if="unknown && target" gap="sm" align="baseline">
       <Text size="xs" tone="warning" lang="ja">
@@ -182,12 +177,5 @@
         添加为其他名字
       </Button>
     </Inline>
-    <WikiFieldNameFinder
-      v-model:open="finding"
-      :label="props.label"
-      :credited="text.trim()"
-      :current="target?.id ?? null"
-      @link="link"
-    />
   </Stack>
 </template>

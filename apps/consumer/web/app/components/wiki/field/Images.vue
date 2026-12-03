@@ -1,7 +1,9 @@
 <script setup lang="ts">
   import { Empty, FileUpload, SimpleGrid, Stack } from '@hina-ui/vue'
+  import type { ComponentPublicInstance } from 'vue'
   import { IMAGE_TYPES, isAcceptedImage, uploadImage } from '~/components/media-library/lib/upload'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
+  import { useSortableList } from '~/features/wiki/composables/useSortableList'
   import { emptyValue, type PropertyDefinition } from '~/features/wiki/editor/draft'
   import { mediaDraft } from '~/features/wiki/editor/inputs'
   import type { WorkingProperty } from '~/features/wiki/editor/working'
@@ -37,6 +39,14 @@
   const live = computed(() =>
     props.view.values.filter(item => item.state !== 'removed' && item.state !== 'moved_out'),
   )
+  const sortable = computed(() => props.definition.cardinality === 'multiple')
+  const grid = useTemplateRef<ComponentPublicInstance>('grid')
+  const { step } = useSortableList(grid, {
+    attribute: 'data-value',
+    enabled: sortable,
+    ids: () => props.view.values.map(item => item.id),
+    arrange: ids => editor.arrange(props.entry, props.definition.property, ids),
+  })
 
   async function upload(files: File | File[] | null) {
     const list = Array.isArray(files) ? files : files ? [files] : []
@@ -71,20 +81,30 @@
 <template>
   <Stack ref="area" gap="md">
     <Empty v-if="!view.values.length" :title="`暂无${label}`" />
-    <SimpleGrid v-else :min="single ? '12rem' : '13rem'" gap="md">
-      <WikiFieldValue
-        v-for="(item, index) in view.values"
+    <SimpleGrid v-else ref="grid" :min="single ? '12rem' : '13rem'" gap="md">
+      <Stack
+        v-for="item in view.values"
         :key="item.id"
-        :item="item"
-        :entry="entry"
-        :definition="definition"
-        :label="label"
-        card
-        :ratio="ratio"
-        :contain="logo"
-        :up="item.id > 0 && index > 0 && (view.values[index - 1]?.id ?? 0) > 0"
-        :down="item.id > 0 && (view.values[index + 1]?.id ?? 0) > 0"
-      />
+        :data-value="item.id"
+        gap="none"
+        class="group/sort relative min-w-0"
+      >
+        <WikiFieldValue
+          :item="item"
+          :entry="entry"
+          :definition="definition"
+          :label="label"
+          card
+          :ratio="ratio"
+          :contain="logo"
+        />
+        <WikiFieldGrip
+          v-if="sortable"
+          :disabled="item.id < 0"
+          class="absolute top-3 left-3 bg-surface text-muted opacity-0 shadow-sm hn-transition group-focus-within/sort:opacity-100 group-hover/sort:opacity-100 max-md:opacity-100"
+          @step="delta => step(item.id, delta)"
+        />
+      </Stack>
     </SimpleGrid>
     <FileUpload
       :model-value="single ? null : []"

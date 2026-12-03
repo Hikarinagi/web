@@ -1,5 +1,11 @@
 <script setup lang="ts">
-  import { DropdownMenu, DropdownMenuItem, DropdownMenuSeparator, IconButton } from '@hina-ui/vue'
+  import {
+    DropdownMenu,
+    DropdownMenuItem,
+    DropdownMenuSeparator,
+    DropdownMenuSub,
+    IconButton,
+  } from '@hina-ui/vue'
   import { Ellipsis } from '@lucide/vue'
   import type { PropertyDefinition, ValueDraft } from '~/features/wiki/editor/draft'
   import type { ExtraKind, QualifierKind } from '~/features/wiki/editor/inputs'
@@ -15,8 +21,7 @@
     value: ValueDraft
     shown: QualifierKind[]
     extras: ExtraKind[]
-    up: boolean
-    down: boolean
+    roles?: { value: string; label: string }[]
     relocatable?: boolean
     fixed?: boolean
     added?: boolean
@@ -24,9 +29,8 @@
   const emit = defineEmits<{
     qualify: [kind: QualifierKind]
     extra: [kind: ExtraKind]
-    unknown: [on: boolean]
     spoiler: [level: SpoilerLevel]
-    move: [step: -1 | 1]
+    recode: [code: string]
     relocate: []
     remove: []
   }>()
@@ -40,6 +44,12 @@
   const qualifiers = computed(() =>
     (props.definition.qualifiers as QualifierKind[]).filter(kind => !props.shown.includes(kind)),
   )
+  const ready = ref(false)
+  const open = ref(false)
+  function activate() {
+    ready.value = true
+    void nextTick(() => (open.value = true))
+  }
   const extras = computed(() =>
     [
       props.definition.reading ? { kind: 'reading' as const, label: '填写读音' } : null,
@@ -47,13 +57,26 @@
       props.definition.archive ? { kind: 'archive' as const, label: '填写存档地址' } : null,
     ].filter(item => item && !props.extras.includes(item.kind)),
   )
-  const multiple = computed(() => props.definition.cardinality === 'multiple')
 </script>
 
 <template>
-  <DropdownMenu align="end">
+  <IconButton
+    v-if="!ready"
+    :label="`${label}的更多操作`"
+    :tooltip="false"
+    variant="ghost"
+    tone="neutral"
+    size="sm"
+    class="shrink-0"
+    @pointerenter="ready = true"
+    @click="activate"
+  >
+    <Ellipsis />
+  </IconButton>
+  <DropdownMenu v-else v-model:open="open" align="end">
     <IconButton
       :label="`${label}的更多操作`"
+      :tooltip="false"
       variant="ghost"
       tone="neutral"
       size="sm"
@@ -72,12 +95,6 @@
       >
         {{ item!.label }}
       </DropdownMenuItem>
-      <DropdownMenuItem
-        v-if="definition.shape !== 'image'"
-        @select="emit('unknown', value.value_kind !== 'UNKNOWN')"
-      >
-        {{ value.value_kind === 'UNKNOWN' ? '取消未知' : '记为未知' }}
-      </DropdownMenuItem>
       <template v-if="definition.spoilers">
         <DropdownMenuItem
           v-for="level in SPOILER_LEVELS.filter(item => item !== value.spoiler)"
@@ -87,11 +104,19 @@
           {{ t('wiki.spoiler.mark', { level: spoilerLabel(level) }) }}
         </DropdownMenuItem>
       </template>
-      <template v-if="multiple && !fixed && (up || down)">
-        <DropdownMenuSeparator />
-        <DropdownMenuItem :disabled="!up" @select="emit('move', -1)">上移</DropdownMenuItem>
-        <DropdownMenuItem :disabled="!down" @select="emit('move', 1)">下移</DropdownMenuItem>
-      </template>
+      <DropdownMenuSub
+        v-if="roles?.length"
+        :label="t('wiki.credit.recode')"
+        class="max-h-80 overflow-y-auto"
+      >
+        <DropdownMenuItem
+          v-for="role in roles.filter(item => item.value !== value.code)"
+          :key="role.value"
+          @select="emit('recode', role.value)"
+        >
+          {{ role.label }}
+        </DropdownMenuItem>
+      </DropdownMenuSub>
       <template v-if="!fixed">
         <DropdownMenuSeparator />
         <DropdownMenuItem v-if="relocatable" @select="emit('relocate')">

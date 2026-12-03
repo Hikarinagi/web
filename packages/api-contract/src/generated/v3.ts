@@ -20083,8 +20083,6 @@ export interface components {
             target: components["schemas"]["EntryRefDto"] | null;
             tax_included: boolean | null;
             text: string | null;
-            /** @enum {string} */
-            value_kind: "VALUE" | "UNKNOWN";
             versions: components["schemas"]["EntryRefDto"][];
         };
         ComparedValueDto: {
@@ -20754,6 +20752,16 @@ export interface components {
             code: string;
             credits: components["schemas"]["ProductCreditDto"][];
         };
+        CreditedWorkDto: {
+            /** @description Credit codes the entry holds on this work */
+            codes: string[];
+            id: number;
+            label: string;
+            /** @enum {string} */
+            type: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
+            /** @description Release year of the game or start year of the series */
+            year: number | null;
+        };
         CursorMetaDto: {
             has_more: boolean;
             limit: number;
@@ -21417,6 +21425,8 @@ export interface components {
             summary: string | null;
             /** @enum {string} */
             type: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
+            /** @description The game or series this entry belongs to; empty for a work itself and for entries outside any work */
+            work: components["schemas"]["EntryRefDto"] | null;
         };
         EditPreviewDto: {
             conflicts: components["schemas"]["ConflictDto"][];
@@ -21815,10 +21825,14 @@ export interface components {
             kind: "galgame" | "light_novel" | "light_novel_volume" | "manga" | "manga_volume" | "character" | "person" | "producer" | "product";
         };
         EntrySearchItemDto: {
+            /** @description The character an appearance belongs to */
+            character_id: number | null;
             chinese_title: string | null;
             /** @description Cover of the game or series, or of the work an appearance belongs to */
             cover: components["schemas"]["ScoredMediaAssetDto"] | null;
             id: number;
+            /** @description Standing art of an appearance in its work, or of its character when the work records none */
+            image: components["schemas"]["ScoredMediaAssetDto"] | null;
             label: string;
             /** @description Up to two developers of the game or authors of the series, or of the work an appearance belongs to */
             makers: string[];
@@ -21830,8 +21844,8 @@ export interface components {
             type: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
             /** @description Credited voices of an appearance */
             voices: string[];
-            /** @description Up to two works a person or organization is credited on */
-            works: components["schemas"]["EntryRefDto"][];
+            /** @description Up to three works a person or organization is credited on, main credits first, with the codes held on each */
+            works: components["schemas"]["CreditedWorkDto"][];
             /** @description Release year of the game or start year of the series, or of the work an appearance belongs to */
             year: number | null;
         };
@@ -29001,6 +29015,8 @@ export interface components {
             statements: components["schemas"]["StatementChangeDto"][];
         };
         PropertyDefinitionDto: {
+            /** @description Paths of properties followed from the entry that have to end at one entry; the first path starts with this property */
+            agree: ("TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK")[][];
             archive: boolean;
             /** @enum {string} */
             cardinality: "single" | "multiple" | "single_per_period";
@@ -29025,6 +29041,8 @@ export interface components {
             qualifiers: string[];
             reading: boolean;
             required: boolean;
+            /** @description Codes whose value also names, among the targets, the entry it is scoped to */
+            scoped_codes: string[];
             /** @enum {string} */
             shape: "verbatim" | "text" | "date" | "money" | "integer" | "code" | "language" | "entry" | "image" | "url" | "identifier" | "credit";
             /** @description A value of this property can carry a spoiler level */
@@ -30641,8 +30659,6 @@ export interface components {
             target: components["schemas"]["EntryRefDto"] | null;
             tax_included: boolean | null;
             text: string | null;
-            /** @enum {string} */
-            value_kind: "VALUE" | "UNKNOWN";
             versions: components["schemas"]["EntryRefDto"][];
         };
         /** @enum {string} */
@@ -30688,8 +30704,6 @@ export interface components {
             target_id: number | null;
             tax_included: boolean | null;
             text: string | null;
-            /** @enum {string} */
-            value_kind: "VALUE" | "UNKNOWN";
             versions: number[];
         };
         SteamPriceDto: {
@@ -31610,8 +31624,6 @@ export interface components {
             status: "ACTIVE" | "DEPRECATED";
             target: components["schemas"]["EntryRefDto"] | null;
             text: string | null;
-            /** @enum {string} */
-            value_kind: "VALUE" | "UNKNOWN";
         };
         TopReporterDto: {
             count: number;
@@ -32925,8 +32937,6 @@ export interface components {
             target?: (number | components["schemas"]["CreatedRefDto"]) | null;
             tax_included?: boolean | null;
             text?: string | null;
-            /** @enum {string} */
-            value_kind?: "VALUE" | "UNKNOWN";
         };
         VerifiedCitationDto: {
             /** @description Position of the citation on the value */
@@ -61845,6 +61855,8 @@ export interface operations {
                 q?: string;
                 /** @description Entries to list by id instead of searching, in the given order */
                 ids?: number[];
+                /** @description Works whose appearances to list instead of searching */
+                works?: number[];
                 types: ("GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM")[];
             };
             header?: never;

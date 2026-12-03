@@ -1,5 +1,6 @@
 <script setup lang="ts">
-  import { CloseButton, Inline, Input, MultiSelect, Select, Stack, Text } from '@hina-ui/vue'
+  import { IconButton, Inline, Input, MultiSelect, Select, Stack, Text } from '@hina-ui/vue'
+  import { X } from '@lucide/vue'
   import { LANGUAGE_LABELS } from '~/features/galgame/labels'
   import type { ValueDraft } from '~/features/wiki/editor/draft'
   import { dateInput, parseDate, type QualifierKind } from '~/features/wiki/editor/inputs'
@@ -48,55 +49,97 @@
   <Stack v-if="shown.length" gap="xs">
     <Inline v-if="shown.includes('period')" gap="sm" align="center" :wrap="false">
       <Text as="span" size="sm" tone="muted" class="w-16 shrink-0">期间</Text>
-      <Input
-        :model-value="dateInput(model.period_from, model.period_from_precision)"
-        aria-label="期间开始"
-        placeholder="开始"
-        class="min-w-0 flex-1"
-        @update:model-value="value => date('from', String(value))"
-      />
-      <Text as="span" size="sm" tone="muted">至</Text>
-      <Input
-        :model-value="dateInput(model.period_to, model.period_to_precision)"
-        aria-label="期间结束"
-        placeholder="结束"
-        class="min-w-0 flex-1"
-        @update:model-value="value => date('to', String(value))"
-      />
-      <CloseButton label="去掉期间" @click="drop('period')" />
+      <Inline gap="xs" align="center" :wrap="false" class="min-w-0 flex-1">
+        <Inline gap="sm" align="center" :wrap="false" class="min-w-0 flex-1">
+          <Input
+            :model-value="dateInput(model.period_from, model.period_from_precision)"
+            aria-label="期间开始"
+            placeholder="开始"
+            class="min-w-0 flex-1"
+            @update:model-value="value => date('from', String(value))"
+          />
+          <Text as="span" size="sm" tone="muted">至</Text>
+          <Input
+            :model-value="dateInput(model.period_to, model.period_to_precision)"
+            aria-label="期间结束"
+            placeholder="结束"
+            class="min-w-0 flex-1"
+            @update:model-value="value => date('to', String(value))"
+          />
+        </Inline>
+        <IconButton
+          label="去掉期间"
+          variant="ghost"
+          tone="neutral"
+          size="sm"
+          @click="drop('period')"
+        >
+          <X />
+        </IconButton>
+      </Inline>
     </Inline>
     <Inline v-if="shown.includes('version')" gap="sm" align="center" :wrap="false">
       <Text as="span" size="sm" tone="muted" class="w-16 shrink-0">适用版本</Text>
-      <MultiSelect
-        :model-value="model.versions.map(item => item.id)"
-        :options="versionOptions"
-        aria-label="适用版本"
-        placeholder="选择版本"
-        class="min-w-0 flex-1"
-        @update:model-value="pickVersions"
-      />
-      <CloseButton label="去掉适用版本" @click="drop('version')" />
+      <Inline gap="xs" align="center" :wrap="false" class="min-w-0 flex-1">
+        <MultiSelect
+          :model-value="model.versions.map(item => item.id)"
+          :options="versionOptions"
+          aria-label="适用版本"
+          placeholder="选择版本"
+          class="min-w-0 flex-1"
+          @update:model-value="pickVersions"
+        />
+        <IconButton
+          label="去掉适用版本"
+          variant="ghost"
+          tone="neutral"
+          size="sm"
+          @click="drop('version')"
+        >
+          <X />
+        </IconButton>
+      </Inline>
     </Inline>
     <Inline v-if="shown.includes('part')" gap="sm" align="center" :wrap="false">
       <Text as="span" size="sm" tone="muted" class="w-16 shrink-0">适用部分</Text>
-      <Input
-        :model-value="model.part ?? ''"
-        aria-label="适用部分"
-        class="min-w-0 flex-1"
-        @update:model-value="value => patch({ part: String(value) || null })"
-      />
-      <CloseButton label="去掉适用部分" @click="drop('part')" />
+      <Inline gap="xs" align="center" :wrap="false" class="min-w-0 flex-1">
+        <Input
+          :model-value="model.part ?? ''"
+          aria-label="适用部分"
+          class="min-w-0 flex-1"
+          @update:model-value="value => patch({ part: String(value) || null })"
+        />
+        <IconButton
+          label="去掉适用部分"
+          variant="ghost"
+          tone="neutral"
+          size="sm"
+          @click="drop('part')"
+        >
+          <X />
+        </IconButton>
+      </Inline>
     </Inline>
     <Inline v-if="shown.includes('language')" gap="sm" align="center" :wrap="false">
       <Text as="span" size="sm" tone="muted" class="w-16 shrink-0">语言</Text>
-      <Select
-        :model-value="model.language"
-        :options="languages"
-        aria-label="语言"
-        class="min-w-0 flex-1"
-        @update:model-value="value => patch({ language: value ? String(value) : null })"
-      />
-      <CloseButton label="去掉语言" @click="drop('language')" />
+      <Inline gap="xs" align="center" :wrap="false" class="min-w-0 flex-1">
+        <Select
+          :model-value="model.language"
+          :options="languages"
+          aria-label="语言"
+          class="min-w-0 flex-1"
+          @update:model-value="value => patch({ language: value ? String(value) : null })"
+        />
+        <IconButton
+          label="去掉语言"
+          variant="ghost"
+          tone="neutral"
+          size="sm"
+          @click="drop('language')"
+        >
+          <X />
+        </IconButton>
+      </Inline>
     </Inline>
   </Stack>
 </template>

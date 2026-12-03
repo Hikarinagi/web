@@ -87,15 +87,14 @@ describe('relation rows', () => {
 describe('relation part counts', () => {
   it('counts a change to a relation another game records under the related works part', () => {
     const draft = { ...emptyDraft(), borrowed: [2], removed: { 20: null } }
-    const statements = new Map([
-      [
-        20,
-        {
-          entry: 2,
-          statement: { id: 20, property: 'GAME_RELATION' } as never,
-        },
-      ],
-    ])
-    expect(changedParts('GAME', draft, statements, () => 'GAME')).toEqual({ relations: 1 })
+    const groups = [
+      {
+        id: 2,
+        type: 'GAME' as const,
+        created: false,
+        rows: [{ id: 20, property: 'GAME_RELATION' }] as never,
+      },
+    ]
+    expect(changedParts('GAME', 1, groups, draft)).toEqual({ relations: 1 })
   })
 })

@@ -78,8 +78,19 @@ export const ENTRY_GROUPS: Record<EntryType, PropertyGroup[]> = {
     { title: '介绍', properties: ['ORIGINAL_INTRO', 'CHINESE_INTRO'] },
     LINKS,
   ],
-  VOLUME: [{ title: '卷', properties: ['TITLE', 'VOLUME_NUMBER', 'ORDER', 'INTRO', 'SERIES'] }],
-  VOLUME_SET: [],
+  VOLUME: [
+    {
+      title: '卷',
+      properties: ['TITLE', 'VOLUME_NUMBER', 'ORDER', 'INTRO', 'SERIES', 'VOLUME_SET'],
+    },
+  ],
+  VOLUME_SET: [
+    {
+      title: '版本套',
+      properties: ['TITLE', 'EDITION', 'PUBLICATION_STATUS', 'VOLUME_COUNT', 'TRIM_SIZE', 'SERIES'],
+    },
+    { title: '制作信息', properties: ['CREDIT'] },
+  ],
   BOOK: [
     {
       title: '出版版本',
@@ -97,6 +108,7 @@ export const ENTRY_GROUPS: Record<EntryType, PropertyGroup[]> = {
       properties: ['NAME', 'GENDER', 'BIRTH_DATE', 'DEATH_DATE', 'INTRO', 'MEMBER'],
     },
     LINKS,
+    { title: '头像', properties: ['IMAGE'] },
   ],
   ORGANIZATION: [
     {
@@ -113,6 +125,7 @@ export const ENTRY_GROUPS: Record<EntryType, PropertyGroup[]> = {
       ],
     },
     LINKS,
+    { title: '标志', properties: ['IMAGE'] },
   ],
   CHARACTER: [
     { title: '名字', properties: ['NAME'] },
@@ -128,7 +141,7 @@ export const ENTRY_GROUPS: Record<EntryType, PropertyGroup[]> = {
         'BLOOD_TYPE',
       ],
     },
-    { title: '同一人物', properties: ['CHARACTER_RELATION'] },
+    { title: '角色之间的关系', properties: ['CHARACTER_RELATION'] },
     { title: '链接', properties: ['EXTERNAL_LINK'] },
     { title: '立绘', properties: ['IMAGE'] },
   ],

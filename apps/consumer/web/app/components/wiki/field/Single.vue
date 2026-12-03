@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { Inline, Tag, Text } from '@hina-ui/vue'
+  import { Inline, Tag } from '@hina-ui/vue'
   import type { ComponentPublicInstance } from 'vue'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
   import {
@@ -63,17 +63,7 @@
 
 <template>
   <Inline ref="root" gap="xs" :align="long ? 'start' : 'center'" :wrap="false">
-    <Inline
-      v-if="value.value_kind === 'UNKNOWN'"
-      gap="sm"
-      align="center"
-      :wrap="false"
-      class="h-9 min-w-0 flex-1 rounded-md border border-dashed border-line bg-subtle px-3"
-    >
-      <Text size="sm" tone="muted">未知</Text>
-    </Inline>
     <WikiFieldSimple
-      v-else
       v-model="value"
       :definition="definition"
       :label="label"
@@ -83,15 +73,13 @@
       {{ spoilerLabel(value.spoiler) }}
     </Tag>
     <WikiFieldMenu
+      v-if="definition.spoilers"
       fixed
       :label="label"
       :definition="definition"
       :value="value"
       :shown="[]"
       :extras="[]"
-      :up="false"
-      :down="false"
-      @unknown="on => (value = { ...value, value_kind: on ? 'UNKNOWN' : 'VALUE' })"
       @spoiler="level => (value = { ...value, spoiler: level })"
     />
   </Inline>

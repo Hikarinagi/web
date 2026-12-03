@@ -1,11 +1,13 @@
 <script setup lang="ts">
   import { AspectRatio, Inline, Link, Stack, Text } from '@hina-ui/vue'
-  import { NuxtLink } from '#components'
+  import { EDITOR_SIDE } from '~/features/wiki/composables/useEditorSide'
   import type { WikiSearchItem } from '~/features/wiki/entries'
   import { cn } from '~/utils/cn'
 
   defineOptions({ name: 'WikiWorkLine' })
 
+  const side = inject(EDITOR_SIDE, null)
+  const open = (id: number) => (side ? side.push(id) : navigateTo(`/entries/${id}/edit`))
   defineProps<{
     work: { id: number; label: string }
     card?: Pick<WikiSearchItem, 'cover' | 'year' | 'makers'> | null
@@ -29,10 +31,11 @@
     <Stack gap="none" class="min-w-0">
       <Link
         v-if="link"
-        :as="NuxtLink"
-        :to="`/entries/${work.id}/edit`"
+        as="button"
+        type="button"
         lang="ja"
         :class="cn('truncate text-sm', strike && 'line-through')"
+        @click="open(work.id)"
       >
         {{ work.label || '未命名' }}
       </Link>

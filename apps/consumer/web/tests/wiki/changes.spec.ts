@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { changeTitle } from '~/features/wiki/change-title'
 import {
   changeLines,
-  changeTitle,
   changesRoute,
   readChangesQuery,
   type WikiChange,
@@ -62,6 +62,20 @@ describe('changeTitle', () => {
         ],
       }),
     ).toBe('甲、乙、丙等 4 个条目')
+  })
+
+  it('names the work of a part unless the edit touched the work itself', () => {
+    const work = { id: 1, type: 'GAME', label: '大空' }
+    const cast = { ...part(5, '由佳', null, 'APPEARANCE'), work }
+    expect(changeTitle({ entry_count: 1, entries: [cast] })).toBe('《大空》由佳')
+    expect(changeTitle({ entry_count: 2, entries: [part(1, '大空', null), cast] })).toBe(
+      '大空、由佳',
+    )
+    const other = { ...part(6, '亮子', null, 'APPEARANCE'), work }
+    const volume = { ...part(7, '大空 ： 1', null, 'VOLUME'), work }
+    expect(changeTitle({ entry_count: 3, entries: [cast, other, volume] })).toBe(
+      '《大空》由佳、亮子、大空 ： 1',
+    )
   })
 
   it('counts every entry of the edit when only the first ones come with it', () => {

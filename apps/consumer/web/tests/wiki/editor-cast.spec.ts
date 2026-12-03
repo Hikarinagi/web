@@ -61,16 +61,12 @@ describe('cast order in the save drawer', () => {
     expect(reviewCount(groups, emptyDraft(), 'APPEARANCE')).toBe(4)
   })
 
-  it('counts them once on the cast tab too', () => {
-    const draft = emptyDraft()
-    draft.added = [11, 12, 13].map((entry, index) => ({
-      id: -1 - index,
-      entry,
-      property: 'ORDER' as const,
-      value: { ...emptyValue(), number: index + 1 },
-    }))
-    draft.added.push({ id: -9, entry: 11, property: 'CAST_ROLE', value: emptyValue() })
-    expect(changedParts('GAME', draft, new Map(), () => 'APPEARANCE')).toEqual({ cast: 2 })
+  it('counts them once on the cast part too, adding up to the count of the save drawer', () => {
+    const parts = changedParts('GAME', 99, groups, emptyDraft())
+    expect(parts).toEqual({ cast: 3 })
+    expect(Object.values(parts).reduce((sum, count) => sum + count, 0)).toBe(
+      reviewCount(groups, emptyDraft(), 'GAME'),
+    )
   })
 })
 

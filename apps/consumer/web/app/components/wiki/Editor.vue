@@ -1,6 +1,8 @@
 <script setup lang="ts">
-  import { Stack } from '@hina-ui/vue'
+  import { Container, IconButton, Inline, Stack, Text } from '@hina-ui/vue'
   import { WIKI_PERMISSIONS } from '@hikarinagi/shared'
+  import { PanelLeft } from '@lucide/vue'
+  import { EDITOR_SIDE, useEditorSide } from '~/features/wiki/composables/useEditorSide'
   import type { EditorPageData } from '~~/server/api/pages/entries/[id]/edit.get'
   import { editKey } from '~/features/creator/tabs'
   import { dateText } from '~/features/entry/date'
@@ -9,8 +11,8 @@
   import type { EditableEntry, EntryDefinition, ValueDraft } from '~/features/wiki/editor/draft'
   import { ENTRY_PAGE, type EntryPage } from '~/features/wiki/editor/page'
   import { changedParts } from '~/features/wiki/editor/parts'
-  import { editorPath, partsOf } from '~/features/wiki/editor/route'
-  import type { ReferenceGroup } from '~/features/wiki/references'
+  import { editorPath, partsOf, pickQuery } from '~/features/wiki/editor/route'
+  import { referenceSections, type ReferenceGroup } from '~/features/wiki/references'
 
   defineOptions({ name: 'WikiEditor' })
 
@@ -62,21 +64,40 @@
     return Array.isArray(path) ? path : path ? [path] : []
   })
   const path = computed(() => editorPath(props.entry.type, segments.value, route.query))
-  const tabs = computed(() => partsOf(props.entry.type))
-  const typeOf = (id: number) =>
-    editor.entries.value.get(id)?.type ??
-    editor.draft.value.created.find(entry => entry.id === id)?.type
+  const tabs = computed(() =>
+    referenceSections(props.references, props.entry.type, props.definitions).length
+      ? partsOf(props.entry.type)
+      : partsOf(props.entry.type).filter(part => part.key !== 'refs'),
+  )
   const changes = computed(() =>
-    changedParts(props.entry.type, editor.draft.value, editor.statements.value, typeOf),
+    changedParts(props.entry.type, props.entry.id, editor.review.value, editor.draft.value),
   )
   const count = (type: EditableEntry['type']) =>
     props.parts.filter(item => item.type === type).length +
     editor.draft.value.created.filter(item => item.type === type).length
+  const live = (property: EditableEntry['statements'][number]['property']) =>
+    editor
+      .property(props.entry.id, property)
+      .values.filter(item => item.state !== 'removed' && item.state !== 'moved_out').length
   const totals = computed(() => ({
     releases: count('PRODUCT'),
     cast: count('APPEARANCE'),
     volumes: count('VOLUME'),
+    sets: count('VOLUME_SET'),
+    credits: live('CREDIT'),
+    images: live('SAMPLE_IMAGE') + live('TITLE_LOGO'),
+    relations: live('GAME_RELATION') + live('SERIES_RELATION') + live('ADAPTATION'),
   }))
+  const side = useEditorSide()
+  provide(EDITOR_SIDE, side)
+  const sideKey = computed(() =>
+    side.stack.value.length ? String(side.stack.value[0]) : pickQuery(side.pick.value),
+  )
+  const drawer = ref(false)
+  watch(
+    () => route.fullPath,
+    () => (drawer.value = false),
+  )
   const base = computed(() => {
     const rest = path.value.segments
     return `/entries/${props.entry.id}/edit${rest.length ? `/${rest.join('/')}` : ''}`
@@ -129,41 +150,61 @@
 
 <template>
   <WikiEditorPreview v-if="previewing" :galgame="entry.resource!.id" />
-  <WikiEditorFrame v-else :title="entry.label || '未命名'">
-    <template #header="{ stacked }">
-      <WikiEditorHeader
+  <WikiEditorColumns
+    v-else
+    v-model:parts="drawer"
+    :open="sideKey !== null"
+    :content-key="sideKey ?? ''"
+    :title="t('wiki.frame.parts')"
+    :page="path.part"
+  >
+    <template #left="{ rail }">
+      <WikiEditorNav
         :entry="entry"
         :type="definition?.label ?? ''"
         :owner="owner"
         :image="image"
-        :stacked="stacked"
-      />
-    </template>
-    <template v-if="tabs.length && path.part" #tabs>
-      <WikiEditorParts
-        :entry="entry.id"
         :parts="tabs"
         :current="path.part"
         :changes="changes"
         :totals="totals"
-      />
+        :rail="rail"
+      >
+        <template #actions><WikiEditorActions :entry="entry" /></template>
+      </WikiEditorNav>
     </template>
-    <WikiEditorPanels :entry="entry" :panel="path.panel" @changed="emit('saved')" />
-    <WikiEditorNotices :base="base" />
-    <Stack gap="lg" :inert="readonly || undefined">
-      <WikiEditorBody
-        v-if="definition"
-        :entry="entry"
-        :definition="definition"
-        :path="path"
-        :base="base"
-      />
-    </Stack>
-    <template #side>
-      <WikiEditorSide :type="entry.type" :definitions="definitions" />
+    <template #center="{ narrow }">
+      <Container size="lg" class="@container py-6">
+        <Stack gap="lg">
+          <Inline v-if="narrow" gap="sm" align="center" :wrap="false">
+            <IconButton
+              :label="t('wiki.frame.openParts')"
+              variant="outline"
+              tone="neutral"
+              size="sm"
+              @click="drawer = true"
+            >
+              <PanelLeft />
+            </IconButton>
+            <Text size="sm" weight="medium" lang="ja" truncate>{{ entry.label }}</Text>
+          </Inline>
+          <WikiEditorPanels :entry="entry" :panel="path.panel" @changed="emit('saved')" />
+          <WikiEditorNotices :base="base" />
+          <Stack gap="lg" :inert="readonly || undefined">
+            <WikiEditorBody
+              v-if="definition"
+              :entry="entry"
+              :definition="definition"
+              :path="path"
+              :base="base"
+            />
+          </Stack>
+        </Stack>
+      </Container>
     </template>
     <template v-if="!readonly" #footer><WikiEditorSaveBar /></template>
-  </WikiEditorFrame>
+    <template #right><WikiEditorSide /></template>
+  </WikiEditorColumns>
   <WikiSaveDrawer @saved="emit('saved')" />
   <WikiEditorUndo :edit="path.edit" @done="undone" />
 </template>

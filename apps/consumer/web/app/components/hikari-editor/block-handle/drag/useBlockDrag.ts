@@ -2,7 +2,7 @@ import type { Editor } from '@tiptap/vue-3'
 import { ref, shallowRef } from 'vue'
 import { moveBlock } from '../commands'
 import { collapseSource, setGap } from './gap'
-import { createDragPreview, type DragPreview } from './preview'
+import { createDragPreview, type DragPreview } from '~/utils/drag/preview'
 import { measureBlocks, dropTargetIn, type BlockBox, type DropTarget } from './target'
 
 const START_THRESHOLD_PX = 4
@@ -102,7 +102,15 @@ export function useBlockDrag(
     if (!(dom instanceof HTMLElement)) return false
 
     boxes = measureBlocks(ed.view)
-    preview = createDragPreview(dom, event.clientX, event.clientY)
+    preview = createDragPreview(dom, event.clientX, event.clientY, {
+      classes: {
+        host: 'hikari-block-drag-preview',
+        settling: 'is-settling',
+        lift: 'hikari-block-drag-preview__lift',
+        lifted: 'is-lifted',
+      },
+      styles: true,
+    })
     restoreSource = collapseSource(ed.view, from)
     appliedDrop = -1
     dragging.value = true

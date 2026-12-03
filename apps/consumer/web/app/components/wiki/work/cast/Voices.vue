@@ -38,6 +38,7 @@
     >
       <WikiFieldName
         :model-value="{ text: voice.value.text, target: voice.value.target }"
+        :value="voice.id"
         label="配音"
         placeholder="配音演员"
         class="min-w-0 flex-1"
@@ -63,7 +64,7 @@
         <X />
       </IconButton>
     </Inline>
-    <Button variant="ghost" size="sm" class="self-start" @click="add">
+    <Button variant="link" size="sm" class="self-start" @click="add">
       <template #icon><Plus /></template>
       添加配音
     </Button>

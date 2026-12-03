@@ -89,24 +89,6 @@ describe('toOperations', () => {
     ])
   })
 
-  it('clears the content of a value marked unknown', () => {
-    const draft = emptyDraft()
-    draft.changed[11] = { ...valueOf(alias), value_kind: 'UNKNOWN' }
-    expect(written(draft)).toEqual([
-      { op: 'change', statement: 11, value: { value_kind: 'UNKNOWN', text: null } },
-    ])
-    draft.changed = {}
-    draft.added.push({
-      id: -1,
-      entry: 5,
-      property: 'ALIAS',
-      value: { ...emptyValue(), value_kind: 'UNKNOWN', text: '残り' },
-    })
-    expect(written(draft)).toEqual([
-      { op: 'add', entry: 5, property: 'ALIAS', value: { value_kind: 'UNKNOWN' } },
-    ])
-  })
-
   it('adds a developer to the game and withdraws the same developer from a release in one edit', () => {
     const developer = statement({
       id: 31,
@@ -124,7 +106,7 @@ describe('toOperations', () => {
         op: 'add',
         entry: 5,
         property: 'CREDIT',
-        value: { value_kind: 'VALUE', text: 'Navel', code: 'DEVELOPER', target: 400 },
+        value: { text: 'Navel', code: 'DEVELOPER', target: 400 },
       },
       {
         op: 'withdraw',
@@ -151,7 +133,7 @@ describe('toOperations', () => {
         op: 'add',
         entry: { ref: 'n1' },
         property: 'INCLUDED_GAME',
-        value: { value_kind: 'VALUE', code: 'FULL', target: 5 },
+        value: { code: 'FULL', target: 5 },
       },
       { op: 'relocate', statement: 11, entry: { ref: 'n1' } },
     ])
@@ -194,7 +176,7 @@ describe('toOperations', () => {
       op: 'add',
       entry: 5,
       property: 'ALIAS',
-      value: { value_kind: 'VALUE', text: '甲' },
+      value: { text: '甲' },
       qualifiers: { versions: [{ ref: 'n1' }, 8] },
     })
   })
@@ -215,7 +197,7 @@ describe('toOperations', () => {
         op: 'add',
         entry: 5,
         property: 'TITLE_LOGO',
-        value: { value_kind: 'VALUE', media_id: 71 },
+        value: { media_id: 71 },
         qualifiers: { language: 'zh-Hans' },
       },
       { op: 'change', statement: 41, qualifiers: { language: 'en' } },

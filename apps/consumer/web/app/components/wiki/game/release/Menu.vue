@@ -14,9 +14,6 @@
       <Ellipsis />
     </IconButton>
     <template #content>
-      <DropdownMenuItem :disabled="release < 0" @select="navigateTo(`/entries/${release}/edit`)">
-        编辑全部资料
-      </DropdownMenuItem>
       <DropdownMenuItem :disabled="release < 0" @select="navigateTo(`/entries/${release}/merge`)">
         与重复的条目合并
       </DropdownMenuItem>

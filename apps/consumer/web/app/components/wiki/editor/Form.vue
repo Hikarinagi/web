@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { FormLayout, Panel } from '@hina-ui/vue'
+  import { Callout, FormLayout, Panel } from '@hina-ui/vue'
   import type {
     EditableEntry,
     EntryDefinition,
@@ -32,6 +32,16 @@
       ELSEWHERE[props.entry.type],
     ),
   )
+  const { t } = useLocaleText()
+  const overriding = (group: PropertyGroup) => {
+    const found = group.properties
+      .map(property => properties.value.get(property))
+      .filter(definition => definition?.overrides_character)
+    if (!found.length) return null
+    return found.every(definition => definition?.shape === 'image')
+      ? t('wiki.field.overridesCharacterImage')
+      : t('wiki.field.overridesCharacter')
+  }
   const panel = (group: PropertyGroup) => {
     const property = group.properties[0]!
     return group.properties.length === 1 && PANEL_PROPERTIES.includes(property)
@@ -47,7 +57,7 @@
 
 <template>
   <template v-for="group in groups" :key="group.title">
-    <Panel v-if="panel(group)" :title="group.title">
+    <Panel v-if="panel(group)" :title="group.title" :data-section="group.title">
       <template v-if="panel(group)!.clauses.length" #actions>
         <WikiFieldRule
           :label="group.title"
@@ -55,9 +65,11 @@
           :notes="notesOf(panel(group)!)"
         />
       </template>
+      <Callout v-if="overriding(group)" class="mb-4">{{ overriding(group) }}</Callout>
       <WikiFieldProperty bare :entry="entry.id" :definition="panel(group)!" />
     </Panel>
-    <Panel v-else :title="group.title">
+    <Panel v-else :title="group.title" :data-section="group.title">
+      <Callout v-if="overriding(group)" class="mb-4">{{ overriding(group) }}</Callout>
       <FormLayout
         :columns="columns ?? 1"
         :orientation="columns ? 'vertical' : 'responsive'"

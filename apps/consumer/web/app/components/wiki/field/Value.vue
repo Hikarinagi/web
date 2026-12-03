@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { IconButton, Inline, Stack, Tag, Text } from '@hina-ui/vue'
+  import { Center, IconButton, Inline, Stack, Tag, Text } from '@hina-ui/vue'
   import { Undo2 } from '@lucide/vue'
   import type { ComponentPublicInstance } from 'vue'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
@@ -13,7 +13,7 @@
   import type { WorkingValue } from '~/features/wiki/editor/working'
   import { spoilerLabel, type SpoilerLevel } from '~/features/wiki/spoiler'
   import { valueText } from '~/features/wiki/value-text'
-  import { LONG_PROPERTIES } from '~/features/wiki/values'
+  import { codeLabel, LONG_PROPERTIES } from '~/features/wiki/values'
   import { cn } from '~/utils/cn'
 
   defineOptions({ name: 'WikiFieldValue' })
@@ -23,8 +23,7 @@
     entry: number
     definition: PropertyDefinition
     label: string
-    up: boolean
-    down: boolean
+    grouped?: boolean
     open?: QualifierKind[]
     repeated?: boolean
     table?: boolean
@@ -66,6 +65,7 @@
     () => props.item.state === 'removed' || props.item.state === 'moved_out',
   )
   const shape = computed(() => props.definition.shape)
+  const { t } = useLocaleText()
   const long = computed(() => LONG_PROPERTIES.includes(props.definition.property))
   const rating = computed(() => {
     const media = value.value.media
@@ -73,8 +73,10 @@
       ? (editor.draft.value.rated[media.id] ?? { sexual: media.sexual, violence: media.violence })
       : { sexual: null, violence: null }
   })
+  const fresh = computed(() => props.entry < 0)
   const tone = computed(() => {
-    if (props.item.state === 'same') return props.card ? 'border-line' : 'border-transparent'
+    if (props.item.state === 'same' || (fresh.value && props.item.state === 'added'))
+      return props.card ? 'border-line' : 'border-transparent'
     if (props.item.state === 'added' || props.item.state === 'moved_in') return 'border-success'
     if (inactive.value) return 'border-danger'
     return 'border-accent'
@@ -100,17 +102,19 @@
     value: value.value,
     shown: shown.value,
     extras: extras.value,
-    up: props.up,
-    down: props.down,
+    roles: props.grouped
+      ? (props.definition.codes ?? []).map(code => ({
+          value: code,
+          label: codeLabel(props.definition.property, code),
+        }))
+      : undefined,
     relocatable: relocatable.value,
   }))
   const actions = {
     qualify: (kind: QualifierKind) => shown.value.push(kind),
     extra: (kind: ExtraKind) => extras.value.push(kind),
-    unknown: (on: boolean) => patch({ value_kind: on ? 'UNKNOWN' : 'VALUE' }),
     spoiler: (level: SpoilerLevel) => patch({ spoiler: level }),
-    move: (step: -1 | 1) =>
-      editor.order(props.entry, props.definition.property, props.item.id, step),
+    recode: (code: string) => patch({ code }),
     relocate: () =>
       nav.query({ move: `${props.entry}|${props.definition.property}|${props.item.id}` }),
     remove,
@@ -126,7 +130,7 @@
         card
           ? 'rounded-md border p-2'
           : table
-            ? 'border-b border-l-2 border-b-line px-3 py-2.5 last:border-b-0'
+            ? 'border-l-2 px-3 py-2.5'
             : '-ml-3 border-l-2 pl-2.5',
         tone,
       )
@@ -149,20 +153,12 @@
         <Undo2 />
       </IconButton>
     </Inline>
-    <Inline v-else gap="xs" :align="long ? 'start' : 'center'" :wrap="false">
-      <Stack class="min-w-0 flex-1">
-        <Inline
-          v-if="value.value_kind === 'UNKNOWN'"
-          gap="sm"
-          align="center"
-          :wrap="false"
-          class="h-9 rounded-md border border-dashed border-line bg-subtle px-3"
-        >
-          <Text size="sm" tone="muted">未知</Text>
-        </Inline>
+    <Inline v-else gap="xs" align="start" :wrap="false">
+      <Stack class="@container min-w-0 flex-1">
         <WikiFieldEntry
-          v-else-if="shape === 'entry'"
+          v-if="shape === 'entry'"
           v-model="value"
+          :entry="entry"
           :definition="definition"
           :label="label"
         />
@@ -177,6 +173,8 @@
           v-model="value"
           :definition="definition"
           :label="label"
+          :value="item.id"
+          :grouped="grouped"
         />
         <WikiFieldImage
           v-else-if="shape === 'image'"
@@ -199,10 +197,12 @@
         </WikiFieldImage>
         <WikiFieldSimple v-else v-model="value" :definition="definition" :label="label" />
       </Stack>
-      <Tag v-if="value.spoiler !== 'NONE' && !card" tone="warning" size="sm" class="shrink-0">
-        {{ spoilerLabel(value.spoiler) }}
-      </Tag>
-      <WikiFieldMenu v-if="!card" v-bind="menu" v-on="actions" />
+      <Center v-if="value.spoiler !== 'NONE' && !card" class="h-9 shrink-0">
+        <Tag tone="warning" size="sm">{{ spoilerLabel(value.spoiler) }}</Tag>
+      </Center>
+      <Center v-if="!card" class="h-9 shrink-0">
+        <WikiFieldMenu v-bind="menu" v-on="actions" />
+      </Center>
     </Inline>
     <WikiFieldExtras v-if="!inactive" v-model="value" v-model:extras="extras" />
     <WikiFieldQualifiers
@@ -211,10 +211,12 @@
       v-model:shown="shown"
       :versions="editor.versions.value"
     />
-    <Text v-if="repeated && !inactive" size="xs" tone="warning">职责与名字都与另一行相同</Text>
+    <Text v-if="repeated && !inactive" size="xs" tone="warning">{{
+      t('wiki.credit.duplicate')
+    }}</Text>
     <WikiFieldIssues :entry="entry" :value="item.id" />
     <WikiFieldChange
-      v-if="!inactive"
+      v-if="!inactive && !(fresh && item.state === 'added')"
       :item="item"
       :long="long"
       :image="shape === 'image'"

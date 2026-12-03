@@ -12,7 +12,6 @@ type EntryType = EditableEntry['type']
 type Property = EntryStatement['property']
 
 export const VALUE_FIELDS = [
-  'value_kind',
   'text',
   'reading',
   'original',
@@ -94,7 +93,6 @@ export function emptyDraft(): EditorDraft {
 
 export function emptyValue(): ValueDraft {
   return {
-    value_kind: 'VALUE',
     text: null,
     reading: null,
     original: null,
@@ -140,7 +138,6 @@ export function entryState(
 
 export function isBlank(value: ValueDraft): boolean {
   return (
-    value.value_kind === 'VALUE' &&
     [value.text, value.code, value.date, value.amount, value.number].every(blank) &&
     !value.target &&
     !value.media

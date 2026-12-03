@@ -29,7 +29,6 @@ export function reviewOf(
   statements: Map<number, { entry: number; statement: EntryStatement }>,
 ): ReviewGroup[] {
   return entries
-    .filter(item => item.type !== 'CHARACTER')
     .map(({ id, type, entry }) => ({
       id,
       type,

@@ -11,7 +11,11 @@ export async function editorTarget(event: H3Event, entry: EditableEntry): Promis
   if (entry.redirect_id) return `/entries/${entry.redirect_id}/edit`
   if (entry.type === 'PRODUCT') {
     const game = targetOf(entry, 'INCLUDED_GAME')
-    return game ? `/entries/${game}/edit/releases/${entry.id}` : null
+    return game ? `/entries/${game}/edit/releases?side=${entry.id}` : null
+  }
+  if (entry.type === 'APPEARANCE') {
+    const work = targetOf(entry, 'WORK')
+    return work ? `/entries/${work}/edit/cast?side=${entry.id}` : null
   }
   if (entry.type === 'VOLUME') {
     const series = targetOf(entry, 'SERIES')

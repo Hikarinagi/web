@@ -4,12 +4,12 @@
   import { revisionTime } from '~/features/entry/time'
   import {
     changeLines,
-    changeTitle,
     changesRoute,
     CHANGES_PAGE_SIZE,
     type ChangeFilter,
     type WikiChange,
   } from '~/features/wiki/changes'
+  import { changeTitle } from '~/features/wiki/change-title'
 
   defineOptions({ name: 'WikiHomeChanges' })
 

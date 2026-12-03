@@ -5,9 +5,10 @@ export type RevisionComparison = components['schemas']['RevisionComparisonDto']
 export type EditBasis = components['schemas']['EditBasisDto']
 export type Withdrawal = components['schemas']['WithdrawalDto']
 
-export function changeLines(
-  change: Pick<WikiChange, 'summary' | 'entries'>,
-): { entry: string | null; text: string }[] {
+export function changeLines(change: {
+  summary: string
+  entries: { label: string; summary: string | null }[]
+}): { entry: string | null; text: string }[] {
   const parts = change.entries.filter(entry => entry.summary)
   if (new Set(parts.map(entry => entry.summary)).size < 2)
     return [{ entry: null, text: change.summary }]
@@ -16,12 +17,6 @@ export function changeLines(
 
 export function shownEntries<T extends { type: string }>(entries: T[]): T[] {
   return entries.filter(entry => entry.type !== 'CHARACTER')
-}
-
-export function changeTitle(change: Pick<WikiChange, 'entries' | 'entry_count'>): string {
-  const labels = shownEntries(change.entries).map(entry => entry.label || '未命名')
-  const total = Math.max(change.entry_count, labels.length)
-  return total > 3 ? `${labels.slice(0, 3).join('、')}等 ${total} 个条目` : labels.join('、')
 }
 
 export const CHANGE_FILTERS = ['all', 'unchecked', 'mine', 'watched'] as const

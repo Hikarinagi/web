@@ -62,8 +62,13 @@ describe('person stats', () => {
     ])
   })
 
-  it('spans the years of the person', () => {
+  it('spans the years of the person, and names one year once when the works fall in it', () => {
     expect(workYears(stats())).toBe('2001 年至 2012 年')
+    expect(
+      workYears(
+        stats({ first_date: '2012-03-01T00:00:00.000Z', last_date: '2012-10-26T00:00:00.000Z' }),
+      ),
+    ).toBe('2012 年')
     expect(workYears(stats({ first_date: null, last_date: null }))).toBeNull()
   })
 })

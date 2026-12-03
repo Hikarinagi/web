@@ -103,19 +103,19 @@ describe('composer', () => {
         op: 'add',
         entry: { ref: 'n2' },
         property: 'WORK',
-        value: { value_kind: 'VALUE', target: 5 },
+        value: { target: 5 },
       },
       {
         op: 'add',
         entry: { ref: 'n2' },
         property: 'CHARACTER',
-        value: { value_kind: 'VALUE', target: { ref: 'n1' } },
+        value: { target: { ref: 'n1' } },
       },
       {
         op: 'add',
         entry: { ref: 'n1' },
         property: 'NAME',
-        value: { value_kind: 'VALUE', text: '桜小路ルナ' },
+        value: { text: '桜小路ルナ' },
       },
     ])
   })
@@ -129,19 +129,19 @@ describe('composer', () => {
         op: 'add',
         entry: { ref: 'n1' },
         property: 'WORK',
-        value: { value_kind: 'VALUE', target: 5 },
+        value: { target: 5 },
       },
       {
         op: 'add',
         entry: { ref: 'n1' },
         property: 'CHARACTER',
-        value: { value_kind: 'VALUE', target: 300 },
+        value: { target: 300 },
       },
       {
         op: 'add',
         entry: { ref: 'n1' },
         property: 'NAME',
-        value: { value_kind: 'VALUE', text: '桜小路ルナ' },
+        value: { text: '桜小路ルナ' },
       },
     ])
   })
@@ -177,19 +177,19 @@ describe('composer', () => {
         op: 'add',
         entry: { ref: 'n2' },
         property: 'WORK',
-        value: { value_kind: 'VALUE', target: 5 },
+        value: { target: 5 },
       },
       {
         op: 'add',
         entry: { ref: 'n2' },
         property: 'CHARACTER',
-        value: { value_kind: 'VALUE', target: 300 },
+        value: { target: 300 },
       },
       {
         op: 'add',
         entry: { ref: 'n2' },
         property: 'NAME',
-        value: { value_kind: 'VALUE', text: 'ルナ' },
+        value: { text: 'ルナ' },
       },
     ])
   })
@@ -210,7 +210,7 @@ describe('composer', () => {
         op: 'add',
         entry: { ref: 'n1' },
         property: 'NAME',
-        value: { value_kind: 'VALUE', text: '小倉朝日', reading: 'おぐらあさひ' },
+        value: { text: '小倉朝日', reading: 'おぐらあさひ' },
       },
       { op: 'change', statement: 51, value: { target: { ref: 'n1' } } },
     ])
@@ -232,7 +232,7 @@ describe('composer', () => {
       op: 'add',
       entry: { ref: 'n1' },
       property: 'NAME',
-      value: { value_kind: 'VALUE', text: '大蔵遊星' },
+      value: { text: '大蔵遊星' },
     })
   })
 
@@ -246,7 +246,7 @@ describe('composer', () => {
         op: 'add',
         entry: { ref: 'n1' },
         property: 'NAME',
-        value: { value_kind: 'VALUE', text: '西又葵' },
+        value: { text: '西又葵' },
       },
     ])
   })
@@ -276,7 +276,7 @@ describe('composer', () => {
         op: 'add',
         entry: { ref: 'n1' },
         property: 'TITLE',
-        value: { value_kind: 'VALUE', text: '通常版' },
+        value: { text: '通常版' },
       },
     ])
   })

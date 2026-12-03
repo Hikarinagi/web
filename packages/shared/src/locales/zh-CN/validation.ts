@@ -43,7 +43,6 @@ export const validation = {
   separator: '、',
   wikiWrite: {
     property_not_allowed: '这种条目没有这一项',
-    special_value_with_content: '标为未知的值无法同时填写内容',
     text_not_allowed: '这一项不填文字',
     reading_not_allowed: '这一项不记读音',
     original_not_allowed: '这一项不记原文写法',

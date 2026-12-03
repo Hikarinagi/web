@@ -13,6 +13,7 @@
   })
 
   const route = useRoute()
+  const { t } = useLocaleText()
   const { data, error, status, refresh } = useHikariApiData<EditorPageData>(
     `/api/pages/entries/${String(route.params.id)}/edit`,
   )
@@ -42,7 +43,7 @@
             ]
           : []),
         { label: entry.label || '未命名', to: `/entries/${entry.id}/edit` },
-        ...(part ? [{ label: part.label }] : []),
+        ...(part ? [{ label: t(`wiki.part.${part.label}`) }] : []),
       ]
     },
   })

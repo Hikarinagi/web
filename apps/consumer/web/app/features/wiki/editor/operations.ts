@@ -42,20 +42,7 @@ export function draftIdOf(ref: string | null | undefined): number | null {
 const pointer = (id: number): Pointer => (id < 0 ? refOf(id) : id)
 const clean = (value: unknown) => (blank(value) ? null : trimmed(value))
 
-const CONTENT_FIELDS = VALUE_FIELDS.filter(field => field !== 'value_kind')
-
-function contentOf(value: ValueDraft): ValueDraft {
-  if (value.value_kind !== 'UNKNOWN') return value
-  return {
-    ...value,
-    ...Object.fromEntries(CONTENT_FIELDS.map(field => [field, null])),
-    target: null,
-    media: null,
-  }
-}
-
-function valueInput(draft: ValueDraft): ValueInput {
-  const value = contentOf(draft)
+function valueInput(value: ValueDraft): ValueInput {
   const fields: Record<string, unknown> = {}
   for (const field of VALUE_FIELDS) {
     const next = clean(value[field])
@@ -76,9 +63,7 @@ function qualifierInput(value: ValueDraft): QualifierInput {
   return fields as QualifierInput
 }
 
-function valuePatch(draftBefore: ValueDraft, draftAfter: ValueDraft): ValueInput {
-  const before = contentOf(draftBefore)
-  const after = contentOf(draftAfter)
+function valuePatch(before: ValueDraft, after: ValueDraft): ValueInput {
   const patch: Record<string, unknown> = {}
   for (const field of VALUE_FIELDS)
     if (!same(before[field], after[field])) patch[field] = clean(after[field])

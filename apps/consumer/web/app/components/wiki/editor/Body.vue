@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import { Panel } from '@hina-ui/vue'
+  import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
   import type { EditableEntry, EntryDefinition } from '~/features/wiki/editor/draft'
 
   defineOptions({ name: 'WikiEditorBody' })
@@ -10,6 +11,9 @@
     path: { part: string | null; selection: number[] }
     base: string
   }>()
+  const { t } = useLocaleText()
+  const editor = inject(ENTRY_EDITOR)!
+  const definitions = computed(() => [...editor.definitions.value.values()])
   const credit = computed(() =>
     props.definition.properties.find(item => item.property === 'CREDIT'),
   )
@@ -23,13 +27,21 @@
 </script>
 
 <template>
-  <template v-if="entry.type === 'GAME'">
-    <WikiGameReleases
-      v-if="path.part === 'releases'"
-      :game="entry"
-      :selected="path.selection[0] ?? null"
-    />
+  <Panel v-if="path.part === 'history'" :title="t('wiki.part.history')">
+    <WikiEditorSideHistory />
+  </Panel>
+  <Panel v-else-if="path.part === 'refs'" :title="t('wiki.part.refs')">
+    <WikiEditorSideRefs :type="entry.type" :definitions="definitions" />
+  </Panel>
+  <template v-else-if="entry.type === 'GAME'">
+    <WikiGameReleases v-if="path.part === 'releases'" :game="entry" />
     <WikiWorkCast v-else-if="path.part === 'cast'" :work="entry" />
+    <WikiWorkCredits
+      v-else-if="path.part === 'credits' && credit"
+      :entry="entry.id"
+      :definition="credit"
+      :title="t('wiki.part.credits')"
+    />
     <WikiWorkRelations v-else-if="path.part === 'relations'" :work="entry" :base="base" />
     <WikiGameImages v-else-if="path.part === 'images'" :game="entry" />
     <WikiEditorForm v-else :entry="entry" :definition="definition" />
@@ -41,12 +53,13 @@
       :volume="path.selection[0] ?? null"
       :book="path.selection[1] ?? null"
     />
-    <Panel v-else-if="path.part === 'credits' && credit" title="作者与制作信息">
-      <template v-if="credit.clauses.length" #actions>
-        <WikiFieldRule label="作者与制作信息" :clauses="credit.clauses" />
-      </template>
-      <WikiFieldProperty bare :entry="entry.id" :definition="credit" />
-    </Panel>
+    <WikiSeriesSets v-else-if="path.part === 'sets'" :series="entry" />
+    <WikiWorkCredits
+      v-else-if="path.part === 'credits' && credit"
+      :entry="entry.id"
+      :definition="credit"
+      :title="t('wiki.part.seriesCredits')"
+    />
     <WikiWorkCast v-else-if="path.part === 'cast'" :work="entry" />
     <WikiWorkRelations v-else-if="path.part === 'relations'" :work="entry" :base="base" />
     <WikiEditorForm v-else :entry="entry" :definition="definition" />

@@ -14,5 +14,11 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
     () => null,
   )
   if (seq.value !== ticket) return abortNavigation()
-  if (found?.target) return navigateTo({ path: found.target, query: to.query, hash: to.hash })
+  if (!found?.target) return
+  const target = new URL(found.target, 'http://editor.local')
+  return navigateTo({
+    path: target.pathname,
+    query: { ...to.query, ...Object.fromEntries(target.searchParams) },
+    hash: to.hash,
+  })
 })

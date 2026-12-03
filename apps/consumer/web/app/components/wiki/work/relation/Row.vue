@@ -1,71 +1,56 @@
 <script setup lang="ts">
-  import { IconButton, Inline, Stack, TableCell, TableRow } from '@hina-ui/vue'
-  import { Undo2, X } from '@lucide/vue'
+  import { DropdownMenu, DropdownMenuItem, IconButton } from '@hina-ui/vue'
+  import { Ellipsis } from '@lucide/vue'
+  import { EDITOR_SIDE } from '~/features/wiki/composables/useEditorSide'
   import type { RelationRow } from '~/features/wiki/editor/relations'
   import type { WikiSearchItem } from '~/features/wiki/entries'
 
   defineOptions({ name: 'WikiWorkRelationRow' })
 
-  defineProps<{
-    row: RelationRow
-    card?: WikiSearchItem
-    options: { value: string; label: string }[]
-  }>()
-  const emit = defineEmits<{ kind: [code: string]; flip: []; remove: []; undo: [] }>()
-  const TONE: Record<RelationRow['state'], string> = {
-    same: '',
-    added: 'bg-success-soft',
-    changed: 'bg-accent-soft',
-    flipped: 'bg-accent-soft',
-    removed: 'bg-danger-soft',
-  }
+  const props = defineProps<{ row: RelationRow; card?: WikiSearchItem }>()
+  const emit = defineEmits<{ remove: []; undo: [] }>()
+  defineSlots<{ kind?: () => unknown }>()
+  const side = inject(EDITOR_SIDE, null)
+  const { t } = useLocaleText()
+  const STATES = {
+    same: null,
+    added: 'created',
+    changed: 'changed',
+    flipped: 'changed',
+    removed: 'deleted',
+  } as const
 </script>
 
 <template>
-  <TableRow :class="TONE[row.state]">
-    <TableCell class="w-full max-w-0 py-2.5">
-      <Stack gap="sm">
-        <WikiWorkLine :work="row.other" :card="card" link :strike="row.state === 'removed'" />
-        <WikiWorkRelationKind
-          :row="row"
-          :options="options"
-          class="sm:hidden"
-          @kind="code => emit('kind', code)"
-          @flip="emit('flip')"
-        />
-      </Stack>
-    </TableCell>
-    <TableCell class="py-2.5 max-sm:hidden">
-      <WikiWorkRelationKind
-        :row="row"
-        :options="options"
-        @kind="code => emit('kind', code)"
-        @flip="emit('flip')"
-      />
-    </TableCell>
-    <TableCell class="py-2.5">
-      <Inline justify="end" :wrap="false">
-        <IconButton
-          v-if="row.undo.length && row.state !== 'added'"
-          label="撤回"
-          variant="ghost"
-          tone="neutral"
-          size="sm"
-          @click="emit('undo')"
-        >
-          <Undo2 />
+  <WikiEditorRow
+    :label="row.other.label"
+    :state="STATES[row.state]"
+    :active="side?.isOpen(row.other.id)"
+    @open="side?.open(row.other.id)"
+  >
+    <WikiWorkLine :work="row.other" :card="card" :strike="row.state === 'removed'" />
+    <template v-if="$slots.kind && row.state !== 'removed'" #trailing>
+      <slot name="kind" />
+    </template>
+    <template #menu>
+      <DropdownMenu align="end">
+        <IconButton :label="t('wiki.relation.more')" variant="ghost" tone="neutral" size="sm">
+          <Ellipsis />
         </IconButton>
-        <IconButton
-          v-if="row.state !== 'removed'"
-          :label="row.state === 'added' ? '取消添加' : '删除'"
-          variant="ghost"
-          tone="neutral"
-          size="sm"
-          @click="emit('remove')"
-        >
-          <X />
-        </IconButton>
-      </Inline>
-    </TableCell>
-  </TableRow>
+        <template #content>
+          <DropdownMenuItem
+            v-if="props.row.undo.length && props.row.state !== 'added'"
+            @select="emit('undo')"
+          >
+            {{ t('wiki.relation.undo') }}
+          </DropdownMenuItem>
+          <DropdownMenuItem v-if="props.row.state !== 'removed'" @select="emit('remove')">
+            {{
+              props.row.state === 'added' ? t('wiki.relation.uncreate') : t('wiki.relation.remove')
+            }}
+          </DropdownMenuItem>
+        </template>
+      </DropdownMenu>
+    </template>
+  </WikiEditorRow>
 </template>

@@ -1,6 +1,7 @@
 import type { components } from '@hikarinagi/api-contract/v3'
 import { APPEARANCE_PATHS } from '~/features/character/appearances'
 import { creditRoleLabel } from '~/features/entry/labels'
+import { translate } from '~/utils/i18n'
 import { topVotedMedia } from '~/utils/media/image'
 
 type Schemas = components['schemas']
@@ -121,7 +122,10 @@ export function roleCounts(stats: Schemas['PersonStatsDto']) {
 export function workYears(stats: Schemas['PersonStatsDto']) {
   const first = stats.first_date?.slice(0, 4)
   const last = stats.last_date?.slice(0, 4)
-  return first && last ? `${first} 年至 ${last} 年` : null
+  if (!first || !last) return null
+  return first === last
+    ? translate('time.year', { year: first })
+    : translate('time.yearRange', { from: first, to: last })
 }
 
 export interface KnownItem {

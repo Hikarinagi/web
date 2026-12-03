@@ -41,11 +41,10 @@ describe('valueText', () => {
     )
   })
 
-  it('writes a date at its precision and an unknown value as such', () => {
+  it('writes a date at its precision', () => {
     expect(
       valueText({ property: 'RELEASE_DATE', date: '2026-10-01', date_precision: 'MONTH' }),
     ).toBe('2026 年 10 月')
-    expect(valueText({ property: 'RELEASE_DATE', value_kind: 'UNKNOWN' })).toBe('存在，但值未知')
   })
 
   it('names the site an external link or channel code belongs to', () => {

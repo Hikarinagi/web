@@ -1,23 +1,10 @@
 <script setup lang="ts">
-  import {
-    Affix,
-    Button,
-    Card,
-    DropdownMenu,
-    DropdownMenuItem,
-    Heading,
-    Inline,
-    SearchInput,
-    Stack,
-    Table,
-    TableHead,
-    TableHeader,
-    TableRow,
-    Text,
-  } from '@hina-ui/vue'
-  import { ChevronDown, Plus } from '@lucide/vue'
+  import { Affix, Button, Card, Heading, Inline, SearchInput, Stack, Text } from '@hina-ui/vue'
+  import { Plus } from '@lucide/vue'
+  import { EDITOR_SIDE } from '~/features/wiki/composables/useEditorSide'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
   import { castFacts, castGroups, placeCast, type CastGroup } from '~/features/wiki/editor/cast'
+  import { useEntryCards } from '~/features/wiki/composables/useEntryCards'
   import { composer } from '~/features/wiki/editor/compose'
   import type { EditableEntry } from '~/features/wiki/editor/draft'
 
@@ -25,20 +12,12 @@
 
   const props = defineProps<{ work: EditableEntry }>()
   const editor = inject(ENTRY_EDITOR)!
+  const side = inject(EDITOR_SIDE)!
   const route = useRoute()
   const nav = usePageNav()
   const { t } = useLocaleText()
   const parts = composer(editor)
-  const owner = computed(() => ({
-    id: props.work.id,
-    type: props.work.type,
-    label: props.work.label,
-  }))
-  const COLUMNS = [
-    { property: 'NAME', label: '名字' },
-    { property: 'CREDIT', label: '配音' },
-    { property: 'CAST_ROLE', label: '定位' },
-  ] as const
+  const COLUMNS = [{ property: 'NAME' }, { property: 'CREDIT' }, { property: 'CAST_ROLE' }] as const
   const game = computed(() => props.work.type === 'GAME')
   const filter = computed({
     get: () => (typeof route.query.q === 'string' ? route.query.q : ''),
@@ -48,12 +27,14 @@
   })
   const field = (property: 'NAME' | 'CREDIT' | 'CAST_ROLE' | 'CAPTURABLE') =>
     editor.definitions.value.get('APPEARANCE')?.properties.find(item => item.property === property)
-  const clausesOf = (property: (typeof COLUMNS)[number]['property']) => [
-    ...new Set([
-      ...(field(property)?.clauses ?? []),
-      ...(property === 'CAST_ROLE' && game.value ? (field('CAPTURABLE')?.clauses ?? []) : []),
-    ]),
-  ]
+  const clauses = computed(() => [
+    ...new Set(
+      [
+        ...COLUMNS.map(column => column.property),
+        ...(game.value ? (['CAPTURABLE'] as const) : []),
+      ].flatMap(property => field(property)?.clauses ?? []),
+    ),
+  ])
   const texts = (id: number, property: 'NAME' | 'CREDIT') =>
     editor
       .property(id, property)
@@ -66,7 +47,19 @@
     return own.length ? own : label ? [label] : []
   }
   const rows = computed(() =>
-    parts.entriesOf('APPEARANCE').map(item => ({ id: item.id, names: names(item.id) })),
+    parts
+      .entriesOf('APPEARANCE')
+      .filter(item =>
+        editor
+          .property(item.id, 'WORK')
+          .values.some(
+            value =>
+              value.state !== 'removed' &&
+              value.state !== 'moved_out' &&
+              value.value.target?.id === props.work.id,
+          ),
+      )
+      .map(item => ({ id: item.id, names: names(item.id) })),
   )
   const groups = computed(() =>
     castGroups(
@@ -83,6 +76,8 @@
       .map(group => ({ ...group, ids: group.ids.filter(matches) }))
       .filter(group => group.ids.length),
   )
+  const cards = useEntryCards(() => rows.value.map(row => row.id), ['APPEARANCE'])
+  const imageOf = (id: number) => cards.value.get(id)?.image ?? null
   const twinsOf = (id: number) => {
     const names = rows.value.find(row => row.id === id)?.names ?? []
     return rows.value
@@ -95,14 +90,6 @@
       editor,
       groups.value.flatMap(group => (group.key === key ? ids : group.ids)),
     )
-  }
-
-  function step(key: CastGroup, id: number, delta: -1 | 1) {
-    const ids = [...(groups.value.find(group => group.key === key)?.ids ?? [])]
-    const from = ids.indexOf(id)
-    if (from < 0 || from + delta < 0 || from + delta >= ids.length) return
-    ids.splice(from + delta, 0, ids.splice(from, 1)[0]!)
-    reorder(key, ids)
   }
 
   const flashing = ref(new Set<number>())
@@ -129,82 +116,44 @@
 
 <template>
   <Stack gap="md">
-    <Affix :offset="56" class="z-10">
+    <Affix class="z-10">
       <Inline gap="md" align="center" class="bg-canvas py-2">
         <Heading :level="2" size="xs" class="shrink-0">出场角色 {{ rows.length }}</Heading>
+        <WikiFieldRule v-if="clauses.length" :label="t('wiki.part.cast')" :clauses="clauses" />
         <SearchInput
           v-model="filter"
           aria-label="筛选出场角色"
           placeholder="按名字或配音筛选"
-          class="min-w-0 flex-1 max-md:order-last max-md:basis-full"
+          class="min-w-0 flex-1 @max-md:order-last @max-md:basis-full"
         />
-        <DropdownMenu align="end">
-          <Button size="sm" variant="outline" tone="neutral" class="shrink-0 max-md:ml-auto">
-            <template #icon><Plus /></template>
-            {{ t('wiki.compose.addCast') }}
-            <template #trailing><ChevronDown /></template>
-          </Button>
-          <template #content>
-            <DropdownMenuItem @select="parts.cast(owner)">
-              {{ t('wiki.compose.newCharacter') }}
-            </DropdownMenuItem>
-            <DropdownMenuItem @select="nav.query({ link: 'new' })">
-              {{ t('wiki.compose.existingCharacter') }}
-            </DropdownMenuItem>
-          </template>
-        </DropdownMenu>
+        <Button
+          size="sm"
+          variant="outline"
+          tone="neutral"
+          class="shrink-0 @max-md:ml-auto"
+          @click="side.choose({ kind: 'cast' })"
+        >
+          <template #icon><Plus /></template>
+          {{ t('wiki.compose.addCast') }}
+        </Button>
       </Inline>
     </Affix>
-    <WikiWorkCastRelink :work="owner" :exclude="rows.map(row => row.id)" />
     <Text v-if="filter && !shown.length" size="sm" tone="muted">无符合条件的出场角色</Text>
     <template v-else>
-      <Card :padded="false" class="overflow-x-auto max-md:hidden">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead class="w-16" />
-              <TableHead v-for="column in COLUMNS" :key="column.property">
-                {{ column.label }}
-                <WikiFieldRule
-                  v-if="clausesOf(column.property).length"
-                  :label="column.label"
-                  :clauses="clausesOf(column.property)"
-                />
-              </TableHead>
-              <TableHead />
-            </TableRow>
-          </TableHeader>
-          <WikiWorkCastGroup
-            v-for="group in shown"
-            :key="group.key"
-            :title="group.title"
-            :ids="group.ids"
-            :sortable="!keyword"
-            :game="game"
-            :columns="5"
-            :flashing="flashing"
-            :twins-of="twinsOf"
-            @reorder="ids => reorder(group.key, ids)"
-          />
-        </Table>
+      <Card v-if="shown.length" :padded="false" class="px-1 pb-1">
+        <WikiWorkCastGroup
+          v-for="group in shown"
+          :key="group.key"
+          :title="group.title"
+          :ids="group.ids"
+          :sortable="!keyword"
+          :game="game"
+          :flashing="flashing"
+          :twins-of="twinsOf"
+          :image-of="imageOf"
+          @reorder="ids => reorder(group.key, ids)"
+        />
       </Card>
-      <Stack gap="lg" class="md:hidden">
-        <Stack v-for="group in shown" :key="group.key" gap="sm">
-          <Text size="xs" weight="medium" tone="muted"
-            >{{ group.title }} {{ group.ids.length }}</Text
-          >
-          <WikiWorkCastCard
-            v-for="(id, index) in group.ids"
-            :key="id"
-            :appearance="id"
-            :game="game"
-            :first="index === 0 || Boolean(keyword)"
-            :last="index === group.ids.length - 1 || Boolean(keyword)"
-            :flash="flashing.has(id)"
-            @step="delta => step(group.key, id, delta)"
-          />
-        </Stack>
-      </Stack>
     </template>
   </Stack>
 </template>

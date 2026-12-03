@@ -32,7 +32,12 @@ export function useCastEntry(appearance: MaybeRefOrGetter<number>) {
     live('NAME', holder.value).filter(item => !item.value.language && !item.value.versions.length),
   )
   const label = computed(() => named.value[0] ?? null)
-  const image = computed(() => live('IMAGE')[0]?.value.media ?? null)
+  const image = computed(
+    () =>
+      live('IMAGE')[0]?.value.media ??
+      (character.value === null ? null : live('IMAGE', character.value)[0]?.value.media) ??
+      null,
+  )
   const touched = (property: Tracked) =>
     !created.value && view(property).values.some(item => item.state !== 'same')
   const dirty = computed(

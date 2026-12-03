@@ -30,7 +30,7 @@
 
 <template>
   <Stack gap="xs">
-    <Button variant="ghost" tone="neutral" size="sm" class="self-start" @click="toggle">
+    <Button variant="link" tone="neutral" size="sm" class="self-start" @click="toggle">
       <template #icon><ChevronDown v-if="open" /><ChevronRight v-else /></template>
       已删除的值 {{ items.length }} 条
     </Button>

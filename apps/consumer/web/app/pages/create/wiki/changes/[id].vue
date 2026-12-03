@@ -1,10 +1,6 @@
 <script setup lang="ts">
-  import {
-    CHANGE_TITLES,
-    changeTitle,
-    changesRoute,
-    readChangesQuery,
-  } from '~/features/wiki/changes'
+  import { changeTitle } from '~/features/wiki/change-title'
+  import { CHANGE_TITLES, changesRoute, readChangesQuery } from '~/features/wiki/changes'
   import { readPage } from '~/features/wiki/history'
   import type { ChangePageData } from '~~/server/api/pages/create/wiki/changes/[id].get'
 

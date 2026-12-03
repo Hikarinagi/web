@@ -7,6 +7,7 @@
 
   const props = defineProps<{ definition: PropertyDefinition; label: string }>()
   const model = defineModel<ValueDraft>({ required: true })
+  const { t } = useLocaleText()
 
   const patch = (fields: Partial<ValueDraft>) => (model.value = { ...model.value, ...fields })
   const codes = computed(() =>
@@ -16,6 +17,13 @@
     })),
   )
   const url = computed(() => props.definition.shape === 'url')
+  const scoped = (code: string | null) =>
+    code !== null && props.definition.scoped_codes.includes(code)
+
+  function recode(value: unknown) {
+    const code = value ? String(value) : null
+    patch({ code, target: scoped(code) ? model.value.target : null })
+  }
 </script>
 
 <template>
@@ -25,10 +33,19 @@
       :model-value="model.code"
       :options="codes"
       :clearable="definition.optional_code"
-      aria-label="种类"
-      placeholder="种类"
+      :aria-label="t('wiki.identifier.kind')"
+      :placeholder="t('wiki.identifier.kind')"
       class="w-40 shrink-0"
-      @update:model-value="value => patch({ code: value ? String(value) : null })"
+      @update:model-value="recode"
+    />
+    <WikiFieldTarget
+      v-if="scoped(model.code)"
+      :model-value="model.target ?? null"
+      :types="definition.targets"
+      :label="t('wiki.identifier.platform')"
+      :placeholder="t('wiki.identifier.platformSearch')"
+      class="min-w-0 flex-1"
+      @update:model-value="target => patch({ target })"
     />
     <Input
       :model-value="model.text ?? ''"

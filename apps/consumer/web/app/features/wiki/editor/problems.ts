@@ -23,7 +23,6 @@ const valid = (date: string | null, precision: string | null) => !date || Boolea
 
 function valueProblems(shape: string, value: ValueDraft): string[] {
   const found: string[] = []
-  if (value.value_kind === 'UNKNOWN') return found
   if (shape === 'date' && !valid(value.date, value.date_precision))
     found.push(translate('wiki.problem.date'))
   if (
@@ -37,7 +36,6 @@ function valueProblems(shape: string, value: ValueDraft): string[] {
 }
 
 function filled(shape: string, value: ValueDraft): boolean {
-  if (value.value_kind === 'UNKNOWN') return true
   if (shape === 'entry') return Boolean(value.target)
   if (shape === 'image') return Boolean(value.media)
   if (shape === 'date') return Boolean(value.date)

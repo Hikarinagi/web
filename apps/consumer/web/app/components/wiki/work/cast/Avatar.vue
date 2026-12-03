@@ -1,25 +1,24 @@
 <script setup lang="ts">
-  import { AspectRatio, Center, Text } from '@hina-ui/vue'
+  import { AspectRatio } from '@hina-ui/vue'
+  import { ENTITY_FALLBACK_IMAGE } from '~/features/entity/entity'
   import type { ValueDraft } from '~/features/wiki/editor/draft'
 
   defineOptions({ name: 'WikiWorkCastAvatar' })
 
-  const props = defineProps<{ image: ValueDraft['media']; name: string }>()
-  const initial = computed(() => props.name.replace(/\s/g, '').slice(0, 1) || '?')
+  defineProps<{ image: ValueDraft['media']; name: string }>()
 </script>
 
 <template>
   <AspectRatio :ratio="1" class="w-8 shrink-0 overflow-hidden rounded-full bg-inset">
     <HikariImage
-      v-if="image"
-      :src="image"
-      alt=""
+      :src="image ?? ''"
+      :alt="name"
       preset="small"
+      :processing="{ gravity: 'face' }"
+      :fallback-src="ENTITY_FALLBACK_IMAGE"
+      fallback-image-class="size-full object-cover"
       class="size-full"
       image-class="size-full object-cover object-top"
     />
-    <Center v-else class="size-full">
-      <Text as="span" size="xs" tone="muted" lang="ja">{{ initial }}</Text>
-    </Center>
   </AspectRatio>
 </template>

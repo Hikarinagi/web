@@ -3,7 +3,8 @@
   import type { ApiData } from '@hikarinagi/api-contract/v3'
   import { NuxtLink } from '#components'
   import { revisionTime } from '~/features/entry/time'
-  import { changeLines, changeTitle, type WikiChange } from '~/features/wiki/changes'
+  import { changeTitle } from '~/features/wiki/change-title'
+  import { changeLines, type WikiChange } from '~/features/wiki/changes'
   import { cn } from '~/utils/cn'
 
   defineOptions({ name: 'WikiChangesItem' })

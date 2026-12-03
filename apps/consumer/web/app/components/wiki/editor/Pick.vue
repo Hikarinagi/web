@@ -34,7 +34,7 @@
   const picked = shallowRef<WikiSearchItem | null>(null)
   const { found, loading } = useEntrySearch(
     () => (picked.value && query.value === picked.value.label ? '' : query.value),
-    props.types,
+    () => props.types,
   )
 
   watch(visible, next => {

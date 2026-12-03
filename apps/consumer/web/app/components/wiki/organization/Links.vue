@@ -18,6 +18,7 @@
   } from '@hina-ui/vue'
   import { Ellipsis, Plus, Undo2 } from '@lucide/vue'
   import { NuxtLink } from '#components'
+  import { EDITOR_SIDE } from '~/features/wiki/composables/useEditorSide'
   import { useEntryLinks } from '~/features/wiki/composables/useEntryLinks'
   import type { EditableEntry } from '~/features/wiki/editor/draft'
   import type { RelationRow, RelationSide } from '~/features/wiki/editor/relations'
@@ -26,6 +27,9 @@
   import { cn } from '~/utils/cn'
 
   defineOptions({ name: 'WikiOrganizationLinks' })
+
+  const pane = inject(EDITOR_SIDE, null)
+  const openEntry = (id: number) => (pane ? pane.push(id) : navigateTo(`/entries/${id}/edit`))
 
   const props = defineProps<{
     entry: EditableEntry
@@ -87,10 +91,11 @@
         <TableRow v-for="row in rows" :key="row.key" :class="TONE[row.state]">
           <TableCell class="w-full max-w-0 py-2.5">
             <Link
-              :as="NuxtLink"
-              :to="`/entries/${row.other.id}/edit`"
+              as="button"
+              type="button"
               lang="ja"
               :class="cn('truncate text-sm', row.state === 'removed' && 'line-through')"
+              @click="openEntry(row.other.id)"
             >
               {{ row.other.label || '未命名' }}
             </Link>
