@@ -45,11 +45,11 @@ describe('LocaleMessage', () => {
         params: { tier: '@:lottery.name | {name}', name: 'a@b|c {x}' },
       }),
     )
-    expect(wrapper.text()).toBe('你中了@:lottery.name | {name}：a@b|c {x}')
+    expect(wrapper.text()).toBe('你获得了@:lottery.name | {name}：a@b|c {x}')
   })
 
   it('renders a message without slots as text', () => {
     const wrapper = render(() => h(Message, { keypath: 'lottery.phase.announced' }))
-    expect(wrapper.html()).toBe('<p>结果已公布</p>')
+    expect(wrapper.html()).toBe('<p>已开奖</p>')
   })
 })
