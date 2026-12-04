@@ -16,6 +16,7 @@
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
   import { composer } from '~/features/wiki/editor/compose'
   import { entryState, type EditableEntry } from '~/features/wiki/editor/draft'
+  import { originalSet } from '~/features/wiki/editor/sets'
   import { codeLabel } from '~/features/wiki/values'
   import { cn } from '~/utils/cn'
 
@@ -43,9 +44,15 @@
       })),
   )
 
+  const original = computed(() => originalSet(parts, props.series.id))
+
   function factsOf(id: number) {
     const edition = parts.first(id, 'EDITION')?.code
-    const status = parts.first(id, 'PUBLICATION_STATUS')?.code
+    const statuses = parts.values(
+      id === original.value ? props.series.id : id,
+      'PUBLICATION_STATUS',
+    )
+    const status = (statuses.find(item => !item.period_to) ?? statuses[0])?.code
     const total = parts.first(id, 'VOLUME_COUNT')?.number
     const count = parts.entriesOf('VOLUME').filter(item => within(item.id, 'VOLUME_SET', id)).length
     return [

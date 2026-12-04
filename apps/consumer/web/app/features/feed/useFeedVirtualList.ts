@@ -155,7 +155,8 @@ export function useFeedVirtualList(
   })
 
   function setRow(key: string, index: number, value: Element | ComponentPublicInstance | null) {
-    const element = value instanceof HTMLElement ? value : null
+    const node = value && '$el' in value ? value.$el : value
+    const element = node instanceof HTMLElement ? node : null
     const previous = rowElements.get(key)
     if (previous === element) {
       if (element) {
@@ -182,7 +183,8 @@ export function useFeedVirtualList(
   }
 
   function setRoot(value: Element | ComponentPublicInstance | null) {
-    root.value = value instanceof HTMLElement ? value : null
+    const node = value && '$el' in value ? value.$el : value
+    root.value = node instanceof HTMLElement ? node : null
   }
 
   function rowHeight(

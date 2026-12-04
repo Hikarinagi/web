@@ -4,6 +4,7 @@
   definePageMeta({ container: 'full' })
 
   const route = useRoute()
+  const { t } = useLocaleText()
   const personId = Number(route.params.id)
 
   const { data } = await useHikariApiData<PersonComparisonPageData>(
@@ -14,7 +15,10 @@
   await redirectIfMerged(data)
 
   useHikariSeoMeta({
-    title: () => (data.value ? [data.value.title, '修订对比'] : '修订对比'),
+    title: () =>
+      data.value
+        ? [data.value.title, t('wiki.history.compareTitle')]
+        : t('wiki.history.compareTitle'),
     type: 'profile',
   })
 </script>

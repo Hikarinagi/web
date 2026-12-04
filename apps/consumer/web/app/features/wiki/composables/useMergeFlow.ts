@@ -16,11 +16,8 @@ export function useMergeFlow(data: () => { kept: Side; merged: Side; preview: Ed
   const nav = usePageNav()
 
   const conflicts = computed(() => data().preview.merge_conflicts)
-  const stateOf = (id: number) =>
-    data()
-      .preview.entries.flatMap(entry => entry.statements)
-      .map(pair => pair.before ?? pair.after)
-      .find(state => state?.id === id) ?? null
+  const stateOf = (conflict: Conflict, id: number) =>
+    conflict.values.find(state => state.id === id) ?? null
   const operations = computed(() => {
     const { kept, merged } = data()
     const keep = conflicts.value.flatMap(conflict => {

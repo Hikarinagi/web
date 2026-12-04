@@ -24,12 +24,7 @@
       : null
   })
   const describe = (value: ValueDraft) => {
-    const qualifier = [
-      qualifierText(value),
-      value.spoiler === 'NONE' ? null : spoilerLabel(value.spoiler),
-    ]
-      .filter(Boolean)
-      .join('，')
+    const qualifier = qualifierText(value)
     const text = valueText({ ...value, property: props.item.property }, props.type)
     return qualifier ? `${text}（${qualifier}）` : text
   }

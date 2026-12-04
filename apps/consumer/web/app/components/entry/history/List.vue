@@ -2,28 +2,34 @@
   import { Button, Card, Empty, Heading, Inline, Stack, Text } from '@hina-ui/vue'
   import { GitCompare } from '@lucide/vue'
   import { NuxtLink } from '#components'
-  import type { BackendEntryHistory } from '~/features/entry/contract'
   import { historyDays } from '~/features/entry/history'
   import {
     getRevisionEditPath,
     REVISION_RESOURCE_BASE_PATH,
     type RevisionResourceSlug,
   } from '~/features/revision/resources'
+  import type { HistoryPageData } from '~~/server/api/pages/history/[kind]/[id].get'
 
   defineOptions({ name: 'EntryHistoryList' })
   const props = defineProps<{
     resource: RevisionResourceSlug
     resourceId: number
-    title: string
-    subtitle: string | null
-    history: BackendEntryHistory
+    data: HistoryPageData
     loading: boolean
     snapshots?: boolean
   }>()
   const page = defineModel<number>('page', { required: true })
+  const { t } = useLocaleText()
 
   const base = computed(() => `${REVISION_RESOURCE_BASE_PATH[props.resource]}/${props.resourceId}`)
-  const days = computed(() => historyDays(props.history.items))
+  const days = computed(() => historyDays(props.data.changes.items))
+  const title = computed(
+    () =>
+      props.data.title ??
+      (props.data.number
+        ? t('wiki.history.volume', { number: props.data.number })
+        : t('wiki.check.untitled')),
+  )
 
   const selected = ref<number[]>([])
   const toggle = (revision: number, on: boolean) => {
@@ -43,18 +49,20 @@
       :to="base"
       :edit-to="getRevisionEditPath(resource, resourceId)"
       :title="title"
-      :subtitle="subtitle"
-      :total="history.meta.total_items"
+      :subtitle="data.subtitle"
+      :total="data.changes.meta.total_items"
     />
     <Inline align="center" justify="between" gap="md">
-      <Text size="sm" tone="muted">已选 {{ selected.length }} 条</Text>
+      <Text size="sm" tone="muted">{{
+        t('wiki.history.selected', { count: selected.length })
+      }}</Text>
       <Button
         :as="compareTo ? NuxtLink : 'button'"
         :to="compareTo ?? undefined"
         :disabled="!compareTo"
       >
         <template #icon><GitCompare /></template>
-        比较所选的两条修订
+        {{ t('wiki.history.compare') }}
       </Button>
     </Inline>
     <Stack
@@ -72,8 +80,8 @@
             </Text>
             <Stack gap="none" class="divide-y divide-line">
               <EntryHistoryRow
-                v-for="(row, index) in batch.rows"
-                :key="row.revision ?? `old-${batch.key}-${index}`"
+                v-for="row in batch.rows"
+                :key="row.id"
                 :row="row"
                 :to="base"
                 :snapshots="snapshots"
@@ -85,10 +93,10 @@
         </Card>
       </Stack>
     </Stack>
-    <Empty v-else size="sm" title="暂无修订" />
+    <Empty v-else size="sm" :title="t('wiki.history.empty')" />
     <Paginator
       v-model:page="page"
-      :meta="history.meta"
+      :meta="data.changes.meta"
       :loading="loading"
       route="replace"
       align="between"

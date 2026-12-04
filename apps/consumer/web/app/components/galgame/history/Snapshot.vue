@@ -6,12 +6,13 @@
 
   defineOptions({ name: 'GalgameHistorySnapshot' })
   defineProps<{ galgameId: number; data: GalgameSnapshotPageData }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <Stack gap="none">
     <Banner tone="info">
-      {{ revisionTime(data.revision.created_at) }} 的修订
+      {{ t('wiki.history.version', { time: revisionTime(data.revision.created_at) }) }}
       <Inline
         as="span"
         gap="sm"
@@ -28,11 +29,11 @@
       </Inline>
       {{ data.revision.summary }}
       <Link :as="NuxtLink" :to="`/galgames/${galgameId}/revisions`" underline class="ms-2">
-        修订历史
+        {{ t('wiki.history.title') }}
       </Link>
       <template #actions>
         <Button :as="NuxtLink" :to="`/galgames/${galgameId}`" size="sm" tone="neutral">
-          返回当前版本
+          {{ t('wiki.history.current') }}
         </Button>
       </template>
     </Banner>

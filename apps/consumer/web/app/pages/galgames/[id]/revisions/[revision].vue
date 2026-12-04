@@ -7,6 +7,7 @@
   })
 
   const route = useRoute()
+  const { t } = useLocaleText()
   const galgameId = Number(route.params.id)
   const revision = Number(route.params.revision)
 
@@ -17,7 +18,10 @@
   await redirectIfMerged(data)
 
   useHikariSeoMeta({
-    title: () => (data.value ? [data.value.display.title, '修订快照'] : '修订快照'),
+    title: () =>
+      data.value
+        ? [data.value.display.title, t('wiki.history.snapshotTitle')]
+        : t('wiki.history.snapshotTitle'),
   })
 </script>
 

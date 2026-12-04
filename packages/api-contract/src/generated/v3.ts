@@ -6421,6 +6421,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/wiki/pages/bots/automations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminBotPageController_getAutomations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/pages/bots/automations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminBotPageController_getAutomation"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/pages/bots/memory": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminBotPageController_getMemory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/pages/bots/permissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminBotPageController_getPermissions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/pages/bots/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminBotPageController_getSettings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/wiki/patrol": {
         parameters: {
             query?: never;
@@ -6533,6 +6613,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/wiki/refs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRefController_getList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/wiki/revisions/{id}/switch": {
         parameters: {
             query?: never;
@@ -6639,6 +6735,22 @@ export interface paths {
         get: operations["AdminRunController_getById"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/runs/{id}/allowances": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminRunController_allow"];
         delete?: never;
         options?: never;
         head?: never;
@@ -7184,6 +7296,54 @@ export interface paths {
         put: operations["AdminTaskController_enable"];
         post?: never;
         delete: operations["AdminTaskController_stop"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/tasks/{id}/cases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminTaskController_getCases"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/tasks/{id}/problems": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminTaskController_getProblems"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/tasks/{id}/problems/{problem}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminTaskController_getProblemRuns"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -16392,6 +16552,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/wiki/entries/{id}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["WikiEntryController_getHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/wiki/entries/{id}/merge-preview": {
         parameters: {
             query?: never;
@@ -16636,6 +16812,12 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        AccountCheckDto: {
+            /** Format: date-time */
+            at: string;
+            /** @enum {string} */
+            result: "ok" | "unset" | "rejected" | "failed";
+        };
         AddAiModelRouteDto: {
             /** @description 每百万 token 美元 */
             input_price?: number;
@@ -19391,6 +19573,39 @@ export interface components {
         AssignGroupDto: {
             group_id: number;
         };
+        AutomationLeadsDto: {
+            items: components["schemas"]["LeadDto"][];
+            total: number;
+        };
+        AutomationPageDto: {
+            bot: components["schemas"]["BotSettingsDto"];
+            /** @description List automations only: the first page of every case, with the counts by verdict */
+            cases: components["schemas"]["TaskCasePageDto"] | null;
+            kind: components["schemas"]["TaskKindDto"];
+            /** @description Lead checking and scouting only */
+            leads: components["schemas"]["AutomationLeadsDto"] | null;
+            limit: components["schemas"]["SessionLimitViewDto"] | null;
+            /** @description Over the last seven days */
+            problems: components["schemas"]["TaskProblemDto"][];
+            /** @description Entry upkeep only */
+            queue: components["schemas"]["AutomationQueueDto"] | null;
+            route: components["schemas"]["BotRouteDto"] | null;
+            sessions: components["schemas"]["BotRunRefListDto"];
+            task: components["schemas"]["TaskDetailDto"];
+            writable: components["schemas"]["TaskPropertiesDto"][];
+        };
+        AutomationQueueDto: {
+            /** @description First page of the first entry type */
+            due: components["schemas"]["LookupQueueItemDto"][];
+            due_total: number;
+            requested: components["schemas"]["LookupQueueItemDto"][];
+            requested_total: number;
+            types: components["schemas"]["EntryType"][];
+        };
+        AutomationsPageDto: {
+            items: components["schemas"]["TaskItemDto"][];
+            today: components["schemas"]["BotTodayDto"];
+        };
         BackfillResultDto: {
             enqueued: number;
         };
@@ -19599,6 +19814,50 @@ export interface components {
             tasks_enabled: number;
             user: components["schemas"]["UserRefDto"];
         };
+        BotRouteDto: {
+            /** @description The latest request of the scene when it failed; null when it succeeded or none was made */
+            failure: components["schemas"]["BotRouteFailureDto"] | null;
+            /** @description Failed requests in the last 24 hours */
+            failures: number;
+            /** @description Key of the AI scene */
+            key: string;
+            label: string;
+            /** @description Model the scene runs on now */
+            model: string | null;
+            /** @description Why the scene cannot run on its model now */
+            problem: string | null;
+            /** @description Provider the scene is pinned to; null when the route is chosen automatically */
+            provider: string | null;
+            /** @description Requests in the last 24 hours */
+            requests: number;
+            requires_tools: boolean;
+        };
+        BotRouteFailureDto: {
+            /** Format: date-time */
+            at: string;
+            error_kind: components["schemas"]["AiErrorKind"] | null;
+            message: string | null;
+        };
+        BotRunRefDto: {
+            /** Format: date-time */
+            ended_at: string | null;
+            entry: components["schemas"]["LookupEntryCardDto"] | null;
+            id: number;
+            kind: components["schemas"]["WikiAgentKind"];
+            lead: components["schemas"]["RunLeadDto"] | null;
+            /** Format: date-time */
+            started_at: string;
+            /** @description Who started it, if a person did */
+            started_by: components["schemas"]["RunUserDto"] | null;
+            /** @enum {string} */
+            status: "RUNNING" | "WAITING" | "IDLE" | "ERROR";
+            /** @description Values the session changed */
+            values: number;
+        };
+        BotRunRefListDto: {
+            items: components["schemas"]["BotRunRefDto"][];
+            total: number;
+        };
         BotSceneDto: {
             key: string;
             label: string;
@@ -19614,6 +19873,17 @@ export interface components {
             review_calls: number;
             scene: string;
             scenes: components["schemas"]["BotSceneDto"][];
+        };
+        BotSettingsPageDto: {
+            bots: components["schemas"]["BotItemDto"][];
+            erogamescape: components["schemas"]["ErogameScapeAccessDto"];
+            /** @description The latest check of the supporter server account since its access was last saved; null when none was made since */
+            erogamescape_check: components["schemas"]["AccountCheckDto"] | null;
+            /** @description The scenes the bots run on, the image check scene and the scenes a bot may switch to */
+            routes: components["schemas"]["BotRouteDto"][];
+            sessions: components["schemas"]["SessionSettingsDto"];
+            /** @description One per bot */
+            settings: components["schemas"]["BotSettingsDto"][];
         };
         BotTodayDto: {
             /** @description The daily cap in USD; null for none */
@@ -20812,6 +21082,15 @@ export interface components {
                 [key: string]: unknown;
             };
             note?: string | null;
+        };
+        CreateRunAllowanceDto: {
+            /**
+             * @description The action a rule refused that the bot may take once in this session
+             * @enum {string}
+             */
+            action: "CHANGE" | "WITHDRAW" | "CREATE" | "MERGE" | "DELETE" | "WITHDRAW_INCLUSION" | "MOVE_WORK" | "FETCH";
+            /** @description The entries the refused operation concerned, as the refusal named them */
+            entries: number[];
         };
         CreateRunDto: {
             /** @description The bot to take the session; may be left out while only one bot is working */
@@ -22255,6 +22534,8 @@ export interface components {
             scale: number;
         };
         ErogameScapeAccessDto: {
+            /** @description Length of the saved password, the only thing told of it; null when none is saved */
+            password_length: number | null;
             /** @description Whether a password is saved; it is never returned */
             password_set: boolean;
             /**
@@ -23581,24 +23862,28 @@ export interface components {
             summary: string;
         };
         HistoryRowDto: {
-            /** @description Batch the edit was made in; null for a revision of the old site */
-            batch_id: number | null;
-            /** @description Summary of the batch, to label the edits made together; null when it has none */
-            batch_summary: string | null;
+            /** Format: date-time */
+            applied_at: string | null;
+            basis: components["schemas"]["EditBasisDto"] | null;
+            batch: components["schemas"]["EditBatchRefDto"];
+            clause: string | null;
             /** Format: date-time */
             created_at: string;
             editor: components["schemas"]["UserRefDto"];
-            /** @description Entries of the page the edit changed */
-            entries: components["schemas"]["ProductRefDto"][];
-            /** @description Imported from the old site; cannot be reverted */
-            imported: boolean;
+            /** @description The first entries the edit touched, and those within the entry asked for */
+            entries: components["schemas"]["EditPartDto"][];
+            /** @description Entries the edit touched */
+            entry_count: number;
+            id: number;
             note: string | null;
-            /** @description Revision of the page just before the edit, to compare the edit against; null for the first revision of the page or a revision of the old site */
+            /** Format: date-time */
+            patrolled_at: string | null;
+            /** @description Revision of the page just before the edit, to compare the edit against; null for the first edit of the page */
             previous: number | null;
-            reverted: boolean;
-            /** @description Revision to view or compare; null for a revision of the old site */
+            /** Format: date-time */
+            reverted_at: string | null;
+            /** @description Latest revision the edit made among the entries of the page, to view the page as it was then; null when the edit made none */
             revision: number | null;
-            /** @description Summary of the edit itself */
             summary: string;
         };
         IdentitySessionDto: {
@@ -26603,6 +26888,13 @@ export interface components {
             /** @description 6 段 cron 表达式(秒在最前) */
             schedule: string;
         };
+        MemoryPageDto: {
+            /** @description The entries the memories belong to or mention */
+            entries: components["schemas"]["LookupEntryCardDto"][];
+            /** @description Read into the prompt of every session */
+            instructions: string;
+            memories: components["schemas"]["AgentMemoryDto"][];
+        };
         MentionUserSummaryResDto: {
             avatar: components["schemas"]["MediaAssetDto"] | null;
             id: number;
@@ -26616,6 +26908,8 @@ export interface components {
             property: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
             /** @description The two values, both with a source that checked out; one must be withdrawn */
             statements: number[];
+            /** @description The two values themselves, in the order of statements */
+            values: components["schemas"]["StatementStateDto"][];
         };
         MergeDto: {
             canonical_id: number;
@@ -28417,6 +28711,12 @@ export interface components {
             id: number;
             user: components["schemas"]["UserRefDto"];
         };
+        PermissionsPageDto: {
+            defaults: components["schemas"]["AgentDefaultViewDto"][];
+            /** @description The entries the rules are for */
+            entries: components["schemas"]["LookupEntryCardDto"][];
+            rules: components["schemas"]["AgentRuleDto"][];
+        };
         PersonCardSummaryResDto: {
             id: number;
             image: components["schemas"]["MediaAssetDto"] | null;
@@ -29631,6 +29931,78 @@ export interface components {
             after: number | null;
             before: number | null;
         };
+        RefItemDto: {
+            entry?: components["schemas"]["EntrySearchItemDto"];
+            /** @description Whether the object exists */
+            found: boolean;
+            /** @description The reference as asked, or as it is named by another one */
+            key: string;
+            kind: components["schemas"]["WikiRefKind"];
+            media?: components["schemas"]["RefMediaDto"];
+            memory?: components["schemas"]["RefMemoryDto"];
+            rule?: components["schemas"]["RunDecidedRuleDto"];
+            session?: components["schemas"]["RunListItemDto"];
+            source?: components["schemas"]["RefSourceDto"];
+            value?: components["schemas"]["RefValueDto"];
+        };
+        RefListDto: {
+            /** @description The references asked for, in order, then the entries and sessions they name, so that each can be drawn from this one answer */
+            items: components["schemas"]["RefItemDto"][];
+        };
+        RefMediaDto: {
+            /** @description 图片高度，单位像素 */
+            height: number | null;
+            /** @description 媒体资源 ID */
+            id: number;
+            /** @description 色情内容分级，0 为安全，未分级时为空 */
+            sexual: number | null;
+            /** @description 图片地址，开放接口返回可直接访问的完整 URL */
+            src: string;
+            /** @description ThumbHash 占位图编码（base64），图片加载前用来绘制模糊预览 */
+            thumb_hash: string | null;
+            /** @description Up to three values holding the media */
+            uses: components["schemas"]["RefMediaUseDto"][];
+            /** @description 暴力内容分级，0 为安全，未分级时为空 */
+            violence: number | null;
+            /** @description 图片宽度，单位像素 */
+            width: number | null;
+        };
+        RefMediaUseDto: {
+            entry: components["schemas"]["RunEntryDto"];
+            property: components["schemas"]["EntryProperty"];
+            /** @description The value holding the media */
+            statement_id: number;
+        };
+        RefMemoryDto: {
+            id: number;
+            path: string;
+            /** @description The session that wrote it last */
+            run_id: number | null;
+            text: string;
+            /** Format: date-time */
+            updated_at: string;
+            /** @description The person who wrote it last */
+            user: components["schemas"]["RunUserDto"] | null;
+        };
+        RefSourceDto: {
+            address: string;
+            /** Format: date-time */
+            fetched_at: string;
+            id: number;
+            kind: components["schemas"]["WikiAgentSourceKind"];
+            /** @description The session that kept the source */
+            run_id: number;
+            /** @description Object key of the screenshot */
+            screenshot: string | null;
+            title: string | null;
+            /** @description The web address the page ended at */
+            url: string | null;
+        };
+        RefValueDto: {
+            /** @description The entry holding the value */
+            entry: components["schemas"]["RunEntryDto"];
+            value: components["schemas"]["ComparedStatementDto"];
+        };
         ReferencedRefsDto: {
             article_ids?: number[];
             character_ids?: number[];
@@ -30060,6 +30432,23 @@ export interface components {
                 [key: string]: unknown;
             };
         };
+        RunAnswerPartDto: {
+            /** @description The question was closed without an answer */
+            dismissed: boolean;
+            /** @enum {string} */
+            kind: "answer";
+            /** @description What the person told the bot */
+            message: string | null;
+            questions: components["schemas"]["RunAnsweredQuestionDto"][];
+            /** @description Who answered */
+            user: components["schemas"]["RunUserDto"] | null;
+        };
+        RunAnsweredQuestionDto: {
+            /** @description The labels chosen or written */
+            answer: string[];
+            header: string;
+            question: string;
+        };
         RunAskingDto: {
             /** @description PERMISSION: the action of the first call it asks about */
             action: components["schemas"]["WikiAgentAction"] | null;
@@ -30113,6 +30502,18 @@ export interface components {
             /** @description Values the session added, changed or withdrew that are not reverted, each counted once however many of its edits touched it: reverted means back to what it was before the session first touched it */
             values: number;
         };
+        RunComparePartDto: {
+            /** @enum {string} */
+            kind: "compare";
+            /** @description The image there is */
+            left: components["schemas"]["RunShownImageDto"];
+            /** @description What the bot suggests being told to do, sent to it as a message when chosen */
+            proposal: string | null;
+            /** @description The image found */
+            right: components["schemas"]["RunShownImageDto"];
+            /** @description How the two images relate */
+            verdict: string;
+        };
         RunCreatedDto: {
             /** @description The new session, which starts its first turn on the next free slot */
             id: number;
@@ -30137,6 +30538,21 @@ export interface components {
             screenshot: string | null;
             title: string | null;
             url: string;
+        };
+        RunDecidedRuleDto: {
+            action: components["schemas"]["WikiAgentAction"];
+            effect: components["schemas"]["WikiAgentEffect"];
+            entry_id: number | null;
+            host: string | null;
+            id: number;
+            note: string | null;
+            pair_id: number | null;
+            /** @description The session it was set in */
+            run_id: number | null;
+            /** @description When it was set, ISO 8601 */
+            updated_at: string;
+            /** @description Who set it */
+            user: components["schemas"]["RunUserDto"] | null;
         };
         RunDetailDto: {
             /** @description What a session waiting on a person asks, given in the list of sessions */
@@ -30228,6 +30644,13 @@ export interface components {
             provider: string | null;
             provider_id: number | null;
         };
+        RunGalleryPartDto: {
+            images: components["schemas"]["RunShownImageDto"][];
+            /** @enum {string} */
+            kind: "gallery";
+            /** @description What the group is, empty when not given */
+            title: string;
+        };
         RunGroupCountsDto: {
             /** @description Other sessions last active before today */
             earlier: number;
@@ -30237,6 +30660,36 @@ export interface components {
             today: number;
             /** @description Sessions waiting on a person */
             waiting: number;
+        };
+        RunHeldOperationDto: {
+            /** @description For a draft operation dropped with a new entry: the draft operation creating it */
+            by?: number;
+            /** @description The draft operation it concerns: merged into, dropped, taken out or kept, numbered as in the draft before the call; for a value given back with a new entry, the draft operation creating it */
+            draft?: number;
+            /** @description The draft operation itself, for one held before the call */
+            drafted?: {
+                [key: string]: unknown;
+            };
+            /** @description The fields it left out */
+            fields?: string[];
+            /** @description Position of the operation among the operations of the call; null for an operation the draft held before the call */
+            operation: number | null;
+            /** @description The operation of the call it merged into, or the one creating the new entry it was given back with */
+            other?: number;
+            /**
+             * @description What became of it: held out of the draft; merged into a draft operation or another operation of the call; merged onto a value the entry holds; already the case; fields left out; a draft operation dropped, alone or with the new entry it points at; a draft operation taken out as it can no longer be saved; a draft operation the call asked to drop and the draft kept as others need it
+             * @enum {string}
+             */
+            outcome: "held" | "merged" | "merged_value" | "unchanged" | "ignored" | "dropped" | "withdrawn" | "kept";
+            /** @description For held, withdrawn and kept: shape, source or media for a malformed operation, a citation to a source the session did not read, or an image the session did not take; create_refused for an operation pointing at a new entry that was given back; otherwise the reason the wiki refused the write */
+            reason?: string;
+            /** @description The value of the entry it merged onto */
+            statement?: number;
+        };
+        RunHeldPartDto: {
+            items: components["schemas"]["RunHeldOperationDto"][];
+            /** @enum {string} */
+            kind: "held";
         };
         /**
          * @description forbidden: the site refused it; not_found: no such image; not_image: what came back is not an image; refused: the bot was not allowed to fetch it; failed: anything else
@@ -30361,6 +30814,17 @@ export interface components {
             /** @enum {string} */
             kind: "list";
         };
+        RunMemoryPartDto: {
+            /** @description The item after the write */
+            after: string | null;
+            /** @description The item before the write */
+            before: string | null;
+            /** @enum {string} */
+            done: "created" | "updated" | "removed" | "unchanged";
+            /** @enum {string} */
+            kind: "memory";
+            path: string;
+        };
         RunMessageDto: {
             /** @description The message waiting in the inbox of the session */
             id: number;
@@ -30415,15 +30879,37 @@ export interface components {
             host: string | null;
             /** @description Position of the operation among the operations of the edit */
             operation: number;
+            /** @description Set when the operation lies outside the scope of the task: the entry type and the property it writes, the property null for creating, merging or an image whose value is unknown */
+            outside?: components["schemas"]["RunPermissionOutsideDto"];
         };
         RunPermissionContentDto: {
             asks: components["schemas"]["RunPermissionAskDto"][];
             /** @description The note of the edit */
             note: string | null;
-            /** @description The operation each ask is about, in the same order as asks */
+            /** @description Every operation of the edit, which the operation of each ask indexes */
             operations: {
                 [key: string]: unknown;
             }[];
+        };
+        RunPermissionOutsideDto: {
+            property: components["schemas"]["EntryProperty"] | null;
+            type: components["schemas"]["EntryType"] | null;
+        };
+        RunPermissionPartDto: {
+            /**
+             * @description The rule the reply also saved
+             * @enum {string|null}
+             */
+            always: "pair" | "entry" | "action" | null;
+            /** @description Answered by a saved rule */
+            auto: boolean;
+            /** @enum {string} */
+            decision: "allow" | "deny";
+            /** @enum {string} */
+            kind: "permission";
+            message: string | null;
+            /** @description Who answered */
+            user: components["schemas"]["RunUserDto"] | null;
         };
         RunPermissionReplyDto: {
             /**
@@ -30489,6 +30975,21 @@ export interface components {
             /** @description The tool whose calls were refused */
             tool: string;
         };
+        RunRefusalPartDto: {
+            items: components["schemas"]["RunRefusedOperationDto"][];
+            /** @enum {string} */
+            kind: "refusal";
+        };
+        RunRefusedOperationDto: {
+            action: components["schemas"]["WikiAgentAction"];
+            /** @description Ids of the entries, or the refs of entries the same edit creates */
+            entries: (number | string)[];
+            host: string | null;
+            /** @description Position of the operation among the operations of the call */
+            operation: number;
+            /** @description The rule that refused it; null when the default for the action refused it */
+            rule: components["schemas"]["RunDecidedRuleDto"] | null;
+        };
         RunReportDto: {
             entry_id: number;
             note: string;
@@ -30522,6 +31023,32 @@ export interface components {
             key: string;
             /** @description What the image is, as the bot was told */
             label: string;
+        };
+        RunShownImageDto: {
+            /** @description Height of the image itself, in pixels */
+            height?: number;
+            /** @description Object key of the image */
+            key: string;
+            /** @description The bot found a larger version of it */
+            larger?: boolean;
+            /** @description The media the image is */
+            media?: number;
+            /** @description What the bot says about the image, empty when nothing */
+            note: string;
+            /** @description Sexual content rating of the media, when rated */
+            sexual?: number;
+            /** @description The value holding the image */
+            statement?: number;
+            /** @description ThumbHash of the media, in base64 */
+            thumb_hash?: string;
+            /** @description The bot takes it for a thumbnail */
+            thumbnail?: boolean;
+            /** @description The address the image came from */
+            url?: string;
+            /** @description Violence rating of the media, when rated */
+            violence?: number;
+            /** @description Width of the image itself, in pixels */
+            width?: number;
         };
         RunSimilarMediaDto: {
             /** @description Bits by which the perceptual hashes differ */
@@ -30590,6 +31117,17 @@ export interface components {
             source: number;
             /** @description The address of the source */
             url: string;
+        };
+        RunTablePartDto: {
+            columns: string[];
+            /** @enum {string} */
+            kind: "table";
+            rows: components["schemas"]["RunTableRowDto"][];
+        };
+        RunTableRowDto: {
+            /** @description One cell per column */
+            cells: string[];
+            image: components["schemas"]["RunShownImageDto"] | null;
         };
         RunTaskDto: {
             id: number;
@@ -31219,6 +31757,34 @@ export interface components {
             id: number;
             user: components["schemas"]["UserRefDto"];
         };
+        TaskCaseCountsDto: {
+            changed: number;
+            kept: number;
+            open: number;
+            unsure: number;
+        };
+        TaskCaseDto: {
+            /** @description The entry the case is judged on */
+            entry: components["schemas"]["LookupEntryDto"];
+            id: number;
+            /** @description Why the bot gave the verdict */
+            note: string | null;
+            /** @description The session that gave the verdict */
+            run_id: number | null;
+            /** @description The case as the list gave it to the bot */
+            text: string;
+            /** Format: date-time */
+            updated_at: string;
+            /** @description Null while no session has judged the case */
+            verdict: components["schemas"]["WikiCaseVerdict"] | null;
+        };
+        TaskCasePageDto: {
+            counts: components["schemas"]["TaskCaseCountsDto"];
+            items: components["schemas"]["TaskCaseDto"][];
+            meta: components["schemas"]["PageMetaDto"];
+        };
+        /** @enum {string} */
+        TaskCaseState: "OPEN" | "CHANGED" | "KEPT" | "UNSURE";
         TaskChangeDto: {
             action: components["schemas"]["WikiLogAction"];
             actor: components["schemas"]["UserRefDto"];
@@ -31325,6 +31891,15 @@ export interface components {
             /** @description Properties of each entry type a task can be given */
             writable: components["schemas"]["TaskPropertiesDto"][];
         };
+        TaskProblemDto: {
+            /**
+             * @description website: the official site of the work was reported not found; unreachable: a page could not be opened; refused: an edit could not be saved or its citation failed the check; unsure: some fact was reported unsure; limit: a turn ran out of time or calls; failed: the model or the program failed
+             * @enum {string}
+             */
+            problem: "website" | "unreachable" | "refused" | "unsure" | "limit" | "failed";
+            /** @description Sessions of the task in the window that met it */
+            runs: number;
+        };
         TaskPropertiesDto: {
             properties: components["schemas"]["EntryProperty"][];
             type: components["schemas"]["EntryType"];
@@ -31367,6 +31942,8 @@ export interface components {
         TaskUsageDto: {
             /** @description Items of the task that are requested or due now; entries not yet taken up by the task are not counted */
             pending: number;
+            /** @description Sessions of the task running a turn now */
+            running: number;
             /** @description Runs started today, Beijing time */
             runs_today: number;
             /** @description USD spent on runs today, Beijing time */
@@ -33327,7 +33904,7 @@ export interface components {
         /** @enum {string} */
         WikiAgentEventType: "SYSTEM" | "BRIEF" | "TEXT" | "REASONING" | "CALL" | "RESULT" | "CONDENSE" | "STATE" | "DRAFT" | "SAVE" | "FINISH" | "REVIEW" | "MESSAGE" | "HALT" | "PAUSE" | "RESUME" | "ERROR";
         /** @enum {string} */
-        WikiAgentKind: "ENTRY" | "LEAD" | "SCOUT" | "IMAGE" | "PATROL" | "MEMORY" | "CHAT";
+        WikiAgentKind: "ENTRY" | "LEAD" | "SCOUT" | "IMAGE" | "PATROL" | "MEMORY" | "CHAT" | "LIST";
         /** @enum {string} */
         WikiAgentOutcome: "WRITTEN" | "PRESENT" | "NOT_FOUND" | "UNSURE";
         /** @enum {string} */
@@ -33338,10 +33915,17 @@ export interface components {
         WikiAgentSourceKind: "PAGE" | "RECORD" | "SITE" | "RESULT";
         /** @enum {string} */
         WikiAgentState: "RUNNING" | "PAUSED" | "FINISHED" | "HALTED" | "FAILED" | "IDLE" | "WAITING";
+        /**
+         * @description Null while no session has judged the case
+         * @enum {string}
+         */
+        WikiCaseVerdict: "CHANGED" | "KEPT" | "UNSURE";
         /** @enum {string} */
         WikiLeadState: "OPEN" | "CREATED" | "EXISTING" | "REJECTED";
         /** @enum {string} */
         WikiLogAction: "LOCK" | "UNLOCK" | "GRANT" | "REVOKE" | "BAN" | "UNBAN" | "TASK_ENABLE" | "TASK_STOP" | "TASK_CREATE" | "TASK_UPDATE" | "TASK_DELETE" | "BOT_CREATE" | "BOT_DISABLE" | "BOT_ENABLE" | "BOT_UPDATE" | "MERGE" | "DELETE" | "RESTORE";
+        /** @enum {string} */
+        WikiRefKind: "entry" | "value" | "media" | "source" | "rule" | "memory" | "session";
         WikiRulesDto: {
             /** @description 修订说明，按修订日期列出每次改动的条文（Markdown） */
             amendments: string;
@@ -44671,6 +45255,105 @@ export interface operations {
             };
         };
     };
+    AdminBotPageController_getAutomations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Everything the automations page shows at first, in one read */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationsPageDto"];
+                };
+            };
+        };
+    };
+    AdminBotPageController_getAutomation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Everything the page of one automation shows at first, in one read */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationPageDto"];
+                };
+            };
+        };
+    };
+    AdminBotPageController_getMemory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemoryPageDto"];
+                };
+            };
+        };
+    };
+    AdminBotPageController_getPermissions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PermissionsPageDto"];
+                };
+            };
+        };
+    };
+    AdminBotPageController_getSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BotSettingsPageDto"];
+                };
+            };
+        };
+    };
     AdminPatrolController_getList: {
         parameters: {
             query: {
@@ -44892,6 +45575,29 @@ export interface operations {
             };
         };
     };
+    AdminRefController_getList: {
+        parameters: {
+            query: {
+                /** @description Comma-separated references: entry/<id>, value/<id>, media/<id>, source/<id>, rule/<id>, session/<id> or memory/<path> */
+                keys: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The site objects the wiki bot names in a session, each drawn from one answer: entries, values, media, sources, rules, memory items and sessions */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RefListDto"];
+                };
+            };
+        };
+    };
     AdminRevisionController_switchTo: {
         parameters: {
             query?: never;
@@ -45076,6 +45782,30 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["RunDetailDto"];
                 };
+            };
+        };
+    };
+    AdminRunController_allow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateRunAllowanceDto"];
+            };
+        };
+        responses: {
+            /** @description Lets the bot take once, in this session, an action a rule refuses on these entries; the rule itself stays */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -46073,6 +46803,80 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    AdminTaskController_getCases: {
+        parameters: {
+            query: {
+                /** @description OPEN lists the cases without a verdict; a verdict lists the cases given it */
+                state?: components["schemas"]["TaskCaseState"];
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskCasePageDto"];
+                };
+            };
+        };
+    };
+    AdminTaskController_getProblems: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Sessions of the task over the last seven days, counted by the problem they met */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskProblemDto"][];
+                };
+            };
+        };
+    };
+    AdminTaskController_getProblemRuns: {
+        parameters: {
+            query: {
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+                problem: "website" | "unreachable" | "refused" | "unsure" | "limit" | "failed";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Sessions of the task over the last seven days that met the problem, newest first */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BotRunRefListDto"];
+                };
             };
         };
     };
@@ -61550,10 +62354,6 @@ export interface operations {
                 bot?: boolean;
                 entry_type?: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
                 entry_id?: number;
-                /** @description Edits on this entry or on its releases, appearances, volumes and the books of those volumes */
-                within?: number;
-                /** @description Only edits that change values, leaving out those that only touch sources */
-                content?: boolean;
                 editor_id?: number;
                 task_id?: number;
                 page: number;
@@ -62080,10 +62880,6 @@ export interface operations {
                 bot?: boolean;
                 entry_type?: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
                 entry_id?: number;
-                /** @description Edits on this entry or on its releases, appearances, volumes and the books of those volumes */
-                within?: number;
-                /** @description Only edits that change values, leaving out those that only touch sources */
-                content?: boolean;
                 editor_id?: number;
                 task_id?: number;
                 page: number;
@@ -62383,6 +63179,33 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RevisionComparisonDto"];
+                };
+            };
+        };
+    };
+    WikiEntryController_getHistory: {
+        parameters: {
+            query: {
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["HistoryRowDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
                 };
             };
         };

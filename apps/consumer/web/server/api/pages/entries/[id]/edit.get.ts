@@ -16,7 +16,7 @@ async function handler(event: H3Event) {
       ? (entry.statements.find(item => item.property === 'WORK' && item.status !== 'DEPRECATED')
           ?.target ?? null)
       : null
-  const [definitions, parts, references, related, history, watch] = await Promise.all([
+  const [definitions, parts, references, related, watch] = await Promise.all([
     fetchBackendData(event, '/api/v3/wiki/definitions'),
     ['GAME', 'SERIES', 'APPEARANCE'].includes(entry.type)
       ? fetchBackendData(event, '/api/v3/wiki/entries/{id}/parts', { path: { id } })
@@ -25,9 +25,6 @@ async function handler(event: H3Event) {
       ? fetchBackendData(event, '/api/v3/wiki/entries/{id}/references', { path: { id: owner.id } })
       : Promise.resolve<ApiData<'/api/v3/wiki/entries/{id}/references', 'get'>>([]),
     fetchBackendData(event, '/api/v3/wiki/entries/{id}/references', { path: { id } }),
-    fetchBackendData(event, '/api/v3/wiki/changes', {
-      query: { within: id, content: true, page: 1, page_size: 30 },
-    }),
     fetchBackendData(event, '/api/v3/wiki/entries/{id}/watch', { path: { id } }),
   ])
   const visible = (item: EditableEntry): EditableEntry => ({
@@ -71,7 +68,6 @@ async function handler(event: H3Event) {
     versions,
     owner,
     references: related,
-    history: history.items,
     watched: watch.watched,
     definitions: definitions.map(definition => ({
       ...definition,

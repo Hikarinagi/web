@@ -20,14 +20,15 @@
     definitions.value
       ?.find(item => item.type === typeOf(entry))
       ?.properties.find(item => item.property === property)?.label ?? property
-  const describe = (id: number) => {
-    const state = props.flow.stateOf(id)
+  const describe = (conflict: EditPreview['merge_conflicts'][number], index: number) => {
+    const state = props.flow.stateOf(conflict, conflict.statements[index]!)
     if (!state) return ''
+    const owner = index === 0 ? conflict.into : conflict.from
     const shown = stateValue(state, props.preview.refs)
     const qualifier = qualifierText(shown)
-    const text = valueText(shown, typeOf(state.entry_id) ?? null) || t('wiki.merge.empty')
+    const text = valueText(shown, typeOf(owner) ?? null) || t('wiki.merge.empty')
     return t('wiki.merge.option', {
-      entry: labelOf(state.entry_id),
+      entry: labelOf(owner),
       value: qualifier ? t('wiki.merge.qualified', { text, qualifier }) : text,
     })
   }
@@ -39,7 +40,10 @@
         entry: labelOf(conflict.into),
         property: propertyOf(conflict.into, conflict.property),
       }),
-      options: conflict.statements.map(id => ({ value: id, label: describe(id) })),
+      options: conflict.statements.map((id, index) => ({
+        value: id,
+        label: describe(conflict, index),
+      })),
     })),
   )
 </script>

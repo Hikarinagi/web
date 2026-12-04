@@ -1,6 +1,7 @@
 <script setup lang="ts">
-  import { Tour, type TourStep, type TourTarget } from '@hina-ui/vue'
+  import { Grid, Stack, Tour, type TourStep, type TourTarget } from '@hina-ui/vue'
   import { useMediaQuery } from '@vueuse/core'
+  import type { ComponentPublicInstance } from 'vue'
   import type { MangaReaderDirection, MangaReaderMode } from './lib/settings'
   import { mangaTourSteps, type MangaTourTarget } from './lib/tour'
   import { mangaTourPlay, type MangaTourDemo, type MangaTourEnv } from './lib/tour-plays'
@@ -23,10 +24,10 @@
   const coarsePointer = useMediaQuery('(pointer: coarse)')
   const step = ref(1)
   const outlined = ref<MangaTourTarget | null>(null)
-  const left = useTemplateRef<HTMLElement>('left')
-  const center = useTemplateRef<HTMLElement>('center')
-  const right = useTemplateRef<HTMLElement>('right')
-  const band = useTemplateRef<HTMLElement>('band')
+  const left = useTemplateRef<ComponentPublicInstance>('left')
+  const center = useTemplateRef<ComponentPublicInstance>('center')
+  const right = useTemplateRef<ComponentPublicInstance>('right')
+  const band = useTemplateRef<ComponentPublicInstance>('band')
   const rtl = computed(() => props.direction === 'rtl')
 
   const plan = computed(() =>
@@ -41,13 +42,13 @@
   )
 
   const pageBox = () =>
-    props.narrow ? (band.value?.getBoundingClientRect() ?? null) : props.demo.pageBox()
+    props.narrow ? (unrefElement(band)?.getBoundingClientRect() ?? null) : props.demo.pageBox()
 
   const targets: Record<MangaTourTarget, TourTarget> = {
-    next: () => (rtl.value ? left.value : right.value),
-    previous: () => (rtl.value ? right.value : left.value),
-    center: () => center.value,
-    page: () => (props.narrow ? band.value : pageBox()),
+    next: () => unrefElement(rtl.value ? left : right),
+    previous: () => unrefElement(rtl.value ? right : left),
+    center: () => unrefElement(center),
+    page: () => (props.narrow ? unrefElement(band) : pageBox()),
     pager: () => props.demo.pagerBox(),
     pageNumber: '[data-tour="page-number"]',
     jump: '[role="dialog"]:has([data-tour="jump"])',
@@ -118,16 +119,30 @@
 </script>
 
 <template>
-  <div
+  <Grid
+    :cols="3"
+    gap="none"
     aria-hidden="true"
-    class="pointer-events-none absolute inset-0 grid grid-cols-3 grid-rows-1 items-center gap-4 p-2"
+    class="pointer-events-none absolute inset-0 grid-rows-1 items-center gap-4 p-2"
     :class="narrow ? undefined : 'py-4'"
   >
-    <div ref="left" :class="cn(zone, 'col-start-1', rings.left && 'border-accent')" />
-    <div ref="center" :class="cn(zone, 'col-start-2', rings.center && 'border-accent')" />
-    <div ref="right" :class="cn(zone, 'col-start-3', rings.right && 'border-accent')" />
-    <div ref="band" :class="cn(zone, 'col-span-3 col-start-1', rings.band && 'border-accent')" />
-  </div>
+    <Stack ref="left" gap="none" :class="cn(zone, 'col-start-1', rings.left && 'border-accent')" />
+    <Stack
+      ref="center"
+      gap="none"
+      :class="cn(zone, 'col-start-2', rings.center && 'border-accent')"
+    />
+    <Stack
+      ref="right"
+      gap="none"
+      :class="cn(zone, 'col-start-3', rings.right && 'border-accent')"
+    />
+    <Stack
+      ref="band"
+      gap="none"
+      :class="cn(zone, 'col-span-3 col-start-1', rings.band && 'border-accent')"
+    />
+  </Grid>
   <Tour
     v-model:step="step"
     :open="open"

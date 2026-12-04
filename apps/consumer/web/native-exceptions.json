@@ -1,0 +1,78 @@
+[
+  {
+    "file": "app/components/hikari-content/index.vue",
+    "reason": "内容渲染器的根 div.hikari-content 是 hikari-content.css 的作用域，样式表按标签和子代选择器（如 .hikari-content--comment > :first-child）给其中的节点排版，属于自带样式表的专用外观，这一层只能是普通块元素。"
+  },
+  {
+    "file": "app/components/hikari-content/nodes/Paragraph.vue",
+    "reason": "编辑器文档的 paragraph 节点（packages/editor-schema 采用的 StarterKit）输出 p，渲染器须输出同一标签，hikari-content.css 按 p 排版。"
+  },
+  {
+    "file": "app/components/hikari-content/nodes/Blockquote.vue",
+    "reason": "编辑器文档的 blockquote 节点（StarterKit）输出 blockquote，渲染器须输出同一标签，hikari-content.css 按 blockquote 排版。"
+  },
+  {
+    "file": "app/components/hikari-content/nodes/BulletList.vue",
+    "reason": "编辑器文档的 bullet_list 节点（StarterKit）输出 ul，渲染器须输出同一标签，hikari-content.css 按 ul 排版。"
+  },
+  {
+    "file": "app/components/hikari-content/nodes/OrderedList.vue",
+    "reason": "编辑器文档的 ordered_list 节点（StarterKit）输出带 start 属性的 ol，渲染器须输出同一标签，hikari-content.css 按 ol 排版。"
+  },
+  {
+    "file": "app/components/hikari-content/nodes/ListItem.vue",
+    "reason": "编辑器文档的 list_item 节点（StarterKit）输出 li，渲染器须输出同一标签，hikari-content.css 按 li 排版。"
+  },
+  {
+    "file": "app/components/hikari-content/nodes/HorizontalRule.vue",
+    "reason": "编辑器文档的 horizontal_rule 节点（StarterKit）输出 hr，渲染器须输出同一标签，hikari-content.css 按 hr 排版。"
+  },
+  {
+    "file": "app/components/hikari-content/nodes/CodeBlock.vue",
+    "reason": "编辑器文档的 code_block 节点（StarterKit）输出 pre 包 code，code 带 language- 类名，渲染器须输出同一结构，hikari-content.css 按 pre、code 排版。"
+  },
+  {
+    "file": "app/components/hikari-content/nodes/Emoji.vue",
+    "reason": "packages/editor-schema 的 emoji-inline 把表情节点定为 span[data-card-type=\"emoji\"] 并带 data-emoji-code，渲染器须输出这个外层 span；内层 span 是以背景图绘制的表情块。"
+  },
+  {
+    "file": "app/components/hikari-content/nodes/Mention.vue",
+    "reason": "packages/editor-schema 的 mention-user 把提及节点定为 span[data-card-type=\"mention_user\"] 并带 data-mention-user-id，渲染器须输出这个外层 span。"
+  },
+  {
+    "file": "app/components/hikari-content/nodes/Image.vue",
+    "reason": "packages/editor-schema 的 image-block 把图片节点定为 figure[data-card-type=\"image\"] 并带 data-media-asset-id，渲染器须输出这个 figure 与说明文字 figcaption；figure 的元素还经 getFigure 交给编辑器的图片节点视图。"
+  },
+  {
+    "file": "app/components/hikari-content/nodes/table/Block.vue",
+    "reason": "tiptap 表格节点输出 div.tableWrapper 包 table、colgroup、tbody，编辑器与渲染器共用 hikari-content.css 的表格样式；table 元素还用来读取首行高度与首列宽度，sentinel div 交给 IntersectionObserver 判断表头是否吸顶。"
+  },
+  {
+    "file": "app/components/hikari-content/nodes/table/Row.vue",
+    "reason": "tiptap 表格的 table_row 节点输出 tr，必须是 tbody 的直接子元素。"
+  },
+  {
+    "file": "app/components/hikari-editor/BlockHandle.vue",
+    "reason": "编辑器块把手是自带样式表（.hikari-block-handle 系列）的专用外观，渲染在 tiptap DragHandle 里；插入按钮要阻止 mousedown 以免编辑器失焦，抓手 div 是拖动的起点和浮动菜单的锚点元素。"
+  },
+  {
+    "file": "app/components/light-novel-reader/stage/index.vue",
+    "reason": "阅读引擎的宿主 div：引擎把自己生成的页面 DOM 挂进这个元素，并在上面监听滑动与指针，Vue 不能接管它的子节点。"
+  },
+  {
+    "file": "app/components/manga/reader/Stage.vue",
+    "reason": "翻页模式的平移缩放轨道：viewport、track、每页的 scroller 与 content 四层 div 由 useStageGestures 和 useStageZoom 直接读写尺寸、滚动与 transform。"
+  },
+  {
+    "file": "app/components/manga/reader/ScrollStage.vue",
+    "reason": "条漫模式的滚动视口 div：它的元素交给阅读引导去 scrollBy、scrollTo，滚动时按 data-page 测量当前页；末尾的 ending div 按位置判断是否读到结尾。"
+  },
+  {
+    "file": "app/components/ui/MermaidDiagram.vue",
+    "reason": "图表的平移缩放画框 div：useDiagramViewport 在这个元素上处理拖动平移与滚轮缩放。"
+  },
+  {
+    "file": "app/components/workbench/manga/canvas/Stage.vue",
+    "reason": "工作台的画布：viewport div 暴露给外层做缩放与滚动，img 是与上层 SVG 标注面逐像素对齐的原图层（固定宽高、禁止拖动、跨域读取）。"
+  }
+]

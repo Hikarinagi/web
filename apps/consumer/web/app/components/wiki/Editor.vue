@@ -9,7 +9,7 @@
   import { platformLabel } from '~/features/galgame/platforms'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
   import type { EditableEntry, EntryDefinition, ValueDraft } from '~/features/wiki/editor/draft'
-  import { ENTRY_PAGE, type EntryPage } from '~/features/wiki/editor/page'
+  import { ENTRY_PAGE } from '~/features/wiki/editor/page'
   import { changedParts } from '~/features/wiki/editor/parts'
   import { editorPath, partsOf, pickQuery } from '~/features/wiki/editor/route'
   import { referenceSections, type ReferenceGroup } from '~/features/wiki/references'
@@ -24,13 +24,11 @@
     owner: Ref | null
     versions: EditorPageData['versions']
     definitions: EntryDefinition[]
-    history: EntryPage['history']['value']
     references: ReferenceGroup[]
     watched: boolean
   }>()
   const emit = defineEmits<{ saved: [] }>()
   provide(ENTRY_PAGE, {
-    history: computed(() => props.history),
     references: computed(() => props.references),
     watched: computed(() => props.watched),
     refresh: () => emit('saved'),

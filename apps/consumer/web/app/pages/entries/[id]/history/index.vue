@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import type { HistoryPageData } from '~~/server/api/pages/entries/[id]/history.get'
+  import type { HistoryPageData } from '~~/server/api/pages/history/[kind]/[id].get'
 
   definePageMeta({
     layout: 'creator',
@@ -10,23 +10,27 @@
   })
 
   const route = useRoute()
+  const { t } = useLocaleText()
   const request = computed(() => {
     const page = Number(route.query.page) > 1 ? `?page=${String(route.query.page)}` : ''
-    return `/api/pages/entries/${String(route.params.id)}/history${page}` as `/api/pages/${string}`
+    return `/api/pages/history/entries/${String(route.params.id)}${page}` as `/api/pages/${string}`
   })
   const { data, error, pending, refresh } = useHikariApiData<HistoryPageData>(request)
   useRefreshOnSaved(refresh)
   useCreatorPage({
     loading: () => pending.value && !data.value,
-    title: () => (data.value ? `${data.value.entry.label || '未命名'}的修改记录` : undefined),
+    title: () =>
+      data.value
+        ? t('wiki.history.of', { title: data.value.title || t('wiki.check.untitled') })
+        : t('wiki.history.title'),
     crumbs: () =>
       data.value
         ? [
             {
-              label: data.value.entry.label || '未命名',
-              to: `/entries/${data.value.entry.id}/edit`,
+              label: data.value.title || t('wiki.check.untitled'),
+              to: `/entries/${String(route.params.id)}/edit`,
             },
-            { label: '修改记录' },
+            { label: t('wiki.history.title') },
           ]
         : undefined,
   })
@@ -34,5 +38,5 @@
 
 <template>
   <CreatorPageError v-if="error && !data" :error="error" @retry="refresh()" />
-  <WikiHistoryList v-else-if="data" :data="data" :loading="pending" />
+  <WikiHistoryList v-else-if="data?.entry" :data="data" :entry="data.entry" :loading="pending" />
 </template>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import { Button, Chip, Inline, NumberInput, Stack, Text } from '@hina-ui/vue'
+  import type { ComponentPublicInstance } from 'vue'
   import {
     BROWSE_DECADES,
     FIRST_YEAR,
@@ -38,7 +39,7 @@
   })
   const peak = computed(() => Math.max(1, ...bars.value.map(bar => bar.count)))
   const latest = computed(() => bars.value.at(-1)?.year ?? new Date().getFullYear())
-  const track = useTemplateRef<HTMLElement>('track')
+  const track = useTemplateRef<ComponentPublicInstance>('track')
   const hover = ref<number | null>(null)
   const start = ref<number | null>(null)
   const end = ref<number | null>(null)
@@ -50,7 +51,7 @@
     if (props.instant && !drag) emit('apply', chosen.value)
   }
   function yearAt(event: PointerEvent) {
-    const rect = track.value?.getBoundingClientRect()
+    const rect = unrefElement(track)?.getBoundingClientRect()
     if (!rect || !bars.value.length) return null
     const index = Math.floor(((event.clientX - rect.left) / rect.width) * bars.value.length)
     return bars.value[Math.min(bars.value.length - 1, Math.max(0, index))]!.year
@@ -66,7 +67,7 @@
   function down(event: PointerEvent) {
     const year = yearAt(event)
     if (year === null) return
-    track.value?.setPointerCapture(event.pointerId)
+    unrefElement(track)?.setPointerCapture(event.pointerId)
     drag = { anchor: year, adding: !picked.value.has(year), base: [...chosen.value] }
     paint(year)
   }
@@ -129,23 +130,27 @@
 <template>
   <Stack gap="md" class="w-96 max-w-full">
     <Stack v-if="bars.length" gap="xs">
-      <div
+      <Inline
         ref="track"
-        class="flex h-16 cursor-pointer touch-none items-end gap-px select-none"
+        gap="none"
+        align="end"
+        :wrap="false"
+        class="h-16 cursor-pointer touch-none gap-px select-none"
         @pointerdown="down"
         @pointermove="move"
         @pointerup="up"
         @pointercancel="up"
         @pointerleave="hover = null"
       >
-        <div
+        <Stack
           v-for="bar in bars"
           :key="bar.year"
+          gap="none"
           class="min-w-0 flex-1 rounded-t-sm transition-colors"
           :class="tone(bar.year)"
           :style="{ height: bar.count ? `${Math.max(4, (bar.count / peak) * 100)}%` : '0' }"
         />
-      </div>
+      </Inline>
       <Inline gap="none" :wrap="false" class="gap-px">
         <Text
           v-for="(bar, index) in bars"

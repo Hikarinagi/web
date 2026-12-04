@@ -71,6 +71,22 @@ export function useEntryEditor(page: {
     },
     { immediate: true },
   )
+  watch(
+    () => toValue(page.entries),
+    async () => {
+      if (!extra.value.length) return
+      const fresh = await Promise.all(
+        extra.value.map(entry =>
+          hikariRequest('/api/v3/wiki/entries/{id}', {
+            path: { id: entry.id },
+            toast: false,
+          }).catch(() => entry),
+        ),
+      )
+      const byId = new Map(fresh.map(entry => [entry.id, entry]))
+      extra.value = extra.value.map(entry => byId.get(entry.id) ?? entry)
+    },
+  )
   const definitions = computed(
     () => new Map(toValue(page.definitions).map(definition => [definition.type, definition])),
   )

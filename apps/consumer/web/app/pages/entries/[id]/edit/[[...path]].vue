@@ -58,7 +58,6 @@
     :owner="data.owner"
     :versions="data.versions"
     :definitions="data.definitions"
-    :history="data.history"
     :references="data.references"
     :watched="data.watched"
     @saved="refresh()"

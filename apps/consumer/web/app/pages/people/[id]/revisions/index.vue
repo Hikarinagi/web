@@ -1,17 +1,19 @@
 <script setup lang="ts">
-  import type { PersonHistoryPageData } from '~~/server/api/pages/people/[id]/revisions/index.get'
+  import type { HistoryPageData } from '~~/server/api/pages/history/[kind]/[id].get'
   import { useHistoryPage } from '~/features/entry/useHistoryPage'
 
   definePageMeta({ container: 'full' })
 
   const route = useRoute()
   const personId = Number(route.params.id)
+  const { t } = useLocaleText()
 
-  const { data, page, pending } = await useHistoryPage<PersonHistoryPageData>(`people/${personId}`)
+  const { data, page, pending } = await useHistoryPage<HistoryPageData>('people', personId)
   await redirectIfMerged(data)
 
   useHikariSeoMeta({
-    title: () => (data.value ? [data.value.title, '修订历史'] : '修订历史'),
+    title: () =>
+      data.value?.title ? [data.value.title, t('wiki.history.title')] : t('wiki.history.title'),
     type: 'profile',
   })
 </script>
@@ -22,9 +24,7 @@
     v-model:page="page"
     resource="person"
     :resource-id="personId"
-    :title="data.title"
-    :subtitle="data.subtitle"
-    :history="data.history"
+    :data="data"
     :loading="pending"
   />
 </template>

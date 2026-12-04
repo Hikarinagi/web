@@ -21,6 +21,7 @@
 
   const editTo = computed(() => getRevisionEditPath(props.resourceType, props.resourceId))
   const historyTo = computed(() => getRevisionHistoryPath(props.resourceType, props.resourceId))
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -49,7 +50,7 @@
       </Link>
       <Link :as="NuxtLink" :to="historyTo" tone="neutral" class="inline-flex items-center gap-1">
         <History class="size-3.5" />
-        修订历史
+        {{ t('wiki.history.title') }}
       </Link>
     </Inline>
     <Inline gap="md" align="center">

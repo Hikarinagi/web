@@ -11,6 +11,7 @@
     subtitle: string | null
     total: number
   }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -18,7 +19,7 @@
     <Inline gap="sm" align="center" justify="between" wrap>
       <Button :as="NuxtLink" :to="to" variant="outline" tone="neutral" size="sm">
         <template #icon><ArrowLeft /></template>
-        返回详情
+        {{ t('wiki.history.back') }}
       </Button>
       <Button
         :as="NuxtLink"
@@ -29,17 +30,17 @@
         size="sm"
       >
         <template #icon><SquarePen /></template>
-        修订此条目
+        {{ t('wiki.history.edit') }}
       </Button>
     </Inline>
     <Stack gap="xs" align="start">
       <Inline gap="sm" align="center">
         <RotateCcw class="size-4 text-muted" aria-hidden="true" />
-        <Text as="span" size="sm" tone="muted">{{ title }} 的修订历史</Text>
+        <Text as="span" size="sm" tone="muted">{{ t('wiki.history.of', { title }) }}</Text>
       </Inline>
       <Heading :level="1" size="2xl">{{ title }}</Heading>
       <Text v-if="subtitle" size="sm" tone="muted" lang="ja">{{ subtitle }}</Text>
-      <Text size="sm" tone="muted">共 {{ total }} 条修订记录</Text>
+      <Text size="sm" tone="muted">{{ t('wiki.history.total', { count: total }) }}</Text>
     </Stack>
   </Stack>
 </template>

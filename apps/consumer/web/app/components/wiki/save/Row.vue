@@ -19,16 +19,16 @@
     const text = valueText({ ...value, property: props.row.property }, props.type) || '空'
     return qualifier ? `${text}（${qualifier}）` : text
   }
-  const before = computed(() =>
-    props.row.state === 'added' || props.row.state === 'restored'
-      ? ''
-      : describe(props.row.before ?? props.row.value),
-  )
   const after = computed(() =>
     props.row.state === 'removed' || props.row.state === 'moved_out'
       ? ''
       : describe(props.row.value),
   )
+  const before = computed(() => {
+    if (props.row.state === 'added' || props.row.state === 'restored') return ''
+    const text = describe(props.row.before ?? props.row.value)
+    return props.row.state === 'moved_in' && text === after.value ? '' : text
+  })
   const linked = computed(() => {
     const target = props.row.value.target
     if (!target || target.id === props.row.before?.target?.id) return null

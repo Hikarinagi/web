@@ -1,6 +1,6 @@
 import { ChevronUp, RefreshCw } from '@lucide/vue'
 import { toast } from '@hina-ui/vue'
-import type { Ref } from 'vue'
+import type { ComponentPublicInstance, Ref } from 'vue'
 import { clusterFeed, feedItemBlocksNsfw, foldFeed } from './feed'
 import { feedKey } from './height'
 import type { FeedSource } from './sources'
@@ -31,7 +31,7 @@ export function useFeedList(source: FeedSource, active: Ref<boolean>) {
   )
   const displayRows = computed(() => clusterFeed(foldFeed(visibleItems.value)))
   const emptyText = computed(() => source.emptyText)
-  const sentinel = ref<HTMLElement | null>(null)
+  const sentinel = ref<ComponentPublicInstance | null>(null)
   const cacheKey = `${source.storeId}:${source.key}`
   const virtual = useFeedVirtualList(displayRows, { active, cacheKey })
 

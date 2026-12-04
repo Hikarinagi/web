@@ -3,6 +3,7 @@ import { dateText } from '~/features/entry/date'
 import { roleLabel } from '~/features/entry/role'
 import { CURRENCY_SYMBOL, langLabel } from '~/features/galgame/labels'
 import { codeText, translate } from '~/utils/i18n'
+import { spoilerLabel } from './spoiler'
 import { codeLabel, DEPRECATION_REASONS, type ComparedStatement } from './values'
 
 export function reasonLabel(reason: string): string {
@@ -15,7 +16,7 @@ export function qualifierText(
     ComparedStatement,
     'period_from' | 'period_from_precision' | 'period_to' | 'period_to_precision' | 'part'
   > &
-    Partial<Pick<ComparedStatement, 'language' | 'versions'>>,
+    Partial<Pick<ComparedStatement, 'language' | 'versions' | 'spoiler'>>,
 ): string | null {
   const from = statement.period_from
     ? dateText(statement.period_from, statement.period_from_precision)
@@ -42,6 +43,7 @@ export function qualifierText(
       : null,
     statement.language ? langLabel(statement.language) : null,
     period,
+    statement.spoiler && statement.spoiler !== 'NONE' ? spoilerLabel(statement.spoiler) : null,
   ].filter(Boolean)
   return parts.length ? parts.join(translate('wiki.value.separator')) : null
 }

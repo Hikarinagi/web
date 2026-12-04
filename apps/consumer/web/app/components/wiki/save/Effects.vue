@@ -23,6 +23,20 @@
       effects.value.withdrawn.length +
       (props.conflicts ? effects.value.conflicts.length : 0),
   )
+  const withdrawnText = (item: (typeof effects.value.withdrawn)[number]) => {
+    const value = item.value ? valueText(item.value, item.type) : ''
+    const params = {
+      entry: labelOf(item.entryLabel),
+      property: propertyOf(item.type, item.property),
+    }
+    return value
+      ? t('wiki.effect.withdrawn', { ...params, value })
+      : t('wiki.effect.withdrawnBare', params)
+  }
+  const keptText = (item: (typeof effects.value.withdrawn)[number]) => {
+    const value = item.kept ? valueText(item.kept, item.type) : ''
+    return value ? t('wiki.effect.kept', { value }) : t('wiki.effect.keptBare')
+  }
 </script>
 
 <template>
@@ -44,20 +58,10 @@
       </ListItem>
       <ListItem v-for="item in effects.withdrawn" :key="`withdraw-${item.statement}`">
         <Stack gap="none">
-          <Text as="span" size="sm" lang="ja">
-            {{
-              t('wiki.effect.withdrawn', {
-                entry: labelOf(item.entryLabel),
-                property: propertyOf(item.type, item.property),
-                value: item.value ? valueText(item.value, item.type) : '',
-              })
-            }}
-          </Text>
+          <Text as="span" size="sm" lang="ja">{{ withdrawnText(item) }}</Text>
           <Text as="span" size="xs" tone="muted">
             {{ reasonLabel(item.reason) }}
-            <template v-if="item.kept">
-              {{ t('wiki.effect.kept', { value: valueText(item.kept, item.type) }) }}
-            </template>
+            <template v-if="item.kept">{{ keptText(item) }}</template>
           </Text>
         </Stack>
       </ListItem>

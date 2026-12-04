@@ -43,7 +43,7 @@
     event.stopPropagation()
   }
 
-  const sentinel = useTemplateRef<HTMLElement>('sentinel')
+  const sentinel = useTemplateRef<ComponentPublicInstance>('sentinel')
   useIntersectionObserver(sentinel, entries => {
     if (entries.some(entry => entry.isIntersecting)) emit('reachEnd')
   })
@@ -132,7 +132,7 @@
         />
       </SimpleGrid>
     </MediaLibraryTileMenu>
-    <div v-if="!done" ref="sentinel" class="h-px" />
+    <Stack v-if="!done" ref="sentinel" gap="none" aria-hidden="true" class="h-px" />
   </Stack>
 </template>
 

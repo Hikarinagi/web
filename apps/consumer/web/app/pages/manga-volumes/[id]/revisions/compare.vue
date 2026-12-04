@@ -6,6 +6,7 @@
   })
 
   const route = useRoute()
+  const { t } = useLocaleText()
   const volumeId = Number(route.params.id)
 
   const { data } = await useHikariApiData<MangaVolumeComparisonPageData>(
@@ -16,7 +17,10 @@
   await redirectIfMerged(data)
 
   useHikariSeoMeta({
-    title: () => (data.value ? [data.value.title, '修订对比'] : '修订对比'),
+    title: () =>
+      data.value
+        ? [data.value.title, t('wiki.history.compareTitle')]
+        : t('wiki.history.compareTitle'),
   })
 </script>
 

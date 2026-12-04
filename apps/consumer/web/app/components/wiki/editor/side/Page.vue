@@ -1,6 +1,8 @@
 <script setup lang="ts">
   import {
     Button,
+    DropdownMenu,
+    DropdownMenuItem,
     Empty,
     IconButton,
     Inline,
@@ -9,7 +11,7 @@
     Stack,
     Text,
   } from '@hina-ui/vue'
-  import { Plus, X } from '@lucide/vue'
+  import { Ellipsis, Plus, X } from '@lucide/vue'
   import type { ComponentPublicInstance } from 'vue'
   import { EDITOR_SIDE } from '~/features/wiki/composables/useEditorSide'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
@@ -20,6 +22,7 @@
   const { t } = useLocaleText()
   const editor = inject(ENTRY_EDITOR)!
   const side = inject(EDITOR_SIDE)!
+  const nav = usePageNav()
   const failed = ref<number | null>(null)
   const area = useTemplateRef<InstanceType<typeof ScrollArea>>('area')
   const body = useTemplateRef<ComponentPublicInstance>('body')
@@ -111,6 +114,19 @@
         <template #icon><Plus /></template>
         {{ t('wiki.side.next') }}
       </Button>
+      <DropdownMenu v-if="id > 0 && known" align="end">
+        <IconButton :label="t('wiki.frame.more')" variant="ghost" tone="neutral" size="sm">
+          <Ellipsis />
+        </IconButton>
+        <template #content>
+          <DropdownMenuItem @select="nav.push(`/entries/${id}/history`)">
+            {{ t('wiki.frame.allHistory') }}
+          </DropdownMenuItem>
+          <DropdownMenuItem @select="nav.push(`/entries/${id}/merge`)">
+            {{ t('wiki.frame.merge') }}
+          </DropdownMenuItem>
+        </template>
+      </DropdownMenu>
       <IconButton
         :label="t('wiki.frame.close')"
         variant="ghost"

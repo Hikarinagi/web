@@ -1,19 +1,19 @@
 <script setup lang="ts">
-  import type { ProducerHistoryPageData } from '~~/server/api/pages/producers/[id]/revisions/index.get'
+  import type { HistoryPageData } from '~~/server/api/pages/history/[kind]/[id].get'
   import { useHistoryPage } from '~/features/entry/useHistoryPage'
 
   definePageMeta({ container: 'full' })
 
   const route = useRoute()
   const producerId = Number(route.params.id)
+  const { t } = useLocaleText()
 
-  const { data, page, pending } = await useHistoryPage<ProducerHistoryPageData>(
-    `producers/${producerId}`,
-  )
+  const { data, page, pending } = await useHistoryPage<HistoryPageData>('producers', producerId)
   await redirectIfMerged(data)
 
   useHikariSeoMeta({
-    title: () => (data.value ? [data.value.title, '修订历史'] : '修订历史'),
+    title: () =>
+      data.value?.title ? [data.value.title, t('wiki.history.title')] : t('wiki.history.title'),
     type: 'profile',
   })
 </script>
@@ -24,9 +24,7 @@
     v-model:page="page"
     resource="producer"
     :resource-id="producerId"
-    :title="data.title"
-    :subtitle="data.subtitle"
-    :history="data.history"
+    :data="data"
     :loading="pending"
   />
 </template>

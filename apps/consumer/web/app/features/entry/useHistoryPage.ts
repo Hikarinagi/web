@@ -1,4 +1,4 @@
-export async function useHistoryPage<TData>(path: string) {
+export async function useHistoryPage<TData>(kind: string, id: number) {
   const route = useRoute()
   const page = ref(Number(route.query.page) || 1)
   watch(
@@ -9,7 +9,7 @@ export async function useHistoryPage<TData>(path: string) {
     },
   )
   const { data, pending } = await useHikariApiData<TData>(
-    () => `/api/pages/${path}/revisions?page=${page.value}` as const,
+    () => `/api/pages/history/${kind}/${id}?page=${page.value}` as const,
     { fatal: true },
   )
   return { data, page, pending }

@@ -132,6 +132,19 @@ describe('qualifierText', () => {
     expect(qualifierText(plain)).toBeNull()
     expect(qualifierText({ ...plain, part: '体验版' })).toBe('适用于体验版')
   })
+
+  it('names the spoiler level after the qualifiers, and nothing for a value that spoils nothing', () => {
+    const plain = {
+      period_from: null,
+      period_from_precision: null,
+      period_to: null,
+      period_to_precision: null,
+      part: null,
+    }
+    expect(qualifierText({ ...plain, spoiler: 'NONE' })).toBeNull()
+    expect(qualifierText({ ...plain, spoiler: 'MINOR' })).toBe('轻微剧透')
+    expect(qualifierText({ ...plain, language: 'en', spoiler: 'MAJOR' })).toBe('英语，严重剧透')
+  })
 })
 
 describe('reasonLabel', () => {

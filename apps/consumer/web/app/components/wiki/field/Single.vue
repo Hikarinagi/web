@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { Inline, Tag } from '@hina-ui/vue'
+  import { Inline, Space, Tag } from '@hina-ui/vue'
   import type { ComponentPublicInstance } from 'vue'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
   import {
@@ -82,5 +82,6 @@
       :extras="[]"
       @spoiler="level => (value = { ...value, spoiler: level })"
     />
+    <Space v-else class="w-7 flex-none" />
   </Inline>
 </template>

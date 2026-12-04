@@ -58,22 +58,30 @@
           </Stack>
         </Stack>
 
-        <div :ref="setVirtualRoot" class="relative [overflow-anchor:none]" :style="virtualStyle">
-          <div
+        <Stack
+          :ref="setVirtualRoot"
+          gap="none"
+          class="relative [overflow-anchor:none]"
+          :style="virtualStyle"
+        >
+          <Stack
             v-for="r in virtualRows"
             :key="r.key"
             :ref="el => setVirtualRow(r.key, r.index, el)"
+            gap="none"
             class="absolute inset-x-0 border-line"
-            :class="{ 'border-t': r.index > 0 }"
+            :class="r.index > 0 ? 'border-t' : ''"
             :style="r.style"
           >
             <FeedCluster :cluster="r.cluster" />
-          </div>
-        </div>
+          </Stack>
+        </Stack>
 
-        <div
+        <Stack
           v-if="nextCursor && !showFooterLoading"
           ref="sentinel"
+          gap="none"
+          aria-hidden="true"
           class="h-px [overflow-anchor:none]"
         />
 

@@ -1,6 +1,28 @@
 {
   "components": {
     "schemas": {
+      "AccountCheckDto": {
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "result": {
+            "enum": [
+              "ok",
+              "unset",
+              "rejected",
+              "failed"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "at",
+          "result"
+        ],
+        "type": "object"
+      },
       "AddAiModelRouteDto": {
         "properties": {
           "input_price": {
@@ -11316,6 +11338,170 @@
         ],
         "type": "object"
       },
+      "AutomationLeadsDto": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/LeadDto"
+            },
+            "type": "array"
+          },
+          "total": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "items",
+          "total"
+        ],
+        "type": "object"
+      },
+      "AutomationPageDto": {
+        "properties": {
+          "bot": {
+            "$ref": "#/components/schemas/BotSettingsDto"
+          },
+          "cases": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaskCasePageDto"
+              }
+            ],
+            "description": "List automations only: the first page of every case, with the counts by verdict",
+            "nullable": true,
+            "type": "object"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/TaskKindDto"
+          },
+          "leads": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AutomationLeadsDto"
+              }
+            ],
+            "description": "Lead checking and scouting only",
+            "nullable": true,
+            "type": "object"
+          },
+          "limit": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SessionLimitViewDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "problems": {
+            "description": "Over the last seven days",
+            "items": {
+              "$ref": "#/components/schemas/TaskProblemDto"
+            },
+            "type": "array"
+          },
+          "queue": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AutomationQueueDto"
+              }
+            ],
+            "description": "Entry upkeep only",
+            "nullable": true,
+            "type": "object"
+          },
+          "route": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BotRouteDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "sessions": {
+            "$ref": "#/components/schemas/BotRunRefListDto"
+          },
+          "task": {
+            "$ref": "#/components/schemas/TaskDetailDto"
+          },
+          "writable": {
+            "items": {
+              "$ref": "#/components/schemas/TaskPropertiesDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "task",
+          "kind",
+          "writable",
+          "bot",
+          "route",
+          "limit",
+          "queue",
+          "leads",
+          "cases",
+          "problems",
+          "sessions"
+        ],
+        "type": "object"
+      },
+      "AutomationQueueDto": {
+        "properties": {
+          "due": {
+            "description": "First page of the first entry type",
+            "items": {
+              "$ref": "#/components/schemas/LookupQueueItemDto"
+            },
+            "type": "array"
+          },
+          "due_total": {
+            "type": "number"
+          },
+          "requested": {
+            "items": {
+              "$ref": "#/components/schemas/LookupQueueItemDto"
+            },
+            "type": "array"
+          },
+          "requested_total": {
+            "type": "number"
+          },
+          "types": {
+            "items": {
+              "$ref": "#/components/schemas/EntryType"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "types",
+          "requested",
+          "requested_total",
+          "due",
+          "due_total"
+        ],
+        "type": "object"
+      },
+      "AutomationsPageDto": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TaskItemDto"
+            },
+            "type": "array"
+          },
+          "today": {
+            "$ref": "#/components/schemas/BotTodayDto"
+          }
+        },
+        "required": [
+          "today",
+          "items"
+        ],
+        "type": "object"
+      },
       "BackfillResultDto": {
         "properties": {
           "enqueued": {
@@ -11999,6 +12185,185 @@
         ],
         "type": "object"
       },
+      "BotRouteDto": {
+        "properties": {
+          "failure": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BotRouteFailureDto"
+              }
+            ],
+            "description": "The latest request of the scene when it failed; null when it succeeded or none was made",
+            "nullable": true,
+            "type": "object"
+          },
+          "failures": {
+            "description": "Failed requests in the last 24 hours",
+            "type": "number"
+          },
+          "key": {
+            "description": "Key of the AI scene",
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "model": {
+            "description": "Model the scene runs on now",
+            "nullable": true,
+            "type": "string"
+          },
+          "problem": {
+            "description": "Why the scene cannot run on its model now",
+            "nullable": true,
+            "type": "string"
+          },
+          "provider": {
+            "description": "Provider the scene is pinned to; null when the route is chosen automatically",
+            "nullable": true,
+            "type": "string"
+          },
+          "requests": {
+            "description": "Requests in the last 24 hours",
+            "type": "number"
+          },
+          "requires_tools": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "model",
+          "provider",
+          "requires_tools",
+          "problem",
+          "requests",
+          "failures",
+          "failure"
+        ],
+        "type": "object"
+      },
+      "BotRouteFailureDto": {
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "error_kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AiErrorKind"
+              }
+            ],
+            "nullable": true
+          },
+          "message": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "error_kind",
+          "message",
+          "at"
+        ],
+        "type": "object"
+      },
+      "BotRunRefDto": {
+        "properties": {
+          "ended_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "entry": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LookupEntryCardDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "id": {
+            "type": "number"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentKind"
+              }
+            ]
+          },
+          "lead": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunLeadDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "started_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "started_by": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunUserDto"
+              }
+            ],
+            "description": "Who started it, if a person did",
+            "nullable": true,
+            "type": "object"
+          },
+          "status": {
+            "enum": [
+              "RUNNING",
+              "WAITING",
+              "IDLE",
+              "ERROR"
+            ],
+            "type": "string"
+          },
+          "values": {
+            "description": "Values the session changed",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "status",
+          "entry",
+          "lead",
+          "started_by",
+          "started_at",
+          "ended_at",
+          "values"
+        ],
+        "type": "object"
+      },
+      "BotRunRefListDto": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/BotRunRefDto"
+            },
+            "type": "array"
+          },
+          "total": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "items",
+          "total"
+        ],
+        "type": "object"
+      },
       "BotSceneDto": {
         "properties": {
           "key": {
@@ -12061,6 +12426,55 @@
           "concurrency",
           "image_distance",
           "scenes"
+        ],
+        "type": "object"
+      },
+      "BotSettingsPageDto": {
+        "properties": {
+          "bots": {
+            "items": {
+              "$ref": "#/components/schemas/BotItemDto"
+            },
+            "type": "array"
+          },
+          "erogamescape": {
+            "$ref": "#/components/schemas/ErogameScapeAccessDto"
+          },
+          "erogamescape_check": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AccountCheckDto"
+              }
+            ],
+            "description": "The latest check of the supporter server account since its access was last saved; null when none was made since",
+            "nullable": true,
+            "type": "object"
+          },
+          "routes": {
+            "description": "The scenes the bots run on, the image check scene and the scenes a bot may switch to",
+            "items": {
+              "$ref": "#/components/schemas/BotRouteDto"
+            },
+            "type": "array"
+          },
+          "sessions": {
+            "$ref": "#/components/schemas/SessionSettingsDto"
+          },
+          "settings": {
+            "description": "One per bot",
+            "items": {
+              "$ref": "#/components/schemas/BotSettingsDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "bots",
+          "settings",
+          "routes",
+          "erogamescape",
+          "erogamescape_check",
+          "sessions"
         ],
         "type": "object"
       },
@@ -17015,6 +17429,39 @@
         },
         "required": [
           "metadata"
+        ],
+        "type": "object"
+      },
+      "CreateRunAllowanceDto": {
+        "properties": {
+          "action": {
+            "description": "The action a rule refused that the bot may take once in this session",
+            "enum": [
+              "CHANGE",
+              "WITHDRAW",
+              "CREATE",
+              "MERGE",
+              "DELETE",
+              "WITHDRAW_INCLUSION",
+              "MOVE_WORK",
+              "FETCH"
+            ],
+            "type": "string"
+          },
+          "entries": {
+            "description": "The entries the refused operation concerned, as the refusal named them",
+            "items": {
+              "minimum": 1,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "action",
+          "entries"
         ],
         "type": "object"
       },
@@ -22842,6 +23289,11 @@
       },
       "ErogameScapeAccessDto": {
         "properties": {
+          "password_length": {
+            "description": "Length of the saved password, the only thing told of it; null when none is saved",
+            "nullable": true,
+            "type": "number"
+          },
           "password_set": {
             "description": "Whether a password is saved; it is never returned",
             "type": "boolean"
@@ -22866,6 +23318,7 @@
           "url",
           "username",
           "password_set",
+          "password_length",
           "rejected_at"
         ],
         "type": "object"
@@ -28099,13 +28552,24 @@
       },
       "HistoryRowDto": {
         "properties": {
-          "batch_id": {
-            "description": "Batch the edit was made in; null for a revision of the old site",
+          "applied_at": {
+            "format": "date-time",
             "nullable": true,
-            "type": "number"
+            "type": "string"
           },
-          "batch_summary": {
-            "description": "Summary of the batch, to label the edits made together; null when it has none",
+          "basis": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EditBasisDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "batch": {
+            "$ref": "#/components/schemas/EditBatchRefDto"
+          },
+          "clause": {
             "nullable": true,
             "type": "string"
           },
@@ -28117,50 +28581,63 @@
             "$ref": "#/components/schemas/UserRefDto"
           },
           "entries": {
-            "description": "Entries of the page the edit changed",
+            "description": "The first entries the edit touched, and those within the entry asked for",
             "items": {
-              "$ref": "#/components/schemas/ProductRefDto"
+              "$ref": "#/components/schemas/EditPartDto"
             },
             "type": "array"
           },
-          "imported": {
-            "description": "Imported from the old site; cannot be reverted",
-            "type": "boolean"
+          "entry_count": {
+            "description": "Entries the edit touched",
+            "type": "number"
+          },
+          "id": {
+            "type": "number"
           },
           "note": {
             "nullable": true,
             "type": "string"
           },
+          "patrolled_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
           "previous": {
-            "description": "Revision of the page just before the edit, to compare the edit against; null for the first revision of the page or a revision of the old site",
+            "description": "Revision of the page just before the edit, to compare the edit against; null for the first edit of the page",
             "nullable": true,
             "type": "number"
           },
-          "reverted": {
-            "type": "boolean"
+          "reverted_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
           },
           "revision": {
-            "description": "Revision to view or compare; null for a revision of the old site",
+            "description": "Latest revision the edit made among the entries of the page, to view the page as it was then; null when the edit made none",
             "nullable": true,
             "type": "number"
           },
           "summary": {
-            "description": "Summary of the edit itself",
             "type": "string"
           }
         },
         "required": [
-          "revision",
-          "previous",
-          "created_at",
+          "id",
           "editor",
+          "batch",
           "summary",
           "note",
-          "reverted",
-          "imported",
-          "batch_id",
-          "batch_summary",
-          "entries"
+          "basis",
+          "clause",
+          "created_at",
+          "applied_at",
+          "patrolled_at",
+          "reverted_at",
+          "entry_count",
+          "entries",
+          "revision",
+          "previous"
         ],
         "type": "object"
       },
@@ -39772,6 +40249,33 @@
         ],
         "type": "object"
       },
+      "MemoryPageDto": {
+        "properties": {
+          "entries": {
+            "description": "The entries the memories belong to or mention",
+            "items": {
+              "$ref": "#/components/schemas/LookupEntryCardDto"
+            },
+            "type": "array"
+          },
+          "instructions": {
+            "description": "Read into the prompt of every session",
+            "type": "string"
+          },
+          "memories": {
+            "items": {
+              "$ref": "#/components/schemas/AgentMemoryDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "instructions",
+          "memories",
+          "entries"
+        ],
+        "type": "object"
+      },
       "MentionUserSummaryResDto": {
         "properties": {
           "avatar": {
@@ -39892,6 +40396,13 @@
               "type": "number"
             },
             "type": "array"
+          },
+          "values": {
+            "description": "The two values themselves, in the order of statements",
+            "items": {
+              "$ref": "#/components/schemas/StatementStateDto"
+            },
+            "type": "array"
           }
         },
         "required": [
@@ -39899,6 +40410,7 @@
           "into",
           "property",
           "statements",
+          "values",
           "operation"
         ],
         "type": "object"
@@ -46192,6 +46704,35 @@
         ],
         "type": "object"
       },
+      "PermissionsPageDto": {
+        "properties": {
+          "defaults": {
+            "items": {
+              "$ref": "#/components/schemas/AgentDefaultViewDto"
+            },
+            "type": "array"
+          },
+          "entries": {
+            "description": "The entries the rules are for",
+            "items": {
+              "$ref": "#/components/schemas/LookupEntryCardDto"
+            },
+            "type": "array"
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/AgentRuleDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "defaults",
+          "rules",
+          "entries"
+        ],
+        "type": "object"
+      },
       "PersonCardSummaryResDto": {
         "properties": {
           "id": {
@@ -51408,6 +51949,257 @@
         ],
         "type": "object"
       },
+      "RefItemDto": {
+        "properties": {
+          "entry": {
+            "$ref": "#/components/schemas/EntrySearchItemDto"
+          },
+          "found": {
+            "description": "Whether the object exists",
+            "type": "boolean"
+          },
+          "key": {
+            "description": "The reference as asked, or as it is named by another one",
+            "type": "string"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiRefKind"
+              }
+            ]
+          },
+          "media": {
+            "$ref": "#/components/schemas/RefMediaDto"
+          },
+          "memory": {
+            "$ref": "#/components/schemas/RefMemoryDto"
+          },
+          "rule": {
+            "$ref": "#/components/schemas/RunDecidedRuleDto"
+          },
+          "session": {
+            "$ref": "#/components/schemas/RunListItemDto"
+          },
+          "source": {
+            "$ref": "#/components/schemas/RefSourceDto"
+          },
+          "value": {
+            "$ref": "#/components/schemas/RefValueDto"
+          }
+        },
+        "required": [
+          "key",
+          "kind",
+          "found"
+        ],
+        "type": "object"
+      },
+      "RefListDto": {
+        "properties": {
+          "items": {
+            "description": "The references asked for, in order, then the entries and sessions they name, so that each can be drawn from this one answer",
+            "items": {
+              "$ref": "#/components/schemas/RefItemDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "RefMediaDto": {
+        "properties": {
+          "height": {
+            "description": "图片高度，单位像素",
+            "nullable": true,
+            "type": "number"
+          },
+          "id": {
+            "description": "媒体资源 ID",
+            "type": "number"
+          },
+          "sexual": {
+            "description": "色情内容分级，0 为安全，未分级时为空",
+            "nullable": true,
+            "type": "number"
+          },
+          "src": {
+            "description": "图片地址，开放接口返回可直接访问的完整 URL",
+            "type": "string"
+          },
+          "thumb_hash": {
+            "description": "ThumbHash 占位图编码（base64），图片加载前用来绘制模糊预览",
+            "nullable": true,
+            "type": "string"
+          },
+          "uses": {
+            "description": "Up to three values holding the media",
+            "items": {
+              "$ref": "#/components/schemas/RefMediaUseDto"
+            },
+            "type": "array"
+          },
+          "violence": {
+            "description": "暴力内容分级，0 为安全，未分级时为空",
+            "nullable": true,
+            "type": "number"
+          },
+          "width": {
+            "description": "图片宽度，单位像素",
+            "nullable": true,
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "src",
+          "width",
+          "thumb_hash",
+          "height",
+          "sexual",
+          "violence",
+          "uses"
+        ],
+        "type": "object"
+      },
+      "RefMediaUseDto": {
+        "properties": {
+          "entry": {
+            "$ref": "#/components/schemas/RunEntryDto"
+          },
+          "property": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EntryProperty"
+              }
+            ]
+          },
+          "statement_id": {
+            "description": "The value holding the media",
+            "type": "number"
+          }
+        },
+        "required": [
+          "statement_id",
+          "property",
+          "entry"
+        ],
+        "type": "object"
+      },
+      "RefMemoryDto": {
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "path": {
+            "type": "string"
+          },
+          "run_id": {
+            "description": "The session that wrote it last",
+            "nullable": true,
+            "type": "number"
+          },
+          "text": {
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "user": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunUserDto"
+              }
+            ],
+            "description": "The person who wrote it last",
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "path",
+          "text",
+          "run_id",
+          "user",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "RefSourceDto": {
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "fetched_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "number"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentSourceKind"
+              }
+            ]
+          },
+          "run_id": {
+            "description": "The session that kept the source",
+            "type": "number"
+          },
+          "screenshot": {
+            "description": "Object key of the screenshot",
+            "nullable": true,
+            "type": "string"
+          },
+          "title": {
+            "nullable": true,
+            "type": "string"
+          },
+          "url": {
+            "description": "The web address the page ended at",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "run_id",
+          "kind",
+          "address",
+          "url",
+          "title",
+          "screenshot",
+          "fetched_at"
+        ],
+        "type": "object"
+      },
+      "RefValueDto": {
+        "properties": {
+          "entry": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunEntryDto"
+              }
+            ],
+            "description": "The entry holding the value"
+          },
+          "value": {
+            "$ref": "#/components/schemas/ComparedStatementDto"
+          }
+        },
+        "required": [
+          "entry",
+          "value"
+        ],
+        "type": "object"
+      },
       "ReferencedRefsDto": {
         "properties": {
           "article_ids": {
@@ -53137,6 +53929,72 @@
         ],
         "type": "object"
       },
+      "RunAnswerPartDto": {
+        "properties": {
+          "dismissed": {
+            "description": "The question was closed without an answer",
+            "type": "boolean"
+          },
+          "kind": {
+            "enum": [
+              "answer"
+            ],
+            "type": "string"
+          },
+          "message": {
+            "description": "What the person told the bot",
+            "nullable": true,
+            "type": "string"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/RunAnsweredQuestionDto"
+            },
+            "type": "array"
+          },
+          "user": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunUserDto"
+              }
+            ],
+            "description": "Who answered",
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "kind",
+          "questions",
+          "user",
+          "dismissed",
+          "message"
+        ],
+        "type": "object"
+      },
+      "RunAnsweredQuestionDto": {
+        "properties": {
+          "answer": {
+            "description": "The labels chosen or written",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "header": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "header",
+          "question",
+          "answer"
+        ],
+        "type": "object"
+      },
       "RunAskingDto": {
         "properties": {
           "action": {
@@ -53309,6 +54167,49 @@
         ],
         "type": "object"
       },
+      "RunComparePartDto": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "compare"
+            ],
+            "type": "string"
+          },
+          "left": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunShownImageDto"
+              }
+            ],
+            "description": "The image there is"
+          },
+          "proposal": {
+            "description": "What the bot suggests being told to do, sent to it as a message when chosen",
+            "nullable": true,
+            "type": "string"
+          },
+          "right": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunShownImageDto"
+              }
+            ],
+            "description": "The image found"
+          },
+          "verdict": {
+            "description": "How the two images relate",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "left",
+          "right",
+          "verdict",
+          "proposal"
+        ],
+        "type": "object"
+      },
       "RunCreatedDto": {
         "properties": {
           "id": {
@@ -53390,6 +54291,75 @@
           "url",
           "title",
           "screenshot"
+        ],
+        "type": "object"
+      },
+      "RunDecidedRuleDto": {
+        "properties": {
+          "action": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentAction"
+              }
+            ]
+          },
+          "effect": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentEffect"
+              }
+            ]
+          },
+          "entry_id": {
+            "nullable": true,
+            "type": "number"
+          },
+          "host": {
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "type": "number"
+          },
+          "note": {
+            "nullable": true,
+            "type": "string"
+          },
+          "pair_id": {
+            "nullable": true,
+            "type": "number"
+          },
+          "run_id": {
+            "description": "The session it was set in",
+            "nullable": true,
+            "type": "number"
+          },
+          "updated_at": {
+            "description": "When it was set, ISO 8601",
+            "type": "string"
+          },
+          "user": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunUserDto"
+              }
+            ],
+            "description": "Who set it",
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "action",
+          "effect",
+          "entry_id",
+          "pair_id",
+          "host",
+          "note",
+          "run_id",
+          "user",
+          "updated_at"
         ],
         "type": "object"
       },
@@ -53775,6 +54745,32 @@
         ],
         "type": "object"
       },
+      "RunGalleryPartDto": {
+        "properties": {
+          "images": {
+            "items": {
+              "$ref": "#/components/schemas/RunShownImageDto"
+            },
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "gallery"
+            ],
+            "type": "string"
+          },
+          "title": {
+            "description": "What the group is, empty when not given",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "title",
+          "images"
+        ],
+        "type": "object"
+      },
       "RunGroupCountsDto": {
         "properties": {
           "earlier": {
@@ -53799,6 +54795,87 @@
           "running",
           "today",
           "earlier"
+        ],
+        "type": "object"
+      },
+      "RunHeldOperationDto": {
+        "properties": {
+          "by": {
+            "description": "For a draft operation dropped with a new entry: the draft operation creating it",
+            "type": "number"
+          },
+          "draft": {
+            "description": "The draft operation it concerns: merged into, dropped, taken out or kept, numbered as in the draft before the call; for a value given back with a new entry, the draft operation creating it",
+            "type": "number"
+          },
+          "drafted": {
+            "additionalProperties": true,
+            "description": "The draft operation itself, for one held before the call",
+            "type": "object"
+          },
+          "fields": {
+            "description": "The fields it left out",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "operation": {
+            "description": "Position of the operation among the operations of the call; null for an operation the draft held before the call",
+            "nullable": true,
+            "type": "number"
+          },
+          "other": {
+            "description": "The operation of the call it merged into, or the one creating the new entry it was given back with",
+            "type": "number"
+          },
+          "outcome": {
+            "description": "What became of it: held out of the draft; merged into a draft operation or another operation of the call; merged onto a value the entry holds; already the case; fields left out; a draft operation dropped, alone or with the new entry it points at; a draft operation taken out as it can no longer be saved; a draft operation the call asked to drop and the draft kept as others need it",
+            "enum": [
+              "held",
+              "merged",
+              "merged_value",
+              "unchanged",
+              "ignored",
+              "dropped",
+              "withdrawn",
+              "kept"
+            ],
+            "type": "string"
+          },
+          "reason": {
+            "description": "For held, withdrawn and kept: shape, source or media for a malformed operation, a citation to a source the session did not read, or an image the session did not take; create_refused for an operation pointing at a new entry that was given back; otherwise the reason the wiki refused the write",
+            "type": "string"
+          },
+          "statement": {
+            "description": "The value of the entry it merged onto",
+            "type": "number"
+          }
+        },
+        "required": [
+          "operation",
+          "outcome"
+        ],
+        "type": "object"
+      },
+      "RunHeldPartDto": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RunHeldOperationDto"
+            },
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "held"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "items"
         ],
         "type": "object"
       },
@@ -54266,6 +55343,46 @@
         ],
         "type": "object"
       },
+      "RunMemoryPartDto": {
+        "properties": {
+          "after": {
+            "description": "The item after the write",
+            "nullable": true,
+            "type": "string"
+          },
+          "before": {
+            "description": "The item before the write",
+            "nullable": true,
+            "type": "string"
+          },
+          "done": {
+            "enum": [
+              "created",
+              "updated",
+              "removed",
+              "unchanged"
+            ],
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "memory"
+            ],
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "path",
+          "done",
+          "before",
+          "after"
+        ],
+        "type": "object"
+      },
       "RunMessageDto": {
         "properties": {
           "id": {
@@ -54440,6 +55557,14 @@
           "operation": {
             "description": "Position of the operation among the operations of the edit",
             "type": "number"
+          },
+          "outside": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunPermissionOutsideDto"
+              }
+            ],
+            "description": "Set when the operation lies outside the scope of the task: the entry type and the property it writes, the property null for creating, merging or an image whose value is unknown"
           }
         },
         "required": [
@@ -54464,7 +55589,7 @@
             "type": "string"
           },
           "operations": {
-            "description": "The operation each ask is about, in the same order as asks",
+            "description": "Every operation of the edit, which the operation of each ask indexes",
             "items": {
               "additionalProperties": true,
               "type": "object"
@@ -54476,6 +55601,85 @@
           "asks",
           "operations",
           "note"
+        ],
+        "type": "object"
+      },
+      "RunPermissionOutsideDto": {
+        "properties": {
+          "property": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EntryProperty"
+              }
+            ],
+            "nullable": true
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EntryType"
+              }
+            ],
+            "nullable": true
+          }
+        },
+        "required": [
+          "type",
+          "property"
+        ],
+        "type": "object"
+      },
+      "RunPermissionPartDto": {
+        "properties": {
+          "always": {
+            "description": "The rule the reply also saved",
+            "enum": [
+              "pair",
+              "entry",
+              "action"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "auto": {
+            "description": "Answered by a saved rule",
+            "type": "boolean"
+          },
+          "decision": {
+            "enum": [
+              "allow",
+              "deny"
+            ],
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "permission"
+            ],
+            "type": "string"
+          },
+          "message": {
+            "nullable": true,
+            "type": "string"
+          },
+          "user": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunUserDto"
+              }
+            ],
+            "description": "Who answered",
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "kind",
+          "decision",
+          "always",
+          "message",
+          "auto",
+          "user"
         ],
         "type": "object"
       },
@@ -54713,6 +55917,78 @@
         ],
         "type": "object"
       },
+      "RunRefusalPartDto": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RunRefusedOperationDto"
+            },
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "refusal"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "items"
+        ],
+        "type": "object"
+      },
+      "RunRefusedOperationDto": {
+        "properties": {
+          "action": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentAction"
+              }
+            ]
+          },
+          "entries": {
+            "description": "Ids of the entries, or the refs of entries the same edit creates",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "host": {
+            "nullable": true,
+            "type": "string"
+          },
+          "operation": {
+            "description": "Position of the operation among the operations of the call",
+            "type": "number"
+          },
+          "rule": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunDecidedRuleDto"
+              }
+            ],
+            "description": "The rule that refused it; null when the default for the action refused it",
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "operation",
+          "action",
+          "entries",
+          "host",
+          "rule"
+        ],
+        "type": "object"
+      },
       "RunReportDto": {
         "properties": {
           "entry_id": {
@@ -54856,6 +56132,63 @@
         "required": [
           "key",
           "label"
+        ],
+        "type": "object"
+      },
+      "RunShownImageDto": {
+        "properties": {
+          "height": {
+            "description": "Height of the image itself, in pixels",
+            "type": "number"
+          },
+          "key": {
+            "description": "Object key of the image",
+            "type": "string"
+          },
+          "larger": {
+            "description": "The bot found a larger version of it",
+            "type": "boolean"
+          },
+          "media": {
+            "description": "The media the image is",
+            "type": "number"
+          },
+          "note": {
+            "description": "What the bot says about the image, empty when nothing",
+            "type": "string"
+          },
+          "sexual": {
+            "description": "Sexual content rating of the media, when rated",
+            "type": "number"
+          },
+          "statement": {
+            "description": "The value holding the image",
+            "type": "number"
+          },
+          "thumb_hash": {
+            "description": "ThumbHash of the media, in base64",
+            "type": "string"
+          },
+          "thumbnail": {
+            "description": "The bot takes it for a thumbnail",
+            "type": "boolean"
+          },
+          "url": {
+            "description": "The address the image came from",
+            "type": "string"
+          },
+          "violence": {
+            "description": "Violence rating of the media, when rated",
+            "type": "number"
+          },
+          "width": {
+            "description": "Width of the image itself, in pixels",
+            "type": "number"
+          }
+        },
+        "required": [
+          "key",
+          "note"
         ],
         "type": "object"
       },
@@ -55103,6 +56436,59 @@
           "kind",
           "source",
           "url"
+        ],
+        "type": "object"
+      },
+      "RunTablePartDto": {
+        "properties": {
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "table"
+            ],
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/RunTableRowDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "columns",
+          "rows"
+        ],
+        "type": "object"
+      },
+      "RunTableRowDto": {
+        "properties": {
+          "cells": {
+            "description": "One cell per column",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "image": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunShownImageDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "image",
+          "cells"
         ],
         "type": "object"
       },
@@ -57858,6 +59244,112 @@
         ],
         "type": "object"
       },
+      "TaskCaseCountsDto": {
+        "properties": {
+          "changed": {
+            "type": "number"
+          },
+          "kept": {
+            "type": "number"
+          },
+          "open": {
+            "type": "number"
+          },
+          "unsure": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "open",
+          "changed",
+          "kept",
+          "unsure"
+        ],
+        "type": "object"
+      },
+      "TaskCaseDto": {
+        "properties": {
+          "entry": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LookupEntryDto"
+              }
+            ],
+            "description": "The entry the case is judged on"
+          },
+          "id": {
+            "type": "number"
+          },
+          "note": {
+            "description": "Why the bot gave the verdict",
+            "nullable": true,
+            "type": "string"
+          },
+          "run_id": {
+            "description": "The session that gave the verdict",
+            "nullable": true,
+            "type": "number"
+          },
+          "text": {
+            "description": "The case as the list gave it to the bot",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "verdict": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiCaseVerdict"
+              }
+            ],
+            "description": "Null while no session has judged the case",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "entry",
+          "text",
+          "verdict",
+          "note",
+          "run_id",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "TaskCasePageDto": {
+        "properties": {
+          "counts": {
+            "$ref": "#/components/schemas/TaskCaseCountsDto"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TaskCaseDto"
+            },
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PageMetaDto"
+          }
+        },
+        "required": [
+          "counts",
+          "items",
+          "meta"
+        ],
+        "type": "object"
+      },
+      "TaskCaseState": {
+        "enum": [
+          "OPEN",
+          "CHANGED",
+          "KEPT",
+          "UNSURE"
+        ],
+        "type": "string"
+      },
       "TaskChangeDto": {
         "properties": {
           "action": {
@@ -58302,6 +59794,31 @@
         ],
         "type": "object"
       },
+      "TaskProblemDto": {
+        "properties": {
+          "problem": {
+            "description": "website: the official site of the work was reported not found; unreachable: a page could not be opened; refused: an edit could not be saved or its citation failed the check; unsure: some fact was reported unsure; limit: a turn ran out of time or calls; failed: the model or the program failed",
+            "enum": [
+              "website",
+              "unreachable",
+              "refused",
+              "unsure",
+              "limit",
+              "failed"
+            ],
+            "type": "string"
+          },
+          "runs": {
+            "description": "Sessions of the task in the window that met it",
+            "type": "number"
+          }
+        },
+        "required": [
+          "problem",
+          "runs"
+        ],
+        "type": "object"
+      },
       "TaskPropertiesDto": {
         "properties": {
           "properties": {
@@ -58523,6 +60040,10 @@
             "description": "Items of the task that are requested or due now; entries not yet taken up by the task are not counted",
             "type": "number"
           },
+          "running": {
+            "description": "Sessions of the task running a turn now",
+            "type": "number"
+          },
           "runs_today": {
             "description": "Runs started today, Beijing time",
             "type": "number"
@@ -58535,6 +60056,7 @@
         "required": [
           "runs_today",
           "spent_today",
+          "running",
           "pending"
         ],
         "type": "object"
@@ -66239,7 +67761,8 @@
           "IMAGE",
           "PATROL",
           "MEMORY",
-          "CHAT"
+          "CHAT",
+          "LIST"
         ],
         "type": "string"
       },
@@ -66288,6 +67811,15 @@
         ],
         "type": "string"
       },
+      "WikiCaseVerdict": {
+        "description": "Null while no session has judged the case",
+        "enum": [
+          "CHANGED",
+          "KEPT",
+          "UNSURE"
+        ],
+        "type": "string"
+      },
       "WikiLeadState": {
         "enum": [
           "OPEN",
@@ -66317,6 +67849,18 @@
           "MERGE",
           "DELETE",
           "RESTORE"
+        ],
+        "type": "string"
+      },
+      "WikiRefKind": {
+        "enum": [
+          "entry",
+          "value",
+          "media",
+          "source",
+          "rule",
+          "memory",
+          "session"
         ],
         "type": "string"
       },
@@ -85409,6 +86953,120 @@
         ]
       }
     },
+    "/api/v3/admin/wiki/pages/bots/automations": {
+      "get": {
+        "operationId": "AdminBotPageController_getAutomations",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutomationsPageDto"
+                }
+              }
+            },
+            "description": "Everything the automations page shows at first, in one read"
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/pages/bots/automations/{id}": {
+      "get": {
+        "operationId": "AdminBotPageController_getAutomation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutomationPageDto"
+                }
+              }
+            },
+            "description": "Everything the page of one automation shows at first, in one read"
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/pages/bots/memory": {
+      "get": {
+        "operationId": "AdminBotPageController_getMemory",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryPageDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/pages/bots/permissions": {
+      "get": {
+        "operationId": "AdminBotPageController_getPermissions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermissionsPageDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/pages/bots/settings": {
+      "get": {
+        "operationId": "AdminBotPageController_getSettings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotSettingsPageDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
     "/api/v3/admin/wiki/patrol": {
       "get": {
         "operationId": "AdminPatrolController_getList",
@@ -85862,6 +87520,43 @@
         ]
       }
     },
+    "/api/v3/admin/wiki/refs": {
+      "get": {
+        "operationId": "AdminRefController_getList",
+        "parameters": [
+          {
+            "description": "Comma-separated references: entry/<id>, value/<id>, media/<id>, source/<id>, rule/<id>, session/<id> or memory/<path>",
+            "in": "query",
+            "name": "keys",
+            "required": true,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 200,
+              "maxLength": 220,
+              "minItems": 1,
+              "type": "array"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefListDto"
+                }
+              }
+            },
+            "description": "The site objects the wiki bot names in a session, each drawn from one answer: entries, values, media, sources, rules, memory items and sessions"
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
     "/api/v3/admin/wiki/revisions/{id}/switch": {
       "post": {
         "operationId": "AdminRevisionController_switchTo",
@@ -86221,6 +87916,39 @@
               }
             },
             "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/runs/{id}/allowances": {
+      "post": {
+        "operationId": "AdminRunController_allow",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRunAllowanceDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Lets the bot take once, in this session, an action a rule refuses on these entries; the rule itself stays"
           }
         },
         "tags": [
@@ -87778,6 +89506,167 @@
         "responses": {
           "204": {
             "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/tasks/{id}/cases": {
+      "get": {
+        "operationId": "AdminTaskController_getCases",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "description": "OPEN lists the cases without a verdict; a verdict lists the cases given it",
+            "in": "query",
+            "name": "state",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/TaskCaseState"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskCasePageDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/tasks/{id}/problems": {
+      "get": {
+        "operationId": "AdminTaskController_getProblems",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TaskProblemDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Sessions of the task over the last seven days, counted by the problem they met"
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/tasks/{id}/problems/{problem}": {
+      "get": {
+        "operationId": "AdminTaskController_getProblemRuns",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "path",
+            "name": "problem",
+            "required": true,
+            "schema": {
+              "enum": [
+                "website",
+                "unreachable",
+                "refused",
+                "unsure",
+                "limit",
+                "failed"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotRunRefListDto"
+                }
+              }
+            },
+            "description": "Sessions of the task over the last seven days that met the problem, newest first"
           }
         },
         "tags": [
@@ -115210,25 +117099,6 @@
             }
           },
           {
-            "description": "Edits on this entry or on its releases, appearances, volumes and the books of those volumes",
-            "in": "query",
-            "name": "within",
-            "required": false,
-            "schema": {
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "description": "Only edits that change values, leaving out those that only touch sources",
-            "in": "query",
-            "name": "content",
-            "required": false,
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
             "in": "query",
             "name": "editor_id",
             "required": false,
@@ -116510,25 +118380,6 @@
             }
           },
           {
-            "description": "Edits on this entry or on its releases, appearances, volumes and the books of those volumes",
-            "in": "query",
-            "name": "within",
-            "required": false,
-            "schema": {
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "description": "Only edits that change values, leaving out those that only touch sources",
-            "in": "query",
-            "name": "content",
-            "required": false,
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
             "in": "query",
             "name": "editor_id",
             "required": false,
@@ -117067,6 +118918,72 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/RevisionComparisonDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "WikiEntry"
+        ]
+      }
+    },
+    "/api/v3/wiki/entries/{id}/history": {
+      "get": {
+        "operationId": "WikiEntryController_getHistory",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "$ref": "#/components/schemas/HistoryRowDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageMetaDto"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "meta"
+                  ],
+                  "type": "object"
                 }
               }
             },

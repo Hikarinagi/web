@@ -1,6 +1,16 @@
 <script setup lang="ts">
-  import { Button, Heading, Inline, Skeleton, Stack, Text } from '@hina-ui/vue'
-  import { Link2 } from '@lucide/vue'
+  import {
+    Button,
+    DropdownMenu,
+    DropdownMenuItem,
+    Heading,
+    IconButton,
+    Inline,
+    Skeleton,
+    Stack,
+    Text,
+  } from '@hina-ui/vue'
+  import { Ellipsis, Link2 } from '@lucide/vue'
   import { EDITOR_SIDE } from '~/features/wiki/composables/useEditorSide'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
 
@@ -10,6 +20,7 @@
   const { t } = useLocaleText()
   const editor = inject(ENTRY_EDITOR)!
   const side = inject(EDITOR_SIDE)!
+  const nav = usePageNav()
   const own = computed(() => editor.definitions.value.get('APPEARANCE'))
   const shared = computed(() => editor.definitions.value.get('CHARACTER'))
   const character = computed(
@@ -63,6 +74,24 @@
           <template #icon><Link2 /></template>
           {{ t('wiki.side.changeCharacter') }}
         </Button>
+        <DropdownMenu v-if="character.id > 0" align="end">
+          <IconButton
+            :label="t('wiki.side.characterMore')"
+            variant="ghost"
+            tone="neutral"
+            size="sm"
+          >
+            <Ellipsis />
+          </IconButton>
+          <template #content>
+            <DropdownMenuItem @select="nav.push(`/entries/${character.id}/history`)">
+              {{ t('wiki.frame.allHistory') }}
+            </DropdownMenuItem>
+            <DropdownMenuItem @select="nav.push(`/entries/${character.id}/merge`)">
+              {{ t('wiki.frame.merge') }}
+            </DropdownMenuItem>
+          </template>
+        </DropdownMenu>
       </Inline>
       <WikiEditorForm
         v-if="ready"

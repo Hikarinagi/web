@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { Center, Spinner, Stack } from '@hina-ui/vue'
   import { Activity } from '@lucide/vue'
+  import type { ComponentPublicInstance } from 'vue'
   import type { BackendFeedItem, FeedResponse } from '~/features/feed/feed'
   import { useSpaceFeed } from '~/features/space/useSpaceFeed'
 
@@ -14,7 +15,7 @@
 
   const { items, nextCursor, loading, loadMore } = useSpaceFeed(props.userId, props.feed)
 
-  const sentinel = ref<HTMLElement | null>(null)
+  const sentinel = ref<ComponentPublicInstance | null>(null)
   useIntersectionObserver(
     sentinel,
     ([entry]) => {
@@ -31,7 +32,7 @@
     <Stack gap="none">
       <SpaceFeedItem v-for="item in items" :key="feedKey(item)" :item="item" />
     </Stack>
-    <div ref="sentinel" class="h-px" />
+    <Stack ref="sentinel" gap="none" aria-hidden="true" class="h-px" />
     <Center v-if="loading" class="py-6">
       <Spinner size="lg" />
     </Center>

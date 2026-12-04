@@ -33,7 +33,10 @@ export function effectsOf(preview: EditPreview) {
           pair.before?.id === id ? pair.before : pair.after?.id === id ? pair.after : null
         if (state) return stateValue(state, preview.refs)
       }
-    return null
+    const held = preview.merge_conflicts
+      .flatMap(conflict => conflict.values)
+      .find(state => state.id === id)
+    return held ? stateValue(held, preview.refs) : null
   }
   return {
     merged: preview.merged.map(item => ({

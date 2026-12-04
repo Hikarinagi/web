@@ -47,7 +47,7 @@
       value: item.id,
       label: item.label,
       description: item.matched
-        ? `以「${item.matched}」署名`
+        ? t('wiki.pick.credited', { name: item.matched })
         : describeFound(item, typeName(item.type)),
     })),
     ...(text.value.trim() && side ? [{ value: FIND, label: '按其他名字查找' }] : []),
@@ -115,7 +115,7 @@
       :loading="loading"
       :get-completion="fill"
       :aria-label="props.label"
-      :placeholder="placeholder ?? '署名'"
+      :placeholder="placeholder ?? t('wiki.credit.name')"
       lang="ja"
       @update:model-value="input"
       @select="pick"

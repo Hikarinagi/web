@@ -17,6 +17,15 @@ export async function editorTarget(event: H3Event, entry: EditableEntry): Promis
     const work = targetOf(entry, 'WORK')
     return work ? `/entries/${work}/edit/cast?side=${entry.id}` : null
   }
+  if (entry.type === 'FORM') {
+    const appearance = targetOf(entry, 'APPEARANCE')
+    if (!appearance) return null
+    const owner = await fetchBackendData(event, '/api/v3/wiki/entries/{id}', {
+      path: { id: appearance },
+    })
+    const work = targetOf(owner, 'WORK')
+    return work ? `/entries/${work}/edit/cast?side=${appearance}~${entry.id}` : null
+  }
   if (entry.type === 'VOLUME') {
     const series = targetOf(entry, 'SERIES')
     return series ? `/entries/${series}/edit/volumes/${entry.id}` : null

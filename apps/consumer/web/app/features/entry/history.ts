@@ -5,8 +5,7 @@ type Row = BackendEntryHistory['items'][number]
 
 interface Batch {
   key: string
-  id: number | null
-  summary: string | null
+  id: number
   label: string | null
   rows: Row[]
 }
@@ -27,16 +26,14 @@ export function historyDays(rows: Row[]) {
       days.push(day)
     }
     const batch = day.batches.at(-1)
-    if (batch && row.batch_id !== null && batch.id === row.batch_id) {
+    if (batch && batch.id === row.batch.id) {
       batch.rows.push(row)
-      if (row.summary !== batch.summary) batch.label = batch.summary
       continue
     }
     day.batches.push({
       key: `${key}-${day.batches.length}`,
-      id: row.batch_id,
-      summary: row.batch_summary,
-      label: row.batch_summary !== row.summary ? row.batch_summary : null,
+      id: row.batch.id,
+      label: row.batch.task?.name ?? null,
       rows: [row],
     })
   }
