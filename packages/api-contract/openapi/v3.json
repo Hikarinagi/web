@@ -53703,6 +53703,38 @@
         ],
         "type": "object"
       },
+      "RunFailedPartDto": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "failed"
+            ],
+            "type": "string"
+          },
+          "reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunImageFailure"
+              }
+            ],
+            "description": "forbidden: the site refused it; not_found: no such image; not_image: what came back is not an image; refused: the bot was not allowed to fetch it; failed: anything else"
+          },
+          "status": {
+            "description": "The HTTP status the site answered with",
+            "type": "number"
+          },
+          "url": {
+            "description": "The image asked for",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "url",
+          "reason"
+        ],
+        "type": "object"
+      },
       "RunFaultDto": {
         "properties": {
           "count": {
@@ -53767,6 +53799,72 @@
           "running",
           "today",
           "earlier"
+        ],
+        "type": "object"
+      },
+      "RunImageFailure": {
+        "description": "forbidden: the site refused it; not_found: no such image; not_image: what came back is not an image; refused: the bot was not allowed to fetch it; failed: anything else",
+        "enum": [
+          "forbidden",
+          "not_found",
+          "not_image",
+          "refused",
+          "failed"
+        ],
+        "type": "string"
+      },
+      "RunImagePartDto": {
+        "properties": {
+          "derived": {
+            "description": "A view made for the bot from an image already in the result, such as one slice of a long image",
+            "type": "boolean"
+          },
+          "existing": {
+            "description": "The media was already stored with the same file",
+            "type": "boolean"
+          },
+          "height": {
+            "description": "Height of the image itself, in pixels",
+            "type": "number"
+          },
+          "key": {
+            "description": "Object key of the image the bot was shown",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "image"
+            ],
+            "type": "string"
+          },
+          "label": {
+            "description": "What the image is, as the bot was told",
+            "type": "string"
+          },
+          "media": {
+            "description": "The media the image was stored as",
+            "type": "number"
+          },
+          "similar": {
+            "description": "Media already on the entry or its kin that may be the same picture",
+            "items": {
+              "$ref": "#/components/schemas/RunSimilarMediaDto"
+            },
+            "type": "array"
+          },
+          "url": {
+            "description": "The address or workspace path the image came from",
+            "type": "string"
+          },
+          "width": {
+            "description": "Width of the image itself, in pixels",
+            "type": "number"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "kind"
         ],
         "type": "object"
       },
@@ -54142,6 +54240,32 @@
         ],
         "type": "object"
       },
+      "RunListPartDto": {
+        "properties": {
+          "head": {
+            "description": "The line above the items, empty when there is none",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RunResultItemDto"
+            },
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "list"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "head",
+          "items"
+        ],
+        "type": "object"
+      },
       "RunMessageDto": {
         "properties": {
           "id": {
@@ -54242,6 +54366,46 @@
           "written",
           "refused",
           "sites"
+        ],
+        "type": "object"
+      },
+      "RunPagePartDto": {
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "page"
+            ],
+            "type": "string"
+          },
+          "shots": {
+            "items": {
+              "$ref": "#/components/schemas/RunResultShotDto"
+            },
+            "type": "array"
+          },
+          "source": {
+            "description": "The source the page was kept as",
+            "type": "number"
+          },
+          "title": {
+            "nullable": true,
+            "type": "string"
+          },
+          "url": {
+            "description": "The address the page ended at",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "source",
+          "address",
+          "title",
+          "url",
+          "shots"
         ],
         "type": "object"
       },
@@ -54661,6 +54825,67 @@
         ],
         "type": "object"
       },
+      "RunResultItemDto": {
+        "properties": {
+          "note": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "type": "object"
+      },
+      "RunResultShotDto": {
+        "properties": {
+          "key": {
+            "description": "Object key of the image the bot was shown",
+            "type": "string"
+          },
+          "label": {
+            "description": "What the image is, as the bot was told",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label"
+        ],
+        "type": "object"
+      },
+      "RunSimilarMediaDto": {
+        "properties": {
+          "distance": {
+            "description": "Bits by which the perceptual hashes differ",
+            "type": "number"
+          },
+          "height": {
+            "type": "number"
+          },
+          "key": {
+            "description": "Object key of the media",
+            "type": "string"
+          },
+          "media": {
+            "type": "number"
+          },
+          "width": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "media",
+          "key",
+          "distance"
+        ],
+        "type": "object"
+      },
       "RunSiteDto": {
         "properties": {
           "empty": {
@@ -54857,6 +55082,30 @@
         ],
         "type": "object"
       },
+      "RunSourcePartDto": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "source"
+            ],
+            "type": "string"
+          },
+          "source": {
+            "description": "The source the result cites",
+            "type": "number"
+          },
+          "url": {
+            "description": "The address of the source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "source",
+          "url"
+        ],
+        "type": "object"
+      },
       "RunTaskDto": {
         "properties": {
           "id": {
@@ -54869,6 +55118,24 @@
         "required": [
           "id",
           "name"
+        ],
+        "type": "object"
+      },
+      "RunTextPartDto": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "text"
+            ],
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "text"
         ],
         "type": "object"
       },

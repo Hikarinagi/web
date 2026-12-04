@@ -30208,6 +30208,16 @@ export interface components {
             /** @description Position to read on from, or null at the end */
             next: number | null;
         };
+        RunFailedPartDto: {
+            /** @enum {string} */
+            kind: "failed";
+            /** @description forbidden: the site refused it; not_found: no such image; not_image: what came back is not an image; refused: the bot was not allowed to fetch it; failed: anything else */
+            reason: components["schemas"]["RunImageFailure"];
+            /** @description The HTTP status the site answered with */
+            status?: number;
+            /** @description The image asked for */
+            url: string;
+        };
         RunFaultDto: {
             count: number;
             error_kind: components["schemas"]["AiErrorKind"] | null;
@@ -30227,6 +30237,33 @@ export interface components {
             today: number;
             /** @description Sessions waiting on a person */
             waiting: number;
+        };
+        /**
+         * @description forbidden: the site refused it; not_found: no such image; not_image: what came back is not an image; refused: the bot was not allowed to fetch it; failed: anything else
+         * @enum {string}
+         */
+        RunImageFailure: "forbidden" | "not_found" | "not_image" | "refused" | "failed";
+        RunImagePartDto: {
+            /** @description A view made for the bot from an image already in the result, such as one slice of a long image */
+            derived?: boolean;
+            /** @description The media was already stored with the same file */
+            existing?: boolean;
+            /** @description Height of the image itself, in pixels */
+            height?: number;
+            /** @description Object key of the image the bot was shown */
+            key: string;
+            /** @enum {string} */
+            kind: "image";
+            /** @description What the image is, as the bot was told */
+            label: string;
+            /** @description The media the image was stored as */
+            media?: number;
+            /** @description Media already on the entry or its kin that may be the same picture */
+            similar?: components["schemas"]["RunSimilarMediaDto"][];
+            /** @description The address or workspace path the image came from */
+            url?: string;
+            /** @description Width of the image itself, in pixels */
+            width?: number;
         };
         RunInboxItemDto: {
             /** Format: date-time */
@@ -30317,6 +30354,13 @@ export interface components {
             /** @description The automation the session belongs to; null for a session a person started */
             task: components["schemas"]["RunTaskDto"] | null;
         };
+        RunListPartDto: {
+            /** @description The line above the items, empty when there is none */
+            head: string;
+            items: components["schemas"]["RunResultItemDto"][];
+            /** @enum {string} */
+            kind: "list";
+        };
         RunMessageDto: {
             /** @description The message waiting in the inbox of the session */
             id: number;
@@ -30351,6 +30395,17 @@ export interface components {
             sites: components["schemas"]["RunSiteDto"][];
             /** @description Properties those runs reported written */
             written: number;
+        };
+        RunPagePartDto: {
+            address: string;
+            /** @enum {string} */
+            kind: "page";
+            shots: components["schemas"]["RunResultShotDto"][];
+            /** @description The source the page was kept as */
+            source: number;
+            title: string | null;
+            /** @description The address the page ended at */
+            url: string;
         };
         RunPermissionAskDto: {
             action: components["schemas"]["WikiAgentAction"];
@@ -30457,6 +30512,26 @@ export interface components {
             /** @description Who answered */
             user: components["schemas"]["RunUserDto"] | null;
         };
+        RunResultItemDto: {
+            note?: string;
+            title: string;
+            url?: string;
+        };
+        RunResultShotDto: {
+            /** @description Object key of the image the bot was shown */
+            key: string;
+            /** @description What the image is, as the bot was told */
+            label: string;
+        };
+        RunSimilarMediaDto: {
+            /** @description Bits by which the perceptual hashes differ */
+            distance: number;
+            height?: number;
+            /** @description Object key of the media */
+            key: string;
+            media: number;
+            width?: number;
+        };
         RunSiteDto: {
             /** @description Pages opened whose text was missing or nearly empty */
             empty: number;
@@ -30508,9 +30583,22 @@ export interface components {
             text: string;
             url: string;
         };
+        RunSourcePartDto: {
+            /** @enum {string} */
+            kind: "source";
+            /** @description The source the result cites */
+            source: number;
+            /** @description The address of the source */
+            url: string;
+        };
         RunTaskDto: {
             id: number;
             name: string;
+        };
+        RunTextPartDto: {
+            /** @enum {string} */
+            kind: "text";
+            text: string;
         };
         RunUserDto: {
             id: number;
