@@ -25042,6 +25042,11 @@ export interface components {
             /** Format: date-time */
             due_at: string | null;
             entry: components["schemas"]["LookupEntryCardDto"];
+            /**
+             * @description What brings a work in for its release: a game coming out or just out, a series with a volume just out or only volumes still to come; null for any other reason
+             * @enum {string|null}
+             */
+            event: "upcoming" | "released" | "volume" | "volume_upcoming" | null;
             last: components["schemas"]["LookupQueueLastDto"] | null;
             /** @description Basic facts the work lacks: of a game its cover, introduction, platforms or release date; of a series the cover or the release date of some volume */
             missing: ("cover" | "intro" | "platform" | "release_date" | "volume_cover" | "volume_release_date")[];
@@ -29529,6 +29534,11 @@ export interface components {
             /** Format: date-time */
             due_at: string | null;
             entry: components["schemas"]["LookupEntryCardDto"];
+            /**
+             * @description What brings a work in for its release: a game coming out or just out, a series with a volume just out or only volumes still to come; null for any other reason
+             * @enum {string|null}
+             */
+            event: "upcoming" | "released" | "volume" | "volume_upcoming" | null;
             last: components["schemas"]["LookupQueueLastDto"] | null;
             /** @description Basic facts the work lacks: of a game its cover, introduction, platforms or release date; of a series the cover or the release date of some volume */
             missing: ("cover" | "intro" | "platform" | "release_date" | "volume_cover" | "volume_release_date")[];
@@ -31834,24 +31844,28 @@ export interface components {
         TaskFilterDto: {
             batch?: number;
             fresh_days?: number;
-            fresh_recheck_days?: number;
             gap_recheck_days?: number;
             hot_count?: number;
             lead_days?: number;
             new_days?: number;
             reasons?: ("fresh" | "new" | "edited" | "hot" | "gap")[];
             recheck_days?: number;
+            /** @description Days after a game in the release window, or the next volume of a series, comes out when the bot checks it again */
+            release_after_days?: number;
+            /** @description Days before a game in the release window comes out when the bot checks it again */
+            release_before_days?: number;
         };
         TaskFilterViewDto: {
             batch?: number;
             fresh_days?: number;
-            fresh_recheck_days?: number;
             gap_recheck_days?: number;
             hot_count?: number;
             lead_days?: number;
             new_days?: number;
             reasons?: ("fresh" | "new" | "edited" | "hot" | "gap")[];
             recheck_days?: number;
+            release_after_days?: number;
+            release_before_days?: number;
         };
         TaskItemDto: {
             bot: components["schemas"]["TaskBotDto"];

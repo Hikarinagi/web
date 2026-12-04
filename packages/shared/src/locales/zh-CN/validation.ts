@@ -103,7 +103,10 @@ export const validation = {
     machine_original: '机器翻译的中文简介需要同时记有原文简介',
     image_smaller: '替换后的图片不能比原图小',
     version_alias: '别名不记发行版本的标题',
-    merge_mismatch: '这两个条目无法合并',
+    merge_mismatch:
+      '这两个条目无法合并。只能合并同一类别的两个在用条目，或同一对象分别记成的人物与组织；注明了某一项的，先把两边这一项改为指向同一条目，再合并',
+    merge_target:
+      '有值指向被并入的条目，而这一项只能指向另一类条目，合并后会指错类别；先改正或作废这个值，再合并',
     merge_conflict: '两个条目在这一项上的值不同，且都有核验通过的来源，需要选定保留其中一个',
     character_without_appearance: '新建的角色需要至少有一个出场角色',
     basis_required: '新建游戏或系列需要附上依据网址或截图',

@@ -111,8 +111,8 @@
                 <FormField :name="`lines.${index}.names`" class="min-w-0 flex-1">
                   <Input
                     v-model="line.names"
-                    placeholder="多个署名之间用、分隔"
-                    aria-label="署名"
+                    placeholder="多个名字之间用、分隔"
+                    aria-label="名字"
                   />
                 </FormField>
                 <IconButton

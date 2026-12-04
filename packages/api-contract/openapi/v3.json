@@ -33004,6 +33004,17 @@
           "entry": {
             "$ref": "#/components/schemas/LookupEntryCardDto"
           },
+          "event": {
+            "description": "What brings a work in for its release: a game coming out or just out, a series with a volume just out or only volumes still to come; null for any other reason",
+            "enum": [
+              "upcoming",
+              "released",
+              "volume",
+              "volume_upcoming"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
           "last": {
             "allOf": [
               {
@@ -33073,6 +33084,7 @@
           "entry",
           "views",
           "reason",
+          "event",
           "missing",
           "never",
           "due_at",
@@ -50459,6 +50471,17 @@
           "entry": {
             "$ref": "#/components/schemas/LookupEntryCardDto"
           },
+          "event": {
+            "description": "What brings a work in for its release: a game coming out or just out, a series with a volume just out or only volumes still to come; null for any other reason",
+            "enum": [
+              "upcoming",
+              "released",
+              "volume",
+              "volume_upcoming"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
           "last": {
             "allOf": [
               {
@@ -50546,6 +50569,7 @@
           "entry",
           "views",
           "reason",
+          "event",
           "missing",
           "never",
           "due_at",
@@ -59544,11 +59568,6 @@
             "minimum": 1,
             "type": "number"
           },
-          "fresh_recheck_days": {
-            "maximum": 60,
-            "minimum": 1,
-            "type": "number"
-          },
           "gap_recheck_days": {
             "maximum": 730,
             "minimum": 1,
@@ -59587,6 +59606,18 @@
             "maximum": 365,
             "minimum": 1,
             "type": "number"
+          },
+          "release_after_days": {
+            "description": "Days after a game in the release window, or the next volume of a series, comes out when the bot checks it again",
+            "maximum": 60,
+            "minimum": 1,
+            "type": "number"
+          },
+          "release_before_days": {
+            "description": "Days before a game in the release window comes out when the bot checks it again",
+            "maximum": 60,
+            "minimum": 0,
+            "type": "number"
           }
         },
         "type": "object"
@@ -59597,9 +59628,6 @@
             "type": "number"
           },
           "fresh_days": {
-            "type": "number"
-          },
-          "fresh_recheck_days": {
             "type": "number"
           },
           "gap_recheck_days": {
@@ -59628,6 +59656,12 @@
             "type": "array"
           },
           "recheck_days": {
+            "type": "number"
+          },
+          "release_after_days": {
+            "type": "number"
+          },
+          "release_before_days": {
             "type": "number"
           }
         },
