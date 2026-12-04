@@ -21,6 +21,9 @@
         {{ visibilityPublic ? '公开' : '私有' }}
       </Tag>
     </Inline>
-    <Text size="xs" tone="muted">{{ emojiCount }} 个贴纸 · {{ subscriberCount }} 人订阅</Text>
+    <Inline gap="sm">
+      <Text size="xs" tone="muted">{{ emojiCount }} 个贴纸</Text>
+      <Text size="xs" tone="muted">{{ subscriberCount }} 人订阅</Text>
+    </Inline>
   </Stack>
 </template>

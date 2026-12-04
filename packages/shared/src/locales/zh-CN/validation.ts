@@ -38,6 +38,9 @@ export const validation = {
     cronRequired: '这种任务要写明运行时间',
     filter: '这种任务没有这项筛选',
   },
+  wikiMemory: {
+    path: '路径应写作 entry/条目编号、site/域名或 general/名称，后面可再用 / 分项',
+  },
   conflictingOperations:
     '同一次修改中另有操作针对同一条值，与此项冲突；对同一条值的改动应合并为一项',
   separator: '、',
@@ -133,7 +136,6 @@ export const validation = {
     not_deleted: '这个条目未删除',
     not_merged: '这个条目不是合并后留下的重定向',
     revert_only: '这项操作只能由撤销生成',
-    split_statements: '要拆分的值需要都在原条目上，且至少有一个',
     not_image: '这张图片未在任何条目中使用',
     rated_twice: '同一次修改中对同一张图片定了两次分级',
     locked: '这个条目已锁定，无法修改',

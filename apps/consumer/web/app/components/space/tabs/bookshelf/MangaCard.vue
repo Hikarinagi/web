@@ -15,13 +15,13 @@
     () => MANGA_READING_UNIT_NOUN[mangaReadingUnit(props.item.current_chapter_type)],
   )
 
-  const metaLine = computed(() => {
+  const metaParts = computed(() => {
     const i = props.item
     const serial =
       i.serial_status === 'FINISHED'
         ? `已完结，全 ${i.total_chapters} ${noun.value}`
         : `连载中，共 ${i.total_chapters} ${noun.value}`
-    return i.author ? `${i.author} · ${serial}` : serial
+    return i.author ? [i.author, serial] : [serial]
   })
 
   const chapterLabel = computed(() =>
@@ -35,7 +35,7 @@
     }),
   )
 
-  const statusLine = computed(() => {
+  const statusParts = computed(() => {
     const i = props.item
     const segments: string[] = []
     if (i.is_finished) {
@@ -45,7 +45,7 @@
       if (i.is_latest) segments.push('已是最新')
     }
     segments.push(timeFromNow(i.last_read))
-    return segments.join(' · ')
+    return segments
   })
 
   const pct = computed(() => {
@@ -87,7 +87,11 @@
           >
             {{ item.title }}
           </NuxtLink>
-          <Text size="xs" tone="muted" truncate>{{ metaLine }}</Text>
+          <Inline gap="sm" :wrap="false" class="min-w-0">
+            <Text v-for="(part, index) in metaParts" :key="index" size="xs" tone="muted" truncate>
+              {{ part }}
+            </Text>
+          </Inline>
         </Stack>
         <Inline gap="xs" :wrap="false" class="shrink-0">
           <Button
@@ -110,7 +114,11 @@
         </Inline>
       </Inline>
 
-      <Text size="sm" tone="muted" truncate>{{ statusLine }}</Text>
+      <Inline gap="sm" :wrap="false" class="min-w-0">
+        <Text v-for="(part, index) in statusParts" :key="index" size="sm" tone="muted" truncate>
+          {{ part }}
+        </Text>
+      </Inline>
       <Inline gap="sm" :wrap="false">
         <Progress :value="pct" size="sm" aria-label="阅读进度" class="max-w-sm flex-1" />
         <Text as="span" size="xs" weight="medium" class="shrink-0">

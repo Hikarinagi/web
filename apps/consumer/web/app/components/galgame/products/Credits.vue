@@ -8,7 +8,8 @@
     Stack,
   } from '@hina-ui/vue'
   import type { ApiData } from '@hikarinagi/api-contract/v3'
-  import { CREDIT_ROLE_LABELS, creditGroupLabel, sharedSongKind } from '~/features/entry/labels'
+  import { codesOf } from '@hikarinagi/shared'
+  import { creditGroupLabel, sharedSongKind } from '~/features/entry/labels'
 
   defineOptions({ name: 'GalgameProductsCredits' })
   const props = defineProps<{
@@ -16,7 +17,7 @@
   }>()
 
   const groups = computed(() => {
-    const order = Object.keys(CREDIT_ROLE_LABELS)
+    const order: string[] = codesOf('creditRole')
     const map = new Map<string, typeof props.credits>()
     for (const credit of props.credits)
       map.set(credit.code, [...(map.get(credit.code) ?? []), credit])

@@ -17,7 +17,7 @@
   const mangaName = computed(() => (data.value ? getMangaTitle(data.value.manga) : ''))
 
   useHikariSeoMeta({
-    title: () => (mangaName.value ? [`${mangaName.value} · 全部评分`, '全部评分'] : '全部评分'),
+    title: () => (mangaName.value ? [`${mangaName.value}的全部评分`, '全部评分'] : '全部评分'),
   })
 </script>
 

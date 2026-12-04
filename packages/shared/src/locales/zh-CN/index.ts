@@ -1,5 +1,5 @@
 import { bizCode } from './biz-code'
-import { book } from './book'
+import { code } from './code'
 import { validation } from './validation'
 
-export const zhCN = { bizCode, book, validation }
+export const zhCN = { bizCode, code, validation }

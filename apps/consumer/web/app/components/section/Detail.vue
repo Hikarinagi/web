@@ -33,7 +33,6 @@
         <Heading :level="1" size="2xl" class="font-bold wrap-anywhere">{{ section.name }}</Heading>
         <Inline gap="sm" align="center" :wrap="false">
           <Text as="span" size="xs" tone="muted">{{ section.use_count }} 篇内容</Text>
-          <Text as="span" size="xs" tone="muted">·</Text>
           <Text as="span" size="xs" tone="muted">{{ section.follow_count }} 关注</Text>
         </Inline>
         <Text v-if="section.description" as="p" size="sm" tone="muted" class="leading-relaxed">

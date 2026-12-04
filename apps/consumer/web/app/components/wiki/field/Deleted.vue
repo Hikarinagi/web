@@ -24,7 +24,7 @@
 
   const describe = (statement: EntryStatement) => {
     const qualifier = qualifierText(statement)
-    return `${valueText(statement)}${qualifier ? `（${qualifier}）` : ''}`
+    return `${valueText(statement, editor.typeOf(props.entry))}${qualifier ? `（${qualifier}）` : ''}`
   }
 </script>
 

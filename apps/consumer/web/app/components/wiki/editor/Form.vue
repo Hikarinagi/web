@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import { Callout, FormLayout, Panel } from '@hina-ui/vue'
+  import { roleLabel } from '~/features/entry/role'
   import type {
     EditableEntry,
     EntryDefinition,
@@ -50,7 +51,10 @@
   }
   const notesOf = (definition: PropertyDefinition) =>
     Object.entries(definition.code_notes).map(([code, text]) => ({
-      term: codeLabel(definition.property, code),
+      term:
+        definition.property === 'CREDIT'
+          ? roleLabel(code, props.entry.type)
+          : codeLabel(definition.property, code),
       text,
     }))
 </script>

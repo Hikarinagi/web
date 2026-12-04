@@ -3,8 +3,6 @@ import type { HikariImageSource } from '~/utils/media/image'
 import { topVotedMedia } from '~/utils/media/image'
 
 type Schemas = components['schemas']
-type CharacterDetail = Schemas['CharacterDetailDto']
-type Profile = Schemas['CharacterAppearanceProfileDto']
 
 export type AppearanceKind = 'galgame' | 'light-novel' | 'manga'
 
@@ -24,7 +22,7 @@ export interface Appearance {
   image: Schemas['RatedMediaAssetDto'] | null
   shown_intro: Schemas['ShownTextDto'] | null
   intro_from: string | null
-  profile: Profile
+  profile: Schemas['CharacterProfileDto']
   voices: Schemas['CharacterVoiceDto'][]
 }
 
@@ -118,27 +116,6 @@ export const characterPath = (id: number, work?: { kind: AppearanceKind; id: num
   work ? `/characters/${id}?work=${work.kind}:${work.id}` : `/characters/${id}`
 
 export const yearOf = (date: string | null) => (date ? date.slice(0, 4) : '年份不详')
-
-export function viewOf(character: CharacterDetail, work: Appearance | null) {
-  return work
-    ? {
-        image: work.image,
-        profile: work.profile,
-        intro: work.shown_intro,
-        introFrom: work.intro_from,
-      }
-    : {
-        image: character.image,
-        profile: {
-          ...character.profile,
-          gender: character.gender,
-          gender_code: character.gender_code,
-          blood_type: character.blood_type,
-        } satisfies Profile,
-        intro: character.shown_intro,
-        introFrom: null,
-      }
-}
 
 export function voiceSummary(list: Appearance[]) {
   const people = new Map<

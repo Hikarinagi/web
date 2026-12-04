@@ -4,7 +4,7 @@
   import type { EntryRating } from '~/components/entry/RatingCard.vue'
   import type { MangaPageData } from '~~/server/api/pages/mangas/[id].get'
   import { dateText } from '~/features/entry/date'
-  import { creditRoleLabel } from '~/features/entry/labels'
+  import { roleLabel } from '~/features/entry/role'
   import { publicationStatusLabel } from '~/features/entry/status'
   import { contentsStatus, contentsUnits } from '~/features/manga/contents'
   import { getMangaCover, getMangaTitle } from '~/utils/media/manga'
@@ -43,7 +43,7 @@
       key: `${item.code}-${item.person.id}`,
       to: `/people/${item.person.id}`,
       name: item.person.name,
-      label: item.note || creditRoleLabel(item.code),
+      label: item.note || roleLabel(item.code, 'SERIES'),
     })),
   )
   const magazine = computed(

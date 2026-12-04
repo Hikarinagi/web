@@ -1,14 +1,6 @@
 {
   "components": {
     "schemas": {
-      "AcceptTodoDto": {
-        "properties": {
-          "edit": {
-            "$ref": "#/components/schemas/SaveEditDto"
-          }
-        },
-        "type": "object"
-      },
       "AddAiModelRouteDto": {
         "properties": {
           "input_price": {
@@ -6155,6 +6147,291 @@
         ],
         "type": "object"
       },
+      "AgentDefaultDto": {
+        "properties": {
+          "action": {
+            "enum": [
+              "CHANGE",
+              "WITHDRAW",
+              "CREATE",
+              "MERGE",
+              "DELETE",
+              "WITHDRAW_INCLUSION",
+              "MOVE_WORK",
+              "FETCH"
+            ],
+            "type": "string"
+          },
+          "effect": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentEffect"
+              }
+            ],
+            "description": "ASK is not available for opening pages"
+          }
+        },
+        "required": [
+          "action",
+          "effect"
+        ],
+        "type": "object"
+      },
+      "AgentDefaultViewDto": {
+        "properties": {
+          "action": {
+            "enum": [
+              "CHANGE",
+              "WITHDRAW",
+              "CREATE",
+              "MERGE",
+              "DELETE",
+              "WITHDRAW_INCLUSION",
+              "MOVE_WORK",
+              "FETCH"
+            ],
+            "type": "string"
+          },
+          "built_in": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentEffect"
+              }
+            ],
+            "description": "What the action defaults to when nobody has set it"
+          },
+          "effect": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentEffect"
+              }
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "effect",
+          "built_in"
+        ],
+        "type": "object"
+      },
+      "AgentInstructionsDto": {
+        "properties": {
+          "text": {
+            "description": "Read into the prompt of every session",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "type": "object"
+      },
+      "AgentMemoryCreatedDto": {
+        "properties": {
+          "id": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "AgentMemoryDto": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "number"
+          },
+          "path": {
+            "type": "string"
+          },
+          "run": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AgentMemoryRunDto"
+              }
+            ],
+            "description": "The session that wrote it last, when the bot did",
+            "nullable": true,
+            "type": "object"
+          },
+          "text": {
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "user": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunUserDto"
+              }
+            ],
+            "description": "Who wrote it last, when a person did",
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "path",
+          "text",
+          "run",
+          "user",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "AgentMemoryRunDto": {
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentKind"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "AgentRuleCreatedDto": {
+        "properties": {
+          "id": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "AgentRuleDto": {
+        "properties": {
+          "action": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentAction"
+              }
+            ]
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "effect": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentEffect"
+              }
+            ]
+          },
+          "entry": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunEntryDto"
+              }
+            ],
+            "description": "The entry the rule is for",
+            "nullable": true,
+            "type": "object"
+          },
+          "host": {
+            "description": "The site the rule is for",
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "type": "number"
+          },
+          "note": {
+            "nullable": true,
+            "type": "string"
+          },
+          "pair": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunEntryDto"
+              }
+            ],
+            "description": "The second entry of a pair",
+            "nullable": true,
+            "type": "object"
+          },
+          "run": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AgentRuleRunDto"
+              }
+            ],
+            "description": "The session whose question it was answered in",
+            "nullable": true,
+            "type": "object"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "user": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunUserDto"
+              }
+            ],
+            "description": "Who answered, added or last changed it",
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "action",
+          "effect",
+          "entry",
+          "pair",
+          "host",
+          "note",
+          "run",
+          "user",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "AgentRuleRunDto": {
+        "properties": {
+          "entry": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunEntryDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "id": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "entry"
+        ],
+        "type": "object"
+      },
       "AiAddResultDto": {
         "properties": {
           "route_ids": {
@@ -9863,6 +10140,25 @@
         ],
         "type": "object"
       },
+      "AnswerRunQuestionDto": {
+        "properties": {
+          "answers": {
+            "description": "One list per question, in the order asked: the labels picked and any answer typed in",
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "maxItems": 10,
+            "type": "array"
+          }
+        },
+        "required": [
+          "answers"
+        ],
+        "type": "object"
+      },
       "ApmAlertDto": {
         "properties": {
           "edge_failure": {
@@ -11567,6 +11863,77 @@
         ],
         "type": "object"
       },
+      "BotFaultDto": {
+        "properties": {
+          "at": {
+            "description": "When it was last seen failing, or when the account was refused",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "bot_id": {
+            "description": "MODEL: the bot",
+            "nullable": true,
+            "type": "number"
+          },
+          "cap_usd": {
+            "description": "BUDGET: the daily cap in USD",
+            "nullable": true,
+            "type": "number"
+          },
+          "detail": {
+            "description": "What failed, as the system saw it",
+            "nullable": true,
+            "type": "string"
+          },
+          "error_kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AiErrorKind"
+              }
+            ],
+            "nullable": true
+          },
+          "failed": {
+            "description": "SITE: failed attempts in the last day",
+            "nullable": true,
+            "type": "number"
+          },
+          "kind": {
+            "description": "BUDGET: today the bots spent the daily cap, so no new session or turn starts until tomorrow (Beijing time), changed with PUT admin/wiki/settings/sessions; MODEL: the model route of a bot cannot be used or its last call failed, fixed on the model routes of its AI scene; ACCOUNT: a site refused the account of the bot, fixed by updating it (PUT admin/wiki/settings/erogamescape); SITE: the bot has failed to open a site again and again, nothing to set but a FETCH deny rule for the host if it should stop trying; BROWSER: the page rendering service is down and every session waits for it, fixed by operations",
+            "enum": [
+              "BUDGET",
+              "MODEL",
+              "ACCOUNT",
+              "SITE",
+              "BROWSER"
+            ],
+            "type": "string"
+          },
+          "spent_usd": {
+            "description": "BUDGET: USD spent today",
+            "nullable": true,
+            "type": "number"
+          },
+          "target": {
+            "description": "MODEL: the AI scene; ACCOUNT: the site, erogamescape; SITE: the host",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "bot_id",
+          "target",
+          "error_kind",
+          "detail",
+          "failed",
+          "spent_usd",
+          "cap_usd",
+          "at"
+        ],
+        "type": "object"
+      },
       "BotItemDto": {
         "properties": {
           "disabled_at": {
@@ -11697,6 +12064,44 @@
         ],
         "type": "object"
       },
+      "BotTodayDto": {
+        "properties": {
+          "cap_usd": {
+            "description": "The daily cap in USD; null for none",
+            "nullable": true,
+            "type": "number"
+          },
+          "cost_usd": {
+            "description": "USD the wiki bots spent on model calls today, Beijing time, as the daily cap counts it",
+            "type": "number"
+          },
+          "entries": {
+            "description": "Entries the sessions started today are about",
+            "type": "number"
+          },
+          "running": {
+            "description": "Sessions running a turn now",
+            "type": "number"
+          },
+          "sessions": {
+            "description": "Sessions started today, Beijing time",
+            "type": "number"
+          },
+          "values": {
+            "description": "Values the sessions started today saved that are not reverted, each counted once, as GET admin/wiki/runs/:id/changes counts them",
+            "type": "number"
+          }
+        },
+        "required": [
+          "sessions",
+          "entries",
+          "values",
+          "cost_usd",
+          "cap_usd",
+          "running"
+        ],
+        "type": "object"
+      },
       "BulkAdjustPointDto": {
         "properties": {
           "action": {
@@ -11780,42 +12185,6 @@
         },
         "required": [
           "reason"
-        ],
-        "type": "object"
-      },
-      "CandidateEntryDto": {
-        "properties": {
-          "id": {
-            "type": "number"
-          },
-          "label": {
-            "type": "string"
-          },
-          "references": {
-            "description": "Entries whose statements point at this one",
-            "type": "number"
-          },
-          "type": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EntryType"
-              }
-            ]
-          },
-          "works": {
-            "description": "Names of a few of those entries",
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "id",
-          "type",
-          "label",
-          "references",
-          "works"
         ],
         "type": "object"
       },
@@ -12223,67 +12592,6 @@
         ],
         "type": "object"
       },
-      "CharacterAppearanceProfileDto": {
-        "properties": {
-          "age": {
-            "nullable": true,
-            "type": "string"
-          },
-          "birthday": {
-            "nullable": true,
-            "type": "string"
-          },
-          "blood_type": {
-            "nullable": true,
-            "type": "string"
-          },
-          "gender": {
-            "nullable": true,
-            "type": "string"
-          },
-          "gender_code": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/GenderCode"
-              }
-            ],
-            "description": "显示用的性别：照录的性别归为女、男或其他，按代码给出",
-            "nullable": true
-          },
-          "height": {
-            "nullable": true,
-            "type": "string"
-          },
-          "measurements": {
-            "nullable": true,
-            "type": "string"
-          },
-          "shown": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/CharacterProfileShownDto"
-              }
-            ],
-            "description": "The recorded birthday, height, weight and measurements read into numbers when they are written plainly; null where the text is to be shown as recorded"
-          },
-          "weight": {
-            "nullable": true,
-            "type": "string"
-          }
-        },
-        "required": [
-          "shown",
-          "age",
-          "birthday",
-          "height",
-          "weight",
-          "measurements",
-          "gender",
-          "gender_code",
-          "blood_type"
-        ],
-        "type": "object"
-      },
       "CharacterBirthdayDto": {
         "properties": {
           "day": {
@@ -12427,7 +12735,7 @@
                 "$ref": "#/components/schemas/CharacterProfileDto"
               }
             ],
-            "description": "最早公开出场作品所载的资料，照录原文"
+            "description": "Profile to show when no work is chosen: what the character records, else what its first appearance records"
           },
           "reading": {
             "nullable": true,
@@ -12582,7 +12890,7 @@
           "profile": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/CharacterAppearanceProfileDto"
+                "$ref": "#/components/schemas/CharacterProfileDto"
               }
             ],
             "description": "Profile to show for this work: what the work records, else what the character records, else what its first appearance records"
@@ -12694,7 +13002,7 @@
           "profile": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/CharacterAppearanceProfileDto"
+                "$ref": "#/components/schemas/CharacterProfileDto"
               }
             ],
             "description": "Profile to show for this work: what the work records, else what the character records, else what its first appearance records"
@@ -12805,7 +13113,7 @@
           "profile": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/CharacterAppearanceProfileDto"
+                "$ref": "#/components/schemas/CharacterProfileDto"
               }
             ],
             "description": "Profile to show for this work: what the work records, else what the character records, else what its first appearance records"
@@ -12930,6 +13238,23 @@
             "nullable": true,
             "type": "string"
           },
+          "blood_type": {
+            "nullable": true,
+            "type": "string"
+          },
+          "gender": {
+            "nullable": true,
+            "type": "string"
+          },
+          "gender_code": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GenderCode"
+              }
+            ],
+            "description": "显示用的性别：照录的性别归为女、男或其他，按代码给出",
+            "nullable": true
+          },
           "height": {
             "nullable": true,
             "type": "string"
@@ -12957,7 +13282,10 @@
           "birthday",
           "height",
           "weight",
-          "measurements"
+          "measurements",
+          "gender",
+          "gender_code",
+          "blood_type"
         ],
         "type": "object"
       },
@@ -15016,6 +15344,74 @@
         ],
         "type": "object"
       },
+      "CreateAgentMemoryDto": {
+        "properties": {
+          "path": {
+            "description": "entry/<id>, site/<host> or general/<name>, each optionally followed by /<name>",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "text"
+        ],
+        "type": "object"
+      },
+      "CreateAgentRuleDto": {
+        "properties": {
+          "action": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentAction"
+              }
+            ],
+            "description": "WRITE stands for every kind of write"
+          },
+          "effect": {
+            "enum": [
+              "ALLOW",
+              "DENY"
+            ],
+            "type": "string"
+          },
+          "entry_id": {
+            "description": "The entry the rule is for",
+            "minimum": 1,
+            "nullable": true,
+            "type": "number"
+          },
+          "host": {
+            "description": "The site the rule is for, as a host or an address on it; only for FETCH",
+            "maxLength": 2000,
+            "nullable": true,
+            "type": "string"
+          },
+          "note": {
+            "description": "Why; told to the bot when the rule refuses it",
+            "maxLength": 500,
+            "nullable": true,
+            "type": "string"
+          },
+          "pair_id": {
+            "description": "The second entry of a pair; needs entry_id",
+            "minimum": 1,
+            "nullable": true,
+            "type": "number"
+          }
+        },
+        "required": [
+          "action",
+          "effect"
+        ],
+        "type": "object"
+      },
       "CreateAiModelDto": {
         "properties": {
           "canonical_id": {
@@ -15586,23 +15982,6 @@
         },
         "required": [
           "input"
-        ],
-        "type": "object"
-      },
-      "CreateEntryNoteDto": {
-        "properties": {
-          "request": {
-            "description": "Also put the entry first in the queue of the wiki bot",
-            "type": "boolean"
-          },
-          "text": {
-            "maxLength": 2000,
-            "minLength": 1,
-            "type": "string"
-          }
-        },
-        "required": [
-          "text"
         ],
         "type": "object"
       },
@@ -16639,6 +17018,34 @@
         ],
         "type": "object"
       },
+      "CreateRunDto": {
+        "properties": {
+          "bot_id": {
+            "description": "The bot to take the session; may be left out while only one bot is working",
+            "minimum": 1,
+            "type": "number"
+          },
+          "entry_ids": {
+            "description": "Entries the person mentions, the first one being what the session is about",
+            "items": {
+              "minimum": 1,
+              "type": "number"
+            },
+            "maxItems": 20,
+            "type": "array"
+          },
+          "prompt": {
+            "description": "What the person asks the bot to do",
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "prompt"
+        ],
+        "type": "object"
+      },
       "CreateSigningKeyDto": {
         "properties": {
           "alg": {
@@ -16649,46 +17056,6 @@
             "type": "string"
           }
         },
-        "type": "object"
-      },
-      "CreateSiteExclusionDto": {
-        "properties": {
-          "address": {
-            "description": "Any address on the site",
-            "maxLength": 2000,
-            "minLength": 8,
-            "type": "string"
-          },
-          "reason": {
-            "maxLength": 500,
-            "minLength": 1,
-            "type": "string"
-          }
-        },
-        "required": [
-          "address",
-          "reason"
-        ],
-        "type": "object"
-      },
-      "CreateSiteNoteDto": {
-        "properties": {
-          "address": {
-            "description": "Any address on the site",
-            "maxLength": 2000,
-            "minLength": 8,
-            "type": "string"
-          },
-          "text": {
-            "maxLength": 1000,
-            "minLength": 1,
-            "type": "string"
-          }
-        },
-        "required": [
-          "address",
-          "text"
-        ],
         "type": "object"
       },
       "CreateTaskDto": {
@@ -16706,7 +17073,8 @@
               {
                 "$ref": "#/components/schemas/WikiAgentKind"
               }
-            ]
+            ],
+            "description": "Any kind but CHAT, which is for sessions a person starts"
           },
           "name": {
             "maxLength": 100,
@@ -18429,17 +18797,14 @@
         ],
         "type": "object"
       },
-      "DismissTodoDto": {
+      "DismissRunQuestionDto": {
         "properties": {
-          "reason": {
-            "maxLength": 1000,
-            "minLength": 1,
+          "message": {
+            "description": "What the bot is told instead",
+            "maxLength": 2000,
             "type": "string"
           }
         },
-        "required": [
-          "reason"
-        ],
         "type": "object"
       },
       "DlsiteLinkDto": {
@@ -20487,9 +20852,6 @@
                   "$ref": "#/components/schemas/MergeOperationDto"
                 },
                 {
-                  "$ref": "#/components/schemas/SplitOperationDto"
-                },
-                {
                   "$ref": "#/components/schemas/RateOperationDto"
                 }
               ]
@@ -20652,68 +21014,6 @@
           "moved",
           "comments",
           "edit"
-        ],
-        "type": "object"
-      },
-      "EntryNoteDto": {
-        "properties": {
-          "created_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "id": {
-            "type": "number"
-          },
-          "text": {
-            "type": "string"
-          },
-          "updated_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "user": {
-            "$ref": "#/components/schemas/UserRefDto"
-          }
-        },
-        "required": [
-          "id",
-          "text",
-          "user",
-          "created_at",
-          "updated_at"
-        ],
-        "type": "object"
-      },
-      "EntryNoteItemDto": {
-        "properties": {
-          "created_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "entry": {
-            "$ref": "#/components/schemas/LookupEntryDto"
-          },
-          "id": {
-            "type": "number"
-          },
-          "text": {
-            "type": "string"
-          },
-          "updated_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "user": {
-            "$ref": "#/components/schemas/UserRefDto"
-          }
-        },
-        "required": [
-          "id",
-          "text",
-          "user",
-          "created_at",
-          "updated_at",
-          "entry"
         ],
         "type": "object"
       },
@@ -27864,34 +28164,6 @@
         ],
         "type": "object"
       },
-      "HoldLookupsDto": {
-        "properties": {
-          "entry_ids": {
-            "items": {
-              "minimum": 1,
-              "type": "number"
-            },
-            "maxItems": 500,
-            "minItems": 1,
-            "type": "array"
-          },
-          "reason": {
-            "maxLength": 500,
-            "minLength": 1,
-            "type": "string"
-          },
-          "task_id": {
-            "minimum": 1,
-            "type": "number"
-          }
-        },
-        "required": [
-          "task_id",
-          "entry_ids",
-          "reason"
-        ],
-        "type": "object"
-      },
       "IdentitySessionDto": {
         "properties": {
           "created_at": {
@@ -32255,26 +32527,6 @@
           "entry": {
             "$ref": "#/components/schemas/LookupEntryCardDto"
           },
-          "held_at": {
-            "description": "Set aside, not to be run on, at",
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "held_reason": {
-            "nullable": true,
-            "type": "string"
-          },
-          "holder": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UserRefDto"
-              }
-            ],
-            "description": "Operator who set it aside",
-            "nullable": true,
-            "type": "object"
-          },
           "last": {
             "allOf": [
               {
@@ -32349,9 +32601,6 @@
           "due_at",
           "requested_at",
           "requester",
-          "held_at",
-          "holder",
-          "held_reason",
           "running",
           "last"
         ],
@@ -39548,95 +39797,6 @@
         ],
         "type": "object"
       },
-      "MergeBatchDto": {
-        "properties": {
-          "pairs": {
-            "items": {
-              "$ref": "#/components/schemas/MergePairDto"
-            },
-            "maxItems": 200,
-            "minItems": 1,
-            "type": "array"
-          },
-          "reason": {
-            "maxLength": 1000,
-            "minLength": 1,
-            "type": "string"
-          }
-        },
-        "required": [
-          "pairs",
-          "reason"
-        ],
-        "type": "object"
-      },
-      "MergeBatchResultDto": {
-        "properties": {
-          "batch_id": {
-            "type": "number"
-          },
-          "failed": {
-            "items": {
-              "$ref": "#/components/schemas/MergeFailureDto"
-            },
-            "type": "array"
-          },
-          "merged": {
-            "description": "Items whose pair was merged",
-            "items": {
-              "type": "number"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "batch_id",
-          "merged",
-          "failed"
-        ],
-        "type": "object"
-      },
-      "MergeCandidateDto": {
-        "properties": {
-          "created_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "entries": {
-            "items": {
-              "$ref": "#/components/schemas/CandidateEntryDto"
-            },
-            "type": "array"
-          },
-          "evidence": {
-            "additionalProperties": true,
-            "type": "object"
-          },
-          "id": {
-            "description": "The item to improve that proposes the pair",
-            "type": "number"
-          },
-          "problem": {
-            "type": "string"
-          },
-          "source": {
-            "enum": [
-              "bot",
-              "legacy"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "source",
-          "problem",
-          "evidence",
-          "created_at",
-          "entries"
-        ],
-        "type": "object"
-      },
       "MergeConflictDto": {
         "properties": {
           "from": {
@@ -39743,24 +39903,6 @@
         ],
         "type": "object"
       },
-      "MergeCountsDto": {
-        "properties": {
-          "sections": {
-            "items": {
-              "$ref": "#/components/schemas/SectionCountDto"
-            },
-            "type": "array"
-          },
-          "total": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "total",
-          "sections"
-        ],
-        "type": "object"
-      },
       "MergeDto": {
         "properties": {
           "canonical_id": {
@@ -39782,21 +39924,6 @@
         "required": [
           "canonical_id",
           "loser_id"
-        ],
-        "type": "object"
-      },
-      "MergeFailureDto": {
-        "properties": {
-          "code": {
-            "type": "string"
-          },
-          "todo_id": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "todo_id",
-          "code"
         ],
         "type": "object"
       },
@@ -39976,30 +40103,6 @@
           "op",
           "from",
           "into"
-        ],
-        "type": "object"
-      },
-      "MergePairDto": {
-        "properties": {
-          "keep": {
-            "description": "The entry that stays",
-            "minimum": 1,
-            "type": "number"
-          },
-          "merged": {
-            "description": "The entry merged into the kept one",
-            "minimum": 1,
-            "type": "number"
-          },
-          "todo_id": {
-            "minimum": 1,
-            "type": "number"
-          }
-        },
-        "required": [
-          "todo_id",
-          "keep",
-          "merged"
         ],
         "type": "object"
       },
@@ -45653,18 +45756,11 @@
           },
           "tasks": {
             "$ref": "#/components/schemas/OverviewTasksDto"
-          },
-          "todos": {
-            "items": {
-              "$ref": "#/components/schemas/TodoCountDto"
-            },
-            "type": "array"
           }
         },
         "required": [
           "entries",
           "edits",
-          "todos",
           "tasks",
           "task_edits"
         ],
@@ -46000,13 +46096,18 @@
           "key": {
             "type": "string"
           },
-          "label": {
+          "name": {
+            "type": "string"
+          },
+          "parent": {
+            "nullable": true,
             "type": "string"
           }
         },
         "required": [
           "key",
-          "label"
+          "parent",
+          "name"
         ],
         "type": "object"
       },
@@ -49817,26 +49918,6 @@
           "entry": {
             "$ref": "#/components/schemas/LookupEntryCardDto"
           },
-          "held_at": {
-            "description": "Set aside, not to be run on, at",
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "held_reason": {
-            "nullable": true,
-            "type": "string"
-          },
-          "holder": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UserRefDto"
-              }
-            ],
-            "description": "Operator who set it aside",
-            "nullable": true,
-            "type": "object"
-          },
           "last": {
             "allOf": [
               {
@@ -49929,9 +50010,6 @@
           "due_at",
           "requested_at",
           "requester",
-          "held_at",
-          "holder",
-          "held_reason",
           "running",
           "last",
           "requested_goal",
@@ -51785,6 +51863,36 @@
         ],
         "type": "object"
       },
+      "ReplyRunPermissionDto": {
+        "properties": {
+          "always": {
+            "description": "Also save the decision as a rule from now on: for this pair of entries, for the first entry, or for this kind of action on any object",
+            "enum": [
+              "pair",
+              "entry",
+              "action"
+            ],
+            "type": "string"
+          },
+          "decision": {
+            "description": "Whether the bot may make this call",
+            "enum": [
+              "allow",
+              "deny"
+            ],
+            "type": "string"
+          },
+          "message": {
+            "description": "Told to the bot along with the reply",
+            "maxLength": 2000,
+            "type": "string"
+          }
+        },
+        "required": [
+          "decision"
+        ],
+        "type": "object"
+      },
       "ReportBulkDto": {
         "properties": {
           "items": {
@@ -52266,6 +52374,16 @@
           "note": {
             "maxLength": 500,
             "type": "string"
+          },
+          "statement_ids": {
+            "description": "Undo only these values the edit added or changed, each back to what it was before the edit; the edit and its entries stay open for the rest",
+            "items": {
+              "minimum": 1,
+              "type": "number"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "type": "array"
           }
         },
         "type": "object"
@@ -52947,19 +53065,6 @@
         ],
         "type": "object"
       },
-      "RewriteSiteNoteDto": {
-        "properties": {
-          "text": {
-            "maxLength": 1000,
-            "minLength": 1,
-            "type": "string"
-          }
-        },
-        "required": [
-          "text"
-        ],
-        "type": "object"
-      },
       "RollbackEditsDto": {
         "properties": {
           "editor_id": {
@@ -53032,6 +53137,190 @@
         ],
         "type": "object"
       },
+      "RunAskingDto": {
+        "properties": {
+          "action": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentAction"
+              }
+            ],
+            "description": "PERMISSION: the action of the first call it asks about",
+            "nullable": true
+          },
+          "entries": {
+            "description": "PERMISSION: the entries the calls it asks about concern",
+            "items": {
+              "$ref": "#/components/schemas/RunEntryDto"
+            },
+            "type": "array"
+          },
+          "host": {
+            "description": "PERMISSION: the site, when it asks to open a page",
+            "nullable": true,
+            "type": "string"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentRequestKind"
+              }
+            ]
+          },
+          "question": {
+            "description": "QUESTION: the first question",
+            "nullable": true,
+            "type": "string"
+          },
+          "request_id": {
+            "description": "The first request still waiting",
+            "type": "number"
+          }
+        },
+        "required": [
+          "request_id",
+          "kind",
+          "question",
+          "action",
+          "entries",
+          "host"
+        ],
+        "type": "object"
+      },
+      "RunChangeCountDto": {
+        "properties": {
+          "entries": {
+            "description": "Entries holding values the session saved that are not reverted",
+            "type": "number"
+          },
+          "values": {
+            "description": "Values the session saved that are not reverted, counted as GET admin/wiki/runs/:id/changes counts them",
+            "type": "number"
+          }
+        },
+        "required": [
+          "entries",
+          "values"
+        ],
+        "type": "object"
+      },
+      "RunChangeDto": {
+        "properties": {
+          "comparison": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RevisionComparisonDto"
+              }
+            ],
+            "description": "The entry before and after the edit",
+            "nullable": true,
+            "type": "object"
+          },
+          "created": {
+            "description": "The edit created the entry",
+            "type": "boolean"
+          },
+          "edit_id": {
+            "description": "The edit the session saved; revert values through its revert",
+            "type": "number"
+          },
+          "entry": {
+            "$ref": "#/components/schemas/RunEntryDto"
+          },
+          "reverted_at": {
+            "description": "When the part of the edit on this entry was undone as a whole",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "values": {
+            "items": {
+              "$ref": "#/components/schemas/RunChangeValueDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "edit_id",
+          "entry",
+          "created",
+          "reverted_at",
+          "comparison",
+          "values"
+        ],
+        "type": "object"
+      },
+      "RunChangeValueDto": {
+        "properties": {
+          "property": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EntryProperty"
+              }
+            ]
+          },
+          "state": {
+            "description": "kept: the value is still as the session left it; reverted: it is back to what it was before; changed: it has been changed since in some other way",
+            "enum": [
+              "kept",
+              "reverted",
+              "changed"
+            ],
+            "type": "string"
+          },
+          "statement_id": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "statement_id",
+          "property",
+          "state"
+        ],
+        "type": "object"
+      },
+      "RunChangesDto": {
+        "properties": {
+          "edits": {
+            "description": "Edits the session saved",
+            "type": "number"
+          },
+          "entries": {
+            "description": "Entries holding values the session saved that are not reverted",
+            "type": "number"
+          },
+          "items": {
+            "description": "One per edit and entry, in the order saved",
+            "items": {
+              "$ref": "#/components/schemas/RunChangeDto"
+            },
+            "type": "array"
+          },
+          "values": {
+            "description": "Values the session added, changed or withdrew that are not reverted, each counted once however many of its edits touched it: reverted means back to what it was before the session first touched it",
+            "type": "number"
+          }
+        },
+        "required": [
+          "edits",
+          "entries",
+          "values",
+          "items"
+        ],
+        "type": "object"
+      },
+      "RunCreatedDto": {
+        "properties": {
+          "id": {
+            "description": "The new session, which starts its first turn on the next free slot",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
       "RunCurrentDto": {
         "properties": {
           "busy": {
@@ -53053,7 +53342,12 @@
             "type": "number"
           },
           "target": {
-            "description": "The address or search words of the latest call",
+            "description": "What the latest call works on: the address, the search words, the pattern or the path",
+            "nullable": true,
+            "type": "string"
+          },
+          "title": {
+            "description": "The title of the page the latest call is still opening, when known from an earlier opening of the same address or from the search results of the session",
             "nullable": true,
             "type": "string"
           },
@@ -53066,6 +53360,7 @@
         "required": [
           "tool",
           "target",
+          "title",
           "busy",
           "saved",
           "page"
@@ -53100,6 +53395,24 @@
       },
       "RunDetailDto": {
         "properties": {
+          "asking": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunAskingDto"
+              }
+            ],
+            "description": "What a session waiting on a person asks, given in the list of sessions",
+            "nullable": true,
+            "type": "object"
+          },
+          "changes": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunChangeCountDto"
+              }
+            ],
+            "description": "What the session saved and is still in place, given in the list of sessions"
+          },
           "complete": {
             "type": "boolean"
           },
@@ -53135,6 +53448,7 @@
                 "$ref": "#/components/schemas/WikiAgentEnd"
               }
             ],
+            "description": "How the last turn ended",
             "nullable": true
           },
           "entry": {
@@ -53150,6 +53464,15 @@
             "nullable": true,
             "type": "string"
           },
+          "error_kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AiErrorKind"
+              }
+            ],
+            "description": "For a failed or paused session whose last model call failed: the kind of that failure; the error itself is in error",
+            "nullable": true
+          },
           "halted_by": {
             "allOf": [
               {
@@ -53161,6 +53484,13 @@
           },
           "id": {
             "type": "number"
+          },
+          "inbox": {
+            "description": "Messages sent to the session and not yet delivered to the bot, oldest first",
+            "items": {
+              "$ref": "#/components/schemas/RunInboxItemDto"
+            },
+            "type": "array"
           },
           "input_tokens": {
             "type": "number"
@@ -53200,9 +53530,21 @@
           "output_tokens": {
             "type": "number"
           },
+          "prompt": {
+            "description": "What the person asked when starting the session, given in the list of sessions for a session a person started",
+            "nullable": true,
+            "type": "string"
+          },
           "reports": {
             "items": {
               "$ref": "#/components/schemas/RunReportDto"
+            },
+            "type": "array"
+          },
+          "requests": {
+            "description": "Questions and permission requests the session waits on, oldest first",
+            "items": {
+              "$ref": "#/components/schemas/RunRequestDto"
             },
             "type": "array"
           },
@@ -53214,6 +53556,16 @@
             "format": "date-time",
             "type": "string"
           },
+          "started_by": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunUserDto"
+              }
+            ],
+            "description": "Who started the session; null for a session an automation started",
+            "nullable": true,
+            "type": "object"
+          },
           "state": {
             "allOf": [
               {
@@ -53221,18 +53573,35 @@
               }
             ]
           },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiRunStatus"
+              }
+            ],
+            "description": "What the session is doing: running a turn, waiting on a person, idle, or failed"
+          },
           "task": {
-            "$ref": "#/components/schemas/RunTaskDto"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunTaskDto"
+              }
+            ],
+            "description": "The automation the session belongs to; null for a session a person started",
+            "nullable": true,
+            "type": "object"
           }
         },
         "required": [
           "id",
           "kind",
           "state",
+          "status",
           "ended_by",
           "entry",
           "lead",
           "task",
+          "started_by",
           "model",
           "started_at",
           "ended_at",
@@ -53247,7 +53616,9 @@
           "leads_reported",
           "halted_by",
           "edits",
-          "reports"
+          "reports",
+          "inbox",
+          "requests"
         ],
         "type": "object"
       },
@@ -53372,6 +53743,72 @@
         ],
         "type": "object"
       },
+      "RunGroupCountsDto": {
+        "properties": {
+          "earlier": {
+            "description": "Other sessions last active before today",
+            "type": "number"
+          },
+          "running": {
+            "description": "Sessions running a turn",
+            "type": "number"
+          },
+          "today": {
+            "description": "Other sessions last active today, Beijing time",
+            "type": "number"
+          },
+          "waiting": {
+            "description": "Sessions waiting on a person",
+            "type": "number"
+          }
+        },
+        "required": [
+          "waiting",
+          "running",
+          "today",
+          "earlier"
+        ],
+        "type": "object"
+      },
+      "RunInboxItemDto": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "delivery": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentDelivery"
+              }
+            ]
+          },
+          "id": {
+            "type": "number"
+          },
+          "text": {
+            "type": "string"
+          },
+          "user": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunUserDto"
+              }
+            ],
+            "description": "Who sent it; null when the task sent it",
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "delivery",
+          "user",
+          "created_at"
+        ],
+        "type": "object"
+      },
       "RunIssueCountsDto": {
         "properties": {
           "fault": {
@@ -53488,8 +53925,54 @@
         ],
         "type": "object"
       },
+      "RunListDto": {
+        "properties": {
+          "groups": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunGroupCountsDto"
+              }
+            ],
+            "description": "Sessions in each group under the same filters, whichever group is asked for"
+          },
+          "items": {
+            "description": "Sessions waiting on a person first, then running ones, both the latest first, then the others by when they were last active",
+            "items": {
+              "$ref": "#/components/schemas/RunListItemDto"
+            },
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PageMetaDto"
+          }
+        },
+        "required": [
+          "items",
+          "meta",
+          "groups"
+        ],
+        "type": "object"
+      },
       "RunListItemDto": {
         "properties": {
+          "asking": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunAskingDto"
+              }
+            ],
+            "description": "What a session waiting on a person asks, given in the list of sessions",
+            "nullable": true,
+            "type": "object"
+          },
+          "changes": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunChangeCountDto"
+              }
+            ],
+            "description": "What the session saved and is still in place, given in the list of sessions"
+          },
           "complete": {
             "type": "boolean"
           },
@@ -53519,6 +54002,7 @@
                 "$ref": "#/components/schemas/WikiAgentEnd"
               }
             ],
+            "description": "How the last turn ended",
             "nullable": true
           },
           "entry": {
@@ -53533,6 +54017,15 @@
           "error": {
             "nullable": true,
             "type": "string"
+          },
+          "error_kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AiErrorKind"
+              }
+            ],
+            "description": "For a failed or paused session whose last model call failed: the kind of that failure; the error itself is in error",
+            "nullable": true
           },
           "id": {
             "type": "number"
@@ -53575,6 +54068,11 @@
           "output_tokens": {
             "type": "number"
           },
+          "prompt": {
+            "description": "What the person asked when starting the session, given in the list of sessions for a session a person started",
+            "nullable": true,
+            "type": "string"
+          },
           "sources": {
             "description": "Sources the run kept",
             "type": "number"
@@ -53583,6 +54081,16 @@
             "format": "date-time",
             "type": "string"
           },
+          "started_by": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunUserDto"
+              }
+            ],
+            "description": "Who started the session; null for a session an automation started",
+            "nullable": true,
+            "type": "object"
+          },
           "state": {
             "allOf": [
               {
@@ -53590,18 +54098,35 @@
               }
             ]
           },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiRunStatus"
+              }
+            ],
+            "description": "What the session is doing: running a turn, waiting on a person, idle, or failed"
+          },
           "task": {
-            "$ref": "#/components/schemas/RunTaskDto"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunTaskDto"
+              }
+            ],
+            "description": "The automation the session belongs to; null for a session a person started",
+            "nullable": true,
+            "type": "object"
           }
         },
         "required": [
           "id",
           "kind",
           "state",
+          "status",
           "ended_by",
           "entry",
           "lead",
           "task",
+          "started_by",
           "model",
           "started_at",
           "ended_at",
@@ -53619,12 +54144,13 @@
       },
       "RunMessageDto": {
         "properties": {
-          "position": {
+          "id": {
+            "description": "The message waiting in the inbox of the session",
             "type": "number"
           }
         },
         "required": [
-          "position"
+          "id"
         ],
         "type": "object"
       },
@@ -53719,6 +54245,107 @@
         ],
         "type": "object"
       },
+      "RunPermissionAskDto": {
+        "properties": {
+          "action": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentAction"
+              }
+            ]
+          },
+          "entries": {
+            "description": "Ids of the entries, or the refs of entries the same edit creates; the first two form the pair an always reply can name, the first is the entry",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "host": {
+            "description": "The site, for opening a page",
+            "nullable": true,
+            "type": "string"
+          },
+          "operation": {
+            "description": "Position of the operation among the operations of the edit",
+            "type": "number"
+          }
+        },
+        "required": [
+          "action",
+          "entries",
+          "host",
+          "operation"
+        ],
+        "type": "object"
+      },
+      "RunPermissionContentDto": {
+        "properties": {
+          "asks": {
+            "items": {
+              "$ref": "#/components/schemas/RunPermissionAskDto"
+            },
+            "type": "array"
+          },
+          "note": {
+            "description": "The note of the edit",
+            "nullable": true,
+            "type": "string"
+          },
+          "operations": {
+            "description": "The operation each ask is about, in the same order as asks",
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "asks",
+          "operations",
+          "note"
+        ],
+        "type": "object"
+      },
+      "RunPermissionReplyDto": {
+        "properties": {
+          "always": {
+            "description": "The rule the reply also saved",
+            "enum": [
+              "pair",
+              "entry",
+              "action"
+            ],
+            "type": "string"
+          },
+          "auto": {
+            "description": "Answered by a saved rule",
+            "type": "boolean"
+          },
+          "decision": {
+            "enum": [
+              "allow",
+              "deny"
+            ],
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "decision"
+        ],
+        "type": "object"
+      },
       "RunProblemCountDto": {
         "properties": {
           "count": {
@@ -53771,6 +54398,81 @@
           "condensed",
           "citations_failed"
         ],
+        "type": "object"
+      },
+      "RunQuestionContentDto": {
+        "properties": {
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/RunQuestionPromptDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "questions"
+        ],
+        "type": "object"
+      },
+      "RunQuestionOptionDto": {
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "description"
+        ],
+        "type": "object"
+      },
+      "RunQuestionPromptDto": {
+        "properties": {
+          "header": {
+            "description": "A short label for the question",
+            "type": "string"
+          },
+          "multiple": {
+            "description": "More than one option may be chosen",
+            "type": "boolean"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/RunQuestionOptionDto"
+            },
+            "type": "array"
+          },
+          "question": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "header",
+          "options"
+        ],
+        "type": "object"
+      },
+      "RunQuestionReplyDto": {
+        "properties": {
+          "answers": {
+            "description": "The labels chosen or written for each question, in order",
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "message": {
+            "description": "Told to the bot when the question was dismissed",
+            "type": "string"
+          }
+        },
         "type": "object"
       },
       "RunRefDto": {
@@ -53871,6 +54573,91 @@
           "property",
           "outcome",
           "note"
+        ],
+        "type": "object"
+      },
+      "RunRequestDto": {
+        "properties": {
+          "answered_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "call_id": {
+            "description": "The tool call that asked",
+            "type": "string"
+          },
+          "content": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/RunQuestionContentDto"
+              },
+              {
+                "$ref": "#/components/schemas/RunPermissionContentDto"
+              }
+            ]
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "entries": {
+            "description": "The existing entries a permission request is about",
+            "items": {
+              "$ref": "#/components/schemas/RunEntryDto"
+            },
+            "type": "array"
+          },
+          "id": {
+            "type": "number"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentRequestKind"
+              }
+            ]
+          },
+          "reply": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/RunQuestionReplyDto"
+              },
+              {
+                "$ref": "#/components/schemas/RunPermissionReplyDto"
+              }
+            ]
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentRequestState"
+              }
+            ]
+          },
+          "user": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunUserDto"
+              }
+            ],
+            "description": "Who answered",
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "call_id",
+          "kind",
+          "state",
+          "content",
+          "reply",
+          "entries",
+          "user",
+          "created_at",
+          "answered_at"
         ],
         "type": "object"
       },
@@ -54100,6 +54887,18 @@
         ],
         "type": "object"
       },
+      "RunWaitingDto": {
+        "properties": {
+          "count": {
+            "description": "Sessions waiting on a person",
+            "type": "number"
+          }
+        },
+        "required": [
+          "count"
+        ],
+        "type": "object"
+      },
       "RybbitPublicConfigDto": {
         "properties": {
           "host": {
@@ -54120,7 +54919,7 @@
       "SaveEditDto": {
         "properties": {
           "base": {
-            "description": "The revision read of every existing entry an operation names directly: the entry of an add, delete or undelete, the entry holding the value of a change, withdraw, reinstate or relocate, both ends of a merge and the source of a split",
+            "description": "The revision read of every existing entry an operation names directly: the entry of an add, delete or undelete, the entry holding the value of a change, withdraw, reinstate or relocate, and both ends of a merge",
             "items": {
               "$ref": "#/components/schemas/BaseRevisionDto"
             },
@@ -54164,9 +54963,6 @@
                 },
                 {
                   "$ref": "#/components/schemas/MergeOperationDto"
-                },
-                {
-                  "$ref": "#/components/schemas/SplitOperationDto"
                 },
                 {
                   "$ref": "#/components/schemas/RateOperationDto"
@@ -54483,29 +55279,6 @@
         ],
         "type": "object"
       },
-      "SectionCountDto": {
-        "properties": {
-          "count": {
-            "type": "number"
-          },
-          "section": {
-            "enum": [
-              "GAME",
-              "LIGHT_NOVEL",
-              "MANGA",
-              "PERSON",
-              "ORGANIZATION",
-              "CHARACTER"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "section",
-          "count"
-        ],
-        "type": "object"
-      },
       "SectionDto": {
         "properties": {
           "color": {
@@ -54655,6 +55428,15 @@
       },
       "SendRunMessageDto": {
         "properties": {
+          "delivery": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentDelivery"
+              }
+            ],
+            "default": "STEER",
+            "description": "STEER hands the message over between two steps of the current turn; QUEUE keeps it until the turn is done"
+          },
           "text": {
             "maxLength": 2000,
             "minLength": 1,
@@ -54663,6 +55445,96 @@
         },
         "required": [
           "text"
+        ],
+        "type": "object"
+      },
+      "SessionLimitDto": {
+        "properties": {
+          "calls": {
+            "description": "Tool calls a turn may make",
+            "maximum": 2000,
+            "minimum": 1,
+            "type": "number"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentKind"
+              }
+            ]
+          },
+          "minutes": {
+            "description": "Minutes a turn may take",
+            "maximum": 720,
+            "minimum": 1,
+            "type": "number"
+          }
+        },
+        "required": [
+          "kind",
+          "calls",
+          "minutes"
+        ],
+        "type": "object"
+      },
+      "SessionLimitViewDto": {
+        "properties": {
+          "calls": {
+            "description": "Tool calls a turn may make before it is ended with the CALLS reason",
+            "type": "number"
+          },
+          "default_calls": {
+            "description": "The calls a turn of this kind has when none is set",
+            "type": "number"
+          },
+          "default_minutes": {
+            "description": "The minutes a turn of this kind has when none is set",
+            "type": "number"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentKind"
+              }
+            ]
+          },
+          "minutes": {
+            "description": "Minutes a turn may take before it is ended with the TIME reason",
+            "type": "number"
+          }
+        },
+        "required": [
+          "kind",
+          "calls",
+          "minutes",
+          "default_calls",
+          "default_minutes"
+        ],
+        "type": "object"
+      },
+      "SessionSettingsDto": {
+        "properties": {
+          "daily_usd": {
+            "description": "USD the wiki bots may spend a day (Beijing time) before no new session starts; null for no cap",
+            "nullable": true,
+            "type": "number"
+          },
+          "limits": {
+            "description": "One per kind of session",
+            "items": {
+              "$ref": "#/components/schemas/SessionLimitViewDto"
+            },
+            "type": "array"
+          },
+          "spent_today": {
+            "description": "USD the wiki bots have spent on model calls today, Beijing time",
+            "type": "number"
+          }
+        },
+        "required": [
+          "daily_usd",
+          "spent_today",
+          "limits"
         ],
         "type": "object"
       },
@@ -54852,178 +55724,6 @@
         "required": [
           "feature_flags",
           "content_limits"
-        ],
-        "type": "object"
-      },
-      "SiteExclusionDto": {
-        "properties": {
-          "created_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "host": {
-            "type": "string"
-          },
-          "id": {
-            "type": "number"
-          },
-          "reason": {
-            "type": "string"
-          },
-          "user": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UserRefDto"
-              }
-            ],
-            "nullable": true,
-            "type": "object"
-          }
-        },
-        "required": [
-          "id",
-          "host",
-          "reason",
-          "user",
-          "created_at"
-        ],
-        "type": "object"
-      },
-      "SiteNoteDto": {
-        "properties": {
-          "confirmed_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "created_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "host": {
-            "type": "string"
-          },
-          "id": {
-            "type": "number"
-          },
-          "retired_at": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "run": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/SiteNoteRunDto"
-              }
-            ],
-            "description": "Run that last wrote the note",
-            "nullable": true,
-            "type": "object"
-          },
-          "text": {
-            "type": "string"
-          },
-          "user": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UserRefDto"
-              }
-            ],
-            "description": "Operator who last rewrote it",
-            "nullable": true,
-            "type": "object"
-          }
-        },
-        "required": [
-          "id",
-          "host",
-          "text",
-          "run",
-          "user",
-          "created_at",
-          "confirmed_at",
-          "retired_at"
-        ],
-        "type": "object"
-      },
-      "SiteNoteItemDto": {
-        "properties": {
-          "confirmed_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "created_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "excluded": {
-            "description": "An operator has excluded the site",
-            "type": "boolean"
-          },
-          "host": {
-            "type": "string"
-          },
-          "id": {
-            "type": "number"
-          },
-          "retired_at": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "run": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/SiteNoteRunDto"
-              }
-            ],
-            "description": "Run that last wrote the note",
-            "nullable": true,
-            "type": "object"
-          },
-          "text": {
-            "type": "string"
-          },
-          "user": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UserRefDto"
-              }
-            ],
-            "description": "Operator who last rewrote it",
-            "nullable": true,
-            "type": "object"
-          }
-        },
-        "required": [
-          "id",
-          "host",
-          "text",
-          "run",
-          "user",
-          "created_at",
-          "confirmed_at",
-          "retired_at",
-          "excluded"
-        ],
-        "type": "object"
-      },
-      "SiteNoteRunDto": {
-        "properties": {
-          "id": {
-            "type": "number"
-          },
-          "kind": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/WikiAgentKind"
-              }
-            ]
-          }
-        },
-        "required": [
-          "id",
-          "kind"
         ],
         "type": "object"
       },
@@ -55273,42 +55973,6 @@
             "type": "string"
           }
         },
-        "type": "object"
-      },
-      "SplitOperationDto": {
-        "properties": {
-          "from": {
-            "minimum": 1,
-            "type": "number"
-          },
-          "op": {
-            "enum": [
-              "split"
-            ],
-            "type": "string"
-          },
-          "ref": {
-            "description": "Ref of the new entry, unique within the edit",
-            "maxLength": 100,
-            "minLength": 1,
-            "type": "string"
-          },
-          "statements": {
-            "items": {
-              "minimum": 1,
-              "type": "number"
-            },
-            "maxItems": 500,
-            "minItems": 1,
-            "type": "array"
-          }
-        },
-        "required": [
-          "op",
-          "from",
-          "ref",
-          "statements"
-        ],
         "type": "object"
       },
       "SplitSourceLinkDto": {
@@ -57016,6 +57680,10 @@
           "id": {
             "type": "number"
           },
+          "instructions": {
+            "description": "Told to the bot after the brief of every session of this task; empty for none",
+            "type": "string"
+          },
           "kind": {
             "allOf": [
               {
@@ -57067,6 +57735,7 @@
           "kind",
           "name",
           "description",
+          "instructions",
           "bot",
           "scope",
           "schedule",
@@ -57233,6 +57902,10 @@
           "id": {
             "type": "number"
           },
+          "instructions": {
+            "description": "Told to the bot after the brief of every session of this task; empty for none",
+            "type": "string"
+          },
           "kind": {
             "allOf": [
               {
@@ -57284,6 +57957,7 @@
           "kind",
           "name",
           "description",
+          "instructions",
           "bot",
           "scope",
           "schedule",
@@ -57428,16 +58102,11 @@
           "reverted": {
             "description": "Reverted or corrected edits among the recent ones",
             "type": "number"
-          },
-          "violations": {
-            "description": "Open constraint violations raised after the recent edits on the entries those edits touched",
-            "type": "number"
           }
         },
         "required": [
           "recent",
-          "reverted",
-          "violations"
+          "reverted"
         ],
         "type": "object"
       },
@@ -59696,448 +60365,6 @@
         ],
         "type": "object"
       },
-      "TodoCountDto": {
-        "properties": {
-          "count": {
-            "type": "number"
-          },
-          "kind": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/WikiTodoKind"
-              }
-            ]
-          }
-        },
-        "required": [
-          "kind",
-          "count"
-        ],
-        "type": "object"
-      },
-      "TodoDto": {
-        "properties": {
-          "created_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "created_by": {
-            "$ref": "#/components/schemas/UserRefDto"
-          },
-          "entries": {
-            "items": {
-              "$ref": "#/components/schemas/EntryRefDto"
-            },
-            "type": "array"
-          },
-          "evidence": {
-            "additionalProperties": true,
-            "type": "object"
-          },
-          "id": {
-            "type": "number"
-          },
-          "kind": {
-            "enum": [
-              "SUGGESTED_EDIT",
-              "NEW_BOOK_PLACEMENT",
-              "NEW_GAME_PLACEMENT",
-              "POSSIBLE_DUPLICATE",
-              "CONSTRAINT_VIOLATION",
-              "SOURCE_MISMATCH",
-              "CLUE",
-              "DOWNSTREAM_DIFF",
-              "APPEARANCE_LABEL_CONFLICT",
-              "CHARACTER_GROUP_CANDIDATE",
-              "CREDIT_LINK_CANDIDATE",
-              "IDENTIFIER_CONFLICT",
-              "IMPORTED_NEEDS_SOURCE"
-            ],
-            "type": "string"
-          },
-          "problem": {
-            "type": "string"
-          },
-          "proposal": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/TodoProposalDto"
-              }
-            ],
-            "description": "The single value the suggestion would add or write over an existing one",
-            "nullable": true,
-            "type": "object"
-          },
-          "resolution": {
-            "nullable": true,
-            "type": "string"
-          },
-          "resolved_at": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "statement": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/TodoStatementDto"
-              }
-            ],
-            "description": "The value a to-do about a single value refers to",
-            "nullable": true,
-            "type": "object"
-          },
-          "status": {
-            "enum": [
-              "OPEN",
-              "DONE",
-              "REJECTED"
-            ],
-            "type": "string"
-          },
-          "suggestion": {
-            "additionalProperties": true,
-            "nullable": true,
-            "type": "object"
-          }
-        },
-        "required": [
-          "id",
-          "kind",
-          "status",
-          "problem",
-          "evidence",
-          "suggestion",
-          "created_at",
-          "resolved_at",
-          "resolution",
-          "created_by",
-          "entries",
-          "statement",
-          "proposal"
-        ],
-        "type": "object"
-      },
-      "TodoProposalDto": {
-        "properties": {
-          "amount": {
-            "nullable": true,
-            "type": "string"
-          },
-          "code": {
-            "nullable": true,
-            "type": "string"
-          },
-          "currency": {
-            "nullable": true,
-            "type": "string"
-          },
-          "current": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/TodoStatementDto"
-              }
-            ],
-            "description": "The value the suggestion replaces; null when it adds a value",
-            "nullable": true,
-            "type": "object"
-          },
-          "date": {
-            "nullable": true,
-            "type": "string"
-          },
-          "date_precision": {
-            "enum": [
-              "YEAR",
-              "MONTH",
-              "DAY",
-              "MONTH_DAY"
-            ],
-            "nullable": true,
-            "type": "string"
-          },
-          "entry_id": {
-            "type": "number"
-          },
-          "number": {
-            "nullable": true,
-            "type": "number"
-          },
-          "property": {
-            "enum": [
-              "TITLE",
-              "READING",
-              "CHINESE_TITLE",
-              "ENGLISH_TITLE",
-              "ALIAS",
-              "ORIGINAL_INTRO",
-              "CHINESE_INTRO",
-              "INTRO",
-              "GENRE_TEXT",
-              "SAMPLE_IMAGE",
-              "TITLE_LOGO",
-              "WEBSITE",
-              "JAN",
-              "ISBN",
-              "PRODUCT_CODE",
-              "CHANNEL_CODE",
-              "PLATFORM",
-              "LANGUAGE",
-              "PRICE",
-              "RELEASE_DATE",
-              "RELEASE_STATUS",
-              "AGE_RATING",
-              "BONUS",
-              "SPECIFICATION",
-              "COVER",
-              "MEDIUM",
-              "PUBLICATION_STATUS",
-              "VOLUME_NUMBER",
-              "VOLUME_COUNT",
-              "ORDER",
-              "BOOK_FORMAT",
-              "EDITION",
-              "PAGE_COUNT",
-              "TRIM_SIZE",
-              "NAME",
-              "IDENTIFIER",
-              "GENDER",
-              "ORGANIZATION_TYPE",
-              "LOCATION",
-              "END_DATE",
-              "FOUNDED_DATE",
-              "BIRTH_DATE",
-              "DEATH_DATE",
-              "LABEL",
-              "LABEL_NUMBER",
-              "OFFICIAL_INTRO",
-              "IMAGE",
-              "AGE",
-              "BIRTHDAY",
-              "HEIGHT",
-              "WEIGHT",
-              "MEASUREMENTS",
-              "BLOOD_TYPE",
-              "SITE_GROUP",
-              "CAST_ROLE",
-              "PROTAGONIST",
-              "CAPTURABLE",
-              "SERIES",
-              "VOLUME_SET",
-              "INCLUDED_VOLUME",
-              "INCLUDED_GAME",
-              "WORK",
-              "CHARACTER",
-              "APPEARANCE",
-              "CREDIT",
-              "PARENT",
-              "MEMBER",
-              "GAME_RELATION",
-              "SERIES_RELATION",
-              "ADAPTATION",
-              "APPEARANCE_RELATION",
-              "CHARACTER_RELATION",
-              "EXTERNAL_LINK"
-            ],
-            "type": "string"
-          },
-          "role": {
-            "nullable": true,
-            "type": "string"
-          },
-          "song": {
-            "nullable": true,
-            "type": "string"
-          },
-          "target": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EntryRefDto"
-              }
-            ],
-            "nullable": true,
-            "type": "object"
-          },
-          "tax_included": {
-            "nullable": true,
-            "type": "boolean"
-          },
-          "text": {
-            "nullable": true,
-            "type": "string"
-          }
-        },
-        "required": [
-          "entry_id",
-          "property",
-          "current",
-          "text",
-          "code",
-          "date",
-          "date_precision",
-          "amount",
-          "currency",
-          "tax_included",
-          "number",
-          "role",
-          "song",
-          "target"
-        ],
-        "type": "object"
-      },
-      "TodoStatementDto": {
-        "properties": {
-          "amount": {
-            "nullable": true,
-            "type": "string"
-          },
-          "code": {
-            "nullable": true,
-            "type": "string"
-          },
-          "currency": {
-            "nullable": true,
-            "type": "string"
-          },
-          "date": {
-            "nullable": true,
-            "type": "string"
-          },
-          "date_precision": {
-            "enum": [
-              "YEAR",
-              "MONTH",
-              "DAY",
-              "MONTH_DAY"
-            ],
-            "nullable": true,
-            "type": "string"
-          },
-          "entry_id": {
-            "type": "number"
-          },
-          "id": {
-            "type": "number"
-          },
-          "number": {
-            "nullable": true,
-            "type": "number"
-          },
-          "property": {
-            "enum": [
-              "TITLE",
-              "READING",
-              "CHINESE_TITLE",
-              "ENGLISH_TITLE",
-              "ALIAS",
-              "ORIGINAL_INTRO",
-              "CHINESE_INTRO",
-              "INTRO",
-              "GENRE_TEXT",
-              "SAMPLE_IMAGE",
-              "TITLE_LOGO",
-              "WEBSITE",
-              "JAN",
-              "ISBN",
-              "PRODUCT_CODE",
-              "CHANNEL_CODE",
-              "PLATFORM",
-              "LANGUAGE",
-              "PRICE",
-              "RELEASE_DATE",
-              "RELEASE_STATUS",
-              "AGE_RATING",
-              "BONUS",
-              "SPECIFICATION",
-              "COVER",
-              "MEDIUM",
-              "PUBLICATION_STATUS",
-              "VOLUME_NUMBER",
-              "VOLUME_COUNT",
-              "ORDER",
-              "BOOK_FORMAT",
-              "EDITION",
-              "PAGE_COUNT",
-              "TRIM_SIZE",
-              "NAME",
-              "IDENTIFIER",
-              "GENDER",
-              "ORGANIZATION_TYPE",
-              "LOCATION",
-              "END_DATE",
-              "FOUNDED_DATE",
-              "BIRTH_DATE",
-              "DEATH_DATE",
-              "LABEL",
-              "LABEL_NUMBER",
-              "OFFICIAL_INTRO",
-              "IMAGE",
-              "AGE",
-              "BIRTHDAY",
-              "HEIGHT",
-              "WEIGHT",
-              "MEASUREMENTS",
-              "BLOOD_TYPE",
-              "SITE_GROUP",
-              "CAST_ROLE",
-              "PROTAGONIST",
-              "CAPTURABLE",
-              "SERIES",
-              "VOLUME_SET",
-              "INCLUDED_VOLUME",
-              "INCLUDED_GAME",
-              "WORK",
-              "CHARACTER",
-              "APPEARANCE",
-              "CREDIT",
-              "PARENT",
-              "MEMBER",
-              "GAME_RELATION",
-              "SERIES_RELATION",
-              "ADAPTATION",
-              "APPEARANCE_RELATION",
-              "CHARACTER_RELATION",
-              "EXTERNAL_LINK"
-            ],
-            "type": "string"
-          },
-          "status": {
-            "enum": [
-              "ACTIVE",
-              "DEPRECATED"
-            ],
-            "type": "string"
-          },
-          "target": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EntryRefDto"
-              }
-            ],
-            "nullable": true,
-            "type": "object"
-          },
-          "text": {
-            "nullable": true,
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "entry_id",
-          "property",
-          "status",
-          "text",
-          "code",
-          "date",
-          "date_precision",
-          "amount",
-          "currency",
-          "number",
-          "target"
-        ],
-        "type": "object"
-      },
       "TopReporterDto": {
         "properties": {
           "count": {
@@ -60607,6 +60834,93 @@
           "notification",
           "system"
         ],
+        "type": "object"
+      },
+      "UpdateAgentDefaultsDto": {
+        "properties": {
+          "items": {
+            "description": "The actions to change; others keep theirs",
+            "items": {
+              "$ref": "#/components/schemas/AgentDefaultDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "UpdateAgentInstructionsDto": {
+        "properties": {
+          "text": {
+            "description": "Read into the prompt of every session; empty for none",
+            "maxLength": 50000,
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "type": "object"
+      },
+      "UpdateAgentMemoryDto": {
+        "properties": {
+          "path": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "UpdateAgentRuleDto": {
+        "properties": {
+          "action": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentAction"
+              }
+            ],
+            "description": "WRITE stands for every kind of write"
+          },
+          "effect": {
+            "enum": [
+              "ALLOW",
+              "DENY"
+            ],
+            "type": "string"
+          },
+          "entry_id": {
+            "description": "The entry the rule is for",
+            "minimum": 1,
+            "nullable": true,
+            "type": "number"
+          },
+          "host": {
+            "description": "The site the rule is for, as a host or an address on it; only for FETCH",
+            "maxLength": 2000,
+            "nullable": true,
+            "type": "string"
+          },
+          "note": {
+            "description": "Why; told to the bot when the rule refuses it",
+            "maxLength": 500,
+            "nullable": true,
+            "type": "string"
+          },
+          "pair_id": {
+            "description": "The second entry of a pair; needs entry_id",
+            "minimum": 1,
+            "nullable": true,
+            "type": "number"
+          }
+        },
         "type": "object"
       },
       "UpdateAiBudgetDto": {
@@ -61153,6 +61467,9 @@
               "moderation",
               "image_moderation",
               "epub_judge",
+              "wiki_intro_extract",
+              "wiki_intro_split",
+              "wiki_translate",
               "telegram_chat",
               "telegram_private",
               "novel_volume_align",
@@ -63632,6 +63949,40 @@
         ],
         "type": "object"
       },
+      "UpdateRunInboxDto": {
+        "properties": {
+          "delivery": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentDelivery"
+              }
+            ]
+          }
+        },
+        "required": [
+          "delivery"
+        ],
+        "type": "object"
+      },
+      "UpdateSessionSettingsDto": {
+        "properties": {
+          "daily_usd": {
+            "description": "USD the wiki bots may spend a day (Beijing time) before no new session starts; null for no cap",
+            "minimum": 0,
+            "nullable": true,
+            "type": "number"
+          },
+          "limits": {
+            "description": "Limits of a turn by kind of session; kinds left out keep theirs",
+            "items": {
+              "$ref": "#/components/schemas/SessionLimitDto"
+            },
+            "maxItems": 20,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "UpdateSourceLinkGroupsDto": {
         "properties": {
           "groups": {
@@ -63687,6 +64038,11 @@
         "properties": {
           "description": {
             "maxLength": 500,
+            "type": "string"
+          },
+          "instructions": {
+            "description": "Told to the bot after the brief of every session of this task, as written; empty for none",
+            "maxLength": 20000,
             "type": "string"
           },
           "name": {
@@ -65544,7 +65900,37 @@
         ],
         "type": "object"
       },
+      "WikiAgentAction": {
+        "enum": [
+          "WRITE",
+          "CHANGE",
+          "WITHDRAW",
+          "CREATE",
+          "MERGE",
+          "DELETE",
+          "WITHDRAW_INCLUSION",
+          "MOVE_WORK",
+          "FETCH"
+        ],
+        "type": "string"
+      },
+      "WikiAgentDelivery": {
+        "enum": [
+          "STEER",
+          "QUEUE"
+        ],
+        "type": "string"
+      },
+      "WikiAgentEffect": {
+        "enum": [
+          "ALLOW",
+          "ASK",
+          "DENY"
+        ],
+        "type": "string"
+      },
       "WikiAgentEnd": {
+        "description": "How the last turn ended",
         "enum": [
           "SELF",
           "IDLE",
@@ -65584,7 +65970,9 @@
           "LEAD",
           "SCOUT",
           "IMAGE",
-          "PATROL"
+          "PATROL",
+          "MEMORY",
+          "CHAT"
         ],
         "type": "string"
       },
@@ -65594,6 +65982,21 @@
           "PRESENT",
           "NOT_FOUND",
           "UNSURE"
+        ],
+        "type": "string"
+      },
+      "WikiAgentRequestKind": {
+        "enum": [
+          "QUESTION",
+          "PERMISSION"
+        ],
+        "type": "string"
+      },
+      "WikiAgentRequestState": {
+        "enum": [
+          "PENDING",
+          "ANSWERED",
+          "DISMISSED"
         ],
         "type": "string"
       },
@@ -65612,7 +66015,9 @@
           "PAUSED",
           "FINISHED",
           "HALTED",
-          "FAILED"
+          "FAILED",
+          "IDLE",
+          "WAITING"
         ],
         "type": "string"
       },
@@ -65669,6 +66074,24 @@
           "amendments"
         ],
         "type": "object"
+      },
+      "WikiRunGroup": {
+        "enum": [
+          "WAITING",
+          "RUNNING",
+          "TODAY",
+          "EARLIER"
+        ],
+        "type": "string"
+      },
+      "WikiRunStatus": {
+        "enum": [
+          "RUNNING",
+          "WAITING",
+          "IDLE",
+          "ERROR"
+        ],
+        "type": "string"
       },
       "WikiSection": {
         "enum": [
@@ -65752,24 +66175,6 @@
           "TRIAL",
           "AUTO",
           "SUGGESTED"
-        ],
-        "type": "string"
-      },
-      "WikiTodoKind": {
-        "enum": [
-          "SUGGESTED_EDIT",
-          "NEW_BOOK_PLACEMENT",
-          "NEW_GAME_PLACEMENT",
-          "POSSIBLE_DUPLICATE",
-          "CONSTRAINT_VIOLATION",
-          "SOURCE_MISMATCH",
-          "CLUE",
-          "DOWNSTREAM_DIFF",
-          "APPEARANCE_LABEL_CONFLICT",
-          "CHARACTER_GROUP_CANDIDATE",
-          "CREDIT_LINK_CANDIDATE",
-          "IDENTIFIER_CONFLICT",
-          "IMPORTED_NEEDS_SOURCE"
         ],
         "type": "string"
       },
@@ -66363,19 +66768,6 @@
           "draft_days",
           "lock_ttl_seconds",
           "import_max_mb"
-        ],
-        "type": "object"
-      },
-      "WriteEntryNoteDto": {
-        "properties": {
-          "text": {
-            "maxLength": 2000,
-            "minLength": 1,
-            "type": "string"
-          }
-        },
-        "required": [
-          "text"
         ],
         "type": "object"
       }
@@ -83432,6 +83824,326 @@
         ]
       }
     },
+    "/api/v3/admin/wiki/agent/memory": {
+      "get": {
+        "operationId": "AdminAgentMemoryController_getList",
+        "parameters": [
+          {
+            "description": "Only items at or under this path, such as entry/12, site or general",
+            "in": "query",
+            "name": "prefix",
+            "required": false,
+            "schema": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Words in the path or the text",
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AgentMemoryDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      },
+      "post": {
+        "operationId": "AdminAgentMemoryController_create",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAgentMemoryDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentMemoryCreatedDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/agent/memory/{id}": {
+      "delete": {
+        "operationId": "AdminAgentMemoryController_remove",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      },
+      "patch": {
+        "operationId": "AdminAgentMemoryController_update",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAgentMemoryDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/agent/permissions/defaults": {
+      "get": {
+        "operationId": "AdminAgentPermissionController_getDefaults",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AgentDefaultViewDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      },
+      "put": {
+        "operationId": "AdminAgentPermissionController_saveDefaults",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAgentDefaultsDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AgentDefaultViewDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/agent/permissions/rules": {
+      "get": {
+        "operationId": "AdminAgentPermissionController_getList",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "action",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/WikiAgentAction"
+            }
+          },
+          {
+            "description": "Only rules about this entry",
+            "in": "query",
+            "name": "entry_id",
+            "required": false,
+            "schema": {
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "description": "Only rules about this site or its parents",
+            "in": "query",
+            "name": "host",
+            "required": false,
+            "schema": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AgentRuleDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      },
+      "post": {
+        "operationId": "AdminAgentPermissionController_create",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAgentRuleDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentRuleCreatedDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/agent/permissions/rules/{id}": {
+      "delete": {
+        "operationId": "AdminAgentPermissionController_remove",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      },
+      "patch": {
+        "operationId": "AdminAgentPermissionController_update",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAgentRuleDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
     "/api/v3/admin/wiki/bots": {
       "get": {
         "operationId": "AdminBotController_getList",
@@ -83478,6 +84190,51 @@
               }
             },
             "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/bots/faults": {
+      "get": {
+        "operationId": "AdminBotController_getFaults",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/BotFaultDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "What keeps the wiki bots from working now and where it is fixed"
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/bots/today": {
+      "get": {
+        "operationId": "AdminBotController_getToday",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotTodayDto"
+                }
+              }
+            },
+            "description": "What the wiki bots did today, Beijing time"
           }
         },
         "tags": [
@@ -83868,154 +84625,6 @@
         },
         "responses": {
           "204": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/entries/{id}/notes": {
-      "get": {
-        "operationId": "AdminEntryNoteController_getList",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/EntryNoteDto"
-                  },
-                  "type": "array"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      },
-      "post": {
-        "operationId": "AdminEntryNoteController_create",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateEntryNoteDto"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "201": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/EntryNoteDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/entries/{id}/notes/{note_id}": {
-      "delete": {
-        "operationId": "AdminEntryNoteController_delete",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "in": "path",
-            "name": "note_id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      },
-      "patch": {
-        "operationId": "AdminEntryNoteController_update",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "in": "path",
-            "name": "note_id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/WriteEntryNoteDto"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/EntryNoteDto"
-                }
-              }
-            },
             "description": ""
           }
         },
@@ -84512,194 +85121,6 @@
         ]
       }
     },
-    "/api/v3/admin/wiki/merges": {
-      "post": {
-        "operationId": "AdminCandidateController_merge",
-        "parameters": [],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/MergeBatchDto"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "201": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MergeBatchResultDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/merges/candidates": {
-      "get": {
-        "operationId": "AdminCandidateController_getList",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "section",
-            "required": false,
-            "schema": {
-              "$ref": "#/components/schemas/WikiSection"
-            }
-          },
-          {
-            "in": "query",
-            "name": "source",
-            "required": false,
-            "schema": {
-              "enum": [
-                "bot",
-                "legacy"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page",
-            "required": true,
-            "schema": {
-              "default": 1,
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page_size",
-            "required": true,
-            "schema": {
-              "default": 10,
-              "maximum": 100,
-              "minimum": 1,
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "properties": {
-                    "items": {
-                      "items": {
-                        "$ref": "#/components/schemas/MergeCandidateDto"
-                      },
-                      "type": "array"
-                    },
-                    "meta": {
-                      "$ref": "#/components/schemas/PageMetaDto"
-                    }
-                  },
-                  "required": [
-                    "items",
-                    "meta"
-                  ],
-                  "type": "object"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/merges/counts": {
-      "get": {
-        "operationId": "AdminCandidateController_getCounts",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MergeCountsDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/notes": {
-      "get": {
-        "operationId": "AdminNoteController_getList",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "page",
-            "required": true,
-            "schema": {
-              "default": 1,
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page_size",
-            "required": true,
-            "schema": {
-              "default": 10,
-              "maximum": 100,
-              "minimum": 1,
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "properties": {
-                    "items": {
-                      "items": {
-                        "$ref": "#/components/schemas/EntryNoteItemDto"
-                      },
-                      "type": "array"
-                    },
-                    "meta": {
-                      "$ref": "#/components/schemas/PageMetaDto"
-                    }
-                  },
-                  "required": [
-                    "items",
-                    "meta"
-                  ],
-                  "type": "object"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
     "/api/v3/admin/wiki/overview": {
       "get": {
         "operationId": "AdminWikiOverviewController_get",
@@ -84930,138 +85351,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/QueueEntryDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/queue/holds": {
-      "delete": {
-        "operationId": "AdminQueueController_release",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "task_id",
-            "required": true,
-            "schema": {
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "description": "Entry ids; repeat the parameter or separate with commas",
-            "in": "query",
-            "name": "entry_ids",
-            "required": true,
-            "schema": {
-              "items": {
-                "type": "number"
-              },
-              "maxItems": 500,
-              "minItems": 1,
-              "type": "array"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      },
-      "get": {
-        "operationId": "AdminQueueController_getHolds",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "task_id",
-            "required": true,
-            "schema": {
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page",
-            "required": true,
-            "schema": {
-              "default": 1,
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page_size",
-            "required": true,
-            "schema": {
-              "default": 10,
-              "maximum": 100,
-              "minimum": 1,
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "properties": {
-                    "items": {
-                      "items": {
-                        "$ref": "#/components/schemas/LookupQueueItemDto"
-                      },
-                      "type": "array"
-                    },
-                    "meta": {
-                      "$ref": "#/components/schemas/PageMetaDto"
-                    }
-                  },
-                  "required": [
-                    "items",
-                    "meta"
-                  ],
-                  "type": "object"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      },
-      "post": {
-        "operationId": "AdminQueueController_hold",
-        "parameters": [],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/HoldLookupsDto"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/QueueCountDto"
                 }
               }
             },
@@ -85357,6 +85646,34 @@
             }
           },
           {
+            "description": "Only sessions in this status",
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/WikiRunStatus"
+            }
+          },
+          {
+            "description": "Only one group of the list: waiting on a person, running, last active today, or earlier (Beijing time)",
+            "in": "query",
+            "name": "group",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/WikiRunGroup"
+            }
+          },
+          {
+            "description": "Words in the entry name or lead title, or a session number",
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          {
             "in": "query",
             "name": "entry_id",
             "required": false,
@@ -85401,22 +85718,36 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "items": {
-                      "items": {
-                        "$ref": "#/components/schemas/RunListItemDto"
-                      },
-                      "type": "array"
-                    },
-                    "meta": {
-                      "$ref": "#/components/schemas/PageMetaDto"
-                    }
-                  },
-                  "required": [
-                    "items",
-                    "meta"
-                  ],
-                  "type": "object"
+                  "$ref": "#/components/schemas/RunListDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      },
+      "post": {
+        "operationId": "AdminRunController_create",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRunDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunCreatedDto"
                 }
               }
             },
@@ -85579,6 +85910,27 @@
         ]
       }
     },
+    "/api/v3/admin/wiki/runs/waiting": {
+      "get": {
+        "operationId": "AdminRunController_getWaiting",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunWaitingDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
     "/api/v3/admin/wiki/runs/{id}": {
       "get": {
         "operationId": "AdminRunController_getById",
@@ -85602,6 +85954,36 @@
               }
             },
             "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/runs/{id}/changes": {
+      "get": {
+        "operationId": "AdminRunController_getChanges",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunChangesDto"
+                }
+              }
+            },
+            "description": "What the edits the session saved changed, value by value; revert values with POST wiki/edits/:id/revert and statement_ids"
           }
         },
         "tags": [
@@ -85721,6 +86103,76 @@
         ]
       }
     },
+    "/api/v3/admin/wiki/runs/{id}/inbox/{inbox_id}": {
+      "delete": {
+        "operationId": "AdminRunController_cancelInbox",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "path",
+            "name": "inbox_id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      },
+      "patch": {
+        "operationId": "AdminRunController_updateInbox",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "path",
+            "name": "inbox_id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRunInboxDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
     "/api/v3/admin/wiki/runs/{id}/messages": {
       "post": {
         "operationId": "AdminRunController_sendMessage",
@@ -85753,6 +86205,129 @@
                 }
               }
             },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/runs/{id}/permissions/{request_id}/reply": {
+      "post": {
+        "operationId": "AdminRunController_reply",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReplyRunPermissionDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/runs/{id}/questions/{request_id}/answer": {
+      "post": {
+        "operationId": "AdminRunController_answer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswerRunQuestionDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/runs/{id}/questions/{request_id}/dismiss": {
+      "post": {
+        "operationId": "AdminRunController_dismiss",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DismissRunQuestionDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
             "description": ""
           }
         },
@@ -85855,6 +86430,50 @@
               }
             },
             "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/runs/{id}/stream": {
+      "get": {
+        "operationId": "AdminRunController_stream",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "description": "Events after this position",
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 200,
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Server-sent events: `events` carries the events after the given position as RunEventsDto, `session` the session as RunDetailDto whenever it changes, and `ping` keeps the stream open"
           }
         },
         "tags": [
@@ -85983,53 +86602,16 @@
         ]
       }
     },
-    "/api/v3/admin/wiki/sites/exclusions": {
+    "/api/v3/admin/wiki/settings/instructions": {
       "get": {
-        "operationId": "AdminSiteExclusionController_getList",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "page",
-            "required": true,
-            "schema": {
-              "default": 1,
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page_size",
-            "required": true,
-            "schema": {
-              "default": 10,
-              "maximum": 100,
-              "minimum": 1,
-              "type": "number"
-            }
-          }
-        ],
+        "operationId": "AdminSettingsController_getInstructions",
+        "parameters": [],
         "responses": {
           "200": {
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "items": {
-                      "items": {
-                        "$ref": "#/components/schemas/SiteExclusionDto"
-                      },
-                      "type": "array"
-                    },
-                    "meta": {
-                      "$ref": "#/components/schemas/PageMetaDto"
-                    }
-                  },
-                  "required": [
-                    "items",
-                    "meta"
-                  ],
-                  "type": "object"
+                  "$ref": "#/components/schemas/AgentInstructionsDto"
                 }
               }
             },
@@ -86040,25 +86622,25 @@
           "Admin Wiki"
         ]
       },
-      "post": {
-        "operationId": "AdminSiteExclusionController_create",
+      "put": {
+        "operationId": "AdminSettingsController_updateInstructions",
         "parameters": [],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateSiteExclusionDto"
+                "$ref": "#/components/schemas/UpdateAgentInstructionsDto"
               }
             }
           },
           "required": true
         },
         "responses": {
-          "201": {
+          "200": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SiteExclusionDto"
+                  "$ref": "#/components/schemas/AgentInstructionsDto"
                 }
               }
             },
@@ -86070,96 +86652,16 @@
         ]
       }
     },
-    "/api/v3/admin/wiki/sites/exclusions/{id}": {
-      "delete": {
-        "operationId": "AdminSiteExclusionController_delete",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/sites/notes": {
+    "/api/v3/admin/wiki/settings/sessions": {
       "get": {
-        "operationId": "AdminSiteNoteController_getList",
-        "parameters": [
-          {
-            "description": "Host name, or part of one",
-            "in": "query",
-            "name": "host",
-            "required": false,
-            "schema": {
-              "maxLength": 200,
-              "type": "string"
-            }
-          },
-          {
-            "description": "为真时只列出已作废的",
-            "in": "query",
-            "name": "retired",
-            "required": true,
-            "schema": {
-              "default": false,
-              "type": "boolean"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page",
-            "required": true,
-            "schema": {
-              "default": 1,
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page_size",
-            "required": true,
-            "schema": {
-              "default": 10,
-              "maximum": 100,
-              "minimum": 1,
-              "type": "number"
-            }
-          }
-        ],
+        "operationId": "AdminSettingsController_getSessions",
+        "parameters": [],
         "responses": {
           "200": {
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "items": {
-                      "items": {
-                        "$ref": "#/components/schemas/SiteNoteItemDto"
-                      },
-                      "type": "array"
-                    },
-                    "meta": {
-                      "$ref": "#/components/schemas/PageMetaDto"
-                    }
-                  },
-                  "required": [
-                    "items",
-                    "meta"
-                  ],
-                  "type": "object"
+                  "$ref": "#/components/schemas/SessionSettingsDto"
                 }
               }
             },
@@ -86170,75 +86672,14 @@
           "Admin Wiki"
         ]
       },
-      "post": {
-        "operationId": "AdminSiteNoteController_create",
+      "put": {
+        "operationId": "AdminSettingsController_updateSessions",
         "parameters": [],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateSiteNoteDto"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "201": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SiteNoteDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/sites/notes/{id}": {
-      "delete": {
-        "operationId": "AdminSiteNoteController_retire",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      },
-      "patch": {
-        "operationId": "AdminSiteNoteController_update",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RewriteSiteNoteDto"
+                "$ref": "#/components/schemas/UpdateSessionSettingsDto"
               }
             }
           },
@@ -86249,7 +86690,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SiteNoteDto"
+                  "$ref": "#/components/schemas/SessionSettingsDto"
                 }
               }
             },
@@ -87122,7 +87563,7 @@
         ],
         "responses": {
           "202": {
-            "description": "Brings the due items of the task forward; the bot takes them within its limit"
+            "description": "Starts one session of the task at once on a free slot of its bot, outside its time window and daily limit; the session shows among the running ones"
           }
         },
         "tags": [
@@ -87180,6 +87621,9 @@
                 "moderation",
                 "image_moderation",
                 "epub_judge",
+                "wiki_intro_extract",
+                "wiki_intro_split",
+                "wiki_translate",
                 "telegram_chat",
                 "telegram_private",
                 "novel_volume_align",
@@ -114470,14 +114914,6 @@
           },
           {
             "in": "query",
-            "name": "section",
-            "required": false,
-            "schema": {
-              "$ref": "#/components/schemas/WikiSection"
-            }
-          },
-          {
-            "in": "query",
             "name": "entry_type",
             "required": false,
             "schema": {
@@ -115778,14 +116214,6 @@
           },
           {
             "in": "query",
-            "name": "section",
-            "required": false,
-            "schema": {
-              "$ref": "#/components/schemas/WikiSection"
-            }
-          },
-          {
-            "in": "query",
             "name": "entry_type",
             "required": false,
             "schema": {
@@ -116938,251 +117366,6 @@
         },
         "tags": [
           "WikiSource"
-        ]
-      }
-    },
-    "/api/v3/wiki/todos": {
-      "get": {
-        "operationId": "WikiTodoController_getList",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "kind",
-            "required": false,
-            "schema": {
-              "enum": [
-                "SUGGESTED_EDIT",
-                "NEW_BOOK_PLACEMENT",
-                "NEW_GAME_PLACEMENT",
-                "POSSIBLE_DUPLICATE",
-                "CONSTRAINT_VIOLATION",
-                "SOURCE_MISMATCH",
-                "CLUE",
-                "DOWNSTREAM_DIFF",
-                "APPEARANCE_LABEL_CONFLICT",
-                "CHARACTER_GROUP_CANDIDATE",
-                "CREDIT_LINK_CANDIDATE",
-                "IDENTIFIER_CONFLICT",
-                "IMPORTED_NEEDS_SOURCE"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "status",
-            "required": false,
-            "schema": {
-              "enum": [
-                "OPEN",
-                "DONE",
-                "REJECTED"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "section",
-            "required": false,
-            "schema": {
-              "$ref": "#/components/schemas/WikiSection"
-            }
-          },
-          {
-            "in": "query",
-            "name": "entry_type",
-            "required": false,
-            "schema": {
-              "enum": [
-                "GAME",
-                "PRODUCT",
-                "SERIES",
-                "VOLUME",
-                "VOLUME_SET",
-                "BOOK",
-                "PERSON",
-                "ORGANIZATION",
-                "CHARACTER",
-                "APPEARANCE",
-                "FORM"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "entry_id",
-            "required": false,
-            "schema": {
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "description": "An entry together with its products, appearances, volumes and books",
-            "in": "query",
-            "name": "within",
-            "required": false,
-            "schema": {
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page",
-            "required": true,
-            "schema": {
-              "default": 1,
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page_size",
-            "required": true,
-            "schema": {
-              "default": 10,
-              "maximum": 100,
-              "minimum": 1,
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "properties": {
-                    "items": {
-                      "items": {
-                        "$ref": "#/components/schemas/TodoDto"
-                      },
-                      "type": "array"
-                    },
-                    "meta": {
-                      "$ref": "#/components/schemas/PageMetaDto"
-                    }
-                  },
-                  "required": [
-                    "items",
-                    "meta"
-                  ],
-                  "type": "object"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "WikiTodo"
-        ]
-      }
-    },
-    "/api/v3/wiki/todos/{id}": {
-      "get": {
-        "operationId": "WikiTodoController_getById",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TodoDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "WikiTodo"
-        ]
-      }
-    },
-    "/api/v3/wiki/todos/{id}/acceptance": {
-      "post": {
-        "operationId": "WikiTodoController_accept",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AcceptTodoDto"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "201": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/EditResultDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "WikiTodo"
-        ]
-      }
-    },
-    "/api/v3/wiki/todos/{id}/dismissal": {
-      "post": {
-        "operationId": "WikiTodoController_dismiss",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/DismissTodoDto"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "WikiTodo"
         ]
       }
     },

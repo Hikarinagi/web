@@ -27,7 +27,7 @@
   const name = computed(() => (data.value ? entityTitle('character', data.value.character) : ''))
 
   useHikariSeoMeta({
-    title: () => (name.value ? [`${name.value} · ${config.title}`, config.title] : config.title),
+    title: () => (name.value ? [`${name.value}的${config.title}`, config.title] : config.title),
   })
 </script>
 

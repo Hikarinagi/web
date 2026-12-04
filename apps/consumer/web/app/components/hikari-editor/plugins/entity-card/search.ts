@@ -26,7 +26,7 @@ interface PickedDisplay {
   title: string
   subtitle: string | null
   cover: HikariImageSource
-  meta: string | null
+  meta: string[] | null
 }
 
 // Discriminated union by `kind`:让 EntityCardSearch 的 insertItem 可以 switch + exhaustive
@@ -71,9 +71,9 @@ function topWorkCover(
   return topVotedMedia(covers)
 }
 
-function joinMeta(parts: Array<string | null | undefined>): string | null {
+function metaParts(parts: Array<string | null | undefined>): string[] | null {
   const cleaned = parts.filter((p): p is string => typeof p === 'string' && p.length > 0)
-  return cleaned.length > 0 ? cleaned.join(' · ') : null
+  return cleaned.length > 0 ? cleaned : null
 }
 
 type PickedFor<K extends PickedEntity['kind']> = Extract<PickedEntity, { kind: K }>
@@ -100,7 +100,7 @@ function galgameMap(raw: Schemas['GalgameSummaryDto']): PickedFor<'galgame'> {
       title,
       subtitle,
       cover,
-      meta: joinMeta(['Galgame', yearOf(raw.release_date as string | null), topProducerName]),
+      meta: metaParts(['Galgame', yearOf(raw.release_date as string | null), topProducerName]),
     },
     summary,
   }
@@ -126,7 +126,7 @@ function lightNovelMap(raw: Schemas['LightNovelSummaryDto']): PickedFor<'light_n
       title,
       subtitle,
       cover,
-      meta: joinMeta(['轻小说', yearOf(raw.publication_date as string | null), raw.author?.name]),
+      meta: metaParts(['轻小说', yearOf(raw.publication_date as string | null), raw.author?.name]),
     },
     summary,
   }
@@ -162,7 +162,7 @@ function lightNovelVolumeMap(
       title,
       subtitle: series,
       cover,
-      meta: joinMeta(['轻小说卷', volumeTag, yearOf(raw.publication_date as string | null)]),
+      meta: metaParts(['轻小说卷', volumeTag, yearOf(raw.publication_date as string | null)]),
     },
     summary,
   }
@@ -188,7 +188,7 @@ function mangaMap(raw: Schemas['MangaSummaryDto']): PickedFor<'manga'> {
       title,
       subtitle,
       cover,
-      meta: joinMeta(['漫画', yearOf(raw.publication_date as string | null)]),
+      meta: metaParts(['漫画', yearOf(raw.publication_date as string | null)]),
     },
     summary,
   }
@@ -202,7 +202,7 @@ function personMap(raw: Schemas['EntitySummaryDto']): PickedFor<'person'> {
   return {
     kind: 'person',
     entity_id: raw.id,
-    display: { title: raw.name, subtitle: null, cover: raw.cover, meta: '人物' },
+    display: { title: raw.name, subtitle: null, cover: raw.cover, meta: ['人物'] },
     summary,
   }
 }
@@ -215,7 +215,7 @@ function producerMap(raw: Schemas['EntitySummaryDto']): PickedFor<'producer'> {
   return {
     kind: 'producer',
     entity_id: raw.id,
-    display: { title: raw.name, subtitle: null, cover: raw.cover, meta: '厂商' },
+    display: { title: raw.name, subtitle: null, cover: raw.cover, meta: ['厂商'] },
     summary,
   }
 }
@@ -228,7 +228,7 @@ function characterMap(raw: Schemas['EntitySummaryDto']): PickedFor<'character'> 
   return {
     kind: 'character',
     entity_id: raw.id,
-    display: { title: raw.name, subtitle: null, cover: raw.cover, meta: '角色' },
+    display: { title: raw.name, subtitle: null, cover: raw.cover, meta: ['角色'] },
     summary,
   }
 }
@@ -249,7 +249,7 @@ function articleMap(raw: Schemas['ArticleSummaryDto']): PickedFor<'article'> {
       title: raw.title,
       subtitle: raw.creator ? displayName(raw.creator) : null,
       cover: raw.cover?.src ?? null,
-      meta: joinMeta(['文章', sectionName]),
+      meta: metaParts(['文章', sectionName]),
     },
     summary,
   }
@@ -272,7 +272,7 @@ function postMap(raw: Schemas['PostSummaryDto']): PickedFor<'post'> {
       title: raw.title,
       subtitle: raw.creator ? displayName(raw.creator) : null,
       cover: cover?.src ?? null,
-      meta: joinMeta(['图文', sectionName]),
+      meta: metaParts(['图文', sectionName]),
     },
     summary,
   }
@@ -286,7 +286,7 @@ function galgameRateMap(raw: Schemas['GalgameRateCardSummaryResDto']): PickedFor
       title: raw.galgame_title || '未命名作品',
       subtitle: null,
       cover: raw.galgame_cover,
-      meta: joinMeta(['Galgame 评分', raw.rate != null ? `${raw.rate} 分` : null]),
+      meta: metaParts(['Galgame 评分', raw.rate != null ? `${raw.rate} 分` : null]),
     },
     summary: raw,
   }
@@ -302,7 +302,7 @@ function lightNovelRateMap(
       title: raw.light_novel_title || '未命名作品',
       subtitle: null,
       cover: raw.light_novel_cover,
-      meta: joinMeta(['轻小说评分', raw.rate != null ? `${raw.rate} 分` : null]),
+      meta: metaParts(['轻小说评分', raw.rate != null ? `${raw.rate} 分` : null]),
     },
     summary: raw,
   }
@@ -316,7 +316,7 @@ function mangaRateMap(raw: Schemas['MangaRateCardSummaryResDto']): PickedFor<'ma
       title: raw.manga_title || '未命名作品',
       subtitle: null,
       cover: raw.manga_cover,
-      meta: joinMeta(['漫画评分', raw.rate != null ? `${raw.rate} 分` : null]),
+      meta: metaParts(['漫画评分', raw.rate != null ? `${raw.rate} 分` : null]),
     },
     summary: raw,
   }
@@ -332,7 +332,7 @@ function lotteryMap(raw: LotteryCardSummary): PickedFor<'lottery'> {
       title: raw.title,
       subtitle: lead ? translate('lottery.prize.summary', { name: lead.name, total }) : null,
       cover: lead?.image?.src ?? lead?.decoration?.image.src ?? null,
-      meta: translate('lottery.name'),
+      meta: [translate('lottery.name')],
     },
     summary: raw,
   }

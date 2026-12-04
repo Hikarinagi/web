@@ -3,7 +3,7 @@
   import { NuxtLink } from '#components'
   import type { MangaVolumePageData } from '~~/server/api/pages/manga-volumes/[id].get'
   import { dateText } from '~/features/entry/date'
-  import { creditRoleLabel } from '~/features/entry/labels'
+  import { roleLabel } from '~/features/entry/role'
   import { volumePrice } from '~/features/light-novel-volume/price'
   import { getMangaVolumeLabel } from '~/utils/media/manga'
 
@@ -20,7 +20,7 @@
   const groups = computed(() => {
     const map = new Map<string, { id: number; name: string }[]>()
     for (const item of props.people) {
-      const key = item.note || creditRoleLabel(item.code)
+      const key = item.note || roleLabel(item.code, 'SERIES')
       map.set(key, [...(map.get(key) ?? []), item.person])
     }
     return [...map].map(([key, people]) => ({ key, people }))

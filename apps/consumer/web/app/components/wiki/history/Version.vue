@@ -109,11 +109,11 @@
           <Text v-if="version.note" size="sm">{{ version.note }}</Text>
           <WikiBasis v-if="version.basis" :basis="version.basis" />
           <Card v-if="part?.comparison" :padded="false" class="overflow-hidden">
-            <WikiDiffTable :comparison="part.comparison" :names="names" />
+            <WikiDiffTable :comparison="part.comparison" :type="entry.type" :names="names" />
           </Card>
         </Stack>
       </Panel>
-      <WikiHistoryValues :content="version.content" :names="names" />
+      <WikiHistoryValues :content="version.content" :type="entry.type" :names="names" />
       <Inline justify="between">
         <Button
           v-if="version.number > 1"

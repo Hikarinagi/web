@@ -39,11 +39,10 @@
 
     <Stack gap="xs" class="min-w-0 flex-1">
       <Text as="p" size="sm" truncate class="font-bold">{{ name }}</Text>
-      <Inline gap="none" align="center" :wrap="false" class="min-w-0 gap-1.5">
+      <Inline gap="sm" align="center" :wrap="false" class="min-w-0">
         <Text v-if="original" as="span" size="xs" tone="muted" truncate class="min-w-0">
           {{ original }}
         </Text>
-        <Text v-if="original" as="span" size="xs" tone="muted" class="shrink-0">·</Text>
         <Text as="span" size="xs" tone="muted" class="shrink-0">{{ meta }}</Text>
       </Inline>
     </Stack>

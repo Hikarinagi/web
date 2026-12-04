@@ -12,7 +12,7 @@
 </script>
 
 <template>
-  <Inline align="center" gap="none" class="mt-3 gap-1.5 text-muted">
+  <Inline align="center" gap="sm" class="mt-3 text-muted">
     <Users class="size-3.5" />
     <Text as="span" size="xs" tone="muted">
       <Text as="strong" size="xs" weight="semibold" class="text-fg">
@@ -20,7 +20,6 @@
       </Text>
       关注
     </Text>
-    <Text as="span" size="xs" tone="muted">·</Text>
     <Text as="span" size="xs" tone="muted">
       <Text as="strong" size="xs" weight="semibold" class="text-fg">{{ followerCount }}</Text>
       粉丝

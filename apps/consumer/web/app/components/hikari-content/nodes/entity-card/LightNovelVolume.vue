@@ -4,7 +4,7 @@
   import type { EditorNode } from '@hikarinagi/editor-schema'
   import { useContentSummaries } from '../../composables/useContentSummaries'
   import { entityHref } from './links'
-  import { joinMeta, yearOf } from './format'
+  import { metaParts, yearOf } from './format'
   import { workCardTone } from './tone'
 
   defineOptions({ name: 'HikariContentNodesEntityCardLightNovelVolume' })
@@ -38,7 +38,7 @@
     return typeof n === 'number' ? `第 ${n} 卷` : null
   })
   const meta = computed(() =>
-    joinMeta(['轻小说卷', volumeTag.value, yearOf(summary.value?.publication_date)]),
+    metaParts(['轻小说卷', volumeTag.value, yearOf(summary.value?.publication_date)]),
   )
   const cover = computed(() => summary.value?.top_cover ?? null)
   const hasBackdrop = computed(() => !!cover.value)
@@ -73,9 +73,17 @@
         <Text v-if="summary?.series_name" as="span" size="xs" truncate :class="tone.subtitle">
           {{ summary.series_name }}
         </Text>
-        <Text v-if="meta" as="span" size="xs" :class="cn('tracking-wide', tone.meta)">
-          {{ meta }}
-        </Text>
+        <Inline v-if="meta" gap="sm">
+          <Text
+            v-for="part in meta"
+            :key="part"
+            as="span"
+            size="xs"
+            :class="cn('tracking-wide', tone.meta)"
+          >
+            {{ part }}
+          </Text>
+        </Inline>
       </Stack>
     </Inline>
   </HikariContentNodesEntityCardContainer>

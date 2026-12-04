@@ -9,10 +9,8 @@
   const to = computed(() => (props.work ? workPath(props.work.work_type, props.work.id) : '#'))
   const meta = computed(() =>
     props.work
-      ? [workTypeLabel(props.work.work_type), props.work.byline, props.work.year]
-          .filter(Boolean)
-          .join(' · ')
-      : '',
+      ? [workTypeLabel(props.work.work_type), props.work.byline, props.work.year].filter(Boolean)
+      : [],
   )
 </script>
 
@@ -42,18 +40,29 @@
           <Text v-if="work.original_title" as="p" size="xs" tone="muted" class="line-clamp-1">
             {{ work.original_title }}
           </Text>
-          <Text v-if="meta" as="p" size="xs" tone="muted" class="line-clamp-1">{{ meta }}</Text>
+          <Inline v-if="meta.length" gap="sm" :wrap="false" class="min-w-0">
+            <Text
+              v-for="(part, index) in meta"
+              :key="index"
+              as="span"
+              size="xs"
+              tone="muted"
+              truncate
+            >
+              {{ part }}
+            </Text>
+          </Inline>
 
           <Inline
             v-if="work.average_rate != null"
             gap="none"
             align="center"
             wrap
-            class="mt-auto gap-x-1.5 gap-y-0.5 pt-1"
+            class="mt-auto gap-x-2 gap-y-0.5 pt-1"
           >
             <Rating :model-value="work.average_rate" :max="10" :stars="5" readonly size="sm" />
             <Text as="span" size="sm" weight="semibold">{{ work.average_rate.toFixed(1) }}</Text>
-            <Text as="span" size="xs" tone="muted">· {{ work.rated_count }} 人评分</Text>
+            <Text as="span" size="xs" tone="muted">{{ work.rated_count }} 人评分</Text>
           </Inline>
           <Text v-else as="p" size="xs" tone="muted" class="mt-auto pt-1">暂无评分</Text>
         </Stack>

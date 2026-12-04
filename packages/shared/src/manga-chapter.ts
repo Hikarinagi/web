@@ -72,7 +72,7 @@ export function mangaChapterHeading(item: MangaChapterLabelSource): string {
   const title = item.title?.trim()
   if (!title || mangaReadingUnit(item.chapter_type) === 'extra') return label
   if (mangaChapterLabel({ ...item, volume_set: null }).startsWith(title)) return label
-  return `${label} · ${title}`
+  return `${label}　${title}`
 }
 
 function numeric(value: string | null): number {

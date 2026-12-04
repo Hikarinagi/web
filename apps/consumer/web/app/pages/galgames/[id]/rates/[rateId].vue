@@ -2,7 +2,7 @@
   import { Stack } from '@hina-ui/vue'
   import { commentFocusId } from '~/features/comment/comment'
   import { COMMENT_DETAIL_ACTIONS_KEY } from '~/features/comment/detailBar'
-  import { GALGAME_RATE_DIMENSIONS, GALGAME_STATUS_LABEL } from '~/features/galgame/rate'
+  import { GALGAME_RATE_DIMENSIONS } from '~/features/galgame/rate'
   import { pickRateDimensions } from '~/features/rate/dimensions'
   import { ratePath } from '~/features/rate/permalink'
   import { GALGAME_STATUS_ICON } from '~/features/rate/status-icon'
@@ -66,7 +66,7 @@
         :rate="data.rate"
         :following="data.author?.is_following ?? false"
         :dimensions="dimensions"
-        :status-label="status ? GALGAME_STATUS_LABEL[status] : null"
+        :status-label="codeText('galgameRateStatus', status)"
         :status-icon="status ? GALGAME_STATUS_ICON[status] : null"
       />
 

@@ -37,8 +37,8 @@
         </Button>
       </Inline>
       <Text size="xs" tone="muted">
-        <template v-if="streak !== null">当前连续签到 {{ streak }} 天 ·</template>
-        历史最长连续签到 {{ longest }} 天
+        <template v-if="streak !== null">当前连续签到 {{ streak }} 天，</template>历史最长连续签到
+        {{ longest }} 天
       </Text>
     </Stack>
   </Panel>

@@ -5,12 +5,7 @@
   import type { MangaPageData } from '~~/server/api/pages/mangas/[id].get'
   import type { WorkStatusOption } from '~/components/work/StatusMenu.vue'
   import { useMangaRate } from '~/features/manga/useMangaRate'
-  import {
-    MANGA_STATUS_LABEL,
-    MANGA_STATUS_ORDER,
-    MANGA_STATUS_SUB,
-    type MangaRateStatus,
-  } from '~/features/manga/rate'
+  import { MANGA_STATUS_ORDER, MANGA_STATUS_SUB, type MangaRateStatus } from '~/features/manga/rate'
   import { MANGA_STATUS_ICON as STATUS_ICON } from '~/features/rate/status-icon'
   import { contentsUnits, continueTarget } from '~/features/manga/contents'
 
@@ -39,7 +34,7 @@
 
   const statusOptions: WorkStatusOption[] = MANGA_STATUS_ORDER.map(value => ({
     value,
-    label: MANGA_STATUS_LABEL[value],
+    label: codeText('mangaRateStatus', value),
     sub: MANGA_STATUS_SUB[value],
     icon: STATUS_ICON[value],
   }))

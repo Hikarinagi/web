@@ -4,7 +4,6 @@
   import { entryRating } from '~/features/entry/rating'
   import { usePageTone } from '~/features/entry/usePageTone'
   import { tagRoute } from '~/features/light-novel/explore'
-  import { LIGHT_NOVEL_STATUS_LABEL, type LightNovelRateStatus } from '~/features/light-novel/rate'
   import { shelfGroups } from '~/features/light-novel/sets'
   import { useLightNovelRate } from '~/features/light-novel/useLightNovelRate'
   import { topVotedMedia } from '~/utils/media/image'
@@ -31,9 +30,7 @@
       text: item.rate_content,
       spoiler: item.is_spoiler,
       rater: item.rater,
-      status: item.status
-        ? LIGHT_NOVEL_STATUS_LABEL[item.status as LightNovelRateStatus]
-        : undefined,
+      status: codeText('lightNovelRateStatus', item.status) ?? undefined,
       likes: item.like_count,
       liked: item.my_value === 1,
       date: item.created_at.slice(0, 10),

@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { Button, Inline, Select, Stack, Text } from '@hina-ui/vue'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
-  import type { DeprecationReason, ValueDraft } from '~/features/wiki/editor/draft'
+  import type { DeprecationReason, EditableEntry, ValueDraft } from '~/features/wiki/editor/draft'
   import type { ReviewRow } from '~/features/wiki/editor/review'
   import { RATING_LABELS } from '~/utils/media/image'
   import { qualifierText, reasonLabel, valueText } from '~/features/wiki/value-text'
@@ -9,14 +9,14 @@
 
   defineOptions({ name: 'WikiSaveRow' })
 
-  const props = defineProps<{ row: ReviewRow }>()
+  const props = defineProps<{ row: ReviewRow; type: EditableEntry['type'] }>()
   const editor = inject(ENTRY_EDITOR)!
   const { t } = useLocaleText()
 
   const describe = (value: ValueDraft | null) => {
     if (!value) return ''
     const qualifier = qualifierText(value)
-    const text = valueText({ ...value, property: props.row.property }) || '空'
+    const text = valueText({ ...value, property: props.row.property }, props.type) || '空'
     return qualifier ? `${text}（${qualifier}）` : text
   }
   const before = computed(() =>

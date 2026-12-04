@@ -5,6 +5,6 @@ export function publicationStatusLabel(
   t: typeof translate = translate,
 ): string | null {
   return code === 'ONGOING' || code === 'COMPLETED' || code === 'HIATUS'
-    ? t(`book.status.${code}`)
+    ? t(`code.publicationStatus.${code}`)
     : null
 }

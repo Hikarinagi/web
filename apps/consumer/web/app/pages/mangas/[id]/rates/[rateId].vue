@@ -2,7 +2,6 @@
   import { Stack } from '@hina-ui/vue'
   import { commentFocusId } from '~/features/comment/comment'
   import { COMMENT_DETAIL_ACTIONS_KEY } from '~/features/comment/detailBar'
-  import { MANGA_STATUS_LABEL } from '~/features/manga/rate'
   import { ratePath } from '~/features/rate/permalink'
   import { MANGA_STATUS_ICON } from '~/features/rate/status-icon'
 
@@ -62,7 +61,7 @@
         :rate="data.rate"
         :following="data.author?.is_following ?? false"
         :dimensions="[]"
-        :status-label="status ? MANGA_STATUS_LABEL[status] : null"
+        :status-label="codeText('mangaRateStatus', status)"
         :status-icon="status ? MANGA_STATUS_ICON[status] : null"
       />
 

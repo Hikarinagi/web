@@ -7,8 +7,8 @@ describe('book page meta outside a Nuxt instance', () => {
   const stub = (globalThis as { useNuxtApp?: unknown }).useNuxtApp
   const t = (key: string, params: Record<string, unknown> = {}) =>
     ({
-      'book.status.COMPLETED': '已完结',
-      'book.status.HIATUS': '中断',
+      'code.publicationStatus.COMPLETED': '已完结',
+      'code.publicationStatus.HIATUS': '中断',
       'book.volume.number': `第 ${String(params.number)} 卷`,
     })[key] ?? key
 
@@ -83,9 +83,9 @@ describe('book page meta outside a Nuxt instance', () => {
     )
 
     expect(novel.title).toBe('「银河英雄传说」田中芳樹 轻小说')
-    expect(novel.description.at(-1)).toContain('共 10 卷 · 已完结')
+    expect(novel.description.at(-1)).toContain('共 10 卷，已完结')
     expect(manga.title).toBe('「剑风传奇」三浦建太郎 漫画')
-    expect(manga.description.at(-1)).toContain('单行本 2 卷 · 中断')
+    expect(manga.description.at(-1)).toContain('单行本 2 卷，中断')
     expect(volume.title).toBe('「剑风传奇」第 41 卷 漫画单行本')
   })
 })

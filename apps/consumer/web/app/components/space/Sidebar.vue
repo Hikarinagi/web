@@ -59,7 +59,7 @@
 
     <Panel
       v-if="going.items.length"
-      title="正在玩 · 正在读"
+      title="正在玩 / 正在读"
       :count="going.meta.total_items"
       :padded="false"
     >

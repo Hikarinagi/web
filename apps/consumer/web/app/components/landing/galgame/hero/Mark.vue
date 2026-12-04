@@ -1,7 +1,6 @@
 <script setup lang="ts">
   import type { WorkStatusOption } from '~/components/work/StatusMenu.vue'
   import {
-    GALGAME_STATUS_LABEL,
     GALGAME_STATUS_ORDER,
     GALGAME_STATUS_SUB,
     type GalgameRateStatus,
@@ -16,7 +15,7 @@
   const rate = useGalgameRate(props.galgameId, null)
   const options: WorkStatusOption[] = GALGAME_STATUS_ORDER.map(value => ({
     value,
-    label: GALGAME_STATUS_LABEL[value],
+    label: codeText('galgameRateStatus', value),
     sub: GALGAME_STATUS_SUB[value],
     icon: GALGAME_STATUS_ICON[value],
   }))

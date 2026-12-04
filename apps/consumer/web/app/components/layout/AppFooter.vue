@@ -36,8 +36,11 @@
 
       <Flex direction="col" gap="md" class="md:flex-row md:items-center md:gap-5">
         <Stack gap="xs" class="order-2 md:order-1 md:items-end">
-          <Text as="p" size="sm" tone="muted">
-            {{ t('layout.footer.copyright', { year, name: SITE_CONFIG.name }) }}
+          <Inline gap="sm" align="baseline">
+            <Text as="span" size="sm" tone="muted">
+              {{ t('layout.footer.copyright', { year, name: SITE_CONFIG.name }) }}
+            </Text>
+            <Text as="span" size="sm" tone="muted">{{ t('layout.footer.rights') }}</Text>
             <Button
               v-tooltip="buildLabel"
               variant="link"
@@ -48,7 +51,7 @@
             >
               {{ appVersion }}
             </Button>
-          </Text>
+          </Inline>
           <Inline gap="md" :wrap="false">
             <Link
               v-if="flags.app_download"

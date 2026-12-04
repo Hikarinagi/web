@@ -1,14 +1,6 @@
-import {
-  ageRatingLabel,
-  channelLabel,
-  creditRoleLabel,
-  releaseStatusLabel,
-  versionKindLabel,
-} from '~/features/entry/labels'
-import { RELATION_LABELS, langLabel } from '~/features/galgame/labels'
-import { platformLabel } from '~/features/galgame/platforms'
+import { PROPERTY_CODE_FAMILY } from '@hikarinagi/shared'
 import type { components } from '@hikarinagi/api-contract/v3'
-import { CODE_LABELS, identifierLabel } from './codes'
+import { codeText } from '~/utils/i18n'
 
 export type WikiProperty = components['schemas']['PropertyDefinitionDto']['property']
 type DeprecationReason = components['schemas']['WithdrawOperationDto']['reason']
@@ -42,16 +34,8 @@ export const LONG_PROPERTIES: readonly WikiProperty[] = [
 ]
 
 export function codeLabel(property: WikiProperty, code: string): string {
-  if (property === 'PLATFORM') return platformLabel(code)
-  if (property === 'LANGUAGE') return langLabel(code)
-  if (property === 'RELEASE_STATUS') return releaseStatusLabel(code) ?? code
-  if (property === 'AGE_RATING') return ageRatingLabel(code) ?? code
-  if (property === 'CHANNEL_CODE') return channelLabel(code)
-  if (property === 'CREDIT') return creditRoleLabel(code)
-  if (property === 'INCLUDED_GAME') return versionKindLabel(code) ?? code
-  if (property === 'GAME_RELATION') return RELATION_LABELS[code] ?? code
-  if (property === 'IDENTIFIER') return identifierLabel(code)
-  return CODE_LABELS[property]?.[code] ?? code
+  const family = PROPERTY_CODE_FAMILY[property]
+  return (family && codeText(family, code)) || code
 }
 
 export function relationLead(code: string | null, side: 'held' | 'given'): string {

@@ -5,7 +5,6 @@
   import type { WorkStatusOption } from '~/components/work/StatusMenu.vue'
   import { useLightNovelRate } from '~/features/light-novel/useLightNovelRate'
   import {
-    LIGHT_NOVEL_STATUS_LABEL,
     LIGHT_NOVEL_STATUS_ORDER,
     LIGHT_NOVEL_STATUS_SUB,
     type LightNovelRate,
@@ -64,7 +63,7 @@
 
   const statusOptions: WorkStatusOption[] = LIGHT_NOVEL_STATUS_ORDER.map(value => ({
     value,
-    label: LIGHT_NOVEL_STATUS_LABEL[value],
+    label: codeText('lightNovelRateStatus', value),
     sub: LIGHT_NOVEL_STATUS_SUB[value],
     icon: STATUS_ICON[value],
   }))

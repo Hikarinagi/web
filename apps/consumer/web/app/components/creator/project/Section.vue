@@ -78,7 +78,10 @@
           />
           <WorkbenchProjectStatusTag :status="item.status" class="shrink-0" />
         </Inline>
-        <Text size="xs" tone="muted">{{ item.mode }} · {{ timeFormat(item.at) }}</Text>
+        <Inline gap="sm">
+          <Text size="xs" tone="muted">{{ item.mode }}</Text>
+          <Text size="xs" tone="muted">{{ timeFormat(item.at) }}</Text>
+        </Inline>
       </NuxtLink>
     </Stack>
     <CreatorEmpty v-else text="没有正在进行的投稿。" />

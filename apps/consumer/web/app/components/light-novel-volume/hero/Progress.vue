@@ -26,13 +26,13 @@
       gap="none"
       align="center"
       wrap
-      class="justify-center gap-x-1.5 gap-y-0.5 lg:justify-start"
+      class="justify-center gap-x-2 gap-y-0.5 lg:justify-start"
     >
       <template v-if="started">
         <Text as="span" size="xs" weight="medium" :tone="finished ? 'success' : 'default'">
           {{ finished ? '已读完' : `已读 ${Math.round(pct)}%` }}
         </Text>
-        <Text v-if="marked" as="span" size="xs" tone="muted">· 手动标记</Text>
+        <Text v-if="marked" as="span" size="xs" tone="muted">手动标记</Text>
         <template v-else>
           <Text
             v-if="progress?.current_chapter_title"
@@ -42,24 +42,22 @@
             truncate
             class="min-w-0"
           >
-            · 上次读到「{{ progress.current_chapter_title }}」
+            上次读到「{{ progress.current_chapter_title }}」
           </Text>
           <Text v-if="progress" as="span" size="xs" tone="muted">
-            · {{ timeFromNow(progress.last_read) }}
+            {{ timeFromNow(progress.last_read) }}
           </Text>
         </template>
       </template>
       <Text v-else as="span" size="xs" tone="muted">在别处读过？</Text>
 
-      <Inline v-if="markable" as="span" gap="none" align="center" :wrap="false" class="gap-x-1.5">
-        <Text v-if="started" as="span" size="xs" tone="muted">·</Text>
-        <LightNovelVolumeHeroFinishMark
-          :volume-id="volumeId"
-          :progress="progress"
-          :preceding-count="precedingCount"
-          @change="emit('change', $event)"
-        />
-      </Inline>
+      <LightNovelVolumeHeroFinishMark
+        v-if="markable"
+        :volume-id="volumeId"
+        :progress="progress"
+        :preceding-count="precedingCount"
+        @change="emit('change', $event)"
+      />
     </Inline>
 
     <Progress

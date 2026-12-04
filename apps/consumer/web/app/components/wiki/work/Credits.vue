@@ -1,10 +1,10 @@
 <script setup lang="ts">
   import { Empty, Grid, Inline, Panel, Select, Stack } from '@hina-ui/vue'
+  import { roleLabel } from '~/features/entry/role'
   import { EDITOR_SIDE } from '~/features/wiki/composables/useEditorSide'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
   import { creditSections, repeatedCredits, splitColumns } from '~/features/wiki/editor/credits'
   import { emptyValue, type PropertyDefinition } from '~/features/wiki/editor/draft'
-  import { codeLabel } from '~/features/wiki/values'
 
   defineOptions({ name: 'WikiWorkCredits' })
 
@@ -13,16 +13,15 @@
   const side = inject(EDITOR_SIDE, null)
   const { t } = useLocaleText()
   const view = computed(() => editor.property(props.entry, props.definition.property))
+  const type = computed(() => editor.typeOf(props.entry))
   const roles = computed(() => props.definition.codes ?? [])
   const options = computed(() =>
-    roles.value.map(code => ({ value: code, label: codeLabel(props.definition.property, code) })),
+    roles.value.map(code => ({ value: code, label: roleLabel(code, type.value) })),
   )
   const sections = computed(() =>
     creditSections(view.value.values, roles.value).map(section => ({
       ...section,
-      label: section.code
-        ? codeLabel(props.definition.property, section.code)
-        : t('wiki.credit.noRole'),
+      label: section.code ? roleLabel(section.code, type.value) : t('wiki.credit.noRole'),
     })),
   )
   const columns = computed(() => splitColumns(sections.value))

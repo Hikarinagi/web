@@ -23,7 +23,7 @@ import workbench from './workbench'
 
 export default {
   article,
-  book: { ...book, status: SHARED_MESSAGES['zh-CN'].book.status },
+  book,
   common,
   contribute,
   download,
@@ -44,4 +44,5 @@ export default {
   wiki,
   workbench,
   bizCode: SHARED_MESSAGES['zh-CN'].bizCode,
+  code: SHARED_MESSAGES['zh-CN'].code,
 }

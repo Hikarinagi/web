@@ -44,7 +44,7 @@
           《{{ item.work_ref.title }}》
         </Link>
       </WorkCardTrigger>
-      <Text v-if="hours" as="span" tone="muted">· {{ timeLabel }} {{ hours }}</Text>
+      <Text v-if="hours" as="span" tone="muted">，{{ timeLabel }} {{ hours }}</Text>
     </Text>
   </Inline>
 </template>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import type { components } from '@hikarinagi/api-contract/v3'
   import { Stack, Text } from '@hina-ui/vue'
   import type { Withdrawal } from '~/features/wiki/changes'
   import {
@@ -12,6 +13,7 @@
   defineOptions({ name: 'WikiDiffValue' })
 
   const props = defineProps<{
+    type: components['schemas']['EntryType']
     property: WikiProperty
     before: ComparedStatement | null
     after: ComparedStatement | null
@@ -22,7 +24,7 @@
   const describe = (statement: ComparedStatement | null) => {
     if (!statement) return ''
     const qualifier = qualifierText(statement)
-    return `${valueText(statement)}${qualifier ? `（${qualifier}）` : ''}`
+    return `${valueText(statement, props.type)}${qualifier ? `（${qualifier}）` : ''}`
   }
   const removed = (statement: ComparedStatement | null) => statement?.status === 'DEPRECATED'
   const shown = computed(() => ({

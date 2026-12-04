@@ -53,9 +53,12 @@
       </IconButton>
     </Inline>
 
-    <Text v-if="item.volume" :size="caption" tone="faint" truncate>
-      {{ item.file.name }} · {{ (item.file.size / 1048576).toFixed(1) }} MB
-    </Text>
+    <Inline v-if="item.volume" gap="sm" :wrap="false" class="min-w-0">
+      <Text :size="caption" tone="faint" truncate>{{ item.file.name }}</Text>
+      <Text :size="caption" tone="faint" class="shrink-0">
+        {{ (item.file.size / 1048576).toFixed(1) }} MB
+      </Text>
+    </Inline>
     <Text v-if="item.error" :size="caption" tone="muted">{{ item.error }}</Text>
     <Text v-else-if="status.hint" :size="caption" tone="muted">{{ status.hint }}</Text>
     <List v-if="reasons.length">

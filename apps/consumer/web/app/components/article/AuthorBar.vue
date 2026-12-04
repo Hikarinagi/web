@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { Button, Inline, NumberFormat, Stack, Text, Time } from '@hina-ui/vue'
+  import { Button, Inline, NumberFormat, Stack, Time } from '@hina-ui/vue'
   import { Eye, Pencil } from '@lucide/vue'
   import type { ArticlePageData } from '~~/server/api/pages/articles/[id].get'
   import { useArticleOwnerActions } from '~/features/article/useArticleOwnerActions'
@@ -27,7 +27,6 @@
       </Inline>
       <Inline gap="sm" class="text-xs text-muted">
         <Time :value="createdAt" format="date" />
-        <Text as="span" size="xs" tone="muted">·</Text>
         <Inline as="span" gap="xs">
           <Eye class="size-3.5" />
           <NumberFormat :value="viewCount" />

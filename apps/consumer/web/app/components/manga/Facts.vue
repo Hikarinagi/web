@@ -12,8 +12,8 @@
   import type { MangaPageData } from '~~/server/api/pages/mangas/[id].get'
   import { dateText } from '~/features/entry/date'
   import { creditRoleLabel } from '~/features/entry/labels'
+  import { roleLabel } from '~/features/entry/role'
   import { publicationStatusLabel } from '~/features/entry/status'
-  import { MANGA_AUDIENCE_LABELS, MANGA_READING_MODE_LABELS } from '~/features/manga/labels'
 
   defineOptions({ name: 'MangaFacts' })
   const props = defineProps<{
@@ -38,12 +38,12 @@
   const groups = computed(() => {
     const map = new Map<string, { id: number | null; name: string }[]>()
     for (const item of props.people) {
-      const label = item.note || creditRoleLabel(item.code)
+      const label = item.note || roleLabel(item.code, 'SERIES')
       map.set(label, [...(map.get(label) ?? []), item.person])
     }
     for (const item of props.manga.credit_names) {
       if (ORGANIZATION_ROLES.includes(item.code)) continue
-      const label = creditRoleLabel(item.code)
+      const label = roleLabel(item.code, 'SERIES')
       map.set(label, [...(map.get(label) ?? []), { id: null, name: item.name }])
     }
     return [...map].map(([label, people]) => ({ label, people }))
@@ -172,11 +172,13 @@
     </template>
     <template v-if="manga.audience">
       <DescriptionTerm>读者对象</DescriptionTerm>
-      <DescriptionDetails>{{ MANGA_AUDIENCE_LABELS[manga.audience] }}</DescriptionDetails>
+      <DescriptionDetails>{{ t(`code.mangaAudience.${manga.audience}`) }}</DescriptionDetails>
     </template>
     <template v-if="manga.reading_mode">
       <DescriptionTerm>阅读方向</DescriptionTerm>
-      <DescriptionDetails>{{ MANGA_READING_MODE_LABELS[manga.reading_mode] }}</DescriptionDetails>
+      <DescriptionDetails>{{
+        t(`code.mangaReadingMode.${manga.reading_mode}`)
+      }}</DescriptionDetails>
     </template>
     <template v-if="manga.homepage">
       <DescriptionTerm>官网</DescriptionTerm>

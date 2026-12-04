@@ -35,9 +35,10 @@
       :assisted="totals.assisted"
       :threshold="project.machine_label_percent"
     />
-    <Text v-else-if="totals.segments" size="xs" tone="muted" class="shrink-0 tabular-nums">
-      {{ chapters.length }} 章 · {{ totals.segments }} 段
-    </Text>
+    <Inline v-else-if="totals.segments" gap="sm" :wrap="false" class="shrink-0">
+      <Text size="xs" tone="muted" class="tabular-nums">{{ chapters.length }} 章</Text>
+      <Text size="xs" tone="muted" class="tabular-nums">{{ totals.segments }} 段</Text>
+    </Inline>
     <WorkbenchPresence :users="online" class="max-lg:hidden" />
   </Inline>
 </template>

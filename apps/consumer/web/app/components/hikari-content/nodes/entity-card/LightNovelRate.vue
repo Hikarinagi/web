@@ -78,7 +78,7 @@
         >
           <UserName v-if="rater" :user="rater" :handle="false" class="min-w-0 shrink truncate" />
           <Text as="span" size="xs" class="shrink-0">
-            {{ rater ? '的评分 · 轻小说评分' : '轻小说评分' }}
+            {{ rater ? '的轻小说评分' : '轻小说评分' }}
           </Text>
         </Inline>
         <Text

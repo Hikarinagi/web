@@ -40,7 +40,7 @@
 
   const describe = (statement: EntryStatement) => {
     const qualifier = qualifierText(statement)
-    const text = valueText(statement) || t('wiki.merge.empty')
+    const text = valueText(statement, props.data.kept.type) || t('wiki.merge.empty')
     return qualifier ? t('wiki.merge.qualified', { text, qualifier }) : text
   }
   const clashing = computed(

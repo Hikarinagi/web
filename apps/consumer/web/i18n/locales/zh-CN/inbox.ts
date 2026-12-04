@@ -12,10 +12,10 @@ export default {
     system: '系统',
   },
   checkIn: {
-    done: '签到成功 · {date}',
+    done: '签到成功：{date}',
     gained: '获得',
     streak: '连续签到{days}天达成，',
-    madeUp: '补签成功 · {date}',
+    madeUp: '补签成功：{date}',
     spent: '消耗',
     card: '补签卡 × 1',
   },

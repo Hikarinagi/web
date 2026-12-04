@@ -4,7 +4,7 @@
   import type { EditorNode } from '@hikarinagi/editor-schema'
   import { useContentSummaries } from '../../composables/useContentSummaries'
   import { entityHref } from './links'
-  import { joinMeta } from './format'
+  import { metaParts } from './format'
 
   defineOptions({ name: 'HikariContentNodesEntityCardArticle' })
 
@@ -21,7 +21,7 @@
   const href = computed(() => (summary.value ? entityHref('article', summary.value.id) : null))
   const title = computed(() => summary.value?.title ?? '未命名文章')
   const author = computed(() => summary.value?.creator ?? null)
-  const meta = computed(() => joinMeta(['文章', summary.value?.top_section_name]))
+  const meta = computed(() => metaParts(['文章', summary.value?.top_section_name]))
   const cover = computed(() => summary.value?.cover?.src ?? null)
 </script>
 
@@ -62,8 +62,14 @@
           class="gap-2.5 text-xs text-(--editor-text-muted)"
         >
           <UserName v-if="author" :user="author" :handle="false" class="font-medium" />
-          <Text v-if="meta" as="span" size="xs" class="text-(--editor-text-muted)">
-            {{ meta }}
+          <Text
+            v-for="part in meta ?? []"
+            :key="part"
+            as="span"
+            size="xs"
+            class="text-(--editor-text-muted)"
+          >
+            {{ part }}
           </Text>
         </Inline>
       </Stack>

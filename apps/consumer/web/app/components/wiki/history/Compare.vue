@@ -39,6 +39,7 @@
         <Card :padded="false" class="overflow-hidden">
           <WikiDiffTable
             :comparison="data.comparison"
+            :type="data.entry.type"
             :names="data.names[data.entry.type]?.properties ?? {}"
           />
         </Card>

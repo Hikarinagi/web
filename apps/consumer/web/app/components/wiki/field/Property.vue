@@ -12,7 +12,6 @@
   } from '@hina-ui/vue'
   import { Plus } from '@lucide/vue'
   import type { ComponentPublicInstance } from 'vue'
-  import { LANGUAGE_LABELS } from '~/features/galgame/labels'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
   import { useSortableList } from '~/features/wiki/composables/useSortableList'
   import { repeatedCredits } from '~/features/wiki/editor/credits'
@@ -63,7 +62,7 @@
   const table = computed(() => Boolean(props.bare) && props.definition.shape === 'credit')
   const options = computed(() =>
     props.definition.shape === 'language'
-      ? Object.entries(LANGUAGE_LABELS).map(([value, label]) => ({ value, label }))
+      ? codeOptions('language')
       : (props.definition.codes ?? []).map(value => ({
           value,
           label: codeLabel(props.definition.property, value),

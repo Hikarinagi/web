@@ -17,7 +17,6 @@
   import { useRateForm } from '~/features/light-novel/useRateForm'
   import {
     LIGHT_NOVEL_RATE_DIMENSIONS,
-    LIGHT_NOVEL_STATUS_LABEL,
     LIGHT_NOVEL_STATUS_ORDER,
     type LightNovelRate,
     type UpsertLightNovelRateBody,
@@ -27,7 +26,7 @@
 
   const statusOptions = LIGHT_NOVEL_STATUS_ORDER.filter(value => value !== 'PLAN').map(value => ({
     value,
-    label: LIGHT_NOVEL_STATUS_LABEL[value],
+    label: codeText('lightNovelRateStatus', value),
   }))
 
   const props = defineProps<{

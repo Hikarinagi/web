@@ -6,7 +6,7 @@ export default {
   rate: {
     edit: '编辑标记',
     completedOn: '{status}于 {date}',
-    updatedWithStatus: '{status} · 更新于 {date}',
+    updatedWithStatus: '{status}，更新于 {date}',
     updated: '更新于 {date}',
   },
   manage: {

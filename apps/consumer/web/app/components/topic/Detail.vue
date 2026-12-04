@@ -24,7 +24,6 @@
         </Text>
         <Inline gap="sm" align="center" :wrap="false">
           <Text as="span" size="xs" tone="muted">{{ topic.use_count }} 篇内容</Text>
-          <Text as="span" size="xs" tone="muted">·</Text>
           <Text as="span" size="xs" tone="muted">{{ topic.follow_count }} 关注</Text>
         </Inline>
       </Stack>

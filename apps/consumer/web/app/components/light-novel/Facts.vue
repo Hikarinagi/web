@@ -11,7 +11,7 @@
   import { NuxtLink } from '#components'
   import type { LightNovelPageData } from '~~/server/api/pages/light-novels/[id].get'
   import { dateText } from '~/features/entry/date'
-  import { creditRoleLabel } from '~/features/entry/labels'
+  import { roleLabel } from '~/features/entry/role'
   import { publicationStatusLabel } from '~/features/entry/status'
 
   defineOptions({ name: 'LightNovelFacts' })
@@ -32,17 +32,15 @@
       ? props.lightNovel.other_names
       : props.lightNovel.other_names.slice(0, COLLAPSED),
   )
-  const roleLabel = (code: string) =>
-    code === 'PUBLISHER' ? t('book.facts.publisher') : creditRoleLabel(code)
   const groups = computed(() => {
     const map = new Map<string, { id: number | null; name: string }[]>()
     for (const item of props.people) {
-      const label = roleLabel(item.code)
+      const label = roleLabel(item.code, 'SERIES')
       map.set(label, [...(map.get(label) ?? []), item.person])
     }
     for (const item of props.lightNovel.credit_names) {
       if (ORGANIZATION_ROLES.includes(item.code)) continue
-      const label = roleLabel(item.code)
+      const label = roleLabel(item.code, 'SERIES')
       map.set(label, [...(map.get(label) ?? []), { id: null, name: item.name }])
     }
     return [...map].map(([label, people]) => ({ label, people }))
@@ -50,7 +48,7 @@
   const organizations = computed(() => {
     const map = new Map<string, { id: number | null; name: string; to: string | null }[]>()
     for (const item of props.producers) {
-      const label = roleLabel(item.code)
+      const label = roleLabel(item.code, 'SERIES')
       const to =
         item.code === 'LABEL'
           ? `/light-novels/bunko/${item.producer.id}`
@@ -59,7 +57,7 @@
     }
     for (const item of props.lightNovel.credit_names) {
       if (!ORGANIZATION_ROLES.includes(item.code)) continue
-      const label = roleLabel(item.code)
+      const label = roleLabel(item.code, 'SERIES')
       map.set(label, [...(map.get(label) ?? []), { id: null, name: item.name, to: null }])
     }
     return [...map].map(([label, items]) => ({ label, items }))

@@ -3,7 +3,6 @@
   import { ArrowRight, Clock, Star } from '@lucide/vue'
   import {
     GALGAME_RATE_DIMENSIONS,
-    GALGAME_STATUS_LABEL,
     RATE_HIGHLY_RATED_LIKES,
     type GalgameRateListItem,
   } from '~/features/galgame/rate'
@@ -46,7 +45,7 @@
         </Inline>
       </Inline>
 
-      <Inline gap="xs" align="center" wrap>
+      <Inline gap="sm" align="center" wrap>
         <Text
           v-if="playHours"
           as="span"
@@ -57,7 +56,6 @@
           <Clock class="size-3" />
           {{ playHours }} 小时
         </Text>
-        <Text v-if="playHours" as="span" size="xs" tone="faint">·</Text>
         <Text
           v-if="rate.status"
           as="span"
@@ -66,9 +64,8 @@
           class="inline-flex shrink-0 items-center gap-1"
         >
           <component :is="STATUS_ICON[rate.status]" class="size-3" />
-          {{ GALGAME_STATUS_LABEL[rate.status] }}
+          {{ codeText('galgameRateStatus', rate.status) }}
         </Text>
-        <Text v-if="rate.status" as="span" size="xs" tone="faint">·</Text>
         <NuxtLink v-slot="{ href, navigate }" :to="permalink" custom>
           <Link
             :href="href ?? undefined"

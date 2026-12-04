@@ -1,4 +1,3 @@
-import { LIGHT_NOVEL_RATE_STATUS_CN } from '@hikarinagi/shared'
 import type { ApiData, ApiRequestBody } from '@hikarinagi/api-contract/v3'
 
 export type LightNovelRate = ApiData<'/api/v3/light-novels/{id}/rate', 'get'>
@@ -26,8 +25,6 @@ export const LIGHT_NOVEL_STATUS_ORDER: readonly LightNovelRateStatus[] = [
   'ON_HOLD',
   'DROPPED',
 ]
-
-export const LIGHT_NOVEL_STATUS_LABEL = LIGHT_NOVEL_RATE_STATUS_CN
 
 export const LIGHT_NOVEL_STATUS_SUB: Record<LightNovelRateStatus, string> = {
   PLAN: '之后再读',

@@ -1,6 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import type { ContentLimits } from '~/utils/media/image'
-import { imageLimit, imageSourceSafety } from '~/utils/media/image'
 import {
   appearancesOf,
   characterPath,
@@ -8,7 +6,6 @@ import {
   pickAppearance,
   readSpoiler,
   readWork,
-  viewOf,
   voiceSummary,
   type Appearance,
 } from '~/features/character/appearances'
@@ -37,8 +34,6 @@ const relation = (overrides: Record<string, unknown> = {}) => ({
   ...overrides,
 })
 
-const shownText = (text: string, language: string | null = null) => ({ text, language })
-
 const game = (id: number, date: string | null, overrides: Record<string, unknown> = {}) => ({
   ...relation(overrides),
   actors: [],
@@ -64,29 +59,6 @@ const lists = (galgames: unknown[], mangas: unknown[] = []) =>
     light_novels: null,
     mangas: { items: mangas },
   }) as unknown as Parameters<typeof appearancesOf>[0]
-
-const character = {
-  intro: 'base',
-  trans_intro: null,
-  shown_intro: shownText('base'),
-  image: null,
-  gender: '♀',
-  gender_code: 'FEMALE',
-  blood_type: 'O',
-  profile: {
-    age: null,
-    birthday: '9月4日',
-    height: '140cm',
-    weight: null,
-    measurements: null,
-    shown: {
-      birthday: { month: 9, day: 4 },
-      height: 140,
-      weight: null,
-      measurements: null,
-    },
-  },
-} as unknown as Parameters<typeof viewOf>[0]
 
 describe('appearancesOf', () => {
   it('merges every medium into one list ordered by date', () => {
@@ -168,60 +140,6 @@ describe('characterPath', () => {
     const url = new URL(characterPath(9, list[0]), 'https://example.com')
     const key = readWork(Object.fromEntries(url.searchParams))
     expect(pickAppearance(list, key)?.key).toBe('galgame:447')
-  })
-})
-
-describe('viewOf', () => {
-  it('shows for a work what the read layer gives for that work, the borrowed intro and its source included', () => {
-    const profile = { ...blankProfile, height: '150cm', gender: '雄', gender_code: 'MALE' }
-    const list = appearancesOf(
-      lists([
-        game(1, '2010-01-01', {
-          profile,
-          shown_intro: shownText('old'),
-          intro_from: 'game0',
-        }),
-      ]),
-    )
-    expect(viewOf(character, list[0] ?? null)).toEqual({
-      image: null,
-      profile,
-      intro: shownText('old'),
-      introFrom: 'game0',
-    })
-  })
-
-  it('shows the character itself when no work is chosen', () => {
-    expect(viewOf(character, null)).toMatchObject({
-      profile: { birthday: '9月4日', gender: '♀', gender_code: 'FEMALE' },
-      intro: shownText('base'),
-      introFrom: null,
-    })
-  })
-
-  it('shows the image of the character with its own rating', () => {
-    const limits: ContentLimits = {
-      sexual_1_limit: 'JUST_SHOW',
-      sexual_2_limit: 'SHOW_WITH_SPOILER',
-      violence_1_limit: 'JUST_SHOW',
-      violence_2_limit: 'JUST_SHOW',
-    }
-    const image = (fields: { nsfw: boolean; sexual: number }) => ({
-      id: 7,
-      src: 'characters/7.webp',
-      width: null,
-      height: null,
-      thumb_hash: null,
-      violence: 0,
-      ...fields,
-    })
-    const limitOf = (fields: { nsfw: boolean; sexual: number }) => {
-      const own = { ...character, image: image(fields) } as Parameters<typeof viewOf>[0]
-      return imageLimit(imageSourceSafety(viewOf(own, null).image), limits)
-    }
-    expect(limitOf({ nsfw: false, sexual: 0 })).toBe('JUST_SHOW')
-    expect(limitOf({ nsfw: true, sexual: 0 })).toBe('SHOW_WITH_SPOILER')
-    expect(limitOf({ nsfw: false, sexual: 2 })).toBe('SHOW_WITH_SPOILER')
   })
 })
 

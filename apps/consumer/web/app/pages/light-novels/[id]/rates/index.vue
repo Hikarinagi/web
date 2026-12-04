@@ -35,7 +35,7 @@
 
   useHikariSeoMeta({
     title: () =>
-      lightNovelName.value ? [`${lightNovelName.value} · 全部评分`, '全部评分'] : '全部评分',
+      lightNovelName.value ? [`${lightNovelName.value}的全部评分`, '全部评分'] : '全部评分',
   })
 </script>
 

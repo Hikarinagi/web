@@ -22,7 +22,7 @@ export function mangaSeo(data: MangaPageData, t: typeof translate) {
     .filter(Boolean)
     .join('、')
   const byText = parts ? `是${parts}的漫画` : '是一部漫画'
-  const meta = [volumeCount ? `单行本 ${volumeCount} 卷` : '', status].filter(Boolean).join(' · ')
+  const meta = [volumeCount ? `单行本 ${volumeCount} 卷` : '', status].filter(Boolean).join('，')
   const metaText = meta ? `，${meta}` : ''
   const readText = readable ? '在线看全话，' : ''
   const fallbackDesc = `「${name}」${byText}${metaText}。在 Hikarinagi ${readText}查看章节列表、出场角色与评分`

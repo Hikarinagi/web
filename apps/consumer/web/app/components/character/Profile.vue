@@ -7,7 +7,7 @@
 
   defineOptions({ name: 'CharacterProfile' })
   const props = defineProps<{
-    profile: components['schemas']['CharacterAppearanceProfileDto']
+    profile: components['schemas']['CharacterProfileDto']
     characterId: number
   }>()
 

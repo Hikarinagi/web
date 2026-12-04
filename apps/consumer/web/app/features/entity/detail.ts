@@ -1,4 +1,4 @@
-import { PRODUCER_TYPE_CN } from '@hikarinagi/shared'
+import { codeText } from '~/utils/i18n'
 import type {
   CharacterDetail,
   EntityDetail,
@@ -15,8 +15,6 @@ const TYPE_LABELS: Record<EntityKind, string> = {
   producer: '厂商',
 }
 
-const PRODUCER_TYPE_LABELS: Record<string, string> = { ...PRODUCER_TYPE_CN, INDIVIDUAL: '' }
-
 const PERSON_META_KEYS = ['生日', '出生地', '事务所']
 
 export function entityTypeLabel(kind: EntityKind): string {
@@ -26,7 +24,7 @@ export function entityTypeLabel(kind: EntityKind): string {
 export function heroTypeLabel(kind: EntityKind, entity: EntityDetail): string {
   if (kind !== 'producer') return TYPE_LABELS[kind]
   const type = (entity as ProducerDetail).type
-  return (type && PRODUCER_TYPE_LABELS[type]) || '厂商'
+  return (type !== 'INDIVIDUAL' && codeText('producerType', type)) || '厂商'
 }
 
 export function entityTitle(kind: EntityKind, entity: EntityDetail): string {
@@ -49,14 +47,13 @@ export function entityGender(entity: EntityDetail) {
   return 'gender_code' in entity ? entity.gender_code : null
 }
 
-export function entityHeroMeta(kind: EntityKind, entity: EntityDetail): string | null {
+export function entityHeroMeta(kind: EntityKind, entity: EntityDetail): string[] {
   if (kind === 'producer') {
     const producer = entity as ProducerDetail
-    const parts = [
+    return [
       producer.country,
       producer.established ? `成立于 ${producer.established}` : null,
     ].filter((part): part is string => Boolean(part))
-    return parts.length ? parts.join('    ·    ') : null
   }
 
   if (kind === 'character') {
@@ -67,18 +64,16 @@ export function entityHeroMeta(kind: EntityKind, entity: EntityDetail): string |
           ? `${c.birthday_month}月${c.birthday_day}日`
           : `${c.birthday_month}月`
         : null
-    const parts = [
+    return [
       birthday,
       c.blood_type ? `${c.blood_type}型` : null,
       c.height != null ? `${c.height}cm` : null,
     ].filter((part): part is string => Boolean(part))
-    return parts.length ? parts.join('    ·    ') : null
   }
 
-  const parts = PERSON_META_KEYS.map(key => labelValue(entity.labels, key)).filter(
+  return PERSON_META_KEYS.map(key => labelValue(entity.labels, key)).filter(
     (part): part is string => Boolean(part),
   )
-  return parts.length ? parts.join('    ·    ') : null
 }
 
 export function cleanAliases(

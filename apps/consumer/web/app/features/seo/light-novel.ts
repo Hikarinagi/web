@@ -20,7 +20,7 @@ export function lightNovelSeo(data: LightNovelPageData, t: typeof translate) {
     .filter(Boolean)
     .join('、')
   const byText = parts ? `是${parts}的轻小说` : `是一部轻小说`
-  const meta = [total ? `共 ${total} 卷` : '', status].filter(Boolean).join(' · ')
+  const meta = [total ? `共 ${total} 卷` : '', status].filter(Boolean).join('，')
   const metaText = meta ? `，${meta}` : ''
   const readText = readable ? '免费在线阅读，' : ''
   const fallbackDesc = `「${name}」${byText}${metaText}。在 Hikarinagi ${readText}查看角色、评分与各卷发售信息`

@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { Divider, Inline, Text } from '@hina-ui/vue'
   import { ArrowUpDown } from '@lucide/vue'
-  import { LIGHT_NOVEL_STATUS_LABEL, type LightNovelRateStatus } from '~/features/light-novel/rate'
+  import type { LightNovelRateStatus } from '~/features/light-novel/rate'
   import { REVIEW_STATUS_ORDER } from '~/features/rate/status'
 
   defineOptions({ name: 'LightNovelRatesFilters' })
@@ -18,7 +18,7 @@
   ]
   const STATUS_OPTIONS = [
     { label: '全部', value: null },
-    ...REVIEW_STATUS_ORDER.map(s => ({ label: LIGHT_NOVEL_STATUS_LABEL[s], value: s })),
+    ...REVIEW_STATUS_ORDER.map(s => ({ label: codeText('lightNovelRateStatus', s), value: s })),
   ]
   const SCORE_OPTIONS = [
     { label: '全部', value: null },

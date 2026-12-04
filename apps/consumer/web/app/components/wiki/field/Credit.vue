@@ -1,12 +1,13 @@
 <script setup lang="ts">
   import { Inline, Select } from '@hina-ui/vue'
-  import type { PropertyDefinition, ValueDraft } from '~/features/wiki/editor/draft'
-  import { codeLabel } from '~/features/wiki/values'
+  import { roleLabel } from '~/features/entry/role'
+  import type { EditableEntry, PropertyDefinition, ValueDraft } from '~/features/wiki/editor/draft'
 
   defineOptions({ name: 'WikiFieldCredit' })
 
   const props = defineProps<{
     definition: PropertyDefinition
+    type: EditableEntry['type'] | null
     label: string
     value: number
     grouped?: boolean
@@ -14,7 +15,7 @@
   const model = defineModel<ValueDraft>({ required: true })
 
   const roles = computed(() =>
-    (props.definition.codes ?? []).map(value => ({ value, label: codeLabel('CREDIT', value) })),
+    (props.definition.codes ?? []).map(value => ({ value, label: roleLabel(value, props.type) })),
   )
   const name = computed({
     get: () => ({ text: model.value.text, target: model.value.target }),

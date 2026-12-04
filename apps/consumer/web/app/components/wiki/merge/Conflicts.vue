@@ -25,7 +25,7 @@
     if (!state) return ''
     const shown = stateValue(state, props.preview.refs)
     const qualifier = qualifierText(shown)
-    const text = valueText(shown) || t('wiki.merge.empty')
+    const text = valueText(shown, typeOf(state.entry_id) ?? null) || t('wiki.merge.empty')
     return t('wiki.merge.option', {
       entry: labelOf(state.entry_id),
       value: qualifier ? t('wiki.merge.qualified', { text, qualifier }) : text,

@@ -3,7 +3,7 @@ import { topVotedMedia } from '~/utils/media/image'
 import { characterPath } from '~/features/character/appearances'
 import type { EntityKind, VoiceCardItem, WorkCardItem } from './entity'
 import { producerLnRelationLabel, workYear } from './labels'
-import { creditRoleLabel } from '~/features/entry/labels'
+import { roleLabel } from '~/features/entry/role'
 import { mangaProducerRoleLabel } from '~/features/manga/labels'
 import { characterRoleLabel } from '~/labels/work'
 
@@ -95,7 +95,7 @@ export function mapWorkItems(items: readonly unknown[], variant: WorkVariant): W
       return (items as PersonGalgameRel[]).map(item =>
         galgameCard(
           item.galgame,
-          item.codes.length ? item.codes.map(creditRoleLabel).join(' / ') : null,
+          item.codes.length ? item.codes.map(code => roleLabel(code, 'GAME')).join(' / ') : null,
           null,
         ),
       )
@@ -109,7 +109,7 @@ export function mapWorkItems(items: readonly unknown[], variant: WorkVariant): W
       return (items as PersonLnRel[]).map(item =>
         lightNovelCard(
           item.light_novel,
-          item.codes.length ? item.codes.map(creditRoleLabel).join(' / ') : null,
+          item.codes.length ? item.codes.map(code => roleLabel(code, 'SERIES')).join(' / ') : null,
         ),
       )
     case 'character-light-novel':
@@ -124,7 +124,7 @@ export function mapWorkItems(items: readonly unknown[], variant: WorkVariant): W
       return (items as PersonMangaRel[]).map(item =>
         mangaCard(
           item.manga,
-          item.codes.length ? item.codes.map(creditRoleLabel).join(' / ') : null,
+          item.codes.length ? item.codes.map(code => roleLabel(code, 'SERIES')).join(' / ') : null,
         ),
       )
     case 'character-manga':
@@ -151,7 +151,7 @@ export function mapVoiceItems(items: readonly unknown[]): VoiceCardItem[] {
         titles.length === 1
           ? `出自 ${preview}`
           : titles.length > 1
-            ? `出演 ${titles.length} 部作品 · ${preview}${titles.length > 2 ? ' 等' : ''}`
+            ? `出演 ${titles.length} 部作品：${preview}${titles.length > 2 ? ' 等' : ''}`
             : null,
     }
   })

@@ -82,7 +82,7 @@
         >
           <UserName v-if="rater" :user="rater" :handle="false" class="min-w-0 shrink truncate" />
           <Text as="span" size="xs" class="shrink-0">
-            {{ rater ? '的评分 · Galgame 评分' : 'Galgame 评分' }}
+            {{ rater ? '的 Galgame 评分' : 'Galgame 评分' }}
           </Text>
         </Inline>
         <Text

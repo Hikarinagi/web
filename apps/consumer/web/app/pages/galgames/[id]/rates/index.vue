@@ -30,7 +30,7 @@
   })
 
   useHikariSeoMeta({
-    title: () => (galgameName.value ? [`${galgameName.value} · 全部评分`, '全部评分'] : '全部评分'),
+    title: () => (galgameName.value ? [`${galgameName.value}的全部评分`, '全部评分'] : '全部评分'),
   })
 </script>
 

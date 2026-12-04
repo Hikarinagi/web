@@ -41,7 +41,7 @@
         <UserName :user="replyTo" :handle="false" fallback="已注销" class="font-medium text-fg" />
       </Inline>
     </Inline>
-    <Text as="span" size="xs" tone="muted">· {{ timeFromNow(comment.created_at) }}</Text>
+    <Text as="span" size="xs" tone="muted">{{ timeFromNow(comment.created_at) }}</Text>
     <Text v-if="isEdited" as="span" size="xs" tone="faint">已编辑</Text>
   </Inline>
 </template>

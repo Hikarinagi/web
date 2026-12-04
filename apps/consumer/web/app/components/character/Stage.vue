@@ -7,7 +7,6 @@
     yearOf,
     type Appearance,
     type CastMember,
-    type viewOf,
   } from '~/features/character/appearances'
 
   defineOptions({ name: 'CharacterStage' })
@@ -16,12 +15,12 @@
     contributors: CharacterPageData['contributors']
     appearances: Appearance[]
     work: Appearance | null
-    view: ReturnType<typeof viewOf>
     cast: CastMember[]
     external: { label: string; href: string }[]
   }>()
   const selected = defineModel<string>({ required: true })
 
+  const view = computed(() => props.work ?? props.character)
   const voices = computed(() => voiceSummary(props.appearances))
   const single = computed(() => props.appearances.length === 1)
   const options = computed(() =>
@@ -126,11 +125,21 @@
 
           <CharacterProfile :profile="view.profile" :character-id="character.id" />
 
-          <Stack v-if="view.intro" gap="xs">
-            <Text v-if="view.introFrom" size="xs" tone="muted"> 出自《{{ view.introFrom }}》 </Text>
-            <LineClamp :key="view.intro.text" :lines="6" expand-label="展开" collapse-label="收起">
-              <Text class="leading-relaxed whitespace-pre-line" :lang="view.intro.language ?? 'ja'">
-                {{ view.intro.text }}
+          <Stack v-if="view.shown_intro" gap="xs">
+            <Text v-if="work?.intro_from" size="xs" tone="muted">
+              出自《{{ work.intro_from }}》
+            </Text>
+            <LineClamp
+              :key="view.shown_intro.text"
+              :lines="6"
+              expand-label="展开"
+              collapse-label="收起"
+            >
+              <Text
+                class="leading-relaxed whitespace-pre-line"
+                :lang="view.shown_intro.language ?? 'ja'"
+              >
+                {{ view.shown_intro.text }}
               </Text>
             </LineClamp>
           </Stack>

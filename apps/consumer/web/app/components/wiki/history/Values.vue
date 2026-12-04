@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import type { components } from '@hikarinagi/api-contract/v3'
   import { Empty, Inline, Panel, Stack, Text } from '@hina-ui/vue'
   import type { RevisionComparison } from '~/features/wiki/changes'
   import { qualifierText, valueText } from '~/features/wiki/value-text'
@@ -6,7 +7,11 @@
 
   defineOptions({ name: 'WikiHistoryValues' })
 
-  const props = defineProps<{ content: RevisionComparison; names: Record<string, string> }>()
+  const props = defineProps<{
+    content: RevisionComparison
+    type: components['schemas']['EntryType']
+    names: Record<string, string>
+  }>()
 
   const groups = computed(() =>
     props.content.properties
@@ -20,7 +25,7 @@
   )
   const describe = (value: ComparedStatement) => {
     const qualifier = qualifierText(value)
-    const text = valueText(value) || '空'
+    const text = valueText(value, props.type) || '空'
     return qualifier ? `${text}（${qualifier}）` : text
   }
 </script>

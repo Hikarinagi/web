@@ -8,9 +8,9 @@
     SegmentedControl,
     Select,
   } from '@hina-ui/vue'
+  import { ORIGIN_LANGUAGE_CODES } from '@hikarinagi/shared'
   import type { MangaTarget } from '~/features/contribute/manga-target'
   import { useMangaSearch } from '~/features/contribute/useMangaSearch'
-  import { LANGUAGE_OPTIONS } from '~/features/galgame/labels'
   import {
     createMangaProjectSchema,
     type CreateMangaProjectValues,
@@ -28,6 +28,7 @@
     { value: 'UPLOAD', label: '上传' },
     { value: 'TRANSLATION', label: '翻译' },
   ]
+  const LANGUAGE_OPTIONS = codeOptions('language', ORIGIN_LANGUAGE_CODES)
   const CHINESE_OPTIONS = LANGUAGE_OPTIONS.filter(option => option.value.startsWith('zh'))
 
   const { requireLogin } = useAuthGate()

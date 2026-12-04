@@ -1,17 +1,15 @@
 <script setup lang="ts">
   import { Select, Stack, Switch, Text } from '@hina-ui/vue'
+  import { ORIGIN_LANGUAGE_CODES } from '@hikarinagi/shared'
   import { fetchEntitySearch } from '~/features/creator/composables/useEntitySearch'
   import type { GalgameBrowseState } from '~/features/galgame/explore'
-  import { LANGUAGE_OPTIONS, STAFF_ROLE_LABELS } from '~/features/galgame/labels'
 
   defineOptions({ name: 'GalgameBrowseMore' })
   defineProps<{ state: GalgameBrowseState }>()
   const emit = defineEmits<{ update: [next: Partial<GalgameBrowseState>] }>()
 
-  const roles = [
-    { value: '', label: '全部职责' },
-    ...Object.entries(STAFF_ROLE_LABELS).map(([value, label]) => ({ value, label })),
-  ]
+  const languages = codeOptions('language', ORIGIN_LANGUAGE_CODES)
+  const roles = [{ value: '', label: '全部职责' }, ...codeOptions('galgameStaffRole')]
   const loadProducers = (search: string) =>
     fetchEntitySearch('producer', search, 24, {
       scope: 'public',
@@ -34,7 +32,7 @@
       <Text size="sm" weight="medium">语言</Text>
       <BrowseChoices
         :model-value="state.origin_lang"
-        :options="LANGUAGE_OPTIONS"
+        :options="languages"
         @update:model-value="origin_lang => emit('update', { origin_lang })"
       />
     </Stack>

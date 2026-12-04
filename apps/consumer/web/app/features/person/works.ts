@@ -1,6 +1,7 @@
 import type { components } from '@hikarinagi/api-contract/v3'
 import { APPEARANCE_PATHS } from '~/features/character/appearances'
 import { creditRoleLabel } from '~/features/entry/labels'
+import { roleLabel } from '~/features/entry/role'
 import { translate } from '~/utils/i18n'
 import { topVotedMedia } from '~/utils/media/image'
 
@@ -151,7 +152,9 @@ export function knownWorks(works: PersonWork[], voices: VoiceRole[]) {
         to: `/${KIND_PATHS[work.kind]}/${work.id}`,
         image: work.cover,
         title: work.title,
-        sub: work.roles.map(creditRoleLabel).join('、'),
+        sub: work.roles
+          .map(code => roleLabel(code, work.kind === 'game' ? 'GAME' : 'SERIES'))
+          .join('、'),
         year: yearOf(work.date),
         rating: work.rating,
         portrait: false,

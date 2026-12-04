@@ -1,7 +1,6 @@
 <script setup lang="ts">
   import { IconButton, Inline, Input, MultiSelect, Select, Stack, Text } from '@hina-ui/vue'
   import { X } from '@lucide/vue'
-  import { LANGUAGE_LABELS } from '~/features/galgame/labels'
   import type { ValueDraft } from '~/features/wiki/editor/draft'
   import { dateInput, parseDate, type QualifierKind } from '~/features/wiki/editor/inputs'
 
@@ -12,7 +11,7 @@
   const shown = defineModel<QualifierKind[]>('shown', { required: true })
 
   const patch = (fields: Partial<ValueDraft>) => (model.value = { ...model.value, ...fields })
-  const languages = Object.entries(LANGUAGE_LABELS).map(([value, label]) => ({ value, label }))
+  const languages = codeOptions('language')
   const versionOptions = computed(() =>
     props.versions.map(item => ({ value: item.id, label: item.label })),
   )

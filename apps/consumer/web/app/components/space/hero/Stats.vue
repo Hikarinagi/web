@@ -27,14 +27,11 @@
 </script>
 
 <template>
-  <Inline gap="sm" class="gap-y-1 pt-0.5">
-    <template v-for="(stat, i) in stats" :key="stat.key">
-      <Text v-if="i" as="span" size="sm" tone="faint">·</Text>
-      <Inline as="span" gap="xs">
-        <Text v-if="stat.prefix" as="span" size="sm" tone="muted">{{ stat.prefix }}</Text>
-        <Text as="span" size="sm" weight="semibold">{{ stat.value }}</Text>
-        <Text as="span" size="sm" tone="muted">{{ stat.label }}</Text>
-      </Inline>
-    </template>
+  <Inline gap="md" class="gap-y-1 pt-0.5">
+    <Inline v-for="stat in stats" :key="stat.key" as="span" gap="xs">
+      <Text v-if="stat.prefix" as="span" size="sm" tone="muted">{{ stat.prefix }}</Text>
+      <Text as="span" size="sm" weight="semibold">{{ stat.value }}</Text>
+      <Text as="span" size="sm" tone="muted">{{ stat.label }}</Text>
+    </Inline>
   </Inline>
 </template>

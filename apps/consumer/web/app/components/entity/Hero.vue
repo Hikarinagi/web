@@ -161,7 +161,9 @@
           <Tag v-if="aliases.overflow" size="sm">+{{ aliases.overflow }}</Tag>
         </Inline>
 
-        <Text v-if="meta" size="sm" tone="muted">{{ meta }}</Text>
+        <Inline v-if="meta.length" justify="center" gap="md" class="lg:justify-start">
+          <Text v-for="part in meta" :key="part" size="sm" tone="muted">{{ part }}</Text>
+        </Inline>
 
         <Inline justify="center" align="stretch" gap="md" class="lg:justify-start">
           <ShareButton variant="outline" :tooltip="`分享${typeLabel}`" />

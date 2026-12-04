@@ -232,9 +232,11 @@
             <Text v-if="item.display.subtitle" size="sm" tone="muted" truncate>
               {{ item.display.subtitle }}
             </Text>
-            <Text v-if="item.display.meta" size="xs" tone="faint" truncate>
-              {{ item.display.meta }}
-            </Text>
+            <Inline v-if="item.display.meta" gap="sm" :wrap="false" class="min-w-0">
+              <Text v-for="part in item.display.meta" :key="part" size="xs" tone="faint" truncate>
+                {{ part }}
+              </Text>
+            </Inline>
           </Stack>
         </Inline>
       </Stack>

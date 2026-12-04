@@ -118,9 +118,28 @@ export const HIKARI_BIZ_CODE = {
   /** A new work entry (a game or a series) is created without a basis: give the address or images it rests on. */
   WIKI_BASIS_REQUIRED: 'WIKI_BASIS_REQUIRED',
   WIKI_BOT_NOT_FOUND: 'WIKI_BOT_NOT_FOUND',
+  /** More than one wiki bot is working: name the one that should take the session. */
+  WIKI_BOT_AMBIGUOUS: 'WIKI_BOT_AMBIGUOUS',
+  /** Every slot of the wiki bot is taken by a session: nothing more can start until one is free. */
+  WIKI_BOT_BUSY: 'WIKI_BOT_BUSY',
+  /** The wiki bots have spent the daily cap today: no session starts until tomorrow or a higher cap. */
+  WIKI_BOT_BUDGET_SPENT: 'WIKI_BOT_BUDGET_SPENT',
+  /** The task has nothing to work on now: no entry, lead or run of it is due. */
+  WIKI_TASK_IDLE: 'WIKI_TASK_IDLE',
   WIKI_RUN_NOT_FOUND: 'WIKI_RUN_NOT_FOUND',
-  /** The bot run has ended: it takes no message and cannot be halted. */
+  /** The bot session is not running a turn: there is nothing to stop. */
   WIKI_RUN_ENDED: 'WIKI_RUN_ENDED',
+  /** The message has already been delivered to the bot: it can no longer be changed or withdrawn. */
+  WIKI_RUN_MESSAGE_DELIVERED: 'WIKI_RUN_MESSAGE_DELIVERED',
+  WIKI_RUN_REQUEST_NOT_FOUND: 'WIKI_RUN_REQUEST_NOT_FOUND',
+  /** The question or permission request has already been answered, dismissed or withdrawn. */
+  WIKI_RUN_REQUEST_SETTLED: 'WIKI_RUN_REQUEST_SETTLED',
+  WIKI_PERMISSION_NOT_FOUND: 'WIKI_PERMISSION_NOT_FOUND',
+  WIKI_MEMORY_NOT_FOUND: 'WIKI_MEMORY_NOT_FOUND',
+  /** Another item of the memory of the wiki bot has the same path. */
+  WIKI_MEMORY_EXISTS: 'WIKI_MEMORY_EXISTS',
+  /** A permission rule names an object its action cannot have: a site for a write, entries for opening pages, or a second entry without a first. */
+  WIKI_PERMISSION_INVALID: 'WIKI_PERMISSION_INVALID',
   /** The bot run is still running: what it wrote cannot be reverted as a whole yet. */
   WIKI_RUN_RUNNING: 'WIKI_RUN_RUNNING',
   WIKI_NOTE_NOT_FOUND: 'WIKI_NOTE_NOT_FOUND',

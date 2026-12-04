@@ -1,8 +1,8 @@
 <script setup lang="ts">
   import { Combobox, Form, FormField, FormLayout, Select } from '@hina-ui/vue'
   import { useVolumeSearch } from '~/features/contribute/useVolumeSearch'
+  import { ORIGIN_LANGUAGE_CODES } from '@hikarinagi/shared'
   import { volumeLabel } from '~/features/contribute/wanted'
-  import { LANGUAGE_OPTIONS } from '~/features/galgame/labels'
   import {
     createProjectSchema,
     type CreateProjectValues,
@@ -11,6 +11,7 @@
 
   const props = defineProps<{ volumeId?: number; mode: 'ENTRY' | 'TRANSLATION' }>()
 
+  const LANGUAGE_OPTIONS = codeOptions('language', ORIGIN_LANGUAGE_CODES)
   const CHINESE_OPTIONS = LANGUAGE_OPTIONS.filter(option => option.value.startsWith('zh'))
 
   const { requireLogin } = useAuthGate()

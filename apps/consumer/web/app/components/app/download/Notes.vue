@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { Button, Inline, Popover, Stack, Tag } from '@hina-ui/vue'
+  import { Button, Inline, Popover, Stack, Tag, Text } from '@hina-ui/vue'
   import type { AppPageData } from '~~/server/api/pages/app.get'
 
   defineOptions({ name: 'AppDownloadNotes' })
@@ -32,20 +32,21 @@
     return size > 0 ? `${(size / 1e6).toFixed(1)} MB` : ''
   }
 
-  const buildLabel = computed(() => {
+  const buildLabels = computed(() => {
     const manifest = props.release
-    if (!manifest) return ''
-    if (manifest.channel === 'release') return `v${manifest.version}`
+    if (!manifest) return []
+    if (manifest.channel === 'release') return [`v${manifest.version}`]
 
-    return [manifest.build_number && `#${manifest.build_number}`, manifest.commit?.slice(0, 7)]
-      .filter(Boolean)
-      .join(' · ')
+    return [
+      manifest.build_number ? `#${manifest.build_number}` : '',
+      manifest.commit?.slice(0, 7) ?? '',
+    ].filter(Boolean)
   })
 </script>
 
 <template>
   <Inline gap="sm" justify="center" class="lg:justify-start">
-    <Tag v-if="buildLabel" class="font-mono">{{ buildLabel }}</Tag>
+    <Tag v-for="label in buildLabels" :key="label" class="font-mono">{{ label }}</Tag>
 
     <Popover v-if="others.length" :padded="false" class="p-1.5">
       <Button variant="link" tone="neutral" size="sm" :disabled="!downloadable">其他架构</Button>
@@ -62,7 +63,10 @@
             tone="neutral"
             size="sm"
           >
-            {{ `${variant.abi} · ${sizeLabel(variant.size)}` }}
+            {{ variant.abi }}
+            <Text v-if="variant.size > 0" as="span" size="inherit" tone="muted">
+              {{ sizeLabel(variant.size) }}
+            </Text>
           </Button>
         </Stack>
       </template>

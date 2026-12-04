@@ -8,7 +8,6 @@
   import { nearbyBrandWorks } from '~/features/galgame/brand'
   import { tagRoute } from '~/features/galgame/explore'
   import { langLabel } from '~/features/galgame/labels'
-  import { GALGAME_STATUS_LABEL, type GalgameRateStatus } from '~/features/galgame/rate'
   import { useGalgameRate } from '~/features/galgame/useGalgameRate'
   import { useGalgameCover } from '~/features/galgame/useCoverVote'
   import { useGallery } from '~/features/galgame/useGallery'
@@ -72,7 +71,7 @@
       text: item.rate_content,
       spoiler: item.is_spoiler,
       rater: item.rater,
-      status: item.status ? GALGAME_STATUS_LABEL[item.status as GalgameRateStatus] : undefined,
+      status: codeText('galgameRateStatus', item.status) ?? undefined,
       hours: item.time_to_finish_minutes ? Math.round(item.time_to_finish_minutes / 60) : undefined,
       likes: item.like_count,
       liked: item.my_value === 1,

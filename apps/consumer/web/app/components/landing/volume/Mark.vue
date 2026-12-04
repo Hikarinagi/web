@@ -1,7 +1,6 @@
 <script setup lang="ts">
   import type { WorkStatusOption } from '~/components/work/StatusMenu.vue'
   import {
-    LIGHT_NOVEL_STATUS_LABEL,
     LIGHT_NOVEL_STATUS_ORDER,
     LIGHT_NOVEL_STATUS_SUB,
     type LightNovelRateStatus,
@@ -16,7 +15,7 @@
   const rate = useLightNovelRate(props.lightNovelId, null)
   const options: WorkStatusOption[] = LIGHT_NOVEL_STATUS_ORDER.map(value => ({
     value,
-    label: LIGHT_NOVEL_STATUS_LABEL[value],
+    label: codeText('lightNovelRateStatus', value),
     sub: LIGHT_NOVEL_STATUS_SUB[value],
     icon: LIGHT_NOVEL_STATUS_ICON[value],
   }))

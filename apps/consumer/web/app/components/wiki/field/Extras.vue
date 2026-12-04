@@ -1,7 +1,6 @@
 <script setup lang="ts">
   import { IconButton, Inline, Input, Select, Stack, Text } from '@hina-ui/vue'
   import { X } from '@lucide/vue'
-  import { SONG_KIND_LABELS } from '~/features/entry/labels'
   import type { ValueDraft } from '~/features/wiki/editor/draft'
   import type { ExtraKind } from '~/features/wiki/editor/inputs'
 
@@ -11,7 +10,7 @@
   const extras = defineModel<ExtraKind[]>('extras', { required: true })
 
   const patch = (fields: Partial<ValueDraft>) => (model.value = { ...model.value, ...fields })
-  const kinds = Object.entries(SONG_KIND_LABELS).map(([value, label]) => ({ value, label }))
+  const kinds = codeOptions('songKind')
 
   function drop(kind: ExtraKind) {
     extras.value = extras.value.filter(item => item !== kind)

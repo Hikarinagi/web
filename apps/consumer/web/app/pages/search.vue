@@ -14,7 +14,7 @@
   useHikariSeoMeta({
     title: () => {
       const q = readSearchQuery(route.query).q
-      return q ? [`${q} · 搜索`, '搜索'] : '搜索'
+      return q ? [`「${q}」的搜索结果`, '搜索'] : '搜索'
     },
     description: () => '搜索 Hikarinagi 数据库中的作品、角色、人物与厂商。',
   })

@@ -1,6 +1,5 @@
 <script setup lang="ts">
   import { Inline, Input, NumberInput, Select, Textarea } from '@hina-ui/vue'
-  import { CURRENCY_NAMES, LANGUAGE_LABELS } from '~/features/galgame/labels'
   import type { PropertyDefinition, ValueDraft } from '~/features/wiki/editor/draft'
   import { dateInput, parseDate } from '~/features/wiki/editor/inputs'
   import { codeLabel, LONG_PROPERTIES } from '~/features/wiki/values'
@@ -29,13 +28,13 @@
   const long = computed(() => LONG_PROPERTIES.includes(props.definition.property))
   const codes = computed(() =>
     props.definition.shape === 'language'
-      ? Object.entries(LANGUAGE_LABELS).map(([value, label]) => ({ value, label }))
+      ? codeOptions('language')
       : (props.definition.codes ?? []).map(value => ({
           value,
           label: codeLabel(props.definition.property, value),
         })),
   )
-  const currencies = Object.entries(CURRENCY_NAMES).map(([value, label]) => ({ value, label }))
+  const currencies = codeOptions('currency')
   const taxes = [
     { value: 'yes', label: '含税' },
     { value: 'no', label: '不含税' },

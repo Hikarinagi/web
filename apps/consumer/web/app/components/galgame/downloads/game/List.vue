@@ -174,10 +174,11 @@
           >
             <GalgameDownloadsGameNote :nodes="row.resource.note.content ?? []" />
           </Text>
-          <Text size="sm" tone="muted" class="md:hidden">
-            {{ resourceLanguages(row.resource) }} · {{ resourcePlatform(row.resource) }} ·
-            {{ fileSizeLabel(row.file_size) }}
-          </Text>
+          <Inline gap="sm" class="md:hidden">
+            <Text size="sm" tone="muted">{{ resourceLanguages(row.resource) }}</Text>
+            <Text size="sm" tone="muted">{{ resourcePlatform(row.resource) }}</Text>
+            <Text size="sm" tone="muted">{{ fileSizeLabel(row.file_size) }}</Text>
+          </Inline>
           <Button
             as="a"
             :href="row.resource.url"

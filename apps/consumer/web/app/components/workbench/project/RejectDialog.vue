@@ -79,7 +79,7 @@
       >
         <Stack gap="md">
           <Stack v-if="notes.length" gap="sm">
-            <Text size="sm" weight="medium">本次审核的批注 · {{ notes.length }}</Text>
+            <Text size="sm" weight="medium">本次审核的 {{ notes.length }} 条批注</Text>
             <Text size="xs" tone="muted">
               这些批注连同你的退回原因一起发送给投稿者，投稿者可以跳转到每一条批注。
             </Text>

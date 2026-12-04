@@ -23,7 +23,10 @@
         <Tag v-if="!app.enabled">已停用</Tag>
       </Inline>
       <Code class="truncate">{{ app.client_id }}</Code>
-      <Text as="span" size="xs" tone="muted">scope {{ app.scope }} · 创建于 {{ createdAt }}</Text>
+      <Inline gap="sm">
+        <Text as="span" size="xs" tone="muted">scope {{ app.scope }}</Text>
+        <Text as="span" size="xs" tone="muted">创建于 {{ createdAt }}</Text>
+      </Inline>
     </Stack>
     <ChevronRight class="size-5 shrink-0 text-muted" aria-hidden="true" />
   </NuxtLink>

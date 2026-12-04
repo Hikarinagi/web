@@ -111,7 +111,7 @@
         <Text v-if="reviewWorkTitle" as="span" size="xs">
           正在为「{{ reviewWorkTitle }}」写长评
         </Text>
-        <Text v-else as="span" size="xs" tone="muted">这是一篇长评 · 已关联你的评分</Text>
+        <Text v-else as="span" size="xs" tone="muted">这是一篇长评，已关联你的评分</Text>
       </Inline>
 
       <Stack

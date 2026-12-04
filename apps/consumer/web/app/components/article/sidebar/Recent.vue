@@ -32,14 +32,14 @@
           />
           <Stack gap="xs" class="min-w-0 flex-1">
             <Text as="span" size="xs" weight="medium" class="line-clamp-2">{{ a.title }}</Text>
-            <Text as="span" size="xs" tone="muted">
-              {{
-                t('article.recent.meta', {
-                  date: formatDatePart(a.created_at, 'monthDay'),
-                  views: n(a.view_count),
-                })
-              }}
-            </Text>
+            <Inline gap="sm">
+              <Text as="span" size="xs" tone="muted">
+                {{ formatDatePart(a.created_at, 'monthDay') }}
+              </Text>
+              <Text as="span" size="xs" tone="muted">
+                {{ t('article.recent.views', { views: n(a.view_count) }) }}
+              </Text>
+            </Inline>
           </Stack>
         </Inline>
       </Link>

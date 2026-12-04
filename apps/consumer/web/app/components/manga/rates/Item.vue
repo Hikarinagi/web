@@ -1,11 +1,7 @@
 <script setup lang="ts">
   import { Card, Inline, Link, Rating, Space, Spoiler, Stack, Tag, Text } from '@hina-ui/vue'
   import { Star } from '@lucide/vue'
-  import {
-    MANGA_STATUS_LABEL,
-    RATE_HIGHLY_RATED_LIKES,
-    type MangaRateListItem,
-  } from '~/features/manga/rate'
+  import { RATE_HIGHLY_RATED_LIKES, type MangaRateListItem } from '~/features/manga/rate'
   import { MANGA_STATUS_ICON as STATUS_ICON } from '~/features/rate/status-icon'
   import { useRateVote } from '~/features/manga/useRateVote'
   import { ratePath } from '~/features/rate/permalink'
@@ -40,7 +36,7 @@
         </Inline>
       </Inline>
 
-      <Inline gap="xs" align="center" wrap>
+      <Inline gap="sm" align="center" wrap>
         <Text
           v-if="rate.status"
           as="span"
@@ -49,9 +45,8 @@
           class="inline-flex shrink-0 items-center gap-1"
         >
           <component :is="STATUS_ICON[rate.status]" class="size-3" />
-          {{ MANGA_STATUS_LABEL[rate.status] }}
+          {{ codeText('mangaRateStatus', rate.status) }}
         </Text>
-        <Text v-if="rate.status" as="span" size="xs" tone="faint">·</Text>
         <NuxtLink v-slot="{ href, navigate }" :to="permalink" custom>
           <Link
             :href="href ?? undefined"

@@ -1,7 +1,7 @@
+import type { ApiData } from '@hikarinagi/api-contract/v3'
 import { createError, getRouterParam, type H3Event } from 'h3'
 import { MATCHING_CODES } from '~/features/wiki/codes'
 import type { EditableEntry } from '~/features/wiki/editor/draft'
-import type { ReferenceGroup } from '~/features/wiki/references'
 import { fetchBackendData } from '~~/server/utils/backend-api'
 import { definePageBffHandler } from '~~/server/utils/page-bff'
 
@@ -23,7 +23,7 @@ async function handler(event: H3Event) {
       : Promise.resolve<EditableEntry[]>([]),
     owner?.type === 'GAME'
       ? fetchBackendData(event, '/api/v3/wiki/entries/{id}/references', { path: { id: owner.id } })
-      : Promise.resolve<ReferenceGroup[]>([]),
+      : Promise.resolve<ApiData<'/api/v3/wiki/entries/{id}/references', 'get'>>([]),
     fetchBackendData(event, '/api/v3/wiki/entries/{id}/references', { path: { id } }),
     fetchBackendData(event, '/api/v3/wiki/changes', {
       query: { within: id, content: true, page: 1, page_size: 30 },

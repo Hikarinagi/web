@@ -21,6 +21,8 @@ export default defineConfig({
             'issueMessage',
             'formatList',
             'currentLocale',
+            'codeText',
+            'codeOptions',
           ],
         },
         { '~/composables/useLocaleText': ['useLocaleText'] },

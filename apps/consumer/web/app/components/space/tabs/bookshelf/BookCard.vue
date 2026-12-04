@@ -11,12 +11,12 @@
   const props = defineProps<{ item: SpaceBookshelfItem }>()
   const emit = defineEmits<{ removed: [] }>()
 
-  const metaLine = computed(() => {
+  const metaParts = computed(() => {
     const total = `全 ${props.item.total_volumes} 卷`
-    return props.item.author ? `${props.item.author} · ${total}` : total
+    return props.item.author ? [props.item.author, total] : [total]
   })
 
-  const statusLine = computed(() => {
+  const statusParts = computed(() => {
     const i = props.item
     const vol = i.current_volume_number
       ? getLightNovelVolumeLabel({
@@ -27,15 +27,17 @@
       : null
     const segments: string[] = []
     if (i.is_finished) {
-      segments.push(vol ? `已读完 · ${vol}` : '已读完')
+      segments.push('已读完')
+      if (vol) segments.push(vol)
     } else if (i.percentage <= 0) {
-      segments.push(vol ? `还未开始 · ${vol}` : '还未开始')
+      segments.push('还未开始')
+      if (vol) segments.push(vol)
     } else {
       segments.push(vol ? `读到 ${vol}` : '阅读中')
       if (i.current_chapter_title) segments.push(i.current_chapter_title)
     }
     segments.push(timeFromNow(i.last_read))
-    return segments.join(' · ')
+    return segments
   })
 
   const pct = computed(() => Math.min(100, Math.max(0, Math.round(props.item.percentage))))
@@ -65,7 +67,11 @@
           >
             {{ item.title }}
           </NuxtLink>
-          <Text size="xs" tone="muted" truncate>{{ metaLine }}</Text>
+          <Inline gap="sm" :wrap="false" class="min-w-0">
+            <Text v-for="(part, index) in metaParts" :key="index" size="xs" tone="muted" truncate>
+              {{ part }}
+            </Text>
+          </Inline>
         </Stack>
         <Inline gap="xs" :wrap="false" class="shrink-0">
           <Button
@@ -89,7 +95,11 @@
         </Inline>
       </Inline>
 
-      <Text size="sm" tone="muted" truncate>{{ statusLine }}</Text>
+      <Inline gap="sm" :wrap="false" class="min-w-0">
+        <Text v-for="(part, index) in statusParts" :key="index" size="sm" tone="muted" truncate>
+          {{ part }}
+        </Text>
+      </Inline>
       <Inline gap="sm" :wrap="false">
         <Progress :value="pct" size="sm" aria-label="阅读进度" class="max-w-sm flex-1" />
         <Text as="span" size="xs" weight="medium" class="shrink-0">{{ pct }}%</Text>

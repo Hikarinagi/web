@@ -23,13 +23,13 @@
         <UserName :user="rater" class="font-semibold text-fg" />
         <UserBadges :user="rater" />
       </Inline>
-      <Inline gap="xs" class="text-xs text-muted">
+      <Inline gap="sm" class="text-xs text-muted">
         <Time :value="createdAt" format="relative" />
         <Inline v-if="statusLabel" gap="xs">
           <component :is="statusIcon" v-if="statusIcon" class="size-3" />
           {{ statusLabel }}
         </Inline>
-        <template v-if="hours">· {{ hours }} 小时</template>
+        <template v-if="hours">{{ hours }} 小时</template>
       </Inline>
     </Stack>
     <CommunityFollowButton :user-id="rater.id" :initial-following="following" />

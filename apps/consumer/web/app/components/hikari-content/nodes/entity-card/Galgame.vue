@@ -4,7 +4,7 @@
   import type { EditorNode } from '@hikarinagi/editor-schema'
   import { useContentSummaries } from '../../composables/useContentSummaries'
   import { entityHref } from './links'
-  import { joinMeta, yearOf } from './format'
+  import { metaParts, yearOf } from './format'
 
   defineOptions({ name: 'HikariContentNodesEntityCardGalgame' })
 
@@ -29,7 +29,7 @@
       : null
   })
   const meta = computed(() =>
-    joinMeta(['Galgame', yearOf(summary.value?.release_date), summary.value?.top_producer_name]),
+    metaParts(['Galgame', yearOf(summary.value?.release_date), summary.value?.top_producer_name]),
   )
   const cover = computed(() => summary.value?.top_cover ?? null)
   const hasBackdrop = computed(() => !!cover.value)
@@ -86,17 +86,22 @@
         >
           {{ subtitle }}
         </Text>
-        <Text
-          v-if="meta"
-          as="span"
-          size="xs"
-          class="tracking-wide"
-          :class="
-            hasBackdrop ? 'text-white/65 text-shadow-hikari-on-image' : 'text-(--editor-text-muted)'
-          "
-        >
-          {{ meta }}
-        </Text>
+        <Inline v-if="meta" gap="sm">
+          <Text
+            v-for="part in meta"
+            :key="part"
+            as="span"
+            size="xs"
+            class="tracking-wide"
+            :class="
+              hasBackdrop
+                ? 'text-white/65 text-shadow-hikari-on-image'
+                : 'text-(--editor-text-muted)'
+            "
+          >
+            {{ part }}
+          </Text>
+        </Inline>
       </Stack>
     </Inline>
   </HikariContentNodesEntityCardContainer>

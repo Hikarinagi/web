@@ -36,7 +36,8 @@ export default {
   },
   footer: {
     downloadApp: '下载 App',
-    copyright: '© {year} {name} · Some Rights Reserved ·',
+    copyright: '© {year} {name}',
+    rights: 'Some Rights Reserved',
     built: 'Built {time}',
     localBuild: 'Local build',
   },

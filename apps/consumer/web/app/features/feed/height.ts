@@ -165,7 +165,7 @@ function statusHeight(
   const hours = 'time_to_finish_minutes' in item ? finishHours(item.time_to_finish_minutes) : null
   const timeLabel = item.type === 'galgame_status' ? '总游玩' : '总阅读'
   const text = `${statusVerb(item.type, item.status)} 《${item.work_ref.title}》${
-    hours ? ` · ${timeLabel} ${hours}` : ''
+    hours ? `，${timeLabel} ${hours}` : ''
   }`
 
   return textHeight(text, Math.max(1, width - iconWidth), BODY_TEXT_NORMAL, false, browserMeasure)

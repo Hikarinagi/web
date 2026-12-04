@@ -41,9 +41,10 @@
         <Text as="span" size="xs" tone="muted" class="line-clamp-2">
           {{ draft.excerpt || '暂无内容' }}
         </Text>
-        <Text as="span" size="xs" tone="faint">
-          {{ timeFromNow(draft.updated_at) }} · {{ draft.char_count }} 字
-        </Text>
+        <Inline as="span" gap="sm">
+          <Text as="span" size="xs" tone="faint">{{ timeFromNow(draft.updated_at) }}</Text>
+          <Text as="span" size="xs" tone="faint">{{ draft.char_count }} 字</Text>
+        </Inline>
       </Stack>
 
       <HikariImage

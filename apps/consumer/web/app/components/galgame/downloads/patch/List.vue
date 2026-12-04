@@ -152,13 +152,25 @@
       <template #cell-name="{ row }">
         <Stack gap="xs" class="py-2">
           <Text weight="medium">{{ row.name || patchTypeLabel(row.type[0] ?? 'other') }}</Text>
-          <Text size="sm" tone="muted" class="line-clamp-1">
-            {{ [row.publisher?.name, row.model_name, row.note].filter(Boolean).join(' · ') }}
-          </Text>
-          <Text size="sm" tone="muted" class="md:hidden">
-            {{ row.type.map(patchTypeLabel).join('、') }} · {{ patchLanguages(row.language) }} ·
-            {{ patchPlatforms(row.platform) }} · {{ patchSizeLabel(row.size) }}
-          </Text>
+          <Inline gap="sm" :wrap="false" class="min-w-0">
+            <Text
+              v-for="(part, index) in [row.publisher?.name, row.model_name, row.note].filter(
+                Boolean,
+              )"
+              :key="index"
+              size="sm"
+              tone="muted"
+              truncate
+            >
+              {{ part }}
+            </Text>
+          </Inline>
+          <Inline gap="sm" class="md:hidden">
+            <Text size="sm" tone="muted">{{ row.type.map(patchTypeLabel).join('、') }}</Text>
+            <Text size="sm" tone="muted">{{ patchLanguages(row.language) }}</Text>
+            <Text size="sm" tone="muted">{{ patchPlatforms(row.platform) }}</Text>
+            <Text size="sm" tone="muted">{{ patchSizeLabel(row.size) }}</Text>
+          </Inline>
           <Button
             as="a"
             :href="row.web_url"

@@ -177,10 +177,12 @@
             >
               <Stack gap="none" class="min-w-0">
                 <Text size="sm">{{ rangeOf(batch) }}</Text>
-                <Text size="xs" tone="muted" truncate>
-                  {{ timeFormat(batch.created_at) }}
-                  <template v-if="batch.error"> · {{ batch.error }}</template>
-                </Text>
+                <Inline gap="sm" :wrap="false" class="min-w-0">
+                  <Text size="xs" tone="muted" class="shrink-0">
+                    {{ timeFormat(batch.created_at) }}
+                  </Text>
+                  <Text v-if="batch.error" size="xs" tone="muted" truncate>{{ batch.error }}</Text>
+                </Inline>
               </Stack>
               <Tag size="sm" :tone="PRETRANSLATION_STATUS_META[batch.status]?.tone ?? 'neutral'">
                 {{ PRETRANSLATION_STATUS_META[batch.status]?.label ?? batch.status }}

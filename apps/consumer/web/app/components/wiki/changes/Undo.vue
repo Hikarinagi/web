@@ -87,6 +87,7 @@
           <Card :padded="false" class="overflow-hidden">
             <WikiDiffTable
               :comparison="part.comparison!"
+              :type="part.entry.type"
               :names="names[part.entry.type]?.properties ?? {}"
               :kept="kept(part.entry.id)"
               reverse

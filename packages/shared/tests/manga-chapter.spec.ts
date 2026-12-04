@@ -101,9 +101,9 @@ describe('mangaChapterHeading', () => {
   it('appends a real title to chapters and volumes', () => {
     expect(
       mangaChapterHeading(item(1, 'SERIALIZATION', { chapter_number: '12', title: '出发' })),
-    ).toBe('第 12 话 · 出发')
+    ).toBe('第 12 话　出发')
     expect(mangaChapterHeading(item(2, 'VOLUME', { volume_number: 2, title: '夏' }))).toBe(
-      '第 2 卷 · 夏',
+      '第 2 卷　夏',
     )
     expect(mangaChapterHeading(item(3, 'EXTRA', { title: '番外篇' }))).toBe('番外篇')
     expect(mangaChapterHeading(item(4, 'SERIALIZATION', { chapter_number: '3' }))).toBe('第 3 话')

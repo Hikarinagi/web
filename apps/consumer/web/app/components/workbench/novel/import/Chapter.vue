@@ -45,9 +45,10 @@
         class="min-w-0 flex-1"
         @update:model-value="emit('rename', $event)"
       />
-      <Text size="xs" tone="muted" class="shrink-0 tabular-nums max-md:hidden">
-        {{ stats.texts }} 段 · {{ stats.images }} 幅插图
-      </Text>
+      <Inline gap="sm" :wrap="false" class="shrink-0 max-md:hidden">
+        <Text size="xs" tone="muted" class="tabular-nums">{{ stats.texts }} 段</Text>
+        <Text size="xs" tone="muted" class="tabular-nums">{{ stats.images }} 幅插图</Text>
+      </Inline>
       <Checkbox
         :model-value="chapter.included"
         size="sm"

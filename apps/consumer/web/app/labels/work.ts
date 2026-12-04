@@ -1,18 +1,4 @@
-import type { components } from '@hikarinagi/api-contract/v3'
-
-export const NOVEL_STATUS_LABELS: Record<string, string> = {
-  SERIALIZING: '连载中',
-  FINISHED: '已完结',
-  PAUSED: '暂停连载',
-  ABANDONED: '中止连载',
-}
-
-export const CHARACTER_ROLE_LABELS = {
-  MAIN: '主角',
-  PRIMARY: '主要角色',
-  SUPPORTING: '配角',
-  GUEST: '客串',
-} satisfies Record<components['schemas']['CharacterRole'], string>
+import { codeText } from '~/utils/i18n'
 
 const VOLUME_TYPE_LABELS: Record<string, string> = {
   MAIN: '本篇',
@@ -50,9 +36,7 @@ export const NOVEL_RELATION_LABELS: Record<string, string> = {
 }
 
 export function characterRoleLabel(value: string | null | undefined) {
-  return (
-    (value && CHARACTER_ROLE_LABELS[value as keyof typeof CHARACTER_ROLE_LABELS]) || value || ''
-  )
+  return codeText('characterRole', value) ?? value ?? ''
 }
 
 export function getVolumeTypeLabel(value: string) {

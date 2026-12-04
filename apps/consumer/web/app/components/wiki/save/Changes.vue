@@ -76,7 +76,7 @@
         <WikiSaveSource :entry="group.id" />
       </Stack>
       <Stack v-else gap="none" class="rounded-md border border-line">
-        <WikiSaveRow v-for="row in group.rows" :key="row.id" :row="row" />
+        <WikiSaveRow v-for="row in group.rows" :key="row.id" :row="row" :type="group.type" />
       </Stack>
     </Stack>
   </Stack>

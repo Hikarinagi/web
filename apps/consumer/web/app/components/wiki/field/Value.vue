@@ -2,6 +2,7 @@
   import { Center, IconButton, Inline, Stack, Tag, Text } from '@hina-ui/vue'
   import { Undo2 } from '@lucide/vue'
   import type { ComponentPublicInstance } from 'vue'
+  import { roleLabel } from '~/features/entry/role'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
   import type { PropertyDefinition, ValueDraft } from '~/features/wiki/editor/draft'
   import {
@@ -13,7 +14,7 @@
   import type { WorkingValue } from '~/features/wiki/editor/working'
   import { spoilerLabel, type SpoilerLevel } from '~/features/wiki/spoiler'
   import { valueText } from '~/features/wiki/value-text'
-  import { codeLabel, LONG_PROPERTIES } from '~/features/wiki/values'
+  import { LONG_PROPERTIES } from '~/features/wiki/values'
   import { cn } from '~/utils/cn'
 
   defineOptions({ name: 'WikiFieldValue' })
@@ -65,6 +66,7 @@
     () => props.item.state === 'removed' || props.item.state === 'moved_out',
   )
   const shape = computed(() => props.definition.shape)
+  const type = computed(() => editor.typeOf(props.entry))
   const { t } = useLocaleText()
   const long = computed(() => LONG_PROPERTIES.includes(props.definition.property))
   const rating = computed(() => {
@@ -105,7 +107,7 @@
     roles: props.grouped
       ? (props.definition.codes ?? []).map(code => ({
           value: code,
-          label: codeLabel(props.definition.property, code),
+          label: roleLabel(code, type.value),
         }))
       : undefined,
     relocatable: relocatable.value,
@@ -138,7 +140,7 @@
   >
     <Inline v-if="inactive" gap="sm" align="center" :wrap="false" class="min-h-9">
       <Text size="sm" tone="muted" class="min-w-0 flex-1 truncate line-through">
-        {{ valueText({ ...item.value, property: definition.property }) || '空' }}
+        {{ valueText({ ...item.value, property: definition.property }, type) || '空' }}
       </Text>
       <Text v-if="item.state === 'moved_out' && moved" size="xs" tone="muted" class="shrink-0">
         移到「{{ moved }}」
@@ -172,6 +174,7 @@
           v-else-if="shape === 'credit'"
           v-model="value"
           :definition="definition"
+          :type="type"
           :label="label"
           :value="item.id"
           :grouped="grouped"
@@ -187,7 +190,7 @@
           :trim="
             definition.property === 'TITLE_LOGO'
               ? 'logo'
-              : definition.property === 'IMAGE' && editor.typeOf(entry) === 'APPEARANCE'
+              : definition.property === 'IMAGE' && type === 'APPEARANCE'
                 ? 'portrait'
                 : undefined
           "
@@ -218,6 +221,7 @@
     <WikiFieldChange
       v-if="!inactive && !(fresh && item.state === 'added')"
       :item="item"
+      :type="type"
       :long="long"
       :image="shape === 'image'"
       @revert="editor.revert(item.id)"

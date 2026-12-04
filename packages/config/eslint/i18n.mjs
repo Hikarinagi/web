@@ -7,6 +7,24 @@ const MESSAGE = '面向用户的文案应放进语言包、按键名读取，代
 const TEMPLATE_MESSAGE =
   '站内信模板只在后端渲染，客户端只显示接口下发的文字，不能引用模板或 ICU 渲染库。'
 
+const MIDDLE_DOT = '·'
+
+const MIDDLE_DOT_MESSAGE =
+  '界面文案和界面拼接不用「·」连接几项：并排显示的各项拆成独立元素、用间距隔开，成句的用顿号或逗号，标题式的分隔用冒号。'
+
+const MATCH_METHODS = new Set([
+  'includes',
+  'indexOf',
+  'lastIndexOf',
+  'startsWith',
+  'endsWith',
+  'replace',
+  'replaceAll',
+  'match',
+  'matchAll',
+  'search',
+])
+
 const RENDERER_PACKAGES = [
   '@hikarinagi/shared/notification',
   'intl-messageformat',
@@ -73,6 +91,56 @@ const noCjkLiteral = {
   },
 }
 
+const noMiddleDot = {
+  meta: {
+    type: 'problem',
+    messages: { middleDot: MIDDLE_DOT_MESSAGE },
+    schema: [],
+  },
+  create(context) {
+    const readsData = node => {
+      const call = node.parent
+      if (call?.arguments?.[0] !== node) return false
+      const { callee } = call
+      if (callee.type === 'Identifier') return callee.name === 'RegExp'
+      return (
+        call.type === 'CallExpression' &&
+        callee.type === 'MemberExpression' &&
+        !callee.computed &&
+        MATCH_METHODS.has(callee.property.name)
+      )
+    }
+    const check = (node, text) => {
+      if (text.includes(MIDDLE_DOT)) context.report({ node, messageId: 'middleDot' })
+    }
+    const script = {
+      Literal(node) {
+        if (typeof node.value === 'string' && !readsData(node)) check(node, node.value)
+      },
+      TemplateElement(node) {
+        if (!readsData(node.parent)) check(node, node.value.cooked ?? node.value.raw)
+      },
+      JSXText(node) {
+        check(node, node.value)
+      },
+    }
+    const services = context.sourceCode.parserServices
+    if (!services?.defineTemplateBodyVisitor) return script
+    return services.defineTemplateBodyVisitor(
+      {
+        ...script,
+        VText(node) {
+          check(node, node.value)
+        },
+        VLiteral(node) {
+          check(node, node.value)
+        },
+      },
+      script,
+    )
+  },
+}
+
 const noNotificationTemplate = {
   meta: {
     type: 'problem',
@@ -111,7 +179,11 @@ const noNotificationTemplate = {
 }
 
 export const hikariI18nPlugin = {
-  rules: { 'no-cjk-literal': noCjkLiteral, 'no-notification-template': noNotificationTemplate },
+  rules: {
+    'no-cjk-literal': noCjkLiteral,
+    'no-middle-dot': noMiddleDot,
+    'no-notification-template': noNotificationTemplate,
+  },
 }
 
 export function noCjkLiterals({ files, ignores = [], thirdParty = [], root }) {
@@ -135,6 +207,15 @@ export function noCjkLiterals({ files, ignores = [], thirdParty = [], root }) {
     ignores: ['**/*.prompt.ts', ...ignores],
     plugins: { 'hikari-i18n': hikariI18nPlugin },
     rules: { 'hikari-i18n/no-cjk-literal': ['error', { allow }] },
+  }
+}
+
+export function noMiddleDots({ files, ignores = [] }) {
+  return {
+    files,
+    ignores: ['**/*.prompt.ts', ...ignores],
+    plugins: { 'hikari-i18n': hikariI18nPlugin },
+    rules: { 'hikari-i18n/no-middle-dot': 'error' },
   }
 }
 

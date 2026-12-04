@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { Checkbox, Inline, Stack, Tag, Text } from '@hina-ui/vue'
   import { Plus } from '@lucide/vue'
+  import { roleLabel } from '~/features/entry/role'
   import { EDITOR_SIDE } from '~/features/wiki/composables/useEditorSide'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
   import { useEntrySearch } from '~/features/wiki/composables/useEntrySearch'
@@ -8,7 +9,6 @@
   import { emptyValue, type ValueDraft } from '~/features/wiki/editor/draft'
   import type { PickOption } from '~/features/wiki/editor/pick'
   import { sameName, type WikiSearchItem } from '~/features/wiki/entries'
-  import { codeLabel } from '~/features/wiki/values'
 
   defineOptions({ name: 'WikiEditorSidePickPerson' })
 
@@ -46,7 +46,8 @@
     return name ?? editor.entries.value.get(entry)?.label ?? ''
   })
   const subtitle = computed(() => {
-    const role = current.value?.code ? codeLabel('CREDIT', current.value.code) : ''
+    const code = current.value?.code
+    const role = code ? roleLabel(code, located.value && editor.typeOf(located.value.entry)) : ''
     return role && owner.value ? t('wiki.pick.subject', { role, owner: owner.value }) : owner.value
   })
 
@@ -94,7 +95,7 @@
       t('wiki.pick.workRoles', {
         work: work.label,
         roles: work.codes
-          .map(code => codeLabel('CREDIT', code))
+          .map(code => roleLabel(code, work.type))
           .join(t('wiki.qualifier.listSeparator')),
       }),
     )

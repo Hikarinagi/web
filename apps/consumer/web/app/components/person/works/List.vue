@@ -2,7 +2,7 @@
   import { Inline, Ripple, Stack, Tag, Text } from '@hina-ui/vue'
   import { Star } from '@lucide/vue'
   import { NuxtLink } from '#components'
-  import { creditRoleLabel } from '~/features/entry/labels'
+  import { roleLabel } from '~/features/entry/role'
   import { KIND_LABELS, KIND_PATHS, yearOf, type PersonWork } from '~/features/person/works'
 
   defineOptions({ name: 'PersonWorksList' })
@@ -20,7 +20,8 @@
   })
   const subline = (work: PersonWork) =>
     [work.original !== work.title ? work.original : '', work.by ?? ''].filter(Boolean).join('　')
-  const roles = (work: PersonWork) => work.roles.map(creditRoleLabel).join('、')
+  const roles = (work: PersonWork) =>
+    work.roles.map(code => roleLabel(code, work.kind === 'game' ? 'GAME' : 'SERIES')).join('、')
 </script>
 
 <template>

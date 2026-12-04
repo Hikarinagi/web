@@ -11,7 +11,7 @@
   } from '@hina-ui/vue'
   import { ListTree } from '@lucide/vue'
   import { useMediaQuery } from '@vueuse/core'
-  import { LANGUAGE_LABELS } from '~/features/galgame/labels'
+  import { langLabel } from '~/features/galgame/labels'
   import { PROJECT_MODE_LABEL } from '~/features/workbench/labels'
   import type { NovelImportDraft, NovelSegmentChange } from '~/features/workbench/workbench'
   import type { WorkbenchProjectPageData } from '~~/server/api/pages/create/projects/[id].get'
@@ -67,12 +67,10 @@
       volume.name
     )
   })
-  const language = (code: string | null) =>
-    code ? (LANGUAGE_LABELS[code as keyof typeof LANGUAGE_LABELS] ?? code) : ''
   const kind = computed(() =>
     translation.value
-      ? `${PROJECT_MODE_LABEL.TRANSLATION} · ${language(project.value.source_lang)} → ${language(project.value.target_lang)}`
-      : `${PROJECT_MODE_LABEL.ENTRY} · ${language(project.value.source_lang)}`,
+      ? `${PROJECT_MODE_LABEL.TRANSLATION}：${langLabel(project.value.source_lang)} → ${langLabel(project.value.target_lang)}`
+      : `${PROJECT_MODE_LABEL.ENTRY}：${langLabel(project.value.source_lang)}`,
   )
   useHead({ title: () => `${series.value} ${volumeLabel.value ?? ''}` })
 

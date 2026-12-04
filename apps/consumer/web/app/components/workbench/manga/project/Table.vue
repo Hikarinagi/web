@@ -2,7 +2,7 @@
   import { Button, Inline, Progress, Tag, Text, toast, type DataTableColumn } from '@hina-ui/vue'
   import { timeFormat } from '#imports'
   import type { Component } from 'vue'
-  import { LANGUAGE_LABELS } from '~/features/galgame/labels'
+  import { langLabel } from '~/features/galgame/labels'
   import { MANGA_MODE_LABEL } from '~/features/workbench/manga/labels'
   import type {
     BackendMangaProjectList,
@@ -64,12 +64,10 @@
     })
   }
 
-  const languageLabel = (code: string | null) =>
-    code ? (LANGUAGE_LABELS[code as keyof typeof LANGUAGE_LABELS] ?? code) : ''
   const kindLabel = (row: Row) =>
     row.mode === 'TRANSLATION'
-      ? `${MANGA_MODE_LABEL.TRANSLATION} · ${languageLabel(row.source_lang)} → ${languageLabel(row.target_lang)}`
-      : `${MANGA_MODE_LABEL.UPLOAD} · ${languageLabel(row.source_lang)}`
+      ? `${MANGA_MODE_LABEL.TRANSLATION}：${langLabel(row.source_lang)} → ${langLabel(row.target_lang)}`
+      : `${MANGA_MODE_LABEL.UPLOAD}：${langLabel(row.source_lang)}`
 
   const columns = computed<DataTableColumn<Row>[]>(() => [
     { key: 'series', label: '作品' },

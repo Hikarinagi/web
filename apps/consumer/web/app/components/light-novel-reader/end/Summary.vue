@@ -22,11 +22,9 @@
     const started = stats.value?.started_at
     return [
       getLightNovelTitle(props.data.light_novel),
-      label && label !== title.value ? label : null,
-      started ? readSpan(started) : null,
-    ]
-      .filter(Boolean)
-      .join(' · ')
+      label && label !== title.value ? label : '',
+      started ? readSpan(started) : '',
+    ].filter(Boolean)
   })
   const cells = computed(() => [
     {
@@ -59,7 +57,9 @@
       </HikariImage>
       <Stack gap="xs" class="min-w-0 pt-2">
         <Heading :level="2">《{{ title }}》已读完</Heading>
-        <Text size="sm" tone="muted">{{ lead }}</Text>
+        <Inline gap="sm">
+          <Text v-for="part in lead" :key="part" size="sm" tone="muted">{{ part }}</Text>
+        </Inline>
       </Stack>
     </Inline>
     <Grid :cols="2" gap="sm" class="@xl:grid-cols-4">

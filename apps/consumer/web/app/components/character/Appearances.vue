@@ -16,7 +16,6 @@
   import { NuxtLink } from '#components'
   import type { CharacterPageData } from '~~/server/api/pages/characters/[id].get'
   import { KIND_LABELS, yearOf, type Appearance } from '~/features/character/appearances'
-  import { CODE_LABELS } from '~/features/wiki/codes'
 
   defineOptions({ name: 'CharacterAppearances' })
   const props = defineProps<{
@@ -39,11 +38,7 @@
   const named = (label: string | null) =>
     label && plainName(label) !== plainName(props.character.name) ? `本作中为 ${label}` : null
   const notes = (item: Appearance) =>
-    [
-      named(item.label),
-      item.group,
-      item.cast_role && !item.protagonist ? CODE_LABELS.CAST_ROLE?.[item.cast_role] : null,
-    ]
+    [named(item.label), item.group, item.protagonist ? null : codeText('castRole', item.cast_role)]
       .filter(Boolean)
       .join(' ')
 </script>

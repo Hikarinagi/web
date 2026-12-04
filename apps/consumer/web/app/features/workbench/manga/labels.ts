@@ -1,4 +1,4 @@
-import { LANGUAGE_LABELS } from '~/features/galgame/labels'
+import { langLabel } from '~/features/galgame/labels'
 
 type Tone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger'
 
@@ -12,11 +12,9 @@ export function projectKind(project: {
   source_lang: string | null
   target_lang: string | null
 }): string {
-  const language = (code: string | null) =>
-    code ? (LANGUAGE_LABELS[code as keyof typeof LANGUAGE_LABELS] ?? code) : ''
   return project.mode === 'TRANSLATION'
-    ? `${MANGA_MODE_LABEL.TRANSLATION} · ${language(project.source_lang)} → ${language(project.target_lang)}`
-    : `${MANGA_MODE_LABEL.UPLOAD} · ${language(project.source_lang)}`
+    ? `${MANGA_MODE_LABEL.TRANSLATION}：${langLabel(project.source_lang)} → ${langLabel(project.target_lang)}`
+    : `${MANGA_MODE_LABEL.UPLOAD}：${langLabel(project.source_lang)}`
 }
 
 export const MANGA_ROLE_LABEL: Record<string, string> = {

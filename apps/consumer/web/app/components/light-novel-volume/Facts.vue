@@ -3,7 +3,7 @@
   import { NuxtLink } from '#components'
   import type { LightNovelVolumePageData } from '~~/server/api/pages/light-novel-volumes/[id].get'
   import { dateText } from '~/features/entry/date'
-  import { creditRoleLabel } from '~/features/entry/labels'
+  import { roleLabel } from '~/features/entry/role'
   import { volumePrice } from '~/features/light-novel-volume/price'
   import { getLightNovelTitle, getLightNovelVolumeLabel } from '~/utils/media/light-novel'
 
@@ -20,7 +20,7 @@
   const groups = computed(() => {
     const map = new Map<string, { id: number; name: string }[]>()
     for (const item of props.people) {
-      const key = creditRoleLabel(item.code)
+      const key = roleLabel(item.code, 'SERIES')
       map.set(key, [...(map.get(key) ?? []), item.person])
     }
     return [...map].map(([key, people]) => ({ key, people }))

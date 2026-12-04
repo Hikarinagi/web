@@ -9,9 +9,10 @@
 
   const loaded = ref<HikariImageSize | null>(null)
   const ratio = computed(() => logoRatio(props.masthead.image, loaded.value))
-  const metaLine = computed(() =>
-    [`${props.total.toLocaleString()} 部作品`, ...props.masthead.meta].join('  ·  '),
-  )
+  const metaItems = computed(() => [
+    `${props.total.toLocaleString()} 部作品`,
+    ...props.masthead.meta,
+  ])
 </script>
 
 <template>
@@ -56,13 +57,19 @@
             </Text>
           </Inline>
 
-          <Text as="p" size="xs" tone="muted">
-            {{ metaLine }}
-            <template v-if="masthead.website">
-              ·
-              <Link :href="masthead.website" target="_blank" rel="noopener noreferrer">官网 ↗</Link>
-            </template>
-          </Text>
+          <Inline gap="md" align="baseline" class="text-xs">
+            <Text v-for="item in metaItems" :key="item" as="span" size="xs" tone="muted">
+              {{ item }}
+            </Text>
+            <Link
+              v-if="masthead.website"
+              :href="masthead.website"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              官网 ↗
+            </Link>
+          </Inline>
         </Stack>
       </Inline>
     </Stack>

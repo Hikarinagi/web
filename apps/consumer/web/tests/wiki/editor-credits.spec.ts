@@ -1,4 +1,9 @@
+import { Select } from '@hina-ui/vue'
+import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
+import WikiFieldCredit from '~/components/wiki/field/Credit.vue'
+import WikiWorkCredits from '~/components/wiki/work/Credits.vue'
+import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
 import { creditSections, repeatedCredits, splitColumns } from '~/features/wiki/editor/credits'
 import { emptyValue } from '~/features/wiki/editor/draft'
 import type { WorkingValue } from '~/features/wiki/editor/working'
@@ -58,5 +63,65 @@ describe('credit sections', () => {
       credit(4, 'SCENARIO', '甲'),
     ]
     expect([...repeatedCredits(items)]).toEqual([1, 2])
+  })
+})
+
+describe('credit roles in the editor', () => {
+  const definition = { property: 'CREDIT', codes: ['AUTHOR', 'PUBLISHER'], clauses: [] } as never
+  const options = (wrapper: ReturnType<typeof mount>) =>
+    (wrapper.findComponent(Select).props('options') as { label: string }[]).map(
+      option => option.label,
+    )
+
+  function section(type: string) {
+    const editor = {
+      property: () => ({ values: [credit(1, 'PUBLISHER', '集英社')], deprecated: [] }),
+      typeOf: () => type,
+    }
+    const wrapper = mount(WikiWorkCredits, {
+      props: { entry: 7, definition, title: '制作信息' },
+      global: {
+        provide: { [ENTRY_EDITOR as symbol]: editor },
+        stubs: {
+          WikiWorkCreditSection: true,
+          WikiFieldRule: true,
+          WikiFieldIssues: true,
+          WikiFieldDeleted: true,
+        },
+      },
+    })
+    const shown = {
+      section: wrapper.get('wiki-work-credit-section-stub').attributes('label'),
+      options: options(wrapper),
+    }
+    wrapper.unmount()
+    return shown
+  }
+
+  function row(type: 'BOOK' | 'VOLUME_SET' | 'PRODUCT') {
+    const wrapper = mount(WikiFieldCredit, {
+      props: {
+        definition,
+        type,
+        label: '制作信息',
+        value: 1,
+        modelValue: { ...emptyValue(), code: 'PUBLISHER', text: '集英社' },
+      },
+      global: { stubs: { WikiFieldName: true } },
+    })
+    const shown = options(wrapper)
+    wrapper.unmount()
+    return shown
+  }
+
+  it('names the publisher by the entry in the sections of a series and the roles to add', () => {
+    expect(section('SERIES')).toEqual({ section: '出版社', options: ['作者', '出版社'] })
+    expect(section('GAME')).toEqual({ section: '发行', options: ['作者', '发行'] })
+  })
+
+  it('names the publisher by the entry in the role of a value row', () => {
+    expect(row('BOOK')).toEqual(['作者', '出版社'])
+    expect(row('VOLUME_SET')).toEqual(['作者', '出版社'])
+    expect(row('PRODUCT')).toEqual(['作者', '发行'])
   })
 })

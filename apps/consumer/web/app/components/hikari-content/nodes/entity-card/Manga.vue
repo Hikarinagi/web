@@ -4,7 +4,7 @@
   import type { EditorNode } from '@hikarinagi/editor-schema'
   import { useContentSummaries } from '../../composables/useContentSummaries'
   import { entityHref } from './links'
-  import { joinMeta, yearOf } from './format'
+  import { metaParts, yearOf } from './format'
   import { workCardTone } from './tone'
 
   defineOptions({ name: 'HikariContentNodesEntityCardManga' })
@@ -27,7 +27,7 @@
       : null,
   )
   const meta = computed(() =>
-    joinMeta(['漫画', yearOf(summary.value?.publication_date), summary.value?.author_name]),
+    metaParts(['漫画', yearOf(summary.value?.publication_date), summary.value?.author_name]),
   )
   const cover = computed(() => summary.value?.top_cover ?? null)
   const hasBackdrop = computed(() => !!cover.value)
@@ -62,9 +62,17 @@
         <Text v-if="subtitle" as="span" size="sm" truncate :class="tone.subtitle">
           {{ subtitle }}
         </Text>
-        <Text v-if="meta" as="span" size="xs" :class="cn('tracking-wide', tone.meta)">
-          {{ meta }}
-        </Text>
+        <Inline v-if="meta" gap="sm">
+          <Text
+            v-for="part in meta"
+            :key="part"
+            as="span"
+            size="xs"
+            :class="cn('tracking-wide', tone.meta)"
+          >
+            {{ part }}
+          </Text>
+        </Inline>
       </Stack>
     </Inline>
   </HikariContentNodesEntityCardContainer>

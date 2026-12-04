@@ -5,7 +5,6 @@
   import type { GalgamePageData } from '~~/server/api/pages/galgames/[id].get'
   import type { WorkStatusOption } from '~/components/work/StatusMenu.vue'
   import {
-    GALGAME_STATUS_LABEL,
     GALGAME_STATUS_ORDER,
     GALGAME_STATUS_SUB,
     type GalgameRate,
@@ -30,7 +29,7 @@
   const rateCtl = useGalgameRate(props.galgameId, props.myRate)
   const statusOptions: WorkStatusOption[] = GALGAME_STATUS_ORDER.map(value => ({
     value,
-    label: GALGAME_STATUS_LABEL[value],
+    label: codeText('galgameRateStatus', value),
     sub: GALGAME_STATUS_SUB[value],
     icon: STATUS_ICON[value],
   }))

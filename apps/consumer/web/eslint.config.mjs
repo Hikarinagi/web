@@ -1,5 +1,10 @@
 // @ts-check
-import { noCjkLiterals, noNotificationTemplates, noRawI18n } from '@hikarinagi/config/eslint/i18n'
+import {
+  noCjkLiterals,
+  noMiddleDots,
+  noNotificationTemplates,
+  noRawI18n,
+} from '@hikarinagi/config/eslint/i18n'
 import withNuxt from './.nuxt/eslint.config.mjs'
 import baseline from './i18n-baseline.json' with { type: 'json' }
 import thirdParty from './i18n-third-party.json' with { type: 'json' }
@@ -16,6 +21,9 @@ export default withNuxt(
     ignores: baseline,
     thirdParty,
     root: import.meta.dirname,
+  }),
+  noMiddleDots({
+    files: ['app/**/*.{ts,vue}', 'i18n/**/*.ts', 'server/**/*.ts', 'shared/**/*.ts'],
   }),
   noNotificationTemplates({ files: ['app/**/*.{ts,vue}', 'server/**/*.ts', 'shared/**/*.ts'] }),
   noRawI18n({

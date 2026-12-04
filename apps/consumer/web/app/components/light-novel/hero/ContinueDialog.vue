@@ -31,8 +31,7 @@
         </Stack>
 
         <Text v-if="chapterTitle" size="sm" tone="muted">
-          上次读到 ·
-          <Text as="span" size="sm" weight="medium">{{ chapterTitle }}</Text>
+          上次读到：<Text as="span" size="sm" weight="medium">{{ chapterTitle }}</Text>
         </Text>
 
         <Progress :value="pct" show-value size="sm" />

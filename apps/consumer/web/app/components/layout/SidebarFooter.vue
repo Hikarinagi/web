@@ -23,8 +23,9 @@
       </NuxtLink>
       <LayoutFooterSocial size="sm" />
     </Inline>
-    <Text size="xs" tone="muted" class="leading-relaxed">
-      © {{ year }} {{ SITE_CONFIG.name }} · Some Rights Reserved ·
+    <Inline gap="none" align="baseline" class="gap-x-2 text-xs leading-relaxed">
+      <Text as="span" size="xs" tone="muted">© {{ year }} {{ SITE_CONFIG.name }}</Text>
+      <Text as="span" size="xs" tone="muted">Some Rights Reserved</Text>
       <Link
         v-tooltip="buildLabel"
         as="button"
@@ -35,7 +36,7 @@
       >
         {{ appVersion }}
       </Link>
-    </Text>
+    </Inline>
 
     <ChangelogDialog v-model:visible="changelogOpen" />
   </Stack>

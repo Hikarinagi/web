@@ -4,7 +4,6 @@
   import { entryRating } from '~/features/entry/rating'
   import { usePageTone } from '~/features/entry/usePageTone'
   import { tagRoute } from '~/features/manga/explore'
-  import { MANGA_STATUS_LABEL, type MangaRateStatus } from '~/features/manga/rate'
   import { useMangaRate } from '~/features/manga/useMangaRate'
   import { getMangaCover, getMangaTitle } from '~/utils/media/manga'
   import type { MangaPageData } from '~~/server/api/pages/mangas/[id].get'
@@ -30,7 +29,7 @@
       text: item.rate_content,
       spoiler: item.is_spoiler,
       rater: item.rater,
-      status: item.status ? MANGA_STATUS_LABEL[item.status as MangaRateStatus] : undefined,
+      status: codeText('mangaRateStatus', item.status) ?? undefined,
       likes: item.like_count,
       liked: item.my_value === 1,
       date: item.created_at.slice(0, 10),

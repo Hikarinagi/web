@@ -4,17 +4,15 @@
   import { creditRoleLabel } from '~/features/entry/labels'
   import { useOrgList } from '~/features/org/composables/useOrgList'
   import { orgGroups, orgWork, spanText } from '~/features/org/works'
-  import { CODE_LABELS } from '~/features/wiki/codes'
 
   defineOptions({ name: 'OrgPage' })
   const props = defineProps<{ data: ProducerPageData }>()
 
   const groups = computed(() => orgGroups(props.data.stats, creditRoleLabel))
   const newest = computed(() => (props.data.newest ? orgWork(props.data.newest) : null))
-  const kind = computed(() => {
-    const type = props.data.producer.organization_type
-    return type ? (CODE_LABELS.ORGANIZATION_TYPE?.[type] ?? '') : ''
-  })
+  const kind = computed(
+    () => codeText('organizationType', props.data.producer.organization_type) ?? '',
+  )
   const list = useOrgList(
     props.data.producer.id,
     props.data.mode,

@@ -2,7 +2,7 @@
   import { Inline, Progress, Text, type DataTableColumn } from '@hina-ui/vue'
   import { timeFormat } from '#imports'
   import type { Component } from 'vue'
-  import { LANGUAGE_LABELS } from '~/features/galgame/labels'
+  import { langLabel } from '~/features/galgame/labels'
   import { PROJECT_MODE_LABEL } from '~/features/workbench/labels'
   import { volumeHead } from '~/features/workbench/volume'
   import type {
@@ -22,12 +22,10 @@
 
   type Row = BackendNovelProjectListItem
 
-  const languageLabel = (code: string | null) =>
-    code ? (LANGUAGE_LABELS[code as keyof typeof LANGUAGE_LABELS] ?? code) : ''
   const kindLabel = (row: Row) =>
     row.mode === 'TRANSLATION'
-      ? `${PROJECT_MODE_LABEL.TRANSLATION} · ${languageLabel(row.source_lang)} → ${languageLabel(row.target_lang)}`
-      : `${PROJECT_MODE_LABEL.ENTRY} · ${languageLabel(row.source_lang)}`
+      ? `${PROJECT_MODE_LABEL.TRANSLATION}：${langLabel(row.source_lang)} → ${langLabel(row.target_lang)}`
+      : `${PROJECT_MODE_LABEL.ENTRY}：${langLabel(row.source_lang)}`
   const percent = (row: Row) =>
     row.progress.segments ? Math.floor((row.progress.done * 100) / row.progress.segments) : 0
 

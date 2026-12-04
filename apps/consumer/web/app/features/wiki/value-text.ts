@@ -1,7 +1,8 @@
+import type { components } from '@hikarinagi/api-contract/v3'
 import { dateText } from '~/features/entry/date'
-import { SONG_KIND_LABELS } from '~/features/entry/labels'
+import { roleLabel } from '~/features/entry/role'
 import { CURRENCY_SYMBOL, langLabel } from '~/features/galgame/labels'
-import { translate } from '~/utils/i18n'
+import { codeText, translate } from '~/utils/i18n'
 import { codeLabel, DEPRECATION_REASONS, type ComparedStatement } from './values'
 
 export function reasonLabel(reason: string): string {
@@ -47,6 +48,7 @@ export function qualifierText(
 
 export function valueText(
   statement: Partial<ComparedStatement> & Pick<ComparedStatement, 'property'>,
+  type: components['schemas']['EntryType'] | null = null,
 ): string {
   if (statement.date) return dateText(statement.date, statement.date_precision ?? null)
   if (statement.amount && Number(statement.amount) === 0 && !statement.currency)
@@ -63,11 +65,11 @@ export function valueText(
     return price
   }
   if (statement.property === 'CREDIT') {
-    const song = [statement.song, statement.song_kind && SONG_KIND_LABELS[statement.song_kind]]
+    const song = [statement.song, codeText('songKind', statement.song_kind)]
       .filter(Boolean)
       .join(translate('wiki.value.separator'))
     const name = statement.text ?? statement.target?.label ?? ''
-    const role = codeLabel('CREDIT', statement.code ?? '')
+    const role = roleLabel(statement.code ?? '', type)
     return song
       ? translate('wiki.value.creditSong', { name, role, song })
       : translate('wiki.value.credit', { name, role })

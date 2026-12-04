@@ -1,4 +1,7 @@
+import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
+import { defineComponent, h } from 'vue'
+import WikiDiffValue from '~/components/wiki/diff/Value.vue'
 import { lineDiff } from '~/features/wiki/diff'
 
 describe('lineDiff', () => {
@@ -21,5 +24,43 @@ describe('lineDiff', () => {
       { kind: 'added', text: '乙' },
     ])
     expect(lineDiff('甲\r\n乙', '甲\n乙')).toEqual([{ kind: 'gap', count: 2 }])
+  })
+})
+
+describe('WikiDiffValue', () => {
+  const added = (type: 'BOOK' | 'PRODUCT') => {
+    const wrapper = mount(WikiDiffValue, {
+      props: {
+        type,
+        property: 'CREDIT',
+        before: null,
+        after: {
+          id: 1,
+          property: 'CREDIT',
+          code: 'PUBLISHER',
+          text: '集英社',
+          status: 'ACTIVE',
+          citations: [],
+          media: null,
+        } as never,
+      },
+      global: {
+        components: {
+          WikiDiffText: defineComponent({
+            props: { before: String, after: String },
+            setup: shown => () => h('span', shown.after),
+          }),
+        },
+        stubs: { WikiDiffImages: true, WikiDiffLines: true, WikiDiffWithdrawal: true },
+      },
+    })
+    const text = wrapper.text()
+    wrapper.unmount()
+    return text
+  }
+
+  it('names the role of a credit by the entry the change was made on', () => {
+    expect(added('BOOK')).toBe('集英社（出版社）')
+    expect(added('PRODUCT')).toBe('集英社（发行）')
   })
 })

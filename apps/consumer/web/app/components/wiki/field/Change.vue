@@ -1,13 +1,18 @@
 <script setup lang="ts">
   import { Button, Inline, Stack, Text } from '@hina-ui/vue'
-  import type { ValueDraft } from '~/features/wiki/editor/draft'
+  import type { EditableEntry, ValueDraft } from '~/features/wiki/editor/draft'
   import type { WorkingValue } from '~/features/wiki/editor/working'
   import { spoilerLabel } from '~/features/wiki/spoiler'
   import { qualifierText, valueText } from '~/features/wiki/value-text'
 
   defineOptions({ name: 'WikiFieldChange' })
 
-  const props = defineProps<{ item: WorkingValue; long: boolean; image: boolean }>()
+  const props = defineProps<{
+    item: WorkingValue
+    type: EditableEntry['type'] | null
+    long: boolean
+    image: boolean
+  }>()
   const emit = defineEmits<{ revert: [] }>()
 
   const compare = ref(false)
@@ -25,7 +30,7 @@
     ]
       .filter(Boolean)
       .join('，')
-    const text = valueText({ ...value, property: props.item.property })
+    const text = valueText({ ...value, property: props.item.property }, props.type)
     return qualifier ? `${text}（${qualifier}）` : text
   }
   const STATES: Partial<Record<WorkingValue['state'], string>> = {

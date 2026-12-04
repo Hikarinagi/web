@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import type { components } from '@hikarinagi/api-contract/v3'
   import { Empty, Inline, Stack, Text } from '@hina-ui/vue'
   import type { RevisionComparison, Withdrawal } from '~/features/wiki/changes'
 
@@ -6,6 +7,7 @@
 
   const props = defineProps<{
     comparison: RevisionComparison
+    type: components['schemas']['EntryType']
     names: Record<string, string>
     reverse?: boolean
     kept?: number[]
@@ -77,6 +79,7 @@
         <WikiDiffValue
           v-for="row in group.rows"
           :key="row.key"
+          :type="type"
           :property="group.property"
           :before="row.before"
           :after="row.after"

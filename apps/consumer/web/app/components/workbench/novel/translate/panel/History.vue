@@ -24,11 +24,10 @@
   <Stack v-else gap="none" class="divide-y divide-line">
     <Stack v-for="revision in revisions" :key="revision.id" gap="none">
       <Stack gap="xs" class="py-2">
-        <Inline gap="xs" align="center">
+        <Inline gap="sm" align="center">
           <UserName :user="revision.editor" :handle="false" class="text-sm" />
-          <Text size="xs" tone="muted">
-            {{ timeFormat(revision.created_at) }} · {{ revision.translation_id ? '译文' : '原文' }}
-          </Text>
+          <Text size="xs" tone="muted">{{ timeFormat(revision.created_at) }}</Text>
+          <Text size="xs" tone="muted">{{ revision.translation_id ? '译文' : '原文' }}</Text>
         </Inline>
         <WorkbenchMarkupText :text="revision.text" tagged />
       </Stack>

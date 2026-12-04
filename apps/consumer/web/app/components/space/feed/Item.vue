@@ -99,7 +99,10 @@
   <Stack as="article" gap="sm" class="group relative border-b border-line py-4 last:border-b-0">
     <NuxtLink :to="to" class="absolute inset-0" :aria-label="verb" />
 
-    <Text size="sm" tone="muted">{{ verb }} · {{ timeFromNow(item.sort_time) }}</Text>
+    <Inline gap="sm">
+      <Text size="sm" tone="muted">{{ verb }}</Text>
+      <Text size="sm" tone="muted">{{ timeFromNow(item.sort_time) }}</Text>
+    </Inline>
 
     <Inline v-if="work" gap="sm" class="rounded-lg bg-subtle p-2.5" :wrap="false">
       <HikariImage
@@ -113,12 +116,12 @@
         <Text weight="medium" truncate class="transition-colors group-hover:text-accent-text">
           {{ work.title }}
         </Text>
-        <Inline v-if="work.rate || work.note" gap="xs" class="min-w-0">
-          <template v-if="work.rate">
+        <Inline v-if="work.rate || work.note" gap="sm" class="min-w-0">
+          <Inline v-if="work.rate" as="span" gap="xs" :wrap="false" class="shrink-0">
             <Rating :model-value="work.rate" :max="10" :stars="5" readonly size="sm" />
-            <Text as="span" size="sm" weight="semibold" class="shrink-0">{{ work.rate }}</Text>
-          </template>
-          <Text v-if="work.note" as="span" size="sm" tone="muted" truncate>· {{ work.note }}</Text>
+            <Text as="span" size="sm" weight="semibold">{{ work.rate }}</Text>
+          </Inline>
+          <Text v-if="work.note" as="span" size="sm" tone="muted" truncate>{{ work.note }}</Text>
         </Inline>
       </Stack>
     </Inline>

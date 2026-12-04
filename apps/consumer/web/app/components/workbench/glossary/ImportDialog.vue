@@ -27,7 +27,7 @@
     (sources.value ?? []).map(source => ({
       value: source.id,
       label: getLightNovelVolumeLabel(source.volume) ?? getLightNovelVolumeTitle(source.volume),
-      description: `${displayName(source.owner)} · 术语：${source.term_count}`,
+      description: `${displayName(source.owner)}的 ${source.term_count} 项术语`,
     })),
   )
   const selected = computed(() => sources.value?.find(source => source.id === picked.value))

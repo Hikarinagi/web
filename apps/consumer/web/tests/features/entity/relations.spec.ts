@@ -23,6 +23,27 @@ describe('mapWorkItems', () => {
     expect(novel?.rolePill).toBe('作者 / 编者')
     expect(manga?.rolePill).toBe('作画 / 人物设定')
   })
+
+  it('names the publisher of a light novel or manga as its publishing house and keeps it for a game', () => {
+    const [novel] = mapWorkItems(
+      [{ codes: ['PUBLISHER'], relation: 'other', note: null, light_novel: series }],
+      'person-light-novel',
+    )
+    const [manga] = mapWorkItems([{ codes: ['PUBLISHER'], manga: series }], 'person-manga')
+    const [game] = mapWorkItems(
+      [
+        {
+          codes: ['PUBLISHER'],
+          galgame: { id: 1, origin_title: '作品', trans_title: null, covers: [] },
+        },
+      ],
+      'person-galgame',
+    )
+
+    expect(novel?.rolePill).toBe('出版社')
+    expect(manga?.rolePill).toBe('出版社')
+    expect(game?.rolePill).toBe('发行')
+  })
 })
 
 describe('mapVoiceItems', () => {
@@ -53,7 +74,7 @@ describe('mapVoiceItems', () => {
         to: '/characters/92525?work=galgame:1',
         image: null,
         name: '中野一花',
-        sub: '出演 3 部作品 · 五等分のプリンセス / 花嫁物语 等',
+        sub: '出演 3 部作品：五等分のプリンセス / 花嫁物语 等',
       },
     ])
   })

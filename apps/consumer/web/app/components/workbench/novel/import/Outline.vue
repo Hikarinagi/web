@@ -37,7 +37,10 @@
         aria-label="全部导入"
         @update:model-value="value => emit('toggle', null, value === true)"
       />
-      <Text size="sm" weight="semibold">章节 · {{ chapters.length }}</Text>
+      <Inline gap="sm" align="center">
+        <Text size="sm" weight="semibold">章节</Text>
+        <Text size="sm" tone="muted" class="tabular-nums">{{ chapters.length }}</Text>
+      </Inline>
     </Inline>
     <VirtualList
       :items="chapters"

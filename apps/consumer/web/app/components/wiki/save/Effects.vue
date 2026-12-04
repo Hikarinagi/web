@@ -49,14 +49,14 @@
               t('wiki.effect.withdrawn', {
                 entry: labelOf(item.entryLabel),
                 property: propertyOf(item.type, item.property),
-                value: item.value ? valueText(item.value) : '',
+                value: item.value ? valueText(item.value, item.type) : '',
               })
             }}
           </Text>
           <Text as="span" size="xs" tone="muted">
             {{ reasonLabel(item.reason) }}
             <template v-if="item.kept">
-              {{ t('wiki.effect.kept', { value: valueText(item.kept) }) }}
+              {{ t('wiki.effect.kept', { value: valueText(item.kept, item.type) }) }}
             </template>
           </Text>
         </Stack>

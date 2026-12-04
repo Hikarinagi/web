@@ -2,10 +2,7 @@
   import { Stack } from '@hina-ui/vue'
   import { commentFocusId } from '~/features/comment/comment'
   import { COMMENT_DETAIL_ACTIONS_KEY } from '~/features/comment/detailBar'
-  import {
-    LIGHT_NOVEL_RATE_DIMENSIONS,
-    LIGHT_NOVEL_STATUS_LABEL,
-  } from '~/features/light-novel/rate'
+  import { LIGHT_NOVEL_RATE_DIMENSIONS } from '~/features/light-novel/rate'
   import { pickRateDimensions } from '~/features/rate/dimensions'
   import { ratePath } from '~/features/rate/permalink'
   import { LIGHT_NOVEL_STATUS_ICON } from '~/features/rate/status-icon'
@@ -69,7 +66,7 @@
         :rate="data.rate"
         :following="data.author?.is_following ?? false"
         :dimensions="dimensions"
-        :status-label="status ? LIGHT_NOVEL_STATUS_LABEL[status] : null"
+        :status-label="codeText('lightNovelRateStatus', status)"
         :status-icon="status ? LIGHT_NOVEL_STATUS_ICON[status] : null"
       />
 

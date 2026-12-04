@@ -3,7 +3,6 @@
   import { BookText, Clock, Star } from '@lucide/vue'
   import {
     LIGHT_NOVEL_RATE_DIMENSIONS,
-    LIGHT_NOVEL_STATUS_LABEL,
     RATE_HIGHLY_RATED_LIKES,
     type LightNovelRateListItem,
   } from '~/features/light-novel/rate'
@@ -68,7 +67,7 @@
         </Inline>
       </Inline>
 
-      <Inline gap="xs" align="center" wrap>
+      <Inline gap="sm" align="center" wrap>
         <Text
           v-if="readHours"
           as="span"
@@ -79,7 +78,6 @@
           <Clock class="size-3" />
           {{ readHours }} 小时
         </Text>
-        <Text v-if="readHours" as="span" size="xs" tone="faint">·</Text>
         <Text
           v-if="rate.status"
           as="span"
@@ -88,9 +86,8 @@
           class="inline-flex shrink-0 items-center gap-1"
         >
           <component :is="STATUS_ICON[rate.status]" class="size-3" />
-          {{ LIGHT_NOVEL_STATUS_LABEL[rate.status] }}
+          {{ codeText('lightNovelRateStatus', rate.status) }}
         </Text>
-        <Text v-if="rate.status" as="span" size="xs" tone="faint">·</Text>
         <NuxtLink v-slot="{ href, navigate }" :to="permalink" custom>
           <Link
             :href="href ?? undefined"

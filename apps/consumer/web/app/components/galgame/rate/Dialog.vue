@@ -17,7 +17,6 @@
   import { useRateForm } from '~/features/galgame/useRateForm'
   import {
     GALGAME_RATE_DIMENSIONS,
-    GALGAME_STATUS_LABEL,
     GALGAME_STATUS_ORDER,
     type GalgameRate,
     type UpsertGalgameRateBody,
@@ -27,7 +26,7 @@
 
   const statusOptions = GALGAME_STATUS_ORDER.filter(value => value !== 'PLAN').map(value => ({
     value,
-    label: GALGAME_STATUS_LABEL[value],
+    label: codeText('galgameRateStatus', value),
   }))
 
   const props = defineProps<{

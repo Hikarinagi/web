@@ -26,7 +26,7 @@
   useHikariSeoMeta({
     title: () =>
       data.value
-        ? [`${data.value.collection.name} · ${displayName(data.value.owner)}的收藏夹`]
+        ? [`${displayName(data.value.owner)}的收藏夹「${data.value.collection.name}」`]
         : ['收藏夹'],
     description: () => [data.value?.collection.description],
     card: { type: 'collection', id: cid },

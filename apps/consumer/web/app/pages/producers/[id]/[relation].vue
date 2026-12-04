@@ -30,7 +30,7 @@
   )
 
   useHikariSeoMeta({
-    title: () => (name.value ? [`${name.value} · ${title.value}`, title.value] : title.value),
+    title: () => (name.value ? [`${name.value}的${title.value}`, title.value] : title.value),
   })
 </script>
 

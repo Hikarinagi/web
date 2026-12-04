@@ -41,6 +41,7 @@
     <Card v-if="part.comparison" :padded="false" class="overflow-hidden">
       <WikiDiffTable
         :comparison="part.comparison"
+        :type="part.entry.type"
         :names="kind?.properties ?? {}"
         :withdrawn="part.withdrawn"
       />

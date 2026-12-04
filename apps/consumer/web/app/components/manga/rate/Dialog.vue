@@ -12,7 +12,6 @@
   } from '@hina-ui/vue'
   import { useRateForm } from '~/features/manga/useRateForm'
   import {
-    MANGA_STATUS_LABEL,
     MANGA_STATUS_ORDER,
     type MangaRate,
     type UpsertMangaRateBody,
@@ -22,7 +21,7 @@
 
   const statusOptions = MANGA_STATUS_ORDER.filter(value => value !== 'PLAN').map(value => ({
     value,
-    label: MANGA_STATUS_LABEL[value],
+    label: codeText('mangaRateStatus', value),
   }))
 
   const props = defineProps<{

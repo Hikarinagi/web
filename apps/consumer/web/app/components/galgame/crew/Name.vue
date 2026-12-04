@@ -1,7 +1,6 @@
 <script setup lang="ts">
   import { Inline, Link, Text } from '@hina-ui/vue'
   import { NuxtLink } from '#components'
-  import { SONG_KIND_LABELS } from '~/features/entry/labels'
 
   defineOptions({ name: 'GalgameCrewName' })
   const props = defineProps<{
@@ -22,9 +21,7 @@
         ? `/producers/${props.credit.producer_id}`
         : null,
   )
-  const kind = computed(() =>
-    props.credit.song_kind ? SONG_KIND_LABELS[props.credit.song_kind] : null,
-  )
+  const kind = computed(() => codeText('songKind', props.credit.song_kind))
 </script>
 
 <template>

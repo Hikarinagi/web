@@ -97,7 +97,10 @@
       :wrap="false"
       class="h-11 shrink-0 border-b border-line pr-2 pl-4"
     >
-      <Text size="sm" weight="semibold">页面 · {{ pages.length }}</Text>
+      <Inline gap="sm" align="center">
+        <Text size="sm" weight="semibold">页面</Text>
+        <Text size="sm" tone="muted" class="tabular-nums">{{ pages.length }}</Text>
+      </Inline>
       <IconButton
         v-if="manage"
         label="上传页面"

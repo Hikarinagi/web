@@ -1,9 +1,6 @@
-import {
-  VOLUME_SET_EDITIONS,
-  VOLUME_SET_EDITION_CN,
-  volumeSetKey,
-  volumeSetName,
-} from '../src/volume-set'
+import { codesOf } from '../src/code'
+import { SHARED_MESSAGES } from '../src/locales'
+import { VOLUME_SET_EDITIONS, volumeSetKey, volumeSetName } from '../src/volume-set'
 
 describe('volumeSetName', () => {
   const set = (over: Partial<Parameters<typeof volumeSetName>[0]> = {}) => ({
@@ -52,10 +49,10 @@ describe('volumeSetName', () => {
   })
 })
 
-describe('VOLUME_SET_EDITION_CN', () => {
-  it('names every edition in Chinese', () => {
-    expect(Object.keys(VOLUME_SET_EDITION_CN)).toEqual([...VOLUME_SET_EDITIONS])
-    expect(VOLUME_SET_EDITION_CN).toEqual({
+describe('the edition labels', () => {
+  it('name every edition in Chinese', () => {
+    expect(codesOf('volumeSetEdition')).toEqual([...VOLUME_SET_EDITIONS])
+    expect(SHARED_MESSAGES['zh-CN'].code.volumeSetEdition).toEqual({
       TANKOBON: '单行本',
       COMPLETE: '完全版',
       REVISED: '新装版',

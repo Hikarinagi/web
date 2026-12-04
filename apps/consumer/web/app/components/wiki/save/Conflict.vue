@@ -24,10 +24,11 @@
   const describe = (
     value: ValueDraft | null,
     property: EditableEntry['statements'][number]['property'],
+    entry: number,
   ) => {
     if (!value) return '已删除'
     const qualifier = qualifierText(value)
-    const text = valueText({ ...value, property }) || '空'
+    const text = valueText({ ...value, property }, editor.typeOf(entry)) || '空'
     return qualifier ? `${text}（${qualifier}）` : text
   }
   const rows = computed(() =>
@@ -49,11 +50,15 @@
                 .get(editor.entries.value.get(conflict.entry_id)?.type ?? 'GAME')
                 ?.properties.find(item => item.property === start.property)?.label ?? '',
             editor: now?.editor ?? null,
-            start: describe(valueOf(start), start.property),
+            start: describe(valueOf(start), start.property, conflict.entry_id),
             theirs: now
-              ? describe(now.status === 'DEPRECATED' ? null : valueOf(now), start.property)
+              ? describe(
+                  now.status === 'DEPRECATED' ? null : valueOf(now),
+                  start.property,
+                  conflict.entry_id,
+                )
               : '',
-            mine: describe(mine, start.property),
+            mine: describe(mine, start.property, conflict.entry_id),
           },
         ]
       }),
