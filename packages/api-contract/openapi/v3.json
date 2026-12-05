@@ -55026,7 +55026,7 @@
             "type": "string"
           },
           "renamed": {
-            "description": "Whether a person gave the session its title, given in the list of sessions",
+            "description": "Whether a person gave the session its title, given in the list of sessions and for a session",
             "type": "boolean"
           },
           "reports": {
@@ -55086,7 +55086,7 @@
             "type": "object"
           },
           "title": {
-            "description": "The title of a session a person started: the name a person gave it, or else the whole first sentence of its first message, which a view cuts only at the width it has, with entry and session references and addresses shortened; given in the list of sessions",
+            "description": "The title of a session a person started: the name a person gave it, or else the whole first sentence of its first message, which a view cuts only at the width it has, with entry and session references and addresses shortened; given in the list of sessions and for a session, so both name it alike",
             "nullable": true,
             "type": "string"
           },
@@ -55825,7 +55825,7 @@
             "type": "string"
           },
           "renamed": {
-            "description": "Whether a person gave the session its title, given in the list of sessions",
+            "description": "Whether a person gave the session its title, given in the list of sessions and for a session",
             "type": "boolean"
           },
           "sources": {
@@ -55872,7 +55872,7 @@
             "type": "object"
           },
           "title": {
-            "description": "The title of a session a person started: the name a person gave it, or else the whole first sentence of its first message, which a view cuts only at the width it has, with entry and session references and addresses shortened; given in the list of sessions",
+            "description": "The title of a session a person started: the name a person gave it, or else the whole first sentence of its first message, which a view cuts only at the width it has, with entry and session references and addresses shortened; given in the list of sessions and for a session, so both name it alike",
             "nullable": true,
             "type": "string"
           },

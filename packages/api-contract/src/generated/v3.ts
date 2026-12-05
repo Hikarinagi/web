@@ -30905,7 +30905,7 @@ export interface components {
             output_tokens: number;
             /** @description What the person asked when starting the session, given in the list of sessions for a session a person started */
             prompt?: string | null;
-            /** @description Whether a person gave the session its title, given in the list of sessions */
+            /** @description Whether a person gave the session its title, given in the list of sessions and for a session */
             renamed?: boolean;
             reports: components["schemas"]["RunReportDto"][];
             /** @description Questions and permission requests the session waits on, oldest first */
@@ -30921,7 +30921,7 @@ export interface components {
             status: components["schemas"]["WikiRunStatus"];
             /** @description The automation the session belongs to; null for a session a person started */
             task: components["schemas"]["RunTaskDto"] | null;
-            /** @description The title of a session a person started: the name a person gave it, or else the whole first sentence of its first message, which a view cuts only at the width it has, with entry and session references and addresses shortened; given in the list of sessions */
+            /** @description The title of a session a person started: the name a person gave it, or else the whole first sentence of its first message, which a view cuts only at the width it has, with entry and session references and addresses shortened; given in the list of sessions and for a session, so both name it alike */
             title?: string | null;
             /** @description A session that finished with changes still in place that the person asking has not opened since, given in the list of sessions */
             unread?: boolean;
@@ -31130,7 +31130,7 @@ export interface components {
             output_tokens: number;
             /** @description What the person asked when starting the session, given in the list of sessions for a session a person started */
             prompt?: string | null;
-            /** @description Whether a person gave the session its title, given in the list of sessions */
+            /** @description Whether a person gave the session its title, given in the list of sessions and for a session */
             renamed?: boolean;
             /** @description Sources the run kept */
             sources: number;
@@ -31143,7 +31143,7 @@ export interface components {
             status: components["schemas"]["WikiRunStatus"];
             /** @description The automation the session belongs to; null for a session a person started */
             task: components["schemas"]["RunTaskDto"] | null;
-            /** @description The title of a session a person started: the name a person gave it, or else the whole first sentence of its first message, which a view cuts only at the width it has, with entry and session references and addresses shortened; given in the list of sessions */
+            /** @description The title of a session a person started: the name a person gave it, or else the whole first sentence of its first message, which a view cuts only at the width it has, with entry and session references and addresses shortened; given in the list of sessions and for a session, so both name it alike */
             title?: string | null;
             /** @description A session that finished with changes still in place that the person asking has not opened since, given in the list of sessions */
             unread?: boolean;
