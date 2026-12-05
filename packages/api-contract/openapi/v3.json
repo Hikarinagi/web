@@ -12090,6 +12090,74 @@
         ],
         "type": "object"
       },
+      "BotEntryDto": {
+        "properties": {
+          "deleted": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "number"
+          },
+          "label": {
+            "type": "string"
+          },
+          "merged_into": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LookupEntryDto"
+              }
+            ],
+            "description": "The entry it was merged into",
+            "nullable": true,
+            "type": "object"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EntryType"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "label",
+          "deleted",
+          "merged_into"
+        ],
+        "type": "object"
+      },
+      "BotEntryPageDto": {
+        "properties": {
+          "entry": {
+            "$ref": "#/components/schemas/BotEntryDto"
+          },
+          "held": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AgentRuleDto"
+              }
+            ],
+            "description": "The rule that denies writing to this entry alone, which every automation skips",
+            "nullable": true,
+            "type": "object"
+          },
+          "queues": {
+            "description": "Where the entry stands in each automation that maintains entries of its type",
+            "items": {
+              "$ref": "#/components/schemas/EntryQueueDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "entry",
+          "held",
+          "queues"
+        ],
+        "type": "object"
+      },
       "BotFaultDto": {
         "properties": {
           "at": {
@@ -21819,6 +21887,167 @@
           "reason",
           "by",
           "at"
+        ],
+        "type": "object"
+      },
+      "EntryQueueDto": {
+        "properties": {
+          "due_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "event": {
+            "description": "What brings a work in for its release: a game coming out or just out, a series with a volume just out or only volumes still to come; null for any other reason",
+            "enum": [
+              "upcoming",
+              "released",
+              "volume",
+              "volume_upcoming"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "last": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LookupQueueLastDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "missing": {
+            "description": "Basic facts the work lacks: of a game its cover, introduction, platforms or release date; of a series the cover or the release date of some volume",
+            "items": {
+              "enum": [
+                "cover",
+                "intro",
+                "platform",
+                "release_date",
+                "volume_cover",
+                "volume_release_date"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "never": {
+            "description": "The bot has never run on it",
+            "type": "boolean"
+          },
+          "position": {
+            "description": "Place among the entries asked to be run on first when REQUESTED, among the queued entries of its type when DUE, counted from 1",
+            "nullable": true,
+            "type": "number"
+          },
+          "reason": {
+            "description": "Why the bot looks this entry up: a work released within the recent period, an entry made lately and not imported, an entry with member edits not yet checked, a work among the most viewed, or a work lacking basic facts; null when it is in none of these",
+            "enum": [
+              "fresh",
+              "new",
+              "edited",
+              "hot",
+              "gap"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "requested_at": {
+            "description": "Asked to be run on first at",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "requester": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserRefDto"
+              }
+            ],
+            "description": "Operator who asked for it",
+            "nullable": true,
+            "type": "object"
+          },
+          "run_id": {
+            "description": "The session of this automation on it",
+            "nullable": true,
+            "type": "number"
+          },
+          "running": {
+            "description": "A run on the entry is going on",
+            "type": "boolean"
+          },
+          "status": {
+            "description": "Where the entry stands in this automation: skipped because writing to it is denied, a session of this automation is on it, asked to be run on first, waiting in the queue, not to be looked at again before due_at, or out of the queue as nothing calls for a look at the moment",
+            "enum": [
+              "HELD",
+              "RUNNING",
+              "REQUESTED",
+              "DUE",
+              "LATER",
+              "IDLE"
+            ],
+            "type": "string"
+          },
+          "task": {
+            "$ref": "#/components/schemas/EntryQueueTaskDto"
+          },
+          "total": {
+            "description": "How many entries that list holds when position is given",
+            "nullable": true,
+            "type": "number"
+          },
+          "views": {
+            "nullable": true,
+            "type": "number"
+          }
+        },
+        "required": [
+          "views",
+          "reason",
+          "event",
+          "missing",
+          "never",
+          "due_at",
+          "requested_at",
+          "requester",
+          "running",
+          "last",
+          "task",
+          "status",
+          "position",
+          "total",
+          "run_id"
+        ],
+        "type": "object"
+      },
+      "EntryQueueTaskDto": {
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "fresh_days": {
+            "description": "Days after release a work counts as fresh",
+            "type": "number"
+          },
+          "hot_count": {
+            "description": "How many of the most viewed works count as hot",
+            "type": "number"
+          },
+          "id": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "enabled",
+          "fresh_days",
+          "hot_count"
         ],
         "type": "object"
       },
@@ -87555,6 +87784,36 @@
               }
             },
             "description": "Everything the page of one automation shows at first, in one read"
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/pages/bots/entries/{id}": {
+      "get": {
+        "operationId": "AdminBotPageController_getEntry",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotEntryPageDto"
+                }
+              }
+            },
+            "description": "What the page of one entry shows besides its sessions, memories and rules: whether the bot is kept off it and where it stands in each automation"
           }
         },
         "tags": [

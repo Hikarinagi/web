@@ -6469,6 +6469,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/wiki/pages/bots/entries/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminBotPageController_getEntry"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/wiki/pages/bots/memory": {
         parameters: {
             query?: never;
@@ -19895,6 +19911,21 @@ export interface components {
         BotCreatedDto: {
             id: number;
         };
+        BotEntryDto: {
+            deleted: boolean;
+            id: number;
+            label: string;
+            /** @description The entry it was merged into */
+            merged_into: components["schemas"]["LookupEntryDto"] | null;
+            type: components["schemas"]["EntryType"];
+        };
+        BotEntryPageDto: {
+            entry: components["schemas"]["BotEntryDto"];
+            /** @description The rule that denies writing to this entry alone, which every automation skips */
+            held: components["schemas"]["AgentRuleDto"] | null;
+            /** @description Where the entry stands in each automation that maintains entries of its type */
+            queues: components["schemas"]["EntryQueueDto"][];
+        };
         BotFaultDto: {
             /**
              * Format: date-time
@@ -22308,6 +22339,56 @@ export interface components {
             /** @description Reason given when the entry was protected */
             reason: string | null;
             until: string | null;
+        };
+        EntryQueueDto: {
+            /** Format: date-time */
+            due_at: string | null;
+            /**
+             * @description What brings a work in for its release: a game coming out or just out, a series with a volume just out or only volumes still to come; null for any other reason
+             * @enum {string|null}
+             */
+            event: "upcoming" | "released" | "volume" | "volume_upcoming" | null;
+            last: components["schemas"]["LookupQueueLastDto"] | null;
+            /** @description Basic facts the work lacks: of a game its cover, introduction, platforms or release date; of a series the cover or the release date of some volume */
+            missing: ("cover" | "intro" | "platform" | "release_date" | "volume_cover" | "volume_release_date")[];
+            /** @description The bot has never run on it */
+            never: boolean;
+            /** @description Place among the entries asked to be run on first when REQUESTED, among the queued entries of its type when DUE, counted from 1 */
+            position: number | null;
+            /**
+             * @description Why the bot looks this entry up: a work released within the recent period, an entry made lately and not imported, an entry with member edits not yet checked, a work among the most viewed, or a work lacking basic facts; null when it is in none of these
+             * @enum {string|null}
+             */
+            reason: "fresh" | "new" | "edited" | "hot" | "gap" | null;
+            /**
+             * Format: date-time
+             * @description Asked to be run on first at
+             */
+            requested_at: string | null;
+            /** @description Operator who asked for it */
+            requester: components["schemas"]["UserRefDto"] | null;
+            /** @description The session of this automation on it */
+            run_id: number | null;
+            /** @description A run on the entry is going on */
+            running: boolean;
+            /**
+             * @description Where the entry stands in this automation: skipped because writing to it is denied, a session of this automation is on it, asked to be run on first, waiting in the queue, not to be looked at again before due_at, or out of the queue as nothing calls for a look at the moment
+             * @enum {string}
+             */
+            status: "HELD" | "RUNNING" | "REQUESTED" | "DUE" | "LATER" | "IDLE";
+            task: components["schemas"]["EntryQueueTaskDto"];
+            /** @description How many entries that list holds when position is given */
+            total: number | null;
+            views: number | null;
+        };
+        EntryQueueTaskDto: {
+            enabled: boolean;
+            /** @description Days after release a work counts as fresh */
+            fresh_days: number;
+            /** @description How many of the most viewed works count as hot */
+            hot_count: number;
+            id: number;
+            name: string;
         };
         EntryRefDto: {
             id: number;
@@ -45621,6 +45702,28 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AutomationPageDto"];
+                };
+            };
+        };
+    };
+    AdminBotPageController_getEntry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description What the page of one entry shows besides its sessions, memories and rules: whether the bot is kept off it and where it stands in each automation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BotEntryPageDto"];
                 };
             };
         };
