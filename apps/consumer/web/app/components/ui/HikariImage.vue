@@ -112,8 +112,6 @@
       processing: mainProcessing.value,
     }),
   )
-  // nsfw 需模糊但该图无法走处理器(未登记外链等)→ 处理器加不上 blur,绝不直出原图；
-  // fail-closed(不加载原图，显示 fallback),避免静默裸露。
   const unsafeNsfwBlur = computed(
     () =>
       blurNsfw.value &&

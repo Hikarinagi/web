@@ -6,10 +6,10 @@
   defineOptions({ name: 'HikariContentNodesEntityCardContainer' })
 
   const props = defineProps<{
-    type: string // 'galgame' / 'light_novel' / ... / 'galgame_rate'
-    idAttr: string // 'data-galgame-id' / 'data-light-novel-id' / ...
+    type: string
+    idAttr: string
     id: number | null
-    href: string | null // null → 渲染为 disabled (summary 缺失)
+    href: string | null
   }>()
 
   const inEditor = inject(ENTITY_CARD_IN_EDITOR_KEY, false)

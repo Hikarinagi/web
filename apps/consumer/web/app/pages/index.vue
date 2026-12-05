@@ -11,8 +11,6 @@
   const { request: requestFeedRefresh } = useFeedRefreshSignal()
   const { scope } = useFeedTabs(requestFeedRefresh)
 
-  // 首屏 seed 的是落地时那个 tab。这里刻意取快照而非响应式引用：BFF 的 key 跟着变会让
-  // 每次切 tab 都重拉一次侧栏。切 tab 后的流由 feed 接口自己拉。
   const landedScope = scope.value
   const { data, refresh } = await useHikariApiData(`/api/pages/home?tab=${landedScope}`)
 
@@ -37,8 +35,6 @@
   watch(
     () => auth.isAuthenticated,
     isAuthed => {
-      // 登出后关注流无意义，退回推荐；清空 feed 桶以新身份重拉，并按登录态切换重拉一次 BFF。
-      // 列表内容整体换身份，深滚位置已无意义，直接回顶。
       if (!isAuthed && scope.value === 'following') void router.replace({ path: '/', query: {} })
       resetFeed()
       if (import.meta.client) window.scrollTo(0, 0)

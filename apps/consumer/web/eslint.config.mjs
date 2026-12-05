@@ -79,6 +79,7 @@ export default withNuxt(
     rules: {
       'vue/html-self-closing': 'off',
       'vue/first-attribute-linebreak': 'off',
+      'no-empty': ['error', { allowEmptyCatch: true }],
     },
   },
   noCjkLiterals({

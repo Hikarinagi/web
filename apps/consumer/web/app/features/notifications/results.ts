@@ -31,7 +31,6 @@ export function readMessagesQuery(query: Record<string, unknown>): MessagesResul
   }
 }
 
-/** 该 tab 对应的后端 system-message type 过滤值;'all' 不过滤。 */
 export function backendType(type: MessageTab) {
   return MESSAGE_TABS.find(tab => tab.key === type)?.type
 }

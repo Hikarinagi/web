@@ -1,7 +1,3 @@
-/**
- * Entity card 外链路由表。display 侧 Container.vue + 各 type 组件统一从这里取 href。
- * Rate 卡按 plan §4'.1 路由到所在作品页(单独 rate 详情页若以后出再调整)。
- */
 export type EntityCardLinkType =
   | 'galgame'
   | 'light_novel'

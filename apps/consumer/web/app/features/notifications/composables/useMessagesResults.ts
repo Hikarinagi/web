@@ -41,7 +41,6 @@ export function useMessagesResults<TData extends { state: MessagesResultsState }
       displayed.value = data.value
       state.value = next
     } catch {
-      /* execute surfaces its own error toast; keep current results */
     } finally {
       if (seq === requestSeq) pending.value = false
       await nuxtApp.callHook('page:loading:end')
@@ -79,7 +78,6 @@ export function useMessagesResults<TData extends { state: MessagesResultsState }
     },
   )
 
-  // 子页(通知/私信)切换会 unmount→remount,SSR 的 initial 可能与当前 URL 不一致 → 对齐一次
   onMounted(() => {
     if (!sameState(state.value, initial.state)) void commit(state.value, false)
   })

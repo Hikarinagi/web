@@ -56,7 +56,6 @@ export function useBubbleMenu(editor: () => Editor | null, items: () => EditorPl
     return true
   }
 
-  // show 防抖：吞掉 focus → selectionUpdate-collapse 这类瞬态闪现。hide 即时。
   let showTimer: ReturnType<typeof setTimeout> | null = null
 
   function clearShowTimer() {

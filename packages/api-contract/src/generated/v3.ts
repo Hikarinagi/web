@@ -20534,7 +20534,7 @@ export interface components {
             entity_summaries: components["schemas"]["EntitySummariesResDto"];
             page: components["schemas"]["CommentItemPageDto"];
             thread_id: number;
-            /** @description 未删除评论总数(顶层 + 回复；用于「评论 N」展示；不计任何已删除，与分页 total_items 解耦) */
+            /** @description Count of undeleted comments, top-level and replies, independent of the page total_items */
             total: number;
         };
         CommentNodeDto: {

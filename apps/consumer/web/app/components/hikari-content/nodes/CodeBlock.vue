@@ -5,8 +5,6 @@
 
   const props = defineProps<{ node: EditorNode }>()
 
-  // code_block 节点的 content 通常是若干 text 节点(无 marks);拼出来即可。
-  // 不递归 Dispatch 是因为 code_block 本身就承诺 plain text,不允许 inline marks。
   const text = computed(() =>
     (props.node.content ?? []).map(c => (typeof c.text === 'string' ? c.text : '')).join(''),
   )

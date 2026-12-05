@@ -10,7 +10,6 @@ import type { EditorPlugin } from '../types'
 import MentionUserNodeView from './MentionUserNodeView.vue'
 import { createMentionSuggestionRender } from './composables/useMentionSuggestion'
 
-// schema 的 MentionUserExtension 是纯数据模型(backend 也用),@ 触发器在编辑器侧挂。
 type UserRefDto = components['schemas']['UserRefDto']
 const mentionSuggestionKey = new PluginKey('hikariMentionSuggestion')
 

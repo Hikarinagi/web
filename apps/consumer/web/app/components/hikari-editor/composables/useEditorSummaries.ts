@@ -17,9 +17,6 @@ import type {
   LotteryCardSummary,
 } from '~/components/hikari-content/composables/useContentSummaries'
 
-// ref 是显式参数而非 inject:Vue inject 不读 currentInstance 自己的 provides,
-// 编辑器宿主(page) 同 setup 内 provide+inject 必失败。
-
 export function emptyEditorSummaries(): EntitySummaries {
   return {
     galgames: [],

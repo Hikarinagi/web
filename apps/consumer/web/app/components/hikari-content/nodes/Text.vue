@@ -21,8 +21,6 @@
     let result: VNodeChild = text
     for (let i = marks.length - 1; i >= 0; i--) {
       const mark = marks[i]!
-      // Capture current value before reassignment to avoid closure-over-mutated-variable
-      // (slot 函数惰性求值时会读到自指 VNode,导致 stack overflow)
       const child: VNodeChild = result
       if (mark.type === 'link') {
         const href = (mark.attrs?.href as string | undefined) ?? '#'

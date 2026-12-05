@@ -44,7 +44,6 @@ export function useHikariSeoMeta(input: HikariSeoMetaInput) {
     }),
   )
 
-  // 把不带站点名的纯标题发布给全局 header(移动端「页面信息栏」消费)
   const headerTitle = useState<string>('hikari:header-title', () => '')
   const headerSource = input.headerTitle !== undefined ? input.headerTitle : input.title
   watch(

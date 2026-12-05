@@ -78,8 +78,6 @@ const AUTH_PATH_PREFIX = 'auth/'
 const UNAUTHENTICATED_STATUS = 401
 const EVENT_AUTH_CONTEXT_KEY = 'hikariBackendAuth'
 const REFRESH_RESULT_TTL = 10_000
-// 因为 auth-init 插件(Nuxt 应用包)与 Nitro 路由(Nitro 包)各自打包，模块之间状态不共享
-// IdP 刷新令牌轮换 + 重用检测下，双方各刷一次会撤销授权，故这里按刷新令牌做进程级单飞
 const REFRESH_REGISTRY_KEY = '__hikari_backend_refresh_registry__'
 
 function refreshRegistry(): Map<string, Promise<RefreshResult>> {

@@ -27,7 +27,6 @@ export interface ToolbarItem {
   tooltip: string
   isActive?: (editor: Editor) => boolean
   isDisabled?: (editor: Editor) => boolean
-  // variant 'dropdown' 时 onClick 由 Toolbar 接管打开 dropdownItems 菜单；可省略
   onClick?: (editor: Editor, context: EditorPluginContext, trigger: HTMLElement) => void
   variant?: 'button' | 'dropdown'
   dropdownItems?: ToolbarDropdownItem[]

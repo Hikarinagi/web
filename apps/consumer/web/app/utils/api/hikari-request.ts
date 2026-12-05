@@ -41,8 +41,6 @@ interface HikariFetchOptions {
   retry?: false
 }
 
-// Keep imperative API requests on an external-fetch boundary. Nuxt's full
-// $fetch type carries Nitro typed routes and can trigger excessive recursion.
 type HikariFetch = {
   <T>(request: string, options?: HikariFetchOptions): Promise<T>
   raw<T>(
@@ -171,7 +169,6 @@ export async function hikariRequest<TPath extends ApiPath, TMethod extends ApiMe
 
     return unwrapApiResponse<ApiData<TPath, TMethod>>(response)
   } catch (error) {
-    // 中断/取消的请求不是真失败：不弹 toast,原样重抛供上游识别。
     const abort = abortErrorOf(error)
     if (abort) throw abort
 
