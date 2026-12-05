@@ -30177,10 +30177,16 @@ export interface components {
             after: number | null;
             before: number | null;
         };
+        RefGoneDto: {
+            /** @description The entry it was merged into; null when it was deleted */
+            merged_into: components["schemas"]["RunEntryDto"] | null;
+        };
         RefItemDto: {
             entry?: components["schemas"]["EntrySearchItemDto"];
             /** @description Whether the object exists */
             found: boolean;
+            /** @description Set on an entry that was deleted or merged into another */
+            gone?: components["schemas"]["RefGoneDto"];
             /** @description The reference as asked, or as it is named by another one */
             key: string;
             kind: components["schemas"]["WikiRefKind"];

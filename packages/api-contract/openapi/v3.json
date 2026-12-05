@@ -52307,6 +52307,24 @@
         ],
         "type": "object"
       },
+      "RefGoneDto": {
+        "properties": {
+          "merged_into": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunEntryDto"
+              }
+            ],
+            "description": "The entry it was merged into; null when it was deleted",
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "merged_into"
+        ],
+        "type": "object"
+      },
       "RefItemDto": {
         "properties": {
           "entry": {
@@ -52315,6 +52333,14 @@
           "found": {
             "description": "Whether the object exists",
             "type": "boolean"
+          },
+          "gone": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RefGoneDto"
+              }
+            ],
+            "description": "Set on an entry that was deleted or merged into another"
           },
           "key": {
             "description": "The reference as asked, or as it is named by another one",
