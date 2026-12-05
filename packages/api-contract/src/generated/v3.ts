@@ -18395,9 +18395,6 @@ export interface components {
             /** @description Read into the prompt of every session */
             text: string;
         };
-        AgentMemoryCreatedDto: {
-            id: number;
-        };
         AgentMemoryDto: {
             /** Format: date-time */
             created_at: string;
@@ -18424,6 +18421,11 @@ export interface components {
         AgentMemoryRunDto: {
             id: number;
             kind: components["schemas"]["WikiAgentKind"];
+        };
+        AgentMemorySavedDto: {
+            id: number;
+            /** @description Made from the owner and the summary or the first words, unique within the owner, unless a name was given */
+            path: string;
         };
         AgentRuleCreatedDto: {
             id: number;
@@ -20734,8 +20736,15 @@ export interface components {
             shown_media_id: number | null;
         };
         CreateAgentMemoryDto: {
-            /** @description entry/<id>, site/<host> or general/<name>, each optionally followed by /<name> */
-            path: string;
+            /** @description The entry, when it belongs to one */
+            entry_id?: number;
+            /** @description The site, when it belongs to one */
+            host?: string;
+            /**
+             * @description Whom the memory belongs to
+             * @enum {string}
+             */
+            owner: "general" | "site" | "entry";
             /** @description One sentence for the index; the first sentence of the text when left out */
             summary?: string;
             text: string;
@@ -32841,7 +32850,17 @@ export interface components {
             text: string;
         };
         UpdateAgentMemoryDto: {
-            path?: string;
+            /** @description The entry, when it belongs to one */
+            entry_id?: number;
+            /** @description The site, when it belongs to one */
+            host?: string;
+            /** @description A new name within the owner; when left out the memory keeps its name, numbered when the owner it moves to already has one by that name */
+            name?: string;
+            /**
+             * @description Whom the memory belongs to
+             * @enum {string}
+             */
+            owner?: "general" | "site" | "entry";
             summary?: string;
             text?: string;
         };
@@ -44787,7 +44806,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AgentMemoryCreatedDto"];
+                    "application/json": components["schemas"]["AgentMemorySavedDto"];
                 };
             };
         };
@@ -44849,11 +44868,13 @@ export interface operations {
             };
         };
         responses: {
-            204: {
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["AgentMemorySavedDto"];
+                };
             };
         };
     };
@@ -45935,7 +45956,7 @@ export interface operations {
                 status?: components["schemas"]["WikiRunStatus"];
                 /** @description Only one group of the list: needing a person, today, yesterday, earlier this week, or before (Beijing time) */
                 group?: components["schemas"]["WikiRunGroup"];
-                /** @description Only sessions the person asking started, or only sessions an automation started */
+                /** @description Only sessions the person asking started, or only sessions an automation started; memory upkeep sessions are left out unless they wait for a person or are asked for by automation, kind or words */
                 source?: components["schemas"]["WikiRunSource"];
                 /** @description Only sessions running now, needing a person, with changes saved, or failed */
                 show?: components["schemas"]["WikiRunShow"];

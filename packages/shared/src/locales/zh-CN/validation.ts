@@ -39,7 +39,7 @@ export const validation = {
     filter: '这种任务没有这项筛选',
   },
   wikiMemory: {
-    path: '路径应写作 entry/条目编号、site/域名或 general/名称，后面可再用 / 分项',
+    host: '应填写网站域名，如 dlsite.com',
   },
   conflictingOperations:
     '同一次修改中另有操作针对同一条值，与此项冲突；对同一条值的改动应合并为一项',

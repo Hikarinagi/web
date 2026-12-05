@@ -6249,17 +6249,6 @@
         ],
         "type": "object"
       },
-      "AgentMemoryCreatedDto": {
-        "properties": {
-          "id": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "id"
-        ],
-        "type": "object"
-      },
       "AgentMemoryDto": {
         "properties": {
           "created_at": {
@@ -6363,6 +6352,22 @@
         "required": [
           "id",
           "kind"
+        ],
+        "type": "object"
+      },
+      "AgentMemorySavedDto": {
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "path": {
+            "description": "Made from the owner and the summary or the first words, unique within the owner, unless a name was given",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "path"
         ],
         "type": "object"
       },
@@ -15789,10 +15794,23 @@
       },
       "CreateAgentMemoryDto": {
         "properties": {
-          "path": {
-            "description": "entry/<id>, site/<host> or general/<name>, each optionally followed by /<name>",
+          "entry_id": {
+            "description": "The entry, when it belongs to one",
+            "minimum": 1,
+            "type": "number"
+          },
+          "host": {
+            "description": "The site, when it belongs to one",
             "maxLength": 200,
-            "minLength": 1,
+            "type": "string"
+          },
+          "owner": {
+            "description": "Whom the memory belongs to",
+            "enum": [
+              "general",
+              "site",
+              "entry"
+            ],
             "type": "string"
           },
           "summary": {
@@ -15807,7 +15825,7 @@
           }
         },
         "required": [
-          "path",
+          "owner",
           "text"
         ],
         "type": "object"
@@ -16784,9 +16802,9 @@
           }
         },
         "required": [
+          "owner",
           "run_id",
-          "position",
-          "owner"
+          "position"
         ],
         "type": "object"
       },
@@ -63103,9 +63121,30 @@
       },
       "UpdateAgentMemoryDto": {
         "properties": {
-          "path": {
+          "entry_id": {
+            "description": "The entry, when it belongs to one",
+            "minimum": 1,
+            "type": "number"
+          },
+          "host": {
+            "description": "The site, when it belongs to one",
             "maxLength": 200,
+            "type": "string"
+          },
+          "name": {
+            "description": "A new name within the owner; when left out the memory keeps its name, numbered when the owner it moves to already has one by that name",
+            "maxLength": 100,
             "minLength": 1,
+            "pattern": "^[^\\s/]+$",
+            "type": "string"
+          },
+          "owner": {
+            "description": "Whom the memory belongs to",
+            "enum": [
+              "general",
+              "site",
+              "entry"
+            ],
             "type": "string"
           },
           "summary": {
@@ -86178,7 +86217,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AgentMemoryCreatedDto"
+                  "$ref": "#/components/schemas/AgentMemorySavedDto"
                 }
               }
             },
@@ -86266,7 +86305,14 @@
           "required": true
         },
         "responses": {
-          "204": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentMemorySavedDto"
+                }
+              }
+            },
             "description": ""
           }
         },
@@ -88138,7 +88184,7 @@
             }
           },
           {
-            "description": "Only sessions the person asking started, or only sessions an automation started",
+            "description": "Only sessions the person asking started, or only sessions an automation started; memory upkeep sessions are left out unless they wait for a person or are asked for by automation, kind or words",
             "in": "query",
             "name": "source",
             "required": false,
