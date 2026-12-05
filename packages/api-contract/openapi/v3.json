@@ -17554,6 +17554,11 @@
             "minimum": 1,
             "type": "number"
           },
+          "client_key": {
+            "description": "A key the client makes for this request; sending again with the same key gives back the session the first request started instead of a second one",
+            "format": "uuid",
+            "type": "string"
+          },
           "entry_ids": {
             "description": "Entries the person mentions, the first one being what the session is about",
             "items": {
@@ -57446,6 +57451,11 @@
             },
             "maxItems": 10,
             "type": "array"
+          },
+          "client_key": {
+            "description": "A key the client makes for this message; sending again with the same key gives back the message the first send made instead of a second one",
+            "format": "uuid",
+            "type": "string"
           },
           "delivery": {
             "allOf": [

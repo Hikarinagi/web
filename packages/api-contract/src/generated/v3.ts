@@ -21218,6 +21218,11 @@ export interface components {
             attachment_ids?: number[];
             /** @description The bot to take the session; may be left out while only one bot is working */
             bot_id?: number;
+            /**
+             * Format: uuid
+             * @description A key the client makes for this request; sending again with the same key gives back the session the first request started instead of a second one
+             */
+            client_key?: string;
             /** @description Entries the person mentions, the first one being what the session is about */
             entry_ids?: number[];
             /** @description What the person asks the bot to do; may be empty when attachments go with it */
@@ -31498,6 +31503,11 @@ export interface components {
         SendRunMessageDto: {
             /** @description Uploads of the sender, not yet sent, that go with the message */
             attachment_ids?: number[];
+            /**
+             * Format: uuid
+             * @description A key the client makes for this message; sending again with the same key gives back the message the first send made instead of a second one
+             */
+            client_key?: string;
             /**
              * @description STEER hands the message over between two steps of the current turn; QUEUE keeps it until the turn is done
              * @default STEER
