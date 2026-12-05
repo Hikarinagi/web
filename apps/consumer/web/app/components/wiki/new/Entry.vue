@@ -26,6 +26,11 @@
   const definition = computed(() =>
     created.value ? editor.definitions.value.get(created.value.type) : undefined,
   )
+  const releases = computed(() =>
+    editor.draft.value.created.filter(
+      item => item.type === 'PRODUCT' && item.id !== created.value?.id,
+    ),
+  )
 
   function create(type: 'GAME' | 'SERIES' | 'PERSON' | 'ORGANIZATION', name: string) {
     const id = editor.create(type)
@@ -55,7 +60,10 @@
           </template>
         </WikiPageHead>
         <PageBody>
-          <WikiEditorForm v-if="created && definition" :entry="created" :definition="definition" />
+          <template v-if="created && definition">
+            <WikiEditorForm :entry="created" :definition="definition" />
+            <WikiNewRelease v-for="item in releases" :key="item.id" :entry="item" />
+          </template>
           <WikiNewLookup v-else @create="create" />
         </PageBody>
       </Page>

@@ -5,7 +5,7 @@ export interface EditorSide {
   stack: ComputedRef<number[]>
   top: ComputedRef<number | null>
   pick: ComputedRef<EditorPick | null>
-  open: (id: number) => void
+  open: (id: number, focus?: number) => void
   push: (id: number) => void
   swap: (id: number) => void
   back: () => void
@@ -33,24 +33,24 @@ export function useEditorSide(): EditorSide {
   }
   watch(() => `${route.query.side}|${route.query.pick}`, sync)
   let ticket = 0
-  const apply = (next: { stack: number[]; pick: EditorPick | null }) => {
+  const apply = (next: { stack: number[]; pick: EditorPick | null }, focus?: number) => {
     const navigation = nav.query({
       side: sideQuery(next.stack),
       pick: pickQuery(next.pick),
-      focus: null,
+      focus: focus === undefined ? null : String(focus),
     })
     if (!navigation) return
     const own = ++ticket
     state.value = next
     void Promise.resolve(navigation).finally(() => own === ticket && sync())
   }
-  const go = (ids: number[]) =>
-    apply({ stack: ids.length > 2 ? [ids[0]!, ids.at(-1)!] : ids, pick: null })
+  const go = (ids: number[], focus?: number) =>
+    apply({ stack: ids.length > 2 ? [ids[0]!, ids.at(-1)!] : ids, pick: null }, focus)
   return {
     stack,
     top: computed(() => stack.value.at(-1) ?? null),
     pick,
-    open: id => go([id]),
+    open: (id, focus) => go([id], focus),
     push: id =>
       go(stack.value[0] === undefined || stack.value[0] === id ? [id] : [stack.value[0], id]),
     swap: id => go([...stack.value.slice(0, -1), id]),

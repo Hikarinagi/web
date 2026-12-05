@@ -4,6 +4,7 @@
   import type { ComponentPublicInstance } from 'vue'
   import { roleLabel } from '~/features/entry/role'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
+  import { useValueCheck } from '~/features/wiki/composables/useValueCheck'
   import type { PropertyDefinition, ValueDraft } from '~/features/wiki/editor/draft'
   import {
     extrasSet,
@@ -46,8 +47,12 @@
     watch(
       () => route.query.focus,
       focus => {
-        if (focus === String(props.item.id))
-          (root.value?.$el as HTMLElement | undefined)?.scrollIntoView({ block: 'center' })
+        const el = root.value?.$el as HTMLElement | undefined
+        if (focus !== String(props.item.id) || !el) return
+        el.scrollIntoView({ block: 'center' })
+        el.querySelector<HTMLElement>('input:not([type=hidden]), textarea')?.focus({
+          preventScroll: true,
+        })
       },
       { immediate: true },
     ),
@@ -76,6 +81,11 @@
       : { sexual: null, violence: null }
   })
   const fresh = computed(() => props.entry < 0)
+  const check = useValueCheck(
+    () => props.item,
+    () => props.definition,
+    () => props.entry,
+  )
   const tone = computed(() => {
     if (props.item.state === 'same' || (fresh.value && props.item.state === 'added'))
       return props.card ? 'border-line' : 'border-transparent'
@@ -163,12 +173,14 @@
           :entry="entry"
           :definition="definition"
           :label="label"
+          :invalid="check.invalid.value"
         />
         <WikiFieldIdentifier
           v-else-if="shape === 'identifier' || shape === 'url'"
           v-model="value"
           :definition="definition"
           :label="label"
+          :invalid="check.invalid.value"
         />
         <WikiFieldCredit
           v-else-if="shape === 'credit'"
@@ -178,6 +190,7 @@
           :label="label"
           :value="item.id"
           :grouped="grouped"
+          :invalid="check.invalid.value"
         />
         <WikiFieldImage
           v-else-if="shape === 'image'"
@@ -217,7 +230,11 @@
     <Text v-if="repeated && !inactive" size="xs" tone="warning">{{
       t('wiki.credit.duplicate')
     }}</Text>
-    <WikiFieldIssues :entry="entry" :value="item.id" />
+    <WikiFieldIssues :entry="entry" :value="item.id" :own="check.message.value">
+      <template v-if="check.moved.value" #default>
+        <WikiFieldRelease :game="entry" :value="item.id" :link="check.moved.value" />
+      </template>
+    </WikiFieldIssues>
     <WikiFieldChange
       v-if="!inactive && !(fresh && item.state === 'added')"
       :item="item"

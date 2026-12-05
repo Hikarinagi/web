@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { Alert, Button, Inline, Stack, Text } from '@hina-ui/vue'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
-  import { refusalText } from '~/features/wiki/editor/issues'
+  import { refusalText, uncovered } from '~/features/wiki/editor/issues'
   import { partOf } from '~/features/wiki/editor/parts'
   import type { Problem } from '~/features/wiki/editor/problems'
 
@@ -20,12 +20,16 @@
       value: item.id,
       text: item.message,
     })),
-    ...editor.issues.value.map(item => ({
-      entry: item.entry,
-      property: item.property,
-      value: item.value,
-      text: refusalText(item.reason),
-    })),
+    ...editor.issues.value
+      .filter(
+        uncovered(new Set(props.problems.flatMap(item => (item.id === null ? [] : [item.id])))),
+      )
+      .map(item => ({
+        entry: item.entry,
+        property: item.property,
+        value: item.value,
+        text: refusalText(item.reason),
+      })),
   ])
   type Row = (typeof all.value)[number]
 

@@ -1,13 +1,20 @@
 <script setup lang="ts">
   import { Inline, Input, Select } from '@hina-ui/vue'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
+  import type { FieldInvalid } from '~/features/wiki/composables/useValueCheck'
   import { composer } from '~/features/wiki/editor/compose'
   import type { PropertyDefinition, ValueDraft } from '~/features/wiki/editor/draft'
+  import { kindLabel } from '~/features/wiki/editor/problems'
   import { codeLabel, relationPhrase } from '~/features/wiki/values'
 
   defineOptions({ name: 'WikiFieldEntry' })
 
-  const props = defineProps<{ entry: number; definition: PropertyDefinition; label: string }>()
+  const props = defineProps<{
+    entry: number
+    definition: PropertyDefinition
+    label: string
+    invalid?: FieldInvalid
+  }>()
   const model = defineModel<ValueDraft>({ required: true })
   const { t } = useLocaleText()
   const parts = composer(inject(ENTRY_EDITOR)!)
@@ -38,13 +45,7 @@
       props.definition.property === 'GAME_RELATION' ||
       props.definition.property === 'SERIES_RELATION',
   )
-  const placeholder = computed(() =>
-    props.definition.property === 'INCLUDED_GAME' || props.definition.property === 'INCLUDED_VOLUME'
-      ? t('wiki.entry.versionKind')
-      : related.value
-        ? t('wiki.relation.kind')
-        : t('wiki.identifier.kind'),
-  )
+  const placeholder = computed(() => kindLabel(props.definition))
   const codes = computed(() =>
     (props.definition.codes ?? []).map(value => ({
       value,
@@ -88,6 +89,7 @@
       :clearable="definition.optional_code"
       :aria-label="placeholder"
       :placeholder="placeholder"
+      :invalid="invalid?.code"
       :class="cn('w-36 shrink-0', both ? '@max-xl:flex-1' : '@max-md:flex-1')"
       @update:model-value="value => patch({ code: value ? String(value) : null })"
     />

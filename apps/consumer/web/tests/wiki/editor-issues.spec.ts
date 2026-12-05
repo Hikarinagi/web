@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { EditPreview } from '~/features/wiki/editor/draft'
-import { evidenceErrors, issuesOf, refusalText } from '~/features/wiki/editor/issues'
+import { evidenceErrors, issuesOf, refusalText, uncovered } from '~/features/wiki/editor/issues'
 import type { Trace } from '~/features/wiki/editor/operations'
 
 const trace: Trace[] = [
@@ -33,8 +33,37 @@ describe('issuesOf', () => {
         trace,
       ),
     ).toEqual([
-      { reason: 'reading_pattern', entry: -1, property: 'NAME', value: -2, evidence: null },
+      {
+        reason: 'reading_pattern',
+        entry: -1,
+        property: 'NAME',
+        value: -2,
+        field: 'value.reading',
+        evidence: null,
+      },
     ])
+  })
+
+  it('puts a missing category from a save that was refused on the select of that value', () => {
+    const issues = issuesOf(
+      preview([
+        {
+          reason: 'code_required',
+          operation: 2,
+          field: 'operations.2.value.code',
+          entry_id: 5,
+          property: 'EXTERNAL_LINK',
+          statement_id: 11,
+        },
+        { reason: 'basis_required', operation: 0, entry_id: -7, field: 'basis' },
+      ]),
+      trace,
+    )
+    expect(issues.map(({ value, field }) => ({ value, field }))).toEqual([
+      { value: 11, field: 'value.code' },
+      { value: null, field: null },
+    ])
+    expect(refusalText(issues[0]!.reason)).toBe('需要选择类别')
   })
 
   it('puts an external number written as a whole address on the value that holds it', () => {
@@ -58,6 +87,7 @@ describe('issuesOf', () => {
         entry: 5,
         property: 'EXTERNAL_LINK',
         value: 11,
+        field: 'value.text',
         evidence: null,
       },
     ])
@@ -66,13 +96,17 @@ describe('issuesOf', () => {
   it('finds a created entry by its ref when the refusal names no operation', () => {
     expect(
       issuesOf(preview([{ reason: 'required', entry_id: -7, property: 'NAME' }]), trace),
-    ).toEqual([{ reason: 'required', entry: -1, property: 'NAME', value: null, evidence: null }])
+    ).toEqual([
+      { reason: 'required', entry: -1, property: 'NAME', value: null, field: null, evidence: null },
+    ])
     expect(
       issuesOf(
         preview([{ reason: 'single', entry_id: 5, property: 'TITLE', statement_id: 14 }]),
         trace,
       ),
-    ).toEqual([{ reason: 'single', entry: 5, property: 'TITLE', value: 14, evidence: null }])
+    ).toEqual([
+      { reason: 'single', entry: 5, property: 'TITLE', value: 14, field: null, evidence: null },
+    ])
   })
 
   it('puts a refusal of a source on the url or excerpt of that withdrawal or deletion', () => {
@@ -103,7 +137,27 @@ describe('issuesOf', () => {
         },
         trace,
       ),
-    ).toEqual([{ reason: 'locked', entry: 5, property: null, value: null, evidence: null }])
+    ).toEqual([
+      { reason: 'locked', entry: 5, property: null, value: null, field: null, evidence: null },
+    ])
+  })
+})
+
+describe('uncovered', () => {
+  it('drops a refusal of a value field the editor already explains, and keeps the rest', () => {
+    const issues = issuesOf(
+      preview([
+        { reason: 'code_required', operation: 2, field: 'operations.2.value.code' },
+        { reason: 'text_required', operation: 1, field: 'operations.1.value.text' },
+        { reason: 'contradicting_source_required', operation: 2, field: 'operations.2.evidence' },
+      ]),
+      trace,
+    )
+    expect(issues.filter(uncovered(new Set([11]))).map(issue => issue.reason)).toEqual([
+      'text_required',
+      'contradicting_source_required',
+    ])
+    expect(issues.filter(uncovered(new Set()))).toHaveLength(3)
   })
 })
 

@@ -9,12 +9,14 @@ export interface Issue {
   entry: number | null
   property: Property | null
   value: number | null
+  field: string | null
   evidence: string | null
 }
 
 export type Checked = Pick<EditPreview, 'violations' | 'entries' | 'locked'>
 
 const EVIDENCE = /^operations\.\d+\.evidence(?:\.\d+\.(url|excerpt))?/
+const FIELD = /^operations\.\d+\.(value(?:\.\w+)?)/
 
 export function issuesOf(preview: Checked, trace: Trace[]): Issue[] {
   const created = new Map(
@@ -37,6 +39,7 @@ export function issuesOf(preview: Checked, trace: Trace[]): Issue[] {
           entry: entryOf(violation.entry_id) ?? at?.entry ?? null,
           property: violation.property ?? at?.property ?? null,
           value: at?.value ?? (own ? violation.statement_id! : null),
+          field: violation.field?.match(FIELD)?.[1] ?? null,
           evidence: field && at?.evidence ? `${at.evidence}.${field[1] ?? 'url'}` : null,
         }
       }),
@@ -45,10 +48,14 @@ export function issuesOf(preview: Checked, trace: Trace[]): Issue[] {
       entry,
       property: null,
       value: null,
+      field: null,
       evidence: null,
     })),
   ]
 }
+
+export const uncovered = (checked: Set<number>) => (issue: Issue) =>
+  !(issue.value !== null && checked.has(issue.value) && issue.field?.startsWith('value'))
 
 export function refusalText(reason: string): string {
   return tryTranslate(`validation.wikiWrite.${reason}`) ?? translate('wiki.check.unknown')

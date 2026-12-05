@@ -1,7 +1,8 @@
 import type { ApiData } from '@hikarinagi/api-contract/v3'
+import { HIKARI_BIZ_CODE } from '@hikarinagi/shared'
 import type { EntryEditor } from '~/features/wiki/composables/useEntryEditor'
 import type { EditOperation, EditPreview } from '~/features/wiki/editor/draft'
-import { isApiError } from '~/utils/api/error'
+import { isApiError, isMaintenanceError, showApiErrorToast } from '~/utils/api/error'
 
 export type EditResult = ApiData<'/api/v3/wiki/edits', 'post'>
 
@@ -72,6 +73,7 @@ export function useSaveFlow(
       const result = await hikariRequest('/api/v3/wiki/edits', {
         method: 'POST',
         body: editBody(editor, operations, watching.value),
+        toast: false,
       })
       editor.discard()
       bus.emit(result.entries)
@@ -86,6 +88,9 @@ export function useSaveFlow(
           preview: { violations, entries: check.value?.entries ?? [], locked: [] },
           trace,
         }
+      const shown =
+        violations && isApiError(error) && error.code === HIKARI_BIZ_CODE.WIKI_CONSTRAINT_VIOLATED
+      if (isApiError(error) && !shown && !isMaintenanceError(error)) showApiErrorToast(error)
       return false
     } finally {
       saving.value = false

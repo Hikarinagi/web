@@ -37,6 +37,35 @@ describe('showApiErrorToast', () => {
     expect(danger).toHaveBeenNthCalledWith(2, '请求失败', { description: undefined })
     danger.mockRestore()
   })
+
+  it('never shows the machine details of a failure, only the messages of its fields', () => {
+    const danger = vi.spyOn(toast, 'danger').mockImplementation(() => '' as never)
+    const failure = (error: Record<string, unknown>) =>
+      normalizeApiError({
+        status: 422,
+        data: {
+          success: false,
+          request_id: 'r',
+          error: { code: 'COMMON_VALIDATION_FAILED', message: '请求参数校验失败', ...error },
+        },
+      })
+
+    showApiErrorToast(failure({ details: { operation: 5, reason: 'code_required' } }))
+    showApiErrorToast(
+      failure({
+        details: { violations: [{ reason: 'code_required', operation: 5 }] },
+        field_errors: [
+          { field: 'operations.5.value.code', message: '需要选择类别', code: 'code_required' },
+          { field: 'operations.6.value.code', message: '需要选择类别', code: 'code_required' },
+        ],
+      }),
+    )
+
+    expect(danger).toHaveBeenNthCalledWith(1, '请求参数校验失败', { description: undefined })
+    expect(danger).toHaveBeenNthCalledWith(2, '请求参数校验失败', { description: '需要选择类别' })
+    expect(JSON.stringify(danger.mock.calls)).not.toContain('operation')
+    danger.mockRestore()
+  })
 })
 
 function fetchError(status: number, body: unknown) {

@@ -112,6 +112,9 @@ export default {
     periodOrder: '期间的开始晚于结束',
     reason: '请选择删除原因',
     blank: '还没有填写',
+    code: '请选择{kind}',
+    url: '请只填写编号，不写整条网址',
+    elsewhere: '{site} 的链接记在{entry}的{property}中',
   },
   effect: {
     title: '保存时一并进行的处理',
@@ -270,6 +273,14 @@ export default {
     kind: '种类',
     platform: '平台',
     platformSearch: '平台名称',
+    toRelease: '记入发行版本',
+    toNewRelease: '记入新的发行版本',
+  },
+  release: {
+    copy: '复制已有的发行版本',
+    create: '新建发行版本',
+    discard: '取消新建',
+    empty: '暂无发行版本',
   },
   credit: {
     linked: '已关联「{name}」',
@@ -279,6 +290,7 @@ export default {
     addRole: '添加其他职务',
     recode: '更改职务',
     noRole: '未指定职务',
+    role: '职务',
     empty: '暂无{title}',
     name: '名字',
   },

@@ -9,7 +9,7 @@ import {
 } from '@hikarinagi/shared'
 import { toast } from '@hina-ui/vue'
 import { isRecord } from '#shared/utils/record'
-import { formatList, translate, tryTranslate } from '~/utils/i18n'
+import { translate, tryTranslate } from '~/utils/i18n'
 
 const HTTP_STATUS_MESSAGE: Partial<Record<number, string>> = {
   400: 'Bad Request',
@@ -103,25 +103,6 @@ export function getFieldErrors(error: unknown): Record<string, string> {
   return Object.fromEntries(error.field_errors.map(item => [item.field, item.message]))
 }
 
-function formatValue(value: unknown): string {
-  if (value == null) return ''
-  if (typeof value === 'string') return value
-  if (typeof value === 'number' || typeof value === 'boolean') return String(value)
-  if (Array.isArray(value)) return formatList(value.map(formatValue).filter(Boolean))
-  return JSON.stringify(value)
-}
-
-function formatDetails(details: Record<string, unknown> | undefined): string {
-  if (!details) return ''
-  return Object.entries(details)
-    .map(([key, value]) => {
-      const text = formatValue(value)
-      return text ? `${key}: ${text}` : ''
-    })
-    .filter(Boolean)
-    .join('\n')
-}
-
 const shownToasts = new Map<string, number>()
 
 export function showApiErrorToast(error: HikariApiError) {
@@ -132,8 +113,9 @@ export function showApiErrorToast(error: HikariApiError) {
   }
 
   const message = apiErrorMessage(error)
-  const fields = (error.field_errors ?? []).map(item => item.message).filter(Boolean)
-  const detail = fields.length ? fields.join('\n') : formatDetails(error.details)
+  const detail = [...new Set((error.field_errors ?? []).map(item => item.message))]
+    .filter(Boolean)
+    .join('\n')
   const key = `${error.code}\n${message}\n${detail}`
   const now = Date.now()
   if (now - (shownToasts.get(key) ?? 0) < 3000) return

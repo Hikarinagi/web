@@ -55,6 +55,19 @@ export function composer(editor: ComposeEditor) {
     return id
   }
 
+  function releasesOf(game: number) {
+    return entriesOf('PRODUCT').filter(entry =>
+      live(entry.id, 'INCLUDED_GAME').some(item => item.value.target?.id === game),
+    )
+  }
+
+  function release(game: Ref) {
+    return create('PRODUCT', [
+      ['INCLUDED_GAME', { target: game }],
+      ['TITLE', { text: first(game.id, 'TITLE')?.text ?? game.label }],
+    ])
+  }
+
   function copy(source: number, type: EntryType) {
     const definition = editor.definitions.value.get(type)
     const id = editor.create(type)
@@ -132,7 +145,21 @@ export function composer(editor: ComposeEditor) {
     return { id, type: 'PERSON', label: name }
   }
 
-  return { values, first, entriesOf, create, copy, cast, attach, detach, detachedOf, erase, person }
+  return {
+    values,
+    first,
+    entriesOf,
+    releasesOf,
+    create,
+    release,
+    copy,
+    cast,
+    attach,
+    detach,
+    detachedOf,
+    erase,
+    person,
+  }
 }
 
 export function mergeOperations(from: number, into: number, keep: number[]): EditOperation[] {

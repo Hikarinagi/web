@@ -13,6 +13,7 @@
     Text,
   } from '@hina-ui/vue'
   import { NuxtLink } from '#components'
+  import type { ComponentPublicInstance } from 'vue'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
   import { useSaveFlow, type EditResult } from '~/features/wiki/composables/useSaveFlow'
   import { evidenceErrors } from '~/features/wiki/editor/issues'
@@ -32,6 +33,7 @@
   const flow = useSaveFlow(editor, result => emit('saved', result))
   const form = useTemplateRef<InstanceType<typeof Form>>('form')
   const sources = useTemplateRef<InstanceType<typeof Form>>('sources')
+  const list = useTemplateRef<ComponentPublicInstance>('list')
   const conflicting = ref(false)
 
   onDeactivated(() => {
@@ -97,6 +99,10 @@
       return
     }
     if (await flow.save()) open.value = false
+    else if (editor.issues.value.length) {
+      await nextTick()
+      list.value?.$el?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
+    }
   }
 
   async function resolved() {
@@ -117,7 +123,7 @@
             {{ t('wiki.save.previewGame') }}
           </Link>
         </Inline>
-        <WikiSaveProblems :problems="problems" />
+        <WikiSaveProblems ref="list" :problems="problems" />
         <WikiSaveEffects v-if="flow.check.value" :preview="flow.check.value" />
         <Form
           ref="sources"

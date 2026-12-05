@@ -27,20 +27,11 @@
   const deletable = computed(() => can(WIKI_PERMISSIONS.DELETE))
   const base = computed(() => `/entries/${props.game.id}/edit/releases`)
   const { t } = useLocaleText()
-  const titleOf = (id: number) => parts.first(id, 'TITLE')?.text || '未命名的发行版本'
+  const titleOf = (id: number) =>
+    parts.first(id, 'TITLE')?.text || t('wiki.version.untitledProduct')
   const releases = computed(() =>
     parts
-      .entriesOf('PRODUCT')
-      .filter(entry =>
-        editor
-          .property(entry.id, 'INCLUDED_GAME')
-          .values.some(
-            item =>
-              item.state !== 'removed' &&
-              item.state !== 'moved_out' &&
-              item.value.target?.id === props.game.id,
-          ),
-      )
+      .releasesOf(props.game.id)
       .map(entry => ({ id: entry.id, date: parts.first(entry.id, 'RELEASE_DATE')?.date ?? '' }))
       .sort(
         (a, b) =>
@@ -59,11 +50,7 @@
   }
 
   function add() {
-    const id = parts.create('PRODUCT', [
-      ['INCLUDED_GAME', { target: { id: props.game.id, type: 'GAME', label: props.game.label } }],
-      ['TITLE', { text: parts.first(props.game.id, 'TITLE')?.text ?? props.game.label }],
-    ])
-    side.open(id)
+    side.open(parts.release({ id: props.game.id, type: 'GAME', label: props.game.label }))
   }
 
   function copy(source: number) {
@@ -81,7 +68,7 @@
         <Inline gap="sm">
           <DropdownMenu v-if="releases.length" align="end">
             <Button size="sm" variant="outline" tone="neutral">
-              复制已有的发行版本
+              {{ t('wiki.release.copy') }}
               <template #trailing><ChevronDown /></template>
             </Button>
             <template #content>
@@ -92,7 +79,7 @@
           </DropdownMenu>
           <Button size="sm" variant="outline" tone="neutral" @click="add">
             <template #icon><Plus /></template>
-            新建发行版本
+            {{ t('wiki.release.create') }}
           </Button>
         </Inline>
       </Inline>
@@ -113,6 +100,6 @@
         </Stack>
       </Card>
     </Stack>
-    <Empty v-if="!releases.length" title="暂无发行版本" />
+    <Empty v-if="!releases.length" :title="t('wiki.release.empty')" />
   </Stack>
 </template>

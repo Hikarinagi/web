@@ -1,9 +1,12 @@
+import { linkCode } from '@hikarinagi/shared'
+import { codeLabel } from '~/features/wiki/values'
 import { translate } from '~/utils/i18n'
 import type {
   EditableEntry,
   EditorDraft,
   EntryDefinition,
   EntryStatement,
+  PropertyDefinition,
   Statements,
   ValueDraft,
 } from './draft'
@@ -17,6 +20,73 @@ export interface Problem {
   property: Property | null
   id: number | null
   message: string
+}
+
+export interface ValueCheck {
+  field: 'code' | 'text'
+  message: string
+  elsewhere: { type: EntryType; property: Property; code: string; text: string } | null
+}
+
+export function kindLabel(definition: Pick<PropertyDefinition, 'shape' | 'property'>): string {
+  if (definition.shape === 'credit') return translate('wiki.credit.role')
+  if (definition.property === 'INCLUDED_GAME' || definition.property === 'INCLUDED_VOLUME')
+    return translate('wiki.entry.versionKind')
+  if (definition.property === 'GAME_RELATION' || definition.property === 'SERIES_RELATION')
+    return translate('wiki.relation.kind')
+  return translate('wiki.identifier.kind')
+}
+
+const coded = (definition: PropertyDefinition) =>
+  Boolean(definition.codes?.length) &&
+  (definition.shape === 'identifier' ||
+    definition.shape === 'credit' ||
+    ((definition.shape === 'url' || definition.shape === 'entry') && !definition.optional_code))
+
+const named = (shape: string, value: ValueDraft) =>
+  shape === 'entry'
+    ? Boolean(value.target)
+    : Boolean(value.text?.trim() || (shape === 'credit' && value.target))
+
+export function valueCheck(
+  definition: PropertyDefinition,
+  value: ValueDraft,
+  definitions: Map<EntryType, EntryDefinition>,
+): ValueCheck | null {
+  const text = value.text?.trim() ?? ''
+  if (definition.shape === 'identifier' && /^https?:\/\//i.test(text)) {
+    const link = linkCode(text)
+    const place =
+      link && !definition.codes?.includes(link.code)
+        ? [...definitions.values()]
+            .flatMap(entry => entry.properties.map(item => ({ entry, item })))
+            .find(({ item }) => item.shape === 'identifier' && item.codes?.includes(link.code))
+        : undefined
+    if (!link || !place)
+      return { field: 'text', message: translate('wiki.problem.url'), elsewhere: null }
+    return {
+      field: 'text',
+      message: translate('wiki.problem.elsewhere', {
+        site: codeLabel(place.item.property, link.code),
+        entry: place.entry.label,
+        property: place.item.label,
+      }),
+      elsewhere: link.text
+        ? {
+            type: place.entry.type,
+            property: place.item.property,
+            code: link.code,
+            text: link.text,
+          }
+        : null,
+    }
+  }
+  if (!coded(definition) || value.code !== null || !named(definition.shape, value)) return null
+  return {
+    field: 'code',
+    message: translate('wiki.problem.code', { kind: kindLabel(definition) }),
+    elsewhere: null,
+  }
 }
 
 const valid = (date: string | null, precision: string | null) => !date || Boolean(precision)
@@ -71,6 +141,8 @@ export function problemsOf(
         if (item.state === 'same' || item.state === 'moved_out') continue
         if (item.state === 'added' && !filled(definition.shape, item.value))
           add(translate('wiki.problem.blank'), item.id)
+        const check = valueCheck(definition, item.value, definitions)
+        if (check) add(check.message, item.id)
         for (const message of valueProblems(definition.shape, item.value)) add(message, item.id)
       }
     }
