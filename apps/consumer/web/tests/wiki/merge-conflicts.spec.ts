@@ -112,6 +112,45 @@ describe('values a merge has to choose between', () => {
     expect(effects.withdrawn[0]?.kept?.text).toBe('女')
   })
 
+  it('says which layer a merge is on when a character and its appearance share a name', () => {
+    vi.stubGlobal('useWikiDefinitions', () => ({ definitions: ref([]) }))
+    const named = (entry_id: number, type: string, label: string) => ({
+      entry_id,
+      type,
+      label_before: label,
+      label_after: label,
+      statements: [],
+    })
+    const wrapper = mount(WikiSaveEffects, {
+      props: {
+        preview: preview({
+          entries: [
+            named(1, 'CHARACTER', '甲'),
+            named(2, 'CHARACTER', '乙'),
+            named(3, 'APPEARANCE', '甲'),
+            named(4, 'APPEARANCE', '乙'),
+          ] as never,
+          refs: [
+            { id: 5, label: '甲', type: 'GAME' },
+            { id: 6, label: '乙', type: 'GAME' },
+          ],
+          merged: [
+            { from: 3, into: 4, cause: 'operation', operation: 0 },
+            { from: 1, into: 2, cause: 'orphan', operation: 0 },
+            { from: 5, into: 6, cause: 'operation', operation: 1 },
+          ],
+        }),
+      },
+    })
+    const lines = wrapper.findAll('li').map(item => item.find('span').text())
+    expect(lines).toEqual(['出场角色「甲」并入「乙」', '角色「甲」并入「乙」', '「甲」并入「乙」'])
+    expect(
+      effectsOf(preview({ merged: [{ from: 2, into: 1, cause: 'operation', operation: 0 }] }))
+        .merged[0]?.type,
+    ).toBe('CHARACTER')
+    wrapper.unmount()
+  })
+
   it('leaves out the quotes for a withdrawn value that has no text, such as an image', () => {
     vi.stubGlobal('useWikiDefinitions', () => ({
       definitions: ref([{ type: 'CHARACTER', properties: [{ property: 'IMAGE', label: '立绘' }] }]),

@@ -33,6 +33,12 @@
       ? t('wiki.effect.withdrawn', { ...params, value })
       : t('wiki.effect.withdrawnBare', params)
   }
+  const mergedText = (item: (typeof effects.value.merged)[number]) => {
+    const params = { from: labelOf(item.fromLabel), into: labelOf(item.intoLabel) }
+    return item.type === 'CHARACTER' || item.type === 'APPEARANCE' || item.type === 'FORM'
+      ? t(`wiki.effect.mergedAs.${item.type}`, params)
+      : t('wiki.effect.merged', params)
+  }
   const keptText = (item: (typeof effects.value.withdrawn)[number]) => {
     const value = item.kept ? valueText(item.kept, item.type) : ''
     return value ? t('wiki.effect.kept', { value }) : t('wiki.effect.keptBare')
@@ -45,14 +51,7 @@
     <List class="text-sm">
       <ListItem v-for="item in effects.merged" :key="`merge-${item.from}`">
         <Stack gap="none">
-          <Text as="span" size="sm" lang="ja">
-            {{
-              t('wiki.effect.merged', {
-                from: labelOf(item.fromLabel),
-                into: labelOf(item.intoLabel),
-              })
-            }}
-          </Text>
+          <Text as="span" size="sm" lang="ja">{{ mergedText(item) }}</Text>
           <Text as="span" size="xs" tone="muted">{{ t(`wiki.effect.cause.${item.cause}`) }}</Text>
         </Stack>
       </ListItem>

@@ -116,6 +116,11 @@ export default {
   effect: {
     title: '保存时一并进行的处理',
     merged: '「{from}」并入「{into}」',
+    mergedAs: {
+      CHARACTER: '角色「{from}」并入「{into}」',
+      APPEARANCE: '出场角色「{from}」并入「{into}」',
+      FORM: '形态「{from}」并入「{into}」',
+    },
     cause: {
       operation: '按本次修改合并',
       parent: '合并之前，先合并两者所属的上级',

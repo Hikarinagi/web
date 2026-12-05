@@ -25,6 +25,8 @@ export function effectsOf(preview: EditPreview) {
       null
     )
   }
+  const typeOf = (id: number) =>
+    entryOf(id)?.type ?? preview.refs.find(item => item.id === id)?.type ?? null
   const stateOf = (id: number | null) => {
     if (id === null) return null
     for (const entry of preview.entries)
@@ -42,6 +44,7 @@ export function effectsOf(preview: EditPreview) {
     merged: preview.merged.map(item => ({
       from: item.from,
       cause: item.cause,
+      type: typeOf(item.into),
       fromLabel: labelOf(item.from),
       intoLabel: labelOf(item.into),
     })),
