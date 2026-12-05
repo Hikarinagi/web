@@ -4,17 +4,18 @@
 
   const props = defineProps<{ item: FeedItemByType<'light_novel_volume_rate'> }>()
 
+  const { t } = useLocaleText()
   const volumeName = computed(
     () =>
       props.item.volume_ref.name_cn ||
       props.item.volume_ref.name ||
-      `第 ${props.item.volume_ref.volume_number ?? '?'} 卷`,
+      t('feed.volumeRate.number', { number: props.item.volume_ref.volume_number ?? '?' }),
   )
 </script>
 
 <template>
   <Stack gap="none" class="gap-3">
-    <Text>读完《{{ volumeName }}》</Text>
+    <Text>{{ t('feed.volumeRate.finished', { name: volumeName }) }}</Text>
     <FeedWorkRefCard :work-ref="item.work_ref" :score="item.rate" />
     <Text v-if="item.rate_content" class="leading-relaxed wrap-anywhere whitespace-pre-wrap">
       <Spoiler v-if="item.is_spoiler" force-fallback class="pointer-events-none">{{

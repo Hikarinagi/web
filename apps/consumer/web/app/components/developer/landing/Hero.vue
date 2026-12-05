@@ -4,6 +4,7 @@
 
   defineOptions({ name: 'DeveloperLandingHero' })
 
+  const { t } = useLocaleText()
   const TITLE = 'Code Together'
 
   const typed = ref('')
@@ -64,17 +65,17 @@
             />
           </Heading>
 
-          <Text as="p" size="lg" tone="muted">使用 Hikarinagi 的公开数据构建你的应用</Text>
+          <Text as="p" size="lg" tone="muted">{{ t('developer.landing.subtitle') }}</Text>
 
           <Inline gap="md" align="center">
-            <Button :as="NuxtLink" to="/developers/guide">查看文档</Button>
+            <Button :as="NuxtLink" to="/developers/guide">{{ t('developer.landing.docs') }}</Button>
             <Button
               login-required
               variant="outline"
               tone="neutral"
               @click="navigateTo('/developers/console')"
             >
-              进入控制台
+              {{ t('developer.landing.console') }}
             </Button>
           </Inline>
         </Stack>

@@ -57,6 +57,7 @@
   const page = defineModel<number>('page')
   const pageSize = defineModel<number>('pageSize')
   const emit = defineEmits<{ change: [payload: PaginatorChangePayload] }>()
+  const { t } = useLocaleText()
   const currentRoute = useRoute()
   const router = useRouter()
   const nuxtApp = useNuxtApp()
@@ -217,7 +218,7 @@
     :page-size-options="sizeOptions"
     :align="align"
     :disabled="busy"
-    label="分页导航"
+    :label="t('ui.paginator')"
     class="[overflow-anchor:none]"
   />
 </template>

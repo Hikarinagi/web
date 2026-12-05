@@ -1,11 +1,7 @@
 <script setup lang="ts">
   import { Empty, Inline, ScrollArea, Stack, Text, toast } from '@hina-ui/vue'
   import type { ItemsPageData } from '~~/server/api/pages/me/items.get'
-  import {
-    MAKE_UP_CARD_IMAGE,
-    MAKE_UP_CARD_NAME,
-    makeUpCardItem,
-  } from '~/features/items/make-up-card'
+  import { MAKE_UP_CARD_IMAGE, makeUpCardItem } from '~/features/items/make-up-card'
   import { usePurchaseDialog } from '~/features/purchase/usePurchaseDialog'
 
   defineOptions({ name: 'MeItemMakeUpCard' })
@@ -16,6 +12,7 @@
     refresh: () => Promise<unknown>
   }>()
 
+  const { t } = useLocaleText()
   const purchaseDialog = usePurchaseDialog()
 
   const soldOut = computed(() => props.card.purchased >= props.card.purchase_limit)
@@ -36,7 +33,7 @@
     if (soldOut.value) return
     purchaseDialog.open({
       ...item.value,
-      title: `购买${MAKE_UP_CARD_NAME}`,
+      title: t('purchase.title', { name: t('items.makeUpCard.name') }),
       balance: props.points,
       onConfirm: async () => {
         await hikariRequest<'/api/v3/user/me/check-ins/make-up-cards', 'post'>(
@@ -44,7 +41,7 @@
           { method: 'POST' },
         )
         await props.refresh()
-        toast.success('补签卡已加入道具库')
+        toast.success(t('me.item.makeUpCard.added'))
       },
     })
   }
@@ -52,20 +49,20 @@
 
 <template>
   <MeItemEntry
-    :name="MAKE_UP_CARD_NAME"
+    :name="t('items.makeUpCard.name')"
     :image="MAKE_UP_CARD_IMAGE.src"
     :description="item.description"
     :available="card.available"
     :purchased="card.purchased"
     :limit="card.purchase_limit"
     :price="card.next_price"
-    :validity="`有效期 ${card.valid_days} 天`"
-    action="购买"
+    :validity="t('items.makeUpCard.validity', { days: card.valid_days })"
+    :action="t('common.buy')"
     @purchase="purchase"
   >
     <Empty
       v-if="!expiryGroups.length"
-      description="暂无补签卡"
+      :description="t('me.item.makeUpCard.empty')"
       :icon="false"
       size="sm"
       class="items-start p-0"
@@ -81,9 +78,13 @@
         >
           <Inline as="span" gap="xs" align="center">
             <MakeUpCard class="h-5" aria-hidden="true" />
-            <Text as="span" size="sm">{{ group.label }} 到期</Text>
+            <Text as="span" size="sm">
+              {{ t('me.item.makeUpCard.expires', { date: group.label }) }}
+            </Text>
           </Inline>
-          <Text as="span" size="sm" tone="muted">{{ group.count }} 张</Text>
+          <Text as="span" size="sm" tone="muted">
+            {{ t('common.cardCount', { count: group.count }) }}
+          </Text>
         </Inline>
       </Stack>
     </ScrollArea>

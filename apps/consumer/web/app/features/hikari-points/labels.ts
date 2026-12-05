@@ -1,32 +1,32 @@
 import type { ApiData } from '@hikarinagi/api-contract/v3'
+import type { MessageKey } from '~~/i18n/keys'
 
 export type PointRecord = ApiData<'/api/v3/user/me/hikari-points/records', 'get'>['items'][number]
 
-export const POINT_REASON_LABELS: Record<PointRecord['reason'], string> = {
-  CHECK_IN_ADD: '签到',
-  CHECK_IN_MILESTONE_ADD: '连签里程碑',
-  CHECK_IN_MAKE_UP_SUBTRACT: '补签',
-  DECORATION_PURCHASE_SUBTRACT: '兑换装扮',
-  MAKE_UP_CARD_PURCHASE_SUBTRACT: '购买补签卡',
-  DOWNLOAD_CARD_PURCHASE_SUBTRACT: '购买下载卡',
-  AI_QUOTA_PURCHASE_SUBTRACT: '购买 AI 积分',
-  SYSTEM_ADD: '系统发放',
-  SYSTEM_SUBTRACT: '系统扣除',
-  RATE_ADD: '评分',
-  REVIEW_ADD: '长评',
-  CONTRIBUTION_ADD: 'wiki 贡献',
-  READING_ADD: '读完一卷',
-  POST_ADD: '发布图文',
-  ARTICLE_ADD: '发文章',
-  COMMENT_ADD: '评论',
-  TRANSLATION_ADD: '共建定稿',
-  EPUB_ADD: '上传 EPUB',
-  FIRST_TIME_ADD: '首次奖励',
-  get LOTTERY_ADD() {
-    return translate('lottery.pointsReason')
-  },
+export const POINT_REASON_LABELS: Record<PointRecord['reason'], MessageKey> = {
+  CHECK_IN_ADD: 'hikariPoints.reason.CHECK_IN_ADD',
+  CHECK_IN_MILESTONE_ADD: 'hikariPoints.reason.CHECK_IN_MILESTONE_ADD',
+  CHECK_IN_MAKE_UP_SUBTRACT: 'hikariPoints.reason.CHECK_IN_MAKE_UP_SUBTRACT',
+  DECORATION_PURCHASE_SUBTRACT: 'hikariPoints.reason.DECORATION_PURCHASE_SUBTRACT',
+  MAKE_UP_CARD_PURCHASE_SUBTRACT: 'hikariPoints.reason.MAKE_UP_CARD_PURCHASE_SUBTRACT',
+  DOWNLOAD_CARD_PURCHASE_SUBTRACT: 'hikariPoints.reason.DOWNLOAD_CARD_PURCHASE_SUBTRACT',
+  AI_QUOTA_PURCHASE_SUBTRACT: 'hikariPoints.reason.AI_QUOTA_PURCHASE_SUBTRACT',
+  SYSTEM_ADD: 'hikariPoints.reason.SYSTEM_ADD',
+  SYSTEM_SUBTRACT: 'hikariPoints.reason.SYSTEM_SUBTRACT',
+  RATE_ADD: 'hikariPoints.reason.RATE_ADD',
+  REVIEW_ADD: 'hikariPoints.reason.REVIEW_ADD',
+  CONTRIBUTION_ADD: 'hikariPoints.reason.CONTRIBUTION_ADD',
+  READING_ADD: 'hikariPoints.reason.READING_ADD',
+  POST_ADD: 'hikariPoints.reason.POST_ADD',
+  ARTICLE_ADD: 'hikariPoints.reason.ARTICLE_ADD',
+  COMMENT_ADD: 'hikariPoints.reason.COMMENT_ADD',
+  TRANSLATION_ADD: 'hikariPoints.reason.TRANSLATION_ADD',
+  EPUB_ADD: 'hikariPoints.reason.EPUB_ADD',
+  FIRST_TIME_ADD: 'hikariPoints.reason.FIRST_TIME_ADD',
+  LOTTERY_ADD: 'lottery.pointsReason',
 }
 
 export function reasonLabel(reason: string): string {
-  return POINT_REASON_LABELS[reason as PointRecord['reason']] ?? reason
+  const key = POINT_REASON_LABELS[reason as PointRecord['reason']]
+  return key ? translate(key) : reason
 }

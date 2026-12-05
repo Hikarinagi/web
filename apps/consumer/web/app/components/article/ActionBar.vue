@@ -12,6 +12,7 @@
     pickerTitle: string
   }>()
 
+  const { t } = useLocaleText()
   const { toggle, busy } = useLike('article')
   const view = useLikeView('article', props.articleId, () => ({
     like_count: props.likeCount,
@@ -33,13 +34,13 @@
       size="sm"
       :loading="busy"
       :disabled="busy"
-      aria-label="赞"
+      :aria-label="t('common.like')"
       @click="toggle(articleId)"
     >
       <template #icon><InteractionLikeIcon :active="view.liked" /></template>
       {{ view.like_count }}
     </Button>
-    <IconButton label="评论" size="sm" @click="comment">
+    <IconButton :label="t('common.comment')" size="sm" @click="comment">
       <MessageSquare />
     </IconButton>
     <FavoriteToggle

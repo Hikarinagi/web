@@ -29,14 +29,16 @@
       props.statistics.edited_producer_count,
   )
 
+  const { t } = useLocaleText()
+
   const infoRows = computed(() => [
-    { label: '加入天数', value: props.statistics.join_days },
-    { label: '发布文章', value: props.statistics.created_article_count },
-    { label: '发布图文', value: props.statistics.created_post_count },
-    { label: '游玩作品', value: props.statistics.played_galgame_count },
-    { label: '看过作品', value: props.statistics.read_light_novel_count },
-    { label: '收藏作品', value: favoriteTotal.value },
-    { label: 'Wiki 编辑', value: editedTotal.value },
+    { label: t('space.sidebar.joinDays'), value: props.statistics.join_days },
+    { label: t('space.sidebar.articles'), value: props.statistics.created_article_count },
+    { label: t('space.sidebar.posts'), value: props.statistics.created_post_count },
+    { label: t('space.sidebar.played'), value: props.statistics.played_galgame_count },
+    { label: t('space.sidebar.read'), value: props.statistics.read_light_novel_count },
+    { label: t('space.sidebar.favorites'), value: favoriteTotal.value },
+    { label: t('space.sidebar.wikiEdits'), value: editedTotal.value },
   ])
 </script>
 
@@ -44,7 +46,7 @@
   <Stack gap="lg">
     <SpaceSidebarCheckIn v-if="isSelf && status" :status="status" />
 
-    <Panel title="资料" :padded="false">
+    <Panel :title="t('space.sidebar.info')" :padded="false">
       <DescriptionList
         class="grid grid-cols-2 gap-y-3 px-(--hn-panel-p) pb-(--hn-panel-p) text-sm [&>dd]:m-0! [&>dt]:m-0!"
       >
@@ -59,7 +61,7 @@
 
     <Panel
       v-if="going.items.length"
-      title="正在玩 / 正在读"
+      :title="t('common.playingReading')"
       :count="going.meta.total_items"
       :padded="false"
     >

@@ -5,12 +5,13 @@
   defineOptions({ name: 'GalgameCast' })
   defineProps<{ characters: GalgamePageData['characters']; galgameId: number }>()
 
+  const { t } = useLocaleText()
   const COLLAPSED = 9
   const all = ref(false)
 </script>
 
 <template>
-  <EntrySectionHead id="cast" title="出场角色" :count="characters.length">
+  <EntrySectionHead id="cast" :title="t('galgame.section.cast')" :count="characters.length">
     <template #actions>
       <HnButton
         v-if="characters.length > COLLAPSED"
@@ -20,7 +21,7 @@
         class="hidden sm:inline-flex"
         @click="all = !all"
       >
-        {{ all ? '收起' : '查看全部' }}
+        {{ all ? t('common.collapse') : t('common.viewAll') }}
       </HnButton>
     </template>
   </EntrySectionHead>

@@ -14,6 +14,7 @@
   const isToday = computed(() => props.day.date === props.today)
   const works = computed(() => props.day.items.map(galgameWork))
   const coverProcessing = { width: 300, quality: 84, fit: 'cover' } as const
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -21,7 +22,9 @@
     <Inline gap="sm" align="baseline" :wrap="false">
       <Text size="sm" weight="semibold" class="tabular-nums">{{ dayLabel(day.date) }}</Text>
       <Text size="sm" tone="muted">{{ weekdayLabel(day.date) }}</Text>
-      <Text v-if="isToday" size="sm" weight="medium" class="text-accent-text">今天</Text>
+      <Text v-if="isToday" size="sm" weight="medium" class="text-accent-text">{{
+        t('common.today')
+      }}</Text>
     </Inline>
     <Inline gap="lg" align="start" :wrap="false">
       <NuxtLink

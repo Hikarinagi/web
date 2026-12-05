@@ -9,7 +9,8 @@
   import { BROWSE_FILTER_KEY, useBrowseFilter } from '~/features/light-novel/useBrowseFilter'
   import { BROWSE_FILTER_RECALL_KEY } from '~/features/browse/filter'
   import { tagIdsOf } from '~/features/browse/tag-groups'
-  import { rangeText, yearRanges } from '~/features/browse/years'
+  import { rangeText } from '~/features/browse/labels'
+  import { yearRanges } from '~/features/browse/years'
   import { topVotedMedia } from '~/utils/media/image'
 
   defineOptions({ name: 'LightNovelBrowseShell' })

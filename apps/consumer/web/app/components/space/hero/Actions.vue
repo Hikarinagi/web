@@ -13,6 +13,7 @@
     variant: 'inline' | 'stacked'
   }>()
 
+  const { t } = useLocaleText()
   const inline = computed(() => props.variant === 'inline')
   const btnClass = computed(() => (inline.value ? '' : 'min-w-0 flex-1'))
 </script>
@@ -29,7 +30,7 @@
       :class="btnClass"
     >
       <template #icon><SquarePen /></template>
-      编辑资料
+      {{ t('space.hero.editProfile') }}
     </Button>
     <template v-else>
       <CommunityFollowButton
@@ -45,13 +46,18 @@
         variant="outline"
         tone="neutral"
         :icon-only="!inline"
-        :aria-label="inline ? undefined : '私信'"
+        :aria-label="inline ? undefined : t('space.hero.message')"
         :class="inline ? btnClass : 'shrink-0'"
       >
         <template #icon><MessageCircle /></template>
-        <template v-if="inline" #default>私信</template>
+        <template v-if="inline" #default>{{ t('space.hero.message') }}</template>
       </Button>
     </template>
-    <ShareButton size="md" variant="outline" tooltip="分享主页" :class="inline ? '' : 'shrink-0'" />
+    <ShareButton
+      size="md"
+      variant="outline"
+      :tooltip="t('space.hero.share')"
+      :class="inline ? '' : 'shrink-0'"
+    />
   </Flex>
 </template>

@@ -1,6 +1,7 @@
 import type { ApiData } from '@hikarinagi/api-contract/v3'
 import { mangaChapterLabel, type VolumeSetRef } from '@hikarinagi/shared'
 import { getLightNovelVolumeLabel } from '~/utils/media/light-novel'
+import type { MessageKey } from '~~/i18n/keys'
 
 type LandingReason = ApiData<'/api/v3/landing/galgames/feed', 'get'>['items'][number]['reason']
 type LandingChapter = NonNullable<
@@ -10,19 +11,31 @@ type NovelReading = ApiData<'/api/v3/reader/me/reading', 'get'>['items'][number]
 
 export type LandingKind = 'galgame' | 'light_novel' | 'manga'
 
-const ACCLAIMED: Record<LandingKind, string> = {
-  galgame: '高分作品',
-  light_novel: '已完结，全卷可读',
-  manga: '热门完结作品',
-}
+const ACCLAIMED = {
+  galgame: 'landing.acclaimed.galgame',
+  light_novel: 'landing.acclaimed.lightNovel',
+  manga: 'landing.acclaimed.manga',
+} satisfies Record<LandingKind, MessageKey>
+
+const WEEKDAYS = [
+  'common.weekdayShort.sun',
+  'common.weekdayShort.mon',
+  'common.weekdayShort.tue',
+  'common.weekdayShort.wed',
+  'common.weekdayShort.thu',
+  'common.weekdayShort.fri',
+  'common.weekdayShort.sat',
+] satisfies MessageKey[]
 
 export function dayLabel(date: string) {
   const [, month, day] = date.split('-').map(Number)
-  return `${month} 月 ${day} 日`
+  return translate('time.monthDay', { month, day })
 }
 
 export function weekdayLabel(date: string) {
-  return `周${'日一二三四五六'[new Date(`${date}T00:00:00Z`).getUTCDay()]}`
+  return translate('landing.weekday', {
+    day: translate(WEEKDAYS[new Date(`${date}T00:00:00Z`).getUTCDay()]!),
+  })
 }
 
 export function daysBetween(from: string, to: string) {
@@ -31,11 +44,17 @@ export function daysBetween(from: string, to: string) {
 
 export function relativeDay(date: string, today: string) {
   const diff = daysBetween(date, today)
-  return diff === 0 ? '今天' : diff === 1 ? '昨天' : dayLabel(date)
+  return diff === 0
+    ? translate('common.today')
+    : diff === 1
+      ? translate('common.yesterday')
+      : dayLabel(date)
 }
 
 export function yenLabel(amount: string) {
-  return `${Math.round(Number(amount)).toLocaleString('en-US')} 日元`
+  return translate('landing.yen', {
+    amount: Math.round(Number(amount)).toLocaleString('en-US'),
+  })
 }
 
 export function chapterLabel(
@@ -58,9 +77,9 @@ export function chapterLabel(
       volume_set: chapter.volume_set ?? null,
     })
   if (type === 'serialization' && number)
-    return /^\d+(\.\d+)?$/.test(number) ? `第 ${number} 话` : number
+    return /^\d+(\.\d+)?$/.test(number) ? translate('landing.chapter', { number }) : number
   if (chapter.title) return chapter.title
-  return type === 'extra' ? '番外' : ''
+  return type === 'extra' ? translate('common.volumeType.EXTRA') : ''
 }
 
 export function volumeLabel(volume: {
@@ -69,7 +88,8 @@ export function volumeLabel(volume: {
   volume_set?: Pick<VolumeSetRef, 'name' | 'original'> | null
 }) {
   const set = volume.volume_set && !volume.volume_set.original ? `${volume.volume_set.name} ` : ''
-  if (volume.number && /^\d+(\.\d+)?$/.test(volume.number)) return `${set}第 ${volume.number} 卷`
+  if (volume.number && /^\d+(\.\d+)?$/.test(volume.number))
+    return translate('common.volumeOf', { set, number: volume.number })
   return volume.title ?? (volume.number ? `${set}${volume.number}` : '')
 }
 
@@ -77,18 +97,25 @@ export function novelReading(item: NovelReading) {
   const number = item.current_volume_number
   if (number && item.current_volume_set?.original === false)
     return {
-      note: `读到${getLightNovelVolumeLabel({ volume_label: null, volume_number: number, volume_set: item.current_volume_set })}`,
+      note: translate('landing.readTo', {
+        volume: getLightNovelVolumeLabel({
+          volume_label: null,
+          volume_number: number,
+          volume_set: item.current_volume_set,
+        }),
+      }),
       progress: undefined,
     }
   if (number && item.total_volumes)
     return {
-      note: `读到第 ${number} 卷，共 ${item.total_volumes} 卷`,
+      note: translate('landing.readProgress', { number, total: item.total_volumes }),
       progress: Math.min(1, number / item.total_volumes),
     }
   return { note: item.current_volume_title ?? '', progress: undefined }
 }
 
 export function reasonLabel(reason: LandingReason, kind: LandingKind) {
-  if (reason.kind === 'SIMILAR' && reason.ref) return `与《${reason.ref.title}》相似`
-  return reason.kind === 'ACCLAIMED' ? ACCLAIMED[kind] : '本周热门'
+  if (reason.kind === 'SIMILAR' && reason.ref)
+    return translate('landing.similar', { title: reason.ref.title })
+  return translate(reason.kind === 'ACCLAIMED' ? ACCLAIMED[kind] : 'landing.hotThisWeek')
 }

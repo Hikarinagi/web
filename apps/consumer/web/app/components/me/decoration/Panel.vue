@@ -29,6 +29,7 @@
     toggleBadge,
     purchase,
   } = useDecoration(() => props.data, props.refresh)
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -40,7 +41,7 @@
       :points="points"
     />
 
-    <Panel title="头像框">
+    <Panel :title="t('me.decoration.frames')">
       <MeDecorationOwnedGrid
         :me="me"
         :items="ownedFrames"
@@ -51,8 +52,10 @@
     </Panel>
 
     <Panel
-      title="徽章"
-      :description="`最多同时佩戴 ${badgeLimit} 枚（已佩戴 ${selectedBadgeIds.length} / ${badgeLimit}）`"
+      :title="t('me.decoration.badges')"
+      :description="
+        t('me.decoration.badgeLimit', { limit: badgeLimit, count: selectedBadgeIds.length })
+      "
     >
       <MeDecorationBadgeGrid
         :me="me"
@@ -64,7 +67,7 @@
       />
     </Panel>
 
-    <Panel title="装扮图鉴">
+    <Panel :title="t('me.decoration.catalog')">
       <MeDecorationCatalog
         :me="me"
         :frames="catalogFrames"

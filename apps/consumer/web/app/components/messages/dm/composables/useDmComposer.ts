@@ -78,7 +78,7 @@ export function useDmComposer(opts: UseDmComposerOptions) {
     plugins,
     summariesRef,
     documentEmojiSetsRef,
-    placeholder: '发消息…',
+    placeholder: translate('messages.dm.placeholder'),
     editorProps: {
       handleKeyDown(_view, event) {
         if (

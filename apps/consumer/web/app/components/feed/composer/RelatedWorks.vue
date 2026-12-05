@@ -12,9 +12,9 @@
   const emit = defineEmits<{ add: [work: ComposerWork]; remove: [work: ComposerWork] }>()
 
   const pickerOpen = ref(false)
+  const { t } = useLocaleText()
 
-  const typeLabel = (work: ComposerWork) =>
-    work.work_type === 'GALGAME' ? 'Galgame' : work.work_type === 'LIGHT_NOVEL' ? '轻小说' : '漫画'
+  const typeLabel = (work: ComposerWork) => codeText('workType', work.work_type)
 </script>
 
 <template>
@@ -34,7 +34,7 @@
           :key="`${work.work_type}:${work.id}`"
           size="sm"
           removable
-          :aria-label="`${typeLabel(work)}：${work.title}`"
+          :aria-label="t('feed.composer.workLabel', { type: typeLabel(work), title: work.title })"
           @remove="emit('remove', work)"
         >
           <template #icon>
@@ -51,7 +51,11 @@
         >
           <Chip as="button" variant="outline" size="sm" class="border-dashed text-muted">
             <template #icon><BookMarked /></template>
-            {{ works.length ? `关联作品 ${works.length}/${limit}` : '关联作品' }}
+            {{
+              works.length
+                ? t('feed.composer.worksCount', { count: works.length, limit })
+                : t('feed.composer.works')
+            }}
           </Chip>
         </FeedComposerRelatedWorksPicker>
       </Inline>

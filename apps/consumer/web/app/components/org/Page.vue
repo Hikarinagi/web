@@ -3,7 +3,7 @@
   import type { ProducerPageData } from '~~/server/api/pages/producers/[id].get'
   import { creditRoleLabel } from '~/features/entry/labels'
   import { useOrgList } from '~/features/org/composables/useOrgList'
-  import { orgGroups, orgWork, spanText } from '~/features/org/works'
+  import { orgGroups, orgWork, spanText } from '~/features/org/display'
 
   defineOptions({ name: 'OrgPage' })
   const props = defineProps<{ data: ProducerPageData }>()

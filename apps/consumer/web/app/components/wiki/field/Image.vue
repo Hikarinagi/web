@@ -4,7 +4,7 @@
   import type { ValueDraft } from '~/features/wiki/editor/draft'
   import { mediaDraft } from '~/features/wiki/editor/inputs'
   import { spoilerLabel } from '~/features/wiki/spoiler'
-  import { RATING_LABELS } from '~/utils/media/image'
+  import { RATING_KEYS } from '~/utils/media/image'
 
   defineOptions({ name: 'WikiFieldImage' })
 
@@ -20,8 +20,9 @@
   const model = defineModel<ValueDraft>({ required: true })
 
   const uploading = ref(false)
-  const sexualLevels = RATING_LABELS.sexual.map((label, value) => ({ value, label }))
-  const violenceLevels = RATING_LABELS.violence.map((label, value) => ({ value, label }))
+  const { t } = useLocaleText()
+  const sexualLevels = RATING_KEYS.sexual.map((key, value) => ({ value, label: t(key) }))
+  const violenceLevels = RATING_KEYS.violence.map((key, value) => ({ value, label: t(key) }))
 
   async function upload(files: File | File[] | null) {
     const file = Array.isArray(files) ? files[0] : files

@@ -17,6 +17,7 @@
     { initialFavorited: false, variant: 'icon', pickerTitle: undefined },
   )
 
+  const { t } = useLocaleText()
   const favorited = useState(favoriteStateKey(props.type, props.id), () => props.initialFavorited)
   const overlay = ref<InstanceType<typeof FavoritePickerOverlay> | null>(null)
 </script>
@@ -27,7 +28,7 @@
     v-if="variant === 'icon'"
     v-bind="$attrs"
     :variant="soft ? 'soft' : undefined"
-    :label="favorited ? '已收藏' : '收藏'"
+    :label="favorited ? t('favorite.favorited') : t('common.favorite')"
     side="bottom"
     @click="overlay?.open($event)"
   >
@@ -38,7 +39,7 @@
     login-required
     v-else
     v-bind="$attrs"
-    :label="favorited ? '已收藏' : '收藏'"
+    :label="favorited ? t('favorite.favorited') : t('common.favorite')"
     @click="overlay?.open($event)"
   >
     <FavoriteStarIcon :favorited="favorited" :variant="variant" />

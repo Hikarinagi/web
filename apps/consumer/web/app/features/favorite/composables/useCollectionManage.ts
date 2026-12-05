@@ -53,10 +53,13 @@ export function useCollectionManage(initial: SpaceCollectionCard[]) {
 
   function confirmRemove(collection: SpaceCollectionCard) {
     confirm({
-      title: '删除收藏夹',
-      description: `确认删除「${collection.name}」？夹内 ${collection.item_count} 项收藏将移出本夹，作品本身保留。此操作不可撤销。`,
-      confirmText: '删除',
-      cancelText: '取消',
+      title: translate('favorite.remove.title'),
+      description: translate('favorite.remove.description', {
+        name: collection.name,
+        count: collection.item_count,
+      }),
+      confirmText: translate('common.delete'),
+      cancelText: translate('common.cancel'),
       tone: 'danger',
       onConfirm: () => performRemove(collection),
     })

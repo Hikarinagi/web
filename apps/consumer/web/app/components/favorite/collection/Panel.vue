@@ -6,11 +6,14 @@
 
   defineOptions({ name: 'FavoriteCollectionPanel' })
 
-  const props = withDefaults(
-    defineProps<{ type: FavoriteEntityType; id: number; showDone?: boolean; heading?: string }>(),
-    { heading: '收藏到收藏夹' },
-  )
+  const props = defineProps<{
+    type: FavoriteEntityType
+    id: number
+    showDone?: boolean
+    heading?: string
+  }>()
   const emit = defineEmits<{ done: []; create: [] }>()
+  const { t } = useLocaleText()
 
   const { rows, pending, failed, savingIds, load, toggleIn } = useFavoriteCollections(
     props.type,
@@ -26,7 +29,9 @@
 
 <template>
   <Stack gap="none" class="h-full min-h-0">
-    <Text as="p" weight="semibold" class="px-4 pt-3.5 pb-3 wrap-break-word">{{ heading }}</Text>
+    <Text as="p" weight="semibold" class="px-4 pt-3.5 pb-3 wrap-break-word">
+      {{ heading ?? t('favorite.pickerTitle') }}
+    </Text>
     <Divider />
 
     <ScrollArea v-if="pending" class="min-h-0 flex-1">
@@ -47,8 +52,10 @@
     </ScrollArea>
 
     <Stack v-else-if="failed" gap="sm" align="stretch" class="min-h-0 flex-1 p-4">
-      <Alert tone="danger">收藏夹加载失败</Alert>
-      <Button variant="ghost" tone="neutral" size="sm" @click="load">重试</Button>
+      <Alert tone="danger">{{ t('favorite.loadFailed') }}</Alert>
+      <Button variant="ghost" tone="neutral" size="sm" @click="load">{{
+        t('common.retry')
+      }}</Button>
     </Stack>
 
     <ScrollArea v-else class="min-h-0 flex-1">
@@ -72,13 +79,13 @@
       @click="emit('create')"
     >
       <template #icon><Plus /></template>
-      新建收藏夹
+      {{ t('common.collection.create') }}
     </Button>
 
     <template v-if="showDone">
       <Divider />
       <Stack class="p-3">
-        <Button block @click="emit('done')">完成</Button>
+        <Button block @click="emit('done')">{{ t('common.done') }}</Button>
       </Stack>
     </template>
   </Stack>

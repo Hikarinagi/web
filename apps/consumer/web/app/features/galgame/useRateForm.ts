@@ -37,7 +37,7 @@ export function useRateForm(opts: RateFormOptions) {
     const r = opts.rate()
     return r != null && (r.rate != null || r.status != null)
   })
-  const title = computed(() => `编辑《${opts.workTitle()}》的状态`)
+  const title = computed(() => translate('galgame.rate.dialog.title', { title: opts.workTitle() }))
 
   async function prepare() {
     const r = opts.rate()

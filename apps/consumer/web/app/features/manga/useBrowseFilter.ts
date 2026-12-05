@@ -1,7 +1,8 @@
 import type { InjectionKey } from 'vue'
 import type { BrowseChip, BrowseFilterRecall } from '~/features/browse/filter'
-import { tagConditionLabel, tagConditions, withoutCondition } from '~/features/browse/tag-groups'
-import { rangeText, yearRanges } from '~/features/browse/years'
+import { rangeText, tagConditionLabel } from '~/features/browse/labels'
+import { tagConditions, withoutCondition } from '~/features/browse/tag-groups'
+import { yearRanges } from '~/features/browse/years'
 import { publicationStatusLabel } from '~/features/entry/status'
 import { MANGA_AUDIENCE_OPTIONS, MANGA_REGION_OPTIONS, type MangaBrowseState } from './explore'
 

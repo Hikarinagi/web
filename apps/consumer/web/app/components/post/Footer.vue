@@ -6,8 +6,11 @@
 
   const props = defineProps<{ post: PostPageData['post']; favorited?: boolean }>()
 
-  const pickerTitle = computed(
-    () => `将这篇${props.post.covers.length > 0 ? '图文' : '短文'}添加到收藏夹`,
+  const { t } = useLocaleText()
+  const pickerTitle = computed(() =>
+    t('common.favoritePickerThis', {
+      kind: t(props.post.covers.length > 0 ? 'common.kind.post' : 'common.kind.shortPost'),
+    }),
   )
 </script>
 
@@ -20,14 +23,14 @@
       class="gap-x-3 gap-y-2"
     >
       <Link
-        v-for="t in post.topics"
-        :key="`t${t.topic.id}`"
+        v-for="rel in post.topics"
+        :key="`t${rel.topic.id}`"
         :as="NuxtLink"
-        :to="`/topics/${t.topic.id}`"
+        :to="`/topics/${rel.topic.id}`"
         class="inline-flex items-center gap-0.5 text-sm"
       >
         <Hash class="size-3.5" />
-        {{ t.topic.name }}
+        {{ rel.topic.name }}
       </Link>
       <Tag
         v-for="s in post.sections"

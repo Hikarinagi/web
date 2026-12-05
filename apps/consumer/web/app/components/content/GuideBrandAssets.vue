@@ -3,23 +3,24 @@
 
   defineOptions({ name: 'GuideBrandAssets' })
 
+  const { t } = useLocaleText()
   const ASSETS = [
     {
-      name: '图标',
+      name: t('content.brand.icon.name'),
       file: '/brand/hikarinagi-icon.webp',
-      usage: '适用于方形与窄空间：按钮前缀、列表行、署名角标',
+      usage: t('content.brand.icon.usage'),
       contain: false,
     },
     {
-      name: '字标',
+      name: t('content.brand.wordmark.name'),
       file: '/brand/hikarinagi-wordmark.svg',
-      usage: '适用于横向空间：正文中的指代、数据来源标注',
+      usage: t('content.brand.wordmark.usage'),
       contain: true,
     },
     {
-      name: 'Hikarinagi ID 组合标',
+      name: t('content.brand.lockup.name'),
       file: '/brand/hikarinagi-id-lockup.svg',
-      usage: '仅用于登录与授权入口',
+      usage: t('content.brand.lockup.usage'),
       contain: true,
     },
   ]

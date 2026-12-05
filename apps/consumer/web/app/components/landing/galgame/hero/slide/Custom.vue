@@ -15,6 +15,7 @@
     return width && height ? width / height : undefined
   })
   const logoProcessing = { width: 960, quality: 90, fit: 'scale-down', format: 'auto' } as const
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -76,7 +77,7 @@
       :target="item.open_in_new ? '_blank' : undefined"
       :rel="item.open_in_new ? 'noopener' : undefined"
     >
-      {{ item.action_label || '了解详情' }}
+      {{ item.action_label || t('landing.hero.learnMore') }}
     </Button>
   </Stack>
 </template>

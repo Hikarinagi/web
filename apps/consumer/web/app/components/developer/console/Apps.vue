@@ -11,11 +11,12 @@
   }>()
   const emit = defineEmits<{ changed: [] }>()
 
+  const { t } = useLocaleText()
   const atLimit = computed(() => props.apps.length >= props.limit)
   const limitHint = computed(() => {
     if (!atLimit.value) return undefined
-    if (props.limit === 0) return '当前未开放自助创建应用'
-    return `已达应用数量上限 ${props.limit} 个，删除已有应用后可继续创建`
+    if (props.limit === 0) return t('developer.console.closed')
+    return t('developer.console.atLimit', { limit: props.limit })
   })
 
   const createOpen = ref(false)
@@ -34,15 +35,15 @@
 
 <template>
   <Stack gap="lg">
-    <Panel title="我的应用" :count="props.apps.length" :description="limitHint">
+    <Panel :title="t('developer.console.apps')" :count="props.apps.length" :description="limitHint">
       <template #actions>
         <Button :disabled="atLimit" @click="createOpen = true">
           <template #icon><Plus /></template>
-          创建应用
+          {{ t('developer.console.create') }}
         </Button>
       </template>
 
-      <Empty v-if="!props.apps.length" title="还没有应用">
+      <Empty v-if="!props.apps.length" :title="t('developer.console.empty')">
         <template #icon><Boxes /></template>
       </Empty>
       <Stack v-else gap="none" class="divide-y divide-line">

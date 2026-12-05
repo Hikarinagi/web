@@ -16,16 +16,27 @@ export function mangaSeo(data: MangaPageData, t: typeof translate) {
   const readable = data.chapters.some(chapter => chapter.readable)
 
   const parts = [
-    author ? `${author}创作` : '',
-    magazine ? `于「${magazine}」连载` : publisher ? `${publisher}出版` : '',
+    author ? t('seo.author', { author }) : '',
+    magazine
+      ? t('seo.manga.magazine', { magazine })
+      : publisher
+        ? t('seo.publisher', { publisher })
+        : '',
   ]
     .filter(Boolean)
-    .join('、')
-  const byText = parts ? `是${parts}的漫画` : '是一部漫画'
-  const meta = [volumeCount ? `单行本 ${volumeCount} 卷` : '', status].filter(Boolean).join('，')
-  const metaText = meta ? `，${meta}` : ''
-  const readText = readable ? '在线看全话，' : ''
-  const fallbackDesc = `「${name}」${byText}${metaText}。在 Hikarinagi ${readText}查看章节列表、出场角色与评分`
+    .join(t('common.listSeparator'))
+  const byText = parts ? t('seo.manga.by', { parts }) : t('seo.manga.byPlain')
+  const meta = [volumeCount ? t('seo.manga.volumes', { count: volumeCount }) : '', status]
+    .filter(Boolean)
+    .join(t('common.commaSeparator'))
+  const metaText = meta ? `${t('common.commaSeparator')}${meta}` : ''
+  const readText = readable ? t('seo.manga.readable') : ''
+  const fallbackDesc = t('seo.manga.description', {
+    name,
+    by: byText,
+    meta: metaText,
+    read: readText,
+  })
 
   const comic: Record<string, unknown> = { '@type': 'ComicSeries' }
   comic.name = name
@@ -37,14 +48,18 @@ export function mangaSeo(data: MangaPageData, t: typeof translate) {
   if (rating) comic.aggregateRating = rating
 
   return {
-    title: `「${name}」${author ? `${author} ` : ''}漫画${readable ? '在线看' : ''}`,
+    title: t('seo.manga.title', {
+      name,
+      author: author ? `${author} ` : '',
+      read: readable ? t('seo.manga.titleReadable') : '',
+    }),
     headerTitle: name,
     description: [zhText(manga.summary_cn), zhText(manga.summary), fallbackDesc],
     schema: [
       comic,
       breadcrumbNode([
-        { name: '首页', item: '/' },
-        { name: '漫画', item: '/mangas' },
+        { name: t('seo.home'), item: '/' },
+        { name: t('common.kind.manga'), item: '/mangas' },
         { name, item: `/mangas/${manga.id}` },
       ]),
     ],

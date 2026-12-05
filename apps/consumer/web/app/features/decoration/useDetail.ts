@@ -52,8 +52,11 @@ export function useDecorationDetail() {
     buying.value = false
     visible.value = false
     purchase.open({
-      title: target.type === 'BADGE' ? '兑换徽章' : '兑换头像框',
-      confirmLabel: '兑换',
+      title:
+        target.type === 'BADGE'
+          ? translate('common.decoration.exchangeBadge')
+          : translate('common.decoration.exchangeFrame'),
+      confirmLabel: translate('common.decoration.exchange'),
       name: target.name,
       description: target.description,
       image: target.image,
@@ -65,7 +68,7 @@ export function useDecorationDetail() {
           body: { decoration_id: target.id },
         })
         ownedIds.value = new Set([...ownedIds.value, target.id])
-        toast.success('已收入装扮库')
+        toast.success(translate('common.decoration.collected'))
       },
     })
   }

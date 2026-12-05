@@ -15,7 +15,7 @@
   import { ArrowUpToLine } from '@lucide/vue'
   import { NuxtLink } from '#components'
   import type { CharacterPageData } from '~~/server/api/pages/characters/[id].get'
-  import { KIND_LABELS, yearOf, type Appearance } from '~/features/character/appearances'
+  import { KIND_KEYS, yearOf, type Appearance } from '~/features/character/appearances'
 
   defineOptions({ name: 'CharacterAppearances' })
   const props = defineProps<{
@@ -25,10 +25,11 @@
   }>()
   defineEmits<{ show: [key: string] }>()
 
+  const { t } = useLocaleText()
   const kinds = computed(() => {
     const counts = new Map<Appearance['kind'], number>()
     for (const item of props.appearances) counts.set(item.kind, (counts.get(item.kind) ?? 0) + 1)
-    return [...counts].map(([kind, count]) => ({ kind, count, label: KIND_LABELS[kind] }))
+    return [...counts].map(([kind, count]) => ({ kind, count, label: t(KIND_KEYS[kind]) }))
   })
   const tab = ref('ALL')
   const listed = computed(() =>
@@ -36,7 +37,9 @@
   )
   const plainName = (text: string) => text.replace(/\s/g, '')
   const named = (label: string | null) =>
-    label && plainName(label) !== plainName(props.character.name) ? `本作中为 ${label}` : null
+    label && plainName(label) !== plainName(props.character.name)
+      ? t('character.appearances.named', { label })
+      : null
   const notes = (item: Appearance) =>
     [named(item.label), item.group, item.protagonist ? null : codeText('castRole', item.cast_role)]
       .filter(Boolean)
@@ -45,10 +48,16 @@
 
 <template>
   <Stack gap="md">
-    <EntrySectionHead id="appearances" title="出场作品" :count="appearances.length" />
+    <EntrySectionHead
+      id="appearances"
+      :title="t('common.appearances')"
+      :count="appearances.length"
+    />
     <Tabs v-if="kinds.length > 1" v-model="tab">
-      <TabsList label="按媒介">
-        <TabsTrigger value="ALL">全部 {{ appearances.length }}</TabsTrigger>
+      <TabsList :label="t('character.appearances.byMedium')">
+        <TabsTrigger value="ALL">
+          {{ t('character.appearances.all', { count: appearances.length }) }}
+        </TabsTrigger>
         <TabsTrigger v-for="item in kinds" :key="item.kind" :value="item.kind">
           {{ item.label }} {{ item.count }}
         </TabsTrigger>
@@ -75,7 +84,7 @@
         >
           <Ripple />
           <Text size="sm" tone="muted" class="w-10 shrink-0 tabular-nums">
-            {{ yearOf(item.date) }}
+            {{ yearOf(item.date) ?? t('common.yearUnknown') }}
           </Text>
           <HikariImage
             :src="item.cover"
@@ -88,7 +97,7 @@
           <HikariImage
             v-if="item.image"
             :src="item.image"
-            :alt="`${item.title} 中的${character.name}`"
+            :alt="t('character.appearances.imageAlt', { title: item.title, name: character.name })"
             :ratio="1"
             :processing="{ gravity: 'face' }"
             preset="thumbnail"
@@ -105,10 +114,14 @@
                 tone="muted"
                 class="shrink-0"
               >
-                {{ KIND_LABELS[item.kind] }}
+                {{ t(KIND_KEYS[item.kind]) }}
               </Text>
-              <Tag v-if="item.capturable" tone="accent" size="sm" class="shrink-0">可攻略</Tag>
-              <Tag v-if="item.protagonist" tone="neutral" size="sm" class="shrink-0">主人公</Tag>
+              <Tag v-if="item.capturable" tone="accent" size="sm" class="shrink-0">
+                {{ t('common.capturable') }}
+              </Tag>
+              <Tag v-if="item.protagonist" tone="neutral" size="sm" class="shrink-0">
+                {{ t('common.protagonist') }}
+              </Tag>
             </Inline>
             <Text v-if="notes(item)" size="xs" tone="muted" class="truncate" lang="ja">
               {{ notes(item) }}
@@ -144,7 +157,7 @@
           >
             <Center v-if="item.key !== selected">
               <IconButton
-                label="切换至此作品"
+                :label="t('character.appearances.switch')"
                 variant="ghost"
                 tone="neutral"
                 size="sm"

@@ -17,11 +17,13 @@
     return `${h}:${m}`
   }
 
+  const { t } = useLocaleText()
   const detail = computed(() => {
-    if (props.state === 'saving') return '正在保存'
-    if (props.state === 'error') return '保存失败，将在下次改动时重试'
-    if (props.state === 'saved' && props.savedAt) return `已保存于 ${clock(props.savedAt)}`
-    return '草稿尚未保存'
+    if (props.state === 'saving') return t('article.saveState.saving')
+    if (props.state === 'error') return t('article.saveState.error')
+    if (props.state === 'saved' && props.savedAt)
+      return t('article.saveState.saved', { time: clock(props.savedAt) })
+    return t('article.saveState.unsaved')
   })
 </script>
 

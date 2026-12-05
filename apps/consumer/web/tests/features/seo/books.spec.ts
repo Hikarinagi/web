@@ -2,15 +2,11 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { lightNovelSeo } from '../../../app/features/seo/light-novel'
 import { mangaSeo } from '../../../app/features/seo/manga'
 import { mangaVolumeSeo } from '../../../app/features/seo/manga-volume'
+import { i18n } from '../../stubs/i18n'
 
 describe('book page meta outside a Nuxt instance', () => {
   const stub = (globalThis as { useNuxtApp?: unknown }).useNuxtApp
-  const t = (key: string, params: Record<string, unknown> = {}) =>
-    ({
-      'code.publicationStatus.COMPLETED': '已完结',
-      'code.publicationStatus.HIATUS': '中断',
-      'book.volume.number': `第 ${String(params.number)} 卷`,
-    })[key] ?? key
+  const t = (key: string, params: Record<string, unknown> = {}) => i18n.global.t(key, params)
 
   beforeEach(() => {
     Object.assign(globalThis, {

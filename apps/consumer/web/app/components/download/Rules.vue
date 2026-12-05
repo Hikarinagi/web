@@ -5,24 +5,32 @@
   defineOptions({ name: 'DownloadRules' })
 
   defineProps<{ status: DownloadCards }>()
+
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <Question title="下载卡的计算方式" aria-label="查看下载卡的计算方式" size="md">
+  <Question :title="t('download.rules.title')" :aria-label="t('download.rules.label')" size="md">
     <Stack gap="md">
       <Text size="sm">
-        每月前 {{ status.novel_band_size }} 卷轻小说需要 1 张下载卡，接下来的
-        {{ status.novel_band_size }} 卷需要 2 张，再接下来的 {{ status.novel_band_size }} 卷需要 3
-        张，以此类推。漫画按每 {{ status.manga_band_size }} 话套用同样的规则。
+        {{
+          t('download.rules.bands', {
+            novel: status.novel_band_size,
+            manga: status.manga_band_size,
+          })
+        }}
       </Text>
       <DownloadBandTable
         :novel-band="status.novel_band_size"
         :manga-band="status.manga_band_size"
       />
       <Text size="sm">
-        轻小说与漫画共用相同的档位。例如当月下载轻小说 {{ status.novel_band_size }} 卷和漫画
-        {{ status.manga_band_size }} 话，总共需要 3
-        张下载卡。每月的计数在月初重置。再次下载相同内容不会使用下载卡，除非内容已更新。
+        {{
+          t('download.rules.shared', {
+            novel: status.novel_band_size,
+            manga: status.manga_band_size,
+          })
+        }}
       </Text>
     </Stack>
   </Question>

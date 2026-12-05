@@ -12,12 +12,14 @@
   } from '@hina-ui/vue'
   import { NuxtLink } from '#components'
   import type { DevelopersApiOperationPageData } from '~~/server/api/pages/developers/api/[id].get'
+  import { referenceTagTitle } from '~/features/developer/referenceLabels'
 
   defineOptions({ name: 'DevelopersApiOperationPage' })
   definePageMeta({ layout: 'developers', container: 'full', scrollToTop: true })
 
   const route = useRoute()
   const id = computed(() => String(route.params.id ?? ''))
+  const { t } = useLocaleText()
 
   const { data } = await useHikariApiData<DevelopersApiOperationPageData>(
     () => `/api/pages/developers/api/${id.value}`,
@@ -28,19 +30,23 @@
     if (!data.value) return []
     const operation = data.value.operation
     return [
-      { id: 'playground', label: '调试' },
+      { id: 'playground', label: t('developer.api.playground') },
       ...(operation.params.some(param => param.in === 'query')
-        ? [{ id: 'params', label: '查询参数' }]
+        ? [{ id: 'params', label: t('developer.api.params') }]
         : []),
-      ...(operation.request?.length ? [{ id: 'request', label: '请求体' }] : []),
-      ...(operation.response?.length ? [{ id: 'response', label: '响应字段' }] : []),
-      { id: 'example', label: '示例' },
-      ...(operation.statuses.length ? [{ id: 'statuses', label: '响应状态' }] : []),
+      ...(operation.request?.length ? [{ id: 'request', label: t('developer.api.request') }] : []),
+      ...(operation.response?.length
+        ? [{ id: 'response', label: t('developer.api.response') }]
+        : []),
+      { id: 'example', label: t('developer.api.example') },
+      ...(operation.statuses.length
+        ? [{ id: 'statuses', label: t('developer.api.statuses') }]
+        : []),
     ]
   })
 
   useHikariSeoMeta({
-    title: () => data.value?.operation.summary ?? '端点参考',
+    title: () => data.value?.operation.summary ?? t('developer.docs.reference'),
     description: () =>
       data.value
         ? `${data.value.operation.method} ${data.value.operation.path} —— ${data.value.operation.summary ?? ''}`
@@ -52,12 +58,16 @@
   <Page v-if="data" size="lg">
     <Stack gap="sm">
       <Breadcrumb>
-        <BreadcrumbItem :as="NuxtLink" to="/developers">开发者平台</BreadcrumbItem>
+        <BreadcrumbItem :as="NuxtLink" to="/developers">
+          {{ t('common.section.developers') }}
+        </BreadcrumbItem>
         <BreadcrumbSeparator />
-        <BreadcrumbItem :as="NuxtLink" to="/developers/api">端点参考</BreadcrumbItem>
+        <BreadcrumbItem :as="NuxtLink" to="/developers/api">
+          {{ t('developer.docs.reference') }}
+        </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem :as="NuxtLink" :to="`/developers/api#${data.group.tag}`">
-          {{ data.group.title }}
+          {{ referenceTagTitle(data.group.tag) }}
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem current>{{ data.operation.summary }}</BreadcrumbItem>
@@ -74,7 +84,10 @@
     </PageBody>
 
     <template #aside>
-      <PageAside label="本页目录" class="[&>div]:top-[calc(var(--app-header-height)+2rem)]">
+      <PageAside
+        :label="t('developers.toc')"
+        class="[&>div]:top-[calc(var(--app-header-height)+2rem)]"
+      >
         <Anchor :items="toc" />
       </PageAside>
     </template>

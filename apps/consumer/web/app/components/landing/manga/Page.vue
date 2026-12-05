@@ -6,26 +6,29 @@
 
   defineOptions({ name: 'LandingMangaPage' })
   const props = defineProps<{ data: MangasPageData }>()
+  const { t } = useLocaleText()
 
   const since = (at: string) => {
     const days = daysBetween(at.slice(0, 10), props.data.today)
-    return days <= 0 ? '今天' : `${days} 天前`
+    return days <= 0 ? t('common.today') : t('landing.manga.daysAgo', { days })
   }
   const lead = computed(() =>
     [
       {
-        title: '已读作品更新',
+        title: t('landing.manga.updated'),
         items: props.data.updated.map(item => ({
           work: mangaWork(item),
           to: item.chapter ? `/mangas/${item.id}/read/${item.chapter.id}` : `/mangas/${item.id}`,
           chapter: chapterLabel(item.chapter),
           note: item.chapter
-            ? `${relativeDay(item.chapter.at.slice(0, 10), props.data.today)}更新`
+            ? t('landing.manga.updatedOn', {
+                day: relativeDay(item.chapter.at.slice(0, 10), props.data.today),
+              })
             : '',
         })),
       },
       {
-        title: '继续阅读',
+        title: t('landing.continueReading'),
         items: props.data.reading.map(item => ({
           work: {
             id: item.manga_id,
@@ -42,7 +45,7 @@
             volume_number: item.current_volume_number,
             volume_set: item.current_volume_set,
           }),
-          note: `上次阅读：${since(item.last_read)}`,
+          note: t('landing.manga.lastRead', { since: since(item.last_read) }),
           progress: item.total_chapters
             ? Math.min(1, item.current_chapter_index / item.total_chapters)
             : undefined,
@@ -53,19 +56,21 @@
   const charts = computed(() =>
     [
       {
-        title: '新连载',
+        title: t('landing.manga.newSerials'),
         rows: props.data.serials.map(item => ({
           work: mangaWork(item),
           note: item.publication_date
-            ? `${dayLabel(item.publication_date.slice(0, 10))}开始连载`
+            ? t('landing.manga.serialStart', {
+                date: dayLabel(item.publication_date.slice(0, 10)),
+              })
             : '',
         })),
       },
       {
-        title: '热门完结作品',
+        title: t('landing.acclaimed.manga'),
         rows: props.data.finished.map(item => ({
           work: mangaWork(item),
-          note: item.chapters ? `共 ${item.chapters} 话` : '',
+          note: item.chapters ? t('landing.manga.chapterCount', { count: item.chapters }) : '',
         })),
       },
     ].filter(chart => chart.rows.length),
@@ -74,7 +79,7 @@
 
 <template>
   <Stack gap="none" class="-mt-(--app-header-height) pb-16">
-    <VisuallyHidden as="h1">漫画</VisuallyHidden>
+    <VisuallyHidden as="h1">{{ t('common.kind.manga') }}</VisuallyHidden>
     <LandingUpdateStage :days="data.days" :today="data.today" :selected="data.selected_day" />
     <Stack gap="none" class="mx-auto w-full max-w-(--entry-container) gap-12 px-4 lg:px-6">
       <LandingLead v-if="lead.length" :rows="lead" ratio="2/3" />
@@ -84,7 +89,7 @@
       <LandingSection
         v-for="row in data.similar"
         :key="row.ref.id"
-        :title="`与《${row.ref.title}》相似`"
+        :title="t('landing.similar', { title: row.ref.title })"
       >
         <LandingSimilar :works="row.items.map(mangaWork)" ratio="2/3" />
       </LandingSection>
@@ -97,7 +102,7 @@
           <LandingChart :rows="chart.rows" ratio="2/3" :columns="charts.length === 1 ? 4 : 2" />
         </LandingSection>
       </Grid>
-      <LandingSection title="为你推荐">
+      <LandingSection :title="t('landing.forYou')">
         <LandingFeed
           :key="data.feed.cursor ?? 'end'"
           path="/api/v3/landing/mangas/feed"

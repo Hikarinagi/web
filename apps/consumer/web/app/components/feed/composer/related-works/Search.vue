@@ -14,6 +14,7 @@
   const emit = defineEmits<{ add: [work: ComposerWork] }>()
 
   const SKELETON_WIDTHS = ['w-2/3', 'w-5/6', 'w-1/2', 'w-3/4']
+  const { t } = useLocaleText()
 
   const query = ref('')
   const found = shallowRef<PickedEntity[]>([])
@@ -65,7 +66,7 @@
       autofocus
       clearable
       :size="fill ? 'md' : 'sm'"
-      placeholder="搜索 Galgame / 轻小说 / 漫画…"
+      :placeholder="t('feed.composer.searchWorks')"
       :loading="loading"
       class="shrink-0"
     />
@@ -75,7 +76,7 @@
     </Stack>
     <Empty
       v-else-if="searched && !options.length"
-      title="没有匹配的作品"
+      :title="t('feed.composer.noMatch')"
       :class="fill ? 'grow' : undefined"
     />
     <ScrollArea v-else-if="options.length" :class="fill ? 'min-h-0 grow' : 'max-h-72'">
@@ -84,7 +85,7 @@
         variant="bare"
         :padded="false"
         max-height="none"
-        aria-label="关联作品"
+        :aria-label="t('feed.composer.works')"
         @update:model-value="onSelect"
       >
         <template #option="{ option }">

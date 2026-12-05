@@ -15,7 +15,8 @@
   import { NuxtLink } from '#components'
   import type { ProducerPageData } from '~~/server/api/pages/producers/[id].get'
   import { LOGO_PROCESSING, logoRatio } from '~/features/org/logo'
-  import { KIND_PATHS, workMonth, type OrgWork } from '~/features/org/works'
+  import { workMonth } from '~/features/org/display'
+  import { KIND_PATHS, type OrgWork } from '~/features/org/works'
   import type { HikariImageSize } from '~/utils/media/image'
 
   defineOptions({ name: 'OrgHeader' })

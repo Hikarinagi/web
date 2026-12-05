@@ -30,17 +30,21 @@
     total: number
     to: string
   }>()
+
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <Card :padded="false" class="flex min-w-0 flex-1 flex-col rounded-xl">
-    <Empty v-if="!reviews.length" size="sm" title="还没有人写短评" class="my-auto">
+    <Empty v-if="!reviews.length" size="sm" :title="t('common.noShortReviews')" class="my-auto">
       <template #icon><MessageSquareQuote /></template>
       <template v-if="$slots.action" #actions><slot name="action" /></template>
     </Empty>
 
     <template v-else>
-      <Heading :level="3" size="sm" class="px-5 pt-4 pb-3 font-bold">热门短评</Heading>
+      <Heading :level="3" size="sm" class="px-5 pt-4 pb-3 font-bold">
+        {{ t('rate.top.title') }}
+      </Heading>
 
       <Grid :cols="1" gap="none" class="gap-x-6 gap-y-4 px-5 pb-1 sm:grid-cols-2">
         <Inline
@@ -88,7 +92,7 @@
       </Grid>
 
       <ViewAllLink v-if="total > 0" :to="to" class="px-5 pt-3 pb-4">
-        查看全部 {{ total }} 条短评
+        {{ t('rate.top.viewAll', { total }) }}
       </ViewAllLink>
     </template>
   </Card>

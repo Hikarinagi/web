@@ -16,6 +16,7 @@
     bookshelf: { list: SpaceMangaShelfPage; stats: SpaceMangaReadingStats }
   }>()
 
+  const { t } = useLocaleText()
   const filter = ref<BookshelfStatusFilterKey>('all')
   const search = ref('')
 
@@ -32,9 +33,21 @@
 
   const stats = ref(props.bookshelf.stats)
   const statCells = computed(() => [
-    { value: String(stats.value.reading_count), unit: '部', label: '在读' },
-    { value: String(stats.value.chapters_read), unit: '话', label: '读过' },
-    { value: String(stats.value.finished_count), unit: '部', label: '读完' },
+    {
+      value: String(stats.value.reading_count),
+      unit: t('space.bookshelf.stats.works'),
+      label: t('space.bookshelf.stats.reading'),
+    },
+    {
+      value: String(stats.value.chapters_read),
+      unit: t('space.bookshelf.stats.chapters'),
+      label: t('space.bookshelf.stats.read'),
+    },
+    {
+      value: String(stats.value.finished_count),
+      unit: t('space.bookshelf.stats.works'),
+      label: t('space.bookshelf.stats.finished'),
+    },
   ])
 
   async function onRemoved() {
@@ -45,7 +58,7 @@
 
   const hasQuery = computed(() => filter.value !== 'all' || search.value.trim().length > 0)
 
-  const FILTER_OPTIONS = BOOKSHELF_STATUS_FILTERS.map(f => ({ value: f.key, label: f.label }))
+  const FILTER_OPTIONS = BOOKSHELF_STATUS_FILTERS.map(f => ({ value: f.key, label: t(f.label) }))
 
   function selectFilter(value: string | number | undefined) {
     const next = BOOKSHELF_STATUS_FILTERS.find(f => f.key === value)?.key
@@ -66,15 +79,15 @@
         :model-value="filter"
         :options="FILTER_OPTIONS"
         size="sm"
-        aria-label="阅读状态"
+        :aria-label="t('space.bookshelf.status.label')"
         @update:model-value="selectFilter"
       />
       <SearchInput
         v-model="search"
-        placeholder="搜索标题"
+        :placeholder="t('space.bookshelf.searchTitle')"
         size="sm"
         class="w-full sm:w-56"
-        aria-label="搜索标题"
+        :aria-label="t('space.bookshelf.searchTitle')"
       />
     </Inline>
 
@@ -90,8 +103,8 @@
     <SpaceEmptyState
       v-else
       :icon="Library"
-      :text="hasQuery ? '没有匹配的漫画' : '书架空空如也'"
-      :description="hasQuery ? undefined : '在站内读过的漫画会自动在此记录'"
+      :text="hasQuery ? t('space.bookshelf.empty.noManga') : t('space.bookshelf.empty.title')"
+      :description="hasQuery ? undefined : t('space.bookshelf.empty.manga')"
     />
 
     <Paginator

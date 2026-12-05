@@ -17,6 +17,7 @@
     props.item.work ? galgameWork(props.item.work).to : (props.item.link ?? undefined),
   )
   const bannerProcessing = { width: 1600, quality: 86, fit: 'scale-down' } as const
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -56,7 +57,7 @@
       />
     </component>
     <Tag v-if="item.is_ad" variant="solid" class="pointer-events-none absolute top-4 right-4">
-      广告
+      {{ t('common.ad') }}
     </Tag>
     <Stack gap="lg" class="pointer-events-none relative mt-auto max-w-2xl p-5 sm:p-8 lg:p-12">
       <LandingGalgameHeroSlideWork

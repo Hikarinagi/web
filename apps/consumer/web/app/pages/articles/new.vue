@@ -23,7 +23,11 @@
   }
   const isReview = reviewContext.galgameRateId != null || reviewContext.lightNovelRateId != null
 
-  useHikariSeoMeta({ title: isReview ? '写长评' : '写文章', appendSiteName: true })
+  const { t } = useLocaleText()
+  useHikariSeoMeta({
+    title: t(isReview ? 'common.writeReview' : 'common.writeArticle'),
+    appendSiteName: true,
+  })
 </script>
 
 <template>

@@ -5,6 +5,7 @@
 
   defineOptions({ name: 'DeveloperApiGroupList' })
   defineProps<{ group: { tag: string; title: string; entries: ReferenceEntry[] } }>()
+  const { t } = useLocaleText()
 
   function methodClass(method: string) {
     if (method === 'GET') return 'text-accent-text'
@@ -18,7 +19,9 @@
     <Inline gap="sm" align="center">
       <Heading :level="2" size="lg">{{ group.title }}</Heading>
       <Text as="span" size="sm" tone="muted" class="tabular-nums">{{ group.entries.length }}</Text>
-      <Tag v-if="group.entries[0]?.auth === 'user'" tone="neutral" size="sm">需用户授权</Tag>
+      <Tag v-if="group.entries[0]?.auth === 'user'" tone="neutral" size="sm">
+        {{ t('common.requiresUserAuth') }}
+      </Tag>
     </Inline>
 
     <Stack gap="none" class="divide-y divide-line">

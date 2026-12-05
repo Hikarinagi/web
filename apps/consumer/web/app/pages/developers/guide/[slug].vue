@@ -24,8 +24,11 @@
   })
 
   const route = useRoute()
+  const { t } = useLocaleText()
   const { data: doc } = await useGuideDoc(route.path)
-  if (!doc.value) throw createError({ statusCode: 404, message: '文档不存在', fatal: true })
+  if (!doc.value) {
+    throw createError({ statusCode: 404, message: t('developers.guide.notFound'), fatal: true })
+  }
 
   const { data: sections } = await useGuideNav()
 
@@ -40,7 +43,7 @@
   )
 
   useHikariSeoMeta({
-    title: () => doc.value?.title ?? '接入指南',
+    title: () => doc.value?.title ?? t('developer.docs.guide'),
     description: () => doc.value?.description ?? '',
   })
 </script>
@@ -49,9 +52,13 @@
   <Page v-if="doc" size="lg">
     <Stack gap="sm">
       <Breadcrumb>
-        <BreadcrumbItem :as="NuxtLink" to="/developers">开发者平台</BreadcrumbItem>
+        <BreadcrumbItem :as="NuxtLink" to="/developers">
+          {{ t('common.section.developers') }}
+        </BreadcrumbItem>
         <BreadcrumbSeparator />
-        <BreadcrumbItem :as="NuxtLink" to="/developers/guide">接入指南</BreadcrumbItem>
+        <BreadcrumbItem :as="NuxtLink" to="/developers/guide">
+          {{ t('developer.docs.guide') }}
+        </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem current>{{ doc.title }}</BreadcrumbItem>
       </Breadcrumb>
@@ -65,7 +72,10 @@
     </PageBody>
 
     <template v-if="toc.length" #aside>
-      <PageAside label="本页目录" class="[&>div]:top-[calc(var(--app-header-height)+2rem)]">
+      <PageAside
+        :label="t('developers.toc')"
+        class="[&>div]:top-[calc(var(--app-header-height)+2rem)]"
+      >
         <Anchor :items="toc" />
       </PageAside>
     </template>

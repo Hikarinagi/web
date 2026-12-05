@@ -20,16 +20,27 @@
     purchase: [string]
   }>()
 
+  const { t } = useLocaleText()
   const now = new Date()
   const currentMonth = monthOf(now)
 
-  const WEEKDAYS = ['一', '二', '三', '四', '五', '六', '日']
+  const WEEKDAYS = [
+    t('common.weekdayShort.mon'),
+    t('common.weekdayShort.tue'),
+    t('common.weekdayShort.wed'),
+    t('common.weekdayShort.thu'),
+    t('common.weekdayShort.fri'),
+    t('common.weekdayShort.sat'),
+    t('common.weekdayShort.sun'),
+  ]
 
   const view = computed(() => {
     const [year, month] = props.month.split('-')
     return { year: Number(year), month0: Number(month) - 1 }
   })
-  const monthLabel = computed(() => `${view.value.year} 年 ${view.value.month0 + 1} 月`)
+  const monthLabel = computed(() =>
+    t('checkin.calendar.month', { year: view.value.year, month: view.value.month0 + 1 }),
+  )
   const inCurrentMonth = computed(() => props.month === currentMonth)
   const atCurrentMonth = computed(() => props.month >= currentMonth)
 
@@ -62,14 +73,14 @@
         <Text as="span" size="sm" weight="semibold">{{ monthLabel }}</Text>
         <Button
           v-if="!inCurrentMonth"
-          v-tooltip="'回到本月'"
+          v-tooltip="t('checkin.calendar.current')"
           variant="ghost"
           tone="neutral"
           size="sm"
           icon-only
           class="size-6"
           :disabled="loading"
-          aria-label="回到本月"
+          :aria-label="t('checkin.calendar.current')"
           @click="backToCurrentMonth"
         >
           <CalendarDays />
@@ -82,7 +93,7 @@
           size="sm"
           icon-only
           :disabled="loading"
-          aria-label="上个月"
+          :aria-label="t('checkin.calendar.prev')"
           @click="shift(-1)"
         >
           <ChevronLeft />
@@ -93,7 +104,7 @@
           size="sm"
           icon-only
           :disabled="loading || atCurrentMonth"
-          aria-label="下个月"
+          :aria-label="t('checkin.calendar.next')"
           @click="shift(1)"
         >
           <ChevronRight />

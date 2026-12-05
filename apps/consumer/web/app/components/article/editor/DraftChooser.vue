@@ -10,6 +10,7 @@
   const panelProps = computed(() => (asSheet.value ? { class: 'h-[60dvh]' } : { size: 'lg' }))
 
   const emit = defineEmits<{ restore: [id: number] }>()
+  const { t } = useLocaleText()
 
   const { data, pending } = useHikariApiData('/api/v3/user/me/drafts', {
     query: { type: 'article', page: 1, page_size: 20 },
@@ -39,7 +40,12 @@
 </script>
 
 <template>
-  <component :is="panel" v-model:open="visible" title="从上次中断的地方继续" v-bind="panelProps">
+  <component
+    :is="panel"
+    v-model:open="visible"
+    :title="t('article.draft.resume')"
+    v-bind="panelProps"
+  >
     <template #content>
       <Stack gap="xs">
         <ArticleEditorDraftChooserItem
@@ -53,8 +59,10 @@
     </template>
 
     <template #footer>
-      <Button variant="ghost" tone="neutral" @click="visible = false">取消</Button>
-      <Button :disabled="selectedId === null" @click="confirm">确定</Button>
+      <Button variant="ghost" tone="neutral" @click="visible = false">{{
+        t('common.cancel')
+      }}</Button>
+      <Button :disabled="selectedId === null" @click="confirm">{{ t('common.confirm') }}</Button>
     </template>
   </component>
 </template>

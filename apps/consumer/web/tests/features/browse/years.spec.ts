@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { rangeText, readYears, writeYears, yearRanges } from '../../../app/features/browse/years'
+import { rangeText } from '../../../app/features/browse/labels'
+import { readYears, writeYears, yearRanges } from '../../../app/features/browse/years'
 
 describe('browse years', () => {
   it('reads ranges and single years from the address, ignoring junk and out-of-range years', () => {

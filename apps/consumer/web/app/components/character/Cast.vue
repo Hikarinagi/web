@@ -11,12 +11,13 @@
   const at = computed(() => props.cast.findIndex(member => member.id === props.characterId))
   const prev = computed(() => (at.value > 0 ? props.cast[at.value - 1] : undefined))
   const next = computed(() => (at.value >= 0 ? props.cast[at.value + 1] : undefined))
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <Inline v-if="cast.length" gap="md" align="center" :wrap="false">
     <Text size="sm" tone="muted" class="hidden shrink-0 tabular-nums lg:block">
-      同作角色 {{ cast.length }}
+      {{ t('character.cast.title', { count: cast.length }) }}
     </Text>
     <ScrollArea direction="horizontal" :wheel-redirect="false" class="min-w-0 flex-1">
       <Inline gap="xs" align="center" :wrap="false" class="w-max py-1 pr-1 pl-0.5">
@@ -52,7 +53,7 @@
         :as="prev ? NuxtLink : undefined"
         :to="prev ? characterPath(prev.id, work) : undefined"
         :disabled="!prev"
-        :label="prev ? `上一位：${prev.name}` : '没有上一位'"
+        :label="prev ? t('character.cast.prev', { name: prev.name }) : t('character.cast.noPrev')"
         variant="ghost"
         tone="neutral"
         size="sm"
@@ -63,7 +64,7 @@
         :as="next ? NuxtLink : undefined"
         :to="next ? characterPath(next.id, work) : undefined"
         :disabled="!next"
-        :label="next ? `下一位：${next.name}` : '没有下一位'"
+        :label="next ? t('character.cast.next', { name: next.name }) : t('character.cast.noNext')"
         variant="ghost"
         tone="neutral"
         size="sm"

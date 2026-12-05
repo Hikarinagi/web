@@ -30,6 +30,7 @@
   defineOptions({ name: 'GalgameDownloadsPatchList' })
   const props = defineProps<{ patches: GalgameDownloadsPageData['patches'] }>()
 
+  const { t } = useLocaleText()
   const rows = computed(() =>
     props.patches ? [...props.patches.translation, ...props.patches.other] : [],
   )
@@ -38,23 +39,28 @@
   )
   const search = ref('')
   const selects = computed(() => [
-    { key: 'type', label: '类型', options: patchTypeOptions(rows.value.flatMap(row => row.type)) },
+    {
+      key: 'type',
+      label: t('galgame.downloads.patch.type'),
+      options: patchTypeOptions(rows.value.flatMap(row => row.type)),
+    },
     {
       key: 'language',
-      label: '语言',
+      label: t('galgame.facts.language'),
       options: patchLanguageOptions(rows.value.flatMap(row => row.language)),
     },
     {
       key: 'platform',
-      label: '平台',
+      label: t('galgame.facts.platform'),
       options: patchPlatformOptions(rows.value.flatMap(row => row.platform)),
     },
   ])
+  const typeText = (codes: string[]) => codes.map(patchTypeLabel).join(t('common.listSeparator'))
 
   const columns: DataTableColumn<Patch>[] = [
     {
       key: 'name',
-      label: '补丁',
+      label: t('galgame.downloads.tabs.patch'),
       filter: (row, query) =>
         [row.name, row.publisher?.name ?? '', row.model_name, row.note].some(text =>
           text.toLowerCase().includes(query.toLowerCase()),
@@ -62,15 +68,15 @@
     },
     {
       key: 'type',
-      label: '类型',
-      accessor: row => row.type.map(patchTypeLabel).join('、'),
+      label: t('galgame.downloads.patch.type'),
+      accessor: row => typeText(row.type),
       filterValue: (row, value) => row.type.includes(String(value)),
       headerClass: 'max-md:hidden',
       cellClass: 'max-md:hidden whitespace-nowrap',
     },
     {
       key: 'language',
-      label: '语言',
+      label: t('galgame.facts.language'),
       accessor: row => patchLanguages(row.language),
       filterValue: (row, value) => row.language.includes(String(value)),
       headerClass: 'max-md:hidden',
@@ -78,7 +84,7 @@
     },
     {
       key: 'platform',
-      label: '平台',
+      label: t('galgame.facts.platform'),
       accessor: row => patchPlatforms(row.platform),
       filterValue: (row, value) => row.platform.includes(String(value)),
       headerClass: 'max-md:hidden',
@@ -86,7 +92,7 @@
     },
     {
       key: 'size',
-      label: '大小',
+      label: t('galgame.downloads.table.size'),
       align: 'end',
       sortable: true,
       accessor: row => patchSizeBytes(row.size),
@@ -95,7 +101,7 @@
     },
     {
       key: 'download_count',
-      label: '下载量',
+      label: t('galgame.downloads.table.downloads'),
       align: 'end',
       sortable: true,
       headerClass: 'max-md:hidden whitespace-nowrap',
@@ -103,7 +109,7 @@
     },
     {
       key: 'updated_at',
-      label: '更新时间',
+      label: t('galgame.downloads.table.updated'),
       sortable: true,
       accessor: row => new Date(row.updated_at),
       headerClass: 'max-md:hidden whitespace-nowrap',
@@ -111,7 +117,7 @@
     },
     {
       key: 'actions',
-      label: '操作',
+      label: t('galgame.downloads.table.actions'),
       align: 'end',
       pin: 'end',
       filterable: false,
@@ -122,12 +128,16 @@
 </script>
 
 <template>
-  <Empty v-if="!patches" title="无法加载补丁列表" description="请刷新页面，稍后再试" />
+  <Empty
+    v-if="!patches"
+    :title="t('galgame.downloads.patch.loadFailed')"
+    :description="t('galgame.downloads.retryLater')"
+  />
 
   <Empty
     v-else-if="!rows.length"
-    title="还没有补丁"
-    description="moyu.moe 上没有列出此游戏的补丁"
+    :title="t('galgame.downloads.patch.empty')"
+    :description="t('galgame.downloads.patch.emptyDescription')"
   />
 
   <Stack v-else>
@@ -136,13 +146,13 @@
       :rows="rows"
       :columns="columns"
       row-key="id"
-      label="补丁"
-      empty-text="没有匹配的补丁"
+      :label="t('galgame.downloads.tabs.patch')"
+      :empty-text="t('galgame.downloads.patch.noMatch')"
     >
       <template #toolbar="{ columnFilters, api }">
         <GalgameDownloadsFilters
           v-model:search="search"
-          placeholder="搜索补丁名称、发布者和备注"
+          :placeholder="t('galgame.downloads.patch.search')"
           :selects="selects"
           :column-filters="columnFilters"
           @filter="api.setFilter"
@@ -166,7 +176,7 @@
             </Text>
           </Inline>
           <Inline gap="sm" class="md:hidden">
-            <Text size="sm" tone="muted">{{ row.type.map(patchTypeLabel).join('、') }}</Text>
+            <Text size="sm" tone="muted">{{ typeText(row.type) }}</Text>
             <Text size="sm" tone="muted">{{ patchLanguages(row.language) }}</Text>
             <Text size="sm" tone="muted">{{ patchPlatforms(row.platform) }}</Text>
             <Text size="sm" tone="muted">{{ patchSizeLabel(row.size) }}</Text>
@@ -180,7 +190,7 @@
             variant="soft"
             class="w-fit md:hidden"
           >
-            前往下载
+            {{ t('galgame.downloads.table.go') }}
             <template #trailing><ExternalLink /></template>
           </Button>
         </Stack>
@@ -219,14 +229,14 @@
           size="sm"
           variant="soft"
         >
-          前往下载
+          {{ t('galgame.downloads.table.go') }}
           <template #trailing><ExternalLink /></template>
         </Button>
       </template>
     </DataTable>
 
     <Inline gap="sm">
-      <Text as="span" size="sm" tone="muted">来自</Text>
+      <Text as="span" size="sm" tone="muted">{{ t('galgame.downloads.source') }}</Text>
       <Inline
         :as="Link"
         :href="patches.web_url ?? undefined"
@@ -235,9 +245,11 @@
         tone="neutral"
         gap="sm"
       >
-        <Avatar src="/brand/kungal.webp" name="鲲 Galgame" size="sm" />
-        <Text as="span" size="sm" weight="semibold">鲲 Galgame</Text>
-        <Tag pill class="bg-kungal/20 text-kungal-text">补丁</Tag>
+        <Avatar src="/brand/kungal.webp" :name="t('galgame.downloads.patch.kungal')" size="sm" />
+        <Text as="span" size="sm" weight="semibold">{{ t('galgame.downloads.patch.kungal') }}</Text>
+        <Tag pill class="bg-kungal/20 text-kungal-text">{{
+          t('galgame.downloads.tabs.patch')
+        }}</Tag>
       </Inline>
     </Inline>
   </Stack>

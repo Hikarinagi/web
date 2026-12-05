@@ -86,10 +86,12 @@ export function useManagedContent(initial: ManagedContentPage, type: ManagedType
 
   function remove(item: ManagedContentItem) {
     confirm({
-      title: '删除',
-      description: `确定删除《${item.title || '未命名'}》吗？删除后无法恢复。`,
-      confirmText: '删除',
-      cancelText: '取消',
+      title: translate('common.delete'),
+      description: translate('space.manage.deleteDescription', {
+        title: item.title || translate('common.untitled'),
+      }),
+      confirmText: translate('common.delete'),
+      cancelText: translate('common.cancel'),
       tone: 'danger',
       onConfirm: async () => {
         try {
@@ -104,7 +106,7 @@ export function useManagedContent(initial: ManagedContentPage, type: ManagedType
           if (list.value.items.length === 1 && page.value > 1) page.value -= 1
           await load()
         } catch {
-          /* 全局错误提示已处理 */
+          return
         }
       },
     })

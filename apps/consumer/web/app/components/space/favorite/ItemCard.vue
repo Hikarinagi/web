@@ -17,12 +17,14 @@
   const props = defineProps<{ item: SpaceCollectionItem; isSelf: boolean }>()
   const emit = defineEmits<{ remove: [] }>()
 
+  const { t } = useLocaleText()
+
   const TYPE_META: Record<string, { label: string; icon: Component }> = {
-    galgame: { label: 'Galgame', icon: GamepadDirectional },
-    light_novel: { label: '轻小说', icon: BookOpen },
-    manga: { label: '漫画', icon: BookImage },
-    article: { label: '文章', icon: FileText },
-    post: { label: '图文', icon: MessageSquare },
+    galgame: { label: t('code.contentType.galgame'), icon: GamepadDirectional },
+    light_novel: { label: t('code.contentType.light_novel'), icon: BookOpen },
+    manga: { label: t('code.contentType.manga'), icon: BookImage },
+    article: { label: t('code.contentType.article'), icon: FileText },
+    post: { label: t('code.contentType.post'), icon: MessageSquare },
   }
 
   const meta = computed(() => {
@@ -56,7 +58,7 @@
       }
     if (it.type === 'post' && it.post)
       return {
-        title: it.post.title || '无标题图文',
+        title: it.post.title || t('space.favorite.untitledPost'),
         href: `/posts/${it.post.id}`,
         cover: it.post.covers?.[0]?.media?.src ?? null,
       }
@@ -92,7 +94,7 @@
 
     <IconButton
       v-if="isSelf"
-      label="移除收藏"
+      :label="t('common.removeFavorite')"
       variant="soft"
       tone="neutral"
       size="sm"

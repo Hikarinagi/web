@@ -1,5 +1,6 @@
 import type { BackendFeedItem, FeedCluster, FeedRow, FeedWorkRef } from './feed'
-import { finishHours, splitWorkChips, statusVerb } from './feed'
+import { splitWorkChips } from './feed'
+import { finishHours, statusVerb } from './labels'
 
 interface HeightContext {
   rowWidth: number
@@ -163,10 +164,12 @@ function statusHeight(
 ) {
   const iconWidth = 16 + 1.5 * SPACING
   const hours = 'time_to_finish_minutes' in item ? finishHours(item.time_to_finish_minutes) : null
-  const timeLabel = item.type === 'galgame_status' ? '总游玩' : '总阅读'
-  const text = `${statusVerb(item.type, item.status)} 《${item.work_ref.title}》${
-    hours ? `，${timeLabel} ${hours}` : ''
-  }`
+  const timeLabel = translate(
+    item.type === 'galgame_status' ? 'feed.status.totalPlay' : 'feed.status.totalRead',
+  )
+  const text = `${statusVerb(item.type, item.status)} ${translate('feed.status.workTitle', {
+    title: item.work_ref.title,
+  })}${hours ? translate('feed.status.time', { label: timeLabel, hours }) : ''}`
 
   return textHeight(text, Math.max(1, width - iconWidth), BODY_TEXT_NORMAL, false, browserMeasure)
 }
@@ -175,9 +178,9 @@ function volumeRateText(item: Extract<BackendFeedItem, { type: 'light_novel_volu
   const name =
     item.volume_ref.name_cn ||
     item.volume_ref.name ||
-    `第 ${item.volume_ref.volume_number ?? '?'} 卷`
+    translate('feed.volumeRate.number', { number: item.volume_ref.volume_number ?? '?' })
 
-  return `读完《${name}》`
+  return translate('feed.volumeRate.finished', { name })
 }
 
 function coversHeight(

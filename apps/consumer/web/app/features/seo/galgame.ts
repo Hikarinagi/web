@@ -1,6 +1,7 @@
 import type { GalgamePageData } from '~~/server/api/pages/galgames/[id].get'
 import { breadcrumbNode, ratingNode } from './shared'
 import { zhText } from '~/utils/seo'
+import { translate } from '~/utils/i18n'
 
 function creditName(data: GalgamePageData, roles: string[]) {
   for (const role of roles) {
@@ -18,13 +19,19 @@ export function galgameSeo(data: GalgamePageData) {
   const year = g.release_date ? new Date(g.release_date).getFullYear() : undefined
 
   const hasDownload = g.download_resource_count > 0
-  const maker = developer ? `${developer}制作的` : ''
-  const plat = platform ? `${platform}平台` : ''
+  const maker = developer ? translate('seo.galgame.maker', { developer }) : ''
+  const plat = platform ? translate('seo.galgame.platform', { platform }) : ''
   const prefix = `${maker}${plat}`
-  const head = prefix ? `「${name}」是${prefix}Galgame` : `「${name}」是一款 Galgame`
-  const releaseText = year ? `，${year} 年发售` : ''
-  const downloadText = hasDownload ? '，提供资源下载' : ''
-  const fallbackDesc = `${head}${releaseText}。在 Hikarinagi 查看游戏介绍、角色CV、Staff 和玩家评分${downloadText}`
+  const head = prefix
+    ? translate('seo.galgame.head', { name, prefix })
+    : translate('seo.galgame.headPlain', { name })
+  const releaseText = year ? translate('seo.galgame.released', { year }) : ''
+  const downloadText = hasDownload ? translate('seo.galgame.download') : ''
+  const fallbackDesc = translate('seo.galgame.description', {
+    head,
+    released: releaseText,
+    download: downloadText,
+  })
 
   const videoGame: Record<string, unknown> = { '@type': 'VideoGame', name }
   if (g.trans_title && g.trans_title !== g.origin_title) videoGame.alternateName = g.origin_title
@@ -37,13 +44,17 @@ export function galgameSeo(data: GalgamePageData) {
   if (rating) videoGame.aggregateRating = rating
 
   return {
-    title: `「${name}」${developer ? `${developer} ` : ''}Galgame 角色・CV・评分${hasDownload ? '・资源下载' : ''}`,
+    title: translate('seo.galgame.title', {
+      name,
+      developer: developer ? `${developer} ` : '',
+      download: hasDownload ? translate('seo.galgame.titleDownload') : '',
+    }),
     headerTitle: name,
     description: [zhText(g.trans_intro), zhText(g.origin_intro), fallbackDesc],
     schema: [
       videoGame,
       breadcrumbNode([
-        { name: '首页', item: '/' },
+        { name: translate('seo.home'), item: '/' },
         { name: 'Galgame', item: '/galgames' },
         { name, item: `/galgames/${g.id}` },
       ]),

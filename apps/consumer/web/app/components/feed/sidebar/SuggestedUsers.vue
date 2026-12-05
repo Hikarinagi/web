@@ -3,6 +3,8 @@
   import type { SidebarSuggestedUser } from '~/features/feed/sidebar'
 
   defineProps<{ users: SidebarSuggestedUser[] }>()
+
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -20,7 +22,7 @@
         <UserName :user="user" class="text-xs font-semibold text-fg" />
         <Text v-if="user.signature" size="xs" tone="muted" truncate>{{ user.signature }}</Text>
         <Text v-if="user.mutual_count > 0" size="xs" tone="faint" truncate>
-          {{ user.mutual_count }} 个共同关注
+          {{ t('feed.sidebar.mutual', { count: user.mutual_count }) }}
         </Text>
       </Stack>
       <CommunityFollowButton :user-id="user.id" />

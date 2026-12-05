@@ -9,6 +9,7 @@
   const props = defineProps<{ initial: TopicPageData; topicId: number }>()
   const topic = computed(() => props.initial.topic)
   const source = topicFeedSource(props.topicId, () => props.initial.feed)
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -23,8 +24,12 @@
           {{ topic.description }}
         </Text>
         <Inline gap="sm" align="center" :wrap="false">
-          <Text as="span" size="xs" tone="muted">{{ topic.use_count }} 篇内容</Text>
-          <Text as="span" size="xs" tone="muted">{{ topic.follow_count }} 关注</Text>
+          <Text as="span" size="xs" tone="muted">{{
+            t('common.contentCount', { count: topic.use_count })
+          }}</Text>
+          <Text as="span" size="xs" tone="muted">{{
+            t('common.followCount', { count: topic.follow_count })
+          }}</Text>
         </Inline>
       </Stack>
 

@@ -15,7 +15,7 @@ export function formatSpeed(bytesPerSecond: number) {
 export function formatEta(remainingBytes: number, bytesPerSecond: number) {
   if (bytesPerSecond <= 0 || remainingBytes <= 0) return null
   const seconds = Math.ceil(remainingBytes / bytesPerSecond)
-  if (seconds < 60) return `约 ${seconds} 秒`
-  if (seconds < 3600) return `约 ${Math.ceil(seconds / 60)} 分钟`
-  return `约 ${(seconds / 3600).toFixed(1)} 小时`
+  if (seconds < 60) return translate('download.eta.seconds', { seconds })
+  if (seconds < 3600) return translate('download.eta.minutes', { minutes: Math.ceil(seconds / 60) })
+  return translate('download.eta.hours', { hours: (seconds / 3600).toFixed(1) })
 }

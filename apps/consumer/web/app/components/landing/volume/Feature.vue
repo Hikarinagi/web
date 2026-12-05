@@ -11,13 +11,14 @@
   defineOptions({ name: 'LandingVolumeFeature' })
   const props = defineProps<{ volume: StageVolume }>()
 
+  const { t } = useLocaleText()
   const series = computed(() => novelWork(props.volume.series))
   const label = computed(() => volumeLabel(props.volume))
   const headline = computed(() => {
     const date = props.volume.release_date
     return [date ? `${dayLabel(date)}${weekdayLabel(date)}` : '', props.volume.series.bunko?.name]
       .filter(Boolean)
-      .join('　')
+      .join(t('common.spaceSeparator'))
   })
 </script>
 
@@ -43,7 +44,7 @@
           <EntryBookCover
             :key="volume.id"
             :media="volume.cover"
-            :alt="`${series.title}${label} 封面`"
+            :alt="t('common.coverAlt', { title: `${series.title}${label}` })"
             :width="480"
             preload
             class="col-start-1 row-start-1 shadow-2xl"
@@ -77,7 +78,7 @@
     <Inline gap="sm" :wrap="false" class="col-span-2 sm:col-span-1 sm:col-start-2 sm:pb-1">
       <Button v-if="volume.readable" :as="NuxtLink" :to="`/light-novel-volumes/${volume.id}/read`">
         <template #icon><BookOpen /></template>
-        阅读
+        {{ t('landing.volumeFeature.read') }}
       </Button>
       <LandingVolumeMark v-else :key="volume.series.id" :light-novel-id="volume.series.id" />
       <Button
@@ -86,7 +87,7 @@
         variant="soft"
         tone="neutral"
       >
-        查看本卷
+        {{ t('landing.volumeFeature.viewVolume') }}
       </Button>
       <Button
         :as="NuxtLink"
@@ -95,7 +96,7 @@
         tone="neutral"
         class="hidden sm:inline-flex"
       >
-        查看系列
+        {{ t('landing.volumeFeature.viewSeries') }}
       </Button>
     </Inline>
   </Grid>

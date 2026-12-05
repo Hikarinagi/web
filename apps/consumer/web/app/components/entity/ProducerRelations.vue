@@ -7,10 +7,15 @@
   defineOptions({ name: 'EntityProducerRelations' })
   const props = defineProps<{ relations: ProducerPageData['relations'] }>()
   const items = computed(() => props.relations ?? [])
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <EntitySection v-if="items.length" title="关联公司" :meta="`${items.length}`">
+  <EntitySection
+    v-if="items.length"
+    :title="t('entity.producerRelations')"
+    :meta="`${items.length}`"
+  >
     <Grid :cols="1" class="gap-3 sm:grid-cols-2 lg:grid-cols-3">
       <Card
         v-for="r in items"

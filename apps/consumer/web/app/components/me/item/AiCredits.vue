@@ -1,10 +1,5 @@
 <script setup lang="ts">
-  import {
-    AI_CREDITS_DESCRIPTION,
-    AI_CREDITS_IMAGE,
-    AI_CREDITS_NAME,
-    useAiCredits,
-  } from '~/features/items/ai-credits'
+  import { AI_CREDITS_IMAGE, useAiCredits } from '~/features/items/ai-credits'
   import type { ItemsPageData } from '~~/server/api/pages/me/items.get'
 
   const props = defineProps<{
@@ -12,6 +7,7 @@
     refresh: () => Promise<unknown>
   }>()
 
+  const { t } = useLocaleText()
   const { credits: current, purchase } = useAiCredits()
   watch(
     () => props.credits,
@@ -22,14 +18,14 @@
 
 <template>
   <MeItemEntry
-    :name="AI_CREDITS_NAME"
+    :name="t('items.aiCredits.name')"
     :image="AI_CREDITS_IMAGE.src"
-    :description="AI_CREDITS_DESCRIPTION"
+    :description="t('items.aiCredits.description')"
     :purchased="credits.purchased"
     :price="credits.pack_price"
-    unit="积分"
-    validity="长期有效"
-    action="购买"
+    :unit="t('items.aiCredits.unit')"
+    :validity="t('common.permanent')"
+    :action="t('common.buy')"
     @purchase="purchase(() => refresh())"
   >
     <AiCreditAmount

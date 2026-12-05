@@ -27,9 +27,11 @@
     bottom: 'max(8.75rem, calc(env(safe-area-inset-bottom) + 8.75rem))',
   }
 
+  const { t } = useLocaleText()
+
   toolbar.add({
     id: 'feed-compose',
-    label: '发布',
+    label: t('common.publish'),
     icon: Plus,
     order: 20,
     visible,
@@ -93,7 +95,7 @@
           @click="go('/articles/new')"
         >
           <Ripple />
-          写文章
+          {{ t('common.writeArticle') }}
           <Center class="size-9 rounded-full bg-subtle text-accent-text">
             <FileText :size="17" />
           </Center>
@@ -105,7 +107,7 @@
           @click="goPost"
         >
           <Ripple />
-          图文
+          {{ t('common.kind.post') }}
           <Center class="size-9 rounded-full bg-subtle text-accent-text">
             <ImageIcon :size="17" />
           </Center>

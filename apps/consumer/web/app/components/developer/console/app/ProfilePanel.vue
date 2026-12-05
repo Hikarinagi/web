@@ -23,6 +23,7 @@
   const props = defineProps<{ app: DeveloperAppPageData['app'] }>()
   const emit = defineEmits<{ changed: [] }>()
 
+  const { t } = useLocaleText()
   const form = useTemplateRef<InstanceType<typeof Form>>('form')
   const submitting = ref(false)
   const logo = ref<MediaValue | null | undefined>()
@@ -61,7 +62,7 @@
         },
       )
       logo.value = undefined
-      toast.success('应用信息已更新')
+      toast.success(t('developer.app.profile.updated'))
       emit('changed')
     } catch (error) {
       form.value?.setErrors(getFieldErrors(error))
@@ -74,7 +75,7 @@
 <template>
   <Section class="py-6 first:pt-0 last:pb-0">
     <Stack gap="md">
-      <Heading :level="3" size="base">基本信息</Heading>
+      <Heading :level="3" size="base">{{ t('developer.app.profile.title') }}</Heading>
 
       <Form
         ref="form"
@@ -89,16 +90,16 @@
           @picked="media => (logo = media)"
         />
 
-        <FormField name="client_name" label="应用名称" required>
+        <FormField name="client_name" :label="t('developer.console.name')" required>
           <Input v-model="values.client_name" autocomplete="off" />
         </FormField>
 
-        <FormField name="client_uri" label="主页地址">
+        <FormField name="client_uri" :label="t('developer.app.profile.homepage')">
           <Input v-model="values.client_uri" autocomplete="off" placeholder="https://" />
         </FormField>
 
         <Inline justify="end">
-          <Button type="submit" :loading="submitting">保存</Button>
+          <Button type="submit" :loading="submitting">{{ t('common.save') }}</Button>
         </Inline>
       </Form>
     </Stack>

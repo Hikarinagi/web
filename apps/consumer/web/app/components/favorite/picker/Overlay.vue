@@ -16,7 +16,8 @@
   const createOpen = ref(false)
   const sessionKey = ref(0)
 
-  const heading = computed(() => props.pickerTitle ?? '收藏到收藏夹')
+  const { t } = useLocaleText()
+  const heading = computed(() => props.pickerTitle ?? t('favorite.pickerTitle'))
 
   function open(event: Event) {
     sessionKey.value += 1
@@ -34,7 +35,7 @@
   }
 
   function onCreated() {
-    toast.success('已新建并收藏')
+    toast.success(t('favorite.created'))
   }
 
   defineExpose({ open })

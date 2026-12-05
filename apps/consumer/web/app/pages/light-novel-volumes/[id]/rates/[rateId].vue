@@ -28,11 +28,15 @@
     data.value ? pickRateDimensions(data.value.rate, LIGHT_NOVEL_RATE_DIMENSIONS) : [],
   )
 
+  const { t } = useLocaleText()
   useHikariSeoMeta({
     title: () =>
       data.value
-        ? `${displayName(data.value.rate.rater)} 对《${data.value.rate.work_ref.title}》的卷评`
-        : '卷评',
+        ? t('lightNovelVolumes.rate.title', {
+            name: displayName(data.value.rate.rater),
+            title: data.value.rate.work_ref.title,
+          })
+        : t('lightNovelVolumes.rate.fallback'),
     description: () => data.value?.rate.rate_content || undefined,
   })
 
@@ -50,7 +54,7 @@
         type: 'light_novel',
         id: rate.work_ref.id,
         favorited: data.value.favorite?.favorited ?? false,
-        pickerTitle: `将「${rate.work_ref.title}」添加到收藏夹`,
+        pickerTitle: t('common.favoritePicker', { title: rate.work_ref.title }),
       },
       shareTo,
     })
@@ -78,7 +82,7 @@
         favorite-type="light_novel"
         :favorite-id="data.rate.work_ref.id"
         :favorited="data.favorite?.favorited ?? false"
-        :picker-title="`将「${data.rate.work_ref.title}」添加到收藏夹`"
+        :picker-title="t('common.favoritePicker', { title: data.rate.work_ref.title })"
         :share-to="shareTo"
       />
 

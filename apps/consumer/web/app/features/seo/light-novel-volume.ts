@@ -2,6 +2,7 @@ import type { LightNovelVolumePageData } from '~~/server/api/pages/light-novel-v
 import { getLightNovelTitle, getLightNovelVolumeTitle } from '~/utils/media/light-novel'
 import { breadcrumbNode } from './shared'
 import { zhText } from '~/utils/seo'
+import { translate } from '~/utils/i18n'
 
 export function lightNovelVolumeSeo(data: LightNovelVolumePageData) {
   const volume = data.volume
@@ -11,9 +12,14 @@ export function lightNovelVolumeSeo(data: LightNovelVolumePageData) {
   const year = volume.publication_date ? new Date(volume.publication_date).getFullYear() : undefined
 
   const readable = volume.online_reading_available
-  const releaseText = year ? `${year} 年发售，` : ''
-  const readText = readable ? '免费在线阅读本卷，' : ''
-  const fallbackDesc = `「${seriesName}」${volTitle}，${releaseText}在 Hikarinagi ${readText}查看简介、ISBN、发售信息与系列全部分卷`
+  const releaseText = year ? translate('seo.releasedYear', { year }) : ''
+  const readText = readable ? translate('seo.lightNovelVolume.readable') : ''
+  const fallbackDesc = translate('seo.lightNovelVolume.description', {
+    series: seriesName,
+    volume: volTitle,
+    released: releaseText,
+    read: readText,
+  })
 
   const book: Record<string, unknown> = {
     '@type': 'Book',
@@ -25,14 +31,17 @@ export function lightNovelVolumeSeo(data: LightNovelVolumePageData) {
   if (volume.pages) book.numberOfPages = volume.pages
 
   return {
-    title: `「${seriesName}」${volTitle} ${readable ? '轻小说在线阅读' : '轻小说'}`,
+    title: translate(readable ? 'seo.lightNovelVolume.title' : 'seo.lightNovelVolume.titlePlain', {
+      series: seriesName,
+      volume: volTitle,
+    }),
     headerTitle: volTitle,
     description: [zhText(volume.summary_cn), zhText(volume.summary), fallbackDesc],
     schema: [
       book,
       breadcrumbNode([
-        { name: '首页', item: '/' },
-        { name: '轻小说', item: '/light-novels' },
+        { name: translate('seo.home'), item: '/' },
+        { name: translate('common.kind.lightNovel'), item: '/light-novels' },
         { name: seriesName, item: `/light-novels/${ln.id}` },
         { name: volTitle, item: `/light-novel-volumes/${volume.id}` },
       ]),

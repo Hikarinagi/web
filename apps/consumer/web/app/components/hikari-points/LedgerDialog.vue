@@ -6,21 +6,22 @@
 
   defineOptions({ name: 'HikariPointsLedgerDialog' })
 
+  const { t } = useLocaleText()
   const { visible, records, loading, hasMore, loadMore } = useHikariPointLedger()
   const balance = computed(() => records.value[0]?.balance ?? 0)
   const initialLoading = computed(() => loading.value && records.value.length === 0)
 </script>
 
 <template>
-  <Dialog v-model:open="visible" title="光点明细" size="md">
+  <Dialog v-model:open="visible" :title="t('hikariPoints.ledger.title')" size="md">
     <template #content>
       <Stack gap="md">
         <Inline gap="xs" align="baseline">
           <Skeleton v-if="initialLoading" class="h-9 w-12 self-center" />
           <Text v-else as="span" size="2xl" weight="semibold">{{ balance }}</Text>
           <HikariPoint class="size-5 self-center" aria-hidden="true" />
-          <Text as="span" size="sm" tone="muted">当前光点</Text>
-          <Question title="关于光点" tooltip="了解光点" size="lg">
+          <Text as="span" size="sm" tone="muted">{{ t('common.currentPoints') }}</Text>
+          <Question :title="t('common.aboutPoints')" :tooltip="t('common.learnPoints')" size="lg">
             <CheckinHikariPointContent />
           </Question>
         </Inline>
@@ -64,12 +65,14 @@
               >
                 {{ record.action === 'ADD' ? '+' : '-' }}{{ record.amount }}
               </Text>
-              <Text size="xs" tone="muted">余额 {{ record.balance }}</Text>
+              <Text size="xs" tone="muted">
+                {{ t('hikariPoints.ledger.balance', { balance: record.balance }) }}
+              </Text>
             </Stack>
           </Inline>
         </Stack>
 
-        <Empty v-else size="sm" title="还没有光点记录" />
+        <Empty v-else size="sm" :title="t('hikariPoints.ledger.empty')" />
 
         <Button
           v-if="hasMore"
@@ -80,7 +83,7 @@
           class="self-center"
           @click="loadMore"
         >
-          加载更多
+          {{ t('common.loadMore') }}
         </Button>
       </Stack>
     </template>

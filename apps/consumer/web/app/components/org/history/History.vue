@@ -25,15 +25,16 @@
   }>()
   const emit = defineEmits<{ update: [partial: Partial<OrgListState>] }>()
 
+  const { t } = useLocaleText()
   const tabs = computed(() =>
     props.groups.length > 1
-      ? [{ code: 'ALL', label: '全部作品', count: props.total }, ...props.groups]
+      ? [{ code: 'ALL', label: t('common.allWorks'), count: props.total }, ...props.groups]
       : [],
   )
   const sorts = computed(() => [
-    { value: 'new', label: '最新' },
-    { value: 'old', label: '最早' },
-    ...(props.rated ? [{ value: 'rating', label: '评分' }] : []),
+    { value: 'new', label: t('common.latest') },
+    { value: 'old', label: t('org.sort.oldest') },
+    ...(props.rated ? [{ value: 'rating', label: t('org.sort.rating') }] : []),
   ])
   const tab = computed({
     get: () => props.state.tab,
@@ -47,13 +48,18 @@
 
 <template>
   <Stack gap="md">
-    <EntrySectionHead id="works" title="作品年表" :count="meta.total_items">
+    <EntrySectionHead id="works" :title="t('org.history.title')" :count="meta.total_items">
       <template #actions>
-        <SegmentedControl v-model="sort" :options="sorts" size="sm" aria-label="排序" />
+        <SegmentedControl
+          v-model="sort"
+          :options="sorts"
+          size="sm"
+          :aria-label="t('org.sort.label')"
+        />
       </template>
     </EntrySectionHead>
     <Tabs v-if="tabs.length" v-model="tab">
-      <TabsList label="按职能">
+      <TabsList :label="t('org.history.byRole')">
         <TabsTrigger v-for="item in tabs" :key="item.code" :value="item.code">
           {{ item.label }}
           <Text as="span" size="sm" tone="faint" class="tabular-nums">{{ item.count }}</Text>

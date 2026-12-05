@@ -8,6 +8,7 @@
   }>()
 
   const { isMutual } = useUserCardFollow()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -29,6 +30,6 @@
       </Link>
     </NuxtLink>
     <UserBadges :user="user" height="h-5" full />
-    <Tag v-if="isMutual">互相关注</Tag>
+    <Tag v-if="isMutual">{{ t('userCard.mutual') }}</Tag>
   </Inline>
 </template>

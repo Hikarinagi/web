@@ -17,18 +17,19 @@
     statistics: SpacePageData['statistics']
   }>()
 
+  const { t } = useLocaleText()
   const filter = ref<'all' | (typeof CONTRIBUTION_TYPE_FILTERS)[number]['type']>('all')
 
   const chips = computed(() => {
     const typed = CONTRIBUTION_TYPE_FILTERS.map(f => ({
       key: f.type,
-      label: f.label,
+      label: t(f.label),
       count: props.statistics[f.countKey],
     }))
       .filter(c => c.count > 0)
       .sort((a, b) => b.count - a.count)
     const all = typed.reduce((sum, c) => sum + c.count, 0)
-    return [{ key: 'all' as const, label: '全部', count: all }, ...typed]
+    return [{ key: 'all' as const, label: t('common.all'), count: all }, ...typed]
   })
 
   const { list, pending, loadPage } = usePagedList(props.contributions, page =>
@@ -64,7 +65,7 @@
       <SpaceTabsContributionsRow v-for="item in list.items" :key="item.id" :item="item" />
       <LoadingOverlay :visible="pending" />
     </Stack>
-    <SpaceEmptyState v-else :icon="GitPullRequest" text="还没有 Wiki 贡献" />
+    <SpaceEmptyState v-else :icon="GitPullRequest" :text="t('space.contribution.empty')" />
 
     <Paginator
       v-if="list.meta.total_items > list.meta.page_size"

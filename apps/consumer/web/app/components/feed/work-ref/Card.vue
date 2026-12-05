@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { Card, Inline, Rating, Ripple, Stack, Text } from '@hina-ui/vue'
   import { NuxtLink } from '#components'
-  import { workPath, workTypeLabel } from '#shared/utils/work'
+  import { workPath } from '#shared/utils/work'
   import type { FeedWorkRef } from '~/features/feed/feed'
 
   const props = defineProps<{
@@ -11,9 +11,10 @@
 
   const to = computed(() => workPath(props.workRef.work_type, props.workRef.id))
 
-  const typeLabel = computed(() => workTypeLabel(props.workRef.work_type))
+  const typeLabel = computed(() => codeText('workType', props.workRef.work_type))
   const { shouldBlockNsfw } = useNsfwPolicy()
   const blocked = computed(() => shouldBlockNsfw(props.workRef.nsfw))
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -48,7 +49,7 @@
             {{ workRef.producer }}
           </Text>
           <Text v-if="workRef.year" as="span" size="xs" tone="faint" class="shrink-0 tabular-nums">
-            {{ workRef.year }} 年
+            {{ t('time.year', { year: workRef.year }) }}
           </Text>
         </Inline>
         <Inline gap="sm" align="center" :wrap="false">

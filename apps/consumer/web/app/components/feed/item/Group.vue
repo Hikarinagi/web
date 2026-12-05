@@ -3,7 +3,7 @@
   import { timeFromNow } from '#imports'
   import { workPath as toWorkPath } from '#shared/utils/work'
   import type { FeedGroup } from '~/features/feed/feed'
-  import { feedGroupSummary } from '~/features/feed/feed'
+  import { feedGroupSummary } from '~/features/feed/labels'
   import {
     GALGAME_STATUS_ICON,
     LIGHT_NOVEL_STATUS_ICON,

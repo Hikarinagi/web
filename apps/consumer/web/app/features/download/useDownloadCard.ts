@@ -24,10 +24,14 @@ export function useDownloadCard(
     if (!cards || purchasing.value) return
     purchasing.value = true
     dialog.open({
-      title: '购买下载卡',
-      name: '下载卡',
-      description: '用于下载漫画与轻小说',
-      details: [`持有 ${cards.available} 张`, `本月已购买 ${cards.purchased} 张`, '长期有效'],
+      title: translate('download.card.purchase'),
+      name: translate('common.downloadCard'),
+      description: translate('download.card.description'),
+      details: [
+        translate('download.card.held', { count: cards.available }),
+        translate('download.card.purchased', { count: cards.purchased }),
+        translate('common.permanent'),
+      ],
       image: { src: downloadCardUrl },
       price: cards.price,
       quantity,

@@ -35,7 +35,9 @@ export function hasDoc(doc: DmMessage['content_json']): boolean {
 
 export function messageExcerpt(m: { content: string; attachments: unknown[] }): string {
   if (m.content.trim()) return m.content.length > 60 ? `${m.content.slice(0, 60)}…` : m.content
-  return m.attachments.length > 0 ? '[图片]' : '[表情]'
+  return m.attachments.length > 0
+    ? translate('messages.dm.excerptImage')
+    : translate('messages.dm.excerptEmoji')
 }
 
 export function messageClock(iso: string): string {
@@ -45,9 +47,11 @@ export function messageClock(iso: string): string {
 export function dayLabel(iso: string): string {
   const date = new Date(iso)
   const now = new Date()
-  if (date.toDateString() === now.toDateString()) return '今天'
+  if (date.toDateString() === now.toDateString()) return translate('common.today')
   const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1)
-  if (date.toDateString() === yesterday.toDateString()) return '昨天'
+  if (date.toDateString() === yesterday.toDateString()) {
+    return translate('common.yesterday')
+  }
   return datePartFormat(iso)
 }
 

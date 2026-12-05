@@ -13,10 +13,11 @@
       handleClass?: string
       full?: boolean
     }>(),
-    { user: null, handle: true, fallback: '匿名用户', handleClass: '' },
+    { user: null, handle: true, fallback: undefined, handleClass: '' },
   )
 
   const attrs = useAttrs()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -36,5 +37,7 @@
       @{{ user.name }}
     </span>
   </Inline>
-  <span v-else :class="cn('truncate', attrs.class as string)">{{ fallback }}</span>
+  <span v-else :class="cn('truncate', attrs.class as string)">{{
+    fallback ?? t('common.anonymous')
+  }}</span>
 </template>

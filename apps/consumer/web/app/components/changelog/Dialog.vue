@@ -4,10 +4,11 @@
   defineOptions({ name: 'ChangelogDialog' })
 
   const visible = defineModel<boolean>('visible', { default: false })
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <Dialog v-model:open="visible" title="更新日志" size="lg">
+  <Dialog v-model:open="visible" :title="t('changelog.title')" size="lg">
     <template #content>
       <ChangelogList />
     </template>

@@ -20,6 +20,8 @@
       : null,
   )
 
+  const { t } = useLocaleText()
+
   function boxStyle(media: { width: number | null; height: number | null }) {
     const w = media.width
     const h = media.height
@@ -37,7 +39,7 @@
           v-for="a in message.attachments"
           :key="a.media.id"
           :src="a.media"
-          alt="附件图片"
+          :alt="t('messages.dm.attachment')"
           preview
           class="rounded-xl"
           image-class="size-full object-cover"
@@ -70,7 +72,7 @@
           @click="$emit('retry')"
         >
           <template #icon><AlertCircle :size="12" /></template>
-          重发
+          {{ t('messages.dm.resend') }}
         </Button>
         <Clock v-else-if="message.pending" class="size-3" />
         <template v-else>

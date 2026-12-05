@@ -1,6 +1,7 @@
 import type { VolumeSetRef } from '@hikarinagi/shared'
 import type { LightNovelVolumePageData } from '~~/server/api/pages/light-novel-volumes/[id].get'
 import type { LightNovelPageData } from '~~/server/api/pages/light-novels/[id].get'
+import { translate } from '~/utils/i18n'
 import { topVotedMedia } from './image'
 
 type LightNovelDetail = LightNovelPageData['light_novel']
@@ -26,7 +27,12 @@ type VolumeLabelSource = Pick<LightNovelVolume, 'volume_label' | 'volume_number'
 export function getLightNovelVolumeTitle(
   volume: Pick<LightNovelVolume, 'name' | 'name_cn'> & VolumeLabelSource,
 ) {
-  return volume.name_cn || volume.name || getLightNovelVolumeLabel(volume) || '未命名'
+  return (
+    volume.name_cn ||
+    volume.name ||
+    getLightNovelVolumeLabel(volume) ||
+    translate('common.untitled')
+  )
 }
 
 export function getLightNovelVolumeLabel(volume: VolumeLabelSource) {
@@ -34,5 +40,5 @@ export function getLightNovelVolumeLabel(volume: VolumeLabelSource) {
   const label = volume.volume_label
   if (label && !/^\d+(\.\d+)?$/.test(label)) return `${set}${label}`
   const number = label ?? volume.volume_number
-  return number != null ? `${set}第 ${number} 卷` : null
+  return number != null ? translate('common.volumeOf', { set, number }) : null
 }

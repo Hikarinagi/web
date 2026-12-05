@@ -13,11 +13,12 @@
   }>()
   const emit = defineEmits<{ buy: [ShopDecoration] }>()
 
+  const { t } = useLocaleText()
   const type = ref<'AVATAR_FRAME' | 'BADGE'>('AVATAR_FRAME')
   const CATEGORIES = [
-    { key: 'PERMANENT', label: '常驻' },
-    { key: 'ACHIEVEMENT', label: '成就' },
-    { key: 'LIMITED', label: '限定' },
+    { key: 'PERMANENT', label: t('me.decoration.category.PERMANENT') },
+    { key: 'ACHIEVEMENT', label: t('me.decoration.category.ACHIEVEMENT') },
+    { key: 'LIMITED', label: t('me.decoration.category.LIMITED') },
   ] as const
 
   const activeItems = computed(() => (type.value === 'AVATAR_FRAME' ? props.frames : props.badges))
@@ -29,14 +30,14 @@
   )
 
   function acquireHint(item: ShopDecoration) {
-    if (item.category === 'ACHIEVEMENT') return '未解锁'
-    if (item.category === 'LIMITED') return '限定'
-    return '非卖'
+    if (item.category === 'ACHIEVEMENT') return t('me.decoration.locked')
+    if (item.category === 'LIMITED') return t('me.decoration.category.LIMITED')
+    return t('me.decoration.notForSale')
   }
 
   const typeOptions = [
-    { label: '头像框', value: 'AVATAR_FRAME' },
-    { label: '徽章', value: 'BADGE' },
+    { label: t('me.decoration.frames'), value: 'AVATAR_FRAME' },
+    { label: t('me.decoration.badges'), value: 'BADGE' },
   ]
 
   function onType(value: string | number | undefined) {
@@ -50,7 +51,7 @@
       :model-value="type"
       :options="typeOptions"
       size="sm"
-      aria-label="装扮类型"
+      :aria-label="t('me.decoration.type')"
       class="self-start"
       @update:model-value="onType"
     />
@@ -61,7 +62,7 @@
         <Card v-for="item in group.items" :key="item.id" :padded="false" class="relative">
           <MeDecorationTile :me="me" :decoration="item">
             <template #footer>
-              <Tag v-if="ownedIds.has(item.id)" pill>已拥有</Tag>
+              <Tag v-if="ownedIds.has(item.id)" pill>{{ t('common.owned') }}</Tag>
               <Button
                 v-else-if="item.price != null"
                 size="sm"
@@ -80,6 +81,6 @@
       </SimpleGrid>
     </Stack>
 
-    <Text v-if="!groups.length" size="sm" tone="muted">还没有上架的装扮</Text>
+    <Text v-if="!groups.length" size="sm" tone="muted">{{ t('me.decoration.emptyCatalog') }}</Text>
   </Stack>
 </template>

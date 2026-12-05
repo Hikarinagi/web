@@ -16,11 +16,16 @@
   )
   await redirectIfMerged(data)
 
+  const title = computed(() =>
+    data.value
+      ? (data.value.title ??
+        t('lightNovelVolumes.revisions.untitled', { id: data.value.volume_id }))
+      : '',
+  )
+
   useHikariSeoMeta({
     title: () =>
-      data.value
-        ? [data.value.title, t('wiki.history.compareTitle')]
-        : t('wiki.history.compareTitle'),
+      data.value ? [title.value, t('wiki.history.compareTitle')] : t('wiki.history.compareTitle'),
   })
 </script>
 
@@ -29,7 +34,7 @@
     v-if="data"
     resource="light-novel-volume"
     :resource-id="volumeId"
-    :title="data.title"
+    :title="title"
     :comparison="data.comparison"
   />
 </template>

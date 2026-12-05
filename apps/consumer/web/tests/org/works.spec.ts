@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { orgListBff, orgRoute, readOrgQuery } from '~/features/org/results'
-import { groupQuery, orgGroups, orgMode, yearBuckets } from '~/features/org/works'
+import { orgGroups } from '~/features/org/display'
+import { groupQuery, orgMode, yearBuckets } from '~/features/org/works'
 
 const stats = (overrides: Record<string, unknown> = {}) =>
   ({

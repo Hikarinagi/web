@@ -6,11 +6,11 @@
   definePageMeta({ container: 'full' })
 
   const { data } = await useHikariApiData<AppPageData>('/api/pages/app', { fatal: true })
+  const { t } = useLocaleText()
 
   useHikariSeoMeta({
-    title: '下载 App',
-    description: () =>
-      '下载 Hikarinagi 手机客户端，刷同好发的图文，追在看的漫画和小说，随时随地继续阅读。',
+    title: t('app.page.title'),
+    description: () => t('app.page.description'),
   })
 </script>
 

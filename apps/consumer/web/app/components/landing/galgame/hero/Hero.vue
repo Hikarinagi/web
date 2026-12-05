@@ -52,6 +52,7 @@
   }
 
   const arrow = 'pointer-events-auto bg-surface/85 shadow-md backdrop-blur'
+  const { t } = useLocaleText()
   const arrowShell =
     'pointer-events-none absolute inset-y-0 hidden opacity-0 transition-opacity duration-200 group-hover/hero:opacity-100 lg:flex'
 </script>
@@ -62,7 +63,7 @@
     aria-roledescription="carousel"
     class="group/hero relative pt-(--landing-stage-top) pb-10"
   >
-    <VisuallyHidden as="h2">精选</VisuallyHidden>
+    <VisuallyHidden as="h2">{{ t('landing.hero.title') }}</VisuallyHidden>
     <Stack gap="none" class="relative">
       <Stack :ref="setViewport" gap="none" class="overflow-hidden">
         <Flex
@@ -89,12 +90,22 @@
       </Stack>
       <template v-if="multi">
         <Flex align="center" :class="cn(arrowShell, 'left-6')">
-          <IconButton label="上一个" pill :class="arrow" @click="emblaApi?.scrollPrev()">
+          <IconButton
+            :label="t('landing.hero.prev')"
+            pill
+            :class="arrow"
+            @click="emblaApi?.scrollPrev()"
+          >
             <ChevronLeft />
           </IconButton>
         </Flex>
         <Flex align="center" :class="cn(arrowShell, 'right-6')">
-          <IconButton label="下一个" pill :class="arrow" @click="emblaApi?.scrollNext()">
+          <IconButton
+            :label="t('landing.hero.next')"
+            pill
+            :class="arrow"
+            @click="emblaApi?.scrollNext()"
+          >
             <ChevronRight />
           </IconButton>
         </Flex>

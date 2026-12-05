@@ -5,10 +5,11 @@
   defineOptions({ name: 'UiDecorationDetailDialog' })
 
   const { visible, loading, detail, owned, canBuy, buying, buy } = useDecorationDetail()
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <Dialog v-model:open="visible" :title="detail?.name ?? '装扮'" size="sm">
+  <Dialog v-model:open="visible" :title="detail?.name ?? t('ui.decoration.title')" size="sm">
     <template #content>
       <Stack v-if="loading" gap="md">
         <Stack gap="sm" align="center">
@@ -27,12 +28,12 @@
     </template>
 
     <template v-if="owned || canBuy" #footer>
-      <Tag v-if="owned" pill>已拥有</Tag>
+      <Tag v-if="owned" pill>{{ t('common.owned') }}</Tag>
       <Button v-else variant="soft" tone="neutral" :disabled="buying" @click="buy">
         <template #icon>
           <HikariPoint aria-hidden="true" />
         </template>
-        {{ detail?.price }} 购买
+        {{ t('ui.decoration.buy', { price: detail?.price }) }}
       </Button>
     </template>
   </Dialog>

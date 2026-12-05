@@ -16,6 +16,7 @@
   }>()
 
   const attrs = useAttrs()
+  const { t } = useLocaleText()
 
   const rootClass = computed(() =>
     cn(
@@ -32,7 +33,7 @@
 
 <template>
   <Link :as="NuxtLink" :to="to" v-bind="forwardedAttrs" :class="rootClass">
-    <slot>查看全部</slot>
+    <slot>{{ t('common.viewAll') }}</slot>
     <ArrowRight :class="cn('size-4 transition-transform group-hover:translate-x-0.5', iconClass)" />
   </Link>
 </template>

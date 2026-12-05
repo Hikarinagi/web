@@ -1,6 +1,7 @@
 import type { CharacterPageData } from '~~/server/api/pages/characters/[id].get'
 import { breadcrumbNode } from './shared'
 import { zhText } from '~/utils/seo'
+import { translate } from '~/utils/i18n'
 
 export function characterSeo(data: CharacterPageData) {
   const c = data.character
@@ -14,9 +15,13 @@ export function characterSeo(data: CharacterPageData) {
       : undefined
   const cv = firstG?.actors?.[0]?.name
 
-  const workText = work ? `「${work}」的` : ''
-  const cvText = cv ? `，CV ${cv}` : ''
-  const fallbackDesc = `${name} 是${workText}角色${cvText}。在 Hikarinagi 查看角色资料、CV与出场作品`
+  const workText = work ? translate('seo.character.work', { work }) : ''
+  const cvText = cv ? translate('seo.character.cv', { cv }) : ''
+  const fallbackDesc = translate('seo.character.description', {
+    name,
+    work: workText,
+    cv: cvText,
+  })
 
   const alt = [c.trans_name && c.name !== c.trans_name ? c.name : '', ...(c.aliases ?? [])].filter(
     Boolean,
@@ -25,13 +30,15 @@ export function characterSeo(data: CharacterPageData) {
   if (alt.length) person.alternateName = alt
 
   return {
-    title: work ? `${name} 角色资料・出自「${work}」` : `${name} 角色资料・CV・出场作品`,
+    title: work
+      ? translate('seo.character.titleWithWork', { name, work })
+      : translate('seo.character.title', { name }),
     headerTitle: name,
     description: [zhText(c.trans_intro), zhText(c.intro), fallbackDesc],
     schema: [
       person,
       breadcrumbNode([
-        { name: '首页', item: '/' },
+        { name: translate('seo.home'), item: '/' },
         { name, item: `/characters/${c.id}` },
       ]),
     ],

@@ -3,10 +3,11 @@
   import { Star } from '@lucide/vue'
   import { NuxtLink } from '#components'
   import { roleLabel } from '~/features/entry/role'
-  import { KIND_LABELS, KIND_PATHS, yearOf, type PersonWork } from '~/features/person/works'
+  import { KIND_KEYS, KIND_PATHS, yearOf, type PersonWork } from '~/features/person/works'
 
   defineOptions({ name: 'PersonWorksList' })
   const props = defineProps<{ works: PersonWork[] }>()
+  const { t } = useLocaleText()
 
   const years = computed(() => {
     const groups: { year: string; works: PersonWork[] }[] = []
@@ -19,9 +20,13 @@
     return groups
   })
   const subline = (work: PersonWork) =>
-    [work.original !== work.title ? work.original : '', work.by ?? ''].filter(Boolean).join('　')
+    [work.original !== work.title ? work.original : '', work.by ?? '']
+      .filter(Boolean)
+      .join(t('common.spaceSeparator'))
   const roles = (work: PersonWork) =>
-    work.roles.map(code => roleLabel(code, work.kind === 'game' ? 'GAME' : 'SERIES')).join('、')
+    work.roles
+      .map(code => roleLabel(code, work.kind === 'game' ? 'GAME' : 'SERIES'))
+      .join(t('common.listSeparator'))
 </script>
 
 <template>
@@ -54,7 +59,7 @@
             <Inline gap="sm" align="baseline" :wrap="false" class="min-w-0">
               <Text as="span" weight="medium" truncate>{{ work.title }}</Text>
               <Tag size="sm" variant="soft" tone="neutral" class="shrink-0">
-                {{ KIND_LABELS[work.kind] }}
+                {{ t(KIND_KEYS[work.kind]) }}
               </Tag>
             </Inline>
             <Text size="sm" tone="muted" truncate lang="ja">{{ subline(work) }}</Text>

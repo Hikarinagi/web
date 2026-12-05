@@ -6,8 +6,8 @@ export function createFileKey() {
 }
 
 export async function decryptFile(id: string, encodedKey: string, encrypted: ArrayBuffer) {
-  if (encrypted.byteLength < 28) throw new Error('文件不完整，请重新加载')
-  if (!/^[A-Za-z0-9_-]{85}[AQgw]$/.test(encodedKey)) throw new Error('文件校验失败，请重新加载')
+  if (encrypted.byteLength < 28) throw new Error('File is incomplete')
+  if (!/^[A-Za-z0-9_-]{85}[AQgw]$/.test(encodedKey)) throw new Error('File verification failed')
   const payload = Uint8Array.from(
     atob(encodedKey.replace(/-/g, '+').replace(/_/g, '/') + '=='),
     character => character.charCodeAt(0),
@@ -26,6 +26,6 @@ export async function decryptFile(id: string, encodedKey: string, encrypted: Arr
       encrypted.slice(12),
     )
   } catch {
-    throw new Error('文件校验失败，请重新加载')
+    throw new Error('File verification failed')
   }
 }

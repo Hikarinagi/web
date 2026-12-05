@@ -46,7 +46,7 @@ export interface ReferenceOperation {
   responseIsArray: boolean
   scopes: string[]
   auth: ReferenceAuth
-  statuses: { code: string; label: string }[]
+  statuses: { code: string }[]
   curl: string
   js: string
   curlHtml: string
@@ -57,7 +57,6 @@ export interface ReferenceOperation {
 
 export interface ReferenceGroup {
   tag: string
-  title: string
   description?: string
   auth: ReferenceAuth
   operations: ReferenceOperation[]
@@ -106,13 +105,6 @@ interface SpecDoc {
 
 const spec = openSpec as unknown as SpecDoc
 
-const TAG_TITLE: Record<string, string> = {
-  open: '条目数据',
-  'open-user-profile': '用户资料',
-  'open-user-rate': '状态与评分',
-  'open-user-collection': '收藏夹',
-}
-
 const TAG_AUTH: Record<string, ReferenceAuth> = {
   open: 'app',
   'open-user-profile': 'user',
@@ -123,12 +115,6 @@ const TAG_AUTH: Record<string, ReferenceAuth> = {
 const TOKEN_VARIABLE: Record<ReferenceAuth, string> = {
   app: '$ACCESS_TOKEN',
   user: '$ACCESS_TOKEN',
-}
-
-const STATUS_LABEL: Record<string, string> = {
-  '200': '成功',
-  '201': '已创建',
-  '204': '成功，无响应体',
 }
 
 const EXAMPLE_VALUE: Record<string, string> = { id: '1', client_id: 'hkn_yourclientid' }
@@ -331,7 +317,7 @@ function toOperation(
     auth,
     statuses: Object.keys(op.responses ?? {})
       .sort()
-      .map(code => ({ code, label: STATUS_LABEL[code] ?? '' })),
+      .map(code => ({ code })),
     curl: buildCurl(method.toUpperCase(), path, op, base, auth),
     js: buildJs(method.toUpperCase(), path, op, base, auth),
     curlHtml: '',
@@ -357,7 +343,6 @@ export async function highlightOperation(
 
 export interface ReferenceNavGroup {
   tag: string
-  title: string
   auth: ReferenceAuth
   operations: { id: string; method: string; path: string; summary?: string; scopes: string[] }[]
 }
@@ -365,7 +350,6 @@ export interface ReferenceNavGroup {
 export function referenceNav(base: string): ReferenceNavGroup[] {
   return referenceGroups(base).map(group => ({
     tag: group.tag,
-    title: group.title,
     auth: group.auth,
     operations: group.operations.map(operation => ({
       id: operation.id,
@@ -383,7 +367,6 @@ function buildGroups(base: string): ReferenceGroup[] {
     const auth = TAG_AUTH[tag.name] ?? 'app'
     return {
       tag: tag.name,
-      title: TAG_TITLE[tag.name] ?? tag.name,
       description: tag.description,
       auth,
       operations: Object.entries(spec.paths).flatMap(([path, methods]) =>
@@ -411,7 +394,6 @@ export interface ReferenceEntry {
   path: string
   summary?: string
   tag: string
-  groupTitle: string
   auth: ReferenceAuth
   scopes: string[]
   paginated: boolean
@@ -425,7 +407,6 @@ export function referenceIndex(base: string): ReferenceEntry[] {
       path: operation.path,
       summary: operation.summary,
       tag: group.tag,
-      groupTitle: group.title,
       auth: group.auth,
       scopes: operation.scopes,
       paginated: operation.paginated,
@@ -444,7 +425,7 @@ export function referenceOperation(base: string, id: string) {
 export function referenceOperationIds(): string[] {
   return Object.values(spec.paths).flatMap(methods =>
     Object.values(methods)
-      .filter(op => op.tags?.some(tag => TAG_TITLE[tag] !== undefined))
+      .filter(op => op.tags?.some(tag => TAG_AUTH[tag] !== undefined))
       .map(op => op.operationId)
       .filter((id): id is string => Boolean(id)),
   )

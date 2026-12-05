@@ -4,11 +4,13 @@
 
   defineOptions({ name: 'GalgameRelations' })
   defineProps<{ relations: GalgamePageData['relations'] }>()
+
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <template v-if="relations.length">
-    <EntrySectionHead id="related" title="相关作品" :count="relations.length" />
+    <EntrySectionHead id="related" :title="t('common.relatedWorks')" :count="relations.length" />
     <Inline gap="sm">
       <GalgameRelationsCard
         v-for="item in relations"

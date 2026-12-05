@@ -4,6 +4,7 @@
 
   defineOptions({ name: 'DeveloperApiEndpointLine' })
   const props = defineProps<{ operation: ReferenceOperation; auth: ReferenceAuth }>()
+  const { t } = useLocaleText()
 
   const methodTone = computed(() => {
     if (props.operation.method === 'GET') return 'accent' as const
@@ -16,8 +17,10 @@
   <Inline gap="sm" align="center">
     <Tag :tone="methodTone" class="font-mono">{{ operation.method }}</Tag>
     <Code class="text-sm break-all">{{ operation.path }}</Code>
-    <Tag v-if="auth === 'user'" tone="neutral" size="sm">需用户授权</Tag>
-    <Tag v-if="operation.paginated" tone="neutral" size="sm">分页</Tag>
+    <Tag v-if="auth === 'user'" tone="neutral" size="sm">{{ t('common.requiresUserAuth') }}</Tag>
+    <Tag v-if="operation.paginated" tone="neutral" size="sm">{{
+      t('developer.api.paginated')
+    }}</Tag>
     <Tag v-for="scope in operation.scopes" :key="scope" tone="neutral" size="sm" class="font-mono">
       {{ scope }}
     </Tag>

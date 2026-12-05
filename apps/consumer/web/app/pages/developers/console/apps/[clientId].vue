@@ -8,7 +8,11 @@
     { fatal: true },
   )
 
-  useHikariSeoMeta({ title: () => data.value?.app.client_name ?? '应用详情' })
+  const { t } = useLocaleText()
+
+  useHikariSeoMeta({
+    title: () => data.value?.app.client_name ?? t('developers.console.appDetail'),
+  })
 </script>
 
 <template>

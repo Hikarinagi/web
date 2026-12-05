@@ -9,6 +9,7 @@
   }>()
 
   const { followerCount } = useUserCardFollow()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -18,11 +19,11 @@
       <Text as="strong" size="xs" weight="semibold" class="text-fg">
         {{ user.following_count }}
       </Text>
-      关注
+      {{ t('common.follow') }}
     </Text>
     <Text as="span" size="xs" tone="muted">
       <Text as="strong" size="xs" weight="semibold" class="text-fg">{{ followerCount }}</Text>
-      粉丝
+      {{ t('common.followers') }}
     </Text>
   </Inline>
 </template>

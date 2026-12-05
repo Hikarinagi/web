@@ -2,7 +2,8 @@
   import { Stack } from '@hina-ui/vue'
   import type { ProducerPageData } from '~~/server/api/pages/producers/[id].get'
   import type { OrgListState } from '~/features/org/results'
-  import { orgWorks, yearBuckets } from '~/features/org/works'
+  import { orgWorks } from '~/features/org/display'
+  import { yearBuckets } from '~/features/org/works'
 
   defineOptions({ name: 'OrgWorks' })
   const props = defineProps<{

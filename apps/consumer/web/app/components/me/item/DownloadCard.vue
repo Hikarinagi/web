@@ -8,25 +8,26 @@
     card: ItemsPageData['download_card']
     refresh: () => Promise<unknown>
   }>()
+  const { t } = useLocaleText()
   const { purchase } = useDownloadCard(
     () => props.card,
     async () => {
       await props.refresh()
-      toast.success('下载卡已加入道具库')
+      toast.success(t('me.item.downloadCard.added'))
     },
   )
 </script>
 
 <template>
   <MeItemEntry
-    name="下载卡"
+    :name="t('common.downloadCard')"
     :image="downloadCardUrl"
-    description="用于下载小说分卷和漫画"
+    :description="t('me.item.downloadCard.description')"
     :available="card.available"
     :purchased="card.purchased"
     :price="card.price"
-    validity="长期有效"
-    action="购买"
+    :validity="t('common.permanent')"
+    :action="t('common.buy')"
     @purchase="purchase"
   >
     <template #description-extra>
@@ -34,7 +35,7 @@
     </template>
     <Empty
       v-if="!card.available"
-      description="暂无下载卡"
+      :description="t('me.item.downloadCard.empty')"
       :icon="false"
       size="sm"
       class="items-start p-0"
@@ -43,7 +44,7 @@
       <Inline as="span" gap="xs" align="center">
         <Image
           :src="downloadCardUrl"
-          alt="下载卡"
+          :alt="t('common.downloadCard')"
           fit="contain"
           :lazy="false"
           :skeleton="false"
@@ -51,9 +52,11 @@
           class="h-5 w-4"
           image-class="select-none"
         />
-        <Text as="span" size="sm">长期有效</Text>
+        <Text as="span" size="sm">{{ t('common.permanent') }}</Text>
       </Inline>
-      <Text as="span" size="sm" tone="muted">{{ card.available }} 张</Text>
+      <Text as="span" size="sm" tone="muted">
+        {{ t('common.cardCount', { count: card.available }) }}
+      </Text>
     </Inline>
   </MeItemEntry>
 </template>

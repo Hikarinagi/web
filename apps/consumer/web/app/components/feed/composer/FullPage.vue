@@ -48,9 +48,10 @@
     publish,
   } = host
 
+  const { t } = useLocaleText()
   const visible = ref(false)
   const loading = ref(props.editId != null)
-  const submitLabel = computed(() => (props.editId != null ? '保存' : '发布'))
+  const submitLabel = computed(() => t(props.editId != null ? 'common.save' : 'common.publish'))
   onMounted(async () => {
     visible.value = true
     if (props.editId != null) {
@@ -88,7 +89,7 @@
     <Stack as="header" gap="none" class="border-b border-line">
       <Inline justify="between" :wrap="false" class="mx-auto w-full max-w-2xl px-3 py-2.5">
         <Button variant="ghost" tone="neutral" size="sm" :disabled="submitting" @click="leave">
-          取消
+          {{ t('common.cancel') }}
         </Button>
         <Button size="sm" :loading="submitting" :disabled="!canPublish" @click="onPublish">
           {{ submitLabel }}

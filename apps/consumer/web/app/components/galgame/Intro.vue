@@ -9,9 +9,10 @@
     intros: GalgamePageData['display']['intros']
   }>()
 
+  const { t } = useLocaleText()
   const LANGUAGES = [
-    { value: 'CHINESE_INTRO', label: '中文', lang: 'zh-CN' },
-    { value: 'ORIGINAL_INTRO', label: '原文', lang: 'ja' },
+    { value: 'CHINESE_INTRO', label: t('galgame.intro.chinese'), lang: 'zh-CN' },
+    { value: 'ORIGINAL_INTRO', label: t('galgame.intro.original'), lang: 'ja' },
   ]
   const options = computed(() =>
     LANGUAGES.filter(item => props.intros.some(intro => intro.property === item.value)),
@@ -24,12 +25,23 @@
 </script>
 
 <template>
-  <EntrySectionHead id="intro" title="简介">
+  <EntrySectionHead id="intro" :title="t('common.intro')">
     <template v-if="options.length > 1" #actions>
-      <SegmentedControl v-model="selected" :options="options" size="sm" aria-label="简介的语言" />
+      <SegmentedControl
+        v-model="selected"
+        :options="options"
+        size="sm"
+        :aria-label="t('galgame.intro.language')"
+      />
     </template>
   </EntrySectionHead>
-  <LineClamp v-if="current" :key="selected" :lines="5" expand-label="展开" collapse-label="收起">
+  <LineClamp
+    v-if="current"
+    :key="selected"
+    :lines="5"
+    :expand-label="t('common.expand')"
+    :collapse-label="t('common.collapse')"
+  >
     <Text :lang="lang" class="leading-relaxed wrap-anywhere whitespace-pre-line">
       {{ current.text }}
     </Text>

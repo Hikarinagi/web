@@ -1,6 +1,6 @@
 <script setup lang="ts">
   defineOptions({ name: 'PageMeDownloads' })
-  definePageMeta({ title: '下载中心' })
+  definePageMeta({ title: 'layout.userMenu.downloads' })
 
   const { data, refresh } = await useHikariApiData('/api/pages/me/downloads', { fatal: true })
 </script>

@@ -17,12 +17,18 @@
   const permalink = computed(() => ratePath('GALGAME', props.galgameId, props.rate.id))
 
   const { vote, votingKind } = useRateVote(props.galgameId)
+  const { t } = useLocaleText()
 
   const playHours = computed(() =>
     props.rate.time_to_finish_minutes > 0 ? Math.round(props.rate.time_to_finish_minutes / 60) : 0,
   )
   const highlyRated = computed(() => props.rate.like_count >= RATE_HIGHLY_RATED_LIKES)
-  const dimensions = computed(() => pickRateDimensions(props.rate, GALGAME_RATE_DIMENSIONS))
+  const dimensions = computed(() =>
+    pickRateDimensions(
+      props.rate,
+      GALGAME_RATE_DIMENSIONS.map(d => ({ key: d.key, label: t(d.label) })),
+    ),
+  )
 </script>
 
 <template>
@@ -35,7 +41,7 @@
           <UserName :user="rate.rater" class="text-sm font-medium" />
           <Tag v-if="highlyRated" tone="warning">
             <Star class="fill-warning text-warning" />
-            高赞
+            {{ t('galgame.rates.highlyRated') }}
           </Tag>
         </Inline>
 
@@ -54,7 +60,7 @@
           class="inline-flex shrink-0 items-center gap-1"
         >
           <Clock class="size-3" />
-          {{ playHours }} 小时
+          {{ t('common.hours', { hours: playHours }) }}
         </Text>
         <Text
           v-if="rate.status"
@@ -99,7 +105,7 @@
           size="sm"
           :loading="votingKind === 'like'"
           :disabled="!!votingKind"
-          aria-label="赞"
+          :aria-label="t('common.like')"
           @click="vote(rate, 'like')"
         >
           <template #icon><InteractionLikeIcon :active="rate.my_value === 1" /></template>
@@ -112,7 +118,7 @@
           size="sm"
           :loading="votingKind === 'dislike'"
           :disabled="!!votingKind"
-          aria-label="踩"
+          :aria-label="t('common.dislike')"
           @click="vote(rate, 'dislike')"
         >
           <template #icon><InteractionDislikeIcon :active="rate.my_value === -1" /></template>

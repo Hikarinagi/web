@@ -12,6 +12,7 @@
     props.userId,
     props.initialFollowing,
   )
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -28,7 +29,7 @@
     <template #icon>
       <component :is="following ? UserCheck : Plus" />
     </template>
-    {{ following ? '已关注' : '关注' }}
+    {{ following ? t('common.following') : t('common.follow') }}
   </Button>
 
   <UserUnfollowDialog v-model:open="confirmOpen" :confirm="unfollow" />

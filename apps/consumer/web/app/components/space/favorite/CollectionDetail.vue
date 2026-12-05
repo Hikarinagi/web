@@ -8,6 +8,7 @@
   defineOptions({ name: 'SpaceFavoriteCollectionDetail' })
 
   const props = defineProps<{ data: SpaceCollectionDetailPageData }>()
+  const { t } = useLocaleText()
 
   const {
     collection,
@@ -45,7 +46,7 @@
         :tone="activeType === f.key ? 'accent' : 'neutral'"
         @update:selected="activeType = f.key"
       >
-        {{ f.label }} {{ chipCount(f.key) }}
+        {{ t(f.label) }} {{ chipCount(f.key) }}
       </Chip>
     </Inline>
 
@@ -64,7 +65,7 @@
       />
       <LoadingOverlay :visible="pending" />
     </Grid>
-    <SpaceEmptyState v-else :icon="Lock" text="这个分类下还没有收藏" />
+    <SpaceEmptyState v-else :icon="Lock" :text="t('space.favorite.emptyType')" />
 
     <Paginator
       v-if="list.meta.total_items > list.meta.page_size"

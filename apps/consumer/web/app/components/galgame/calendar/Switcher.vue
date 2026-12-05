@@ -10,6 +10,7 @@
   const props = defineProps<{ calendar: Calendar; month: string }>()
   const emit = defineEmits<{ update: [month: string] }>()
 
+  const { t } = useLocaleText()
   const open = ref(false)
   const year = computed(() => Number(props.month.slice(0, 4)))
   const current = computed(() => props.calendar.today.slice(0, 7))
@@ -17,7 +18,11 @@
     const counts = new Map(props.calendar.months.map(row => [row.month, row.count]))
     return Array.from({ length: 12 }, (_, index) => {
       const value = `${year.value}-${String(index + 1).padStart(2, '0')}`
-      return { value, label: `${index + 1} 月`, count: counts.get(value) ?? 0 }
+      return {
+        value,
+        label: t('galgame.calendar.month', { month: index + 1 }),
+        count: counts.get(value) ?? 0,
+      }
     })
   })
 
@@ -30,7 +35,7 @@
 <template>
   <Inline gap="sm" align="center" :wrap="false">
     <IconButton
-      label="上个月"
+      :label="t('galgame.calendar.prevMonth')"
       variant="outline"
       tone="neutral"
       pill
@@ -45,7 +50,7 @@
         type="button"
         gap="none"
         align="center"
-        aria-label="选择月份"
+        :aria-label="t('galgame.calendar.pickMonth')"
         class="hn-state-layer relative isolate w-24 hn-interactive rounded-lg py-1"
       >
         <Ripple />
@@ -53,14 +58,14 @@
           {{ year }}
         </Text>
         <Text as="span" weight="semibold" class="text-2xl leading-tight tabular-nums">
-          {{ Number(month.slice(5)) }} 月
+          {{ t('galgame.calendar.month', { month: Number(month.slice(5)) }) }}
         </Text>
       </Stack>
       <template #content>
         <Stack gap="md" class="w-72">
           <Inline align="center" justify="between" :wrap="false">
             <IconButton
-              label="上一年"
+              :label="t('galgame.calendar.prevYear')"
               size="sm"
               variant="ghost"
               tone="neutral"
@@ -69,9 +74,11 @@
             >
               <ChevronLeft />
             </IconButton>
-            <Text weight="semibold" class="tabular-nums">{{ year }} 年</Text>
+            <Text weight="semibold" class="tabular-nums">
+              {{ t('galgame.calendar.year', { year }) }}
+            </Text>
             <IconButton
-              label="下一年"
+              :label="t('galgame.calendar.nextYear')"
               size="sm"
               variant="ghost"
               tone="neutral"
@@ -103,7 +110,7 @@
                 {{ cell.label }}
               </Text>
               <Text as="span" size="xs" tone="muted" class="h-4 tabular-nums">
-                {{ cell.count ? `${cell.count} 部` : '' }}
+                {{ cell.count ? t('common.workCount', { count: cell.count }) : '' }}
               </Text>
             </Stack>
           </Grid>
@@ -114,13 +121,13 @@
             size="sm"
             @click="choose(current)"
           >
-            回到本月
+            {{ t('galgame.calendar.thisMonth') }}
           </Button>
         </Stack>
       </template>
     </Popover>
     <IconButton
-      label="下个月"
+      :label="t('galgame.calendar.nextMonth')"
       variant="outline"
       tone="neutral"
       pill

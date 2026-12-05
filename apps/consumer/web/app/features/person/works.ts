@@ -4,6 +4,7 @@ import { creditRoleLabel } from '~/features/entry/labels'
 import { roleLabel } from '~/features/entry/role'
 import { translate } from '~/utils/i18n'
 import { topVotedMedia } from '~/utils/media/image'
+import type { MessageKey } from '~~/i18n/keys'
 
 type Schemas = components['schemas']
 type Media = NonNullable<ReturnType<typeof topVotedMedia<{ src: string }>>>
@@ -22,10 +23,10 @@ export interface PersonWork {
   rating: { average: number | null; count: number }
 }
 
-export const KIND_LABELS: Record<WorkKind, string> = {
-  game: '游戏',
-  novel: '轻小说',
-  manga: '漫画',
+export const KIND_KEYS: Record<WorkKind, MessageKey> = {
+  game: 'common.kind.game',
+  novel: 'common.kind.lightNovel',
+  manga: 'common.kind.manga',
 }
 
 export const KIND_PATHS: Record<WorkKind, string> = {
@@ -34,7 +35,8 @@ export const KIND_PATHS: Record<WorkKind, string> = {
   manga: 'mangas',
 }
 
-export const yearOf = (date: string | null | undefined) => date?.slice(0, 4) ?? '年份不详'
+export const yearOf = (date: string | null | undefined) =>
+  date?.slice(0, 4) ?? translate('common.yearUnknown')
 
 export function personWork({
   galgame,
@@ -154,7 +156,7 @@ export function knownWorks(works: PersonWork[], voices: VoiceRole[]) {
         title: work.title,
         sub: work.roles
           .map(code => roleLabel(code, work.kind === 'game' ? 'GAME' : 'SERIES'))
-          .join('、'),
+          .join(translate('common.listSeparator')),
         year: yearOf(work.date),
         rating: work.rating,
         portrait: false,

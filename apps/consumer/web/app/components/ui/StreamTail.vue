@@ -16,6 +16,7 @@
   )
 
   const emit = defineEmits<{ load: [] }>()
+  const { t } = useLocaleText()
 
   const sentinel = ref<ComponentPublicInstance | null>(null)
   const nearEnd = ref(false)
@@ -44,10 +45,12 @@
       <Spinner size="lg" />
     </Center>
     <Center v-else-if="failed" class="py-4">
-      <Button variant="ghost" tone="neutral" @click="emit('load')">重新加载</Button>
+      <Button variant="ghost" tone="neutral" @click="emit('load')">
+        {{ t('error.page.reload') }}
+      </Button>
     </Center>
     <Center v-else-if="done && hasItems" class="py-4">
-      <Text size="sm" tone="muted">没有更多了</Text>
+      <Text size="sm" tone="muted">{{ t('common.noMore') }}</Text>
     </Center>
   </Stack>
 </template>

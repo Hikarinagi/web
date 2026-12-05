@@ -23,10 +23,11 @@
     void router.push(browseRoute({ ...state.value, ...next, page: next.page ?? 1 }))
   }
 
+  const { t } = useLocaleText()
   useHikariSeoMeta({
-    title: 'Galgame 图鉴',
+    title: t('galgame.browse.title'),
     headerTitle: 'Galgame',
-    description: '按标签、发售年份、平台与品牌浏览 Galgame，找到你感兴趣的作品！',
+    description: t('galgames.browse.description'),
   })
 </script>
 

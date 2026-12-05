@@ -14,6 +14,7 @@
     fullscreen?: boolean
   }>()
   const title = defineModel<string>('title', { required: true })
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -32,7 +33,7 @@
           v-model="title"
           variant="bare"
           maxlength="200"
-          placeholder="标题"
+          :placeholder="t('common.title')"
           :class="
             cn(
               'h-auto pb-1.5 text-base font-semibold [--hn-input-px:0px]',
@@ -59,7 +60,7 @@
         class="text-(--editor-placeholder-color)"
         :style="{ minHeight: 'var(--composer-min-h)' }"
       >
-        分享你的发现、推荐…
+        {{ t('feed.composer.placeholder') }}
       </Text>
       <HikariEditor v-else :editor="editor" />
     </Stack>

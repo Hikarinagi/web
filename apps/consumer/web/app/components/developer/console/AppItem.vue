@@ -7,7 +7,7 @@
 
   const props = defineProps<{ app: DevelopersConsolePageData['apps'][number] }>()
 
-  const { d } = useLocaleText()
+  const { t, d } = useLocaleText()
   const createdAt = computed(() => d(new Date(props.app.created_at), 'numeric'))
 </script>
 
@@ -20,12 +20,14 @@
     <Stack gap="xs" class="min-w-0 flex-1">
       <Inline gap="sm" align="center" wrap>
         <Text as="span" weight="semibold">{{ app.client_name }}</Text>
-        <Tag v-if="!app.enabled">已停用</Tag>
+        <Tag v-if="!app.enabled">{{ t('developer.console.disabled') }}</Tag>
       </Inline>
       <Code class="truncate">{{ app.client_id }}</Code>
       <Inline gap="sm">
         <Text as="span" size="xs" tone="muted">scope {{ app.scope }}</Text>
-        <Text as="span" size="xs" tone="muted">创建于 {{ createdAt }}</Text>
+        <Text as="span" size="xs" tone="muted">
+          {{ t('developer.console.createdAt', { date: createdAt }) }}
+        </Text>
       </Inline>
     </Stack>
     <ChevronRight class="size-5 shrink-0 text-muted" aria-hidden="true" />

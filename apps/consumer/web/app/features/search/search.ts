@@ -1,4 +1,5 @@
 import type { ApiData } from '@hikarinagi/api-contract/v3'
+import type { MessageKey } from '~~/i18n/keys'
 
 export type InstantResult = ApiData<'/api/v3/search/instant', 'get'>
 export type InstantGroup = InstantResult['groups'][number]
@@ -17,14 +18,14 @@ export const SEARCH_TYPES = [
   'producer',
 ] as const satisfies readonly SearchType[]
 
-export const SEARCH_TYPE_LABELS: Record<SearchType, string> = {
-  galgame: 'Galgame',
-  light_novel: '轻小说',
-  light_novel_volume: '分卷',
-  character: '角色',
-  person: '人物',
-  producer: '厂商',
-  manga: '漫画',
+export const SEARCH_TYPE_LABELS: Record<SearchType, MessageKey> = {
+  galgame: 'search.type.galgame',
+  light_novel: 'common.kind.lightNovel',
+  light_novel_volume: 'search.type.lightNovelVolume',
+  character: 'common.kind.character',
+  person: 'common.kind.person',
+  producer: 'common.kind.producer',
+  manga: 'common.kind.manga',
 }
 
 const ENTITY_BASE: Record<SearchType, string> = {

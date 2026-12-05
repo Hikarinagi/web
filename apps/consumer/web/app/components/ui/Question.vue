@@ -8,11 +8,11 @@
   const props = defineProps({
     title: {
       type: String,
-      default: '说明',
+      default: undefined,
     },
     ariaLabel: {
       type: String,
-      default: '查看说明',
+      default: undefined,
     },
     tooltip: {
       type: null as unknown as PropType<string | false | null | undefined>,
@@ -30,13 +30,16 @@
     },
   })
 
+  const { t } = useLocaleText()
+  const titleText = computed(() => props.title ?? t('common.explanation'))
+  const ariaLabelText = computed(() => props.ariaLabel ?? t('ui.question.ariaLabel'))
   const visible = ref(false)
   onDeactivated(() => {
     visible.value = false
   })
   const tooltip = computed(() => {
     if (props.tooltip === false || props.tooltip === null) return null
-    return (props.tooltip ?? props.title) || null
+    return (props.tooltip ?? titleText.value) || null
   })
 
   const handleClick = () => {
@@ -54,13 +57,13 @@
     icon-only
     pill
     class="size-5"
-    :aria-label="ariaLabel"
+    :aria-label="ariaLabelText"
     @click="handleClick"
   >
     <CircleQuestionMark />
   </Button>
 
-  <Dialog v-model:open="visible" :title="title" :size="size">
+  <Dialog v-model:open="visible" :title="titleText" :size="size">
     <template #content>
       <Text as="div" tone="muted" size="sm" class="leading-6">
         <slot />

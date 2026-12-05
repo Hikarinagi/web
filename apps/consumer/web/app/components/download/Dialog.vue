@@ -14,18 +14,21 @@
   const { open, quote, quoting, creating, purchasing, run, blocked, needsCard, canStart } =
     props.flow
 
+  const { t } = useLocaleText()
   const busy = computed(() => creating.value || purchasing.value)
   const saving = computed(() => run.value?.state === 'saving' || run.value?.state === 'preparing')
   const primary = computed(() => {
-    if (needsCard.value) return '购买下载卡'
-    return props.flow.sink.value === 'fs' ? '保存到文件夹' : '保存到设备'
+    if (needsCard.value) return t('download.card.purchase')
+    return props.flow.sink.value === 'fs'
+      ? t('download.dialog.saveToFolder')
+      : t('download.dialog.saveToDevice')
   })
 </script>
 
 <template>
   <Dialog
     v-model:open="open"
-    title="下载"
+    :title="t('download.dialog.title')"
     :description="title"
     :size="slots.default ? 'lg' : 'sm'"
     :locked="busy"
@@ -40,17 +43,25 @@
     <template #footer>
       <template v-if="run">
         <Button :as="NuxtLink" to="/me/downloads" variant="ghost" tone="neutral">
-          前往下载中心
+          {{ t('download.dialog.center') }}
         </Button>
-        <Button v-if="saving" variant="ghost" tone="neutral" @click="flow.pause()">暂停</Button>
+        <Button v-if="saving" variant="ghost" tone="neutral" @click="flow.pause()">
+          {{ t('download.action.pause') }}
+        </Button>
         <Button v-else-if="run.state === 'paused' || run.state === 'error'" @click="flow.resume()">
-          继续
+          {{ t('download.action.resume') }}
         </Button>
-        <Button v-if="saving" @click="flow.background()">在后台继续</Button>
-        <Button v-else-if="run.state === 'done'" @click="flow.background()">完成</Button>
+        <Button v-if="saving" @click="flow.background()">
+          {{ t('download.dialog.background') }}
+        </Button>
+        <Button v-else-if="run.state === 'done'" @click="flow.background()">
+          {{ t('common.done') }}
+        </Button>
       </template>
       <template v-else>
-        <Button variant="ghost" tone="neutral" :disabled="busy" @click="open = false">取消</Button>
+        <Button variant="ghost" tone="neutral" :disabled="busy" @click="open = false">
+          {{ t('common.cancel') }}
+        </Button>
         <Button
           :disabled="!needsCard && !canStart"
           :loading="busy"

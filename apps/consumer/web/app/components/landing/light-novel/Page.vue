@@ -6,24 +6,27 @@
 
   defineOptions({ name: 'LandingLightNovelPage' })
   const props = defineProps<{ data: LightNovelsPageData }>()
+  const { t } = useLocaleText()
 
   const lead = computed(() =>
     [
       {
-        title: '在读系列的新卷',
+        title: t('landing.lightNovel.fresh'),
         items: props.data.fresh.map(item => ({
           work: novelWork(item),
           to: `/light-novel-volumes/${item.volume.id}`,
           note: [
             volumeLabel(item.volume),
-            item.volume.release_date ? `${dayLabel(item.volume.release_date)}发售` : '',
+            item.volume.release_date
+              ? t('common.released', { date: dayLabel(item.volume.release_date) })
+              : '',
           ]
             .filter(Boolean)
-            .join('，'),
+            .join(t('common.commaSeparator')),
         })),
       },
       {
-        title: '继续阅读',
+        title: t('landing.continueReading'),
         items: props.data.reading.map(item => ({
           work: {
             id: item.light_novel_id,
@@ -41,14 +44,14 @@
   const finished = computed(() =>
     props.data.finished.map(item => ({
       work: novelWork(item),
-      note: `共 ${item.volume_count} 卷`,
+      note: t('landing.volumeCount', { count: item.volume_count }),
     })),
   )
 </script>
 
 <template>
   <Stack gap="none" class="-mt-(--app-header-height) pb-16">
-    <VisuallyHidden as="h1">轻小说</VisuallyHidden>
+    <VisuallyHidden as="h1">{{ t('common.kind.lightNovel') }}</VisuallyHidden>
     <LandingVolumeStage v-if="data.volumes.length" :volumes="data.volumes" :today="data.today" />
     <Stack
       gap="none"
@@ -66,14 +69,14 @@
       <LandingSection
         v-for="row in data.similar"
         :key="row.ref.id"
-        :title="`与《${row.ref.title}》相似`"
+        :title="t('landing.similar', { title: row.ref.title })"
       >
         <LandingSimilar :works="row.items.map(novelWork)" ratio="2/3" />
       </LandingSection>
-      <LandingSection v-if="finished.length" title="已完结且全卷可读">
+      <LandingSection v-if="finished.length" :title="t('landing.lightNovel.finished')">
         <LandingChart :rows="finished" ratio="2/3" :columns="4" />
       </LandingSection>
-      <LandingSection title="为你推荐">
+      <LandingSection :title="t('landing.forYou')">
         <LandingFeed
           :key="data.feed.cursor ?? 'end'"
           path="/api/v3/landing/light-novels/feed"

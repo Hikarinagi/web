@@ -20,6 +20,12 @@
   const visible = defineModel<boolean>('visible', { required: true })
   const emit = defineEmits<{ vote: [mediaId: number]; retract: [] }>()
 
+  const { t } = useLocaleText()
+  const kindLabel = (kind: string) => {
+    const key = COVER_KIND_LABELS[kind]
+    return key ? t(key) : ''
+  }
+
   const groups = computed(() => {
     const tally = new Map(props.state.covers.map(cover => [cover.media_id, cover.votes]))
     const releases = new Map(props.products.map(product => [product.id, product]))
@@ -33,11 +39,11 @@
         title: titleText(release?.title),
         details: [
           dateText(release?.release?.date, release?.release?.precision),
-          release?.platforms.map(platformLabel).join('、'),
-          release?.languages.map(langLabel).join('、'),
+          release?.platforms.map(platformLabel).join(t('common.listSeparator')),
+          release?.languages.map(langLabel).join(t('common.listSeparator')),
         ]
           .filter(Boolean)
-          .join('　'),
+          .join(t('common.spaceSeparator')),
         covers: covers.map(cover => ({
           media: cover.media,
           ratio:
@@ -47,7 +53,7 @@
           votes: tally.get(cover.media.id) ?? cover.votes,
           mine: props.state.my_media_id === cover.media.id,
           shown: props.state.shown_media_id === cover.media.id,
-          kind: cover.kind ? COVER_KIND_LABELS[cover.kind] : '',
+          kind: cover.kind ? kindLabel(cover.kind) : '',
           language:
             cover.language && (release?.languages.length ?? 0) > 1 ? langLabel(cover.language) : '',
         })),
@@ -63,7 +69,7 @@
 </script>
 
 <template>
-  <Drawer v-model:open="visible" title="封面投票" size="lg" :locked="busy">
+  <Drawer v-model:open="visible" :title="t('galgame.coverVote.title')" size="lg" :locked="busy">
     <template #content>
       <Stack gap="lg">
         <Stack v-for="group in groups" :key="group.id" gap="sm">
@@ -82,13 +88,13 @@
               :src="cover.media"
               :ratio="cover.ratio"
               preview
-              alt="候选封面"
+              :alt="t('galgame.coverVote.candidate')"
               class="w-28 shrink-0 overflow-hidden rounded-md bg-subtle"
               :processing="{ width: 320, quality: 88, fit: 'scale-down' }"
             />
             <Stack gap="sm" class="min-w-0 flex-1">
               <Inline v-if="cover.shown || cover.kind || cover.language" gap="xs">
-                <Tag v-if="cover.shown" tone="accent">当前封面</Tag>
+                <Tag v-if="cover.shown" tone="accent">{{ t('galgame.coverVote.current') }}</Tag>
                 <Tag v-if="cover.kind" variant="outline" tone="neutral">{{ cover.kind }}</Tag>
                 <Tag v-if="cover.language" variant="outline" tone="neutral">
                   {{ cover.language }}
@@ -100,7 +106,7 @@
                 :weight="cover.mine ? 'medium' : 'normal'"
                 class="tabular-nums"
               >
-                {{ cover.votes }} 票
+                {{ t('galgame.coverVote.votes', { votes: cover.votes }) }}
               </Text>
             </Stack>
             <Button
@@ -111,7 +117,7 @@
               class="shrink-0"
               @click="pick(cover.mine, cover.media.id)"
             >
-              {{ cover.mine ? '已投' : '投这张' }}
+              {{ cover.mine ? t('galgame.coverVote.voted') : t('galgame.coverVote.vote') }}
             </Button>
           </Inline>
         </Stack>
@@ -120,9 +126,9 @@
 
     <template #footer>
       <Inline align="center" gap="xs" justify="start" class="w-full">
-        <Text size="sm" tone="muted">选择你认为最适合展示给大家的封面，你也可以</Text>
+        <Text size="sm" tone="muted">{{ t('galgame.coverVote.hint') }}</Text>
         <Button :as="NuxtLink" :to="editPath" target="_blank" variant="link" size="sm">
-          添加新封面
+          {{ t('galgame.coverVote.add') }}
         </Button>
       </Inline>
     </template>

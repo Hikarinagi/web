@@ -3,12 +3,14 @@
   import { AnimatePresence, motion } from 'motion-v'
   import { ChevronUp, Trash2 } from '@lucide/vue'
   import { TRANSITION } from '~/lib/motion'
-  import { COMPOSER_KIND_OPTIONS } from './composables/useComposer'
+  import { composerKindOptions } from './composables/useComposer'
 
   defineOptions({ name: 'FeedComposerControls' })
 
   defineProps<{ expanded: boolean; hasContent: boolean }>()
   const emit = defineEmits<{ clear: []; collapse: []; 'switch-article': [] }>()
+  const { t } = useLocaleText()
+  const kindOptions = composerKindOptions()
 
   function onKind(value: string | number | undefined) {
     if (value === 'article') emit('switch-article')
@@ -27,7 +29,12 @@
         :transition="TRANSITION"
         class="overflow-hidden"
       >
-        <IconButton label="清空草稿" tone="danger" size="sm" @click.stop="emit('clear')">
+        <IconButton
+          :label="t('feed.composer.clearDraft')"
+          tone="danger"
+          size="sm"
+          @click.stop="emit('clear')"
+        >
           <Trash2 />
         </IconButton>
       </motion.div>
@@ -43,7 +50,7 @@
         :transition="TRANSITION"
         class="overflow-hidden"
       >
-        <IconButton label="收起" size="sm" @click.stop="emit('collapse')">
+        <IconButton :label="t('common.collapse')" size="sm" @click.stop="emit('collapse')">
           <ChevronUp />
         </IconButton>
       </motion.div>
@@ -51,7 +58,7 @@
 
     <SegmentedControl
       model-value="post"
-      :options="COMPOSER_KIND_OPTIONS"
+      :options="kindOptions"
       size="sm"
       class="shrink-0"
       @mousedown.prevent

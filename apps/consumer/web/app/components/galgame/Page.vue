@@ -86,19 +86,20 @@
       ? nearbyBrandWorks(props.data.brand_works, props.galgameId).map(work => work.id)
       : []),
   ])
+  const { t } = useLocaleText()
   const sections = computed(() =>
     [
-      { id: 'intro', label: '简介', shown: true },
-      { id: 'cast', label: '角色', shown: props.data.characters.length > 0 },
-      { id: 'reviews', label: '短评', shown: true },
-      { id: 'releases', label: '版本', shown: true },
+      { id: 'intro', label: t('common.intro'), shown: true },
+      { id: 'cast', label: t('common.kind.character'), shown: props.data.characters.length > 0 },
+      { id: 'reviews', label: t('galgame.nav.reviews'), shown: true },
+      { id: 'releases', label: t('galgame.nav.releases'), shown: true },
       {
         id: 'credits',
-        label: '制作',
+        label: t('galgame.nav.credits'),
         shown: props.data.credits.groups.length > 0 || props.data.credits.translators.length > 0,
       },
-      { id: 'related', label: '相关', shown: props.data.relations.length > 0 },
-      { id: 'recommend', label: '推荐', shown: recommendShown.value },
+      { id: 'related', label: t('galgame.nav.related'), shown: props.data.relations.length > 0 },
+      { id: 'recommend', label: t('common.recommended'), shown: recommendShown.value },
     ].filter(section => section.shown),
   )
   const { active, go } = useActiveSection(() => sections.value.map(section => section.id))

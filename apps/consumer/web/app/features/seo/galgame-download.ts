@@ -1,6 +1,7 @@
 import type { GalgameDownloadsPageData } from '~~/server/api/pages/galgames/[id]/downloads.get'
 import { breadcrumbNode } from './shared'
 import { zhText } from '~/utils/seo'
+import { translate } from '~/utils/i18n'
 
 export function galgameDownloadSeo(data: GalgameDownloadsPageData) {
   const g = data.galgame
@@ -10,21 +11,30 @@ export function galgameDownloadSeo(data: GalgameDownloadsPageData) {
   const fileCount = resources.reduce((total, resource) => total + resource.files.length, 0)
   const platforms = [...new Set(resources.flatMap(resource => resource.platform))]
 
-  const maker = developer ? `${developer}的` : ''
-  const countText = fileCount ? `，共 ${fileCount} 个文件` : ''
-  const platformText = platforms.length ? `，支持 ${platforms.join('、')} 平台` : ''
-  const fallbackDesc = `「${name}」${maker}Galgame 资源下载${countText}${platformText}。资源由 Shionlib 提供，可前往 Shionlib 下载`
+  const maker = developer ? translate('seo.galgameDownload.maker', { developer }) : ''
+  const countText = fileCount ? translate('seo.galgameDownload.files', { count: fileCount }) : ''
+  const platformText = platforms.length
+    ? translate('seo.galgameDownload.platforms', {
+        platforms: platforms.join(translate('common.listSeparator')),
+      })
+    : ''
+  const fallbackDesc = translate('seo.galgameDownload.description', {
+    name,
+    maker,
+    files: countText,
+    platforms: platformText,
+  })
 
   return {
-    title: `「${name}」Galgame 资源下载`,
-    headerTitle: `${name} 资源下载`,
+    title: translate('seo.galgameDownload.title', { name }),
+    headerTitle: translate('seo.galgameDownload.headerTitle', { name }),
     description: [zhText(g.trans_intro), fallbackDesc],
     schema: [
       breadcrumbNode([
-        { name: '首页', item: '/' },
+        { name: translate('seo.home'), item: '/' },
         { name: 'Galgame', item: '/galgames' },
         { name, item: `/galgames/${g.id}` },
-        { name: '资源下载', item: `/galgames/${g.id}/downloads` },
+        { name: translate('common.downloads'), item: `/galgames/${g.id}/downloads` },
       ]),
     ],
   }

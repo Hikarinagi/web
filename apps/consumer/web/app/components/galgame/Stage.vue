@@ -15,6 +15,7 @@
   const index = defineModel<number>('index', { required: true })
   defineEmits<{ gallery: [index: number]; cover: []; rate: [] }>()
 
+  const { t } = useLocaleText()
   const images = computed(() => props.data.galgame.images.filter(image => image.src.trim()))
   const cover = useGalgameCover(() => props.data.galgame)
   const backdrop = computed(() => images.value[index.value] ?? cover.value)
@@ -47,7 +48,7 @@
         <HikariImage
           :key="backdrop?.src ?? 'none'"
           :src="backdrop"
-          :alt="soft ? '' : `${title} 的游戏画面`"
+          :alt="soft ? '' : t('galgame.stage.screenshot', { title })"
           :preload="{ fetchPriority: 'high' }"
           :processing="backdropProcessing"
           class="absolute inset-0 size-full"
@@ -98,10 +99,10 @@
               />
               <Inline gap="md" :wrap="false">
                 <Text size="sm" tone="muted" class="tabular-nums">
-                  {{ stats.rated_count }} 人评分
+                  {{ t('common.ratedCount', { count: stats.rated_count }) }}
                 </Text>
                 <Text size="sm" tone="muted" class="tabular-nums">
-                  {{ stats.played_count }} 人玩过
+                  {{ t('galgame.stage.played', { count: stats.played_count }) }}
                 </Text>
               </Inline>
             </Stack>
@@ -139,7 +140,7 @@
             as="button"
             type="button"
             :padded="false"
-            :aria-label="`第 ${i + 1} 张画面`"
+            :aria-label="t('galgame.stage.screenshotIndex', { index: i + 1 })"
             :aria-pressed="i === index"
             :class="
               cn(
@@ -165,7 +166,7 @@
             class="shrink-0"
             @click="$emit('gallery', index)"
           >
-            查看全部 {{ images.length }} 张
+            {{ t('galgame.stage.viewAllImages', { count: images.length }) }}
           </Button>
         </Inline>
       </ScrollRail>

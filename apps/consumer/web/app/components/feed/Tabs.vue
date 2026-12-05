@@ -10,6 +10,7 @@
   const emit = defineEmits<{ select: [FeedScope] }>()
 
   const { tabs, active, select } = useFeedTabs(key => emit('select', key))
+  const { t } = useLocaleText()
 
   const indicatorId = useId()
 </script>
@@ -43,7 +44,7 @@
           )
         "
       >
-        {{ tab.label }}
+        {{ t(tab.label) }}
       </Text>
       <Stack gap="none" as="span" class="relative h-0.5 w-6">
         <Highlight
@@ -82,7 +83,7 @@
       />
       <component :is="tab.icon" class="size-4 shrink-0" aria-hidden="true" />
       <Text as="span" size="sm" :class="active === tab.key ? 'font-bold' : 'font-medium'">
-        {{ tab.label }}
+        {{ t(tab.label) }}
       </Text>
     </motion.button>
   </Stack>

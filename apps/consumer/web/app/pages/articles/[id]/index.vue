@@ -36,6 +36,8 @@
     schemaOrg: seo.value?.schema,
   })
 
+  const { t } = useLocaleText()
+
   if (data.value) {
     const a = data.value.article
     provide(COMMENT_DETAIL_ACTIONS_KEY, {
@@ -44,7 +46,13 @@
         type: 'article',
         id: a.id,
         favorited: data.value.favorite?.favorited ?? false,
-        pickerTitle: `将这篇${a.related_galgame_rate_id || a.related_light_novel_rate_id ? '长评' : '文章'}添加到收藏夹`,
+        pickerTitle: t('common.favoritePickerThis', {
+          kind: t(
+            a.related_galgame_rate_id || a.related_light_novel_rate_id
+              ? 'common.kind.review'
+              : 'common.kind.article',
+          ),
+        }),
       },
       shareTo: `/articles/${a.id}`,
     })

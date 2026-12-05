@@ -1,0 +1,40 @@
+export default {
+  decoration: {
+    infoLabel: '装扮说明',
+    frames: '头像框',
+    badges: '徽章',
+    badgeLimit: '最多同时佩戴 {limit} 枚（已佩戴 {count} / {limit}）',
+    catalog: '装扮图鉴',
+    category: {
+      PERMANENT: '常驻',
+      ACHIEVEMENT: '成就',
+      LIMITED: '限定',
+    },
+    locked: '未解锁',
+    notForSale: '非卖',
+    type: '装扮类型',
+    emptyCatalog: '还没有上架的装扮',
+    emptyFrames: '还没有头像框',
+    emptyBadges: '还没有徽章',
+    noFrame: '未佩戴头像框',
+    none: '不佩戴',
+  },
+  item: {
+    soldOutHint: '本月已达{action}上限，下月可继续{action}',
+    soldOut: '已达本月上限',
+    held: '持有 {count} {unit}',
+    purchased: '本月已{action} {purchased} {unit}',
+    purchasedWithLimit: '本月已{action} {purchased} / {limit} {unit}',
+    unit: '张',
+    downloadCard: {
+      description: '用于下载小说分卷和漫画',
+      added: '下载卡已加入道具库',
+      empty: '暂无下载卡',
+    },
+    makeUpCard: {
+      added: '补签卡已加入道具库',
+      empty: '暂无补签卡',
+      expires: '{date} 到期',
+    },
+  },
+}

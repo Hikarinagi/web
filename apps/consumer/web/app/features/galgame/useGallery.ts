@@ -27,7 +27,9 @@ export function useGallery(
     const { images, cover, title } = source()
     return [
       ...images.map(image => ({ id: String(image.id), image, alt: title })),
-      ...(cover ? [{ id: 'cover', image: cover, alt: `${title} 封面` }] : []),
+      ...(cover
+        ? [{ id: 'cover', image: cover, alt: translate('common.coverAlt', { title }) }]
+        : []),
     ]
   })
   const items = computed<LightboxItem[]>(() =>

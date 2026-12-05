@@ -5,18 +5,19 @@ import { usePurchaseDialog } from '~/features/purchase/usePurchaseDialog'
 
 export type BackendAiCredits = ApiData<'/api/v3/user/me/ai-credits', 'get'>
 
-export const AI_CREDITS_NAME = 'AI 积分'
-export const AI_CREDITS_DESCRIPTION = '用于召唤某种神秘力量的小道具'
 export const AI_CREDITS_IMAGE = { src: aiCreditsUrl }
 
 export function aiCreditsItem(credits: BackendAiCredits) {
   return {
-    name: AI_CREDITS_NAME,
-    description: AI_CREDITS_DESCRIPTION,
+    name: translate('items.aiCredits.name'),
+    description: translate('items.aiCredits.description'),
     image: AI_CREDITS_IMAGE,
     price: credits.pack_price,
-    unit: { size: credits.pack_credits, label: '积分' },
-    details: [`持有 ${credits.balance} 积分`, '长期有效'],
+    unit: { size: credits.pack_credits, label: translate('items.aiCredits.unit') },
+    details: [
+      translate('items.aiCredits.held', { count: credits.balance }),
+      translate('common.permanent'),
+    ],
   }
 }
 
@@ -35,7 +36,7 @@ export function useAiCredits() {
     if (!current) return
     dialog.open({
       ...aiCreditsItem(current),
-      title: `购买 ${AI_CREDITS_NAME}`,
+      title: translate('items.aiCredits.purchase', { name: translate('items.aiCredits.name') }),
       balance: current.points,
       maxQuantity: Math.min(Math.floor(current.points / current.pack_price), 100_000),
       onConfirm: async quantity => {
@@ -43,7 +44,9 @@ export function useAiCredits() {
           method: 'POST',
           body: { quantity },
         })
-        toast.success(`${AI_CREDITS_NAME}已加入道具库`)
+        toast.success(
+          translate('items.aiCredits.added', { name: translate('items.aiCredits.name') }),
+        )
         await onPurchased?.(credits.value)
       },
     })

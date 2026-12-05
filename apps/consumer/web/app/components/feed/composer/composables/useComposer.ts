@@ -31,10 +31,12 @@ import type { FeedItemByType } from '~/features/feed/feed'
 
 export const POST_MAX_COVERS = 9
 export const POST_MAX_TOPICS = 5
-export const COMPOSER_KIND_OPTIONS = [
-  { value: 'post', label: '图文' },
-  { value: 'article', label: '文章' },
-]
+export function composerKindOptions() {
+  return [
+    { value: 'post', label: translate('common.kind.post') },
+    { value: 'article', label: translate('common.kind.article') },
+  ]
+}
 const TITLE_MAX = 200
 
 export interface ComposerTopic {
@@ -168,7 +170,7 @@ export function useComposer(
   function addWork(work: ComposerWork) {
     if (relatedWorks.value.some(w => w.work_type === work.work_type && w.id === work.id)) return
     if (relatedWorksFull.value) {
-      toast.warning(`最多关联 ${relatedWorksLimit.value} 个作品`)
+      toast.warning(translate('feed.composer.worksLimit', { count: relatedWorksLimit.value }))
       return
     }
     relatedWorks.value = [...relatedWorks.value, work]
@@ -232,7 +234,7 @@ export function useComposer(
     summariesRef,
     documentEmojiSetsRef,
     entityCardLimit: limits.value.post_entity_cards,
-    placeholder: '分享你的发现、推荐…',
+    placeholder: translate('feed.composer.placeholder'),
     editorProps: {
       handleKeyDown(_view, event) {
         if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) return trySubmit()
@@ -260,7 +262,6 @@ export function useComposer(
       return
     }
     restoreDraft()
-    // 进入话题/板块页时预填该话题 tag(板块无 chip UI,仅在提交时带上 section_id)。
     if (options.topic) addTopic(options.topic)
     if (options.work) addWork(options.work)
   })
@@ -339,7 +340,6 @@ export function useComposer(
   }
 
   const prependFeed = usePrependFeed()
-  // 在话题/板块页发帖，乐观插入也要补到当前关系流(已 tag,刷新本会出现，这里即时呈现)。
   const prependRelation = options.topic
     ? usePrependFeed(topicStoreId(options.topic.id))
     : options.sectionId
@@ -423,7 +423,8 @@ export function useComposer(
       const content_json = pollDef.value
         ? { ...doc, content: [...(doc.content ?? []), pollNodeJson(pollDef.value)] }
         : doc
-      const resolvedTitle = title.value.trim() || firstLine(ed.getText()) || '分享'
+      const resolvedTitle =
+        title.value.trim() || firstLine(ed.getText()) || translate('feed.composer.defaultTitle')
       const topicIds = topics.value.filter(t => t.id > 0).map(t => t.id)
       if (isEdit.value && options.editId != null) {
         await hikariRequest<'/api/v3/posts/{id}', 'patch'>('/api/v3/posts/{id}', {

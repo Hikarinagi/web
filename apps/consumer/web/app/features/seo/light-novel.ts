@@ -16,14 +16,24 @@ export function lightNovelSeo(data: LightNovelPageData, t: typeof translate) {
   const status = publicationStatusLabel(ln.publication_status, t)
   const readable = data.volumes.some(volume => volume.online_reading_available)
 
-  const parts = [author ? `${author}创作` : '', bunko ? `${bunko}出版` : '']
+  const parts = [
+    author ? t('seo.author', { author }) : '',
+    bunko ? t('seo.publisher', { publisher: bunko }) : '',
+  ]
     .filter(Boolean)
-    .join('、')
-  const byText = parts ? `是${parts}的轻小说` : `是一部轻小说`
-  const meta = [total ? `共 ${total} 卷` : '', status].filter(Boolean).join('，')
-  const metaText = meta ? `，${meta}` : ''
-  const readText = readable ? '免费在线阅读，' : ''
-  const fallbackDesc = `「${name}」${byText}${metaText}。在 Hikarinagi ${readText}查看角色、评分与各卷发售信息`
+    .join(t('common.listSeparator'))
+  const byText = parts ? t('seo.lightNovel.by', { parts }) : t('seo.lightNovel.byPlain')
+  const meta = [total ? t('seo.lightNovel.volumes', { count: total }) : '', status]
+    .filter(Boolean)
+    .join(t('common.commaSeparator'))
+  const metaText = meta ? `${t('common.commaSeparator')}${meta}` : ''
+  const readText = readable ? t('seo.lightNovel.readable') : ''
+  const fallbackDesc = t('seo.lightNovel.description', {
+    name,
+    by: byText,
+    meta: metaText,
+    read: readText,
+  })
 
   const book: Record<string, unknown> = { '@type': 'Book' }
   book.name = name
@@ -35,14 +45,18 @@ export function lightNovelSeo(data: LightNovelPageData, t: typeof translate) {
   if (rating) book.aggregateRating = rating
 
   return {
-    title: `「${name}」${author ? `${author} ` : ''}轻小说${readable ? '在线阅读' : ''}`,
+    title: t('seo.lightNovel.title', {
+      name,
+      author: author ? `${author} ` : '',
+      read: readable ? t('seo.lightNovel.titleReadable') : '',
+    }),
     headerTitle: name,
     description: [zhText(ln.summary_cn), zhText(ln.summary), fallbackDesc],
     schema: [
       book,
       breadcrumbNode([
-        { name: '首页', item: '/' },
-        { name: '轻小说', item: '/light-novels' },
+        { name: t('seo.home'), item: '/' },
+        { name: t('common.kind.lightNovel'), item: '/light-novels' },
         { name, item: `/light-novels/${ln.id}` },
       ]),
     ],

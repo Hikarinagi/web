@@ -25,12 +25,20 @@
   await redirectIfMerged(data)
 
   const name = computed(() => (data.value ? entityTitle('producer', data.value.producer) : ''))
+  const { t } = useLocaleText()
   const title = computed(() =>
-    relation === 'mangas' && data.value?.producer.type === 'MAGAZINE' ? '连载作品' : config.title,
+    t(
+      relation === 'mangas' && data.value?.producer.type === 'MAGAZINE'
+        ? 'producers.serialized'
+        : config.title,
+    ),
   )
 
   useHikariSeoMeta({
-    title: () => (name.value ? [`${name.value}的${title.value}`, title.value] : title.value),
+    title: () =>
+      name.value
+        ? [t('common.nameOf', { name: name.value, title: title.value }), title.value]
+        : title.value,
   })
 </script>
 
@@ -41,7 +49,7 @@
     <Stack gap="none" class="mx-auto w-full max-w-app px-6 py-10">
       <EntityRelationView
         :back-to="`/producers/${id}`"
-        :back-label="`返回 ${name}`"
+        :back-label="t('common.backTo', { name })"
         :title="title"
         :mode="config.mode"
         :variant="config.variant"

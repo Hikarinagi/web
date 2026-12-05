@@ -5,6 +5,7 @@
   defineOptions({ inheritAttrs: false })
 
   const { isFollowing, toggling, confirmOpen, toggleFollow, unfollow } = useUserCardFollow()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -20,7 +21,7 @@
     <template #icon>
       <component :is="isFollowing ? UserCheck : UserPlus" />
     </template>
-    {{ isFollowing ? '已关注' : '关注' }}
+    {{ isFollowing ? t('common.following') : t('common.follow') }}
   </Button>
 
   <UserUnfollowDialog v-model:open="confirmOpen" :confirm="unfollow" />

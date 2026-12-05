@@ -44,14 +44,14 @@
 
     <Stack gap="xs" class="min-w-0 flex-1">
       <Inline align="center" gap="sm" :wrap="false" class="min-w-0">
-        <Tag v-if="badge" :tone="badge.tone" size="sm" class="shrink-0">{{ badge.label }}</Tag>
+        <Tag v-if="badge" :tone="badge.tone" size="sm" class="shrink-0">{{ t(badge.label) }}</Tag>
         <Tag v-if="item.visible === 'PRIVATE'" tone="neutral" size="sm" class="shrink-0">
           {{ t('space.manage.private') }}
         </Tag>
         <Text weight="medium" truncate>{{ item.title || t('space.manage.untitled') }}</Text>
       </Inline>
       <Inline align="center" gap="md" :wrap="false">
-        <Text size="xs" tone="muted">{{ managedTypeLabel(item) }}</Text>
+        <Text size="xs" tone="muted">{{ t(managedTypeLabel(item)) }}</Text>
         <Inline align="center" gap="xs" :wrap="false">
           <Eye class="size-3.5 text-muted" />
           <Text size="xs" tone="muted" class="tabular-nums">{{ item.view_count }}</Text>
@@ -66,7 +66,7 @@
 
     <Inline align="center" gap="xs" :wrap="false" class="hidden shrink-0 sm:flex">
       <Button variant="ghost" tone="neutral" size="sm" @click="emit('edit', item)">
-        {{ managedEditLabel(item) }}
+        {{ t(managedEditLabel(item)) }}
       </Button>
       <Button
         v-if="item.status === 'PUBLISHED'"
@@ -96,7 +96,7 @@
       <template #content>
         <DropdownMenuItem @select="emit('edit', item)">
           <template #icon><Pencil /></template>
-          {{ managedEditLabel(item) }}
+          {{ t(managedEditLabel(item)) }}
         </DropdownMenuItem>
         <DropdownMenuItem
           v-if="item.status === 'PUBLISHED'"

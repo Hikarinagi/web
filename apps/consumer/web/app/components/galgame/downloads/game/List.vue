@@ -27,6 +27,7 @@
   defineOptions({ name: 'GalgameDownloadsGameList' })
   const props = defineProps<{ downloads: GalgameDownloadsPageData['downloads'] }>()
 
+  const { t } = useLocaleText()
   const search = ref('')
 
   const rows = computed<FileRow[]>(() =>
@@ -37,14 +38,14 @@
   const selects = computed(() => [
     {
       key: 'language',
-      label: '语言',
+      label: t('galgame.facts.language'),
       options: sortLanguages([...new Set(rows.value.flatMap(row => row.resource.language))]).map(
         code => ({ value: code, label: languageLabel(code) }),
       ),
     },
     {
       key: 'platform',
-      label: '平台',
+      label: t('galgame.facts.platform'),
       options: sortPlatforms([...new Set(rows.value.flatMap(row => row.resource.platform))]).map(
         code => ({ value: code, label: platformLabel(code) }),
       ),
@@ -52,14 +53,14 @@
   ])
 
   const resourceLanguages = (resource: Resource) =>
-    sortLanguages(resource.language).map(languageLabel).join('、')
+    sortLanguages(resource.language).map(languageLabel).join(t('common.listSeparator'))
   const resourcePlatform = (resource: Resource) =>
-    sortPlatforms(resource.platform).map(platformLabel).join('、')
+    sortPlatforms(resource.platform).map(platformLabel).join(t('common.listSeparator'))
 
   const columns: DataTableColumn<FileRow>[] = [
     {
       key: 'file_name',
-      label: '文件',
+      label: t('galgame.downloads.table.file'),
       filter: (row, query) =>
         [
           row.file_name,
@@ -69,7 +70,7 @@
     },
     {
       key: 'language',
-      label: '语言',
+      label: t('galgame.facts.language'),
       accessor: row => resourceLanguages(row.resource),
       filterValue: (row, value) => row.resource.language.includes(String(value)),
       headerClass: 'max-md:hidden',
@@ -77,7 +78,7 @@
     },
     {
       key: 'platform',
-      label: '平台',
+      label: t('galgame.facts.platform'),
       accessor: row => resourcePlatform(row.resource),
       filterValue: (row, value) => row.resource.platform.includes(String(value)),
       headerClass: 'max-md:hidden',
@@ -85,7 +86,7 @@
     },
     {
       key: 'file_size',
-      label: '大小',
+      label: t('galgame.downloads.table.size'),
       align: 'end',
       sortable: true,
       accessor: row => Number(row.file_size),
@@ -94,7 +95,7 @@
     },
     {
       key: 'downloads',
-      label: '下载量',
+      label: t('galgame.downloads.table.downloads'),
       align: 'end',
       sortable: true,
       accessor: row => row.resource.downloads,
@@ -103,7 +104,7 @@
     },
     {
       key: 'updated',
-      label: '更新时间',
+      label: t('galgame.downloads.table.updated'),
       sortable: true,
       accessor: row => new Date(row.resource.updated),
       headerClass: 'max-md:hidden whitespace-nowrap',
@@ -111,7 +112,7 @@
     },
     {
       key: 'actions',
-      label: '操作',
+      label: t('galgame.downloads.table.actions'),
       align: 'end',
       pin: 'end',
       filterable: false,
@@ -122,12 +123,16 @@
 </script>
 
 <template>
-  <Empty v-if="!downloads" title="无法加载下载列表" description="请刷新页面，稍后再试" />
+  <Empty
+    v-if="!downloads"
+    :title="t('galgame.downloads.game.loadFailed')"
+    :description="t('galgame.downloads.retryLater')"
+  />
 
   <Empty
     v-else-if="!downloads.resources.length"
-    title="暂无可下载资源"
-    description="这部作品还没有资源上传"
+    :title="t('galgame.downloads.game.empty')"
+    :description="t('galgame.downloads.game.emptyDescription')"
   >
     <template #icon><HardDriveDownload /></template>
   </Empty>
@@ -138,13 +143,13 @@
       :rows="rows"
       :columns="columns"
       row-key="id"
-      label="游戏文件"
-      empty-text="没有匹配的文件"
+      :label="t('galgame.downloads.game.label')"
+      :empty-text="t('galgame.downloads.game.noMatch')"
     >
       <template #toolbar="{ columnFilters, api }">
         <GalgameDownloadsFilters
           v-model:search="search"
-          placeholder="搜索文件名、署名和备注"
+          :placeholder="t('galgame.downloads.game.search')"
           :selects="selects"
           :column-filters="columnFilters"
           @filter="api.setFilter"
@@ -158,12 +163,16 @@
             <CopyButton
               v-if="row.file_hash"
               :text="row.file_hash"
-              :label="`复制 ${(row.hash_algorithm ?? 'hash').toUpperCase()} 校验和`"
+              :label="
+                t('galgame.downloads.game.copyHash', {
+                  algorithm: (row.hash_algorithm ?? 'hash').toUpperCase(),
+                })
+              "
               tooltip
             />
           </Inline>
           <Text v-if="row.resource.translators.length" size="sm" tone="muted">
-            {{ row.resource.translators.join('、') }}
+            {{ row.resource.translators.join(t('common.listSeparator')) }}
           </Text>
           <Text
             v-if="row.resource.note"
@@ -188,7 +197,7 @@
             variant="soft"
             class="w-fit md:hidden"
           >
-            前往下载
+            {{ t('galgame.downloads.table.go') }}
             <template #trailing><ExternalLink /></template>
           </Button>
         </Stack>
@@ -227,7 +236,7 @@
           size="sm"
           variant="soft"
         >
-          前往下载
+          {{ t('galgame.downloads.table.go') }}
           <template #trailing><ExternalLink /></template>
         </Button>
       </template>

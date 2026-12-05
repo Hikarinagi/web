@@ -1,11 +1,5 @@
-import type { EntityLabel } from './entity'
-
-const PLACEHOLDER_VALUES = new Set(['未知', '暂无', '暂無', '无', '-', ''])
-
-export function labelValue(labels: EntityLabel[] | null | undefined, key: string): string | null {
-  const value = labels?.find(label => label.key === key)?.value?.trim()
-  return value && !PLACEHOLDER_VALUES.has(value) ? value : null
-}
+import { translate, tryTranslate } from '~/utils/i18n'
+import type { MessageKey } from '~~/i18n/keys'
 
 export function workYear(date: string | null | undefined): number | null {
   if (!date) return null
@@ -13,23 +7,16 @@ export function workYear(date: string | null | undefined): number | null {
   return Number.isNaN(parsed.getTime()) ? null : parsed.getFullYear()
 }
 
-const PRODUCER_LN_RELATION_LABELS: Record<string, string> = { publisher: '出版', bunko: '文库' }
-
-export function producerLnRelationLabel(relation: string): string {
-  return PRODUCER_LN_RELATION_LABELS[relation] ?? relation
+const PRODUCER_LN_RELATION_KEYS: Record<string, MessageKey> = {
+  publisher: 'common.lnProducerRelation.publisher',
+  bunko: 'common.lnProducerRelation.bunko',
 }
 
-export const PRODUCER_RELATION_LABELS: Record<string, string> = {
-  PARENT: '母公司',
-  SUBSIDIARY: '子公司',
-  IMPRINT: '旗下厂牌',
-  IMPRINT_PARENT: '母厂牌',
-  SPAWNED: '衍生',
-  ORIGINATED: '源自',
-  OLD_NAME: '曾用名',
-  NEW_NAME: '现用名',
+export function producerLnRelationLabel(relation: string): string {
+  const key = PRODUCER_LN_RELATION_KEYS[relation]
+  return key ? translate(key) : relation
 }
 
 export function producerRelationLabel(relation: string): string {
-  return PRODUCER_RELATION_LABELS[relation] ?? relation
+  return tryTranslate(`entity.producerRelation.${relation}`) ?? relation
 }

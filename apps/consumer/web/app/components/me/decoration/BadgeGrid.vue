@@ -14,6 +14,7 @@
     limit: number
   }>()
   const emit = defineEmits<{ toggle: [number] }>()
+  const { t } = useLocaleText()
 
   const selected = computed(() => new Set(props.selectedIds))
   const atLimit = computed(() => props.selectedIds.length >= props.limit)
@@ -51,5 +52,5 @@
     </Flex>
   </SimpleGrid>
 
-  <Text v-else size="sm" tone="muted">还没有徽章</Text>
+  <Text v-else size="sm" tone="muted">{{ t('me.decoration.emptyBadges') }}</Text>
 </template>

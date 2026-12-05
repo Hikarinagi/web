@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
+import { tagConditionLabel } from '../../../app/features/browse/labels'
 import {
   excludeTag,
   includeTag,
   readTagGroups,
-  tagConditionLabel,
   tagConditions,
   withoutCondition,
 } from '../../../app/features/browse/tag-groups'

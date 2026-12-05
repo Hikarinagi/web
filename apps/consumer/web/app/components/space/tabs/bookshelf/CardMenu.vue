@@ -7,6 +7,7 @@
   const props = defineProps<{ kind: 'manga' | 'novel'; workId: number }>()
   const emit = defineEmits<{ removed: [] }>()
 
+  const { t } = useLocaleText()
   const removing = ref(false)
 
   async function remove() {
@@ -23,7 +24,7 @@
           { method: 'DELETE', path: { light_novel_id: props.workId } },
         )
       }
-      toast.success('已移出书架。再次阅读时将重新加入。')
+      toast.success(t('space.bookshelf.removed'))
       emit('removed')
     } finally {
       removing.value = false
@@ -32,14 +33,20 @@
 </script>
 
 <template>
-  <DropdownMenu label="更多操作" align="end" class="w-40">
-    <IconButton label="更多操作" size="sm" variant="ghost" tone="neutral" :loading="removing">
+  <DropdownMenu :label="t('common.moreActions')" align="end" class="w-40">
+    <IconButton
+      :label="t('common.moreActions')"
+      size="sm"
+      variant="ghost"
+      tone="neutral"
+      :loading="removing"
+    >
       <EllipsisVertical />
     </IconButton>
     <template #content>
       <DropdownMenuItem @select="remove">
         <template #icon><BookX /></template>
-        移出书架
+        {{ t('space.bookshelf.remove') }}
       </DropdownMenuItem>
     </template>
   </DropdownMenu>

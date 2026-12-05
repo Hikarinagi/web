@@ -17,6 +17,7 @@
 
   const auth = useAuthStore()
   const { requireLogin } = useAuthGate()
+  const { t } = useLocaleText()
   const ownerActions = usePostOwnerActions()
   const articleActions = useArticleOwnerActions()
 
@@ -37,10 +38,16 @@
     if (own?.type === 'post' || own?.type === 'article') {
       const id = own.id
       const run = own.type === 'post' ? () => ownerActions.edit(id) : () => articleActions.edit(id)
-      return [{ label: '编辑', iconComponent: Pencil, action: run }]
+      return [{ label: t('common.edit'), iconComponent: Pencil, action: run }]
     }
     return [
-      { label: '举报', iconComponent: Flag, danger: true, loginRequired: true, action: report },
+      {
+        label: t('common.report'),
+        iconComponent: Flag,
+        danger: true,
+        loginRequired: true,
+        action: report,
+      },
     ]
   })
 
@@ -53,7 +60,7 @@
   <Inline gap="sm" align="start" class="min-w-0 text-sm">
     <Tag v-if="isPinned" size="sm" class="shrink-0">
       <Pin class="size-3" />
-      置顶
+      {{ t('common.pinned') }}
     </Tag>
 
     <Flex
@@ -84,9 +91,9 @@
     <Inline v-else gap="xs" class="min-w-0 flex-1 text-muted">
       <Time v-if="!isPinned" :value="item.sort_time" format="relative" class="shrink-0" />
     </Inline>
-    <DropdownMenu label="更多操作" align="end">
+    <DropdownMenu :label="t('common.moreActions')" align="end">
       <IconButton
-        label="更多"
+        :label="t('common.more')"
         :tooltip="false"
         size="sm"
         aria-haspopup="menu"

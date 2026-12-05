@@ -5,6 +5,7 @@
   defineOptions({ name: 'AuthLoginPrompt' })
 
   const { toLogin, promptOpen } = useAuthGate()
+  const { t } = useLocaleText()
 
   function go(mode: AuthMode) {
     promptOpen.value = false
@@ -13,7 +14,7 @@
 </script>
 
 <template>
-  <Dialog v-model:open="promptOpen" title="欢迎来到 Hikarinagi" size="md">
+  <Dialog v-model:open="promptOpen" :title="t('auth.prompt.title')" size="md">
     <template #body>
       <Stack gap="lg" align="center" class="p-8 text-center">
         <Image
@@ -28,14 +29,18 @@
           class="size-16 rounded-2xl"
         />
         <Stack gap="xs">
-          <Text size="xl" weight="semibold">欢迎来到 <BrandMark inline /></Text>
-          <Text tone="muted">登录或注册，立刻解锁完整功能</Text>
+          <Text size="xl" weight="semibold">
+            <LocaleMessage keypath="auth.prompt.welcome">
+              <template #brand><BrandMark inline /></template>
+            </LocaleMessage>
+          </Text>
+          <Text tone="muted">{{ t('auth.prompt.subtitle') }}</Text>
         </Stack>
         <Stack gap="sm" class="w-full">
-          <Button size="lg" @click="go('login')">登录</Button>
-          <Button size="lg" variant="outline" tone="neutral" @click="go('register')"
-            >注册新账号</Button
-          >
+          <Button size="lg" @click="go('login')">{{ t('common.login') }}</Button>
+          <Button size="lg" variant="outline" tone="neutral" @click="go('register')">
+            {{ t('auth.prompt.register') }}
+          </Button>
         </Stack>
       </Stack>
     </template>

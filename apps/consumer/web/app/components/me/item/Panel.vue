@@ -5,6 +5,7 @@
   defineOptions({ name: 'MeItemPanel' })
 
   defineProps<{ data: ItemsPageData; refresh: () => Promise<unknown> }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -14,8 +15,8 @@
         <HikariPoint class="size-5 self-center" aria-hidden="true" />
         <Text as="span" size="2xl" weight="semibold">{{ data.points }}</Text>
         <Inline as="span" gap="xs" align="center">
-          <Text as="span" size="xs" tone="muted">光点</Text>
-          <Question title="关于光点" tooltip="了解光点" size="lg">
+          <Text as="span" size="xs" tone="muted">{{ t('layout.userMenu.points') }}</Text>
+          <Question :title="t('common.aboutPoints')" :tooltip="t('common.learnPoints')" size="lg">
             <CheckinHikariPointContent />
           </Question>
         </Inline>

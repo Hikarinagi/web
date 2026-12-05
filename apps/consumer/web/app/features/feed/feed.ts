@@ -33,25 +33,6 @@ export interface FeedCluster {
   rows: FeedRow[]
 }
 
-export function feedTypeLabel(item: BackendFeedItem): string {
-  switch (item.type) {
-    case 'post':
-      return item.cover_count > 0 ? '图文' : '短文'
-    case 'article':
-      return item.is_review ? '长评' : '文章'
-    case 'galgame_rate':
-    case 'light_novel_rate':
-    case 'manga_rate':
-      return '评分'
-    case 'galgame_status':
-    case 'light_novel_status':
-    case 'manga_status':
-      return '打卡'
-    case 'light_novel_volume_rate':
-      return '卷评'
-  }
-}
-
 export function feedItemPath(item: BackendFeedItem): string | null {
   switch (item.type) {
     case 'post':
@@ -91,45 +72,6 @@ export function feedItemBlocksNsfw(item: BackendFeedItem): boolean {
     case 'post':
       return false
   }
-}
-
-const GALGAME_STATUS_VERB: Record<string, string> = {
-  GOING: '在玩',
-  COMPLETED: '通关',
-  ON_HOLD: '搁置',
-  DROPPED: '弃坑',
-  PLAN: '想玩',
-}
-
-const LIGHT_NOVEL_STATUS_VERB: Record<string, string> = {
-  GOING: '在看',
-  COMPLETED: '看完',
-  ON_HOLD: '搁置',
-  DROPPED: '弃坑',
-  PLAN: '想读',
-}
-
-const MANGA_STATUS_VERB: Record<string, string> = {
-  GOING: '在看',
-  COMPLETED: '看完',
-  ON_HOLD: '搁置',
-  DROPPED: '弃坑',
-  PLAN: '想看',
-}
-
-export function statusVerb(type: BackendFeedItem['type'], status: string): string {
-  const map =
-    type === 'light_novel_status'
-      ? LIGHT_NOVEL_STATUS_VERB
-      : type === 'manga_status'
-        ? MANGA_STATUS_VERB
-        : GALGAME_STATUS_VERB
-  return map[status] ?? '更新'
-}
-
-export function finishHours(minutes: number): string | null {
-  if (!minutes || minutes <= 0) return null
-  return `${Math.round(minutes / 60)} 小时`
 }
 
 const FOLD_TYPES = ['galgame_status', 'light_novel_status', 'manga_status'] as const
@@ -194,12 +136,4 @@ export function clusterFeed(rows: FeedRow[]): FeedCluster[] {
     }
   }
   return clusters
-}
-
-export function feedGroupSummary(group: FeedGroup): string {
-  const n = group.items.length
-  const first = group.items[0]!
-  const allSame = group.items.every(item => item.status === first.status)
-  if (allSame) return `${statusVerb(group.type, first.status)} ${n} 部作品`
-  return `更新了 ${n} 部作品的状态`
 }

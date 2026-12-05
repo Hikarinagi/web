@@ -15,7 +15,6 @@
     for (const entry of data.value?.entries ?? []) {
       const group = byTag.get(entry.tag) ?? {
         tag: entry.tag,
-        title: entry.groupTitle,
         auth: entry.auth,
         operations: [],
       }

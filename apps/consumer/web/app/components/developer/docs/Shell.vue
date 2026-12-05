@@ -11,11 +11,12 @@
   const breakpoints = useBreakpoints(breakpointsTailwind)
   const belowLg = breakpoints.smaller('lg')
 
+  const { t } = useLocaleText()
   const open = ref(false)
   const { add } = useFloatingToolbar()
   add({
     id: 'developer-docs-nav',
-    label: '文档目录',
+    label: t('developer.docs.toc'),
     icon: ListTree,
     order: 5,
     visible: () => belowLg.value,
@@ -30,7 +31,7 @@
     <Stack
       as="nav"
       gap="none"
-      aria-label="开发者文档导航"
+      :aria-label="t('developer.docs.nav')"
       class="sticky top-(--app-header-height) hidden w-64 shrink-0 py-8 ps-4 sm:ps-6 lg:block"
     >
       <DeveloperDocsNav
@@ -44,7 +45,7 @@
       <slot />
     </Stack>
 
-    <Sheet v-model:open="open" title="文档目录" class="h-[60dvh]">
+    <Sheet v-model:open="open" :title="t('developer.docs.toc')" class="h-[60dvh]">
       <template #content>
         <DeveloperDocsNav :groups :sections scroll-class="max-h-none" @navigate="open = false" />
       </template>

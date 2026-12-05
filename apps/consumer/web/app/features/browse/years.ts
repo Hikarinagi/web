@@ -1,3 +1,5 @@
+import type { MessageKey } from '~~/i18n/keys'
+
 export const FIRST_YEAR = 1900
 export const LAST_YEAR = 2200
 
@@ -6,11 +8,11 @@ export interface YearRange {
   to: number
 }
 
-export const BROWSE_DECADES: { label: string; from: number; to: number }[] = [
-  { label: '2020 年代', from: 2020, to: 2029 },
-  { label: '2010 年代', from: 2010, to: 2019 },
-  { label: '2000 年代', from: 2000, to: 2009 },
-  { label: '更早', from: FIRST_YEAR, to: 1999 },
+export const BROWSE_DECADES: { label: MessageKey; from: number; to: number }[] = [
+  { label: 'browse.year.decade', from: 2020, to: 2029 },
+  { label: 'browse.year.decade', from: 2010, to: 2019 },
+  { label: 'browse.year.decade', from: 2000, to: 2009 },
+  { label: 'browse.year.earlier', from: FIRST_YEAR, to: 1999 },
 ]
 
 export function span(from: number, to: number): number[] {
@@ -25,12 +27,6 @@ export function yearRanges(years: number[]): YearRange[] {
     else ranges.push({ from: year, to: year })
   }
   return ranges
-}
-
-export function rangeText(range: YearRange): string {
-  if (range.from === range.to) return `${range.from} 年`
-  if (range.from <= FIRST_YEAR) return `${range.to} 年以前`
-  return `${range.from} 至 ${range.to} 年`
 }
 
 export function cleanYears(years: number[]): number[] {

@@ -11,11 +11,12 @@
   const to = (w: Work) => workPath(w.work_type, w.id)
   const { shouldBlockNsfw } = useNsfwPolicy()
   const visibleWorks = computed(() => props.works.filter(work => !shouldBlockNsfw(work.nsfw)))
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <Stack v-if="visibleWorks.length" gap="sm">
-    <Text as="span" size="xs" tone="muted">聊到了这些作品</Text>
+    <Text as="span" size="xs" tone="muted">{{ t('article.relatedWorks') }}</Text>
     <Inline gap="sm">
       <Card
         v-for="w in visibleWorks"

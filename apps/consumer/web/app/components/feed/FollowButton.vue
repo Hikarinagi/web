@@ -15,6 +15,7 @@
   )
 
   const { following, pending, toggle } = useFollowTag(props.kind, props.id, props.initialFollowing)
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -30,6 +31,6 @@
     <template #icon>
       <component :is="following ? Check : Plus" />
     </template>
-    {{ following ? '已关注' : '关注' }}
+    {{ following ? t('common.following') : t('common.follow') }}
   </Button>
 </template>

@@ -16,6 +16,7 @@
   }>()
   const emit = defineEmits<{ loadOlder: []; retry: [message: ThreadMessage] }>()
 
+  const { t } = useLocaleText()
   const ordered = computed(() => props.messages.slice().reverse())
   const { scroller, newCount, onScroll, toBottom } = useThreadScroll({
     messages: () => props.messages,
@@ -51,7 +52,9 @@
         </Center>
       </template>
 
-      <Center v-if="!messages.length" class="flex-1 text-xs text-muted">给TA发点什么</Center>
+      <Center v-if="!messages.length" class="flex-1 text-xs text-muted">
+        {{ t('messages.dm.sayHi') }}
+      </Center>
     </Stack>
 
     <Center v-if="loadingOlder" class="pointer-events-none absolute inset-x-0 top-2">
@@ -77,7 +80,7 @@
         @click="toBottom(true)"
       >
         <template #icon><ChevronDown /></template>
-        {{ newCount }} 条新消息
+        {{ t('messages.dm.newMessages', { count: newCount }) }}
       </Button>
     </Transition>
   </Stack>

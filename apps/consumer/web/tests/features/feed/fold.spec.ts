@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import {
   clusterFeed,
-  feedGroupSummary,
   foldFeed,
   type BackendFeedItem,
   type FeedGroup,
   type FeedRow,
 } from '../../../app/features/feed/feed'
+import { feedGroupSummary } from '../../../app/features/feed/labels'
 
 type StatusType = 'galgame_status' | 'light_novel_status' | 'manga_status'
 

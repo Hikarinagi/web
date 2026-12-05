@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import type { BackendFeedItem } from '~/features/feed/feed'
-  import { feedTypeLabel } from '~/features/feed/feed'
+  import { feedTypeLabel } from '~/features/feed/labels'
   import { reportRate } from '~/features/report/rate'
   import type { ReportBody } from '~/features/report/report'
 
@@ -8,7 +8,8 @@
 
   const props = defineProps<{ item: BackendFeedItem }>()
   const visible = defineModel<boolean>('visible', { required: true })
-  const title = computed(() => `举报此${feedTypeLabel(props.item)}`)
+  const { t } = useLocaleText()
+  const title = computed(() => t('feed.report.title', { type: feedTypeLabel(props.item) }))
 
   async function submit(body: ReportBody) {
     switch (props.item.type) {

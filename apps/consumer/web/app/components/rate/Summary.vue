@@ -12,10 +12,17 @@
     total: number
     to: string
   }>()
+
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <WorkSection title="安利墙" :meta="meta" :empty="empty" empty-text="还没有人评分">
+  <WorkSection
+    :title="t('rate.summary.title')"
+    :meta="meta"
+    :empty="empty"
+    :empty-text="t('rate.summary.empty')"
+  >
     <Flex direction="col" gap="lg" class="lg:flex-row lg:items-start">
       <Card
         class="flex flex-col gap-3 rounded-xl lg:sticky lg:top-[calc(var(--app-header-height)+1.5rem)] lg:w-55 lg:shrink-0"

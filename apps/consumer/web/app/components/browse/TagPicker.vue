@@ -17,6 +17,7 @@
   const props = defineProps<{ groups: TagFilterGroup[]; limit?: number }>()
   const emit = defineEmits<{ update: [groups: TagFilterGroup[]] }>()
 
+  const { t } = useLocaleText()
   const filter = inject(BROWSE_FILTER_RECALL_KEY, null)
   const query = ref('')
   const results = ref<ApiData<'/api/v3/tags', 'get'>['items']>([])
@@ -67,7 +68,11 @@
 
 <template>
   <Stack gap="sm">
-    <SearchInput v-model="query" placeholder="标签名" aria-label="查找标签" />
+    <SearchInput
+      v-model="query"
+      :placeholder="t('browse.tag.name')"
+      :aria-label="t('browse.tag.search')"
+    />
     <component
       :is="limit ? Stack : ScrollArea"
       :class="limit ? '' : 'max-h-72'"
@@ -91,22 +96,22 @@
               variant="ghost"
               tone="neutral"
               size="sm"
-              :aria-label="`包含「${row.name}」`"
+              :aria-label="t('browse.tag.includeLabel', { name: row.name })"
               @click="pick(row, true)"
             >
-              包含
+              {{ t('browse.tag.include') }}
             </Button>
             <Button
               variant="ghost"
               tone="neutral"
               size="sm"
-              :aria-label="`不含「${row.name}」`"
+              :aria-label="t('browse.tag.excludeLabel', { name: row.name })"
               @click="pick(row, false)"
             >
-              不含
+              {{ t('browse.tag.exclude') }}
             </Button>
           </Inline>
-          <Empty v-if="searched && !rows.length" size="sm" title="没有这个标签" />
+          <Empty v-if="searched && !rows.length" size="sm" :title="t('browse.tag.empty')" />
         </template>
       </Stack>
     </component>

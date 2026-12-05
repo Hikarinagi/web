@@ -8,16 +8,17 @@
   const route = useRoute()
   const router = useRouter()
   const select = (id: number) => router.replace({ query: { ...route.query, product: String(id) } })
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <EntrySectionHead id="releases" title="发行版本" :count="products.length" />
+  <EntrySectionHead id="releases" :title="t('galgame.section.releases')" :count="products.length" />
   <Card v-if="products.length" :padded="false">
     <template v-for="(product, index) in products" :key="product.id">
       <Divider v-if="index > 0" />
       <GalgameProductsRow :product="product" @select="select(product.id)" />
     </template>
   </Card>
-  <Card v-else><Empty title="尚未记录发行版本" size="sm" /></Card>
+  <Card v-else><Empty :title="t('galgame.section.noReleases')" size="sm" /></Card>
   <GalgameProductsDrawer :dlsite="dlsite" />
 </template>

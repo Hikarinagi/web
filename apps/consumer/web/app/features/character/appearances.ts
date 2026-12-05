@@ -1,6 +1,7 @@
 import type { components } from '@hikarinagi/api-contract/v3'
 import type { HikariImageSource } from '~/utils/media/image'
 import { topVotedMedia } from '~/utils/media/image'
+import type { MessageKey } from '~~/i18n/keys'
 
 type Schemas = components['schemas']
 
@@ -38,10 +39,10 @@ type Lists = {
   mangas: { items: Schemas['CharacterMangaRelationDto'][] } | null
 }
 
-export const KIND_LABELS: Record<AppearanceKind, string> = {
-  galgame: '游戏',
-  'light-novel': '轻小说',
-  manga: '漫画',
+export const KIND_KEYS: Record<AppearanceKind, MessageKey> = {
+  galgame: 'common.kind.game',
+  'light-novel': 'common.kind.lightNovel',
+  manga: 'common.kind.manga',
 }
 
 export const APPEARANCE_PATHS: Record<AppearanceKind, string> = {
@@ -115,7 +116,7 @@ export const pickAppearance = (list: Appearance[], key: string | null) =>
 export const characterPath = (id: number, work?: { kind: AppearanceKind; id: number } | null) =>
   work ? `/characters/${id}?work=${work.kind}:${work.id}` : `/characters/${id}`
 
-export const yearOf = (date: string | null) => (date ? date.slice(0, 4) : '年份不详')
+export const yearOf = (date: string | null) => (date ? date.slice(0, 4) : null)
 
 export function voiceSummary(list: Appearance[]) {
   const people = new Map<

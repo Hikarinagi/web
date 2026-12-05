@@ -8,6 +8,7 @@
 
   const props = defineProps<{ release: AppPageData['release']; androidUrl: string | null }>()
 
+  const { t } = useLocaleText()
   const downloadable = computed(() => props.release.available)
 </script>
 
@@ -53,14 +54,14 @@
               :skeleton="false"
               :preload="{ fetchPriority: 'high' }"
             />
-            <Tag pill size="md" tone="accent">Hikarinagi 官方App!</Tag>
+            <Tag pill size="md" tone="accent">{{ t('app.hero.badge') }}</Tag>
           </Inline>
 
           <Heading :level="1" class="text-3xl font-bold tracking-tight text-nowrap sm:text-4xl">
-            随时能刷，随时能看
+            {{ t('app.hero.title') }}
           </Heading>
           <Text as="p" size="sm" tone="muted" class="sm:text-base">
-            刷同好的动态，追在看的漫画和小说！
+            {{ t('app.hero.subtitle') }}
           </Text>
 
           <AppDownloadButtons :release="release" :downloadable="downloadable" />

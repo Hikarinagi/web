@@ -10,6 +10,7 @@
     dlsite: GalgameDownloadsPageData['dlsite']
   }>()
 
+  const { t } = useLocaleText()
   const stores = computed(() => {
     const sponsored = props.dlsite?.links[0]
     return storeLinks([
@@ -27,10 +28,10 @@
 </script>
 
 <template>
-  <Callout title="下载前须知">
-    以下内容均搜集自互联网，Hikarinagi 不储存和分发任何游戏文件，如有能力请支持正版。
+  <Callout :title="t('galgame.downloads.disclaimer.title')">
+    {{ t('galgame.downloads.disclaimer.body') }}
     <Inline v-if="stores.length" gap="sm" class="mt-2">
-      <Text as="span" size="sm" tone="muted">正版购买</Text>
+      <Text as="span" size="sm" tone="muted">{{ t('galgame.downloads.disclaimer.buy') }}</Text>
       <Link
         v-for="store in stores"
         :key="store.url"

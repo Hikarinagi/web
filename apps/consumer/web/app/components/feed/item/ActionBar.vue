@@ -7,6 +7,7 @@
   import { useLike, useLikeView } from '~/features/interaction/useLike'
 
   const props = defineProps<{ item: BackendFeedItem }>()
+  const { t } = useLocaleText()
 
   const LIKEABLE = ['post', 'article', 'galgame_rate', 'light_novel_rate', 'manga_rate']
   const canLike = LIKEABLE.includes(props.item.type)
@@ -60,32 +61,36 @@
         return {
           type: 'post',
           id: props.item.id,
-          pickerTitle: `将这篇${props.item.cover_count > 0 ? '图文' : '短文'}添加到收藏夹`,
+          pickerTitle: t('common.favoritePickerThis', {
+            kind: t(props.item.cover_count > 0 ? 'common.kind.post' : 'common.kind.shortPost'),
+          }),
         }
       case 'article':
         return {
           type: 'article',
           id: props.item.id,
-          pickerTitle: `将这篇${props.item.is_review ? '长评' : '文章'}添加到收藏夹`,
+          pickerTitle: t('common.favoritePickerThis', {
+            kind: t(props.item.is_review ? 'common.kind.review' : 'common.kind.article'),
+          }),
         }
       case 'galgame_rate':
         return {
           type: 'galgame',
           id: props.item.work_ref.id,
-          pickerTitle: `将「${props.item.work_ref.title}」添加到收藏夹`,
+          pickerTitle: t('common.favoritePicker', { title: props.item.work_ref.title }),
         }
       case 'manga_rate':
         return {
           type: 'manga',
           id: props.item.work_ref.id,
-          pickerTitle: `将「${props.item.work_ref.title}」添加到收藏夹`,
+          pickerTitle: t('common.favoritePicker', { title: props.item.work_ref.title }),
         }
       case 'light_novel_rate':
       case 'light_novel_volume_rate':
         return {
           type: 'light_novel',
           id: props.item.work_ref.id,
-          pickerTitle: `将「${props.item.work_ref.title}」添加到收藏夹`,
+          pickerTitle: t('common.favoritePicker', { title: props.item.work_ref.title }),
         }
       default:
         return null
@@ -115,7 +120,7 @@
       size="sm"
       :loading="busy"
       :disabled="busy"
-      aria-label="赞"
+      :aria-label="t('common.like')"
       :class="btn"
       @click="like"
     >
@@ -129,7 +134,7 @@
       size="sm"
       :icon-only="commentCount === 0"
       :class="btn"
-      aria-label="评论"
+      :aria-label="t('common.comment')"
       @click="comment"
     >
       <template #icon><MessageSquare /></template>
@@ -149,7 +154,7 @@
       v-if="canShare && shareTo"
       :to="shareTo"
       size="sm"
-      aria-label="转发"
+      :aria-label="t('feed.action.repost')"
       :class="btn"
     />
   </Inline>

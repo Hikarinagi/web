@@ -9,8 +9,6 @@ import {
 } from '~/features/space/space'
 import { usePagedList } from '~/features/space/usePagedList'
 
-// 收藏夹详情页工作流：分页 + 类型筛选 + 收藏夹编辑/删除 + item 移除。
-// 入参用 feature 别名(不 import BFF 路由类型，避免 composable→BFF 反向依赖)。
 export function useCollectionDetail(data: {
   collection: SpaceCollectionDetail
   items: SpaceCollectionItemPage
@@ -80,10 +78,10 @@ export function useCollectionDetail(data: {
 
   function confirmRemoveItem(item: SpaceCollectionItem) {
     confirm({
-      title: '移除收藏',
-      description: `确认将这条移出「${collection.value.name}」？作品本身不受影响。`,
-      confirmText: '移除',
-      cancelText: '取消',
+      title: translate('common.removeFavorite'),
+      description: translate('favorite.remove.itemDescription', { name: collection.value.name }),
+      confirmText: translate('common.remove'),
+      cancelText: translate('common.cancel'),
       tone: 'danger',
       onConfirm: () => performRemoveItem(item),
     })
@@ -105,10 +103,13 @@ export function useCollectionDetail(data: {
 
   function confirmDeleteCollection() {
     confirm({
-      title: '删除收藏夹',
-      description: `确认删除「${collection.value.name}」？夹内 ${counts.value.total} 项收藏将移出本夹，作品本身保留。`,
-      confirmText: '删除',
-      cancelText: '取消',
+      title: translate('favorite.remove.title'),
+      description: translate('favorite.remove.detailDescription', {
+        name: collection.value.name,
+        count: counts.value.total,
+      }),
+      confirmText: translate('common.delete'),
+      cancelText: translate('common.cancel'),
       tone: 'danger',
       onConfirm: () => performDeleteCollection(),
     })

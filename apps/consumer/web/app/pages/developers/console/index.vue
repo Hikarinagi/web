@@ -5,7 +5,9 @@
     fatal: true,
   })
 
-  useHikariSeoMeta({ title: '开发者控制台' })
+  const { t } = useLocaleText()
+
+  useHikariSeoMeta({ title: t('developers.console.title') })
 </script>
 
 <template>

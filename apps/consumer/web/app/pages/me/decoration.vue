@@ -2,7 +2,7 @@
   import { ME_KEY } from '~/features/space/me-context'
 
   defineOptions({ name: 'PageMeDecoration' })
-  definePageMeta({ title: '我的装扮' })
+  definePageMeta({ title: 'layout.userMenu.decoration' })
 
   const me = inject(ME_KEY)!
   const { data, refresh } = await useHikariApiData('/api/pages/me/decoration', { fatal: true })

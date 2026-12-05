@@ -50,8 +50,9 @@
   watch(submitting, v => (dialogSubmitting.value = v), { immediate: true })
   onBeforeUnmount(() => (dialogSubmitting.value = false))
 
+  const { t } = useLocaleText()
   const loading = ref(editId.value != null)
-  const submitLabel = computed(() => (editId.value != null ? '保存' : '发布'))
+  const submitLabel = computed(() => t(editId.value != null ? 'common.save' : 'common.publish'))
   onMounted(async () => {
     if (editId.value == null) return
     try {
@@ -81,7 +82,7 @@
   <Stack gap="none" class="max-h-[80vh]">
     <Inline justify="between" class="shrink-0 border-b border-line px-3 py-2.5">
       <Button variant="ghost" tone="neutral" size="sm" :disabled="submitting" @click="close">
-        取消
+        {{ t('common.cancel') }}
       </Button>
       <Button size="sm" :loading="submitting" :disabled="!canPublish" @click="onPublish">
         {{ submitLabel }}

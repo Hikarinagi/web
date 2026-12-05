@@ -8,6 +8,7 @@
   defineOptions({ name: 'GalgameProductsDrawer' })
   defineProps<{ dlsite: GalgamePageData['dlsite'] }>()
 
+  const { t } = useLocaleText()
   const route = useRoute()
   const router = useRouter()
   const narrow = useMediaQuery('(max-width: 767px)')
@@ -48,7 +49,7 @@
   <component
     :is="narrow ? Sheet : Drawer"
     v-model:open="open"
-    :title="detail ? titleText(detail.title) : '发行版本'"
+    :title="detail ? titleText(detail.title) : t('galgame.section.releases')"
     v-bind="narrow ? {} : { size: 'lg' }"
   >
     <template #content>

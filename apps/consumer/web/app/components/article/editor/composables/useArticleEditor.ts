@@ -169,7 +169,7 @@ export function useArticleEditor(articleId: Ref<number | null>, review?: Article
     summariesRef,
     documentEmojiSetsRef,
     entityCardLimit: useContentLimits().value.article_entity_cards,
-    placeholder: '开始写点什么…',
+    placeholder: translate('article.editor.placeholder'),
     onUpdate({ isEmpty: empty, charCount: count }) {
       isEmpty.value = empty
       charCount.value = count
@@ -236,7 +236,7 @@ export function useArticleEditor(articleId: Ref<number | null>, review?: Article
         await navigateTo(`/space/${published.creator.id}?tab=articles`)
       }
     } catch {
-      /* empty */
+      return
     } finally {
       publishing.value = false
     }

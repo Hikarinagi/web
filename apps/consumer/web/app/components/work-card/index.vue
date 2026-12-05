@@ -1,15 +1,18 @@
 <script setup lang="ts">
   import { Inline, Link, Rating, Stack, Text } from '@hina-ui/vue'
   import { NuxtLink } from '#components'
-  import { workPath, workTypeLabel } from '#shared/utils/work'
+  import { workPath } from '#shared/utils/work'
   import type { WorkCardData } from './composables/useWorkCard'
 
   const props = defineProps<{ work: WorkCardData | null; loading: boolean }>()
 
+  const { t } = useLocaleText()
   const to = computed(() => (props.work ? workPath(props.work.work_type, props.work.id) : '#'))
   const meta = computed(() =>
     props.work
-      ? [workTypeLabel(props.work.work_type), props.work.byline, props.work.year].filter(Boolean)
+      ? [codeText('workType', props.work.work_type), props.work.byline, props.work.year].filter(
+          Boolean,
+        )
       : [],
   )
 </script>
@@ -62,9 +65,13 @@
           >
             <Rating :model-value="work.average_rate" :max="10" :stars="5" readonly size="sm" />
             <Text as="span" size="sm" weight="semibold">{{ work.average_rate.toFixed(1) }}</Text>
-            <Text as="span" size="xs" tone="muted">{{ work.rated_count }} 人评分</Text>
+            <Text as="span" size="xs" tone="muted">
+              {{ t('common.ratedCount', { count: work.rated_count }) }}
+            </Text>
           </Inline>
-          <Text v-else as="p" size="xs" tone="muted" class="mt-auto pt-1">暂无评分</Text>
+          <Text v-else as="p" size="xs" tone="muted" class="mt-auto pt-1">
+            {{ t('workCard.noRating') }}
+          </Text>
         </Stack>
       </Inline>
 
@@ -77,7 +84,7 @@
           {{ work.intro }}
         </Text>
         <Text v-if="work.aliases.length" as="p" size="xs" tone="faint" class="mt-1.5 line-clamp-1">
-          别名：{{ work.aliases.join(' / ') }}
+          {{ t('workCard.aliases', { aliases: work.aliases.join(' / ') }) }}
         </Text>
       </Stack>
     </Link>

@@ -6,11 +6,12 @@
 
   defineOptions({ name: 'PersonKnown' })
   defineProps<{ items: KnownItem[] }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <Stack v-if="items.length" gap="sm" class="min-w-0">
-    <Text size="sm" weight="medium" tone="muted">代表作</Text>
+    <Text size="sm" weight="medium" tone="muted">{{ t('person.known') }}</Text>
     <ScrollRail class="-mx-4 lg:-mx-2">
       <Inline gap="md" align="start" :wrap="false" class="w-max px-4 py-1 lg:px-2">
         <Stack v-for="item in items" :key="item.key" gap="xs" class="w-28 shrink-0 lg:w-32">

@@ -3,6 +3,7 @@
   import { DEVELOPER_SCOPES } from '~/features/developer/scopes'
 
   defineOptions({ name: 'GuideScopes' })
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -15,7 +16,9 @@
     >
       <Stack gap="none" align="start" class="gap-1.5">
         <Code class="text-sm">{{ entry.scope }}</Code>
-        <Tag v-if="entry.requires_user" tone="neutral" size="sm">需用户授权</Tag>
+        <Tag v-if="entry.requires_user" tone="neutral" size="sm">{{
+          t('common.requiresUserAuth')
+        }}</Tag>
       </Stack>
       <Stack gap="none" class="gap-0.5">
         <Text as="span" size="sm">{{ entry.label }}</Text>

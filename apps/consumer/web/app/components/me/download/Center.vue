@@ -61,8 +61,8 @@
           {{ remaining }}
         </Text>
         <Text size="sm" class="tabular-nums">
-          <Text as="span" tone="muted">{{ t('download.center.cards') }}</Text>
-          {{ t('download.center.cardCount', { count: data.cards.available }) }}
+          <Text as="span" tone="muted">{{ t('common.downloadCard') }}</Text>
+          {{ t('common.cardCount', { count: data.cards.available }) }}
         </Text>
       </Inline>
     </template>

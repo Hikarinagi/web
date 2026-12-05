@@ -31,7 +31,7 @@ export function novelWork(item: Omit<NovelItem, 'volume_count'>): LandingWork {
   return {
     id: item.id,
     to: `/light-novels/${item.id}`,
-    title: item.name_cn || item.name || `轻小说 #${item.id}`,
+    title: item.name_cn || item.name || translate('landing.untitled.lightNovel', { id: item.id }),
     original: item.name_cn ? item.name : undefined,
     sub: item.maker ?? '',
     cover: topVotedMedia(item.covers),
@@ -42,7 +42,7 @@ export function mangaWork(item: Omit<MangaItem, 'chapter' | 'chapters'>): Landin
   return {
     id: item.id,
     to: `/mangas/${item.id}`,
-    title: item.name_cn || item.name || `漫画 #${item.id}`,
+    title: item.name_cn || item.name || translate('landing.untitled.manga', { id: item.id }),
     original: item.name_cn ? item.name : undefined,
     sub: item.maker ?? '',
     cover: topVotedMedia(item.covers),

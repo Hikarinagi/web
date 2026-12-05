@@ -9,6 +9,7 @@
   const emit = defineEmits<{ changed: [] }>()
 
   const { confirm } = useHikariConfirm()
+  const { t } = useLocaleText()
   const busy = ref(false)
 
   async function toggleEnabled() {
@@ -22,7 +23,13 @@
           body: { enabled: !props.app.enabled },
         },
       )
-      toast.success(props.app.enabled ? '应用已停用' : '应用已启用')
+      toast.success(
+        t(
+          props.app.enabled
+            ? 'developer.app.danger.disabledToast'
+            : 'developer.app.danger.enabledToast',
+        ),
+      )
       emit('changed')
     } finally {
       busy.value = false
@@ -31,9 +38,9 @@
 
   function confirmRemove() {
     confirm({
-      title: '删除应用',
-      description: `删除后「${props.app.client_name}」的凭据立即失效且无法恢复`,
-      confirmText: '删除',
+      title: t('developer.app.danger.remove'),
+      description: t('developer.app.danger.removeDescription', { name: props.app.client_name }),
+      confirmText: t('common.delete'),
       tone: 'danger',
       onConfirm: () => remove(),
     })
@@ -46,7 +53,7 @@
         '/api/v3/user/me/developer/apps/{client_id}',
         { method: 'delete', path: { client_id: props.app.client_id } },
       )
-      toast.success('应用已删除')
+      toast.success(t('developer.app.danger.removed'))
       await navigateTo('/developers/console')
     } finally {
       busy.value = false
@@ -55,20 +62,28 @@
 </script>
 
 <template>
-  <Panel title="危险操作">
+  <Panel :title="t('developer.app.danger.title')">
     <template #icon><AlertTriangle /></template>
     <Stack gap="none" class="divide-y divide-line">
       <Inline gap="md" align="center" justify="between" class="py-3">
         <Text as="span" size="sm" weight="medium">
-          {{ app.enabled ? '停用应用' : '启用应用' }}
+          {{ t(app.enabled ? 'developer.app.danger.disable' : 'developer.app.danger.enable') }}
         </Text>
         <Button variant="outline" tone="neutral" :loading="busy" @click="toggleEnabled">
-          {{ app.enabled ? '停用' : '启用' }}
+          {{
+            t(
+              app.enabled
+                ? 'developer.app.danger.disableAction'
+                : 'developer.app.danger.enableAction',
+            )
+          }}
         </Button>
       </Inline>
       <Inline gap="md" align="center" justify="between" class="py-3">
-        <Text as="span" size="sm" weight="medium">删除应用</Text>
-        <Button tone="danger" :loading="busy" @click="confirmRemove">删除</Button>
+        <Text as="span" size="sm" weight="medium">{{ t('developer.app.danger.remove') }}</Text>
+        <Button tone="danger" :loading="busy" @click="confirmRemove">
+          {{ t('common.delete') }}
+        </Button>
       </Inline>
     </Stack>
   </Panel>

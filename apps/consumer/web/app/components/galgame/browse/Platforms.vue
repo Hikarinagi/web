@@ -5,8 +5,9 @@
   defineOptions({ name: 'GalgameBrowsePlatforms' })
   const model = defineModel<string[]>({ default: () => [] })
 
+  const { t } = useLocaleText()
   const platformGroups = PLATFORM_GROUPS.map(group => ({
-    label: group.label,
+    label: t(group.label),
     options: group.codes.map(code => ({ value: code, label: platformLabel(code) })),
   }))
 </script>
@@ -15,8 +16,8 @@
   <MultiSelect
     :model-value="model"
     :options="platformGroups"
-    placeholder="平台"
-    aria-label="平台"
+    :placeholder="t('galgame.facts.platform')"
+    :aria-label="t('galgame.facts.platform')"
     @update:model-value="value => (model = value.map(String))"
   />
 </template>

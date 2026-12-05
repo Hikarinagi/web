@@ -27,14 +27,17 @@
   const props = defineProps<{ app: DeveloperAppPageData['app'] }>()
   const emit = defineEmits<{ changed: [] }>()
 
+  const { t } = useLocaleText()
   const form = useTemplateRef<InstanceType<typeof Form>>('form')
   const values = reactive<DeveloperAppRedirectValues>({ uri: '' })
   const busy = ref(false)
 
   const hint = computed(() =>
-    props.app.application_type === 'native'
-      ? '原生应用可用私有 scheme（com.example.app:/callback）、环回地址（http://127.0.0.1:端口、http://[::1]:端口、http://localhost:端口）或非环回的 https:// 地址。地址不能包含 #fragment。'
-      : 'Web 应用需使用 https:// 地址；本地调试可用 http://localhost、http://127.0.0.1、http://[::1]。地址不能包含 #fragment。',
+    t(
+      props.app.application_type === 'native'
+        ? 'developer.app.redirect.nativeHint'
+        : 'developer.app.redirect.webHint',
+    ),
   )
 
   async function save(uris: string[]) {
@@ -57,7 +60,7 @@
   async function onSubmit() {
     if (busy.value) return
     if (props.app.redirect_uris.includes(values.uri)) {
-      toast.danger('该地址已存在')
+      toast.danger(t('developer.app.redirect.exists'))
       return
     }
     try {
@@ -77,7 +80,7 @@
 <template>
   <Section class="py-6 first:pt-0 last:pb-0">
     <Stack gap="md">
-      <Heading :level="3" size="base">回调地址</Heading>
+      <Heading :level="3" size="base">{{ t('developer.app.redirect.title') }}</Heading>
       <Text size="xs" tone="muted" class="leading-relaxed">{{ hint }}</Text>
 
       <Stack gap="sm">
@@ -92,7 +95,7 @@
           >
             <Code class="min-w-0 truncate">{{ uri }}</Code>
             <IconButton
-              label="删除回调地址"
+              :label="t('developer.app.redirect.remove')"
               variant="ghost"
               tone="danger"
               size="sm"
@@ -117,12 +120,12 @@
               <Input
                 v-model="values.uri"
                 autocomplete="off"
-                aria-label="回调地址"
+                :aria-label="t('developer.app.redirect.title')"
                 placeholder="https://your.app/callback"
               />
               <Button type="submit" variant="ghost" tone="neutral" :loading="busy">
                 <template #icon><Plus /></template>
-                添加
+                {{ t('common.add') }}
               </Button>
             </InputGroup>
           </FormField>

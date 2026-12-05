@@ -5,6 +5,8 @@
 
   defineOptions({ name: 'GalgameResources' })
   defineProps<{ galgameId: number; count: number }>()
+
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -17,8 +19,8 @@
     <Inline gap="md" align="center" :wrap="false">
       <Download class="size-4 text-muted" />
       <Stack gap="none" class="flex-1">
-        <Text size="sm" weight="medium">资源下载</Text>
-        <Text size="xs" tone="muted">{{ count }} 个资源</Text>
+        <Text size="sm" weight="medium">{{ t('common.downloads') }}</Text>
+        <Text size="xs" tone="muted">{{ t('galgame.resources.count', { count }) }}</Text>
       </Stack>
       <ChevronRight class="size-4 text-muted" />
     </Inline>

@@ -8,6 +8,7 @@
     patches: GalgameDownloadsPageData['patches']
   }>()
 
+  const { t } = useLocaleText()
   const patchCount = computed(() =>
     props.patches ? props.patches.translation.length + props.patches.other.length : null,
   )
@@ -15,15 +16,15 @@
 
 <template>
   <Tabs default-value="game" size="lg">
-    <TabsList label="下载选项">
+    <TabsList :label="t('galgame.downloads.tabs.label')">
       <TabsTrigger value="game">
-        游戏本体
+        {{ t('galgame.downloads.tabs.game') }}
         <Text v-if="downloads" as="span" size="sm" tone="muted" class="tabular-nums">
           {{ downloads.resources.length }}
         </Text>
       </TabsTrigger>
       <TabsTrigger value="patch">
-        补丁
+        {{ t('galgame.downloads.tabs.patch') }}
         <Text v-if="patchCount !== null" as="span" size="sm" tone="muted" class="tabular-nums">
           {{ patchCount }}
         </Text>

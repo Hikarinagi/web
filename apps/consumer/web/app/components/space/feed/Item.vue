@@ -3,12 +3,14 @@
   import { Inline, Rating, Stack, Text } from '@hina-ui/vue'
   import { Eye, Heart, MessageSquare } from '@lucide/vue'
   import { timeFromNow } from '#imports'
-  import { workPath, workTypeLabel } from '#shared/utils/work'
-  import { feedTypeLabel, statusVerb, type BackendFeedItem } from '~/features/feed/feed'
+  import { workPath } from '#shared/utils/work'
+  import type { BackendFeedItem } from '~/features/feed/feed'
+  import { feedTypeLabel, statusVerb } from '~/features/feed/labels'
 
   defineOptions({ name: 'SpaceFeedItem' })
 
   const props = defineProps<{ item: BackendFeedItem }>()
+  const { t } = useLocaleText()
 
   const to = computed(() => {
     const item = props.item
@@ -28,24 +30,23 @@
     const item = props.item
     switch (item.type) {
       case 'post':
-        return `发布${feedTypeLabel(item)}`
+        return t('space.feed.published', { type: feedTypeLabel(item) })
       case 'article':
-        return item.is_review ? '写了长评' : '发布文章'
+        return item.is_review ? t('space.feed.review') : t('space.feed.article')
       case 'galgame_status':
       case 'light_novel_status':
       case 'manga_status':
-        return `${statusVerb(item.type, item.status ?? '')} ${workTypeLabel(item.work_ref.work_type)}`
+        return `${statusVerb(item.type, item.status ?? '')} ${codeText('workType', item.work_ref.work_type)}`
       case 'galgame_rate':
       case 'light_novel_rate':
       case 'manga_rate':
-        return `评分 ${workTypeLabel(item.work_ref.work_type)}`
+        return t('space.feed.rated', { type: codeText('workType', item.work_ref.work_type) })
       case 'light_novel_volume_rate':
-        return '卷评'
+        return t('space.feed.volumeRate')
     }
     return ''
   })
 
-  // 作品类(评分 / 打卡 / 卷评)统一渲染成作品迷你卡。
   const work = computed(() => {
     const item = props.item
     if (item.type === 'light_novel_volume_rate') {
@@ -54,7 +55,7 @@
         title:
           item.volume_ref.name_cn ||
           item.volume_ref.name ||
-          `第 ${item.volume_ref.volume_number} 卷`,
+          t('space.feed.volumeNumber', { number: item.volume_ref.volume_number }),
         rate: item.rate,
         note: item.rate_content || null,
       }

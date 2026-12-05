@@ -54,7 +54,7 @@ describe('galgame browse query', () => {
       sort_order: 'desc',
     })
     expect(GALGAME_SORT_OPTIONS).toContainEqual({
-      label: '最热门',
+      label: 'galgame.browse.sort.views',
       sort_field: 'views',
       sort_order: 'desc',
       value: 'views:desc',

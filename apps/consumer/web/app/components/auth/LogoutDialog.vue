@@ -3,13 +3,14 @@
   import { LogOut, ShieldCheck } from '@lucide/vue'
 
   const { visible, pending, pendingScope, submit } = useLogout()
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <Dialog v-model:open="visible" title="退出登录" size="sm" :locked="pending">
+  <Dialog v-model:open="visible" :title="t('auth.logout.title')" size="sm" :locked="pending">
     <template #content>
       <Stack gap="sm">
-        <Text tone="muted" size="sm">选择登出范围</Text>
+        <Text tone="muted" size="sm">{{ t('auth.logout.scope') }}</Text>
 
         <Button
           block
@@ -24,9 +25,11 @@
             <ShieldCheck />
           </template>
           <Stack gap="none" align="start" class="min-w-0">
-            <Text as="span" weight="medium" class="text-inherit">登出全部</Text>
+            <Text as="span" weight="medium" class="text-inherit">
+              {{ t('auth.logout.global') }}
+            </Text>
             <Text as="span" size="xs" class="text-inherit opacity-80">
-              撤销本设备所有站点的 Hikarinagi ID 登录态
+              {{ t('auth.logout.globalHint') }}
             </Text>
           </Stack>
         </Button>
@@ -45,8 +48,10 @@
             <LogOut />
           </template>
           <Stack gap="none" align="start" class="min-w-0">
-            <Text as="span" weight="medium" class="text-inherit">仅退出本站</Text>
-            <Text as="span" size="xs" tone="muted">下次可无需密码快速登录</Text>
+            <Text as="span" weight="medium" class="text-inherit">
+              {{ t('auth.logout.local') }}
+            </Text>
+            <Text as="span" size="xs" tone="muted">{{ t('auth.logout.localHint') }}</Text>
           </Stack>
         </Button>
       </Stack>

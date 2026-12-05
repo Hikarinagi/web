@@ -19,10 +19,11 @@
     void router.push(calendarRoute(next === current ? undefined : next))
   }
 
+  const { t } = useLocaleText()
   useHikariSeoMeta({
-    title: 'Galgame 发售日历',
+    title: t('galgame.calendar.title'),
     headerTitle: 'Galgame',
-    description: '按月查看 Galgame 的发售日程，新作与即将发售的作品一目了然！',
+    description: t('galgames.calendar.description'),
   })
 </script>
 

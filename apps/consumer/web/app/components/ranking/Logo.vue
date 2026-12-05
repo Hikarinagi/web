@@ -15,8 +15,13 @@
 
   const PERIOD = { day: 'DAILY', week: 'WEEKLY', month: 'MONTHLY' }
   const MEDIUM = { mangas: 'MANGA', 'light-novels': 'NOVEL' }
-  const NAME = { mangas: '漫画', 'light-novels': '轻小说' }
-  const ISSUE = { day: '日榜', week: '周榜', month: '月榜' }
+  const NAME = { mangas: 'common.kind.manga', 'light-novels': 'common.kind.lightNovel' } as const
+  const ISSUE = {
+    day: 'ranking.period.day',
+    week: 'ranking.period.week',
+    month: 'ranking.period.month',
+  } as const
+  const { t } = useLocaleText()
   const WORDMARK_SCALE = 0.45
   const WORDMARK_TOP = 22
   const BADGE_LEFT = 768 * WORDMARK_SCALE + 24
@@ -41,7 +46,7 @@
   <svg
     viewBox="0 0 860 270"
     role="img"
-    :aria-label="`Hikarinagi Ranking ${NAME[medium]}${ISSUE[period]}`"
+    :aria-label="t('ranking.logo', { name: t(NAME[medium]), issue: t(ISSUE[period]) })"
     class="block h-auto w-full"
   >
     <g transform="translate(48 0) skewX(-10)">

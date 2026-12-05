@@ -18,21 +18,22 @@
   }>()
 
   const { confirm } = useHikariConfirm()
+  const { t } = useLocaleText()
   const busy = ref(false)
   const current = computed(() => appFormValue(props.app.client_type, props.app.application_type))
   const confidential = computed(() => props.app.client_type === 'confidential')
 
   const formOptions = DEVELOPER_APP_FORMS.map(option => ({
     value: option.value,
-    label: option.label,
-    description: option.hint,
+    label: t(option.label),
+    description: t(option.hint),
   }))
 
   const authMethodOptions = computed<SelectOption<{ hint: string }>[]>(() =>
     DEVELOPER_AUTH_METHODS.map(method => ({
       value: method.value,
       label: method.label,
-      hint: method.hint,
+      hint: t(method.hint),
     })),
   )
 
@@ -44,15 +45,15 @@
     const gainsSecret = !confidential.value && shape.client_type === 'confidential'
 
     confirm({
-      title: `切换为${shape.label}`,
+      title: t('developer.app.clientType.switchTo', { label: t(shape.label) }),
       description: [
-        losesSecret ? '当前密钥将被立即清除，正在使用该密钥的服务将中断。' : '',
-        gainsSecret ? '将签发新密钥，且仅展示一次。' : '',
-        `${shape.redirect}；已配置的回调地址若不符合新规则，本次切换会失败。`,
+        losesSecret ? t('developer.app.clientType.losesSecret') : '',
+        gainsSecret ? t('developer.app.clientType.gainsSecret') : '',
+        t('developer.app.clientType.redirectRule', { redirect: t(shape.redirect) }),
       ]
         .filter(Boolean)
         .join('\n'),
-      confirmText: '切换',
+      confirmText: t('developer.app.clientType.switch'),
       tone: losesSecret ? 'danger' : 'accent',
       onConfirm: () =>
         save({ client_type: shape.client_type, application_type: shape.application_type }),
@@ -79,7 +80,7 @@
 <template>
   <Section class="py-6 first:pt-0 last:pb-0">
     <Stack gap="md">
-      <Heading :level="3" size="base">应用形态</Heading>
+      <Heading :level="3" size="base">{{ t('developer.console.form') }}</Heading>
 
       <RadioGroup
         :model-value="current"
@@ -87,14 +88,14 @@
         :disabled="busy"
         orientation="horizontal"
         block
-        aria-label="应用形态"
+        :aria-label="t('developer.console.form')"
         @update:model-value="confirmSwitch"
       />
 
       <FormField
         v-if="confidential"
-        label="令牌端点认证方式"
-        description="换取令牌时必须使用此处登记的方式，登记之外的方式会被拒绝。"
+        :label="t('developer.app.clientType.authMethod')"
+        :description="t('developer.app.clientType.authMethodHint')"
       >
         <Select
           :model-value="app.token_endpoint_auth_method"

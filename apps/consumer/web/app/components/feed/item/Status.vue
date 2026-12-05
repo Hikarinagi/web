@@ -3,7 +3,7 @@
   import { NuxtLink } from '#components'
   import { workPath as toWorkPath } from '#shared/utils/work'
   import type { FeedItemByType } from '~/features/feed/feed'
-  import { finishHours, statusVerb } from '~/features/feed/feed'
+  import { finishHours, statusVerb } from '~/features/feed/labels'
   import {
     GALGAME_STATUS_ICON,
     LIGHT_NOVEL_STATUS_ICON,
@@ -17,6 +17,7 @@
       | FeedItemByType<'manga_status'>
   }>()
 
+  const { t } = useLocaleText()
   const verb = computed(() => statusVerb(props.item.type, props.item.status))
   const icon = computed(() => {
     const icons =
@@ -30,7 +31,9 @@
   const hours = computed(() =>
     'time_to_finish_minutes' in props.item ? finishHours(props.item.time_to_finish_minutes) : null,
   )
-  const timeLabel = computed(() => (props.item.type === 'galgame_status' ? '总游玩' : '总阅读'))
+  const timeLabel = computed(() =>
+    t(props.item.type === 'galgame_status' ? 'feed.status.totalPlay' : 'feed.status.totalRead'),
+  )
   const workPath = computed(() => toWorkPath(props.item.work_ref.work_type, props.item.work_ref.id))
 </script>
 
@@ -43,10 +46,12 @@
       {{ verb }}
       <WorkCardTrigger :work-type="item.work_ref.work_type" :work-id="item.work_ref.id">
         <Link :as="NuxtLink" :to="workPath" tone="neutral" class="font-medium">
-          《{{ item.work_ref.title }}》
+          {{ t('feed.status.workTitle', { title: item.work_ref.title }) }}
         </Link>
       </WorkCardTrigger>
-      <Text v-if="hours" as="span" tone="muted">，{{ timeLabel }} {{ hours }}</Text>
+      <Text v-if="hours" as="span" tone="muted">{{
+        t('feed.status.time', { label: timeLabel, hours })
+      }}</Text>
     </Text>
   </Inline>
 </template>

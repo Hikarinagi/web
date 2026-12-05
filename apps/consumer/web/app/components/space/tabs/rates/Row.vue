@@ -15,7 +15,10 @@
 
   const { t } = useLocaleText()
 
-  const statusLabel = computed(() => rateStatusLabel(props.item.work_type, props.item.status))
+  const statusLabel = computed(() => {
+    const key = rateStatusLabel(props.item.work_type, props.item.status)
+    return key ? t(key) : null
+  })
   const dateLine = computed(() => {
     const at = props.item.last_activity_at
     const sameYear = Number(at.slice(0, 4)) === new Date().getFullYear()
@@ -29,10 +32,10 @@
     return t('space.rate.updated', { date })
   })
   const dimensions = computed(() =>
-    props.item.dimensions.map(d => ({
-      label: RATE_DIMENSION_LABELS[d.key] ?? d.key,
-      score: d.score,
-    })),
+    props.item.dimensions.map(d => {
+      const label = RATE_DIMENSION_LABELS[d.key]
+      return { label: label ? (tryTranslate(label) ?? label) : d.key, score: d.score }
+    }),
   )
 </script>
 

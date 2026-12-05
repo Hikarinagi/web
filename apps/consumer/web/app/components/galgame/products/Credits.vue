@@ -16,6 +16,7 @@
     credits: ApiData<'/api/v3/products/{id}', 'get'>['credits']
   }>()
 
+  const { t } = useLocaleText()
   const groups = computed(() => {
     const order: string[] = codesOf('creditRole')
     const map = new Map<string, typeof props.credits>()
@@ -27,7 +28,7 @@
 
 <template>
   <Stack gap="sm">
-    <Heading :level="4" size="sm">制作信息</Heading>
+    <Heading :level="4" size="sm">{{ t('galgame.section.credits') }}</Heading>
     <DescriptionList
       orientation="horizontal"
       class="gap-x-4 gap-y-2 text-sm [&_dd]:text-fg [&_dt]:w-20 [&_dt]:font-normal [&_dt]:text-muted"

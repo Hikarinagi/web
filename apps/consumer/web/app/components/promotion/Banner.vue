@@ -11,6 +11,7 @@
 
   const props = defineProps<{ banner: PromoBanner }>()
 
+  const { t } = useLocaleText()
   const { isDismissed, dismiss } = useBannerDismiss()
   const visible = computed(() => !isDismissed(props.banner.id))
 
@@ -67,10 +68,10 @@
           />
         </NuxtLink>
 
-        <Tag class="pointer-events-none absolute bottom-2 left-2 z-1">广告</Tag>
+        <Tag class="pointer-events-none absolute bottom-2 left-2 z-1">{{ t('common.ad') }}</Tag>
 
         <IconButton
-          label="关闭广告"
+          :label="t('promotion.close')"
           variant="solid"
           tone="neutral"
           size="sm"

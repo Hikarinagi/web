@@ -14,10 +14,11 @@
   }>()
   const emit = defineEmits<{ update: [partial: Partial<OrgListState>] }>()
 
+  const { t } = useLocaleText()
   const options = computed(() =>
     [
-      { value: 'novel', label: '轻小说' },
-      { value: 'manga', label: '漫画' },
+      { value: 'novel', label: t('common.kind.lightNovel') },
+      { value: 'manga', label: t('common.kind.manga') },
     ].filter(option => props.groups.some(group => group.code === option.value)),
   )
   const media = computed({
@@ -29,20 +30,20 @@
 <template>
   <Stack gap="none" class="gap-12">
     <Stack gap="md">
-      <EntrySectionHead title="按文库" :count="labels.length" />
+      <EntrySectionHead :title="t('org.hub.byLabel')" :count="labels.length" />
       <SimpleGrid min="17rem" gap="sm">
         <OrgHubLabel v-for="label in labels" :key="`${label.kind}${label.id}`" :label="label" />
       </SimpleGrid>
     </Stack>
     <Stack gap="md">
-      <EntrySectionHead id="works" title="最近出版">
+      <EntrySectionHead id="works" :title="t('org.hub.recent')">
         <template #actions>
           <SegmentedControl
             v-if="options.length > 1"
             v-model="media"
             :options="options"
             size="sm"
-            aria-label="媒介"
+            :aria-label="t('org.hub.medium')"
           />
         </template>
       </EntrySectionHead>

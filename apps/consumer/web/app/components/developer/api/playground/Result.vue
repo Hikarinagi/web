@@ -15,6 +15,7 @@
 
   defineOptions({ name: 'DeveloperApiPlaygroundResult' })
   const props = defineProps<{ result: PlaygroundResult }>()
+  const { t } = useLocaleText()
 
   const tone = computed(() => {
     if (props.result.status >= 200 && props.result.status < 300) return 'success' as const
@@ -52,9 +53,11 @@
     </Inline>
 
     <Tabs v-model="tab">
-      <TabsList label="响应">
-        <TabsTrigger value="body">响应体</TabsTrigger>
-        <TabsTrigger value="headers">响应头 {{ result.headers.length }}</TabsTrigger>
+      <TabsList :label="t('developer.playground.response')">
+        <TabsTrigger value="body">{{ t('developer.playground.responseBody') }}</TabsTrigger>
+        <TabsTrigger value="headers">
+          {{ t('developer.playground.responseHeaders', { count: result.headers.length }) }}
+        </TabsTrigger>
       </TabsList>
       <TabsContent value="body" class="pt-3">
         <CodeBlock :code="result.body" lang="json" class="max-h-96" />

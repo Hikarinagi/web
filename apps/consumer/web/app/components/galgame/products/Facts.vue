@@ -15,6 +15,7 @@
   defineOptions({ name: 'GalgameProductsFacts' })
   const props = defineProps<{ product: ApiData<'/api/v3/products/{id}', 'get'> }>()
 
+  const { t } = useLocaleText()
   const SHORT = ['PLATFORM', 'LANGUAGE', 'JAN', 'PRODUCT_CODE'] as const
   const LONG = ['BONUS', 'SPECIFICATION'] as const
 
@@ -28,7 +29,9 @@
             {
               property,
               label: fact.label,
-              text: fact.values.map(value => factText(property, value)).join('、'),
+              text: fact.values
+                .map(value => factText(property, value))
+                .join(t('common.listSeparator')),
             },
           ]
         : []
@@ -61,7 +64,7 @@
       <DescriptionDetails class="wrap-anywhere tabular-nums">{{ row.text }}</DescriptionDetails>
     </template>
     <template v-if="product.games.length > 1">
-      <DescriptionTerm>收录的游戏</DescriptionTerm>
+      <DescriptionTerm>{{ t('galgame.products.games') }}</DescriptionTerm>
       <DescriptionDetails>
         <Stack gap="none">
           <Link

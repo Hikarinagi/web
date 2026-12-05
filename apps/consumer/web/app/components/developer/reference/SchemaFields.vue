@@ -17,6 +17,7 @@
 
   defineOptions({ name: 'DeveloperReferenceSchemaFields' })
   defineProps<{ fields: ReferenceField[] }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -29,7 +30,7 @@
               <IconButton
                 size="sm"
                 :tooltip="false"
-                :label="`${field.name} 的子字段`"
+                :label="t('developer.reference.children', { name: field.name })"
                 class="-ms-1.5 shrink-0"
               >
                 <DisclosureIcon direction="end" />

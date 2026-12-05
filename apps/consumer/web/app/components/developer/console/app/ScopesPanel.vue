@@ -19,6 +19,7 @@
   const props = defineProps<{ app: DeveloperAppPageData['app'] }>()
   const emit = defineEmits<{ changed: [] }>()
 
+  const { t } = useLocaleText()
   const groups = developerScopeGroups()
   const busy = ref(false)
   const granted = computed(() => new Set((props.app.scope ?? '').split(' ').filter(Boolean)))
@@ -47,7 +48,7 @@
 <template>
   <Section class="py-6 first:pt-0 last:pb-0">
     <Stack gap="md">
-      <Heading :level="3" size="base">授权</Heading>
+      <Heading :level="3" size="base">{{ t('developer.app.scopes.title') }}</Heading>
 
       <Stack v-for="group in groups" :key="group.domain" gap="sm">
         <Text
@@ -60,7 +61,7 @@
           {{ group.label }}
         </Text>
         <Text v-if="lockedByRedirect(group)" size="xs" tone="muted">
-          该组权限代表用户执行操作，需通过授权码流程取得。请先在下方「回调地址」中添加至少一条地址。
+          {{ t('developer.app.scopes.locked') }}
         </Text>
 
         <Grid :cols="1" gap="sm" class="sm:grid-cols-2">
@@ -85,7 +86,11 @@
                   </Inline>
                 </Stack>
               </Checkbox>
-              <CopyButton :text="entry.scope" :label="`复制 ${entry.scope}`" size="sm" />
+              <CopyButton
+                :text="entry.scope"
+                :label="t('developer.app.scopes.copy', { scope: entry.scope })"
+                size="sm"
+              />
             </Inline>
           </Card>
         </Grid>

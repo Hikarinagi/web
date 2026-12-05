@@ -6,14 +6,19 @@
 
   defineProps<{ search: ReturnType<typeof useSearch> }>()
   const emit = defineEmits<{ pick: [string] }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <Stack gap="none">
     <Stack v-if="search.recent.length" as="section" gap="none">
       <Inline justify="between" align="center" class="px-3 pt-2 pb-1">
-        <Text as="span" size="xs" weight="semibold" tone="muted">最近搜索</Text>
-        <Button variant="link" tone="neutral" size="sm" @click="search.clearRecent()">清除</Button>
+        <Text as="span" size="xs" weight="semibold" tone="muted">{{
+          t('search.panel.recent')
+        }}</Text>
+        <Button variant="link" tone="neutral" size="sm" @click="search.clearRecent()">{{
+          t('common.clear')
+        }}</Button>
       </Inline>
       <Inline
         v-for="(kw, i) in search.recent"
@@ -42,7 +47,7 @@
         <IconButton
           size="sm"
           :tooltip="false"
-          :label="`删除搜索记录：${kw}`"
+          :label="t('search.panel.removeRecent', { keyword: kw })"
           @click="search.removeRecent(kw)"
         >
           <X />
@@ -53,11 +58,13 @@
     <Divider v-if="search.recent.length && search.trending.length" class="my-1" />
 
     <Stack v-if="search.trending.length" as="section" gap="none">
-      <Text size="xs" weight="semibold" tone="muted" class="px-3 pt-2 pb-1">大家都在搜</Text>
+      <Text size="xs" weight="semibold" tone="muted" class="px-3 pt-2 pb-1">{{
+        t('search.panel.trending')
+      }}</Text>
       <Inline
-        v-for="(t, i) in search.trending"
+        v-for="(item, i) in search.trending"
         :id="searchOptionId(search.recent.length + i)"
-        :key="t.keyword"
+        :key="item.keyword"
         as="button"
         type="button"
         role="option"
@@ -65,7 +72,7 @@
         gap="sm"
         :wrap="false"
         class="hn-state-layer w-full hn-interactive rounded-md px-3 py-2 text-left hn-press-none"
-        @click="emit('pick', t.keyword)"
+        @click="emit('pick', item.keyword)"
       >
         <Text
           as="span"
@@ -77,7 +84,7 @@
           {{ i + 1 }}
         </Text>
         <Text as="span" size="sm" truncate class="min-w-0 flex-1 text-left text-inherit">
-          {{ t.keyword }}
+          {{ item.keyword }}
         </Text>
       </Inline>
     </Stack>
@@ -88,7 +95,7 @@
       tone="muted"
       class="px-3 py-6 text-center"
     >
-      输入作品 / 角色 / 人物名开始搜索
+      {{ t('search.panel.hint') }}
     </Text>
   </Stack>
 </template>

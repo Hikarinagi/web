@@ -13,6 +13,8 @@
     statusIcon: Component | null
     hours: number
   }>()
+
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -29,7 +31,7 @@
           <component :is="statusIcon" v-if="statusIcon" class="size-3" />
           {{ statusLabel }}
         </Inline>
-        <template v-if="hours">{{ hours }} 小时</template>
+        <template v-if="hours">{{ t('common.hours', { hours }) }}</template>
       </Inline>
     </Stack>
     <CommunityFollowButton :user-id="rater.id" :initial-following="following" />

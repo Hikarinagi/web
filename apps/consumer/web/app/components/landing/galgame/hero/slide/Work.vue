@@ -17,16 +17,17 @@
     today: string
   }>()
 
+  const { t } = useLocaleText()
   const work = computed(() => galgameWork(props.item))
   const date = computed(() => props.item.release_date?.slice(0, 10) ?? null)
   const countdown = computed(() => {
     if (!date.value) return null
     const days = daysBetween(props.today, date.value)
-    if (days > 0) return `还有 ${days} 天`
-    return days === 0 ? '今天发售' : null
+    if (days > 0) return t('common.daysLeft', { days })
+    return days === 0 ? t('landing.hero.releaseToday') : null
   })
   const platforms = computed(() =>
-    sortPlatforms(props.item.platforms).map(platformLabel).join('、'),
+    sortPlatforms(props.item.platforms).map(platformLabel).join(t('common.listSeparator')),
   )
   const shown = computed(() => stageLogo(props.item.logos, props.item.language))
   const logo = computed(() => shown.value.logo)
@@ -42,7 +43,7 @@
       { key: 'maker', text: work.value.sub, lang: 'ja', fill: false, accent: null },
       {
         key: 'date',
-        text: date.value ? `${dayLabel(date.value)}发售` : '',
+        text: date.value ? t('common.released', { date: dayLabel(date.value) }) : '',
         lang: undefined,
         fill: false,
         accent: countdown.value,
@@ -112,7 +113,7 @@
     {{ description }}
   </Text>
   <Inline gap="sm" :wrap="false" data-actions class="pointer-events-auto self-start">
-    <Button :as="NuxtLink" :to="work.to">查看详情</Button>
+    <Button :as="NuxtLink" :to="work.to">{{ t('landing.hero.viewDetail') }}</Button>
     <LandingGalgameHeroMark :galgame-id="item.id" />
   </Inline>
 </template>

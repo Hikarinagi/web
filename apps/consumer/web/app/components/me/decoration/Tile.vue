@@ -7,6 +7,8 @@
 
   const props = defineProps<{ me: CurrentUser; decoration: ShopDecoration | null }>()
 
+  const { t } = useLocaleText()
+
   const isFrame = computed(() => !props.decoration || props.decoration.type === 'AVATAR_FRAME')
 
   const previewUser = computed(() => ({
@@ -40,7 +42,7 @@
     </Center>
     <Stack gap="none" class="w-full text-center">
       <Text size="sm" weight="medium" class="line-clamp-1">
-        {{ decoration?.name ?? '不佩戴' }}
+        {{ decoration?.name ?? t('me.decoration.none') }}
       </Text>
       <Text size="xs" tone="muted" class="mt-0.5 line-clamp-2 h-8 leading-4">
         {{ decoration?.description }}

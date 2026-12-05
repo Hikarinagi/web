@@ -14,12 +14,15 @@
   const emit = defineEmits<{ pick: [string] }>()
 
   const actionIndex = computed(() => props.search.suggestions.length + props.search.hits.length)
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <Stack gap="none">
     <template v-if="search.suggestions.length">
-      <Text size="xs" weight="semibold" tone="muted" class="px-3 pt-2.5 pb-1">搜索建议</Text>
+      <Text size="xs" weight="semibold" tone="muted" class="px-3 pt-2.5 pb-1">{{
+        t('search.panel.suggestions')
+      }}</Text>
       <Inline
         v-for="(s, i) in search.suggestions"
         :id="searchOptionId(i)"
@@ -65,7 +68,7 @@
         <Text as="span" size="sm" weight="medium" truncate class="min-w-0 flex-1 text-left">
           {{ hit.title }}
         </Text>
-        <Tag size="sm" class="shrink-0">{{ SEARCH_TYPE_LABELS[hit.type] }}</Tag>
+        <Tag size="sm" class="shrink-0">{{ t(SEARCH_TYPE_LABELS[hit.type]) }}</Tag>
       </NuxtLink>
     </Stack>
 
@@ -90,7 +93,7 @@
       class="hn-state-layer flex hn-interactive items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-accent-text hn-press-none"
     >
       <Text as="span" truncate class="min-w-0 flex-1 text-inherit">
-        查看全部「{{ search.query }}」的结果
+        {{ t('search.panel.viewAll', { q: search.query }) }}
       </Text>
     </ViewAllLink>
     <NuxtLink
@@ -103,7 +106,9 @@
       class="hn-state-layer flex hn-interactive items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-accent-text hn-press-none"
     >
       <Search class="size-4 shrink-0" />
-      <Text as="span" truncate class="min-w-0 flex-1 text-inherit">搜索「{{ search.query }}」</Text>
+      <Text as="span" truncate class="min-w-0 flex-1 text-inherit">{{
+        t('search.panel.searchFor', { q: search.query })
+      }}</Text>
     </NuxtLink>
   </Stack>
 </template>

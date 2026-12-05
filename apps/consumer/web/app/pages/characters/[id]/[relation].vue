@@ -25,9 +25,11 @@
   await redirectIfMerged(data)
 
   const name = computed(() => (data.value ? entityTitle('character', data.value.character) : ''))
+  const { t } = useLocaleText()
+  const title = t(config.title)
 
   useHikariSeoMeta({
-    title: () => (name.value ? [`${name.value}的${config.title}`, config.title] : config.title),
+    title: () => (name.value ? [t('common.nameOf', { name: name.value, title }), title] : title),
   })
 </script>
 
@@ -38,8 +40,8 @@
     <Stack gap="none" class="mx-auto w-full max-w-app px-6 py-10">
       <EntityRelationView
         :back-to="`/characters/${id}`"
-        :back-label="`返回 ${name}`"
-        :title="config.title"
+        :back-label="t('common.backTo', { name })"
+        :title="title"
         :mode="config.mode"
         :variant="config.variant"
         :total="data.relation.meta.total_items"

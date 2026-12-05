@@ -24,7 +24,13 @@
 
   const cardClass = 'overflow-hidden rounded-xl border border-line bg-surface'
 
-  useHikariSeoMeta({ title: '消息', description: '通知与私信。', noindex: true })
+  const { t } = useLocaleText()
+
+  useHikariSeoMeta({
+    title: t('messages.page.title'),
+    description: t('messages.page.description'),
+    noindex: true,
+  })
 </script>
 
 <template>

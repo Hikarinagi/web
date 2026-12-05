@@ -30,6 +30,7 @@
 
   const route = useRoute()
   const router = useRouter()
+  const { t } = useLocaleText()
 
   const initialRoute = readSpaceRouteQuery(route.query)
   const work = ref<RateWorkFilterKey>(initialRoute.work)
@@ -99,7 +100,7 @@
           :tone="work === f.key ? 'accent' : 'neutral'"
           @update:selected="selectWork(f.key)"
         >
-          {{ f.label }} {{ rateStatusBuckets(counts, f.key).all }}
+          {{ t(f.label) }} {{ rateStatusBuckets(counts, f.key).all }}
         </Chip>
       </Inline>
 
@@ -114,7 +115,7 @@
           :tone="status === f.key ? 'accent' : 'neutral'"
           @update:selected="selectStatus(f.key)"
         >
-          {{ rateStatusFilterLabel(work, f.key) }} {{ buckets[f.key] }}
+          {{ t(rateStatusFilterLabel(work, f.key)) }} {{ buckets[f.key] }}
         </Chip>
       </Inline>
     </Stack>
@@ -130,7 +131,7 @@
       />
       <LoadingOverlay :visible="pending" />
     </Stack>
-    <SpaceEmptyState v-else :icon="Star" text="还没有标记任何作品" />
+    <SpaceEmptyState v-else :icon="Star" :text="t('space.rate.empty')" />
     <Paginator
       v-if="list.meta.total_items > list.meta.page_size"
       :meta="list.meta"

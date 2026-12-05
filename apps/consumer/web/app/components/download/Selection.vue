@@ -31,7 +31,12 @@
     selectAll,
     clear,
   } = props.selection
-  const noun = computed(() => (props.unit === '卷' ? '分卷' : '章节'))
+  const { t } = useLocaleText()
+  const noun = computed(() =>
+    props.unit === t('download.selection.volumeUnit')
+      ? t('download.selection.volumes')
+      : t('download.selection.chapters'),
+  )
   const all = computed(() => selected.value.length === options.value.length)
 </script>
 
@@ -46,7 +51,7 @@
           :disabled="disabled || all"
           @click="selectAll()"
         >
-          全选
+          {{ t('download.selection.all') }}
         </Button>
         <Button
           size="sm"
@@ -55,7 +60,7 @@
           :disabled="disabled || !selected.length"
           @click="clear()"
         >
-          清空
+          {{ t('common.clearAll') }}
         </Button>
       </Inline>
       <slot name="toolbar" />
@@ -67,26 +72,26 @@
         virtualize
         size="sm"
         :disabled="disabled"
-        :aria-label="`起始${noun}`"
+        :aria-label="t('download.selection.start', { noun })"
         class="w-40 shrink-0"
         @update:model-value="setStart"
       />
-      <Text size="sm" tone="muted" class="shrink-0">至</Text>
+      <Text size="sm" tone="muted" class="shrink-0">{{ t('common.rangeTo') }}</Text>
       <Combobox
         :model-value="end"
         :options="endOptions"
         virtualize
         size="sm"
         :disabled="disabled"
-        :aria-label="`结束${noun}`"
+        :aria-label="t('download.selection.end', { noun })"
         class="w-40 shrink-0"
         @update:model-value="setEnd"
       />
       <SearchInput
         v-model="keyword"
         size="sm"
-        :placeholder="`搜索${noun}`"
-        :aria-label="`搜索${noun}`"
+        :placeholder="t('download.selection.search', { noun })"
+        :aria-label="t('download.selection.search', { noun })"
         :disabled="disabled"
         class="min-w-0 flex-1"
       />
@@ -105,10 +110,16 @@
           {{ item.label }}
         </Checkbox>
       </Stack>
-      <Empty v-else :title="`没有匹配的${noun}`" size="sm" />
+      <Empty v-else :title="t('download.selection.empty', { noun })" size="sm" />
     </ScrollArea>
     <Text size="sm" tone="muted" class="h-5">
-      已选 {{ selected.length }} / {{ options.length }} {{ unit }}
+      {{
+        t('download.selection.count', {
+          selected: selected.length,
+          total: options.length,
+          unit,
+        })
+      }}
     </Text>
   </Stack>
 </template>

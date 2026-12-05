@@ -16,6 +16,7 @@
     bookshelf: { list: SpaceBookshelfPage; stats: SpaceReadingStats }
   }>()
 
+  const { t } = useLocaleText()
   const filter = ref<BookshelfStatusFilterKey>('all')
   const search = ref('')
 
@@ -40,7 +41,7 @@
 
   const hasQuery = computed(() => filter.value !== 'all' || search.value.trim().length > 0)
 
-  const FILTER_OPTIONS = BOOKSHELF_STATUS_FILTERS.map(f => ({ value: f.key, label: f.label }))
+  const FILTER_OPTIONS = BOOKSHELF_STATUS_FILTERS.map(f => ({ value: f.key, label: t(f.label) }))
 
   function selectFilter(value: string | number | undefined) {
     const next = BOOKSHELF_STATUS_FILTERS.find(f => f.key === value)?.key
@@ -61,15 +62,15 @@
         :model-value="filter"
         :options="FILTER_OPTIONS"
         size="sm"
-        aria-label="阅读状态"
+        :aria-label="t('space.bookshelf.status.label')"
         @update:model-value="selectFilter"
       />
       <SearchInput
         v-model="search"
-        placeholder="搜索书名"
+        :placeholder="t('space.bookshelf.searchBook')"
         size="sm"
         class="w-full sm:w-56"
-        aria-label="搜索书名"
+        :aria-label="t('space.bookshelf.searchBook')"
       />
     </Inline>
 
@@ -85,8 +86,8 @@
     <SpaceEmptyState
       v-else
       :icon="Library"
-      :text="hasQuery ? '没有匹配的书' : '书架空空如也'"
-      :description="hasQuery ? undefined : '在站内读过的轻小说会自动在此记录'"
+      :text="hasQuery ? t('space.bookshelf.empty.noBook') : t('space.bookshelf.empty.title')"
+      :description="hasQuery ? undefined : t('space.bookshelf.empty.novel')"
     />
 
     <Paginator

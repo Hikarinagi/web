@@ -7,10 +7,13 @@
   const props = defineProps<{ decoration: components['schemas']['DecorationDto'] }>()
 
   const auth = useAuthStore()
+  const { t } = useLocaleText()
   const isFrame = computed(() => props.decoration.type === 'AVATAR_FRAME')
   const acquire = computed(() => {
     if (props.decoration.unlock_description) return props.decoration.unlock_description
-    if (props.decoration.price != null) return `商店购买，${props.decoration.price} 光点`
+    if (props.decoration.price != null) {
+      return t('decoration.shop', { price: props.decoration.price })
+    }
     return null
   })
   const previewUser = computed(() => ({
@@ -51,7 +54,7 @@
     <Text v-if="decoration.lore" class="whitespace-pre-wrap">{{ decoration.lore }}</Text>
 
     <Stack v-if="acquire" gap="xs" class="rounded-xl bg-subtle p-3">
-      <Text as="span" size="xs" weight="medium" tone="muted">获取方式</Text>
+      <Text as="span" size="xs" weight="medium" tone="muted">{{ t('decoration.acquire') }}</Text>
       <Text as="span">{{ acquire }}</Text>
     </Stack>
   </Stack>

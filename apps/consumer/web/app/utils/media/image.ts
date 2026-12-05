@@ -1,5 +1,6 @@
 import { isRecord } from '#shared/utils/record'
 import type { CurrentUser } from '~/types/auth'
+import type { MessageKey } from '~~/i18n/keys'
 export {
   HIKARI_IMAGE_PRESETS,
   isHttpUrl,
@@ -48,10 +49,10 @@ export interface HikariImageSafety {
   violence: number
 }
 
-export const RATING_LABELS = {
-  sexual: ['无', '轻度', '重度'],
-  violence: ['无', '轻度', '重度'],
-} as const
+export const RATING_KEYS = {
+  sexual: ['common.rating.none', 'common.rating.mild', 'common.rating.severe'],
+  violence: ['common.rating.none', 'common.rating.mild', 'common.rating.severe'],
+} as const satisfies Record<string, readonly MessageKey[]>
 
 export type ContentLimit = CurrentUser['content_limit']
 

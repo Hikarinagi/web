@@ -10,6 +10,7 @@
   } from '@hina-ui/vue'
   import { NuxtLink } from '#components'
   import type { DevelopersApiIndexPageData } from '~~/server/api/pages/developers/api/index.get'
+  import { referenceTagTitle } from '~/features/developer/referenceLabels'
 
   defineOptions({ name: 'DevelopersApiIndexPage' })
   definePageMeta({ layout: 'developers', container: 'full', scrollToTop: true })
@@ -18,6 +19,7 @@
     fatal: true,
     watch: false,
   })
+  const { t } = useLocaleText()
 
   const groups = computed(() => {
     const byTag = new Map<
@@ -25,7 +27,7 @@
       { title: string; entries: DevelopersApiIndexPageData['entries'] }
     >()
     for (const entry of data.value?.entries ?? []) {
-      const group = byTag.get(entry.tag) ?? { title: entry.groupTitle, entries: [] }
+      const group = byTag.get(entry.tag) ?? { title: referenceTagTitle(entry.tag), entries: [] }
       group.entries.push(entry)
       byTag.set(entry.tag, group)
     }
@@ -33,8 +35,8 @@
   })
 
   useHikariSeoMeta({
-    title: '端点参考',
-    description: () => '开放 API 的全部端点。',
+    title: t('developer.docs.reference'),
+    description: () => t('developers.api.description'),
   })
 </script>
 
@@ -42,12 +44,14 @@
   <Page v-if="data" size="lg">
     <Stack gap="sm">
       <Breadcrumb>
-        <BreadcrumbItem :as="NuxtLink" to="/developers">开发者平台</BreadcrumbItem>
+        <BreadcrumbItem :as="NuxtLink" to="/developers">
+          {{ t('common.section.developers') }}
+        </BreadcrumbItem>
         <BreadcrumbSeparator />
-        <BreadcrumbItem current>端点参考</BreadcrumbItem>
+        <BreadcrumbItem current>{{ t('developer.docs.reference') }}</BreadcrumbItem>
       </Breadcrumb>
 
-      <PageHeader title="端点参考" />
+      <PageHeader :title="t('developer.docs.reference')" />
     </Stack>
     <PageBody>
       <DeveloperReferenceIntro />

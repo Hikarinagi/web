@@ -12,6 +12,7 @@
     selected: boolean
   }>()
   defineEmits<{ select: [] }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -37,13 +38,17 @@
       />
 
       <Stack gap="xs" class="min-w-0 flex-1">
-        <Text as="span" size="sm" weight="medium" truncate>{{ draft.title || '无标题' }}</Text>
+        <Text as="span" size="sm" weight="medium" truncate>{{
+          draft.title || t('article.draft.untitled')
+        }}</Text>
         <Text as="span" size="xs" tone="muted" class="line-clamp-2">
-          {{ draft.excerpt || '暂无内容' }}
+          {{ draft.excerpt || t('article.draft.noContent') }}
         </Text>
         <Inline as="span" gap="sm">
           <Text as="span" size="xs" tone="faint">{{ timeFromNow(draft.updated_at) }}</Text>
-          <Text as="span" size="xs" tone="faint">{{ draft.char_count }} 字</Text>
+          <Text as="span" size="xs" tone="faint">{{
+            t('article.charCount', { count: draft.char_count })
+          }}</Text>
         </Inline>
       </Stack>
 

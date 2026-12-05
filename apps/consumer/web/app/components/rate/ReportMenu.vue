@@ -17,6 +17,7 @@
     { raterId: null, size: 'sm' },
   )
 
+  const { t } = useLocaleText()
   const auth = useAuthStore()
   const { requireLogin } = useAuthGate()
   const visible = ref(false)
@@ -35,19 +36,19 @@
 
 <template>
   <template v-if="!isMine">
-    <DropdownMenu label="评分操作" align="end">
-      <IconButton label="更多" :tooltip="false" :size="size" aria-haspopup="menu">
+    <DropdownMenu :label="t('rate.menu.label')" align="end">
+      <IconButton :label="t('common.more')" :tooltip="false" :size="size" aria-haspopup="menu">
         <Ellipsis />
       </IconButton>
 
       <template #content>
         <DropdownMenuItem @select="open">
           <template #icon><Flag /></template>
-          举报
+          {{ t('common.report') }}
         </DropdownMenuItem>
       </template>
     </DropdownMenu>
 
-    <ReportDialog v-model:visible="visible" title="举报评分" :submit="submit" />
+    <ReportDialog v-model:visible="visible" :title="t('rate.menu.reportTitle')" :submit="submit" />
   </template>
 </template>

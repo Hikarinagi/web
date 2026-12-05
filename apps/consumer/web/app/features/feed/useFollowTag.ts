@@ -19,7 +19,7 @@ export function useFollowTag(kind: 'topic' | 'section', id: number, initial: boo
       }
       following.value = next
     } catch {
-      /* empty */
+      return
     } finally {
       pending.value = false
     }
@@ -32,10 +32,12 @@ export function useFollowTag(kind: 'topic' | 'section', id: number, initial: boo
       return
     }
     confirm({
-      title: '取消关注',
-      description: `取消关注后，该${kind === 'topic' ? '话题' : '板块'}的更新将不再进入你的关注流。`,
-      confirmText: '取消关注',
-      cancelText: '再想想',
+      title: translate('common.unfollow'),
+      description: translate('feed.unfollow.description', {
+        kind: translate(kind === 'topic' ? 'common.kind.topic' : 'common.kind.section'),
+      }),
+      confirmText: translate('common.unfollow'),
+      cancelText: translate('common.thinkAgain'),
       onConfirm: () => apply(false),
     })
   }

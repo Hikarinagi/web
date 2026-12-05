@@ -5,6 +5,7 @@
   defineOptions({ name: 'FeedComposerDialog' })
 
   const { open, submitting, close } = usePostComposerDialog()
+  const { t } = useLocaleText()
 
   function onOpenChange(value: boolean | undefined) {
     if (!value) close()
@@ -14,7 +15,7 @@
 <template>
   <Dialog
     :open="open"
-    title="发布图文"
+    :title="t('feed.composer.dialogTitle')"
     placement="top"
     size="xl"
     :header="false"

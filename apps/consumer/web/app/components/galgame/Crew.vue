@@ -7,6 +7,7 @@
   defineOptions({ name: 'GalgameCrew' })
   const props = defineProps<{ credits: GalgamePageData['credits'] }>()
 
+  const { t } = useLocaleText()
   const all = ref(false)
   const groups = computed(() =>
     props.credits.groups.filter(group => !['DEVELOPER', 'PUBLISHER'].includes(group.code)),
@@ -20,19 +21,22 @@
 
 <template>
   <template v-if="hasContent">
-    <EntrySectionHead id="credits" title="制作信息">
+    <EntrySectionHead id="credits" :title="t('galgame.section.credits')">
       <template v-if="credits.product" #actions>
         <Text size="sm" tone="muted">
-          取自首发版
-          <Link
-            :as="NuxtLink"
-            :to="{ query: { product: String(credits.product.id) } }"
-            replace
-            tone="neutral"
-            lang="ja"
-          >
-            {{ titleText(credits.product.title) }}
-          </Link>
+          <LocaleMessage keypath="galgame.crew.source">
+            <template #title>
+              <Link
+                :as="NuxtLink"
+                :to="{ query: { product: String(credits.product.id) } }"
+                replace
+                tone="neutral"
+                lang="ja"
+              >
+                {{ titleText(credits.product.title) }}
+              </Link>
+            </template>
+          </LocaleMessage>
         </Text>
       </template>
     </EntrySectionHead>
@@ -64,7 +68,9 @@
         :wrap="false"
         class="break-inside-avoid sm:pb-2.5"
       >
-        <Text size="sm" tone="muted" class="w-20 shrink-0">非官方翻译</Text>
+        <Text size="sm" tone="muted" class="w-20 shrink-0">{{
+          t('galgame.crew.translators')
+        }}</Text>
         <Inline gap="none" class="min-w-0 gap-x-3 text-sm">
           <GalgameCrewName
             v-for="(credit, index) in credits.translators"
@@ -75,7 +81,11 @@
       </Inline>
     </Stack>
     <HnButton v-if="others" variant="link" size="sm" class="self-start" @click="all = !all">
-      {{ all ? '收起其他制作人员' : `其他制作人员 ${others.credits.length}` }}
+      {{
+        all
+          ? t('galgame.crew.collapseOthers')
+          : t('galgame.crew.others', { count: others.credits.length })
+      }}
     </HnButton>
   </template>
 </template>

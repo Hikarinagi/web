@@ -8,6 +8,7 @@
 
   const auth = useAuthStore()
   const { confirm } = useHikariConfirm()
+  const { t } = useLocaleText()
   const host = useComposer({ topic: props.topic, sectionId: props.sectionId })
   const {
     editor,
@@ -72,10 +73,10 @@
   }
   function onClear() {
     confirm({
-      title: '清空草稿',
-      description: '会清掉当前正文、图片和本地草稿，确定吗？',
-      confirmText: '清空',
-      cancelText: '取消',
+      title: t('feed.composer.clearDraft'),
+      description: t('feed.composer.clearDescription'),
+      confirmText: t('common.clearAll'),
+      cancelText: t('common.cancel'),
       tone: 'danger',
       onConfirm: () => {
         reset()

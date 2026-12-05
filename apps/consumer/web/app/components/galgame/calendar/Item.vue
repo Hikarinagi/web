@@ -11,9 +11,10 @@
   defineOptions({ name: 'GalgameCalendarItem' })
   const props = defineProps<{ item: Item }>()
 
+  const { t } = useLocaleText()
   const work = computed(() => galgameWork(props.item))
   const platforms = computed(() =>
-    sortPlatforms(props.item.platforms).map(platformLabel).join('、'),
+    sortPlatforms(props.item.platforms).map(platformLabel).join(t('common.listSeparator')),
   )
   const coverProcessing = { width: 360, quality: 84, fit: 'cover' } as const
 </script>

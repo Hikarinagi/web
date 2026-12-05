@@ -13,6 +13,7 @@
   const { requireLogin } = useAuthGate()
   const { limitOf } = useNsfwPolicy()
   const { revealed, reveal, conceal } = useNsfwReveal()
+  const { t } = useLocaleText()
 
   const limited = computed(() =>
     props.images.flatMap(image => {
@@ -44,14 +45,21 @@
     @click="requireLogin()"
   >
     <template #icon><EyeOff /></template>
-    已模糊
+    {{ t('nsfw.blurred') }}
   </Button>
-  <DropdownMenu v-else-if="shown" :key="String(masked)" label="图片显示" align="start">
+  <DropdownMenu v-else-if="shown" :key="String(masked)" :label="t('nsfw.menu')" align="start">
     <Button v-if="masked" v-bind="$attrs" variant="soft" tone="neutral" size="sm">
       <template #icon><EyeOff /></template>
-      已模糊
+      {{ t('nsfw.blurred') }}
     </Button>
-    <IconButton v-else v-bind="$attrs" label="图片显示" variant="soft" tone="neutral" size="sm">
+    <IconButton
+      v-else
+      v-bind="$attrs"
+      :label="t('nsfw.menu')"
+      variant="soft"
+      tone="neutral"
+      size="sm"
+    >
       <Eye />
     </IconButton>
 
@@ -59,16 +67,16 @@
       <template v-if="sources.length">
         <DropdownMenuItem v-if="hiding" @select="reveal(sources)">
           <template #icon><Eye /></template>
-          显示图片
+          {{ t('nsfw.reveal') }}
         </DropdownMenuItem>
         <DropdownMenuItem v-else @select="conceal(sources)">
           <template #icon><EyeOff /></template>
-          恢复模糊
+          {{ t('nsfw.conceal') }}
         </DropdownMenuItem>
       </template>
       <DropdownMenuItem @select="navigateTo('/setting/preference')">
         <template #icon><SlidersHorizontal /></template>
-        调整显示设置
+        {{ t('nsfw.settings') }}
       </DropdownMenuItem>
     </template>
   </DropdownMenu>

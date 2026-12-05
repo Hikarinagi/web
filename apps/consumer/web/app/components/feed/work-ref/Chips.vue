@@ -7,6 +7,7 @@
   const props = defineProps<{ works: FeedWorkRef[]; to: string }>()
 
   const chips = computed(() => splitWorkChips(props.works))
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -39,7 +40,7 @@
       :as="NuxtLink"
       :to="to"
       :padded="false"
-      :aria-label="`查看全部 ${works.length} 部作品`"
+      :aria-label="t('feed.workRef.viewAll', { count: works.length })"
       class="hn-state-layer inline-flex h-9.5 hn-interactive items-center px-3 shadow-none"
     >
       <Ripple />

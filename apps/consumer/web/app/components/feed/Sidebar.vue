@@ -3,6 +3,8 @@
   import type { FeedSidebarData } from '~~/server/features/feed/sidebar'
 
   defineProps<{ data: FeedSidebarData }>()
+
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -12,28 +14,32 @@
     <template v-if="data.authenticated">
       <Panel
         v-if="data.going.items.length"
-        title="正在玩 / 正在读"
+        :title="t('common.playingReading')"
         :count="data.going.total"
         :padded="false"
       >
         <FeedSidebarStatusBoard :items="data.going.items" />
       </Panel>
 
-      <Panel v-if="data.followed_topics.items.length" title="关注的话题" :padded="false">
+      <Panel
+        v-if="data.followed_topics.items.length"
+        :title="t('feed.sidebar.followedTopics')"
+        :padded="false"
+      >
         <FeedSidebarTopicList :topics="data.followed_topics.items" />
       </Panel>
-      <Panel v-if="data.hot_topics.length" title="热门话题" :padded="false">
+      <Panel v-if="data.hot_topics.length" :title="t('feed.sidebar.hotTopics')" :padded="false">
         <FeedSidebarTopicList :topics="data.hot_topics" />
       </Panel>
 
-      <Panel v-if="data.suggestions.length" title="你可能感兴趣" :padded="false">
+      <Panel v-if="data.suggestions.length" :title="t('feed.sidebar.suggestions')" :padded="false">
         <FeedSidebarSuggestedUsers :users="data.suggestions" />
       </Panel>
     </template>
 
     <template v-else>
       <FeedSidebarLoginCard />
-      <Panel v-if="data.hot_topics.length" title="热门话题" :padded="false">
+      <Panel v-if="data.hot_topics.length" :title="t('feed.sidebar.hotTopics')" :padded="false">
         <FeedSidebarTopicList :topics="data.hot_topics" />
       </Panel>
     </template>

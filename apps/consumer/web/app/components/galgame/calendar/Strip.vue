@@ -1,7 +1,6 @@
 <script setup lang="ts">
   import { Grid, Ripple, ScrollArea, Stack, Text } from '@hina-ui/vue'
   import { monthLength } from '~/features/galgame/calendar'
-  import { weekdayLabel } from '~/features/landing/labels'
   import { useAlignTo } from '~/features/landing/stage'
   import { cn } from '~/utils/cn'
 
@@ -14,6 +13,8 @@
   }>()
   const emit = defineEmits<{ pick: [date: string] }>()
 
+  const WEEKDAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const
+  const { t } = useLocaleText()
   const area = useTemplateRef<{ viewport?: HTMLElement | null }>('area')
   useAlignTo(
     () => area.value?.viewport,
@@ -24,13 +25,13 @@
   const cells = computed(() => [
     ...Array.from({ length: monthLength(props.month) }, (_, offset) => {
       const date = `${props.month}-${String(offset + 1).padStart(2, '0')}`
-      const weekday = weekdayLabel(date).slice(1)
+      const day = new Date(`${date}T00:00:00Z`).getUTCDay()
       return {
         date,
-        top: weekday,
+        top: t(`common.weekdayShort.${WEEKDAYS[day]!}`),
         label: String(offset + 1),
-        name: `${offset + 1} 日`,
-        tone: weekday === '六' ? 'text-info-text' : weekday === '日' ? 'text-danger-text' : '',
+        name: t('galgame.calendar.day', { day: offset + 1 }),
+        tone: day === 6 ? 'text-info-text' : day === 0 ? 'text-danger-text' : '',
         count: props.counts.get(date) ?? 0,
         now: date === props.today,
       }
@@ -40,8 +41,8 @@
           {
             date: '',
             top: '',
-            label: '未定',
-            name: '日期未定',
+            label: t('galgame.calendar.unsetShort'),
+            name: t('galgame.calendar.unset'),
             tone: '',
             count: props.counts.get('') ?? 0,
             now: false,
@@ -56,7 +57,7 @@
     <Grid
       gap="none"
       role="group"
-      aria-label="本月每天发售的作品数"
+      :aria-label="t('galgame.calendar.stripLabel')"
       class="auto-cols-(--calendar-day-col) grid-flow-col grid-cols-none gap-0.5 py-1"
     >
       <Stack
@@ -65,7 +66,11 @@
         :data-today="cell.now || undefined"
         :as="cell.count ? 'button' : 'div'"
         :type="cell.count ? 'button' : undefined"
-        :aria-label="cell.count ? `${cell.name}，${cell.count} 部作品` : undefined"
+        :aria-label="
+          cell.count
+            ? t('galgame.calendar.dayCount', { name: cell.name, count: cell.count })
+            : undefined
+        "
         :aria-pressed="cell.count ? picked === cell.date : undefined"
         gap="none"
         align="center"
@@ -81,7 +86,7 @@
       >
         <Ripple v-if="cell.count" />
         <Text as="span" size="xs" :class="cn('h-4', cell.tone || 'text-faint')">
-          {{ cell.now ? '今天' : cell.top }}
+          {{ cell.now ? t('common.today') : cell.top }}
         </Text>
         <Text
           as="span"

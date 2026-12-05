@@ -1,11 +1,13 @@
 <script setup lang="ts">
   import { Inline, SegmentedControl, Text } from '@hina-ui/vue'
-  import { COMPOSER_KIND_OPTIONS } from './composables/useComposer'
+  import { composerKindOptions } from './composables/useComposer'
 
   defineOptions({ name: 'FeedComposerTrigger' })
 
   const auth = useAuthStore()
   defineEmits<{ compose: [] }>()
+  const { t } = useLocaleText()
+  const kindOptions = composerKindOptions()
 </script>
 
 <template>
@@ -17,10 +19,10 @@
   >
     <Avatar :user="auth.user" class="size-9! shrink-0" />
     <Text size="inherit" class="flex-1 text-(--editor-placeholder-color)">
-      分享你的发现、推荐…
+      {{ t('feed.composer.placeholder') }}
     </Text>
     <SegmentedControl
-      :options="COMPOSER_KIND_OPTIONS"
+      :options="kindOptions"
       size="sm"
       class="shrink-0"
       @click.stop="$emit('compose')"

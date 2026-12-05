@@ -26,16 +26,16 @@
   const { confirm } = useHikariConfirm()
   const busy = ref(false)
 
-  const { d } = useLocaleText()
+  const { t, d } = useLocaleText()
   const createdAt = computed(() => d(new Date(props.app.created_at), 'numeric'))
   const confidential = computed(() => props.app.client_type === 'confidential')
   const authCodeEnabled = computed(() => props.app.grant_types.includes('authorization_code'))
 
   function confirmRotate() {
     confirm({
-      title: '轮换密钥',
-      description: '旧密钥将立即失效，正在使用该应用的服务需要更换新密钥',
-      confirmText: '轮换',
+      title: t('developer.app.credentials.rotate'),
+      description: t('developer.app.credentials.rotateDescription'),
+      confirmText: t('developer.app.credentials.rotateConfirm'),
       tone: 'danger',
       onConfirm: () => rotate(),
     })
@@ -62,7 +62,7 @@
   <Section class="py-6 first:pt-0 last:pb-0">
     <Stack gap="md">
       <Inline gap="md" align="center" justify="between">
-        <Heading :level="3" size="base">凭据</Heading>
+        <Heading :level="3" size="base">{{ t('developer.app.credentials.title') }}</Heading>
         <Button
           v-if="confidential"
           variant="outline"
@@ -71,9 +71,11 @@
           @click="confirmRotate"
         >
           <template #icon><RotateCcwKey /></template>
-          轮换密钥
+          {{ t('developer.app.credentials.rotate') }}
         </Button>
-        <Text v-else as="span" size="xs" tone="muted">公共客户端不持有密钥</Text>
+        <Text v-else as="span" size="xs" tone="muted">
+          {{ t('developer.app.credentials.publicClient') }}
+        </Text>
       </Inline>
 
       <DescriptionList>
@@ -81,28 +83,33 @@
         <DescriptionDetails>
           <Inline as="span" gap="xs" align="center">
             <Code>{{ app.client_id }}</Code>
-            <CopyButton :text="app.client_id" label="复制 client_id" size="sm" />
+            <CopyButton
+              :text="app.client_id"
+              :label="t('developer.app.credentials.copyClientId')"
+              size="sm"
+            />
           </Inline>
         </DescriptionDetails>
 
         <template v-if="authCodeEnabled">
-          <DescriptionTerm>授权端点</DescriptionTerm>
+          <DescriptionTerm>{{
+            t('developer.app.credentials.authorizationEndpoint')
+          }}</DescriptionTerm>
           <DescriptionDetails>
             <Code class="min-w-0 truncate">{{ oauth.authorization_endpoint }}</Code>
           </DescriptionDetails>
-          <DescriptionTerm>令牌端点</DescriptionTerm>
+          <DescriptionTerm>{{ t('developer.app.credentials.tokenEndpoint') }}</DescriptionTerm>
           <DescriptionDetails>
             <Code class="min-w-0 truncate">{{ oauth.token_endpoint }}</Code>
           </DescriptionDetails>
         </template>
 
-        <DescriptionTerm>创建时间</DescriptionTerm>
+        <DescriptionTerm>{{ t('developer.app.credentials.createdAt') }}</DescriptionTerm>
         <DescriptionDetails>{{ createdAt }}</DescriptionDetails>
       </DescriptionList>
 
       <Text v-if="authCodeEnabled" size="xs" tone="muted">
-        用户授权采用授权码流程，PKCE 为必填项：发起授权时传入 code_challenge，换取令牌时传入
-        code_verifier。如需在用户离线时续期，请一并申请 offline_access。
+        {{ t('developer.app.credentials.pkce') }}
       </Text>
     </Stack>
   </Section>

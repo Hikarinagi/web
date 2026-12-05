@@ -4,6 +4,7 @@
 
   defineOptions({ name: 'MermaidDiagramToolbar' })
   const emit = defineEmits<{ zoom: [factor: number]; reset: [] }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -17,7 +18,7 @@
       size="sm"
       variant="soft"
       tone="neutral"
-      label="放大"
+      :label="t('ui.mermaid.zoomIn')"
       @click="emit('zoom', 1.2)"
     >
       <Plus />
@@ -27,7 +28,7 @@
       size="sm"
       variant="soft"
       tone="neutral"
-      label="缩小"
+      :label="t('ui.mermaid.zoomOut')"
       @click="emit('zoom', 1 / 1.2)"
     >
       <Minus />
@@ -37,7 +38,7 @@
       size="sm"
       variant="soft"
       tone="neutral"
-      label="适应画布"
+      :label="t('ui.mermaid.fit')"
       @click="emit('reset')"
     >
       <Maximize2 />

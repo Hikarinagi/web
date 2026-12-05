@@ -12,12 +12,13 @@
   const COLLAPSED = 5
   const all = ref(false)
   const shown = computed(() => (all.value ? props.people : props.people.slice(0, COLLAPSED)))
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <Stack v-if="people.length" gap="xs">
     <Inline justify="between" align="baseline">
-      <Text size="sm" tone="muted">合作最多</Text>
+      <Text size="sm" tone="muted">{{ t('org.collaborators.title') }}</Text>
       <Link
         v-if="people.length > COLLAPSED"
         as="button"
@@ -25,7 +26,7 @@
         class="text-xs"
         @click="all = !all"
       >
-        {{ all ? '收起' : `全部 ${people.length} 位` }}
+        {{ all ? t('common.collapse') : t('org.collaborators.all', { count: people.length }) }}
       </Link>
     </Inline>
     <Inline
@@ -47,10 +48,12 @@
           {{ person.name }}
         </Link>
         <Text size="xs" tone="muted" class="truncate">
-          {{ person.codes.map(creditRoleLabel).join('、') }}
+          {{ person.codes.map(creditRoleLabel).join(t('common.listSeparator')) }}
         </Text>
       </Inline>
-      <Text size="xs" tone="muted" class="shrink-0 tabular-nums">{{ person.count }} 部</Text>
+      <Text size="xs" tone="muted" class="shrink-0 tabular-nums">
+        {{ t('common.workCount', { count: person.count }) }}
+      </Text>
     </Inline>
   </Stack>
 </template>

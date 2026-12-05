@@ -15,7 +15,8 @@ async function handler(event: H3Event) {
   ])
 
   return {
-    title: volume.name_cn || volume.name || volume.volume_label || `轻小说卷 #${volume.id}`,
+    title: volume.name_cn || volume.name || volume.volume_label || null,
+    volume_id: volume.id,
     comparison,
   }
 }

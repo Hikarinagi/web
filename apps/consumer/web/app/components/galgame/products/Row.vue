@@ -25,10 +25,11 @@
   )
   const details = computed(() =>
     [
-      props.product.platforms.map(platformLabel).join('、'),
-      dateText(props.product.release?.date, props.product.release?.precision) || '发售日不详',
-      props.product.languages.map(langLabel).join('、'),
-      props.product.publishers.map(credit => credit.text).join('、'),
+      props.product.platforms.map(platformLabel).join(t('common.listSeparator')),
+      dateText(props.product.release?.date, props.product.release?.precision) ||
+        t('galgame.products.releaseUnknown'),
+      props.product.languages.map(langLabel).join(t('common.listSeparator')),
+      props.product.publishers.map(credit => credit.text).join(t('common.listSeparator')),
     ].filter(Boolean),
   )
   const stores = computed(() =>
@@ -63,7 +64,9 @@
             {{ titleText(product.title) }}
           </Link>
           <Tag v-if="product.kind" tone="accent">{{ versionKindLabel(product.kind) }}</Tag>
-          <Tag v-if="product.collection" variant="outline" tone="neutral">合集</Tag>
+          <Tag v-if="product.collection" variant="outline" tone="neutral">
+            {{ t('galgame.products.collection') }}
+          </Tag>
           <Tag v-if="product.age_rating">{{ ageRatingLabel(product.age_rating) }}</Tag>
         </Inline>
         <Text v-if="product.price" weight="semibold" class="relative z-10 shrink-0 tabular-nums">
@@ -74,7 +77,11 @@
             size="xs"
             tone="muted"
           >
-            {{ product.price.tax_included ? '含税' : '不含税' }}
+            {{
+              product.price.tax_included
+                ? t('galgame.products.taxIncluded')
+                : t('galgame.products.taxExcluded')
+            }}
           </Text>
         </Text>
       </Inline>

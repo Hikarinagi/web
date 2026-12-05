@@ -17,10 +17,16 @@
     changeMonth,
     openPurchase,
   } = useCheckin()
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <Dialog v-model:open="visible" title="签到" size="md" :locked="checking || makingUp">
+  <Dialog
+    v-model:open="visible"
+    :title="t('layout.userMenu.checkin')"
+    size="md"
+    :locked="checking || makingUp"
+  >
     <template #content>
       <Stack gap="md">
         <CheckinStreakHeader :status="status" :checking="checking" @check-in="checkIn" />

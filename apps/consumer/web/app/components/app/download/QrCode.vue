@@ -7,12 +7,13 @@
 
   const props = defineProps<{ url: string | null; downloadable: boolean }>()
 
+  const { t } = useLocaleText()
   const usable = computed(() => props.downloadable && Boolean(props.url))
 </script>
 
 <template>
   <Inline
-    v-tooltip="usable ? null : '敬请期待'"
+    v-tooltip="usable ? null : t('app.download.comingSoon')"
     gap="md"
     align="center"
     :wrap="false"
@@ -20,7 +21,7 @@
   >
     <QRCode
       :value="url ?? ''"
-      label="扫码下载 Android 版"
+      :label="t('app.download.scanLabel')"
       :size="96"
       :logo="appIcon"
       :logo-size="20"
@@ -28,8 +29,12 @@
       :class="cn('shadow-md', !usable && 'opacity-20 blur-hikari-2xs')"
     />
     <Stack gap="none">
-      <Text as="span" size="xs" tone="muted" class="leading-relaxed">扫码安装</Text>
-      <Text as="span" size="xs" tone="muted" class="leading-relaxed">Android 版</Text>
+      <Text as="span" size="xs" tone="muted" class="leading-relaxed">
+        {{ t('app.download.scan') }}
+      </Text>
+      <Text as="span" size="xs" tone="muted" class="leading-relaxed">
+        {{ t('app.download.android') }}
+      </Text>
     </Stack>
   </Inline>
 </template>

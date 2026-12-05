@@ -7,8 +7,9 @@
       : '/'
 
   onMounted(() => toLogin('register', redirectTo))
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <AuthRedirecting text="正在前往注册…" />
+  <AuthRedirecting :text="t('register.redirecting')" />
 </template>

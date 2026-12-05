@@ -11,14 +11,18 @@
   defineOptions({ name: 'GalgameStageMeta' })
   const props = defineProps<{ data: GalgamePageData; languages: string[] }>()
 
+  const { t } = useLocaleText()
   const brand = computed(() => props.data.display.brands[0] ?? null)
   const shown = computed(() => stageLogo(props.data.galgame.logos, props.data.galgame.origin_lang))
   const meta = computed(() => {
     const { display } = props.data
     return [
       { icon: CalendarDays, text: dateText(display.release?.date, display.release?.precision) },
-      { icon: MonitorSmartphone, text: display.platforms.map(platformLabel).join('、') },
-      { icon: Languages, text: props.languages.join('、') },
+      {
+        icon: MonitorSmartphone,
+        text: display.platforms.map(platformLabel).join(t('common.listSeparator')),
+      },
+      { icon: Languages, text: props.languages.join(t('common.listSeparator')) },
     ].filter(item => item.text)
   })
 </script>

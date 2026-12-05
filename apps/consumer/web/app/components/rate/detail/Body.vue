@@ -15,12 +15,13 @@
     statusIcon: Component | null
   }>()
 
+  const { t } = useLocaleText()
   const longReview = computed(() => ('long_review' in props.rate ? props.rate.long_review : null))
   const volume = computed(() => ('volume' in props.rate ? props.rate.volume : null))
   const volumeName = computed(() => {
     const v = volume.value
     if (!v) return null
-    return v.name_cn || v.name || `第 ${v.volume_number ?? '?'} 卷`
+    return v.name_cn || v.name || t('rate.detail.volume', { number: v.volume_number ?? '?' })
   })
   const hours = computed(() =>
     'time_to_finish_minutes' in props.rate && props.rate.time_to_finish_minutes > 0

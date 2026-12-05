@@ -1,8 +1,9 @@
 import { codeText } from '~/utils/i18n'
+import type { MessageKey } from '~~/i18n/keys'
 
-export const COVER_KIND_LABELS: Record<string, string> = {
-  DIG: '数字版',
-  PKGFRONT: '包装版',
+export const COVER_KIND_LABELS: Record<string, MessageKey> = {
+  DIG: 'galgame.coverVote.kind.DIG',
+  PKGFRONT: 'galgame.coverVote.kind.PKGFRONT',
 }
 
 export const CURRENCY_SYMBOL: Record<string, string> = {

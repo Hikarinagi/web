@@ -3,6 +3,7 @@ import { readPageQuery } from '#shared/utils/query'
 import type { TagFilterGroup } from '~/features/browse/filter'
 import { normalizeTagGroups, readTagGroups, encodeTagGroup } from '~/features/browse/tag-groups'
 import { readYears, writeYears } from '~/features/browse/years'
+import type { MessageKey } from '~~/i18n/keys'
 
 export const GALGAME_BROWSE_PAGE_SIZE = 40
 export type GalgameSummary = ApiData<'/api/v3/galgames', 'get'>['items'][number]
@@ -28,26 +29,41 @@ export interface GalgameBrowseState {
 }
 
 export const GALGAME_SORT_OPTIONS: {
-  label: string
+  label: MessageKey
   sort_field: GalgameSortField
   sort_order: GalgameSortOrder
   value: string
 }[] = [
   {
-    label: '发售日 新→旧',
+    label: 'galgame.browse.sort.releaseDesc',
     sort_field: 'release_date',
     sort_order: 'desc',
     value: 'release_date:desc',
   },
   {
-    label: '发售日 旧→新',
+    label: 'galgame.browse.sort.releaseAsc',
     sort_field: 'release_date',
     sort_order: 'asc',
     value: 'release_date:asc',
   },
-  { label: '最热门', sort_field: 'views', sort_order: 'desc', value: 'views:desc' },
-  { label: '标题', sort_field: 'title', sort_order: 'asc', value: 'title:asc' },
-  { label: '最近更新', sort_field: 'revised_at', sort_order: 'desc', value: 'revised_at:desc' },
+  {
+    label: 'galgame.browse.sort.views',
+    sort_field: 'views',
+    sort_order: 'desc',
+    value: 'views:desc',
+  },
+  {
+    label: 'galgame.browse.sort.title',
+    sort_field: 'title',
+    sort_order: 'asc',
+    value: 'title:asc',
+  },
+  {
+    label: 'galgame.browse.sort.revised',
+    sort_field: 'revised_at',
+    sort_order: 'desc',
+    value: 'revised_at:desc',
+  },
 ]
 
 const SORT_FIELDS: GalgameSortField[] = [

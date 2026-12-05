@@ -16,16 +16,20 @@
   const recent = computed(() =>
     props.works.filter(work => work.date && work.date <= today() && work.date >= since),
   )
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <Stack v-if="upcoming.length || recent.length" gap="md">
-    <EntrySectionHead title="近期与即将发售" :count="upcoming.length + recent.length" />
+    <EntrySectionHead
+      :title="t('org.shelf.recentTitle')"
+      :count="upcoming.length + recent.length"
+    />
     <ScrollArea direction="horizontal" class="-mx-4 lg:-mx-1">
       <Inline gap="md" align="start" :wrap="false" class="px-4 pt-1 pb-3 lg:px-1">
         <Stack v-if="upcoming.length" gap="sm" class="shrink-0">
           <Text size="xs" weight="medium" class="text-accent-text">
-            即将发售 {{ upcoming.length }}
+            {{ t('org.shelf.upcoming', { count: upcoming.length }) }}
           </Text>
           <Inline gap="md" align="start" :wrap="false">
             <OrgCatalogCard
@@ -41,7 +45,9 @@
           gap="sm"
           :class="cn('shrink-0', upcoming.length && 'border-l border-line pl-4')"
         >
-          <Text size="xs" weight="medium" tone="muted">近三个月 {{ recent.length }}</Text>
+          <Text size="xs" weight="medium" tone="muted">
+            {{ t('org.shelf.recent', { count: recent.length }) }}
+          </Text>
           <Inline gap="md" align="start" :wrap="false">
             <OrgCatalogCard
               v-for="work in recent"

@@ -126,7 +126,7 @@ export function usePlayground(operation: () => ReferenceOperation, base: () => s
     } catch (error) {
       result.value = {
         status: 0,
-        statusText: '请求未能送达',
+        statusText: translate('developer.playground.unreachable'),
         durationMs: Math.round(performance.now() - startedAt),
         headers: [],
         body: String(error),

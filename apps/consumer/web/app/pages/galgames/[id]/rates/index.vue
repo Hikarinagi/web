@@ -29,14 +29,22 @@
     return g?.trans_title || g?.origin_title || ''
   })
 
+  const { t } = useLocaleText()
   useHikariSeoMeta({
-    title: () => (galgameName.value ? [`${galgameName.value}的全部评分`, '全部评分'] : '全部评分'),
+    title: () =>
+      galgameName.value
+        ? [t('galgames.rates.titleOf', { name: galgameName.value }), t('galgames.rates.title')]
+        : t('galgames.rates.title'),
   })
 </script>
 
 <template>
   <Stack v-if="data" gap="none" class="-mt-(--app-header-height)">
-    <GalgameBand :galgame="data.galgame" :title="galgameName" heading="全部评分" />
+    <GalgameBand
+      :galgame="data.galgame"
+      :title="galgameName"
+      :heading="t('galgames.rates.title')"
+    />
 
     <Stack gap="lg" class="mx-auto w-full max-w-(--entry-container) px-4 py-8 lg:px-6">
       <RateListLayout>

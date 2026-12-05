@@ -28,10 +28,11 @@
   }
 
   const seo = computed(() => (data.value ? lightNovelVolumeSeo(data.value) : null))
+  const { t } = useLocaleText()
 
   useHikariSeoMeta({
-    title: () => seo.value?.title ?? '轻小说分卷',
-    headerTitle: () => seo.value?.headerTitle ?? '轻小说分卷',
+    title: () => seo.value?.title ?? t('lightNovelVolumes.title'),
+    headerTitle: () => seo.value?.headerTitle ?? t('lightNovelVolumes.title'),
     description: () => seo.value?.description,
     card: { type: 'light-novel-volume', id: volumeId },
     schemaOrg: seo.value?.schema,

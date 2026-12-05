@@ -5,6 +5,7 @@
 
   defineOptions({ name: 'DeveloperApiPlaygroundAppPicker' })
   const props = defineProps<{ authorizationEndpoint: string; scopes: string[] }>()
+  const { t } = useLocaleText()
 
   const { data, status } = useHikariApiData('/api/v3/user/me/developer/apps', {
     lazy: true,
@@ -64,42 +65,53 @@
 <template>
   <Stack v-if="status !== 'error'" gap="sm">
     <Text as="p" size="sm" tone="muted">
-      以名下的应用发起授权。令牌代表你本人，调用计入该应用的配额与用量。
+      {{ t('developer.playground.app.intro') }}
     </Text>
 
-    <Text v-if="!apps.length && status === 'success'" as="p" size="sm" tone="muted"
-      >当前账号下没有单页应用或原生应用，请先在<Link
-        :as="NuxtLink"
-        to="/developers/console"
-        underline
-        >控制台</Link
-      >创建。</Text
-    >
+    <Text v-if="!apps.length && status === 'success'" as="p" size="sm" tone="muted">
+      <LocaleMessage keypath="developer.playground.app.none">
+        <template #console>
+          <Link :as="NuxtLink" to="/developers/console" underline>{{
+            t('developer.playground.console')
+          }}</Link>
+        </template>
+      </LocaleMessage>
+    </Text>
 
     <template v-else-if="apps.length">
       <Inline gap="sm" align="center" :wrap="false">
         <Select
           v-model="selected"
           :options="options"
-          aria-label="选择应用"
+          :aria-label="t('developer.playground.app.select')"
           class="min-w-0 flex-1"
         />
         <Button :loading="redirecting" :disabled="!ready" class="shrink-0" @click="onAuthorize">
-          授权
+          {{ t('developer.playground.app.authorize') }}
         </Button>
       </Inline>
 
       <Stack v-if="missingScopes.length" gap="none" align="start">
         <Text as="span" size="xs" tone="warning">
-          该应用缺少本端点所需的 {{ missingScopes.join('、') }}，请在控制台勾选。
+          {{
+            t('developer.playground.app.missingScopes', {
+              scopes: missingScopes.join(t('common.listSeparator')),
+            })
+          }}
         </Text>
       </Stack>
 
       <Stack v-if="missingCallback" gap="xs" align="start">
-        <Text as="span" size="xs" tone="warning">该应用尚未登记调试台的回调地址：</Text>
+        <Text as="span" size="xs" tone="warning">
+          {{ t('developer.playground.app.missingCallback') }}
+        </Text>
         <Inline gap="xs" align="center" :wrap="false" class="w-full">
           <Code class="min-w-0 flex-1 truncate text-xs">{{ callback }}</Code>
-          <CopyButton :text="callback" label="复制回调地址" class="shrink-0" />
+          <CopyButton
+            :text="callback"
+            :label="t('developer.playground.app.copyCallback')"
+            class="shrink-0"
+          />
         </Inline>
       </Stack>
     </template>

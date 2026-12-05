@@ -19,6 +19,7 @@
     mine: CoverVoteState | null
   }>()
 
+  const { t } = useLocaleText()
   const open = ref(false)
   const { vote, retract, busy } = useCoverVote(props.galgameId)
   const state = useCoverVoteState(
@@ -33,7 +34,7 @@
   <template v-if="covers.length >= 2">
     <IconButton
       v-bind="$attrs"
-      label="封面投票"
+      :label="t('galgame.coverVote.title')"
       variant="soft"
       tone="neutral"
       size="sm"

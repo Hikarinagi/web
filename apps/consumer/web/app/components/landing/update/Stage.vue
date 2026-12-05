@@ -23,9 +23,10 @@
   const current = computed(() => props.days.find(day => day.date === value.value))
   const size = computed(() => Math.max(0, ...props.days.map(day => day.items.length)))
   const hash = computed(() => topVotedMedia(current.value?.items[0]?.covers)?.thumb_hash ?? null)
+  const { t } = useLocaleText()
   const relative = (date: string) => {
     const diff = daysBetween(date, props.today)
-    return diff === 0 ? '今天' : diff === 1 ? '昨天' : ''
+    return diff === 0 ? t('common.today') : diff === 1 ? t('common.yesterday') : ''
   }
 </script>
 
@@ -37,7 +38,7 @@
         gap="lg"
         class="mx-auto w-full max-w-(--entry-container) px-4 pt-(--landing-stage-top) pb-12 lg:px-6"
       >
-        <VisuallyHidden as="h2">每日更新</VisuallyHidden>
+        <VisuallyHidden as="h2">{{ t('landing.update.title') }}</VisuallyHidden>
         <Inline align="center" justify="between" gap="md" class="gap-y-2">
           <TabsList>
             <TabsTrigger v-for="day in days" :key="day.date" :value="day.date" class="tabular-nums">

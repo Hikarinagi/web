@@ -24,6 +24,7 @@
 
   defineProps<{ scopes: string[] }>()
   const open = defineModel<boolean>('open', { default: false })
+  const { t } = useLocaleText()
   const { token, configured, save, clear } = useApiToken()
 
   const form = ref<InstanceType<typeof Form>>()
@@ -55,11 +56,11 @@
 </script>
 
 <template>
-  <Dialog v-model:open="open" title="调试令牌" size="lg">
+  <Dialog v-model:open="open" :title="t('developer.playground.token.title')" size="lg">
     <template #content>
       <Stack gap="md">
         <Callout tone="info">
-          <Text size="sm">令牌只保存在当前标签页，关闭页面即清除，不会随页面上传。</Text>
+          <Text size="sm">{{ t('developer.playground.token.storage') }}</Text>
         </Callout>
 
         <DeveloperApiPlaygroundAppPicker
@@ -68,14 +69,18 @@
           :scopes
         />
 
-        <Divider label="或" />
+        <Divider :label="t('developer.playground.token.or')" />
 
         <Stack gap="sm">
-          <Text as="p" size="sm" tone="muted"
-            >服务端应用不支持浏览器授权，请在<Link :as="NuxtLink" to="/developers/console" underline
-              >控制台</Link
-            >取得密钥后自行换取，令牌有效期 1 小时。</Text
-          >
+          <Text as="p" size="sm" tone="muted">
+            <LocaleMessage keypath="developer.playground.token.server">
+              <template #console>
+                <Link :as="NuxtLink" to="/developers/console" underline>{{
+                  t('developer.playground.console')
+                }}</Link>
+              </template>
+            </LocaleMessage>
+          </Text>
           <CodeBlock v-if="exchange" :code="exchange.code" :html="exchange.html" />
         </Stack>
 
@@ -88,7 +93,7 @@
           <FormField
             name="token"
             label="access token"
-            description="随本页的调试请求发往 api.hikarinagi.org，配额计入该令牌所属的应用。"
+            :description="t('developer.playground.token.description')"
           >
             <Textarea
               v-model="values.token"
@@ -99,7 +104,7 @@
               spellcheck="false"
               data-1p-ignore
               data-lpignore="true"
-              placeholder="粘贴 access token"
+              :placeholder="t('developer.playground.token.placeholder')"
               class="font-mono text-xs"
             />
           </FormField>
@@ -108,9 +113,11 @@
     </template>
 
     <template #footer>
-      <Button v-if="configured" variant="ghost" tone="danger" @click="reset">清除</Button>
-      <Button variant="soft" tone="neutral" @click="open = false">取消</Button>
-      <Button @click="form?.submit()">保存</Button>
+      <Button v-if="configured" variant="ghost" tone="danger" @click="reset">
+        {{ t('common.clear') }}
+      </Button>
+      <Button variant="soft" tone="neutral" @click="open = false">{{ t('common.cancel') }}</Button>
+      <Button @click="form?.submit()">{{ t('common.save') }}</Button>
     </template>
   </Dialog>
 </template>

@@ -11,8 +11,10 @@
   const props = defineProps<{ item: SpaceBookshelfItem }>()
   const emit = defineEmits<{ removed: [] }>()
 
+  const { t } = useLocaleText()
+
   const metaParts = computed(() => {
-    const total = `全 ${props.item.total_volumes} 卷`
+    const total = t('space.bookshelf.totalVolumes', { count: props.item.total_volumes })
     return props.item.author ? [props.item.author, total] : [total]
   })
 
@@ -27,13 +29,15 @@
       : null
     const segments: string[] = []
     if (i.is_finished) {
-      segments.push('已读完')
+      segments.push(t('space.bookshelf.finished'))
       if (vol) segments.push(vol)
     } else if (i.percentage <= 0) {
-      segments.push('还未开始')
+      segments.push(t('space.bookshelf.notStarted'))
       if (vol) segments.push(vol)
     } else {
-      segments.push(vol ? `读到 ${vol}` : '阅读中')
+      segments.push(
+        vol ? t('space.bookshelf.readTo', { position: vol }) : t('space.bookshelf.reading'),
+      )
       if (i.current_chapter_title) segments.push(i.current_chapter_title)
     }
     segments.push(timeFromNow(i.last_read))
@@ -42,7 +46,11 @@
 
   const pct = computed(() => Math.min(100, Math.max(0, Math.round(props.item.percentage))))
   const ctaLabel = computed(() =>
-    props.item.is_finished ? '重读' : props.item.percentage > 0 ? '继续阅读' : '开始阅读',
+    props.item.is_finished
+      ? t('space.bookshelf.reread')
+      : props.item.percentage > 0
+        ? t('space.bookshelf.continue')
+        : t('space.bookshelf.start'),
   )
 </script>
 
@@ -101,7 +109,12 @@
         </Text>
       </Inline>
       <Inline gap="sm" :wrap="false">
-        <Progress :value="pct" size="sm" aria-label="阅读进度" class="max-w-sm flex-1" />
+        <Progress
+          :value="pct"
+          size="sm"
+          :aria-label="t('space.bookshelf.progress')"
+          class="max-w-sm flex-1"
+        />
         <Text as="span" size="xs" weight="medium" class="shrink-0">{{ pct }}%</Text>
       </Inline>
     </Stack>

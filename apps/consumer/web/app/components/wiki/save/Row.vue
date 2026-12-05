@@ -3,7 +3,7 @@
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
   import type { DeprecationReason, EditableEntry, ValueDraft } from '~/features/wiki/editor/draft'
   import type { ReviewRow } from '~/features/wiki/editor/review'
-  import { RATING_LABELS } from '~/utils/media/image'
+  import { RATING_KEYS } from '~/utils/media/image'
   import { qualifierText, reasonLabel, valueText } from '~/features/wiki/value-text'
   import { CHOSEN_REASONS, LONG_PROPERTIES } from '~/features/wiki/values'
 
@@ -44,8 +44,11 @@
   function choose(value: string | number | null | undefined) {
     if (value) editor.reason(props.row.id, String(value) as DeprecationReason)
   }
-  const level = (field: keyof typeof RATING_LABELS, value: number | null) =>
-    value === null ? '未分级' : RATING_LABELS[field][value]
+  const level = (field: keyof typeof RATING_KEYS, value: number | null) => {
+    if (value === null) return '未分级'
+    const key = RATING_KEYS[field][value]
+    return key && t(key)
+  }
   const NOTES: Partial<Record<ReviewRow['state'], string>> = {
     restored: '恢复',
     moved_out: '移到另一个条目',

@@ -1,7 +1,8 @@
 import type { InjectionKey } from 'vue'
 import type { BrowseChip, BrowseFilterRecall } from '~/features/browse/filter'
-import { tagConditionLabel, tagConditions, withoutCondition } from '~/features/browse/tag-groups'
-import { rangeText, yearRanges } from '~/features/browse/years'
+import { rangeText, tagConditionLabel } from '~/features/browse/labels'
+import { tagConditions, withoutCondition } from '~/features/browse/tag-groups'
+import { yearRanges } from '~/features/browse/years'
 import type { GalgameBrowseState } from './explore'
 import { langLabel } from './labels'
 import { platformLabel } from './platforms'
@@ -78,7 +79,7 @@ export function useBrowseFilter(
     if (s.include_dev) {
       out.push({
         key: 'dev',
-        label: '包含开发中与已中止',
+        label: translate('galgame.browse.includeDev'),
         remove: () => update({ include_dev: false }),
       })
     }

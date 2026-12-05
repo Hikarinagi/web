@@ -9,10 +9,11 @@
   defineProps<{ groups: Group[] }>()
 
   const workTo = (w: Group['work']) => workPath(w.work_type, w.id)
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <Panel title="其它人写过这几部" :padded="false">
+  <Panel :title="t('article.otherReviews')" :padded="false">
     <Stack gap="none" class="divide-y divide-line pb-2">
       <Stack
         v-for="g in groups"

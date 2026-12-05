@@ -9,6 +9,7 @@
   const props = defineProps<{ calendar: Calendar; month: string; pending?: boolean }>()
   const emit = defineEmits<{ update: [month: string] }>()
 
+  const { t } = useLocaleText()
   const picked = ref<string | null>(null)
   const days = computed(() => calendarDays(props.calendar.items))
   const counts = computed(() => new Map(days.value.map(day => [day.date, day.list.length])))
@@ -30,7 +31,7 @@
   <Stack gap="lg" class="mx-auto w-full max-w-(--entry-container) px-4 pt-6 pb-16 lg:px-6">
     <Inline gap="md" align="center" justify="between">
       <Heading :level="1" class="text-3xl leading-tight font-bold max-sm:text-2xl">
-        Galgame 发售日历
+        {{ t('galgame.calendar.title') }}
       </Heading>
       <GalgameCalendarSwitcher
         :calendar="calendar"
@@ -51,7 +52,7 @@
       />
     </Stack>
     <Stack gap="none" class="relative gap-10">
-      <Empty v-if="!days.length" title="这个月没有发售的作品" />
+      <Empty v-if="!days.length" :title="t('galgame.calendar.empty')" />
       <GalgameCalendarDay
         v-for="day in days"
         :key="day.date"

@@ -12,37 +12,64 @@
   const hasDimensions = defineModel<boolean>('hasDimensions', { required: true })
   defineProps<{ total: number }>()
 
+  const { t } = useLocaleText()
   const SORT_OPTIONS = [
-    { label: '推荐', value: 'hot' as const },
-    { label: '最新', value: 'new' as const },
+    { label: t('common.recommended'), value: 'hot' as const },
+    { label: t('common.latest'), value: 'new' as const },
   ]
   const STATUS_OPTIONS = [
-    { label: '全部', value: null },
+    { label: t('common.all'), value: null },
     ...REVIEW_STATUS_ORDER.map(s => ({ label: codeText('galgameRateStatus', s), value: s })),
   ]
   const SCORE_OPTIONS = [
-    { label: '全部', value: null },
-    ...Array.from({ length: 10 }, (_, i) => ({ label: `${10 - i} 分`, value: 10 - i })),
+    { label: t('common.all'), value: null },
+    ...Array.from({ length: 10 }, (_, i) => ({
+      label: t('galgame.rates.filter.score', { score: 10 - i }),
+      value: 10 - i,
+    })),
   ]
   const SPOILER_OPTIONS = [
-    { label: '全部', value: null },
-    { label: '只看含剧透', value: 'only' as const },
-    { label: '隐藏剧透', value: 'hide' as const },
+    { label: t('common.all'), value: null },
+    { label: t('galgame.rates.filter.spoilerOnly'), value: 'only' as const },
+    { label: t('galgame.rates.filter.spoilerHide'), value: 'hide' as const },
   ]
   const DIMS_OPTIONS = [
-    { label: '全部', value: false },
-    { label: '仅含多维', value: true },
+    { label: t('common.all'), value: false },
+    { label: t('galgame.rates.filter.dimensionsOnly'), value: true },
   ]
 </script>
 
 <template>
   <Inline gap="sm" align="center">
-    <FilterSelect v-model="sort" :options="SORT_OPTIONS" placeholder="推荐" :icon="ArrowUpDown" />
+    <FilterSelect
+      v-model="sort"
+      :options="SORT_OPTIONS"
+      :placeholder="t('common.recommended')"
+      :icon="ArrowUpDown"
+    />
     <Divider orientation="vertical" class="h-5" />
-    <FilterSelect v-model="status" :options="STATUS_OPTIONS" placeholder="全部状态" />
-    <FilterSelect v-model="score" :options="SCORE_OPTIONS" placeholder="全部评分" />
-    <FilterSelect v-model="spoiler" :options="SPOILER_OPTIONS" placeholder="含剧透" />
-    <FilterSelect v-model="hasDimensions" :options="DIMS_OPTIONS" placeholder="含多维" />
-    <Text as="span" size="xs" tone="faint" class="ms-auto">共 {{ total }} 条短评</Text>
+    <FilterSelect
+      v-model="status"
+      :options="STATUS_OPTIONS"
+      :placeholder="t('galgame.rates.filter.allStatus')"
+    />
+    <FilterSelect
+      v-model="score"
+      :options="SCORE_OPTIONS"
+      :placeholder="t('galgame.rates.filter.allScore')"
+    />
+    <FilterSelect
+      v-model="spoiler"
+      :options="SPOILER_OPTIONS"
+      :placeholder="t('galgame.rates.filter.spoiler')"
+    />
+    <FilterSelect
+      v-model="hasDimensions"
+      :options="DIMS_OPTIONS"
+      :placeholder="t('galgame.rates.filter.dimensions')"
+    />
+    <Text as="span" size="xs" tone="faint" class="ms-auto">
+      {{ t('galgame.rates.total', { total }) }}
+    </Text>
   </Inline>
 </template>

@@ -4,10 +4,12 @@
   import { NuxtLink } from '#components'
   import { dateText } from '~/features/entry/date'
   import { creditRoleLabel } from '~/features/entry/labels'
-  import { KIND_PATHS, peopleNames, today, type OrgWork } from '~/features/org/works'
+  import { peopleNames } from '~/features/org/display'
+  import { KIND_PATHS, today, type OrgWork } from '~/features/org/works'
 
   defineOptions({ name: 'OrgHistoryRow' })
   const props = defineProps<{ work: OrgWork }>()
+  const { t } = useLocaleText()
 
   const to = computed(() => `/${KIND_PATHS[props.work.kind]}/${props.work.id}`)
   const staff = computed(() =>
@@ -16,6 +18,11 @@
       .filter(line => line.names),
   )
   const upcoming = computed(() => Boolean(props.work.date) && props.work.date! > today())
+  const dateLabel = computed(() => {
+    if (!props.work.date) return t('org.dateUnknown')
+    const date = dateText(props.work.date, props.work.precision)
+    return upcoming.value ? t('org.releaseOn', { date }) : date
+  })
 </script>
 
 <template>
@@ -32,8 +39,7 @@
       />
       <Stack gap="xs" class="min-w-0 flex-1 py-0.5">
         <Text size="xs" :tone="upcoming ? 'accent' : 'muted'" class="tabular-nums">
-          {{ work.date ? dateText(work.date, work.precision) : '日期不详'
-          }}{{ upcoming ? ' 发售' : '' }}
+          {{ dateLabel }}
         </Text>
         <Text weight="semibold" class="line-clamp-2 leading-snug">{{ work.title }}</Text>
         <Text v-if="work.original !== work.title" size="xs" tone="muted" truncate lang="ja">
@@ -48,7 +54,9 @@
         >
           <Star class="size-3.5 fill-current text-warning" />
           <Text as="span" size="sm" weight="semibold">{{ work.rating.average.toFixed(1) }}</Text>
-          <Text as="span" size="xs" tone="muted">{{ work.rating.count }} 人评分</Text>
+          <Text as="span" size="xs" tone="muted">
+            {{ t('common.ratedCount', { count: work.rating.count }) }}
+          </Text>
         </Inline>
         <Stack gap="none" class="pt-1">
           <Inline

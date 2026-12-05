@@ -8,6 +8,7 @@
     moreTo?: string | null
     moreText?: string
   }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -16,7 +17,7 @@
       <Heading :level="2" size="2xl">{{ title }}</Heading>
       <Text v-if="meta" size="sm" tone="muted">{{ meta }}</Text>
       <ViewAllLink v-if="moreTo" :to="moreTo" class="ms-auto">
-        {{ moreText ?? '查看全部' }}
+        {{ moreText ?? t('common.viewAll') }}
       </ViewAllLink>
     </Inline>
     <slot />

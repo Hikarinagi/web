@@ -1,9 +1,9 @@
 <script setup lang="ts">
   import { Empty, Heading, Inline, SegmentedControl, Stack, Text } from '@hina-ui/vue'
+  import { rangeText } from '~/features/ranking/range'
   import {
     RANKING_MEDIUMS,
     RANKING_PERIODS,
-    rangeText,
     rankingRoute,
     type RankingMedium,
     type RankingPeriod,
@@ -19,6 +19,10 @@
     pending?: boolean
   }>()
   const emit = defineEmits<{ update: [period: RankingPeriod] }>()
+
+  const { t } = useLocaleText()
+  const mediums = RANKING_MEDIUMS.map(option => ({ value: option.value, label: t(option.label) }))
+  const periods = RANKING_PERIODS.map(option => ({ value: option.value, label: t(option.label) }))
 
   function change(value: string | number | undefined) {
     const next = RANKING_PERIODS.find(option => option.value === value)
@@ -46,29 +50,28 @@
       <Stack gap="sm" class="items-end max-md:items-stretch">
         <Inline gap="xs" align="center" :wrap="false">
           <Text size="sm" tone="muted" class="tabular-nums">{{ rangeText(from, to) }}</Text>
-          <Question title="排名规则" aria-label="查看排名规则">
-            按统计日期内浏览、收藏或阅读过作品的人数排名，同一个人只计一次。榜单每天 8:00
-            更新，名次下方的箭头是与上一期相比的变化。
+          <Question :title="t('ranking.rules.title')" :aria-label="t('ranking.rules.label')">
+            {{ t('ranking.rules.body') }}
           </Question>
         </Inline>
         <Inline gap="sm" :wrap="false">
           <SegmentedControl
             :model-value="medium"
-            :options="RANKING_MEDIUMS"
-            aria-label="榜单类别"
+            :options="mediums"
+            :aria-label="t('ranking.medium')"
             @update:model-value="turn"
           />
           <SegmentedControl
             :model-value="period"
-            :options="RANKING_PERIODS"
-            aria-label="榜单周期"
+            :options="periods"
+            :aria-label="t('ranking.periodLabel')"
             @update:model-value="change"
           />
         </Inline>
       </Stack>
     </Inline>
     <Stack gap="none" class="relative gap-3">
-      <Empty v-if="!count" title="这一期没有作品上榜" />
+      <Empty v-if="!count" :title="t('ranking.empty')" />
       <slot v-else />
       <LoadingOverlay :visible="pending" />
     </Stack>

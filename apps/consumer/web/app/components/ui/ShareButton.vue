@@ -16,12 +16,15 @@
     {
       to: undefined,
       url: undefined,
-      copyLabel: '复制链接',
-      ariaLabel: '分享',
+      copyLabel: undefined,
+      ariaLabel: undefined,
       tooltip: null,
     },
   )
 
+  const { t } = useLocaleText()
+  const copyText = computed(() => props.copyLabel ?? t('ui.share.copy'))
+  const ariaText = computed(() => props.ariaLabel ?? t('common.share'))
   const route = useRoute()
   const { copy, copied, isSupported } = useClipboard({ legacy: true })
 
@@ -33,21 +36,21 @@
 
   async function copyLink() {
     if (!isSupported.value) {
-      toast.danger('复制失败')
+      toast.danger(t('ui.share.failed'))
       return
     }
 
     await copy(shareUrl())
-    toast.success('链接已复制')
+    toast.success(t('ui.share.copied'))
   }
 </script>
 
 <template>
-  <DropdownMenu :label="ariaLabel" align="end">
-    <Button v-if="$slots.default" v-bind="$attrs" :aria-label="ariaLabel">
+  <DropdownMenu :label="ariaText" align="end">
+    <Button v-if="$slots.default" v-bind="$attrs" :aria-label="ariaText">
       <slot />
     </Button>
-    <IconButton v-else v-bind="$attrs" :label="tooltip ?? ariaLabel" side="bottom">
+    <IconButton v-else v-bind="$attrs" :label="tooltip ?? ariaText" side="bottom">
       <Share2 />
     </IconButton>
 
@@ -57,7 +60,7 @@
           <Check v-if="copied" />
           <Copy v-else />
         </template>
-        {{ copyLabel }}
+        {{ copyText }}
       </DropdownMenuItem>
     </template>
   </DropdownMenu>

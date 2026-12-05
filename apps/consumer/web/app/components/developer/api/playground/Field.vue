@@ -23,9 +23,10 @@
     set: value => (text.value = value === undefined || Number.isNaN(value) ? '' : String(value)),
   })
 
+  const { t } = useLocaleText()
   const BOOLEAN_OPTIONS = [
-    { value: 'true', label: '是' },
-    { value: 'false', label: '否' },
+    { value: 'true', label: t('developer.playground.yes') },
+    { value: 'false', label: t('developer.playground.no') },
   ]
 </script>
 
@@ -40,19 +41,19 @@
       v-if="control.kind === 'enum' && control.multiple"
       v-model="list"
       :options="control.options"
-      placeholder="留空"
+      :placeholder="t('developer.playground.leaveEmpty')"
     />
     <Select
       v-else-if="control.kind === 'enum'"
       v-model="text"
       :options="control.options"
-      :placeholder="required ? '请选择' : '留空'"
+      :placeholder="t(required ? 'developer.playground.choose' : 'developer.playground.leaveEmpty')"
     />
     <Select
       v-else-if="control.kind === 'boolean'"
       v-model="text"
       :options="BOOLEAN_OPTIONS"
-      :placeholder="required ? '请选择' : '留空'"
+      :placeholder="t(required ? 'developer.playground.choose' : 'developer.playground.leaveEmpty')"
     />
     <NumberInput
       v-else-if="control.kind === 'number'"

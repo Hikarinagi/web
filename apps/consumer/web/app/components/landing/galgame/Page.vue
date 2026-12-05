@@ -5,18 +5,19 @@
 
   defineOptions({ name: 'LandingGalgamePage' })
   const props = defineProps<{ data: GalgamesPageData }>()
+  const { t } = useLocaleText()
 
   const charts = computed(() =>
     [
       {
-        title: '在玩人数最多',
+        title: t('landing.galgame.mostPlayed'),
         rows: props.data.playing.map(item => ({
           work: galgameWork(item),
-          note: `${item.people} 人在玩`,
+          note: t('landing.galgame.playing', { count: item.people }),
         })),
       },
       {
-        title: '评分最高',
+        title: t('landing.galgame.topRated'),
         rows: props.data.rated.map(item => ({
           work: galgameWork(item),
           score: item.score,
@@ -45,13 +46,13 @@
         :items="data.schedule"
         :today="data.today"
       />
-      <LandingSection v-if="data.hot.length" title="本周热门">
+      <LandingSection v-if="data.hot.length" :title="t('landing.hotThisWeek')">
         <LandingPodiumGame :items="data.hot" />
       </LandingSection>
       <LandingSection
         v-for="row in data.similar"
         :key="row.ref.id"
-        :title="`与《${row.ref.title}》相似`"
+        :title="t('landing.similar', { title: row.ref.title })"
       >
         <LandingSimilar :works="row.items.map(galgameWork)" ratio="3/4" />
       </LandingSection>
@@ -64,7 +65,7 @@
           <LandingChart :rows="chart.rows" ratio="3/4" :columns="charts.length === 1 ? 4 : 2" />
         </LandingSection>
       </Grid>
-      <LandingSection title="为你推荐">
+      <LandingSection :title="t('landing.forYou')">
         <LandingFeed
           :key="data.feed.cursor ?? 'end'"
           path="/api/v3/landing/galgames/feed"

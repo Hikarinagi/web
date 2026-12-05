@@ -20,7 +20,7 @@ async function handler(event: H3Event) {
   return {
     open_api_base: base,
     issuer: config.oidc.issuer,
-    group: { tag: found.group.tag, title: found.group.title, auth: found.group.auth },
+    group: { tag: found.group.tag, auth: found.group.auth },
     operation: await highlightOperation(found.operation),
     prev: (at > 0 ? entries[at - 1] : null) ?? null,
     next: (at >= 0 ? entries[at + 1] : null) ?? null,

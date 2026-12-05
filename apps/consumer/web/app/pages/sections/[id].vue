@@ -10,13 +10,15 @@
     fatal: true,
   })
 
+  const { t } = useLocaleText()
   useHikariSeoMeta({
-    title: () => (data.value ? [data.value.section.name, '板块'] : '板块'),
+    title: () =>
+      data.value ? [data.value.section.name, t('common.kind.section')] : t('common.kind.section'),
     description: () =>
       data.value
         ? [
             data.value.section.description,
-            `${data.value.section.name} 板块的最新内容与社区讨论。在 Hikarinagi 浏览 ${data.value.section.name} 板块吧！`,
+            t('sections.description', { name: data.value.section.name }),
           ]
         : undefined,
   })

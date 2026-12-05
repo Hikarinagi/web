@@ -87,7 +87,7 @@ export function useDecoration(
     const current = selectedBadgeIds.value
     const has = current.includes(badgeId)
     if (!has && current.length >= BADGE_LIMIT) {
-      toast.warning(`最多佩戴 ${BADGE_LIMIT} 枚徽章`)
+      toast.warning(translate('space.decoration.badgeLimit', { limit: BADGE_LIMIT }))
       return
     }
     const previous = current
@@ -111,8 +111,11 @@ export function useDecoration(
   function purchase(item: ShopDecoration) {
     if (item.price == null) return
     purchaseDialog.open({
-      title: item.type === 'BADGE' ? '兑换徽章' : '兑换头像框',
-      confirmLabel: '兑换',
+      title:
+        item.type === 'BADGE'
+          ? translate('common.decoration.exchangeBadge')
+          : translate('common.decoration.exchangeFrame'),
+      confirmLabel: translate('common.decoration.exchange'),
       name: item.name,
       description: item.description,
       image: item.image,
@@ -128,7 +131,7 @@ export function useDecoration(
       body: { decoration_id: id },
     })
     await refresh()
-    toast.success('已收入装扮库')
+    toast.success(translate('common.decoration.collected'))
   }
 
   return {

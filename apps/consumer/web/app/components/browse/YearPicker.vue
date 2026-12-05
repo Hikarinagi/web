@@ -1,12 +1,12 @@
 <script setup lang="ts">
   import { Button, Chip, Inline, NumberInput, Stack, Text } from '@hina-ui/vue'
   import type { ComponentPublicInstance } from 'vue'
+  import { rangeText } from '~/features/browse/labels'
   import {
     BROWSE_DECADES,
     FIRST_YEAR,
     LAST_YEAR,
     cleanYears,
-    rangeText,
     span,
     yearRanges,
     type YearRange,
@@ -21,6 +21,7 @@
   }>()
   const emit = defineEmits<{ apply: [years: number[]] }>()
 
+  const { t } = useLocaleText()
   const chosen = ref<number[]>([...props.years])
   watch(
     () => props.years,
@@ -168,7 +169,7 @@
       <Chip v-for="range in ranges" :key="range.from" removable @remove="remove(range)">
         {{ rangeText(range) }}
       </Chip>
-      <Text v-if="!ranges.length" size="sm" tone="muted">全部年份</Text>
+      <Text v-if="!ranges.length" size="sm" tone="muted">{{ t('browse.year.all') }}</Text>
     </Inline>
     <Inline gap="sm" align="center" :wrap="false">
       <NumberInput
@@ -177,37 +178,41 @@
         :max="LAST_YEAR"
         :controls="false"
         :format-options="plain"
-        placeholder="开始年"
-        aria-label="开始年"
+        :placeholder="t('browse.year.start')"
+        :aria-label="t('browse.year.start')"
         class="w-24"
       />
-      <Text size="sm" tone="muted">至</Text>
+      <Text size="sm" tone="muted">{{ t('common.rangeTo') }}</Text>
       <NumberInput
         v-model="end"
         :min="FIRST_YEAR"
         :max="LAST_YEAR"
         :controls="false"
         :format-options="plain"
-        placeholder="结束年"
-        aria-label="结束年"
+        :placeholder="t('browse.year.end')"
+        :aria-label="t('browse.year.end')"
         class="w-24"
       />
-      <Button variant="outline" tone="neutral" :disabled="!start && !end" @click="add">添加</Button>
+      <Button variant="outline" tone="neutral" :disabled="!start && !end" @click="add">
+        {{ t('common.add') }}
+      </Button>
     </Inline>
     <Inline gap="sm">
       <Chip
         v-for="decade in BROWSE_DECADES"
-        :key="decade.label"
+        :key="decade.from"
         selectable
         :selected="decadeOn(decade)"
         @update:selected="toggleDecade(decade)"
       >
-        {{ decade.label }}
+        {{ t(decade.label, { decade: decade.from }) }}
       </Chip>
     </Inline>
     <Inline v-if="!instant" gap="sm" justify="end">
-      <Button variant="ghost" tone="neutral" size="sm" @click="emit('apply', [])">清除</Button>
-      <Button size="sm" @click="emit('apply', chosen)">确定</Button>
+      <Button variant="ghost" tone="neutral" size="sm" @click="emit('apply', [])">
+        {{ t('common.clear') }}
+      </Button>
+      <Button size="sm" @click="emit('apply', chosen)">{{ t('common.confirm') }}</Button>
     </Inline>
   </Stack>
 </template>

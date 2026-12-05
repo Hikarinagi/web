@@ -3,5 +3,10 @@
     "file": "server/utils/steam.ts",
     "source": "Steam 商店 appdetails 接口（l=schinese）supported_languages 字段里的语言名，用来认出简体与繁体中文",
     "literals": ["中文"]
+  },
+  {
+    "file": "app/features/entity/infobox.ts",
+    "source": "Bangumi 人物信息框（infobox）的字段名与占位值，用来取出生日、出生地、事务所三项并滤掉未填写的值",
+    "literals": ["未知", "暂无", "暂無", "无", "生日", "出生地", "事务所"]
   }
 ]

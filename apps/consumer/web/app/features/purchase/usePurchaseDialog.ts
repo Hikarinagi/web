@@ -35,8 +35,8 @@ interface PurchaseState {
 const state = reactive<PurchaseState>({
   open: false,
   submitting: false,
-  title: '购买确认',
-  confirmLabel: '购买',
+  title: '',
+  confirmLabel: '',
   note: '',
   item: null,
   balance: 0,
@@ -47,8 +47,8 @@ const state = reactive<PurchaseState>({
 
 export function usePurchaseDialog() {
   function open(req: PurchaseRequest) {
-    state.title = req.title ?? `购买${req.name}`
-    state.confirmLabel = req.confirmLabel ?? '购买'
+    state.title = req.title ?? translate('purchase.title', { name: req.name })
+    state.confirmLabel = req.confirmLabel ?? translate('common.buy')
     state.note = req.note ?? ''
     state.item = {
       name: req.name,

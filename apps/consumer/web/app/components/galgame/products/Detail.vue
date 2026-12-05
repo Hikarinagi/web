@@ -19,7 +19,7 @@
     const { kind, collection, age_rating, release_status } = props.product
     return [
       { label: versionKindLabel(kind), tone: 'accent' as const },
-      { label: collection ? '合集' : null, tone: 'neutral' as const },
+      { label: collection ? t('galgame.products.collection') : null, tone: 'neutral' as const },
       { label: ageRatingLabel(age_rating), tone: 'neutral' as const },
       {
         label: release_status === 'RELEASED' ? null : releaseStatusLabel(release_status),
@@ -29,8 +29,10 @@
   })
   const released = computed(() =>
     props.product.release
-      ? `${dateText(props.product.release.date, props.product.release.precision)}发售`
-      : '发售日不详',
+      ? t('common.released', {
+          date: dateText(props.product.release.date, props.product.release.precision),
+        })
+      : t('galgame.products.releaseUnknown'),
   )
 </script>
 
@@ -63,7 +65,11 @@
             size="xs"
             tone="muted"
           >
-            {{ product.price.tax_included ? '含税' : '不含税' }}
+            {{
+              product.price.tax_included
+                ? t('galgame.products.taxIncluded')
+                : t('galgame.products.taxExcluded')
+            }}
           </Text>
         </Text>
         <Text size="sm" tone="muted" class="tabular-nums">{{ released }}</Text>

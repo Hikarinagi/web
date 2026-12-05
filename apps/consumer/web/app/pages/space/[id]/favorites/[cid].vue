@@ -23,11 +23,18 @@
     })
   }
 
+  const { t } = useLocaleText()
+
   useHikariSeoMeta({
     title: () =>
       data.value
-        ? [`${displayName(data.value.owner)}的收藏夹「${data.value.collection.name}」`]
-        : ['收藏夹'],
+        ? [
+            t('space.favorite.pageTitle', {
+              name: displayName(data.value.owner),
+              collection: data.value.collection.name,
+            }),
+          ]
+        : [t('space.favorite.pageFallback')],
     description: () => [data.value?.collection.description],
     card: { type: 'collection', id: cid },
   })

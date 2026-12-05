@@ -21,6 +21,7 @@
   defineOptions({ name: 'DeveloperApiPlayground' })
   const props = defineProps<{ operation: ReferenceOperation; base: string }>()
 
+  const { t } = useLocaleText()
   const { configured, preview, source } = useApiToken()
   const settingsOpen = ref(false)
 
@@ -53,13 +54,17 @@
     >
       <Inline gap="sm" align="center" class="min-w-0">
         <Tag :tone="configured ? 'success' : 'neutral'" size="sm">
-          {{ configured ? '已配置令牌' : '未配置令牌' }}
+          {{
+            t(configured ? 'developer.playground.configured' : 'developer.playground.unconfigured')
+          }}
         </Tag>
         <Code v-if="configured" class="text-xs">{{ preview }}</Code>
         <Text v-if="configured && source" as="span" size="xs" tone="muted" class="truncate">
-          来自「{{ source }}」
+          {{ t('developer.playground.source', { source }) }}
         </Text>
-        <Text v-if="!configured" as="span" size="xs" tone="muted">设置令牌后才能发送请求</Text>
+        <Text v-if="!configured" as="span" size="xs" tone="muted">
+          {{ t('developer.playground.needToken') }}
+        </Text>
       </Inline>
       <Button
         variant="ghost"
@@ -69,14 +74,14 @@
         @click="settingsOpen = true"
       >
         <template #icon><KeyRound /></template>
-        {{ configured ? '更换' : '设置令牌' }}
+        {{ configured ? t('common.replace') : t('developer.playground.setToken') }}
       </Button>
     </Inline>
 
     <Form :values="values" :rules="rules" :disabled="!configured" class="gap-5 p-4" @submit="send">
       <FormLayout
         v-if="pathParams.length"
-        legend="路径参数"
+        :legend="t('developer.playground.pathParams')"
         orientation="horizontal"
         description-placement="label"
         label-width="9rem"
@@ -91,8 +96,8 @@
 
       <FormLayout
         v-if="queryParams.length"
-        legend="查询参数"
-        description="留空的参数不会发送"
+        :legend="t('developer.api.params')"
+        :description="t('developer.playground.emptyParams')"
         orientation="horizontal"
         description-placement="label"
         label-width="9rem"
@@ -105,12 +110,12 @@
         />
       </FormLayout>
 
-      <FormLayout v-if="acceptsBody" legend="请求体">
+      <FormLayout v-if="acceptsBody" :legend="t('developer.api.request')">
         <FormField :name="bodyField">
           <Textarea
             v-model="bodyText"
             :autosize="{ minRows: 4 }"
-            aria-label="请求体 JSON"
+            :aria-label="t('developer.playground.bodyJson')"
             class="font-mono text-xs"
           />
         </FormField>
@@ -118,9 +123,9 @@
 
       <Inline gap="sm" align="center" :wrap="false">
         <Code class="min-w-0 flex-1 truncate text-xs">{{ operation.method }} {{ requestUrl }}</Code>
-        <CopyButton :text="curl" label="复制为 curl" class="shrink-0" />
+        <CopyButton :text="curl" :label="t('developer.playground.copyCurl')" class="shrink-0" />
         <Button type="submit" :loading="pending" :disabled="!configured" class="shrink-0">
-          发送请求
+          {{ t('developer.playground.send') }}
         </Button>
       </Inline>
     </Form>

@@ -7,6 +7,7 @@
 
   const props = defineProps<{ carousel: NonNullable<FeedSidebarData['carousel']> }>()
 
+  const { t } = useLocaleText()
   const items = computed(() => props.carousel.items)
   const multi = computed(() => items.value.length > 1)
   const dotsShown = computed(() => props.carousel.show_dots && multi.value)
@@ -90,7 +91,7 @@
     <template v-if="carousel.show_arrows && multi">
       <Center :class="cn(navShell, 'left-2', hovered ? 'opacity-100' : 'opacity-0')">
         <IconButton
-          label="上一张"
+          :label="t('common.image.prev')"
           :tooltip="false"
           size="sm"
           pill
@@ -102,7 +103,7 @@
       </Center>
       <Center :class="cn(navShell, 'right-2', hovered ? 'opacity-100' : 'opacity-0')">
         <IconButton
-          label="下一张"
+          :label="t('common.image.next')"
           :tooltip="false"
           size="sm"
           pill
@@ -124,7 +125,7 @@
         :key="item.id"
         variant="ghost"
         tone="neutral"
-        :aria-label="`第 ${i + 1} 张`"
+        :aria-label="t('common.image.index', { index: i + 1 })"
         :class="
           cn(
             'pointer-events-auto size-1.5 rounded-full p-0 shadow',

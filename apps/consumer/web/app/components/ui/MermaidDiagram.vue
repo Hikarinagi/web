@@ -16,10 +16,11 @@
     { defaultMode: 'diagram' },
   )
 
+  const { t } = useLocaleText()
   const MODES = [
-    { value: 'diagram', label: '图', icon: Workflow },
-    { value: 'split', label: '图与源码', icon: Columns2 },
-    { value: 'code', label: '源码', icon: Code },
+    { value: 'diagram', label: t('ui.mermaid.diagram'), icon: Workflow },
+    { value: 'split', label: t('ui.mermaid.split'), icon: Columns2 },
+    { value: 'code', label: t('ui.mermaid.code'), icon: Code },
   ]
   const PANEL_HEIGHT = 'clamp(17rem, 27vw, 24rem)'
 
@@ -35,7 +36,12 @@
       gap="none"
       class="absolute top-3 left-3 z-20 opacity-0 transition-opacity group-hover/figure:opacity-100 focus-within:opacity-100 max-lg:opacity-100"
     >
-      <SegmentedControl v-model="mode" :options="MODES" size="sm" aria-label="视图模式">
+      <SegmentedControl
+        v-model="mode"
+        :options="MODES"
+        size="sm"
+        :aria-label="t('ui.mermaid.mode')"
+      >
         <template #option="{ option }">
           <component :is="option.icon" class="size-4" />
           <VisuallyHidden>{{ option.label }}</VisuallyHidden>

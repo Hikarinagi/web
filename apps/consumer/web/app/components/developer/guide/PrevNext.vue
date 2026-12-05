@@ -5,6 +5,7 @@
 
   defineOptions({ name: 'DeveloperGuidePrevNext' })
   const props = defineProps<{ sections: GuideNavItem[]; section: string }>()
+  const { t } = useLocaleText()
 
   const index = computed(() => props.sections.findIndex(item => item.section === props.section))
   const prev = computed(() => props.sections[index.value - 1])
@@ -20,7 +21,7 @@
       {{ next.title }}
     </PrevNextLink>
     <PrevNextLink v-else :as="NuxtLink" to="/developers/api" direction="next">
-      端点参考
+      {{ t('developer.docs.reference') }}
     </PrevNextLink>
   </PrevNext>
 </template>

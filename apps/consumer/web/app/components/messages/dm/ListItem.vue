@@ -5,6 +5,7 @@
 
   defineOptions({ name: 'MessagesDmListItem' })
   defineProps<{ conversation: Conversation; active: boolean }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -37,8 +38,10 @@
         />
       </Inline>
       <Text as="p" size="xs" tone="muted" truncate>
-        <Text v-if="conversation.last_message?.from_me" as="span" size="xs" tone="faint">我：</Text>
-        {{ conversation.last_message?.excerpt ?? '还没有消息' }}
+        <Text v-if="conversation.last_message?.from_me" as="span" size="xs" tone="faint">
+          {{ t('messages.dm.fromMe') }}
+        </Text>
+        {{ conversation.last_message?.excerpt ?? t('messages.dm.noMessages') }}
       </Text>
     </Stack>
   </Card>

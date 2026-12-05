@@ -16,6 +16,7 @@
   }>()
   defineEmits<{ open: [] }>()
 
+  const { t } = useLocaleText()
   const layout = computed(() => getCoverMediaLayout(props.cover))
 </script>
 
@@ -25,14 +26,14 @@
       as="button"
       type="button"
       :padded="false"
-      aria-label="查看封面"
+      :aria-label="t('galgame.stage.viewCover')"
       :disabled="!zoomable"
       class="overflow-hidden rounded-lg border-0 shadow-2xl ring-1 ring-fg/15 enabled:cursor-zoom-in"
       @click="$emit('open')"
     >
       <HikariImage
         :src="cover"
-        :alt="`${title} 封面`"
+        :alt="t('common.coverAlt', { title })"
         :ratio="layout.ratio"
         :processing="layout.processing"
         preload

@@ -17,6 +17,7 @@
   const { selected, pick } = useStagePick(initial!)
   const stage = useTemplateRef<{ $el: HTMLElement }>('stage')
   const { running, paused } = useAutoplay(() => stage.value?.$el)
+  const { t } = useLocaleText()
 
   function advance() {
     const list = days.value.flatMap(day => day.items)
@@ -31,7 +32,7 @@
       gap="lg"
       class="mx-auto w-full max-w-(--entry-container) px-4 pt-(--landing-stage-top) pb-12 lg:px-6"
     >
-      <VisuallyHidden as="h2">新卷与即将发售</VisuallyHidden>
+      <VisuallyHidden as="h2">{{ t('landing.volumeStage') }}</VisuallyHidden>
       <LandingVolumeFeature :volume="selected" />
       <LandingVolumeStrip
         :days="days"

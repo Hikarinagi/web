@@ -8,6 +8,7 @@
   defineOptions({ name: 'GalgameCalendarDay' })
   const props = defineProps<{ date: string; list: Item[]; today: string }>()
 
+  const { t } = useLocaleText()
   const left = computed(() => (props.date ? daysBetween(props.today, props.date) : null))
 </script>
 
@@ -20,16 +21,18 @@
   >
     <Inline gap="sm" align="baseline" :wrap="false">
       <Heading :level="2" class="text-xl leading-tight font-semibold tabular-nums">
-        {{ date ? dayLabel(date) : '日期未定' }}
+        {{ date ? dayLabel(date) : t('galgame.calendar.unset') }}
       </Heading>
       <Text v-if="date" tone="muted">{{ weekdayLabel(date) }}</Text>
-      <Tag v-if="left === 0" tone="accent" class="self-center">今天</Tag>
+      <Tag v-if="left === 0" tone="accent" class="self-center">{{ t('common.today') }}</Tag>
       <Text v-else-if="left !== null && left > 0" size="sm" class="text-accent-text tabular-nums">
-        还有 {{ left }} 天
+        {{ t('common.daysLeft', { days: left }) }}
       </Text>
-      <Text v-else-if="left !== null" size="sm" tone="faint">已发售</Text>
+      <Text v-else-if="left !== null" size="sm" tone="faint">
+        {{ t('galgame.calendar.released') }}
+      </Text>
       <Text size="sm" tone="faint" class="ml-auto shrink-0 tabular-nums">
-        {{ list.length }} 部
+        {{ t('common.workCount', { count: list.length }) }}
       </Text>
     </Inline>
     <SimpleGrid min="10rem" gap="lg">

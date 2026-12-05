@@ -42,6 +42,8 @@
     schemaOrg: seo.value?.schema,
   })
 
+  const { t } = useLocaleText()
+
   if (data.value) {
     provide(COMMENT_DETAIL_ACTIONS_KEY, {
       like: {
@@ -54,7 +56,9 @@
         type: 'post',
         id: data.value.post.id,
         favorited: data.value.favorite?.favorited ?? false,
-        pickerTitle: `将这篇${data.value.post.covers.length > 0 ? '图文' : '短文'}添加到收藏夹`,
+        pickerTitle: t('common.favoritePickerThis', {
+          kind: t(data.value.post.covers.length > 0 ? 'common.kind.post' : 'common.kind.shortPost'),
+        }),
       },
       shareTo: `/posts/${data.value.post.id}`,
     })

@@ -6,6 +6,7 @@
 
   const active = defineModel<SpaceTabKey>({ required: true })
   const props = defineProps<{ isSelf?: boolean }>()
+  const { t } = useLocaleText()
 
   const visibleTabs = computed(() =>
     SPACE_TABS.filter(tab => {
@@ -23,9 +24,9 @@
 
 <template>
   <Tabs :model-value="active" @update:model-value="onSelect">
-    <TabsList label="主页内容">
+    <TabsList :label="t('space.tabs.label')">
       <TabsTrigger v-for="tab in visibleTabs" :key="tab.key" :value="tab.key">
-        {{ tab.label }}
+        {{ t(tab.label) }}
       </TabsTrigger>
     </TabsList>
   </Tabs>

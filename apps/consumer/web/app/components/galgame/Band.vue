@@ -14,6 +14,7 @@
     heading: string
   }>()
 
+  const { t } = useLocaleText()
   const cover = useGalgameCover(() => props.galgame)
   const banner = computed(() => getGalgameBannerSource(props.galgame))
   const layout = computed(() => getCoverMediaLayout(cover.value))
@@ -46,7 +47,7 @@
       <HikariImage
         v-if="cover"
         :src="cover"
-        :alt="`${title} 封面`"
+        :alt="t('common.coverAlt', { title })"
         :ratio="layout.ratio"
         :processing="layout.processing"
         preload

@@ -1,3 +1,4 @@
+import type { MessageKey } from '~~/i18n/keys'
 import { FEED_PAGE_SIZE, type FeedResponse, type FeedScope } from './feed'
 
 export type FeedFetch = (cursor: string | null) => Promise<FeedResponse>
@@ -11,12 +12,12 @@ export interface FeedSource {
   guard?: () => boolean
 }
 
-const HOME_EMPTY_TEXT: Record<FeedScope, string> = {
-  recommend: '还没有可以推荐的内容',
-  latest: '还没有图文和文章',
-  all: '还没有动态',
-  following: '关注的人和话题还没有新动态',
-}
+const HOME_EMPTY_TEXT = {
+  recommend: 'feed.empty.recommend',
+  latest: 'feed.empty.latest',
+  all: 'feed.empty.all',
+  following: 'feed.empty.following',
+} satisfies Record<FeedScope, MessageKey>
 
 export function homeFeedSource(scope: FeedScope, seed: () => FeedResponse | undefined): FeedSource {
   const auth = scope === 'following' ? useAuthStore() : null
@@ -28,7 +29,7 @@ export function homeFeedSource(scope: FeedScope, seed: () => FeedResponse | unde
       hikariRequest('/api/v3/feed', {
         query: { limit: FEED_PAGE_SIZE, scope, ...(cursor ? { cursor } : {}) },
       }),
-    emptyText: HOME_EMPTY_TEXT[scope],
+    emptyText: translate(HOME_EMPTY_TEXT[scope]),
     guard: auth ? () => auth.isAuthenticated : undefined,
   }
 }
@@ -51,7 +52,7 @@ export function topicFeedSource(id: number, seed: () => FeedResponse | undefined
         path: { id },
         query: { limit: FEED_PAGE_SIZE, ...(cursor ? { cursor } : {}) },
       }),
-    emptyText: '这个话题下还没有内容',
+    emptyText: translate('feed.empty.topic'),
   }
 }
 
@@ -65,6 +66,6 @@ export function sectionFeedSource(id: number, seed: () => FeedResponse | undefin
         path: { id },
         query: { limit: FEED_PAGE_SIZE, ...(cursor ? { cursor } : {}) },
       }),
-    emptyText: '这个板块下还没有内容',
+    emptyText: translate('feed.empty.section'),
   }
 }

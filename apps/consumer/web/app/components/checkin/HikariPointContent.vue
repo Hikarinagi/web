@@ -3,6 +3,7 @@
 
   defineOptions({ name: 'CheckinHikariPointContent' })
 
+  const { t } = useLocaleText()
   const { data } = useHikariApiData('/api/v3/site/hikari-points', { lazy: true })
 </script>
 
@@ -10,24 +11,29 @@
   <Stack gap="none" class="gap-5">
     <Stack gap="sm" class="leading-6">
       <Text size="sm">
-        光点
-        <HikariPoint class="mx-0.5 inline-block size-4 align-text-bottom" />
-        （即 hikari point）是 Hikarinagi 的通用货币。
+        <LocaleMessage keypath="checkin.points.intro">
+          <template #icon>
+            <HikariPoint class="mx-0.5 inline-block size-4 align-text-bottom" />
+          </template>
+        </LocaleMessage>
       </Text>
       <Text size="sm">
-        你可以通过包括每日签到在内的各种方式（将在下方列出）获取光点！光点可以用来兑换装扮和购买道具，你随时可以在
-        <NuxtLink v-slot="{ href, navigate }" to="/me/decoration" custom>
-          <Link :href="href ?? undefined" class="mx-0.5 font-medium" @click="navigate">
-            我的装扮
-          </Link>
-        </NuxtLink>
-        和
-        <NuxtLink v-slot="{ href, navigate }" to="/me/items" custom>
-          <Link :href="href ?? undefined" class="mx-0.5 font-medium" @click="navigate">
-            我的道具
-          </Link>
-        </NuxtLink>
-        页查看详情。
+        <LocaleMessage keypath="checkin.points.usage">
+          <template #decoration>
+            <NuxtLink v-slot="{ href, navigate }" to="/me/decoration" custom>
+              <Link :href="href ?? undefined" class="mx-0.5 font-medium" @click="navigate">
+                {{ t('layout.userMenu.decoration') }}
+              </Link>
+            </NuxtLink>
+          </template>
+          <template #items>
+            <NuxtLink v-slot="{ href, navigate }" to="/me/items" custom>
+              <Link :href="href ?? undefined" class="mx-0.5 font-medium" @click="navigate">
+                {{ t('layout.userMenu.items') }}
+              </Link>
+            </NuxtLink>
+          </template>
+        </LocaleMessage>
       </Text>
     </Stack>
 
@@ -39,9 +45,9 @@
         class="border-b border-line px-4 py-3 last:border-b-0"
       >
         <Stack gap="none" class="min-w-0">
-          <Text size="sm" weight="medium">每日签到</Text>
+          <Text size="sm" weight="medium">{{ t('checkin.points.daily') }}</Text>
           <Text size="xs" tone="muted" class="mt-1 leading-5">
-            每天签到即可领取，连续签到的天数越长，额外奖励越丰厚
+            {{ t('checkin.points.dailyHint') }}
           </Text>
         </Stack>
         <Inline as="span" gap="none" :wrap="false" class="shrink-0 gap-0.5 text-accent-text">
@@ -64,9 +70,11 @@
           <Text size="sm" weight="medium">{{ c.label }}</Text>
           <Text size="xs" tone="muted" class="mt-1 leading-5">{{ c.description }}</Text>
           <Text size="xs" tone="muted" class="mt-1">
-            每日上限 {{ c.daily_cap }}
-            <template v-if="c.first_time > 0">，首次额外 +{{ c.first_time }}</template>
-            <template v-if="c.note">，{{ c.note }}</template>
+            {{ t('checkin.points.cap', { cap: c.daily_cap }) }}
+            <template v-if="c.first_time > 0">
+              {{ t('checkin.points.firstTime', { amount: c.first_time }) }}
+            </template>
+            <template v-if="c.note">{{ t('checkin.points.note', { note: c.note }) }}</template>
           </Text>
         </Stack>
         <Inline as="span" gap="none" :wrap="false" class="shrink-0 gap-0.5 text-accent-text">
@@ -77,8 +85,7 @@
     </Card>
     <Skeleton v-else class="h-88 rounded-xl" />
     <Text v-if="data?.min_account_days" size="xs" tone="muted">
-      除每日签到外，账号注册满 {{ data.min_account_days }} 天后才开始获得光点；注册满
-      {{ data.min_account_days }} 天前的投稿、上传、评分等不补发光点。
+      {{ t('checkin.points.newAccount', { days: data.min_account_days }) }}
     </Text>
   </Stack>
 </template>

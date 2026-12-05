@@ -4,14 +4,16 @@
 
   defineOptions({ name: 'DevelopersConsoleShellPage' })
   definePageMeta({ middleware: 'auth' })
+
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <Stack gap="lg" class="py-8">
     <Inline gap="md" align="end" justify="between" wrap>
-      <Heading :level="1" size="2xl">开发者控制台</Heading>
+      <Heading :level="1" size="2xl">{{ t('developers.console.title') }}</Heading>
       <Button :as="NuxtLink" to="/developers/guide" variant="outline" tone="neutral">
-        API 文档
+        {{ t('developers.console.docs') }}
       </Button>
     </Inline>
     <NuxtPage />

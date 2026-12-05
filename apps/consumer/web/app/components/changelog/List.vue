@@ -7,6 +7,7 @@
     query: { target: 'SITE' },
     lazy: true,
   })
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -24,5 +25,5 @@
     />
   </Stack>
 
-  <Empty v-else size="sm" title="还没有更新记录" />
+  <Empty v-else size="sm" :title="t('changelog.empty')" />
 </template>

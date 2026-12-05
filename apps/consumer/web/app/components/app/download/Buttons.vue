@@ -6,23 +6,31 @@
 
   const props = defineProps<{ release: AppPageData['release']; downloadable: boolean }>()
 
+  const { t } = useLocaleText()
   const groups = computed(() => {
     const android =
       props.release.android?.find(item => item.abi === 'arm64-v8a') ?? props.release.android?.[0]
 
     return [
-      [{ key: 'android', icon: 'simple-icons:android', name: 'Android 版', target: android }],
+      [
+        {
+          key: 'android',
+          icon: 'simple-icons:android',
+          name: t('app.download.android'),
+          target: android,
+        },
+      ],
       [
         {
           key: 'ios',
           icon: 'simple-icons:apple',
-          name: 'iOS 版',
+          name: t('app.download.ios'),
           target: props.release.ios ?? undefined,
         },
         {
           key: 'ohos',
           icon: 'simple-icons:huawei',
-          name: 'HarmonyOS 版',
+          name: t('app.download.ohos'),
           target: props.release.ohos ?? undefined,
         },
       ],
@@ -58,7 +66,7 @@
           {{ `${platform.name} ${sizeLabel(platform.target.size)}` }}
         </Button>
 
-        <Inline v-else v-tooltip="'敬请期待'" as="span" gap="none" :wrap="false">
+        <Inline v-else v-tooltip="t('app.download.comingSoon')" as="span" gap="none" :wrap="false">
           <Button
             disabled
             :variant="platform.key === 'android' ? 'solid' : 'outline'"

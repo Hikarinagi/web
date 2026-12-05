@@ -15,6 +15,7 @@
     ownerId: number
   }>()
   defineEmits<{ edit: []; delete: [] }>()
+  const { t } = useLocaleText()
 
   const ownerSpacePath = computed(() => `/space/${props.ownerId}`)
   const backPath = computed(() => `${ownerSpacePath.value}?tab=collections`)
@@ -25,7 +26,7 @@
   <Stack gap="md">
     <Button :as="NuxtLink" :to="backPath" variant="outline" tone="neutral" size="sm" class="w-fit">
       <template #icon><ChevronLeft /></template>
-      收藏
+      {{ t('common.favorite') }}
     </Button>
 
     <Inline gap="md" align="start" justify="between" :wrap="false">
@@ -42,14 +43,14 @@
             :processing="{ q: 70 }"
           />
           <UserName :user="owner" :handle="false" />
-          的收藏夹
+          {{ t('space.favorite.ownerSuffix') }}
         </NuxtLink>
         <Inline gap="sm" :wrap="false">
           <Heading :level="1" size="xl" truncate>{{ collection.name }}</Heading>
-          <Tag v-if="collection.is_default" class="shrink-0">默认</Tag>
+          <Tag v-if="collection.is_default" class="shrink-0">{{ t('common.default') }}</Tag>
           <Lock v-if="collection.is_private" :size="14" class="shrink-0 text-muted" />
         </Inline>
-        <Text size="sm" tone="muted">{{ total }} 项</Text>
+        <Text size="sm" tone="muted">{{ t('common.itemCount', { count: total }) }}</Text>
         <Text v-if="collection.description" size="sm">{{ collection.description }}</Text>
       </Stack>
 
@@ -57,7 +58,7 @@
         <template v-if="isSelf">
           <Button variant="ghost" tone="neutral" size="sm" @click="$emit('edit')">
             <template #icon><Pencil /></template>
-            编辑
+            {{ t('common.edit') }}
           </Button>
           <Button
             v-if="!collection.is_default"
@@ -67,10 +68,10 @@
             @click="$emit('delete')"
           >
             <template #icon><Trash2 /></template>
-            删除
+            {{ t('common.delete') }}
           </Button>
         </template>
-        <ShareButton size="sm" tooltip="分享" :to="detailPath" />
+        <ShareButton size="sm" :tooltip="t('common.share')" :to="detailPath" />
       </Inline>
     </Inline>
   </Stack>

@@ -9,7 +9,11 @@
   const route = useRoute()
   const router = useRouter()
 
-  const SHELF_OPTIONS = BOOKSHELF_SHELVES.map(shelf => ({ value: shelf.key, label: shelf.label }))
+  const { t } = useLocaleText()
+  const SHELF_OPTIONS = BOOKSHELF_SHELVES.map(shelf => ({
+    value: shelf.key,
+    label: t(shelf.label),
+  }))
 
   function selectShelf(value: string | number | undefined) {
     const key = BOOKSHELF_SHELVES.find(shelf => shelf.key === value)?.key
@@ -31,7 +35,7 @@
       :model-value="bookshelf.shelf"
       :options="SHELF_OPTIONS"
       size="sm"
-      aria-label="书架分类"
+      :aria-label="t('space.bookshelf.shelf')"
       class="self-start"
       @update:model-value="selectShelf"
     />

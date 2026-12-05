@@ -30,14 +30,13 @@
     api.on('select', sync).on('reInit', sync)
   })
 
-  // slide 高固定 320(内联，绕开任何 class),宽 = 320 × 真实比例；缺尺寸兜底窄竖图。
   const slideStyle = (c: { media: { width: number | null; height: number | null } }) => ({
     height: '320px',
     width: `${c.media.width && c.media.height ? (320 * c.media.width) / c.media.height : 240}px`,
   })
 
-  // 定位交给外层 div 壳；Button 带 ripple 会内联 position:relative,不能直接绝对定位它
   const navBtn = 'pointer-events-auto size-8 bg-surface/90 shadow-md'
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -49,7 +48,7 @@
             v-for="(c, i) in covers"
             :key="i"
             :src="c.media"
-            :alt="`图文配图 ${i + 1}`"
+            :alt="t('common.image.postIndex', { index: i + 1 })"
             class="shrink-0 rounded-xl"
             image-class="size-full object-cover"
             :style="slideStyle(c)"
@@ -77,7 +76,7 @@
         "
       >
         <IconButton
-          label="上一张"
+          :label="t('common.image.prev')"
           :tooltip="false"
           pill
           :class="navBtn"
@@ -94,7 +93,7 @@
         "
       >
         <IconButton
-          label="下一张"
+          :label="t('common.image.next')"
           :tooltip="false"
           pill
           :class="navBtn"
@@ -111,7 +110,7 @@
         :key="i"
         variant="ghost"
         tone="neutral"
-        :aria-label="`第 ${i + 1} 张`"
+        :aria-label="t('common.image.index', { index: i + 1 })"
         :class="cn('size-1.5 rounded-full p-0', selected === i ? 'bg-accent' : 'bg-line-strong')"
         @click="emblaApi?.scrollTo(i)"
       />

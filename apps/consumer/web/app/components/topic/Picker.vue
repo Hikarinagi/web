@@ -37,6 +37,7 @@
   const narrow = useNarrow()
   const mounted = useMounted()
   const asSheet = computed(() => mounted.value && narrow.value)
+  const { t } = useLocaleText()
 
   const options = computed<SelectItems<SelectOption<{ count?: number }>>>(() => [
     ...(props.canCreate ? [{ value: CREATE_VALUE, label: props.kw }] : []),
@@ -71,7 +72,7 @@
 </script>
 
 <template>
-  <Sheet v-if="asSheet" v-model:open="open" title="话题" class="h-[60dvh]">
+  <Sheet v-if="asSheet" v-model:open="open" :title="t('common.kind.topic')" class="h-[60dvh]">
     <slot />
 
     <template #body>
@@ -89,7 +90,12 @@
           </Chip>
         </Inline>
 
-        <SearchInput v-model="query" clearable placeholder="搜索或输入新话题…" class="shrink-0" />
+        <SearchInput
+          v-model="query"
+          clearable
+          :placeholder="t('topic.picker.placeholder')"
+          class="shrink-0"
+        />
 
         <Stack v-if="loading" gap="sm" class="min-h-0 grow">
           <Skeleton
@@ -107,7 +113,7 @@
             variant="bare"
             :padded="false"
             max-height="none"
-            aria-label="话题"
+            :aria-label="t('common.kind.topic')"
             @update:model-value="onSelect"
           >
             <template #option="{ option }">
@@ -118,7 +124,9 @@
             </template>
 
             <template #trailing="{ option, selected: on }">
-              <Tag v-if="option.value === CREATE_VALUE" class="shrink-0">创建</Tag>
+              <Tag v-if="option.value === CREATE_VALUE" class="shrink-0">{{
+                t('common.create')
+              }}</Tag>
               <Check v-else-if="on" class="shrink-0 text-accent-text" aria-hidden="true" />
               <Text v-else as="span" size="xs" tone="muted" class="shrink-0 tabular-nums">
                 {{ formatCount(option.count ?? 0) }}
@@ -135,7 +143,12 @@
 
     <template #content>
       <Stack gap="sm" class="w-72 p-1.5">
-        <SearchInput v-model="query" size="sm" clearable placeholder="搜索或输入新话题…" />
+        <SearchInput
+          v-model="query"
+          size="sm"
+          clearable
+          :placeholder="t('topic.picker.placeholder')"
+        />
 
         <Stack v-if="loading" gap="sm">
           <Skeleton
@@ -153,7 +166,7 @@
           variant="bare"
           :padded="false"
           max-height="16rem"
-          aria-label="话题"
+          :aria-label="t('common.kind.topic')"
           @update:model-value="onSelect"
         >
           <template #option="{ option }">
@@ -164,7 +177,9 @@
           </template>
 
           <template #trailing="{ option, selected: on }">
-            <Tag v-if="option.value === CREATE_VALUE" class="shrink-0">创建</Tag>
+            <Tag v-if="option.value === CREATE_VALUE" class="shrink-0">{{
+              t('common.create')
+            }}</Tag>
             <Check v-else-if="on" class="shrink-0 text-accent-text" aria-hidden="true" />
             <Text v-else as="span" size="xs" tone="muted" class="shrink-0 tabular-nums">
               {{ formatCount(option.count ?? 0) }}

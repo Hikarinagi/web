@@ -1,4 +1,5 @@
 import type { ArticlePageData } from '~~/server/api/pages/articles/[id].get'
+import { translate } from '~/utils/i18n'
 import { breadcrumbNode } from './shared'
 
 export function articleSeo(data: ArticlePageData) {
@@ -6,9 +7,9 @@ export function articleSeo(data: ArticlePageData) {
   const isReview = Boolean(a.related_galgame_rate_id || a.related_light_novel_rate_id)
   const authorName = a.creator?.name
   const excerpt = a.content_meta.excerpt
-  const kind = isReview ? '长评' : '文章'
-  const byText = authorName ? `${authorName} 的` : ''
-  const fallbackDesc = `${byText}${kind}「${a.title}」。在 Hikarinagi 阅读这篇${kind}，和大家一起参与讨论吧！`
+  const kind = translate(isReview ? 'common.kind.review' : 'common.kind.article')
+  const byText = authorName ? translate('seo.by', { name: authorName }) : ''
+  const fallbackDesc = translate('seo.article.description', { by: byText, kind, title: a.title })
 
   const article: Record<string, unknown> = { '@type': 'Article', headline: a.title }
   if (excerpt) article.description = excerpt
@@ -22,7 +23,7 @@ export function articleSeo(data: ArticlePageData) {
     schema: [
       article,
       breadcrumbNode([
-        { name: '首页', item: '/' },
+        { name: translate('seo.home'), item: '/' },
         { name: a.title, item: `/articles/${a.id}` },
       ]),
     ],

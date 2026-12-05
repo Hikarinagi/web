@@ -3,11 +3,13 @@
 
   defineOptions({ name: 'GalgameDownloadsGameSource' })
   defineProps<{ url: string | null }>()
+
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <Inline gap="sm">
-    <Text as="span" size="sm" tone="muted">来自</Text>
+    <Text as="span" size="sm" tone="muted">{{ t('galgame.downloads.source') }}</Text>
     <Inline
       :as="Link"
       :href="url ?? undefined"

@@ -16,7 +16,10 @@
       ? dateText(String(props.item.release_date).slice(0, 10), props.item.release_date_precision)
       : null,
   )
-  const platforms = computed(() => props.item.platforms.slice(0, 3).map(platformLabel).join('、'))
+  const { t } = useLocaleText()
+  const platforms = computed(() =>
+    props.item.platforms.slice(0, 3).map(platformLabel).join(t('common.listSeparator')),
+  )
   const rated = computed(() => {
     const { average, count } = props.item.rating
     return count >= 3 && average !== null ? { average, count } : null

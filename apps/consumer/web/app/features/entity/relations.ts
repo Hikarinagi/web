@@ -1,4 +1,6 @@
 import type { components } from '@hikarinagi/api-contract/v3'
+import type { MessageKey } from '~~/i18n/keys'
+import { translate } from '~/utils/i18n'
 import { topVotedMedia } from '~/utils/media/image'
 import { characterPath } from '~/features/character/appearances'
 import type { EntityKind, VoiceCardItem, WorkCardItem } from './entity'
@@ -149,9 +151,12 @@ export function mapVoiceItems(items: readonly unknown[]): VoiceCardItem[] {
       name: item.character.trans_name || item.character.name,
       sub:
         titles.length === 1
-          ? `出自 ${preview}`
+          ? translate('entity.voice.from', { preview })
           : titles.length > 1
-            ? `出演 ${titles.length} 部作品：${preview}${titles.length > 2 ? ' 等' : ''}`
+            ? translate(titles.length > 2 ? 'entity.voice.appearsMore' : 'entity.voice.appears', {
+                count: titles.length,
+                preview,
+              })
             : null,
     }
   })
@@ -160,7 +165,7 @@ export function mapVoiceItems(items: readonly unknown[]): VoiceCardItem[] {
 export type RelationMode = 'work' | 'voice'
 
 export interface RelationConfig {
-  title: string
+  title: MessageKey
   mode: RelationMode
   variant?: WorkVariant
   unit?: string
@@ -168,19 +173,46 @@ export interface RelationConfig {
 
 export const ENTITY_RELATION_CONFIG: Record<EntityKind, Record<string, RelationConfig>> = {
   person: {
-    galgames: { title: '参与作品', mode: 'work', variant: 'person-galgame', unit: 'Galgame' },
-    'light-novels': { title: '参与的轻小说', mode: 'work', variant: 'person-light-novel' },
-    mangas: { title: '参与的漫画', mode: 'work', variant: 'person-manga' },
-    characters: { title: '配音角色', mode: 'voice' },
+    galgames: {
+      title: 'entity.relation.personGalgames',
+      mode: 'work',
+      variant: 'person-galgame',
+      unit: 'Galgame',
+    },
+    'light-novels': {
+      title: 'entity.relation.personLightNovels',
+      mode: 'work',
+      variant: 'person-light-novel',
+    },
+    mangas: { title: 'entity.relation.personMangas', mode: 'work', variant: 'person-manga' },
+    characters: { title: 'entity.relation.personCharacters', mode: 'voice' },
   },
   character: {
-    galgames: { title: '出场作品', mode: 'work', variant: 'character-galgame', unit: 'Galgame' },
-    'light-novels': { title: '出演的轻小说', mode: 'work', variant: 'character-light-novel' },
-    mangas: { title: '出场的漫画', mode: 'work', variant: 'character-manga' },
+    galgames: {
+      title: 'common.appearances',
+      mode: 'work',
+      variant: 'character-galgame',
+      unit: 'Galgame',
+    },
+    'light-novels': {
+      title: 'entity.relation.characterLightNovels',
+      mode: 'work',
+      variant: 'character-light-novel',
+    },
+    mangas: { title: 'entity.relation.characterMangas', mode: 'work', variant: 'character-manga' },
   },
   producer: {
-    galgames: { title: '相关作品', mode: 'work', variant: 'producer-galgame', unit: 'Galgame' },
-    'light-novels': { title: '出版作品', mode: 'work', variant: 'producer-light-novel' },
-    mangas: { title: '漫画作品', mode: 'work', variant: 'producer-manga' },
+    galgames: {
+      title: 'common.relatedWorks',
+      mode: 'work',
+      variant: 'producer-galgame',
+      unit: 'Galgame',
+    },
+    'light-novels': {
+      title: 'entity.relation.producerLightNovels',
+      mode: 'work',
+      variant: 'producer-light-novel',
+    },
+    mangas: { title: 'entity.relation.producerMangas', mode: 'work', variant: 'producer-manga' },
   },
 }

@@ -1,6 +1,7 @@
 import type { PeoplePageData } from '~~/server/api/pages/people/[id].get'
 import { breadcrumbNode } from './shared'
 import { zhText } from '~/utils/seo'
+import { translate } from '~/utils/i18n'
 
 export function personSeo(data: PeoplePageData) {
   const p = data.person
@@ -9,17 +10,30 @@ export function personSeo(data: PeoplePageData) {
   const cvChars = data.stats.voices
   const l = data.stats.media.light_novel
   const hasG = gWorks > 0 || cvChars > 0
-  const scope = hasG && l ? 'Galgame・轻小说' : hasG ? 'Galgame' : l ? '轻小说' : ''
-  const title = scope ? `${name} 参与的 ${scope} 一览` : `${name} 作品一览`
+  const scope =
+    hasG && l
+      ? translate('seo.galgameAndLightNovel')
+      : hasG
+        ? 'Galgame'
+        : l
+          ? translate('common.kind.lightNovel')
+          : ''
+  const title = scope
+    ? translate('seo.person.title', { name, scope })
+    : translate('seo.person.titlePlain', { name })
 
   const works = [
-    gWorks ? `${gWorks} 部 Galgame` : cvChars ? `${cvChars} 个配音角色` : '',
-    l ? `${l} 部轻小说` : '',
+    gWorks
+      ? translate('seo.galgameCount', { count: gWorks })
+      : cvChars
+        ? translate('seo.person.voices', { count: cvChars })
+        : '',
+    l ? translate('seo.lightNovelCount', { count: l }) : '',
   ]
     .filter(Boolean)
-    .join('、')
-  const worksText = works ? `，参与的${works}` : ''
-  const fallbackDesc = `${name}${worksText}。在 Hikarinagi 查看个人资料、配音角色与全部参与作品`
+    .join(translate('common.listSeparator'))
+  const worksText = works ? translate('seo.person.works', { works }) : ''
+  const fallbackDesc = translate('seo.person.description', { name, works: worksText })
 
   const alt = [p.trans_name && p.name !== p.trans_name ? p.name : '', ...(p.aliases ?? [])].filter(
     Boolean,
@@ -34,7 +48,7 @@ export function personSeo(data: PeoplePageData) {
     schema: [
       person,
       breadcrumbNode([
-        { name: '首页', item: '/' },
+        { name: translate('seo.home'), item: '/' },
         { name, item: `/people/${p.id}` },
       ]),
     ],

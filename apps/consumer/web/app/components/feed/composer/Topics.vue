@@ -15,6 +15,7 @@
     create: [name: string]
   }>()
 
+  const { t } = useLocaleText()
   const pickerOpen = ref(false)
   const { query, kw, busy, sections, canCreate, selectedIds, ensureLoaded } = useTopics({
     selected: () => props.topics,
@@ -25,9 +26,9 @@
     if (open) void ensureLoaded()
   })
 
-  function pick(t: TopicOption) {
-    if (selectedIds.value.has(t.id)) emit('remove', t.id)
-    else if (!props.topicsFull) emit('add', { id: t.id, name: t.name })
+  function pick(topic: TopicOption) {
+    if (selectedIds.value.has(topic.id)) emit('remove', topic.id)
+    else if (!props.topicsFull) emit('add', { id: topic.id, name: topic.name })
   }
   function create() {
     if (!canCreate.value) return
@@ -48,9 +49,15 @@
       class="overflow-hidden"
     >
       <Inline gap="sm" class="px-4 pt-1 pb-2 pl-16">
-        <Chip v-for="t in topics" :key="t.id" size="sm" removable @remove="$emit('remove', t.id)">
+        <Chip
+          v-for="topic in topics"
+          :key="topic.id"
+          size="sm"
+          removable
+          @remove="$emit('remove', topic.id)"
+        >
           <template #icon><Hash /></template>
-          {{ t.name }}
+          {{ topic.name }}
         </Chip>
 
         <TopicPicker
@@ -69,7 +76,7 @@
         >
           <Chip as="button" variant="outline" size="sm" class="border-dashed text-muted">
             <template #icon><Hash /></template>
-            话题
+            {{ t('common.kind.topic') }}
           </Chip>
         </TopicPicker>
       </Inline>

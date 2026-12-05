@@ -4,10 +4,15 @@
   defineOptions({ name: 'MeDecorationInfo' })
 
   defineProps<{ decoration: ShopDecoration }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <Question :title="decoration.name" tooltip="说明" aria-label="装扮说明">
+  <Question
+    :title="decoration.name"
+    :tooltip="t('common.explanation')"
+    :aria-label="t('me.decoration.infoLabel')"
+  >
     <DecorationDetailContent :decoration="decoration" />
   </Question>
 </template>

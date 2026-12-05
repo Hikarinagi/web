@@ -12,11 +12,12 @@
   const props = defineProps<{ galgameId: number }>()
 
   const auth = useAuthStore()
+  const { t } = useLocaleText()
   const rate = useGalgameRate(props.galgameId, null)
   const options: WorkStatusOption[] = GALGAME_STATUS_ORDER.map(value => ({
     value,
     label: codeText('galgameRateStatus', value),
-    sub: GALGAME_STATUS_SUB[value],
+    sub: t(GALGAME_STATUS_SUB[value]),
     icon: GALGAME_STATUS_ICON[value],
   }))
 

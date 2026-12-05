@@ -7,14 +7,15 @@
 
   const entries = computed(() => extractToc(props.doc))
   const items = computed(() => tocAnchorItems(entries.value))
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <Panel v-if="entries.length >= 2" title="目录" :padded="false">
+  <Panel v-if="entries.length >= 2" :title="t('article.toc.title')" :padded="false">
     <ScrollArea class="max-h-80">
       <Anchor
         :items="items"
-        label="文章目录"
+        :label="t('article.toc.label')"
         auto-scroll
         class="px-(--hn-panel-p) pb-(--hn-panel-p)"
       />

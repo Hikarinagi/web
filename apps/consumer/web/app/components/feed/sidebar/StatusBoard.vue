@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { Inline, Link, Ripple, Stack, Tag, Text } from '@hina-ui/vue'
   import { NuxtLink } from '#components'
-  import { workPath as toWorkPath, workTypeLabel } from '#shared/utils/work'
+  import { workPath as toWorkPath } from '#shared/utils/work'
   import type { SidebarRateItem } from '~/features/feed/sidebar'
   import { formatDatePart } from '~/utils/time-format'
 
@@ -9,7 +9,7 @@
 
   const workPath = (item: SidebarRateItem) => toWorkPath(item.work_type, item.id)
 
-  const typeLabel = (item: SidebarRateItem) => workTypeLabel(item.work_type)
+  const typeLabel = (item: SidebarRateItem) => codeText('workType', item.work_type)
 
   const { t } = useLocaleText()
 

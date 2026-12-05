@@ -15,17 +15,21 @@
       footerSeparated?: boolean
     }>(),
     {
-      title: '档案',
+      title: undefined,
       footerSeparated: true,
     },
+  )
+  const { t } = useLocaleText()
+  const heading = computed(() =>
+    props.title === undefined ? t('resource.archive.title') : props.title,
   )
 </script>
 
 <template>
   <Card :padded="false" class="w-full lg:w-70 lg:shrink-0">
     <Stack gap="none" class="w-full">
-      <Heading v-if="props.title" :level="3" size="base" class="px-5 pt-4">
-        {{ props.title }}
+      <Heading v-if="heading" :level="3" size="base" class="px-5 pt-4">
+        {{ heading }}
       </Heading>
 
       <slot />

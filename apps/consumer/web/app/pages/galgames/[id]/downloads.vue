@@ -18,11 +18,12 @@
     return g?.trans_title || g?.origin_title || ''
   })
 
+  const { t } = useLocaleText()
   const seo = computed(() => (data.value ? galgameDownloadSeo(data.value) : null))
 
   useHikariSeoMeta({
-    title: () => seo.value?.title ?? '资源下载',
-    headerTitle: () => seo.value?.headerTitle ?? '资源下载',
+    title: () => seo.value?.title ?? t('common.downloads'),
+    headerTitle: () => seo.value?.headerTitle ?? t('common.downloads'),
     description: () => seo.value?.description,
     card: { type: 'galgame', id: galgameId },
     schemaOrg: seo.value?.schema,
@@ -31,7 +32,7 @@
 
 <template>
   <Stack v-if="data" gap="none" class="-mt-(--app-header-height)">
-    <GalgameBand :galgame="data.galgame" :title="galgameName" heading="资源下载" />
+    <GalgameBand :galgame="data.galgame" :title="galgameName" :heading="t('common.downloads')" />
 
     <Stack gap="lg" class="mx-auto w-full max-w-(--entry-container) px-4 py-8 lg:px-6">
       <GalgameDownloadsDisclaimer

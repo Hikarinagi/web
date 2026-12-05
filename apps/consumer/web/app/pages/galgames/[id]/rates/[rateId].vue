@@ -24,17 +24,26 @@
   )
   useNsfwDetailGate(() => data.value?.rate.work_ref.nsfw)
 
+  const { t } = useLocaleText()
   const shareTo = ratePath('GALGAME', galgameId, rateId)
   const dimensions = computed(() =>
-    data.value ? pickRateDimensions(data.value.rate, GALGAME_RATE_DIMENSIONS) : [],
+    data.value
+      ? pickRateDimensions(
+          data.value.rate,
+          GALGAME_RATE_DIMENSIONS.map(d => ({ key: d.key, label: t(d.label) })),
+        )
+      : [],
   )
   const status = computed(() => data.value?.rate.status ?? null)
 
   useHikariSeoMeta({
     title: () =>
       data.value
-        ? `${displayName(data.value.rate.rater)} 对《${data.value.rate.work_ref.title}》的评分`
-        : '评分',
+        ? t('galgames.rate.title', {
+            name: displayName(data.value.rate.rater),
+            title: data.value.rate.work_ref.title,
+          })
+        : t('galgames.rate.fallback'),
     description: () => data.value?.rate.rate_content || undefined,
   })
 
@@ -52,7 +61,7 @@
         type: 'galgame',
         id: galgameId,
         favorited: data.value.favorite?.favorited ?? false,
-        pickerTitle: `将「${rate.work_ref.title}」添加到收藏夹`,
+        pickerTitle: t('common.favoritePicker', { title: rate.work_ref.title }),
       },
       shareTo,
     })
@@ -80,7 +89,7 @@
         favorite-type="galgame"
         :favorite-id="galgameId"
         :favorited="data.favorite?.favorited ?? false"
-        :picker-title="`将「${data.rate.work_ref.title}」添加到收藏夹`"
+        :picker-title="t('common.favoritePicker', { title: data.rate.work_ref.title })"
         :share-to="shareTo"
       />
 

@@ -5,6 +5,7 @@
   defineOptions({ name: 'MessagesDmList' })
   defineProps<{ items: Conversation[]; pending: boolean; activePeerId: number | null }>()
   defineEmits<{ open: [peer: DmPeer] }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -27,8 +28,8 @@
       </Stack>
 
       <Stack v-else gap="xs" align="start" class="px-4 py-8">
-        <Text as="p" size="sm" weight="medium">还没有私信</Text>
-        <Text as="p" size="xs" tone="muted">在其他用户的空间点击「私信」开始吧</Text>
+        <Text as="p" size="sm" weight="medium">{{ t('messages.dm.noConversations') }}</Text>
+        <Text as="p" size="xs" tone="muted">{{ t('messages.dm.hint') }}</Text>
       </Stack>
     </ScrollArea>
   </Stack>

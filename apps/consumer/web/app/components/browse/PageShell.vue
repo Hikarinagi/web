@@ -45,11 +45,12 @@
     default: () => 'list',
     maxAge: 60 * 60 * 24 * 365,
   })
+  const { t } = useLocaleText()
   const more = ref(false)
   const sheet = ref(false)
   const views = [
-    { value: 'list', label: '列表', icon: List },
-    { value: 'grid', label: '封面', icon: LayoutGrid },
+    { value: 'list', label: t('browse.view.list'), icon: List },
+    { value: 'grid', label: t('common.cover'), icon: LayoutGrid },
   ]
   const listId = computed(() => `${props.kind}-browse-list`)
   const total = computed(() => props.meta.total_items)
@@ -68,21 +69,25 @@
     >
       <Inline gap="sm" align="center" :wrap="false" class="min-w-0 max-sm:hidden">
         <slot name="filters" />
-        <Badge :content="moreCount || null" tone="accent" :label="`已选 ${moreCount} 项`">
+        <Badge
+          :content="moreCount || null"
+          tone="accent"
+          :label="t('browse.selectedItems', { count: moreCount })"
+        >
           <Button variant="outline" tone="neutral" @click="more = true">
             <template #icon><SlidersHorizontal /></template>
-            更多筛选
+            {{ t('browse.more') }}
           </Button>
         </Badge>
         <Inline gap="sm" align="center" :wrap="false" class="ms-auto shrink-0">
           <Select
             :model-value="sort"
             :options="sorts"
-            aria-label="排序"
+            :aria-label="t('browse.sort')"
             class="w-40"
             @update:model-value="changeSort"
           />
-          <SegmentedControl v-model="view" :options="views" aria-label="视图">
+          <SegmentedControl v-model="view" :options="views" :aria-label="t('browse.view.label')">
             <template #option="{ option }">
               <Inline gap="xs" align="center" :wrap="false">
                 <component :is="option.icon" class="size-4" />
@@ -96,25 +101,25 @@
         <Badge
           :content="chips.length || null"
           tone="accent"
-          :label="`已选 ${chips.length} 个条件`"
+          :label="t('browse.selectedConditions', { count: chips.length })"
           class="shrink-0"
         >
           <Button variant="outline" tone="neutral" @click="sheet = true">
             <template #icon><SlidersHorizontal /></template>
-            筛选
+            {{ t('browse.filter') }}
           </Button>
         </Badge>
         <Select
           :model-value="sort"
           :options="sorts"
-          aria-label="排序"
+          :aria-label="t('browse.sort')"
           class="min-w-0 flex-1"
           @update:model-value="changeSort"
         />
         <IconButton
           variant="outline"
           tone="neutral"
-          :label="view === 'list' ? '切换为封面视图' : '切换为列表视图'"
+          :label="view === 'list' ? t('browse.view.toGrid') : t('browse.view.toList')"
           :tooltip="false"
           class="shrink-0"
           @click="view = view === 'list' ? 'grid' : 'list'"
@@ -127,11 +132,11 @@
     </Stack>
 
     <Stack :id="listId" gap="lg" class="relative">
-      <Empty v-if="!items.length" title="没有符合条件的作品">
+      <Empty v-if="!items.length" :title="t('browse.empty')">
         <template v-if="chips.length" #actions>
-          <Button variant="outline" tone="neutral" size="sm" @click="emit('clear')"
-            >清除全部条件</Button
-          >
+          <Button variant="outline" tone="neutral" size="sm" @click="emit('clear')">
+            {{ t('browse.clearConditions') }}
+          </Button>
         </template>
       </Empty>
       <Grid v-else-if="view === 'list'" :cols="1" gap="none" class="gap-x-6 lg:grid-cols-2">
@@ -164,26 +169,30 @@
       />
     </Stack>
 
-    <Dialog v-model:open="more" title="更多筛选" size="md">
+    <Dialog v-model:open="more" :title="t('browse.more')" size="md">
       <template #content>
         <slot name="more" />
       </template>
       <template #footer>
-        <Button variant="ghost" tone="neutral" @click="emit('clearMore')">清除</Button>
+        <Button variant="ghost" tone="neutral" @click="emit('clearMore')">
+          {{ t('common.clear') }}
+        </Button>
         <Button :disabled="!total" @click="more = false">
-          {{ total ? '查看结果' : '没有符合条件的作品' }}
+          {{ total ? t('browse.results') : t('browse.empty') }}
         </Button>
       </template>
     </Dialog>
 
-    <Sheet v-model:open="sheet" title="筛选">
+    <Sheet v-model:open="sheet" :title="t('browse.filter')">
       <template #content>
         <slot name="sheet" />
       </template>
       <template #footer>
-        <Button variant="ghost" tone="neutral" @click="emit('clear')">清除</Button>
+        <Button variant="ghost" tone="neutral" @click="emit('clear')">{{
+          t('common.clear')
+        }}</Button>
         <Button :disabled="!total" @click="sheet = false">
-          {{ total ? '查看结果' : '没有符合条件的作品' }}
+          {{ total ? t('browse.results') : t('browse.empty') }}
         </Button>
       </template>
     </Sheet>

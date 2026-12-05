@@ -7,11 +7,12 @@
 
   defineOptions({ name: 'AppHeroDevices' })
 
+  const { t } = useLocaleText()
   const shots = [
     {
       light: shotFeed,
       dark: shotFeedDark,
-      alt: '社区动态',
+      alt: t('app.hero.feedShot'),
       frame: 'w-33 -rotate-6 lg:absolute lg:top-1/2 lg:left-0 lg:w-49 lg:-translate-y-1/2',
       bezel:
         'rounded-3xl border-[5px] border-neutral-800 bg-neutral-800 shadow-2xl lg:rounded-4xl lg:border-[7px]',
@@ -19,7 +20,7 @@
     {
       light: shotNovel,
       dark: shotNovelDark,
-      alt: '轻小说详情',
+      alt: t('app.hero.novelShot'),
       frame: 'w-29.5 rotate-5 lg:absolute lg:top-1/2 lg:left-[16%] lg:w-42 lg:-translate-y-[46%]',
       bezel: 'rounded-4xl border-[6px] border-neutral-700 bg-neutral-700 shadow-xl',
     },

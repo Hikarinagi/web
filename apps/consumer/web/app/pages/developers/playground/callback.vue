@@ -10,8 +10,9 @@
   const route = useRoute()
   const failure = ref('')
   const { complete } = usePlaygroundAuth()
+  const { t } = useLocaleText()
 
-  useHikariSeoMeta({ title: '授权回调', noindex: true })
+  useHikariSeoMeta({ title: t('developers.callback.title'), noindex: true })
 
   onMounted(async () => {
     const guide = await $fetch<DevelopersGuidePageData>('/api/pages/developers/guide')
@@ -34,11 +35,11 @@
     <Stack gap="sm" align="center">
       <template v-if="failure">
         <Text as="p" size="sm" tone="danger">{{ failure }}</Text>
-        <Link :as="NuxtLink" :to="back" underline>返回端点参考</Link>
+        <Link :as="NuxtLink" :to="back" underline>{{ t('developers.callback.back') }}</Link>
       </template>
       <template v-else>
         <Spinner size="lg" />
-        <Text as="p" size="sm" tone="muted">正在换取调试令牌…</Text>
+        <Text as="p" size="sm" tone="muted">{{ t('developers.callback.exchanging') }}</Text>
       </template>
     </Stack>
   </Center>

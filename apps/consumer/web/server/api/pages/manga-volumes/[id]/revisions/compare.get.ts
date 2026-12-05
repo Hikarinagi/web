@@ -15,10 +15,8 @@ async function handler(event: H3Event) {
   ])
 
   return {
-    title:
-      volume.name_cn ||
-      volume.name ||
-      (volume.volume_number ? `第 ${volume.volume_number} 卷` : `单行本 #${id}`),
+    title: volume.name_cn || volume.name || null,
+    volume_number: volume.volume_number,
     comparison,
   }
 }

@@ -2,10 +2,10 @@ import { Clock, Compass, LayoutList, UserRoundCheck } from '@lucide/vue'
 import type { FeedScope } from './feed'
 
 export const FEED_TABS = [
-  { key: 'recommend', label: '推荐', icon: Compass, auth: false },
-  { key: 'latest', label: '最新', icon: Clock, auth: false },
-  { key: 'all', label: '全站', icon: LayoutList, auth: false },
-  { key: 'following', label: '关注', icon: UserRoundCheck, auth: true },
+  { key: 'recommend', label: 'common.recommended', icon: Compass, auth: false },
+  { key: 'latest', label: 'common.latest', icon: Clock, auth: false },
+  { key: 'all', label: 'feed.tabs.all', icon: LayoutList, auth: false },
+  { key: 'following', label: 'common.follow', icon: UserRoundCheck, auth: true },
 ] as const
 
 const DEFAULT_SCOPE: FeedScope = 'recommend'

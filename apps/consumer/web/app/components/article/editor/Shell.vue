@@ -28,6 +28,7 @@
     removeCover,
   } = host
 
+  const { t } = useLocaleText()
   const publishOpen = ref(false)
   const editingPublishedArticle = ref(false)
 
@@ -40,7 +41,7 @@
       await host.load(detail)
       editingPublishedArticle.value = detail.status === 'PUBLISHED'
     } catch {
-      /* empty */
+      return
     }
   }
 
@@ -97,7 +98,7 @@
       class="article-canvas mx-auto w-150 max-w-full flex-1 px-4 pt-8 pb-28 sm:px-0"
     >
       <Alert v-model:open="editingPublishedArticle" tone="warning" class="mb-5">
-        这篇文章是从已发布状态进入编辑的。任何修改都会自动转为草稿，需要重新提交后才会再次公开。
+        {{ t('article.editor.publishedNotice') }}
       </Alert>
 
       <Inline
@@ -109,9 +110,9 @@
       >
         <Star class="size-3.5 fill-warning text-warning" />
         <Text v-if="reviewWorkTitle" as="span" size="xs">
-          正在为「{{ reviewWorkTitle }}」写长评
+          {{ t('article.editor.reviewFor', { title: reviewWorkTitle }) }}
         </Text>
-        <Text v-else as="span" size="xs" tone="muted">这是一篇长评，已关联你的评分</Text>
+        <Text v-else as="span" size="xs" tone="muted">{{ t('article.editor.reviewLinked') }}</Text>
       </Inline>
 
       <Stack
@@ -132,9 +133,11 @@
           class="absolute top-3 right-3 opacity-100 transition-opacity md:opacity-0 md:group-hover/cover:opacity-100 md:focus-within:opacity-100"
         >
           <Button variant="solid" tone="neutral" size="sm" @click="openCoverLibrary">
-            更换封面
+            {{ t('article.editor.replaceCover') }}
           </Button>
-          <Button variant="solid" tone="neutral" size="sm" @click="removeCover">移除</Button>
+          <Button variant="solid" tone="neutral" size="sm" @click="removeCover">{{
+            t('common.remove')
+          }}</Button>
         </Inline>
       </Stack>
       <Button
@@ -146,7 +149,7 @@
         @click="openCoverLibrary"
       >
         <template #icon><ImagePlus /></template>
-        添加封面
+        {{ t('article.editor.addCover') }}
       </Button>
 
       <Input
@@ -154,7 +157,7 @@
         variant="bare"
         autofocus
         maxlength="200"
-        placeholder="标题"
+        :placeholder="t('common.title')"
         class="mt-5 h-auto text-4xl leading-tight font-bold [--hn-input-px:0]"
       />
 
@@ -176,14 +179,14 @@
           <Inline gap="sm" align="center" :wrap="false">
             <ArticleEditorSaveState :state="saveState" :saved-at="savedAt" />
             <Text as="span" size="xs" tone="muted" class="min-w-14 tabular-nums">
-              {{ charCount }} 字
+              {{ t('article.charCount', { count: charCount }) }}
             </Text>
           </Inline>
           <Divider orientation="vertical" class="h-4" />
           <HikariEditorUndoRedo :editor="editor" />
         </Inline>
         <Button size="sm" :loading="publishing" :disabled="!canPublish" @click="publishOpen = true">
-          发布
+          {{ t('common.publish') }}
         </Button>
       </Inline>
     </Stack>
@@ -195,13 +198,15 @@
     <ArticleEditorPublishDialog v-model:visible="publishOpen" :host="host" />
     <ArticleEditorDraftChooser v-if="props.articleId === null && !isReview" @restore="onRestore" />
 
-    <Dialog v-model:open="leavePromptOpen" title="空白草稿" size="sm">
+    <Dialog v-model:open="leavePromptOpen" :title="t('article.editor.emptyDraft')" size="sm">
       <template #content>
-        <Text tone="muted">要保存此草稿吗？</Text>
+        <Text tone="muted">{{ t('article.editor.keepDraft') }}</Text>
       </template>
       <template #footer>
-        <Button variant="ghost" tone="neutral" @click="leaveTo">保留</Button>
-        <Button tone="danger" @click="discardDraft">删除草稿</Button>
+        <Button variant="ghost" tone="neutral" @click="leaveTo">{{
+          t('article.editor.keep')
+        }}</Button>
+        <Button tone="danger" @click="discardDraft">{{ t('article.editor.discard') }}</Button>
       </template>
     </Dialog>
   </Stack>

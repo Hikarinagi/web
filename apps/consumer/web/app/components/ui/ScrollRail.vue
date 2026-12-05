@@ -10,6 +10,7 @@
   const viewport = computed(() => scroller.value?.viewport ?? null)
   const content = computed(() => (viewport.value?.firstElementChild as HTMLElement) ?? null)
 
+  const { t } = useLocaleText()
   const canScrollStart = ref(false)
   const canScrollEnd = ref(false)
 
@@ -60,7 +61,7 @@
         pill
         variant="ghost"
         tone="neutral"
-        label="向左滚动"
+        :label="t('ui.scroll.left')"
         :tooltip="false"
         :class="ARROW_BUTTON"
         @click="page(-1)"
@@ -78,7 +79,7 @@
         pill
         variant="ghost"
         tone="neutral"
-        label="向右滚动"
+        :label="t('ui.scroll.right')"
         :tooltip="false"
         :class="ARROW_BUTTON"
         @click="page(1)"

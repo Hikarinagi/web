@@ -49,13 +49,14 @@
     update({ types: next === ALL ? [] : [next as SearchType], page: 1 })
   }
 
+  const { t } = useLocaleText()
   const empty = computed(() =>
     state.value.q
       ? {
-          title: `没有找到与「${state.value.q}」匹配的内容`,
-          description: '换一个关键词，或者切换搜索范围',
+          title: t('search.results.emptyTitle', { q: state.value.q }),
+          description: t('search.results.emptyDescription'),
         }
-      : { title: '输入关键词开始搜索', description: '可以搜索作品、角色、人物与厂商' },
+      : { title: t('search.results.idleTitle'), description: t('search.results.idleDescription') },
   )
 </script>
 
@@ -64,19 +65,19 @@
     <Stack gap="lg">
       <Inline align="baseline" gap="sm">
         <Heading :level="1" size="2xl">
-          <template v-if="state.q">「{{ state.q }}」的搜索结果</template>
-          <template v-else>搜索</template>
+          <template v-if="state.q">{{ t('search.resultsOf', { q: state.q }) }}</template>
+          <template v-else>{{ t('layout.search.label') }}</template>
         </Heading>
         <Text as="span" size="sm" tone="muted" class="tabular-nums">
-          共 {{ displayed.total }} 项
+          {{ t('search.results.total', { count: displayed.total }) }}
         </Text>
       </Inline>
 
       <Tabs :model-value="scope" @update:model-value="selectScope">
-        <TabsList label="搜索范围">
-          <TabsTrigger :value="ALL">全部</TabsTrigger>
+        <TabsList :label="t('search.results.scope')">
+          <TabsTrigger :value="ALL">{{ t('common.all') }}</TabsTrigger>
           <TabsTrigger v-for="type in SEARCH_TYPES" :key="type" :value="type">
-            {{ SEARCH_TYPE_LABELS[type] }}
+            {{ t(SEARCH_TYPE_LABELS[type]) }}
           </TabsTrigger>
         </TabsList>
 
@@ -85,7 +86,7 @@
             <Stack v-if="displayed.groups.length" gap="xl">
               <Section v-for="group in displayed.groups" :key="group.type">
                 <Inline align="center" gap="sm" :wrap="false">
-                  <Heading :level="2" size="base">{{ SEARCH_TYPE_LABELS[group.type] }}</Heading>
+                  <Heading :level="2" size="base">{{ t(SEARCH_TYPE_LABELS[group.type]) }}</Heading>
                   <Text as="span" size="sm" tone="muted" class="tabular-nums">
                     {{ group.total }}
                   </Text>
@@ -94,7 +95,7 @@
                     :to="typeRoute(group.type)"
                     class="ms-auto"
                   >
-                    查看全部 {{ group.total }} 个
+                    {{ t('search.results.viewAll', { count: group.total }) }}
                   </ViewAllLink>
                 </Inline>
                 <Grid class="gap-x-4 gap-y-6" :class="gridClass(group.type)">

@@ -3,6 +3,8 @@
 
   defineOptions({ name: 'RateStatsMyRateButton' })
   defineProps<{ score: number | null }>()
+
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -10,8 +12,10 @@
     <template #icon>
       <Star :class="score != null ? 'fill-current text-warning' : ''" />
     </template>
-    <template v-if="score != null">我的评分 {{ score.toFixed(1) }}</template>
-    <template v-else>我来评分</template>
+    <template v-if="score != null">{{
+      t('rate.stats.mine', { score: score.toFixed(1) })
+    }}</template>
+    <template v-else>{{ t('rate.stats.rate') }}</template>
     <template v-if="score != null" #trailing>
       <Pencil class="text-muted" />
     </template>

@@ -14,10 +14,11 @@
   const narrow = useNarrow()
   const mounted = useMounted()
   const asSheet = computed(() => mounted.value && narrow.value)
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <Sheet v-if="asSheet" v-model:open="open" title="关联作品" class="h-[60dvh]">
+  <Sheet v-if="asSheet" v-model:open="open" :title="t('feed.composer.works')" class="h-[60dvh]">
     <slot />
 
     <template #body>

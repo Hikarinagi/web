@@ -23,11 +23,14 @@
   }>()
   const emit = defineEmits<{ update: [partial: Partial<PersonListState>] }>()
 
+  const { t } = useLocaleText()
   const tabs = computed(() => {
     const workRoles = props.roles.filter(role => role.code !== 'VOICE')
     return [
       ...props.roles.filter(role => role.code === 'VOICE'),
-      ...(workRoles.length > 1 ? [{ code: 'ALL', label: '全部作品', count: props.total }] : []),
+      ...(workRoles.length > 1
+        ? [{ code: 'ALL', label: t('common.allWorks'), count: props.total }]
+        : []),
       ...workRoles,
     ]
   })
@@ -40,10 +43,10 @@
 
 <template>
   <Stack gap="md">
-    <EntrySectionHead id="works" title="作品">
+    <EntrySectionHead id="works" :title="t('common.works')">
       <template #actions>
         <IconButton
-          :label="state.order === 'new' ? '最新的在前' : '最早的在前'"
+          :label="state.order === 'new' ? t('person.works.newFirst') : t('person.works.oldFirst')"
           variant="ghost"
           tone="neutral"
           size="sm"
@@ -55,7 +58,7 @@
       </template>
     </EntrySectionHead>
     <Tabs v-model="tab">
-      <TabsList label="按职务">
+      <TabsList :label="t('person.works.byRole')">
         <TabsTrigger v-for="item in tabs" :key="item.code" :value="item.code">
           {{ item.label }}
           <Text as="span" size="sm" tone="faint" class="tabular-nums">{{ item.count }}</Text>

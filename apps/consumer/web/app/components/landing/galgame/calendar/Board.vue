@@ -18,12 +18,13 @@
     () => rail.value?.viewport?.querySelector<HTMLElement>('[data-upcoming]'),
     'x',
   )
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <LandingSection title="发售日历">
+  <LandingSection :title="t('landing.calendar.title')">
     <template #actions>
-      <ViewAllLink to="/galgames/calendar">完整日历</ViewAllLink>
+      <ViewAllLink to="/galgames/calendar">{{ t('landing.calendar.full') }}</ViewAllLink>
     </template>
     <ScrollRail ref="rail" class="-mx-4 lg:-mx-6">
       <Inline

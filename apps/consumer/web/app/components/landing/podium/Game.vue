@@ -12,6 +12,7 @@
   const entries = computed(() =>
     props.items.map(item => ({ work: galgameWork(item), image: item.images[0] })),
   )
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -33,7 +34,9 @@
         >
           <HikariImage
             :src="entry.image ?? entry.work.cover"
-            :alt="entry.image ? `${entry.work.title} 的游戏画面` : entry.work.title"
+            :alt="
+              entry.image ? t('landing.screenshot', { title: entry.work.title }) : entry.work.title
+            "
             :processing="{ width: 640, quality: 82, fit: 'cover' }"
             class="absolute inset-0 size-full"
             :image-class="cn('size-full object-cover', !entry.image && 'object-top')"

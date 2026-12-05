@@ -34,8 +34,11 @@
     props.mode === 'work' && props.variant ? mapWorkItems(props.rawItems, props.variant) : [],
   )
   const voiceItems = computed(() => (props.mode === 'voice' ? mapVoiceItems(props.rawItems) : []))
+  const { t } = useLocaleText()
   const metaText = computed(() =>
-    props.mode === 'voice' ? `${props.total} 个角色` : `${props.total} 部`,
+    props.mode === 'voice'
+      ? t('entity.characterCount', { count: props.total })
+      : t('common.workCount', { count: props.total }),
   )
 </script>
 

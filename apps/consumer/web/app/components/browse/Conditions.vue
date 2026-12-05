@@ -6,6 +6,8 @@
   defineOptions({ name: 'BrowseConditions' })
   defineProps<{ chips: BrowseChip[] }>()
   const emit = defineEmits<{ clear: [] }>()
+
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -28,7 +30,7 @@
         class="shrink-0"
         @click="emit('clear')"
       >
-        清除全部
+        {{ t('browse.clearAll') }}
       </Button>
     </Inline>
   </ScrollRail>

@@ -7,6 +7,7 @@
 
   const props = defineProps<{ status: CheckInStatus | null; checking: boolean }>()
   defineEmits<{ checkIn: [] }>()
+  const { t } = useLocaleText()
 
   const milestones = computed(() =>
     [...(props.status?.config.milestones ?? [])].sort((a, b) => a.days - b.days),
@@ -20,10 +21,12 @@
         <HikariPoint class="size-5 self-center" aria-hidden="true" />
         <Text v-if="status" as="span" size="2xl" weight="semibold">{{ status.points }}</Text>
         <Skeleton v-else class="inline-block h-5 w-12 align-middle" />
-        <Text as="span" size="xs" tone="muted">光点</Text>
+        <Text as="span" size="xs" tone="muted">{{ t('layout.userMenu.points') }}</Text>
       </Inline>
       <Button :disabled="!status || status.checked_in_today || checking" @click="$emit('checkIn')">
-        {{ status?.checked_in_today ? '今日已签到' : '签到' }}
+        {{
+          status?.checked_in_today ? t('checkin.streak.checkedIn') : t('layout.userMenu.checkin')
+        }}
       </Button>
     </Inline>
 
@@ -36,16 +39,19 @@
           </Text>
           <Skeleton v-else class="h-4.5 w-6" />
           <Inline gap="xs">
-            <Text as="span" size="xs" tone="muted">当前连续签到</Text>
-            <Question title="连续签到奖励说明" aria-label="查看连续签到奖励说明">
+            <Text as="span" size="xs" tone="muted">{{ t('checkin.streak.current') }}</Text>
+            <Question
+              :title="t('checkin.streak.rulesTitle')"
+              :aria-label="t('checkin.streak.rulesLabel')"
+            >
               <Stack gap="sm">
-                <Text>每日首次签到会累计当前连续签到天数，断签后会从下一次签到重新计算。</Text>
-                <Text>达到奖励天数当天，会在基础签到奖励外额外获得对应光点。</Text>
+                <Text>{{ t('checkin.streak.accumulate') }}</Text>
+                <Text>{{ t('checkin.streak.bonus') }}</Text>
                 <Stack v-if="milestones.length" gap="sm">
-                  <Text weight="medium">当前奖励</Text>
+                  <Text weight="medium">{{ t('checkin.streak.rewards') }}</Text>
                   <Inline gap="sm">
                     <Tag v-for="milestone in milestones" :key="milestone.days" pill>
-                      {{ milestone.days }} 天
+                      {{ t('checkin.streak.days', { days: milestone.days }) }}
                       <Text
                         as="span"
                         tone="accent"
@@ -58,8 +64,8 @@
                     </Tag>
                   </Inline>
                 </Stack>
-                <Text v-else>当前暂未配置连续签到奖励。</Text>
-                <Text>补签只补齐日历记录和连续天数，不发放基础签到或连续签到奖励。</Text>
+                <Text v-else>{{ t('checkin.streak.noRewards') }}</Text>
+                <Text>{{ t('checkin.streak.makeUp') }}</Text>
               </Stack>
             </Question>
           </Inline>
@@ -73,7 +79,7 @@
           {{ status.longest_streak }}
         </Text>
         <Skeleton v-else class="h-4.5 w-6" />
-        <Text as="span" size="xs" tone="muted">最长连续签到</Text>
+        <Text as="span" size="xs" tone="muted">{{ t('checkin.streak.longest') }}</Text>
       </Stack>
     </Inline>
   </Stack>

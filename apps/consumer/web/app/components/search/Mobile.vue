@@ -11,6 +11,7 @@
   const emit = defineEmits<{ close: [] }>()
 
   const { onKeydown, onPick } = useSearchControls(props.search)
+  const { t } = useLocaleText()
 
   const activeOptionId = computed(() =>
     props.search.activeIndex >= 0 ? searchOptionId(props.search.activeIndex) : undefined,
@@ -44,7 +45,13 @@
         :transition="TRANSITION_FAST"
       >
         <Inline gap="xs" align="center" :wrap="false" class="shrink-0 border-b border-line p-2">
-          <IconButton label="返回" pill :tooltip="false" class="shrink-0" @click="emit('close')">
+          <IconButton
+            :label="t('common.back')"
+            pill
+            :tooltip="false"
+            class="shrink-0"
+            @click="emit('close')"
+          >
             <ArrowLeft />
           </IconButton>
           <SearchInput
@@ -52,8 +59,8 @@
             :model-value="search.query"
             variant="secondary"
             :loading="search.loading"
-            aria-label="搜索"
-            placeholder="搜索作品 / 角色 / 人物…"
+            :aria-label="t('layout.search.label')"
+            :placeholder="t('layout.search.placeholder')"
             role="combobox"
             aria-expanded="true"
             aria-autocomplete="list"

@@ -13,6 +13,7 @@
     unit: string
   }>()
 
+  const { t } = useLocaleText()
   const extra = computed(() =>
     props.quote ? Math.max(0, props.quote.required_cards - props.quote.cards.available) : 0,
   )
@@ -24,11 +25,19 @@
     const remaining = Math.max(0, limits.daily_limit_bytes - limits.daily_used_bytes)
     switch (props.blocked) {
       case 'FILE_TOO_LARGE':
-        return `单个文件超过 ${formatBytes(limits.file_max_bytes)} 的上限，请减少选择的${props.unit}数。`
+        return t('download.quote.fileTooLarge', {
+          limit: formatBytes(limits.file_max_bytes),
+          unit: props.unit,
+        })
       case 'DAILY_LIMIT':
-        return `今日下载额度不足：本次需要 ${formatBytes(quote.new_bytes)}，剩余 ${formatBytes(remaining)}。再次下载已拥有的内容不占额度。`
+        return t('download.quote.dailyLimit', {
+          required: formatBytes(quote.new_bytes),
+          remaining: formatBytes(remaining),
+        })
       case 'MEMORY_LIMIT':
-        return `此浏览器无法在下载的同时保存，因此每个文件限制为 ${formatBytes(limits.memory_fallback_max_bytes)}。请减少选择，或改用桌面浏览器。`
+        return t('download.quote.memoryLimit', {
+          limit: formatBytes(limits.memory_fallback_max_bytes),
+        })
       default:
         return null
     }
@@ -38,28 +47,41 @@
 <template>
   <Stack gap="sm" class="relative rounded-lg bg-subtle p-4" aria-live="polite">
     <Inline justify="between" align="center" gap="md" :wrap="false">
-      <Text size="sm" tone="muted">文件</Text>
+      <Text size="sm" tone="muted">{{ t('download.quote.files') }}</Text>
       <Text size="sm" class="tabular-nums">
-        {{ quote ? `${quote.files.length} 个，${formatBytes(quote.total_bytes)}` : '—' }}
+        {{
+          quote
+            ? t('download.quote.filesValue', {
+                count: quote.files.length,
+                size: formatBytes(quote.total_bytes),
+              })
+            : '—'
+        }}
       </Text>
     </Inline>
     <Inline justify="between" align="center" gap="md" :wrap="false">
       <Inline gap="xs" align="center" :wrap="false">
-        <Text size="sm" tone="muted">下载卡</Text>
+        <Text size="sm" tone="muted">{{ t('common.downloadCard') }}</Text>
         <DownloadRules v-if="quote" :status="quote.cards" />
       </Inline>
-      <Text size="sm" class="tabular-nums">{{ quote ? `${quote.required_cards} 张` : '—' }}</Text>
+      <Text size="sm" class="tabular-nums">
+        {{ quote ? t('common.cardCount', { count: quote.required_cards }) : '—' }}
+      </Text>
     </Inline>
     <Inline justify="between" align="center" gap="md" :wrap="false">
-      <Text size="sm" tone="muted">持有</Text>
-      <Text size="sm" class="tabular-nums">{{ quote ? `${quote.cards.available} 张` : '—' }}</Text>
+      <Text size="sm" tone="muted">{{ t('download.quote.held') }}</Text>
+      <Text size="sm" class="tabular-nums">
+        {{ quote ? t('common.cardCount', { count: quote.cards.available }) : '—' }}
+      </Text>
     </Inline>
     <template v-if="extra">
       <Divider />
       <Inline justify="between" align="center" gap="md" :wrap="false">
-        <Text size="sm" tone="muted">需购买</Text>
+        <Text size="sm" tone="muted">{{ t('download.quote.purchase') }}</Text>
         <Inline gap="md" align="center" :wrap="false">
-          <Text size="sm" weight="medium" class="tabular-nums">{{ extra }} 张</Text>
+          <Text size="sm" weight="medium" class="tabular-nums">
+            {{ t('common.cardCount', { count: extra }) }}
+          </Text>
           <Inline as="span" gap="xs" align="center" :wrap="false">
             <HikariPoint class="size-3.5" aria-hidden="true" />
             <Text as="span" size="sm" weight="medium" class="tabular-nums">{{ cost }}</Text>

@@ -166,7 +166,7 @@
         </Inline>
 
         <Inline justify="center" align="stretch" gap="md" class="lg:justify-start">
-          <ShareButton variant="outline" :tooltip="`分享${typeLabel}`" />
+          <ShareButton variant="outline" :tooltip="t('entity.hero.share', { type: typeLabel })" />
         </Inline>
       </Stack>
     </Inline>

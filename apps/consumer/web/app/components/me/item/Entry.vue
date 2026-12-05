@@ -11,14 +11,23 @@
       purchased?: number
       limit?: number
       price: number
-      action: '购买' | '兑换'
+      action: string
       validity: string
       unit?: string
     }>(),
-    { image: undefined, available: undefined, purchased: undefined, limit: undefined, unit: '张' },
+    {
+      image: undefined,
+      available: undefined,
+      purchased: undefined,
+      limit: undefined,
+      unit: undefined,
+    },
   )
 
   defineEmits<{ purchase: [] }>()
+
+  const { t } = useLocaleText()
+  const unitLabel = computed(() => props.unit ?? t('me.item.unit'))
 
   const soldOut = computed(
     () =>
@@ -30,11 +39,11 @@
   <Panel :title="name">
     <template #actions>
       <Button
-        v-tooltip="soldOut ? `本月已达${action}上限，下月可继续${action}` : undefined"
+        v-tooltip="soldOut ? t('me.item.soldOutHint', { action }) : undefined"
         :disabled="soldOut"
         @click="$emit('purchase')"
       >
-        <template v-if="soldOut">已达本月上限</template>
+        <template v-if="soldOut">{{ t('me.item.soldOut') }}</template>
         <template v-else>
           {{ action }}
           <HikariPoint class="size-3.5" aria-hidden="true" />
@@ -66,11 +75,14 @@
           </Inline>
           <Inline gap="md" class="gap-y-1">
             <Text v-if="available !== undefined" as="span" size="xs" tone="muted">
-              持有 {{ available }} {{ unit }}
+              {{ t('me.item.held', { count: available, unit: unitLabel }) }}
             </Text>
             <Text v-if="purchased !== undefined" as="span" size="xs" tone="muted">
-              本月已{{ action }} {{ purchased }}{{ limit !== undefined ? ` / ${limit}` : '' }}
-              {{ unit }}
+              {{
+                limit !== undefined
+                  ? t('me.item.purchasedWithLimit', { action, purchased, limit, unit: unitLabel })
+                  : t('me.item.purchased', { action, purchased, unit: unitLabel })
+              }}
             </Text>
             <Text as="span" size="xs" tone="muted">{{ validity }}</Text>
           </Inline>

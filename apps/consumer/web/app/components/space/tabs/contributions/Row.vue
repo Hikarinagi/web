@@ -20,6 +20,7 @@
   const to = computed(() =>
     contributionDetailPath(props.item.resource_type, props.item.resource_id),
   )
+  const resourceLabel = computed(() => contributionResourceLabel(props.item.resource_type))
   const mediaClass = computed(() => (isEntity.value ? 'size-10 rounded-full' : 'h-12 w-9 rounded'))
   const mediaImageClass = computed(() =>
     isEntity.value ? 'size-full object-cover object-top' : 'size-full object-cover',
@@ -57,7 +58,7 @@
           {{ item.resource?.title ?? `#${item.resource_id}` }}
         </Text>
         <Text as="span" size="xs" tone="muted" class="shrink-0">
-          {{ contributionResourceLabel(item.resource_type) }}
+          {{ resourceLabel ? t(resourceLabel) : item.resource_type }}
         </Text>
       </Inline>
       <Text size="sm" tone="muted" truncate>{{ item.summary }}</Text>

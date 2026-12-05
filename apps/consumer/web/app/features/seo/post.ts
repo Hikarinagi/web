@@ -1,13 +1,14 @@
 import type { PostPageData } from '~~/server/api/pages/posts/[id].get'
+import { translate } from '~/utils/i18n'
 import { breadcrumbNode } from './shared'
 
 export function postSeo(data: PostPageData) {
   const p = data.post
   const authorName = p.creator?.name
   const excerpt = p.content_meta.excerpt
-  const title = p.title || excerpt || '短文'
-  const byText = authorName ? `${authorName} 的` : ''
-  const fallbackDesc = `${byText}分享。在 Hikarinagi 阅读，和大家一起参与讨论吧！`
+  const title = p.title || excerpt || translate('common.kind.shortPost')
+  const byText = authorName ? translate('seo.by', { name: authorName }) : ''
+  const fallbackDesc = translate('seo.post.description', { by: byText })
 
   const article: Record<string, unknown> = { '@type': 'Article', headline: title }
   if (excerpt) article.description = excerpt
@@ -21,7 +22,7 @@ export function postSeo(data: PostPageData) {
     schema: [
       article,
       breadcrumbNode([
-        { name: '首页', item: '/' },
+        { name: translate('seo.home'), item: '/' },
         { name: title, item: `/posts/${p.id}` },
       ]),
     ],

@@ -83,16 +83,24 @@ export function useTopics(opts: UseTopicsOptions) {
   const sections = computed<TopicSection[]>(() => {
     const list: TopicSection[] = kw.value
       ? [
-          { key: 'followed', label: '已关注', items: followed.value.filter(matchKw) },
+          {
+            key: 'followed',
+            label: translate('common.following'),
+            items: followed.value.filter(matchKw),
+          },
           {
             key: 'results',
-            label: '搜索结果',
+            label: translate('topic.picker.results'),
             items: results.value.filter(t => !followedIds.value.has(t.id)),
           },
         ]
       : [
-          { key: 'followed', label: '已关注', items: followed.value },
-          { key: 'hot', label: '热门', items: hot.value.filter(t => !followedIds.value.has(t.id)) },
+          { key: 'followed', label: translate('common.following'), items: followed.value },
+          {
+            key: 'hot',
+            label: translate('topic.picker.hot'),
+            items: hot.value.filter(t => !followedIds.value.has(t.id)),
+          },
         ]
     return list.filter(s => s.items.length)
   })

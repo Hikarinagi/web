@@ -14,6 +14,7 @@
   const FALLBACK_ASPECT = 4 / 3
   const CELL = { width: 900, height: 900, quality: 82, fit: 'scale-down' as const }
 
+  const { t } = useLocaleText()
   const extra = computed(() => props.total - props.covers.length)
 
   const single = computed(() => {
@@ -34,7 +35,7 @@
   >
     <HikariImage
       :src="covers[0]!"
-      alt="图文配图"
+      :alt="t('common.image.post')"
       class="w-full"
       :ratio="single.aspect"
       :image-class="`size-full ${single.imageClass}`"
@@ -57,7 +58,7 @@
       v-for="(cover, index) in covers"
       :key="cover.id"
       :src="cover"
-      :alt="`图文配图 ${index + 1}`"
+      :alt="t('common.image.postIndex', { index: index + 1 })"
       class="aspect-square"
       image-class="size-full object-cover"
       :processing="CELL"
@@ -71,7 +72,7 @@
   >
     <HikariImage
       :src="covers[0]!"
-      alt="图文配图 1"
+      :alt="t('common.image.postIndex', { index: 1 })"
       class="aspect-square"
       image-class="size-full object-cover"
       :processing="CELL"
@@ -82,7 +83,7 @@
         v-for="(cover, index) in covers.slice(1)"
         :key="cover.id"
         :src="cover"
-        :alt="`图文配图 ${index + 2}`"
+        :alt="t('common.image.postIndex', { index: index + 2 })"
         class="size-full"
         image-class="size-full object-cover"
         :processing="CELL"
@@ -98,7 +99,7 @@
     <Stack v-for="(cover, index) in covers" :key="cover.id" gap="none" class="relative">
       <HikariImage
         :src="cover"
-        :alt="`图文配图 ${index + 1}`"
+        :alt="t('common.image.postIndex', { index: index + 1 })"
         class="aspect-3/2"
         image-class="size-full object-cover"
         :processing="CELL"

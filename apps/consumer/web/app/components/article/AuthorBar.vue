@@ -15,6 +15,7 @@
   const auth = useAuthStore()
   const { edit } = useArticleOwnerActions()
   const isOwner = computed(() => auth.user?.id != null && auth.user.id === props.creator.id)
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -35,7 +36,7 @@
     </Stack>
     <Button v-if="isOwner" variant="soft" tone="neutral" size="sm" @click="edit(articleId)">
       <template #icon><Pencil /></template>
-      编辑
+      {{ t('common.edit') }}
     </Button>
     <CommunityFollowButton
       v-else

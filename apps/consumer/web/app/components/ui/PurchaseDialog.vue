@@ -19,6 +19,7 @@
   defineOptions({ name: 'UiPurchaseDialog' })
 
   const { state, confirm, cancel } = usePurchaseDialog()
+  const { t } = useLocaleText()
   const form = useTemplateRef<InstanceType<typeof Form>>('form')
   const values = reactive<{ quantity: PurchaseValues['quantity'] | null }>({ quantity: 1 })
   const rules = computed(() =>
@@ -104,7 +105,7 @@
               {{ state.item.description }}
             </Text>
             <Inline gap="xs" align="center">
-              <Text as="span" size="sm" tone="muted">单价</Text>
+              <Text as="span" size="sm" tone="muted">{{ t('ui.purchase.price') }}</Text>
               <HikariPoint class="size-4" aria-hidden="true" />
               <Text as="span" size="sm">{{ state.item.price }}</Text>
               <Text v-if="unit" as="span" size="sm" tone="muted">
@@ -120,7 +121,7 @@
           </Text>
         </Inline>
 
-        <FormField v-if="unit" name="quantity" label="数量">
+        <FormField v-if="unit" name="quantity" :label="t('ui.purchase.quantity')">
           <Slider
             v-if="state.maxQuantity > 1"
             v-model="amount"
@@ -134,7 +135,12 @@
           />
           <Text v-else size="sm">{{ amount }} {{ unit.label }}</Text>
         </FormField>
-        <FormField v-else name="quantity" label="数量" orientation="horizontal">
+        <FormField
+          v-else
+          name="quantity"
+          :label="t('ui.purchase.quantity')"
+          orientation="horizontal"
+        >
           <NumberInput
             v-if="state.maxQuantity > 1"
             v-model="values.quantity"
@@ -147,21 +153,21 @@
 
         <Stack gap="sm" class="rounded-xl bg-subtle p-4">
           <Inline align="center" justify="between">
-            <Text as="span" size="sm" tone="muted">合计</Text>
+            <Text as="span" size="sm" tone="muted">{{ t('ui.purchase.total') }}</Text>
             <Inline gap="xs" align="center">
               <HikariPoint class="size-4" aria-hidden="true" />
               <Text as="span" size="sm" weight="medium">{{ total }}</Text>
             </Inline>
           </Inline>
           <Inline align="center" justify="between">
-            <Text as="span" size="sm" tone="muted">当前光点</Text>
+            <Text as="span" size="sm" tone="muted">{{ t('common.currentPoints') }}</Text>
             <Inline gap="xs" align="center">
               <HikariPoint class="size-4" aria-hidden="true" />
               <Text as="span" size="sm">{{ state.balance }}</Text>
             </Inline>
           </Inline>
           <Inline align="center" justify="between" class="border-t border-line pt-2">
-            <Text as="span" size="sm" tone="muted">剩余</Text>
+            <Text as="span" size="sm" tone="muted">{{ t('ui.purchase.remaining') }}</Text>
             <Inline gap="xs" align="center">
               <HikariPoint class="size-4" aria-hidden="true" />
               <Text
@@ -184,7 +190,7 @@
 
     <template #footer>
       <Button variant="ghost" tone="neutral" :disabled="state.submitting" @click="cancel">
-        取消
+        {{ t('common.cancel') }}
       </Button>
       <Button :loading="state.submitting" :disabled="state.maxQuantity < 1" @click="form?.submit()">
         {{ state.confirmLabel }}

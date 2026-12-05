@@ -23,10 +23,13 @@
   const view = computed(() => props.work ?? props.character)
   const voices = computed(() => voiceSummary(props.appearances))
   const single = computed(() => props.appearances.length === 1)
+  const { t } = useLocaleText()
+  const year = (date: string | null) => yearOf(date) ?? t('common.yearUnknown')
   const options = computed(() =>
-    [...props.appearances]
-      .reverse()
-      .map(item => ({ value: item.key, label: `${item.title}（${yearOf(item.date)}）` })),
+    [...props.appearances].reverse().map(item => ({
+      value: item.key,
+      label: t('character.stage.option', { title: item.title, year: year(item.date) }),
+    })),
   )
 </script>
 
@@ -66,7 +69,7 @@
               v-model="selected"
               :options="options"
               size="sm"
-              aria-label="选择作品"
+              :aria-label="t('character.stage.pick')"
               class="max-w-80 min-w-0"
             />
             <Inline v-else gap="sm" align="baseline" :wrap="false" class="min-w-0">
@@ -80,7 +83,7 @@
                 {{ work.title }}
               </Link>
               <Text as="span" size="sm" tone="muted" class="shrink-0 tabular-nums">
-                {{ yearOf(work.date) }}
+                {{ year(work.date) }}
               </Text>
             </Inline>
           </Inline>
@@ -118,7 +121,7 @@
               </Link>
               <Text v-else as="span" weight="medium" lang="ja">{{ voice.text }}</Text>
               <Text v-if="!single" as="span" size="xs" tone="muted" class="tabular-nums">
-                {{ voice.count }} 部
+                {{ t('common.workCount', { count: voice.count }) }}
               </Text>
             </Inline>
           </Inline>
@@ -127,13 +130,13 @@
 
           <Stack v-if="view.shown_intro" gap="xs">
             <Text v-if="work?.intro_from" size="xs" tone="muted">
-              出自《{{ work.intro_from }}》
+              {{ t('character.stage.introFrom', { title: work.intro_from }) }}
             </Text>
             <LineClamp
               :key="view.shown_intro.text"
               :lines="6"
-              expand-label="展开"
-              collapse-label="收起"
+              :expand-label="t('common.expand')"
+              :collapse-label="t('common.collapse')"
             >
               <Text
                 class="leading-relaxed whitespace-pre-line"
@@ -150,7 +153,11 @@
           class="hidden w-(--rail-right) shrink-0 self-stretch lg:flex"
         >
           <Inline justify="end">
-            <ShareButton :to="`/characters/${character.id}`" tooltip="分享" size="sm" />
+            <ShareButton
+              :to="`/characters/${character.id}`"
+              :tooltip="t('common.share')"
+              size="sm"
+            />
           </Inline>
           <EntryMeta
             plain

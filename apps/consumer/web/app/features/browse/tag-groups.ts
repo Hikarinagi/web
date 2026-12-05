@@ -91,14 +91,6 @@ export function tagConditions(groups: TagFilterGroup[]): TagCondition[] {
   })
 }
 
-export function tagConditionLabel(condition: TagCondition, nameOf: (id: number) => string): string {
-  const names = condition.ids.map(nameOf)
-  if (condition.any) return names.join(' 或 ')
-  if (condition.excluded)
-    return names.length > 1 ? `不同时含${names.join('、')}` : `不含${names[0] ?? ''}`
-  return names[0] ?? ''
-}
-
 export function withoutCondition(
   groups: TagFilterGroup[],
   condition: TagCondition,

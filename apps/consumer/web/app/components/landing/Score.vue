@@ -4,6 +4,7 @@
 
   defineOptions({ name: 'LandingScore' })
   defineProps<{ score: number; rated?: number }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -12,6 +13,8 @@
       <Star class="size-3 fill-current" />
       {{ score.toFixed(1) }}
     </Tag>
-    <Text v-if="rated" size="xs" tone="muted" class="tabular-nums">{{ rated }} 人评分</Text>
+    <Text v-if="rated" size="xs" tone="muted" class="tabular-nums">{{
+      t('common.ratedCount', { count: rated })
+    }}</Text>
   </Inline>
 </template>

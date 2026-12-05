@@ -6,6 +6,7 @@
   defineOptions({ name: 'SpaceTabsArticles' })
 
   const props = defineProps<{ userId: number; contents: SpaceContentPage }>()
+  const { t } = useLocaleText()
 
   const { list, pending, loadPage } = usePagedList(props.contents, page =>
     hikariRequest('/api/v3/user/{id}/contents', {
@@ -18,7 +19,7 @@
 <template>
   <Stack gap="md">
     <Stack gap="none" class="relative">
-      <SpaceContentList :items="list.items" empty-text="还没有发布文章" />
+      <SpaceContentList :items="list.items" :empty-text="t('space.articles.empty')" />
       <LoadingOverlay :visible="pending" />
     </Stack>
     <Paginator

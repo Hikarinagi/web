@@ -16,6 +16,7 @@
   import type { ComponentPublicInstance } from 'vue'
   import type { GuideNavItem } from '~/features/developer/useGuide'
   import type { ReferenceNavGroup } from '~~/server/features/developer/reference'
+  import { referenceTagTitle } from '~/features/developer/referenceLabels'
 
   defineOptions({ name: 'DeveloperDocsNav' })
 
@@ -26,6 +27,7 @@
   }>()
   const emit = defineEmits<{ navigate: [] }>()
 
+  const { t } = useLocaleText()
   const keyword = ref('')
   const collapsed = ref(new Set<string>())
   const needle = computed(() => keyword.value.trim().toLowerCase())
@@ -97,15 +99,15 @@
       v-model="keyword"
       size="sm"
       autocomplete="off"
-      placeholder="搜索文档与端点"
-      aria-label="搜索文档与端点"
+      :placeholder="t('developer.docs.search')"
+      :aria-label="t('developer.docs.search')"
       class="w-full"
     />
 
     <ScrollArea :class="scrollClass" :shadow="false">
       <Stack ref="list" gap="xl">
         <Text v-if="empty" size="sm" tone="muted" class="px-2 py-6 text-center">
-          没有匹配的内容
+          {{ t('developer.docs.empty') }}
         </Text>
 
         <Stack v-if="sections.length" gap="md">
@@ -116,7 +118,7 @@
             class="font-mono text-xs font-semibold tracking-widest uppercase"
             @click="emit('navigate')"
           >
-            接入指南
+            {{ t('developer.docs.guide') }}
           </NavLink>
 
           <Stack gap="xs">
@@ -141,7 +143,7 @@
             class="font-mono text-xs font-semibold tracking-widest uppercase"
             @click="emit('navigate')"
           >
-            端点参考
+            {{ t('developer.docs.reference') }}
           </NavLink>
 
           <Collapsible
@@ -160,7 +162,7 @@
                     class="min-w-0 flex-1 justify-start"
                   >
                     <template #icon><DisclosureIcon direction="end" /></template>
-                    {{ group.title }}
+                    {{ referenceTagTitle(group.tag) }}
                   </Button>
                 </CollapsibleTrigger>
                 <Text as="span" size="xs" tone="muted" class="shrink-0 font-mono tabular-nums">

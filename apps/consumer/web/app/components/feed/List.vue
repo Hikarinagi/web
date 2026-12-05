@@ -24,6 +24,7 @@
     virtualRows,
     virtualStyle,
   } = useFeedList(props.source, active)
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -95,7 +96,7 @@
           tone="muted"
           class="py-6 text-center [overflow-anchor:none]"
         >
-          没有更多了
+          {{ t('common.noMore') }}
         </Text>
         <Text v-else-if="!itemCount" as="p" size="sm" tone="muted" class="py-16 text-center">
           {{ emptyText }}

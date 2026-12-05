@@ -2,10 +2,12 @@
   import { Inline, Link, Stack, Text } from '@hina-ui/vue'
   import { Star } from '@lucide/vue'
   import { NuxtLink } from '#components'
-  import { KIND_PATHS, today, workMonth, type OrgWork } from '~/features/org/works'
+  import { workMonth } from '~/features/org/display'
+  import { KIND_PATHS, today, type OrgWork } from '~/features/org/works'
 
   defineOptions({ name: 'OrgCatalogCard' })
   const props = defineProps<{ work: OrgWork }>()
+  const { t } = useLocaleText()
 
   const to = computed(() => `/${KIND_PATHS[props.work.kind]}/${props.work.id}`)
   const upcoming = computed(() => Boolean(props.work.date) && props.work.date! > today())
@@ -46,7 +48,7 @@
         {{ workMonth(work.date) }}
       </Text>
       <Text v-if="work.volumes && !upcoming" as="span" size="xs" tone="muted">
-        {{ work.volumes }} 卷
+        {{ t('org.volumes', { count: work.volumes }) }}
       </Text>
       <Inline v-if="work.rating.average !== null" gap="xs" align="center" :wrap="false">
         <Star class="size-3 fill-current text-warning" />

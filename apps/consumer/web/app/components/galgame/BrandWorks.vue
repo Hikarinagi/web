@@ -11,6 +11,7 @@
     current: number
   }>()
 
+  const { t } = useLocaleText()
   const nearby = computed(() =>
     nearbyBrandWorks(props.works, props.current).map(galgame => ({
       id: galgame.id,
@@ -24,9 +25,9 @@
 <template>
   <Stack v-if="nearby.length > 1" gap="sm">
     <Inline justify="between" align="baseline">
-      <Text size="sm" tone="muted">同品牌作品</Text>
+      <Text size="sm" tone="muted">{{ t('galgame.brandWorks.title') }}</Text>
       <Link :as="NuxtLink" :to="`/producers/${works.id}`" class="text-sm">
-        全部 {{ works.list.meta.total_items }}
+        {{ t('galgame.brandWorks.all', { count: works.list.meta.total_items }) }}
       </Link>
     </Inline>
     <Stack gap="none">

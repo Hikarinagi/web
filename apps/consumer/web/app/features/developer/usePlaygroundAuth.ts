@@ -71,12 +71,16 @@ export function usePlaygroundAuth() {
     const code = input.query.get('code')
     const state = input.query.get('state')
     if (!pending || !code || !state) {
-      return { ok: false as const, message: '授权信息不完整，请重新发起授权', returnTo: undefined }
+      return {
+        ok: false as const,
+        message: translate('developer.playground.auth.incomplete'),
+        returnTo: undefined,
+      }
     }
     if (state !== pending.state) {
       return {
         ok: false as const,
-        message: 'state 校验未通过，已终止授权',
+        message: translate('developer.playground.auth.stateMismatch'),
         returnTo: pending.returnTo,
       }
     }
@@ -100,7 +104,11 @@ export function usePlaygroundAuth() {
 
     if (!response.ok || !payload?.access_token) {
       const detail = payload?.error_description ?? payload?.error ?? `HTTP ${response.status}`
-      return { ok: false as const, message: `换取令牌失败：${detail}`, returnTo: pending.returnTo }
+      return {
+        ok: false as const,
+        message: translate('developer.playground.auth.exchangeFailed', { detail }),
+        returnTo: pending.returnTo,
+      }
     }
 
     save(payload.access_token, pending.appName)
@@ -111,7 +119,7 @@ export function usePlaygroundAuth() {
 }
 
 function errorMessage(error: string): string {
-  if (error === 'access_denied') return '授权已取消'
-  if (error === 'invalid_scope') return '申请的 scope 超出该应用已获授权的范围'
-  return `授权失败：${error}`
+  if (error === 'access_denied') return translate('developer.playground.auth.denied')
+  if (error === 'invalid_scope') return translate('developer.playground.auth.invalidScope')
+  return translate('developer.playground.auth.failed', { error })
 }

@@ -14,11 +14,12 @@
     created: [secret: { client_id: string; client_secret: string | null }]
   }>()
 
+  const { t } = useLocaleText()
   const form = useTemplateRef<InstanceType<typeof Form>>('form')
   const formOptions = DEVELOPER_APP_FORMS.map(option => ({
     value: option.value,
-    label: option.label,
-    description: option.hint,
+    label: t(option.label),
+    description: t(option.hint),
   }))
   const values = reactive<DeveloperAppValues>({ client_name: '', form: 'server' })
   const submitting = ref(false)
@@ -56,7 +57,12 @@
 </script>
 
 <template>
-  <Dialog v-model:open="visible" title="创建应用" size="lg" :locked="submitting">
+  <Dialog
+    v-model:open="visible"
+    :title="t('developer.console.create')"
+    size="lg"
+    :locked="submitting"
+  >
     <template #content>
       <Form
         ref="form"
@@ -65,19 +71,19 @@
         :disabled="submitting"
         @submit="onSubmit"
       >
-        <FormField name="client_name" label="应用名称" required>
+        <FormField name="client_name" :label="t('developer.console.name')" required>
           <Input
             v-model="values.client_name"
             autocomplete="off"
-            placeholder="如：我的收藏同步工具"
+            :placeholder="t('developer.console.namePlaceholder')"
           />
         </FormField>
 
         <FormField
           name="form"
-          label="应用形态"
+          :label="t('developer.console.form')"
           required
-          description="创建后可在应用设置中调整形态、回调地址与权限范围。"
+          :description="t('developer.console.formHint')"
         >
           <RadioGroup v-model="values.form" :options="formOptions" block />
         </FormField>
@@ -86,9 +92,9 @@
 
     <template #footer>
       <Button variant="ghost" tone="neutral" :disabled="submitting" @click="visible = false">
-        取消
+        {{ t('common.cancel') }}
       </Button>
-      <Button :loading="submitting" @click="form?.submit()">创建</Button>
+      <Button :loading="submitting" @click="form?.submit()">{{ t('common.create') }}</Button>
     </template>
   </Dialog>
 </template>

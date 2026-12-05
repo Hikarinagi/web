@@ -8,8 +8,12 @@
   defineProps<{ state: GalgameBrowseState }>()
   const emit = defineEmits<{ update: [next: Partial<GalgameBrowseState>] }>()
 
+  const { t } = useLocaleText()
   const languages = codeOptions('language', ORIGIN_LANGUAGE_CODES)
-  const roles = [{ value: '', label: '全部职责' }, ...codeOptions('galgameStaffRole')]
+  const roles = [
+    { value: '', label: t('galgame.browse.allRoles') },
+    ...codeOptions('galgameStaffRole'),
+  ]
   const loadProducers = (search: string) =>
     fetchEntitySearch('producer', search, 24, {
       scope: 'public',
@@ -22,14 +26,14 @@
 <template>
   <Stack gap="lg">
     <Stack gap="sm">
-      <Text size="sm" weight="medium">平台</Text>
+      <Text size="sm" weight="medium">{{ t('galgame.facts.platform') }}</Text>
       <GalgameBrowsePlatforms
         :model-value="state.platforms"
         @update:model-value="platforms => emit('update', { platforms })"
       />
     </Stack>
     <Stack gap="sm">
-      <Text size="sm" weight="medium">语言</Text>
+      <Text size="sm" weight="medium">{{ t('galgame.facts.language') }}</Text>
       <BrowseChoices
         :model-value="state.origin_lang"
         :options="languages"
@@ -37,20 +41,20 @@
       />
     </Stack>
     <Stack gap="sm">
-      <Text size="sm" weight="medium">品牌</Text>
+      <Text size="sm" weight="medium">{{ t('galgame.browse.brand') }}</Text>
       <BrowseNamePicker
         kind="producer"
-        placeholder="品牌名"
+        :placeholder="t('galgame.browse.brandName')"
         :load="loadProducers"
         :model-value="state.producer_ids"
         @update:model-value="producer_ids => emit('update', { producer_ids })"
       />
     </Stack>
     <Stack gap="sm">
-      <Text size="sm" weight="medium">制作人员</Text>
+      <Text size="sm" weight="medium">{{ t('galgame.browse.staff') }}</Text>
       <BrowseNamePicker
         kind="staff"
-        placeholder="制作人员名"
+        :placeholder="t('galgame.browse.staffName')"
         :load="loadPeople"
         :model-value="state.staff_person_ids"
         @update:model-value="staff_person_ids => emit('update', { staff_person_ids })"
@@ -59,7 +63,7 @@
         v-if="state.staff_person_ids.length"
         :model-value="state.staff_role ?? ''"
         :options="roles"
-        aria-label="职责"
+        :aria-label="t('galgame.browse.role')"
         @update:model-value="
           value =>
             emit('update', { staff_role: (value || undefined) as GalgameBrowseState['staff_role'] })
@@ -70,7 +74,7 @@
       :model-value="state.include_dev"
       @update:model-value="include_dev => emit('update', { include_dev })"
     >
-      包含开发中与已中止
+      {{ t('galgame.browse.includeDev') }}
     </Switch>
   </Stack>
 </template>

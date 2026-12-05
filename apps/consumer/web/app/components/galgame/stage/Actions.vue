@@ -26,11 +26,12 @@
   }>()
   defineEmits<{ rate: [] }>()
 
+  const { t } = useLocaleText()
   const rateCtl = useGalgameRate(props.galgameId, props.myRate)
   const statusOptions: WorkStatusOption[] = GALGAME_STATUS_ORDER.map(value => ({
     value,
     label: codeText('galgameRateStatus', value),
-    sub: GALGAME_STATUS_SUB[value],
+    sub: t(GALGAME_STATUS_SUB[value]),
     icon: STATUS_ICON[value],
   }))
   const rateMode = computed<'chip' | 'prompt' | 'hidden'>(() => {
@@ -39,7 +40,7 @@
     if (rateCtl.status.value != null) return 'prompt'
     return 'hidden'
   })
-  const pickerTitle = computed(() => `将「${props.workTitle}」添加到收藏夹`)
+  const pickerTitle = computed(() => t('common.favoritePicker', { title: props.workTitle }))
 </script>
 
 <template>
@@ -67,7 +68,7 @@
         tone="neutral"
         @click="$emit('rate')"
       >
-        写个评分
+        {{ t('galgame.stage.ratePrompt') }}
       </Button>
       <GalgameStageDlsite v-if="dlsite" :dlsite="dlsite" />
       <HnButton
@@ -77,7 +78,7 @@
         tone="neutral"
       >
         <template #icon><Download /></template>
-        资源下载
+        {{ t('common.downloads') }}
         <Text as="span" size="sm" tone="muted" class="tabular-nums">{{ downloads }}</Text>
       </HnButton>
       <FavoriteToggle
@@ -92,7 +93,7 @@
       />
       <ShareButton
         :to="`/galgames/${galgameId}`"
-        tooltip="分享"
+        :tooltip="t('common.share')"
         size="md"
         variant="soft"
         tone="neutral"
@@ -108,7 +109,7 @@
         class="hidden sm:inline-flex"
       >
         <template #icon><ExternalLink /></template>
-        官网
+        {{ t('galgame.facts.website') }}
       </HnButton>
     </template>
   </Inline>

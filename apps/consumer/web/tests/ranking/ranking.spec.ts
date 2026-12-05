@@ -1,12 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { rowTone } from '../../app/features/entry/tone'
 import { badgeOf } from '../../app/features/ranking/logo'
-import {
-  rangeText,
-  rankingBff,
-  rankingRoute,
-  readRankingQuery,
-} from '../../app/features/ranking/ranking'
+import { rangeText } from '../../app/features/ranking/range'
+import { rankingBff, rankingRoute, readRankingQuery } from '../../app/features/ranking/ranking'
 
 describe('ranking', () => {
   it('reads the period from the query and defaults to the weekly chart', () => {

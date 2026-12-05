@@ -25,6 +25,7 @@
     isSelf: boolean
   }>()
   const emit = defineEmits<{ edit: []; delete: [] }>()
+  const { t } = useLocaleText()
 
   const detailPath = computed(() => `/space/${props.ownerId}/favorites/${props.collection.id}`)
   const covers = computed(() => props.collection.cover_previews.slice(0, 4))
@@ -58,10 +59,12 @@
         <Stack gap="xs" class="px-3 pt-2.5 pb-3">
           <Inline gap="xs" :wrap="false">
             <Text as="span" size="sm" weight="medium" truncate>{{ collection.name }}</Text>
-            <Tag v-if="collection.is_default" class="shrink-0">默认</Tag>
+            <Tag v-if="collection.is_default" class="shrink-0">{{ t('common.default') }}</Tag>
             <Lock v-if="collection.is_private" :size="13" class="shrink-0 text-muted" />
           </Inline>
-          <Text as="span" size="xs" tone="muted">{{ collection.item_count }} 项</Text>
+          <Text as="span" size="xs" tone="muted">
+            {{ t('common.itemCount', { count: collection.item_count }) }}
+          </Text>
         </Stack>
       </NuxtLink>
     </Card>
@@ -70,9 +73,9 @@
       v-if="isSelf"
       class="absolute top-2 right-2 opacity-100 transition-opacity md:opacity-0 md:group-hover/card:opacity-100 md:focus-within:opacity-100"
     >
-      <DropdownMenu label="管理收藏夹" align="end" class="w-32">
+      <DropdownMenu :label="t('space.favorite.manage')" align="end" class="w-32">
         <IconButton
-          label="管理收藏夹"
+          :label="t('space.favorite.manage')"
           variant="soft"
           tone="neutral"
           size="sm"
@@ -84,7 +87,7 @@
         <template #content>
           <DropdownMenuItem @select="emit('edit')">
             <template #icon><Pencil /></template>
-            编辑
+            {{ t('common.edit') }}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem
@@ -93,7 +96,7 @@
             @select="emit('delete')"
           >
             <template #icon><Trash2 /></template>
-            删除
+            {{ t('common.delete') }}
           </DropdownMenuItem>
         </template>
       </DropdownMenu>

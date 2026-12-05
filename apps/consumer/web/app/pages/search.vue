@@ -11,12 +11,13 @@
     watch: false,
   })
 
+  const { t } = useLocaleText()
   useHikariSeoMeta({
     title: () => {
       const q = readSearchQuery(route.query).q
-      return q ? [`「${q}」的搜索结果`, '搜索'] : '搜索'
+      return q ? [t('search.resultsOf', { q }), t('layout.search.label')] : t('layout.search.label')
     },
-    description: () => '搜索 Hikarinagi 数据库中的作品、角色、人物与厂商。',
+    description: () => t('search.description'),
   })
 </script>
 

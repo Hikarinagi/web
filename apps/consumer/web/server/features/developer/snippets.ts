@@ -8,7 +8,7 @@ const PKCE = [
   'const challenge = btoa(String.fromCharCode(...new Uint8Array(digest)))',
   "  .replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/, '')",
   '',
-  '// 保存 verifier，回调阶段需用它换取令牌',
+  '// {{saveVerifier}}',
   'sessionStorage.setItem("hikari_verifier", verifier)',
 ].join('\n')
 
@@ -55,7 +55,7 @@ const ERROR_ENVELOPE = [
   '  "success": false,',
   '  "error": {',
   '    "code": "AUTH_FORBIDDEN",',
-  '    "message": "访问令牌缺少此端点所需的 scope：status:write"',
+  '    "message": "{{scopeMissing}}"',
   '  },',
   '  "request_id": "req-x",',
   '  "timestamp": "2026-08-02T00:00:00.000Z"',

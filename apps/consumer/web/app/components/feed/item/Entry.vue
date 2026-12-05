@@ -9,12 +9,13 @@
     () => props.row.kind === 'item' && shouldBlockNsfw(feedItemBlocksNsfw(props.row.item)),
   )
   const detailTo = computed(() => (props.row.kind === 'item' ? feedItemPath(props.row.item) : null))
+  const { t } = useLocaleText()
   const detailLabel = computed(() => {
-    if (props.row.kind !== 'item') return '查看'
+    if (props.row.kind !== 'item') return t('common.view')
     const item = props.row.item
-    if (item.type === 'post') return item.title || '查看图文'
-    if (item.type === 'article') return item.title || '查看文章'
-    return '查看评分'
+    if (item.type === 'post') return item.title || t('feed.detail.post')
+    if (item.type === 'article') return item.title || t('feed.detail.article')
+    return t('feed.detail.rate')
   })
   const hotComment = computed(() =>
     props.row.kind === 'item' &&

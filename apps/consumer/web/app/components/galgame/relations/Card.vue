@@ -8,6 +8,7 @@
   defineOptions({ name: 'GalgameRelationsCard' })
   const props = defineProps<{ item: GalgamePageData['relations'][number] }>()
 
+  const { t } = useLocaleText()
   const target = computed(() => props.item.target_galgame)
   const title = computed(() => target.value.trans_title || target.value.origin_title)
   const cover = computed(() => topVotedMedia(target.value.covers))
@@ -17,7 +18,7 @@
       target.value.release_date?.slice(0, 4),
     ]
       .filter(Boolean)
-      .join('　'),
+      .join(t('common.spaceSeparator')),
   )
 </script>
 

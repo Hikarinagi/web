@@ -49,6 +49,7 @@
     return 'text-muted'
   })
 
+  const { t } = useLocaleText()
   const entityBtn = useTemplateRef<ComponentPublicInstance>('entityBtn')
 
   function selectEntity(item: ToolbarDropdownItem) {
@@ -72,7 +73,7 @@
       <Inline gap="sm" justify="between" :wrap="false" class="px-2 py-1.5">
         <Inline gap="none" :wrap="false">
           <IconButton
-            label="插入表情"
+            :label="t('common.editor.emoji')"
             size="sm"
             :disabled="submitting"
             @click="(e: MouseEvent) => emit('emoji-click', e)"
@@ -80,7 +81,7 @@
             <Smile />
           </IconButton>
           <IconButton
-            :label="coversFull ? '最多 9 张图片' : '添加图片'"
+            :label="coversFull ? t('common.editor.imagesFull') : t('common.editor.addImage')"
             size="sm"
             :disabled="submitting || coversFull"
             @click="emit('image-click')"
@@ -88,7 +89,7 @@
             <ImageIcon />
           </IconButton>
           <IconButton
-            label="提及用户"
+            :label="t('common.editor.mention')"
             size="sm"
             :disabled="submitting"
             @mousedown.prevent
@@ -97,8 +98,13 @@
             <AtSign />
           </IconButton>
 
-          <DropdownMenu label="插入作品卡片" align="start">
-            <IconButton ref="entityBtn" label="插入作品卡片" size="sm" :disabled="submitting">
+          <DropdownMenu :label="t('common.editor.entityCard')" align="start">
+            <IconButton
+              ref="entityBtn"
+              :label="t('common.editor.entityCard')"
+              size="sm"
+              :disabled="submitting"
+            >
               <Link2 />
             </IconButton>
 
@@ -117,7 +123,7 @@
           </DropdownMenu>
 
           <IconButton
-            :label="hasPoll ? '已添加投票（每篇最多一个）' : '插入投票'"
+            :label="hasPoll ? t('common.editor.pollAdded') : t('common.editor.poll')"
             size="sm"
             :disabled="submitting || hasPoll"
             @click="emit('poll-click')"
@@ -125,7 +131,7 @@
             <Vote />
           </IconButton>
           <IconButton
-            :label="selectionEmpty ? '选中文字后设为剧透' : '设为剧透'"
+            :label="selectionEmpty ? t('common.editor.spoilerHint') : t('common.editor.spoiler')"
             size="sm"
             :tone="spoilerActive ? 'accent' : 'neutral'"
             :disabled="submitting || selectionEmpty"
@@ -152,7 +158,7 @@
             :disabled="!canPublish"
             @click="emit('publish')"
           >
-            发布
+            {{ t('common.publish') }}
           </Button>
         </Inline>
       </Inline>

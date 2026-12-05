@@ -9,6 +9,7 @@
   const props = defineProps<{ src: string | null; name: string }>()
   const emit = defineEmits<{ picked: [media: MediaValue | null] }>()
 
+  const { t } = useLocaleText()
   const { open } = useMediaLibrary()
   const choosing = ref(false)
   const cropVisible = ref(false)
@@ -33,13 +34,13 @@
     <DeveloperConsoleAppIcon :src="props.src" :name="props.name" size="lg" />
     <Stack gap="sm" class="min-w-0">
       <Stack gap="xs">
-        <Text as="span" size="sm" weight="medium">应用图标</Text>
-        <Text as="span" size="xs" tone="muted">展示在用户的授权页与账号中心，选图后裁剪为圆形</Text>
+        <Text as="span" size="sm" weight="medium">{{ t('developer.app.icon.label') }}</Text>
+        <Text as="span" size="xs" tone="muted">{{ t('developer.app.icon.hint') }}</Text>
       </Stack>
       <Inline gap="sm" align="center">
         <Button variant="outline" tone="neutral" size="sm" :loading="choosing" @click="pick">
           <template #icon><ImagePlus /></template>
-          {{ props.src ? '更换图标' : '选择图标' }}
+          {{ t(props.src ? 'developer.app.icon.replace' : 'developer.app.icon.choose') }}
         </Button>
         <Button
           v-if="props.src"
@@ -49,7 +50,7 @@
           @click="emit('picked', null)"
         >
           <template #icon><X /></template>
-          移除
+          {{ t('common.remove') }}
         </Button>
       </Inline>
     </Stack>
@@ -57,7 +58,7 @@
     <MediaLibraryCropDialog
       v-model:visible="cropVisible"
       :media="source"
-      title="裁剪应用图标"
+      :title="t('developer.app.icon.crop')"
       :aspect-ratio="1"
       :output-width="256"
       :output-height="256"

@@ -6,11 +6,15 @@
   const props = defineProps<{ appIds: number[]; failed: boolean }>()
   defineEmits<{ retry: [] }>()
 
+  const { t } = useLocaleText()
   const links = computed(() =>
     props.appIds.map((appId, index) => ({
       appId,
       url: `https://store.steampowered.com/app/${appId}/`,
-      label: props.appIds.length > 1 ? `商店页 ${index + 1}` : '在 Steam 上查看',
+      label:
+        props.appIds.length > 1
+          ? t('galgame.steam.storePage', { index: index + 1 })
+          : t('galgame.steam.open'),
     })),
   )
 </script>
@@ -18,12 +22,12 @@
 <template>
   <Card>
     <Inline gap="sm" align="center" justify="between" wrap>
-      <Text as="p" size="sm" tone="muted">无法从 Steam 获取信息</Text>
+      <Text as="p" size="sm" tone="muted">{{ t('galgame.steam.unavailable') }}</Text>
 
       <Inline gap="sm" align="center" wrap>
         <Button v-if="failed" variant="ghost" tone="neutral" size="sm" @click="$emit('retry')">
           <template #icon><RotateCw /></template>
-          重试
+          {{ t('common.retry') }}
         </Button>
 
         <Button

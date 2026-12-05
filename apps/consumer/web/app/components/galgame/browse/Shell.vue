@@ -9,7 +9,8 @@
   import { BROWSE_FILTER_KEY, useBrowseFilter } from '~/features/galgame/useBrowseFilter'
   import { BROWSE_FILTER_RECALL_KEY } from '~/features/browse/filter'
   import { tagIdsOf } from '~/features/browse/tag-groups'
-  import { rangeText, yearRanges } from '~/features/browse/years'
+  import { rangeText } from '~/features/browse/labels'
+  import { yearRanges } from '~/features/browse/years'
   import { topVotedMedia } from '~/utils/media/image'
 
   defineOptions({ name: 'GalgameBrowseShell' })
@@ -20,6 +21,11 @@
   }>()
   const emit = defineEmits<{ update: [value: Partial<GalgameBrowseState>] }>()
 
+  const { t } = useLocaleText()
+  const sorts = GALGAME_SORT_OPTIONS.map(option => ({
+    value: option.value,
+    label: t(option.label),
+  }))
   const filter = useBrowseFilter(
     () => props.state,
     next => emit('update', next),
@@ -43,7 +49,7 @@
   const spans = computed(() => yearRanges(props.state.years))
   const yearLabel = computed(() => {
     const [only, ...rest] = spans.value
-    return only && !rest.length ? rangeText(only) : '发售年份'
+    return only && !rest.length ? rangeText(only) : t('galgame.browse.releaseYear')
   })
   const histogram = computed(() => props.data.histogram.buckets)
   const makerOf = (item: GalgamesBrowsePageData['list']['items'][number]) =>
@@ -57,13 +63,13 @@
 
 <template>
   <BrowsePageShell
-    title="Galgame 图鉴"
+    :title="t('galgame.browse.title')"
     kind="galgame"
     :items="data.list.items"
     :meta="data.list.meta"
     :pending="pending"
     :chips="chips"
-    :sorts="GALGAME_SORT_OPTIONS"
+    :sorts="sorts"
     :sort="sortValue(state)"
     :more-count="more"
     ratio="3/4"
@@ -74,9 +80,9 @@
     <template #filters>
       <BrowseFilterPopover
         v-model:open="tagsOpen"
-        label="标签"
+        :label="t('galgame.browse.tags')"
         :count="tagCount"
-        :count-label="`已选 ${tagCount} 个标签`"
+        :count-label="t('galgame.browse.tagCount', { count: tagCount })"
       >
         <BrowseTagPicker
           class="w-80"
@@ -88,7 +94,7 @@
         v-model:open="yearOpen"
         :label="yearLabel"
         :count="spans.length > 1 ? spans.length : 0"
-        :count-label="`已选 ${spans.length} 段年份`"
+        :count-label="t('galgame.browse.yearCount', { count: spans.length })"
       >
         <BrowseYearPicker
           :histogram="histogram"
@@ -110,7 +116,7 @@
     <template #sheet>
       <Stack gap="lg">
         <Stack gap="sm">
-          <Text size="sm" weight="medium">标签</Text>
+          <Text size="sm" weight="medium">{{ t('galgame.browse.tags') }}</Text>
           <BrowseTagPicker
             :limit="8"
             :groups="state.tag_groups"
@@ -118,7 +124,7 @@
           />
         </Stack>
         <Stack gap="sm">
-          <Text size="sm" weight="medium">发售年份</Text>
+          <Text size="sm" weight="medium">{{ t('galgame.browse.releaseYear') }}</Text>
           <BrowseYearPicker
             instant
             :histogram="histogram"

@@ -8,7 +8,8 @@
     floatingToolbar: false,
   })
 
-  useHikariSeoMeta({ title: '作品投稿' })
+  const { t } = useLocaleText()
+  useHikariSeoMeta({ title: t('contribute.pageTitle') })
 
   const route = useRoute()
   const requestUrl = computed<`/api/pages/${string}`>(() => {

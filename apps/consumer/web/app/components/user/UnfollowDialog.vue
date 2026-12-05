@@ -5,15 +5,16 @@
 
   const props = defineProps<{ confirm: () => Promise<void> }>()
   const open = defineModel<boolean>('open', { required: true })
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <AlertDialog
     v-model:open="open"
-    title="取消关注"
-    description="取消关注后，TA 的更新将不再出现在你的关注流里。"
-    confirm-text="取消关注"
-    cancel-text="再想想"
+    :title="t('common.unfollow')"
+    :description="t('user.unfollow.description')"
+    :confirm-text="t('common.unfollow')"
+    :cancel-text="t('common.thinkAgain')"
     @confirm="props.confirm"
   />
 </template>

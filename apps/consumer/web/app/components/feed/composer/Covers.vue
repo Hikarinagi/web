@@ -10,6 +10,7 @@
 
   defineProps<{ show: boolean; covers: MediaValue[]; coversFull: boolean }>()
   defineEmits<{ add: []; remove: [id: number] }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -32,7 +33,7 @@
         >
           <HikariImage
             :src="m"
-            alt="待发布配图"
+            :alt="t('feed.composer.pendingImage')"
             preset="small"
             class="size-full"
             image-class="size-full object-cover"
@@ -43,7 +44,7 @@
             <template #error />
           </HikariImage>
           <IconButton
-            label="移除图片"
+            :label="t('feed.composer.removeImage')"
             :tooltip="false"
             variant="solid"
             tone="neutral"
@@ -59,7 +60,7 @@
           as="button"
           :padded="false"
           class="hn-state-layer relative flex aspect-square hn-interactive flex-col items-center justify-center gap-1 border-dashed text-muted shadow-none"
-          aria-label="添加图片"
+          :aria-label="t('common.editor.addImage')"
           @click.stop="$emit('add')"
         >
           <Ripple />

@@ -4,6 +4,8 @@
 
   defineOptions({ name: 'RankingShowcase' })
   defineProps<{ medium: RankingMedium }>()
+
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -12,7 +14,7 @@
       <Heading :level="2" class="w-(--ranking-logo-sm) max-w-full min-w-0">
         <RankingLogo :medium="medium" period="week" />
       </Heading>
-      <ViewAllLink :to="rankingRoute(medium, 'week')">完整榜单</ViewAllLink>
+      <ViewAllLink :to="rankingRoute(medium, 'week')">{{ t('ranking.full') }}</ViewAllLink>
     </Inline>
     <Stack gap="none" class="gap-3">
       <slot />

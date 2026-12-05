@@ -16,11 +16,17 @@
   )
   await redirectIfMerged(data)
 
+  const title = computed(() => {
+    if (!data.value) return ''
+    if (data.value.title) return data.value.title
+    return data.value.volume_number
+      ? t('mangaVolumes.revisions.volumeNumber', { number: data.value.volume_number })
+      : t('mangaVolumes.revisions.untitled', { id: volumeId })
+  })
+
   useHikariSeoMeta({
     title: () =>
-      data.value
-        ? [data.value.title, t('wiki.history.compareTitle')]
-        : t('wiki.history.compareTitle'),
+      data.value ? [title.value, t('wiki.history.compareTitle')] : t('wiki.history.compareTitle'),
   })
 </script>
 
@@ -29,7 +35,7 @@
     v-if="data"
     resource="manga-volume"
     :resource-id="volumeId"
-    :title="data.title"
+    :title="title"
     :comparison="data.comparison"
   />
 </template>

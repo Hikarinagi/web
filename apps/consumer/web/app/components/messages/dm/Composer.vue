@@ -44,6 +44,8 @@
   useEventListener(window, 'pointerup', () => {
     dragging.value = false
   })
+
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -64,10 +66,15 @@
     </Center>
 
     <Inline gap="none">
-      <IconButton label="表情" size="sm" @click="openEmojiPicker">
+      <IconButton :label="t('messages.dm.emoji')" size="sm" @click="openEmojiPicker">
         <SmilePlus />
       </IconButton>
-      <IconButton label="图片" size="sm" :disabled="attachmentsFull" @click="openMediaLibrary">
+      <IconButton
+        :label="t('messages.dm.image')"
+        size="sm"
+        :disabled="attachmentsFull"
+        @click="openMediaLibrary"
+      >
         <ImagePlus />
       </IconButton>
     </Inline>
@@ -78,7 +85,7 @@
       :style="{ height: `${editorHeight}px` }"
       @click="editor?.commands.focus()"
     >
-      <Text v-if="!editor" tone="muted">发消息…</Text>
+      <Text v-if="!editor" tone="muted">{{ t('messages.dm.placeholder') }}</Text>
       <HikariEditor v-else :editor="editor" />
     </Stack>
 
@@ -101,7 +108,7 @@
             <template #error />
           </HikariImage>
           <IconButton
-            label="移除"
+            :label="t('common.remove')"
             :tooltip="false"
             variant="solid"
             tone="neutral"

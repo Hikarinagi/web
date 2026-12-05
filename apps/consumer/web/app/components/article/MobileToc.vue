@@ -16,10 +16,11 @@
   const belowLg = breakpoints.smaller('lg')
 
   const open = ref(false)
+  const { t } = useLocaleText()
   const { add } = useFloatingToolbar()
   add({
     id: 'article-toc',
-    label: '目录',
+    label: t('article.toc.title'),
     icon: ListTree,
     order: 5,
     visible: () => belowLg.value && entries.value.length >= 2,
@@ -30,9 +31,9 @@
 </script>
 
 <template>
-  <Sheet v-model:open="open" title="目录" class="h-[60dvh]">
+  <Sheet v-model:open="open" :title="t('article.toc.title')" class="h-[60dvh]">
     <template #content>
-      <Anchor :items="items" label="文章目录" @click="open = false" />
+      <Anchor :items="items" :label="t('article.toc.label')" @click="open = false" />
     </template>
   </Sheet>
 </template>

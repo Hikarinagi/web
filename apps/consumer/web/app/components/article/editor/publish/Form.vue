@@ -71,15 +71,16 @@
     query.value = ''
   }
 
+  const { t } = useLocaleText()
   const VISIBILITY = [
-    { value: 'PUBLIC', label: '公开' },
-    { value: 'PRIVATE', label: '私密' },
+    { value: 'PUBLIC', label: t('common.visibility.PUBLIC') },
+    { value: 'PRIVATE', label: t('common.visibility.PRIVATE') },
   ]
 </script>
 
 <template>
   <Stack gap="lg">
-    <FormField label="封面">
+    <FormField :label="t('common.cover')">
       <Inline v-if="cover" gap="sm" align="center">
         <HikariImage
           :src="cover"
@@ -88,8 +89,12 @@
           image-class="size-full object-cover"
           :processing="{ q: 70 }"
         />
-        <Button variant="outline" size="sm" @click="openCoverLibrary">更换</Button>
-        <Button variant="outline" tone="neutral" size="sm" @click="removeCover">移除</Button>
+        <Button variant="outline" size="sm" @click="openCoverLibrary">{{
+          t('common.replace')
+        }}</Button>
+        <Button variant="outline" tone="neutral" size="sm" @click="removeCover">{{
+          t('common.remove')
+        }}</Button>
       </Inline>
       <Button
         v-else
@@ -100,21 +105,21 @@
         @click="openCoverLibrary"
       >
         <template #icon><ImagePlus /></template>
-        添加封面
+        {{ t('article.editor.addCover') }}
       </Button>
     </FormField>
 
-    <FormField label="板块">
+    <FormField :label="t('common.kind.section')">
       <Select
         v-model="sectionValue"
         :options="sectionOptions"
         :disabled="sectionsPending"
         clearable
-        placeholder="选择板块"
+        :placeholder="t('article.publish.pickSection')"
       />
     </FormField>
 
-    <FormField label="话题">
+    <FormField :label="t('common.kind.topic')">
       <Inline gap="sm" align="center" wrap>
         <Chip v-for="topic in topics" :key="topic.id" removable @remove="removeTopic(topic.id)">
           <template #icon><Hash /></template>
@@ -137,16 +142,18 @@
         >
           <Button variant="outline" tone="neutral" size="sm" class="border-dashed">
             <template #icon><Hash /></template>
-            话题
+            {{ t('common.kind.topic') }}
           </Button>
         </TopicPicker>
       </Inline>
     </FormField>
 
-    <FormField label="可见性">
+    <FormField :label="t('article.publish.visibility')">
       <SegmentedControl v-model="visible" :options="VISIBILITY" size="sm" />
     </FormField>
 
-    <Switch v-model="allowComment" control-placement="end" block>允许评论</Switch>
+    <Switch v-model="allowComment" control-placement="end" block>{{
+      t('article.publish.allowComment')
+    }}</Switch>
   </Stack>
 </template>

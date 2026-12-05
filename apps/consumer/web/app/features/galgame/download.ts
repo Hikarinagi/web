@@ -1,11 +1,12 @@
 import type { components } from '@hikarinagi/api-contract/v3'
 import { sortByOrder } from '~/utils/order'
+import type { MessageKey } from '~~/i18n/keys'
 
 const SIZE_UNITS = ['B', 'KB', 'MB', 'GB', 'TB']
 
 export function fileSizeLabel(bytes: string | number): string {
   const value = Number(bytes)
-  if (!Number.isFinite(value) || value <= 0) return '未知大小'
+  if (!Number.isFinite(value) || value <= 0) return translate('galgame.downloads.unknownSize')
 
   let size = value
   let unit = 0
@@ -17,15 +18,16 @@ export function fileSizeLabel(bytes: string | number): string {
   return `${size >= 10 || unit === 0 ? Math.round(size) : size.toFixed(1)} ${SIZE_UNITS[unit]}`
 }
 
-const LANGUAGE_LABELS: Record<string, string> = {
-  zh: '简体中文',
-  'zh-hant': '繁体中文',
-  jp: '日文',
-  en: '英文',
+const LANGUAGE_LABELS: Record<string, MessageKey> = {
+  zh: 'galgame.downloads.language.hans',
+  'zh-hant': 'galgame.downloads.language.hant',
+  jp: 'galgame.downloads.language.ja',
+  en: 'galgame.downloads.language.en',
 }
 
 export function languageLabel(code: string): string {
-  return LANGUAGE_LABELS[code] ?? code
+  const key = LANGUAGE_LABELS[code]
+  return key ? translate(key) : code
 }
 
 export function sortLanguages(codes: string[]): string[] {

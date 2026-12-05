@@ -13,6 +13,7 @@
     equipping: boolean
   }>()
   const emit = defineEmits<{ equip: [number | null] }>()
+  const { t } = useLocaleText()
 
   function tileClass(selected: boolean) {
     return cn(
@@ -67,6 +68,6 @@
       </Flex>
     </SimpleGrid>
 
-    <Text v-if="!items.length" size="sm" tone="muted">还没有头像框</Text>
+    <Text v-if="!items.length" size="sm" tone="muted">{{ t('me.decoration.emptyFrames') }}</Text>
   </Stack>
 </template>

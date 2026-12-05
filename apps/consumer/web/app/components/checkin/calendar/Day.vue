@@ -7,6 +7,7 @@
 
   const props = defineProps<{ cell: CheckInCell; status: CheckInStatus | null }>()
   const emit = defineEmits<{ makeUp: [string, 'points' | 'card']; purchase: [string] }>()
+  const { t } = useLocaleText()
 
   const CELL_CLASS: Record<CheckInCellState, string> = {
     signed: 'bg-accent/10 font-semibold text-accent-text',
@@ -36,13 +37,20 @@
     const makeUp = props.status?.make_up
     if (!makeUp) return ''
     if (props.cell.method === 'points') {
-      return `补签 ${props.cell.key}，将消耗 ${makeUp.next_cost} 光点。本月剩余补签次数 ${makeUp.remaining} 次。`
+      return t('checkin.makeUp.pointsHint', {
+        date: props.cell.key,
+        cost: makeUp.next_cost,
+        remaining: makeUp.remaining,
+      })
     }
-    return `补签 ${props.cell.key}，将消耗 1 张补签卡。当前持有 ${makeUp.card.available} 张。`
+    return t('checkin.makeUp.cardHint', {
+      date: props.cell.key,
+      available: makeUp.card.available,
+    })
   })
 
-  const expiredHint = computed(
-    () => `超出可补签范围，仅可补签最近 ${props.status?.make_up.window_days ?? 0} 天内的漏签日`,
+  const expiredHint = computed(() =>
+    t('checkin.makeUp.expired', { days: props.status?.make_up.window_days ?? 0 }),
   )
 </script>
 
@@ -50,9 +58,9 @@
   <Center class="py-0.5">
     <Popconfirm
       v-if="cell.state === 'missed' && !needsPurchase"
-      title="补签"
+      :title="t('checkin.makeUp.action')"
       :description="hint"
-      confirm-text="补签"
+      :confirm-text="t('checkin.makeUp.action')"
       @confirm="emit('makeUp', cell.key, method)"
     >
       <Button
@@ -61,7 +69,7 @@
         pill
         icon-only
         :class="dayClass"
-        :aria-label="`补签 ${cell.key}`"
+        :aria-label="t('checkin.makeUp.label', { date: cell.key })"
       >
         {{ cell.day }}
       </Button>
@@ -74,7 +82,7 @@
       pill
       icon-only
       :class="dayClass"
-      :aria-label="`使用补签卡补签 ${cell.key}`"
+      :aria-label="t('checkin.makeUp.cardLabel', { date: cell.key })"
       @click="emit('purchase', cell.key)"
     >
       {{ cell.day }}

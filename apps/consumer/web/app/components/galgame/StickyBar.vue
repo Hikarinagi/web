@@ -14,11 +14,12 @@
   }>()
   defineEmits<{ go: [id: string] }>()
 
+  const { t } = useLocaleText()
   const cover = useGalgameCover(() => props.data.galgame)
   const line = computed(() =>
     [props.data.rate_stats.average?.toFixed(1), props.data.display.brands[0]?.text]
       .filter(Boolean)
-      .join('　'),
+      .join(t('common.spaceSeparator')),
   )
 </script>
 

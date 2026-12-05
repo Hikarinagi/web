@@ -31,9 +31,10 @@
   }>()
   const emit = defineEmits<{ update: [partial: Partial<OrgListState>] }>()
 
+  const { t } = useLocaleText()
   const tabs = [
-    { value: 'ALL', label: '全部' },
-    { value: 'COMPLETED', label: '已完结' },
+    { value: 'ALL', label: t('common.all') },
+    { value: 'COMPLETED', label: t('org.serials.completed') },
   ]
   const status = computed({
     get: () => props.state.status,
@@ -45,7 +46,9 @@
       id: work.id,
       title: work.title,
       authors: work.authors,
-      period: work.date ? `${monthText(work.date, work.precision)}起` : '日期不详',
+      period: work.date
+        ? t('org.serials.since', { month: monthText(work.date, work.precision) })
+        : t('org.dateUnknown'),
     })),
   )
 </script>
@@ -53,7 +56,7 @@
 <template>
   <Stack gap="none" class="gap-12">
     <Stack v-if="featured.length" gap="md">
-      <EntrySectionHead title="人气连载" />
+      <EntrySectionHead :title="t('org.serials.popular')" />
       <ScrollRail class="-mx-4 lg:-mx-1">
         <Inline
           gap="md"
@@ -71,9 +74,9 @@
       </ScrollRail>
     </Stack>
     <Stack gap="md">
-      <EntrySectionHead id="works" title="全部连载" :count="meta.total_items" />
+      <EntrySectionHead id="works" :title="t('org.serials.all')" :count="meta.total_items" />
       <Tabs v-model="status">
-        <TabsList label="按连载状态">
+        <TabsList :label="t('org.serials.byStatus')">
           <TabsTrigger v-for="tab in tabs" :key="tab.value" :value="tab.value">
             {{ tab.label }}
           </TabsTrigger>
@@ -83,9 +86,13 @@
         <Table class="w-full">
           <TableHeader>
             <TableRow>
-              <TableHead>作品</TableHead>
-              <TableHead class="hidden md:table-cell">作者</TableHead>
-              <TableHead align="end" class="hidden md:table-cell">连载期间</TableHead>
+              <TableHead>{{ t('common.works') }}</TableHead>
+              <TableHead class="hidden md:table-cell">
+                {{ t('org.serials.author') }}
+              </TableHead>
+              <TableHead align="end" class="hidden md:table-cell">
+                {{ t('org.serials.period') }}
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>

@@ -1,5 +1,6 @@
 import type { ApiData } from '@hikarinagi/api-contract/v3'
 import type { HikariImageSource } from '~/utils/media/image'
+import type { MessageKey } from '~~/i18n/keys'
 
 export type SpaceRateItem = ApiData<'/api/v3/user/{id}/rates', 'get'>['items'][number]
 export type SpaceRatePage = ApiData<'/api/v3/user/{id}/rates', 'get'>
@@ -34,13 +35,13 @@ export type SpaceCollectionItemPage = ApiData<
 export type SpaceCollectionDetail = ApiData<'/api/v3/favorite-collections/{collection_id}', 'get'>
 
 export const COLLECTION_TYPE_FILTERS = [
-  { key: 'all', label: '全部' },
-  { key: 'galgame', label: 'Galgame' },
-  { key: 'light_novel', label: '轻小说' },
-  { key: 'manga', label: '漫画' },
-  { key: 'article', label: '文章' },
-  { key: 'post', label: '图文' },
-] as const
+  { key: 'all', label: 'common.all' },
+  { key: 'galgame', label: 'code.contentType.galgame' },
+  { key: 'light_novel', label: 'code.contentType.light_novel' },
+  { key: 'manga', label: 'code.contentType.manga' },
+  { key: 'article', label: 'code.contentType.article' },
+  { key: 'post', label: 'code.contentType.post' },
+] as const satisfies readonly { key: string; label: MessageKey }[]
 
 export type CollectionTypeFilterKey = (typeof COLLECTION_TYPE_FILTERS)[number]['key']
 export type ManagedContentPage = ApiData<'/api/v3/user/me/contents', 'get'>
@@ -56,12 +57,12 @@ export const SPACE_FOLLOW_PAGE_SIZE = 12
 export const SPACE_BOOKSHELF_PAGE_SIZE = 12
 
 export const MANAGED_STATUS_FILTERS = [
-  { key: 'all', label: '全部', tone: 'neutral' },
-  { key: 'PUBLISHED', label: '已发布', tone: 'success' },
-  { key: 'DRAFT', label: '草稿', tone: 'neutral' },
-  { key: 'PENDING', label: '审核中', tone: 'warning' },
-  { key: 'REJECTED', label: '未通过', tone: 'danger' },
-] as const
+  { key: 'all', label: 'common.all', tone: 'neutral' },
+  { key: 'PUBLISHED', label: 'space.manage.status.PUBLISHED', tone: 'success' },
+  { key: 'DRAFT', label: 'space.manage.status.DRAFT', tone: 'neutral' },
+  { key: 'PENDING', label: 'space.manage.status.PENDING', tone: 'warning' },
+  { key: 'REJECTED', label: 'space.manage.status.REJECTED', tone: 'danger' },
+] as const satisfies readonly { key: string; label: MessageKey; tone: string }[]
 
 export type ManagedStatusFilterKey = (typeof MANAGED_STATUS_FILTERS)[number]['key']
 
@@ -69,12 +70,12 @@ export function managedStatusBadge(status: string) {
   return MANAGED_STATUS_FILTERS.find(f => f.key === status)
 }
 
-export function managedEditLabel(item: ManagedContentItem): string {
-  return item.status === 'DRAFT' ? '继续编辑' : '编辑'
+export function managedEditLabel(item: ManagedContentItem): MessageKey {
+  return item.status === 'DRAFT' ? 'space.manage.continueEdit' : 'common.edit'
 }
 
-export function managedTypeLabel(item: ManagedContentItem): string {
-  return item.content_type === 'post' ? '图文' : '文章'
+export function managedTypeLabel(item: ManagedContentItem): MessageKey {
+  return item.content_type === 'post' ? 'common.kind.post' : 'common.kind.article'
 }
 
 export function managedViewPath(item: ManagedContentItem): string {
@@ -82,31 +83,36 @@ export function managedViewPath(item: ManagedContentItem): string {
 }
 
 export const SPACE_TABS = [
-  { key: 'feed', label: '动态' },
-  { key: 'articles', label: '文章', selfHidden: true },
-  { key: 'my-posts', label: '图文', selfOnly: true },
-  { key: 'my-articles', label: '文章', selfOnly: true },
-  { key: 'rates', label: '状态' },
-  { key: 'collections', label: '收藏' },
-  { key: 'contributions', label: '贡献' },
-  { key: 'follows', label: '关注' },
-  { key: 'bookshelf', label: '书架', selfOnly: true },
-] as const
+  { key: 'feed', label: 'space.tabs.feed' },
+  { key: 'articles', label: 'common.kind.article', selfHidden: true },
+  { key: 'my-posts', label: 'common.kind.post', selfOnly: true },
+  { key: 'my-articles', label: 'common.kind.article', selfOnly: true },
+  { key: 'rates', label: 'space.tabs.rates' },
+  { key: 'collections', label: 'common.favorite' },
+  { key: 'contributions', label: 'space.tabs.contributions' },
+  { key: 'follows', label: 'common.follow' },
+  { key: 'bookshelf', label: 'space.tabs.bookshelf', selfOnly: true },
+] as const satisfies readonly {
+  key: string
+  label: MessageKey
+  selfOnly?: boolean
+  selfHidden?: boolean
+}[]
 
 export type SpaceTabKey = (typeof SPACE_TABS)[number]['key']
 
 export const BOOKSHELF_SHELVES = [
-  { key: 'novel', label: '轻小说' },
-  { key: 'manga', label: '漫画' },
-] as const
+  { key: 'novel', label: 'common.kind.lightNovel' },
+  { key: 'manga', label: 'common.kind.manga' },
+] as const satisfies readonly { key: string; label: MessageKey }[]
 
 export type BookshelfShelfKey = (typeof BOOKSHELF_SHELVES)[number]['key']
 
 export const BOOKSHELF_STATUS_FILTERS = [
-  { key: 'all', label: '全部' },
-  { key: 'reading', label: '在读' },
-  { key: 'finished', label: '读完' },
-] as const
+  { key: 'all', label: 'common.all' },
+  { key: 'reading', label: 'space.bookshelf.status.reading' },
+  { key: 'finished', label: 'space.bookshelf.status.finished' },
+] as const satisfies readonly { key: string; label: MessageKey }[]
 
 export type BookshelfStatusFilterKey = (typeof BOOKSHELF_STATUS_FILTERS)[number]['key']
 
@@ -116,33 +122,31 @@ export function readingTimeHours(ms: number): string {
   return hours < 10 ? hours.toFixed(1) : String(Math.round(hours))
 }
 
-// 合并评分板(galgame + 轻小说)按 work_type 派发状态文案——这是个人主页特有的合并视图，
-// 各作品域自己的标签表只覆盖单一类型，这里需要按 work_type 选表。
-const GALGAME_STATUS: Record<string, string> = {
-  PLAN: '想玩',
-  GOING: '在玩',
-  COMPLETED: '通关',
-  ON_HOLD: '搁置',
-  DROPPED: '弃坑',
-}
-const LIGHT_NOVEL_STATUS: Record<string, string> = {
-  PLAN: '想读',
-  GOING: '在读',
-  COMPLETED: '读完',
-  ON_HOLD: '搁置',
-  DROPPED: '弃读',
-}
-const MANGA_STATUS: Record<string, string> = {
-  PLAN: '想看',
-  GOING: '在看',
-  COMPLETED: '看过',
-  ON_HOLD: '搁置',
-  DROPPED: '弃坑',
-}
+const GALGAME_STATUS = {
+  PLAN: 'code.galgameRateStatus.PLAN',
+  GOING: 'code.galgameRateStatus.GOING',
+  COMPLETED: 'code.galgameRateStatus.COMPLETED',
+  ON_HOLD: 'code.galgameRateStatus.ON_HOLD',
+  DROPPED: 'code.galgameRateStatus.DROPPED',
+} satisfies Record<string, MessageKey>
+const LIGHT_NOVEL_STATUS = {
+  PLAN: 'code.lightNovelRateStatus.PLAN',
+  GOING: 'code.lightNovelRateStatus.GOING',
+  COMPLETED: 'code.lightNovelRateStatus.COMPLETED',
+  ON_HOLD: 'code.lightNovelRateStatus.ON_HOLD',
+  DROPPED: 'code.lightNovelRateStatus.DROPPED',
+} satisfies Record<string, MessageKey>
+const MANGA_STATUS = {
+  PLAN: 'code.mangaRateStatus.PLAN',
+  GOING: 'code.mangaRateStatus.GOING',
+  COMPLETED: 'code.mangaRateStatus.COMPLETED',
+  ON_HOLD: 'code.mangaRateStatus.ON_HOLD',
+  DROPPED: 'code.mangaRateStatus.DROPPED',
+} satisfies Record<string, MessageKey>
 
-export function rateStatusLabel(workType: string, status: string | null): string | null {
+export function rateStatusLabel(workType: string, status: string | null): MessageKey | null {
   if (!status) return null
-  const table =
+  const table: Record<string, MessageKey> =
     workType === 'GALGAME'
       ? GALGAME_STATUS
       : workType === 'MANGA'
@@ -153,20 +157,20 @@ export function rateStatusLabel(workType: string, status: string | null): string
 
 export { RATE_DIMENSION_LABELS } from '~/features/rate/dimensions'
 
-const NEUTRAL_STATUS: Record<string, string> = {
-  PLAN: '想看',
-  GOING: '进行中',
-  COMPLETED: '已完成',
-  ON_HOLD: '搁置',
-  DROPPED: '弃坑',
-}
+const NEUTRAL_STATUS = {
+  PLAN: 'space.rateStatus.PLAN',
+  GOING: 'space.rateStatus.GOING',
+  COMPLETED: 'space.rateStatus.COMPLETED',
+  ON_HOLD: 'space.rateStatus.ON_HOLD',
+  DROPPED: 'space.rateStatus.DROPPED',
+} satisfies Record<string, MessageKey>
 
 export const RATE_WORK_FILTERS = [
-  { key: 'all', label: '全部', workType: null },
-  { key: 'galgame', label: 'Galgame', workType: 'GALGAME' },
-  { key: 'light_novel', label: '轻小说', workType: 'LIGHT_NOVEL' },
-  { key: 'manga', label: '漫画', workType: 'MANGA' },
-] as const
+  { key: 'all', label: 'common.all', workType: null },
+  { key: 'galgame', label: 'code.workType.GALGAME', workType: 'GALGAME' },
+  { key: 'light_novel', label: 'code.workType.LIGHT_NOVEL', workType: 'LIGHT_NOVEL' },
+  { key: 'manga', label: 'code.workType.MANGA', workType: 'MANGA' },
+] as const satisfies readonly { key: string; label: MessageKey; workType: string | null }[]
 
 export type RateWorkFilterKey = (typeof RATE_WORK_FILTERS)[number]['key']
 
@@ -181,16 +185,19 @@ export const RATE_STATUS_FILTERS = [
 
 export type RateStatusFilterKey = (typeof RATE_STATUS_FILTERS)[number]['key']
 
-const RATE_STATUS_FILTER_LABELS: Record<RateWorkFilterKey, Record<string, string>> = {
+const RATE_STATUS_FILTER_LABELS = {
   all: NEUTRAL_STATUS,
   galgame: GALGAME_STATUS,
   light_novel: LIGHT_NOVEL_STATUS,
   manga: MANGA_STATUS,
-}
+} satisfies Record<RateWorkFilterKey, Record<string, MessageKey>>
 
-export function rateStatusFilterLabel(work: RateWorkFilterKey, key: RateStatusFilterKey): string {
+export function rateStatusFilterLabel(
+  work: RateWorkFilterKey,
+  key: RateStatusFilterKey,
+): MessageKey {
   const status = RATE_STATUS_FILTERS.find(f => f.key === key)?.status
-  return status ? (RATE_STATUS_FILTER_LABELS[work][status] ?? status) : '全部'
+  return status ? RATE_STATUS_FILTER_LABELS[work][status] : 'common.all'
 }
 
 export type SpaceRateStatusCounts = ApiData<
@@ -202,20 +209,20 @@ export function rateStatusBuckets(counts: SpaceRateStatusCounts, work: RateWorkF
   return work === 'all' ? counts : counts.by_work_type[work]
 }
 
-const RESOURCE_LABEL: Record<string, string> = {
-  GALGAME: 'Galgame',
-  LIGHT_NOVEL: '轻小说',
-  LIGHT_NOVEL_VOLUME: '轻小说卷',
-  MANGA: '漫画',
-  MANGA_VOLUME: '漫画单行本',
-  PERSON: '人物',
-  CHARACTER: '角色',
-  PRODUCER: '厂商',
-  TAG: '标签',
+const RESOURCE_LABEL: Record<string, MessageKey> = {
+  GALGAME: 'code.workType.GALGAME',
+  LIGHT_NOVEL: 'code.workType.LIGHT_NOVEL',
+  LIGHT_NOVEL_VOLUME: 'space.contribution.resource.LIGHT_NOVEL_VOLUME',
+  MANGA: 'code.workType.MANGA',
+  MANGA_VOLUME: 'space.contribution.resource.MANGA_VOLUME',
+  PERSON: 'common.kind.person',
+  CHARACTER: 'common.kind.character',
+  PRODUCER: 'common.kind.producer',
+  TAG: 'space.contribution.resource.TAG',
 }
 
-export function contributionResourceLabel(type: string): string {
-  return RESOURCE_LABEL[type] ?? type
+export function contributionResourceLabel(type: string): MessageKey | null {
+  return RESOURCE_LABEL[type] ?? null
 }
 
 const RESOURCE_PATH: Record<string, string> = {
@@ -235,13 +242,21 @@ export function contributionDetailPath(type: string, id: number | null): string 
 }
 
 export const CONTRIBUTION_TYPE_FILTERS = [
-  { type: 'CHARACTER', label: '角色', countKey: 'edited_character_count' },
-  { type: 'GALGAME', label: 'Galgame', countKey: 'edited_galgame_count' },
-  { type: 'PERSON', label: '人物', countKey: 'edited_person_count' },
-  { type: 'PRODUCER', label: '厂商', countKey: 'edited_producer_count' },
-  { type: 'LIGHT_NOVEL', label: '轻小说', countKey: 'edited_light_novel_count' },
-  { type: 'LIGHT_NOVEL_VOLUME', label: '分卷', countKey: 'edited_light_novel_volume_count' },
-] as const
+  { type: 'CHARACTER', label: 'common.kind.character', countKey: 'edited_character_count' },
+  { type: 'GALGAME', label: 'code.workType.GALGAME', countKey: 'edited_galgame_count' },
+  { type: 'PERSON', label: 'common.kind.person', countKey: 'edited_person_count' },
+  { type: 'PRODUCER', label: 'common.kind.producer', countKey: 'edited_producer_count' },
+  {
+    type: 'LIGHT_NOVEL',
+    label: 'code.workType.LIGHT_NOVEL',
+    countKey: 'edited_light_novel_count',
+  },
+  {
+    type: 'LIGHT_NOVEL_VOLUME',
+    label: 'space.contribution.volume',
+    countKey: 'edited_light_novel_volume_count',
+  },
+] as const satisfies readonly { type: string; label: MessageKey; countKey: string }[]
 
 export function contentPath(content: SpaceContent): string {
   return content.content_type === 'article' ? `/articles/${content.id}` : `/posts/${content.id}`

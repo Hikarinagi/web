@@ -1,4 +1,5 @@
-import { codeText } from '~/utils/i18n'
+import { codeText, translate } from '~/utils/i18n'
+import type { MessageKey } from '~~/i18n/keys'
 import type {
   CharacterDetail,
   EntityDetail,
@@ -7,24 +8,24 @@ import type {
   PersonDetail,
   ProducerDetail,
 } from './entity'
-import { labelValue } from './labels'
+import { PERSON_META_KEYS, labelValue } from './infobox'
 
-const TYPE_LABELS: Record<EntityKind, string> = {
-  person: '人物',
-  character: '角色',
-  producer: '厂商',
+const TYPE_KEYS: Record<EntityKind, MessageKey> = {
+  person: 'common.kind.person',
+  character: 'common.kind.character',
+  producer: 'common.kind.producer',
 }
 
-const PERSON_META_KEYS = ['生日', '出生地', '事务所']
-
 export function entityTypeLabel(kind: EntityKind): string {
-  return TYPE_LABELS[kind]
+  return translate(TYPE_KEYS[kind])
 }
 
 export function heroTypeLabel(kind: EntityKind, entity: EntityDetail): string {
-  if (kind !== 'producer') return TYPE_LABELS[kind]
+  if (kind !== 'producer') return translate(TYPE_KEYS[kind])
   const type = (entity as ProducerDetail).type
-  return (type !== 'INDIVIDUAL' && codeText('producerType', type)) || '厂商'
+  return (
+    (type !== 'INDIVIDUAL' && codeText('producerType', type)) || translate('common.kind.producer')
+  )
 }
 
 export function entityTitle(kind: EntityKind, entity: EntityDetail): string {
@@ -52,7 +53,9 @@ export function entityHeroMeta(kind: EntityKind, entity: EntityDetail): string[]
     const producer = entity as ProducerDetail
     return [
       producer.country,
-      producer.established ? `成立于 ${producer.established}` : null,
+      producer.established
+        ? translate('entity.hero.established', { established: producer.established })
+        : null,
     ].filter((part): part is string => Boolean(part))
   }
 
@@ -61,12 +64,12 @@ export function entityHeroMeta(kind: EntityKind, entity: EntityDetail): string[]
     const birthday =
       c.birthday_month != null
         ? c.birthday_day != null
-          ? `${c.birthday_month}月${c.birthday_day}日`
-          : `${c.birthday_month}月`
+          ? translate('entity.hero.birthday', { month: c.birthday_month, day: c.birthday_day })
+          : translate('entity.hero.birthMonth', { month: c.birthday_month })
         : null
     return [
       birthday,
-      c.blood_type ? `${c.blood_type}型` : null,
+      c.blood_type ? translate('entity.hero.bloodType', { bloodType: c.blood_type }) : null,
       c.height != null ? `${c.height}cm` : null,
     ].filter((part): part is string => Boolean(part))
   }

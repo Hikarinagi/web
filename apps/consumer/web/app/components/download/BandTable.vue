@@ -4,22 +4,34 @@
   defineOptions({ name: 'DownloadBandTable' })
 
   defineProps<{ novelBand: number; mangaBand: number }>()
+
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <Table variant="secondary" :hover="false">
     <TableHeader>
       <TableRow>
-        <TableHead>轻小说</TableHead>
-        <TableHead>漫画</TableHead>
-        <TableHead align="end">下载卡总数</TableHead>
+        <TableHead>{{ t('common.kind.lightNovel') }}</TableHead>
+        <TableHead>{{ t('common.kind.manga') }}</TableHead>
+        <TableHead align="end">{{ t('download.band.total') }}</TableHead>
       </TableRow>
     </TableHeader>
     <TableBody>
       <TableRow v-for="band in 3" :key="band">
-        <TableCell>{{ (band - 1) * novelBand + 1 }}–{{ band * novelBand }} 卷</TableCell>
-        <TableCell>{{ (band - 1) * mangaBand + 1 }}–{{ band * mangaBand }} 话</TableCell>
-        <TableCell align="end">{{ (band * (band + 1)) / 2 }} 张</TableCell>
+        <TableCell>
+          {{
+            t('download.band.volumes', { from: (band - 1) * novelBand + 1, to: band * novelBand })
+          }}
+        </TableCell>
+        <TableCell>
+          {{
+            t('download.band.chapters', { from: (band - 1) * mangaBand + 1, to: band * mangaBand })
+          }}
+        </TableCell>
+        <TableCell align="end">{{
+          t('common.cardCount', { count: (band * (band + 1)) / 2 })
+        }}</TableCell>
       </TableRow>
     </TableBody>
   </Table>

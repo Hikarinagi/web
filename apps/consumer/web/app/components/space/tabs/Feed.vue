@@ -13,6 +13,7 @@
     feed: FeedResponse
   }>()
 
+  const { t } = useLocaleText()
   const { items, nextCursor, loading, loadMore } = useSpaceFeed(props.userId, props.feed)
 
   const sentinel = ref<ComponentPublicInstance | null>(null)
@@ -40,6 +41,6 @@
   <SpaceEmptyState
     v-else
     :icon="Activity"
-    :text="isSelf ? '你还没有任何动态' : 'TA 还没有任何动态'"
+    :text="isSelf ? t('space.feed.empty.self') : t('space.feed.empty.other')"
   />
 </template>

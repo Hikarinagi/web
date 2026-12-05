@@ -1,7 +1,8 @@
 <script setup lang="ts">
   import { Button, Dialog, Form, FormField, Select, Textarea, toast } from '@hina-ui/vue'
   import {
-    REPORT_REASON_OPTIONS,
+    REPORT_REASON_KEYS,
+    REPORT_REASON_VALUES,
     toReportBody,
     type ReportBody,
     type ReportReason,
@@ -16,9 +17,14 @@
       title?: string
       submit: (body: ReportBody) => Promise<void>
     }>(),
-    { title: '举报内容' },
+    { title: undefined },
   )
   const visible = defineModel<boolean>('visible', { required: true })
+  const { t } = useLocaleText()
+  const reasonOptions = REPORT_REASON_VALUES.map(value => ({
+    label: t(REPORT_REASON_KEYS[value]),
+    value,
+  }))
 
   const form = useTemplateRef<InstanceType<typeof Form>>('form')
   const submitting = ref(false)
@@ -41,7 +47,7 @@
     submitting.value = true
     try {
       await props.submit(toReportBody({ reason, description: values.description }))
-      toast.success('举报已提交')
+      toast.success(t('report.submitted'))
       visible.value = false
     } catch (error) {
       form.value?.setErrors(getFieldErrors(error))
@@ -52,7 +58,7 @@
 </script>
 
 <template>
-  <Dialog v-model:open="visible" :title="title" size="md" :locked="submitting">
+  <Dialog v-model:open="visible" :title="title ?? t('report.title')" size="md" :locked="submitting">
     <template #content>
       <Form
         ref="form"
@@ -61,20 +67,28 @@
         :disabled="submitting"
         @submit="onSubmit"
       >
-        <FormField name="reason" label="举报原因" required>
+        <FormField name="reason" :label="t('report.reasonLabel')" required>
           <Select
             v-model="values.reason"
-            :options="REPORT_REASON_OPTIONS"
-            placeholder="请选择举报原因"
+            :options="reasonOptions"
+            :placeholder="t('report.reasonPlaceholder')"
           />
         </FormField>
 
-        <FormField name="description" label="补充说明" :required="requiresDescription">
+        <FormField
+          name="description"
+          :label="t('report.descriptionLabel')"
+          :required="requiresDescription"
+        >
           <Textarea
             v-model="values.description"
             autosize
             maxlength="500"
-            :placeholder="requiresDescription ? '请填写具体原因' : '可补充说明具体原因'"
+            :placeholder="
+              requiresDescription
+                ? t('report.descriptionRequired')
+                : t('report.descriptionOptional')
+            "
           />
         </FormField>
       </Form>
@@ -82,9 +96,11 @@
 
     <template #footer>
       <Button variant="ghost" tone="neutral" :disabled="submitting" @click="visible = false">
-        取消
+        {{ t('common.cancel') }}
       </Button>
-      <Button tone="danger" :loading="submitting" @click="form?.submit()">提交举报</Button>
+      <Button tone="danger" :loading="submitting" @click="form?.submit()">
+        {{ t('report.submit') }}
+      </Button>
     </template>
   </Dialog>
 </template>

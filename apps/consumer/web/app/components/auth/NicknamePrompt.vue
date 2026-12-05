@@ -4,6 +4,7 @@
   import { getFieldErrors } from '~/utils/api/error'
 
   const auth = useAuthStore()
+  const { t } = useLocaleText()
   const dismissed = useLocalStorage('hikari-nickname-prompt-dismissed', false)
   const open = ref(false)
   const submitting = ref(false)
@@ -45,7 +46,7 @@
         },
       })
       auth.setUser(updated)
-      toast.success('昵称已设置')
+      toast.success(t('auth.nickname.saved'))
       open.value = false
     } catch (error) {
       form.value?.setErrors(getFieldErrors(error))
@@ -56,7 +57,7 @@
 </script>
 
 <template>
-  <Dialog v-model:open="open" title="想起个昵称吗？" size="sm" :locked="submitting">
+  <Dialog v-model:open="open" :title="t('auth.nickname.title')" size="sm" :locked="submitting">
     <template #content>
       <Form
         ref="form"
@@ -67,15 +68,15 @@
       >
         <FormField
           name="nickname"
-          label="昵称"
-          description="你的昵称将会在所有地方展示，随时可以在个人设置里修改"
+          :label="t('auth.nickname.label')"
+          :description="t('auth.nickname.description')"
           description-placement="control"
         >
           <Input
             v-model="values.nickname"
             autocomplete="off"
             maxlength="32"
-            placeholder="给自己起个名字"
+            :placeholder="t('auth.nickname.placeholder')"
           />
         </FormField>
       </Form>
@@ -83,9 +84,9 @@
 
     <template #footer>
       <Button variant="ghost" tone="neutral" :disabled="submitting" @click="open = false">
-        以后再说
+        {{ t('auth.nickname.later') }}
       </Button>
-      <Button :loading="submitting" @click="form?.submit()">保存</Button>
+      <Button :loading="submitting" @click="form?.submit()">{{ t('common.save') }}</Button>
     </template>
   </Dialog>
 </template>

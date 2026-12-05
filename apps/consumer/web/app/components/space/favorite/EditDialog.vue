@@ -18,6 +18,7 @@
   const visible = defineModel<boolean>('visible', { required: true })
   const emit = defineEmits<{ saved: [collection: SavedCollection, isNew: boolean] }>()
 
+  const { t } = useLocaleText()
   const isEdit = computed(() => Boolean(props.collection))
   const form = useTemplateRef<InstanceType<typeof Form>>('form')
   const submitting = ref(false)
@@ -65,7 +66,7 @@
 <template>
   <Dialog
     v-model:open="visible"
-    :title="isEdit ? '编辑收藏夹' : '新建收藏夹'"
+    :title="isEdit ? t('space.favorite.editTitle') : t('common.collection.create')"
     size="sm"
     :locked="submitting"
   >
@@ -77,25 +78,37 @@
         :disabled="submitting"
         @submit="onSubmit"
       >
-        <FormField name="name" label="名称" required>
-          <Input v-model="values.name" autocomplete="off" placeholder="例如：今年最爱" />
+        <FormField name="name" :label="t('space.favorite.name')" required>
+          <Input
+            v-model="values.name"
+            autocomplete="off"
+            :placeholder="t('common.collection.namePlaceholder')"
+          />
         </FormField>
 
-        <FormField name="description" label="简介">
-          <Textarea v-model="values.description" autosize placeholder="这个收藏夹收什么（可选）" />
+        <FormField name="description" :label="t('common.intro')">
+          <Textarea
+            v-model="values.description"
+            autosize
+            :placeholder="t('space.favorite.introPlaceholder')"
+          />
         </FormField>
 
         <FormField name="is_private">
-          <Switch v-model="values.is_private" control-placement="end" block>设为私密</Switch>
+          <Switch v-model="values.is_private" control-placement="end" block>
+            {{ t('common.collection.private') }}
+          </Switch>
         </FormField>
       </Form>
     </template>
 
     <template #footer>
       <Button variant="ghost" tone="neutral" :disabled="submitting" @click="visible = false">
-        取消
+        {{ t('common.cancel') }}
       </Button>
-      <Button :loading="submitting" @click="form?.submit()">{{ isEdit ? '保存' : '创建' }}</Button>
+      <Button :loading="submitting" @click="form?.submit()">
+        {{ isEdit ? t('common.save') : t('common.create') }}
+      </Button>
     </template>
   </Dialog>
 </template>

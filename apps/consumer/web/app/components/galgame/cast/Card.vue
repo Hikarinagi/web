@@ -9,6 +9,7 @@
   defineOptions({ name: 'GalgameCastCard' })
   const props = defineProps<{ item: GalgamePageData['characters'][number]; galgameId: number }>()
 
+  const { t } = useLocaleText()
   const concealed = ref(Boolean(props.item.appearance?.hidden))
   const name = computed(
     () =>
@@ -22,7 +23,7 @@
           personId: voice.person_id,
           version: [...new Set(voice.versions.flatMap(item => item.platforms))]
             .map(platformLabel)
-            .join('、'),
+            .join(t('common.listSeparator')),
         }))
       : props.item.actors.map(actor => ({
           name: actor.trans_name || actor.name,
@@ -52,7 +53,9 @@
       />
       <Avatar v-else class="size-14! shrink-0" />
       <Stack gap="none" class="min-w-0">
-        <Tag v-if="item.appearance?.hidden" tone="warning" class="self-start">含剧透</Tag>
+        <Tag v-if="item.appearance?.hidden" tone="warning" class="self-start">
+          {{ t('galgame.cast.spoiler') }}
+        </Tag>
         <Spoiler v-if="concealed" v-model:hidden="concealed" class="text-sm font-medium">
           {{ name }}
         </Spoiler>
@@ -68,10 +71,10 @@
             {{ name }}
           </Link>
           <Tag v-if="item.appearance?.capturable" tone="accent" size="sm" class="shrink-0">
-            可攻略
+            {{ t('common.capturable') }}
           </Tag>
           <Tag v-if="item.appearance?.protagonist" tone="neutral" size="sm" class="shrink-0">
-            主人公
+            {{ t('common.protagonist') }}
           </Tag>
         </Inline>
         <Text
@@ -83,7 +86,7 @@
         >
           CV
           <template v-for="(voice, index) in voices" :key="index">
-            <template v-if="index">、</template>
+            <template v-if="index">{{ t('common.listSeparator') }}</template>
             <Link
               v-if="voice.personId"
               :as="NuxtLink"

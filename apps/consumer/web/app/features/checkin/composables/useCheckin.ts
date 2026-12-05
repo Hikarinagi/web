@@ -40,7 +40,7 @@ export function useCheckin() {
     try {
       await Promise.all([loadStatus(), loadRecords(month.value)])
     } catch {
-      /* empty */
+      return
     } finally {
       loading.value = false
     }
@@ -64,7 +64,7 @@ export function useCheckin() {
   async function checkIn() {
     if (checking.value || status.value?.checked_in_today) return
     checking.value = true
-    const id = toast.loading('签到中…')
+    const id = toast.loading(translate('checkin.checking'))
     try {
       const result = await hikariRequest<'/api/v3/user/me/check-ins', 'post'>(
         '/api/v3/user/me/check-ins',
@@ -93,7 +93,7 @@ export function useCheckin() {
   async function makeUp(date: string, method: 'points' | 'card') {
     if (makingUp.value) return
     makingUp.value = true
-    const id = toast.loading('补签中…')
+    const id = toast.loading(translate('checkin.makeUp.loading'))
     try {
       const result = await hikariRequest<'/api/v3/user/me/check-ins/make-up', 'post'>(
         '/api/v3/user/me/check-ins/make-up',
@@ -118,15 +118,15 @@ export function useCheckin() {
     const card = current?.make_up.card
     if (!current || !card) return
     if (card.purchased >= card.purchase_limit) {
-      toast.warning('本月补签卡已达购买上限，下月可继续购买')
+      toast.warning(translate('checkin.makeUp.purchaseLimit'))
       return
     }
     purchaseDialog.open({
       ...makeUpCardItem(card, current.make_up.window_days),
-      title: '购买补签卡',
-      confirmLabel: '购买并补签',
+      title: translate('checkin.makeUp.purchaseTitle'),
+      confirmLabel: translate('checkin.makeUp.purchaseConfirm'),
       balance: current.points,
-      note: `购买后将立即用于补签 ${date}`,
+      note: translate('checkin.makeUp.purchaseNote', { date }),
       onConfirm: async () => {
         await hikariRequest<'/api/v3/user/me/check-ins/make-up-cards', 'post'>(
           '/api/v3/user/me/check-ins/make-up-cards',

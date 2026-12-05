@@ -29,9 +29,10 @@
     new: 'text-accent-text',
   }
 
+  const { t } = useLocaleText()
   const tone = computed(() => rowTone(imageSourceThumbHash(props.cover)))
   const move = computed(() => {
-    if (props.previous === null) return { kind: 'new' as const, text: '新上榜' }
+    if (props.previous === null) return { kind: 'new' as const, text: t('ranking.move.new') }
     const step = props.previous - props.rank
     if (step > 0) return { kind: 'up' as const, text: String(step) }
     if (step < 0) return { kind: 'down' as const, text: String(-step) }
@@ -85,15 +86,23 @@
             )
           "
         >
-          <ArrowUp v-if="move.kind === 'up'" class="size-4" aria-label="上升" />
-          <ArrowDown v-else-if="move.kind === 'down'" class="size-4" aria-label="下降" />
-          <Minus v-else-if="move.kind === 'same'" class="size-4" aria-label="持平" />
+          <ArrowUp v-if="move.kind === 'up'" class="size-4" :aria-label="t('ranking.move.up')" />
+          <ArrowDown
+            v-else-if="move.kind === 'down'"
+            class="size-4"
+            :aria-label="t('ranking.move.down')"
+          />
+          <Minus
+            v-else-if="move.kind === 'same'"
+            class="size-4"
+            :aria-label="t('ranking.move.same')"
+          />
           {{ move.text }}
         </Inline>
       </Stack>
       <HikariImage
         :src="cover"
-        :alt="`${title} 封面`"
+        :alt="t('common.coverAlt', { title })"
         :lazy="!eager"
         :preload="eager"
         :ratio="3 / 4"

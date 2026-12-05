@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { Inline, Stack, Tag, Text } from '@hina-ui/vue'
   import { formatDatePart } from '~/utils/time-format'
+  import type { MessageKey } from '~~/i18n/keys'
 
   defineOptions({ name: 'ChangelogEntry' })
 
@@ -12,13 +13,15 @@
 
   type Tone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info'
 
-  const LABELS: Record<string, { text: string; tone: Tone; solid?: boolean }> = {
-    added: { text: '新增', tone: 'success' },
-    changed: { text: '优化', tone: 'info' },
-    deprecated: { text: '已弃用', tone: 'neutral' },
-    removed: { text: '移除', tone: 'danger' },
-    fixed: { text: '修复', tone: 'warning' },
-    security: { text: '安全', tone: 'neutral', solid: true },
+  const { t } = useLocaleText()
+
+  const LABELS: Record<string, { text: MessageKey; tone: Tone; solid?: boolean }> = {
+    added: { text: 'changelog.section.added', tone: 'success' },
+    changed: { text: 'changelog.section.changed', tone: 'info' },
+    deprecated: { text: 'changelog.section.deprecated', tone: 'neutral' },
+    removed: { text: 'changelog.section.removed', tone: 'danger' },
+    fixed: { text: 'changelog.section.fixed', tone: 'warning' },
+    security: { text: 'changelog.section.security', tone: 'neutral', solid: true },
   }
 </script>
 
@@ -38,7 +41,7 @@
         :variant="LABELS[section.type]!.solid ? 'solid' : 'soft'"
         class="w-fit"
       >
-        {{ LABELS[section.type]!.text }}
+        {{ t(LABELS[section.type]!.text) }}
       </Tag>
       <Stack as="ul" gap="xs">
         <Inline v-for="(item, index) in section.items" :key="index" as="li" gap="sm" align="start">

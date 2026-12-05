@@ -11,6 +11,8 @@
   const props = defineProps<{ item: SpaceMangaShelfItem }>()
   const emit = defineEmits<{ removed: [] }>()
 
+  const { t } = useLocaleText()
+
   const noun = computed(
     () => MANGA_READING_UNIT_NOUN[mangaReadingUnit(props.item.current_chapter_type)],
   )
@@ -19,8 +21,8 @@
     const i = props.item
     const serial =
       i.serial_status === 'FINISHED'
-        ? `已完结，全 ${i.total_chapters} ${noun.value}`
-        : `连载中，共 ${i.total_chapters} ${noun.value}`
+        ? t('space.bookshelf.serialFinished', { count: i.total_chapters, unit: noun.value })
+        : t('space.bookshelf.serialOngoing', { count: i.total_chapters, unit: noun.value })
     return i.author ? [i.author, serial] : [serial]
   })
 
@@ -39,10 +41,10 @@
     const i = props.item
     const segments: string[] = []
     if (i.is_finished) {
-      segments.push('已读完')
+      segments.push(t('space.bookshelf.finished'))
     } else {
-      segments.push(`读到 ${chapterLabel.value}`)
-      if (i.is_latest) segments.push('已是最新')
+      segments.push(t('space.bookshelf.readTo', { position: chapterLabel.value }))
+      if (i.is_latest) segments.push(t('space.bookshelf.latest'))
     }
     segments.push(timeFromNow(i.last_read))
     return segments
@@ -63,7 +65,9 @@
       i.is_finished && i.first_chapter_id ? i.first_chapter_id : i.current_chapter_id
     return `/mangas/${i.manga_id}/read/${chapterId}`
   })
-  const ctaLabel = computed(() => (props.item.is_finished ? '重读' : '继续阅读'))
+  const ctaLabel = computed(() =>
+    props.item.is_finished ? t('space.bookshelf.reread') : t('space.bookshelf.continue'),
+  )
 </script>
 
 <template>
@@ -120,9 +124,19 @@
         </Text>
       </Inline>
       <Inline gap="sm" :wrap="false">
-        <Progress :value="pct" size="sm" aria-label="阅读进度" class="max-w-sm flex-1" />
+        <Progress
+          :value="pct"
+          size="sm"
+          :aria-label="t('space.bookshelf.progress')"
+          class="max-w-sm flex-1"
+        />
         <Text as="span" size="xs" weight="medium" class="shrink-0">
-          {{ item.current_chapter_index }} / {{ item.total_chapters }} 话
+          {{
+            t('space.bookshelf.chapterProgress', {
+              current: item.current_chapter_index,
+              total: item.total_chapters,
+            })
+          }}
         </Text>
       </Inline>
     </Stack>

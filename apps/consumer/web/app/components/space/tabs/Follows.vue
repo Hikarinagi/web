@@ -16,6 +16,7 @@
     followers: SpaceFollowPage
   }>()
 
+  const { t } = useLocaleText()
   const sub = ref<'following' | 'followers'>('following')
 
   const following = usePagedList(props.following, page =>
@@ -67,7 +68,11 @@
         :tone="sub === s ? 'accent' : 'neutral'"
         @update:selected="sub = s"
       >
-        {{ s === 'following' ? `关注 ${followingCount}` : `粉丝 ${followerCount}` }}
+        {{
+          s === 'following'
+            ? t('space.follows.following', { count: followingCount })
+            : t('space.follows.followers', { count: followerCount })
+        }}
       </Chip>
     </Inline>
 
@@ -97,11 +102,15 @@
       </Inline>
       <LoadingOverlay :visible="pending" />
     </Stack>
-    <SpaceEmptyState v-else-if="pending" :icon="Users" text="加载中" />
+    <SpaceEmptyState v-else-if="pending" :icon="Users" :text="t('space.follows.loading')" />
     <SpaceEmptyState
       v-else
       :icon="Users"
-      :text="sub === 'following' ? '还没有关注任何人' : '还没有粉丝'"
+      :text="
+        sub === 'following'
+          ? t('space.follows.empty.following')
+          : t('space.follows.empty.followers')
+      "
     />
     <Paginator
       v-if="list && list.meta.total_items > list.meta.page_size"

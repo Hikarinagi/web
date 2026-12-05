@@ -1,11 +1,13 @@
+import type { MessageKey } from '~~/i18n/keys'
+
 export type DeveloperClientType = 'confidential' | 'public'
 export type DeveloperApplicationType = 'web' | 'native'
 
 export interface DeveloperAppForm {
   value: 'server' | 'spa' | 'native'
-  label: string
-  hint: string
-  redirect: string
+  label: MessageKey
+  hint: MessageKey
+  redirect: MessageKey
   client_type: DeveloperClientType
   application_type: DeveloperApplicationType
 }
@@ -13,40 +15,40 @@ export interface DeveloperAppForm {
 export const DEVELOPER_APP_FORMS: DeveloperAppForm[] = [
   {
     value: 'server',
-    label: '服务端应用',
-    hint: '网站后端、bot、脚本、数据同步任务。可安全保存密钥，支持以密钥换取应用级令牌。',
-    redirect: '回调地址需为 https://，本地调试可用环回地址',
+    label: 'developer.appForm.server.label',
+    hint: 'developer.appForm.server.hint',
+    redirect: 'developer.appForm.webRedirect',
     client_type: 'confidential',
     application_type: 'web',
   },
   {
     value: 'spa',
-    label: '单页应用',
-    hint: '运行在浏览器中的前端应用。不持有密钥，仅支持 PKCE 授权码流程。',
-    redirect: '回调地址需为 https://，本地调试可用环回地址',
+    label: 'developer.appForm.spa.label',
+    hint: 'developer.appForm.spa.hint',
+    redirect: 'developer.appForm.webRedirect',
     client_type: 'public',
     application_type: 'web',
   },
   {
     value: 'native',
-    label: '原生应用',
-    hint: '移动端、桌面端或命令行工具。不持有密钥，仅支持 PKCE 授权码流程。',
-    redirect: '回调地址可用私有 scheme 或环回地址',
+    label: 'developer.appForm.native.label',
+    hint: 'developer.appForm.native.hint',
+    redirect: 'developer.appForm.nativeRedirect',
     client_type: 'public',
     application_type: 'native',
   },
 ]
 
-export const DEVELOPER_AUTH_METHODS = [
+export const DEVELOPER_AUTH_METHODS: { value: string; label: string; hint: MessageKey }[] = [
   {
     value: 'client_secret_basic',
     label: 'client_secret_basic',
-    hint: '凭据放在 Authorization 请求头（HTTP Basic）',
+    hint: 'developer.authMethod.client_secret_basic',
   },
   {
     value: 'client_secret_post',
     label: 'client_secret_post',
-    hint: '凭据放在请求体表单参数中',
+    hint: 'developer.authMethod.client_secret_post',
   },
 ]
 

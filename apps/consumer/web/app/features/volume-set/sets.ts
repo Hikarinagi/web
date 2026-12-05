@@ -1,5 +1,6 @@
 import type { components } from '@hikarinagi/api-contract/v3'
 import { volumeSetName, type VolumeSetNameSource } from '@hikarinagi/shared'
+import { translate } from '~/utils/i18n'
 import { TimeFormatEnum, timeFormat } from '~/utils/time-format'
 
 export interface VolumeDrawerRow {
@@ -19,7 +20,7 @@ export interface VolumeGroup<T> {
 }
 
 export function volumeSetLabel(set: VolumeSetNameSource & { volume_count: number }) {
-  return `${volumeSetName(set)} ${set.volume_count} 卷`
+  return translate('volumeSet.label', { name: volumeSetName(set), count: set.volume_count })
 }
 
 export function volumeDrawerMeta(volume: { publication_date: string | null; isbn: string | null }) {
@@ -28,5 +29,5 @@ export function volumeDrawerMeta(volume: { publication_date: string | null; isbn
     volume.isbn ? `ISBN ${volume.isbn}` : '',
   ]
     .filter(Boolean)
-    .join('，')
+    .join(translate('common.commaSeparator'))
 }
