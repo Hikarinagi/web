@@ -19,7 +19,7 @@
   })
 
   const { t } = useLocaleText()
-  const seo = computed(() => (data.value ? galgameDownloadSeo(data.value) : null))
+  const seo = computed(() => (data.value ? galgameDownloadSeo(data.value, t) : null))
 
   useHikariSeoMeta({
     title: () => seo.value?.title ?? t('common.downloads'),

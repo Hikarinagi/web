@@ -2,9 +2,9 @@ import type { LightNovelVolumePageData } from '~~/server/api/pages/light-novel-v
 import { getLightNovelTitle, getLightNovelVolumeTitle } from '~/utils/media/light-novel'
 import { breadcrumbNode } from './shared'
 import { zhText } from '~/utils/seo'
-import { translate } from '~/utils/i18n'
+import type { translate } from '~/utils/i18n'
 
-export function lightNovelVolumeSeo(data: LightNovelVolumePageData) {
+export function lightNovelVolumeSeo(data: LightNovelVolumePageData, t: typeof translate) {
   const volume = data.volume
   const ln = data.light_novel
   const seriesName = getLightNovelTitle(ln)
@@ -12,9 +12,9 @@ export function lightNovelVolumeSeo(data: LightNovelVolumePageData) {
   const year = volume.publication_date ? new Date(volume.publication_date).getFullYear() : undefined
 
   const readable = volume.online_reading_available
-  const releaseText = year ? translate('seo.releasedYear', { year }) : ''
-  const readText = readable ? translate('seo.lightNovelVolume.readable') : ''
-  const fallbackDesc = translate('seo.lightNovelVolume.description', {
+  const releaseText = year ? t('seo.releasedYear', { year }) : ''
+  const readText = readable ? t('seo.lightNovelVolume.readable') : ''
+  const fallbackDesc = t('seo.lightNovelVolume.description', {
     series: seriesName,
     volume: volTitle,
     released: releaseText,
@@ -31,7 +31,7 @@ export function lightNovelVolumeSeo(data: LightNovelVolumePageData) {
   if (volume.pages) book.numberOfPages = volume.pages
 
   return {
-    title: translate(readable ? 'seo.lightNovelVolume.title' : 'seo.lightNovelVolume.titlePlain', {
+    title: t(readable ? 'seo.lightNovelVolume.title' : 'seo.lightNovelVolume.titlePlain', {
       series: seriesName,
       volume: volTitle,
     }),
@@ -40,8 +40,8 @@ export function lightNovelVolumeSeo(data: LightNovelVolumePageData) {
     schema: [
       book,
       breadcrumbNode([
-        { name: translate('seo.home'), item: '/' },
-        { name: translate('common.kind.lightNovel'), item: '/light-novels' },
+        { name: t('seo.home'), item: '/' },
+        { name: t('common.kind.lightNovel'), item: '/light-novels' },
         { name: seriesName, item: `/light-novels/${ln.id}` },
         { name: volTitle, item: `/light-novel-volumes/${volume.id}` },
       ]),

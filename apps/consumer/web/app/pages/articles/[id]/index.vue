@@ -26,7 +26,8 @@
     return lottery && !inBody ? lottery : null
   })
 
-  const seo = computed(() => (data.value ? articleSeo(data.value) : null))
+  const { t } = useLocaleText()
+  const seo = computed(() => (data.value ? articleSeo(data.value, t) : null))
 
   useHikariSeoMeta({
     title: () => seo.value?.title ?? 'Article',
@@ -35,8 +36,6 @@
     type: 'article',
     schemaOrg: seo.value?.schema,
   })
-
-  const { t } = useLocaleText()
 
   if (data.value) {
     const a = data.value.article

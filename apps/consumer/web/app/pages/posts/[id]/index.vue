@@ -32,7 +32,8 @@
     return { ...doc, content: doc.content.filter(node => node.type !== 'poll') }
   })
 
-  const seo = computed(() => (data.value ? postSeo(data.value) : null))
+  const { t } = useLocaleText()
+  const seo = computed(() => (data.value ? postSeo(data.value, t) : null))
 
   useHikariSeoMeta({
     title: () => seo.value?.title ?? 'Post',
@@ -41,8 +42,6 @@
     type: 'article',
     schemaOrg: seo.value?.schema,
   })
-
-  const { t } = useLocaleText()
 
   if (data.value) {
     provide(COMMENT_DETAIL_ACTIONS_KEY, {

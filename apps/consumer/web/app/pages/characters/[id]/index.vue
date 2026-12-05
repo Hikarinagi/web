@@ -22,8 +22,8 @@
   )
   await redirectIfMerged(data)
 
-  const seo = computed(() => (data.value ? characterSeo(data.value) : null))
   const { t } = useLocaleText()
+  const seo = computed(() => (data.value ? characterSeo(data.value, t) : null))
 
   useHikariSeoMeta({
     title: () => seo.value?.title ?? t('common.kind.character'),

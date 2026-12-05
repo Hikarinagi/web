@@ -23,6 +23,7 @@
   )
   useNsfwDetailGate(() => data.value?.rate.work_ref.nsfw)
 
+  const { t } = useLocaleText()
   const shareTo = volumeRatePath(volumeId, rateId)
   const dimensions = computed(() =>
     data.value
@@ -30,13 +31,12 @@
           data.value.rate,
           LIGHT_NOVEL_RATE_DIMENSIONS.map(dimension => ({
             ...dimension,
-            label: translate(dimension.label),
+            label: t(dimension.label),
           })),
         )
       : [],
   )
 
-  const { t } = useLocaleText()
   useHikariSeoMeta({
     title: () =>
       data.value

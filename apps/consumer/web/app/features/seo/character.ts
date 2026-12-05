@@ -1,9 +1,9 @@
 import type { CharacterPageData } from '~~/server/api/pages/characters/[id].get'
 import { breadcrumbNode } from './shared'
 import { zhText } from '~/utils/seo'
-import { translate } from '~/utils/i18n'
+import type { translate } from '~/utils/i18n'
 
-export function characterSeo(data: CharacterPageData) {
+export function characterSeo(data: CharacterPageData, t: typeof translate) {
   const c = data.character
   const name = c.trans_name || c.name
   const firstG = data.galgames?.items?.[0]
@@ -15,9 +15,9 @@ export function characterSeo(data: CharacterPageData) {
       : undefined
   const cv = firstG?.actors?.[0]?.name
 
-  const workText = work ? translate('seo.character.work', { work }) : ''
-  const cvText = cv ? translate('seo.character.cv', { cv }) : ''
-  const fallbackDesc = translate('seo.character.description', {
+  const workText = work ? t('seo.character.work', { work }) : ''
+  const cvText = cv ? t('seo.character.cv', { cv }) : ''
+  const fallbackDesc = t('seo.character.description', {
     name,
     work: workText,
     cv: cvText,
@@ -31,14 +31,14 @@ export function characterSeo(data: CharacterPageData) {
 
   return {
     title: work
-      ? translate('seo.character.titleWithWork', { name, work })
-      : translate('seo.character.title', { name }),
+      ? t('seo.character.titleWithWork', { name, work })
+      : t('seo.character.title', { name }),
     headerTitle: name,
     description: [zhText(c.trans_intro), zhText(c.intro), fallbackDesc],
     schema: [
       person,
       breadcrumbNode([
-        { name: translate('seo.home'), item: '/' },
+        { name: t('seo.home'), item: '/' },
         { name, item: `/characters/${c.id}` },
       ]),
     ],

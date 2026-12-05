@@ -1,14 +1,14 @@
 import type { PostPageData } from '~~/server/api/pages/posts/[id].get'
-import { translate } from '~/utils/i18n'
+import type { translate } from '~/utils/i18n'
 import { breadcrumbNode } from './shared'
 
-export function postSeo(data: PostPageData) {
+export function postSeo(data: PostPageData, t: typeof translate) {
   const p = data.post
   const authorName = p.creator?.name
   const excerpt = p.content_meta.excerpt
-  const title = p.title || excerpt || translate('common.kind.shortPost')
-  const byText = authorName ? translate('seo.by', { name: authorName }) : ''
-  const fallbackDesc = translate('seo.post.description', { by: byText })
+  const title = p.title || excerpt || t('common.kind.shortPost')
+  const byText = authorName ? t('seo.by', { name: authorName }) : ''
+  const fallbackDesc = t('seo.post.description', { by: byText })
 
   const article: Record<string, unknown> = { '@type': 'Article', headline: title }
   if (excerpt) article.description = excerpt
@@ -22,7 +22,7 @@ export function postSeo(data: PostPageData) {
     schema: [
       article,
       breadcrumbNode([
-        { name: translate('seo.home'), item: '/' },
+        { name: t('seo.home'), item: '/' },
         { name: title, item: `/posts/${p.id}` },
       ]),
     ],

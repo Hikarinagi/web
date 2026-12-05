@@ -27,8 +27,8 @@
     }
   }
 
-  const seo = computed(() => (data.value ? lightNovelVolumeSeo(data.value) : null))
   const { t } = useLocaleText()
+  const seo = computed(() => (data.value ? lightNovelVolumeSeo(data.value, t) : null))
 
   useHikariSeoMeta({
     title: () => seo.value?.title ?? t('lightNovelVolumes.title'),

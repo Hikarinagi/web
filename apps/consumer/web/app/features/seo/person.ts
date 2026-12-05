@@ -1,9 +1,9 @@
 import type { PeoplePageData } from '~~/server/api/pages/people/[id].get'
 import { breadcrumbNode } from './shared'
 import { zhText } from '~/utils/seo'
-import { translate } from '~/utils/i18n'
+import type { translate } from '~/utils/i18n'
 
-export function personSeo(data: PeoplePageData) {
+export function personSeo(data: PeoplePageData, t: typeof translate) {
   const p = data.person
   const name = p.trans_name || p.name
   const gWorks = data.stats.media.galgame
@@ -12,28 +12,28 @@ export function personSeo(data: PeoplePageData) {
   const hasG = gWorks > 0 || cvChars > 0
   const scope =
     hasG && l
-      ? translate('seo.galgameAndLightNovel')
+      ? t('seo.galgameAndLightNovel')
       : hasG
         ? 'Galgame'
         : l
-          ? translate('common.kind.lightNovel')
+          ? t('common.kind.lightNovel')
           : ''
   const title = scope
-    ? translate('seo.person.title', { name, scope })
-    : translate('seo.person.titlePlain', { name })
+    ? t('seo.person.title', { name, scope })
+    : t('seo.person.titlePlain', { name })
 
   const works = [
     gWorks
-      ? translate('seo.galgameCount', { count: gWorks })
+      ? t('seo.galgameCount', { count: gWorks })
       : cvChars
-        ? translate('seo.person.voices', { count: cvChars })
+        ? t('seo.person.voices', { count: cvChars })
         : '',
-    l ? translate('seo.lightNovelCount', { count: l }) : '',
+    l ? t('seo.lightNovelCount', { count: l }) : '',
   ]
     .filter(Boolean)
-    .join(translate('common.listSeparator'))
-  const worksText = works ? translate('seo.person.works', { works }) : ''
-  const fallbackDesc = translate('seo.person.description', { name, works: worksText })
+    .join(t('common.listSeparator'))
+  const worksText = works ? t('seo.person.works', { works }) : ''
+  const fallbackDesc = t('seo.person.description', { name, works: worksText })
 
   const alt = [p.trans_name && p.name !== p.trans_name ? p.name : '', ...(p.aliases ?? [])].filter(
     Boolean,
@@ -48,7 +48,7 @@ export function personSeo(data: PeoplePageData) {
     schema: [
       person,
       breadcrumbNode([
-        { name: translate('seo.home'), item: '/' },
+        { name: t('seo.home'), item: '/' },
         { name, item: `/people/${p.id}` },
       ]),
     ],

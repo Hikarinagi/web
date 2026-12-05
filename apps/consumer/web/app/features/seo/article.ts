@@ -1,15 +1,15 @@
 import type { ArticlePageData } from '~~/server/api/pages/articles/[id].get'
-import { translate } from '~/utils/i18n'
+import type { translate } from '~/utils/i18n'
 import { breadcrumbNode } from './shared'
 
-export function articleSeo(data: ArticlePageData) {
+export function articleSeo(data: ArticlePageData, t: typeof translate) {
   const a = data.article
   const isReview = Boolean(a.related_galgame_rate_id || a.related_light_novel_rate_id)
   const authorName = a.creator?.name
   const excerpt = a.content_meta.excerpt
-  const kind = translate(isReview ? 'common.kind.review' : 'common.kind.article')
-  const byText = authorName ? translate('seo.by', { name: authorName }) : ''
-  const fallbackDesc = translate('seo.article.description', { by: byText, kind, title: a.title })
+  const kind = t(isReview ? 'common.kind.review' : 'common.kind.article')
+  const byText = authorName ? t('seo.by', { name: authorName }) : ''
+  const fallbackDesc = t('seo.article.description', { by: byText, kind, title: a.title })
 
   const article: Record<string, unknown> = { '@type': 'Article', headline: a.title }
   if (excerpt) article.description = excerpt
@@ -23,7 +23,7 @@ export function articleSeo(data: ArticlePageData) {
     schema: [
       article,
       breadcrumbNode([
-        { name: translate('seo.home'), item: '/' },
+        { name: t('seo.home'), item: '/' },
         { name: a.title, item: `/articles/${a.id}` },
       ]),
     ],

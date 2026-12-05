@@ -1,36 +1,28 @@
 import type { ProducerPageData } from '~~/server/api/pages/producers/[id].get'
 import { breadcrumbNode } from './shared'
 import { zhText } from '~/utils/seo'
-import { translate } from '~/utils/i18n'
+import type { translate } from '~/utils/i18n'
 
-export function producerSeo(data: ProducerPageData) {
+export function producerSeo(data: ProducerPageData, t: typeof translate) {
   const p = data.producer
   const name = p.name
   const g = data.stats.media.galgame
   const l = data.stats.media.light_novel
   const scope =
-    g && l
-      ? translate('seo.galgameAndLightNovel')
-      : g
-        ? 'Galgame'
-        : l
-          ? translate('common.kind.lightNovel')
-          : ''
+    g && l ? t('seo.galgameAndLightNovel') : g ? 'Galgame' : l ? t('common.kind.lightNovel') : ''
   const title = scope
-    ? translate('seo.producer.title', { name, scope })
-    : translate('seo.producer.titlePlain', { name })
+    ? t('seo.producer.title', { name, scope })
+    : t('seo.producer.titlePlain', { name })
 
   const works = [
-    g ? translate('seo.galgameCount', { count: g }) : '',
-    l ? translate('seo.lightNovelCount', { count: l }) : '',
+    g ? t('seo.galgameCount', { count: g }) : '',
+    l ? t('seo.lightNovelCount', { count: l }) : '',
   ]
     .filter(Boolean)
-    .join(translate('common.listSeparator'))
-  const countryText = p.country ? translate('seo.producer.country', { country: p.country }) : ''
-  const worksText = works
-    ? translate('seo.producer.works', { works })
-    : translate('seo.producer.worksPlain')
-  const fallbackDesc = translate('seo.producer.description', {
+    .join(t('common.listSeparator'))
+  const countryText = p.country ? t('seo.producer.country', { country: p.country }) : ''
+  const worksText = works ? t('seo.producer.works', { works }) : t('seo.producer.worksPlain')
+  const fallbackDesc = t('seo.producer.description', {
     name,
     country: countryText,
     works: worksText,
@@ -48,7 +40,7 @@ export function producerSeo(data: ProducerPageData) {
     schema: [
       org,
       breadcrumbNode([
-        { name: translate('seo.home'), item: '/' },
+        { name: t('seo.home'), item: '/' },
         { name, item: `/producers/${p.id}` },
       ]),
     ],

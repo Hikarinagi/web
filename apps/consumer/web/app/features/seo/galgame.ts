@@ -1,7 +1,7 @@
 import type { GalgamePageData } from '~~/server/api/pages/galgames/[id].get'
 import { breadcrumbNode, ratingNode } from './shared'
 import { zhText } from '~/utils/seo'
-import { translate } from '~/utils/i18n'
+import type { translate } from '~/utils/i18n'
 
 function creditName(data: GalgamePageData, roles: string[]) {
   for (const role of roles) {
@@ -11,7 +11,7 @@ function creditName(data: GalgamePageData, roles: string[]) {
   return undefined
 }
 
-export function galgameSeo(data: GalgamePageData) {
+export function galgameSeo(data: GalgamePageData, t: typeof translate) {
   const g = data.galgame
   const name = g.trans_title || g.origin_title
   const developer = creditName(data, ['DEVELOPER', 'PUBLISHER'])
@@ -19,15 +19,15 @@ export function galgameSeo(data: GalgamePageData) {
   const year = g.release_date ? new Date(g.release_date).getFullYear() : undefined
 
   const hasDownload = g.download_resource_count > 0
-  const maker = developer ? translate('seo.galgame.maker', { developer }) : ''
-  const plat = platform ? translate('seo.galgame.platform', { platform }) : ''
+  const maker = developer ? t('seo.galgame.maker', { developer }) : ''
+  const plat = platform ? t('seo.galgame.platform', { platform }) : ''
   const prefix = `${maker}${plat}`
   const head = prefix
-    ? translate('seo.galgame.head', { name, prefix })
-    : translate('seo.galgame.headPlain', { name })
-  const releaseText = year ? translate('seo.galgame.released', { year }) : ''
-  const downloadText = hasDownload ? translate('seo.galgame.download') : ''
-  const fallbackDesc = translate('seo.galgame.description', {
+    ? t('seo.galgame.head', { name, prefix })
+    : t('seo.galgame.headPlain', { name })
+  const releaseText = year ? t('seo.galgame.released', { year }) : ''
+  const downloadText = hasDownload ? t('seo.galgame.download') : ''
+  const fallbackDesc = t('seo.galgame.description', {
     head,
     released: releaseText,
     download: downloadText,
@@ -44,17 +44,17 @@ export function galgameSeo(data: GalgamePageData) {
   if (rating) videoGame.aggregateRating = rating
 
   return {
-    title: translate('seo.galgame.title', {
+    title: t('seo.galgame.title', {
       name,
       developer: developer ? `${developer} ` : '',
-      download: hasDownload ? translate('seo.galgame.titleDownload') : '',
+      download: hasDownload ? t('seo.galgame.titleDownload') : '',
     }),
     headerTitle: name,
     description: [zhText(g.trans_intro), zhText(g.origin_intro), fallbackDesc],
     schema: [
       videoGame,
       breadcrumbNode([
-        { name: translate('seo.home'), item: '/' },
+        { name: t('seo.home'), item: '/' },
         { name: 'Galgame', item: '/galgames' },
         { name, item: `/galgames/${g.id}` },
       ]),
