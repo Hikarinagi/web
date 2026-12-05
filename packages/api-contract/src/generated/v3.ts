@@ -6837,6 +6837,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/wiki/runs/{id}/browser/live": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRunController_live"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/wiki/runs/{id}/changes": {
         parameters: {
             query?: never;
@@ -46131,6 +46147,33 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["RunBrowserDto"];
                 };
+            };
+        };
+    };
+    AdminRunController_live: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The live view of the session browser window, captured from the screen of the tools host while the window is open: a multipart stream whose image/jpeg parts are frames (x-width and x-height give the page area in CSS pixels; a frame comes at least every 2 seconds) and whose application/json parts are { page: { url, title } } when the page changes and { pointer: { x, y, phase, seq } } when the bot moves or clicks the pointer, in page pixels; the stream ends when the window closes */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The window is not open, or the tools host has no browser or cannot be reached */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

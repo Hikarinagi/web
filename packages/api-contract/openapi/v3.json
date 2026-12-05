@@ -88506,6 +88506,32 @@
         ]
       }
     },
+    "/api/v3/admin/wiki/runs/{id}/browser/live": {
+      "get": {
+        "operationId": "AdminRunController_live",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The live view of the session browser window, captured from the screen of the tools host while the window is open: a multipart stream whose image/jpeg parts are frames (x-width and x-height give the page area in CSS pixels; a frame comes at least every 2 seconds) and whose application/json parts are { page: { url, title } } when the page changes and { pointer: { x, y, phase, seq } } when the bot moves or clicks the pointer, in page pixels; the stream ends when the window closes"
+          },
+          "204": {
+            "description": "The window is not open, or the tools host has no browser or cannot be reached"
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
     "/api/v3/admin/wiki/runs/{id}/changes": {
       "get": {
         "operationId": "AdminRunController_getChanges",
