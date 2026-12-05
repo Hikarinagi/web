@@ -3,8 +3,11 @@ import { IntlMessageFormat } from 'intl-messageformat'
 import type { MessageKeyOf, MessagesOf, SharedLocale } from '../locales'
 import { date } from '../locales/zh-CN/date'
 import { editSummary } from '../locales/zh-CN/edit-summary'
+import { email } from '../locales/zh-CN/email'
 import { notification } from '../locales/zh-CN/notification'
+import { openPlatform } from '../locales/zh-CN/open-platform'
 import { review } from '../locales/zh-CN/review'
+import { telegram } from '../locales/zh-CN/telegram'
 import { wikiAgent } from '../locales/zh-CN/wiki-agent'
 
 export const NOTIFICATION_MESSAGES = { 'zh-CN': notification } satisfies Record<
@@ -25,6 +28,21 @@ export const REVIEW_MESSAGES = { 'zh-CN': review } satisfies Record<
 export const WIKI_AGENT_MESSAGES = { 'zh-CN': wikiAgent } satisfies Record<
   SharedLocale,
   MessagesOf<typeof wikiAgent>
+>
+
+export const EMAIL_MESSAGES = { 'zh-CN': email } satisfies Record<
+  SharedLocale,
+  MessagesOf<typeof email>
+>
+
+export const OPEN_PLATFORM_MESSAGES = { 'zh-CN': openPlatform } satisfies Record<
+  SharedLocale,
+  MessagesOf<typeof openPlatform>
+>
+
+export const TELEGRAM_MESSAGES = { 'zh-CN': telegram } satisfies Record<
+  SharedLocale,
+  MessagesOf<typeof telegram>
 >
 
 const DATE_PATTERNS = { 'zh-CN': date } satisfies Record<SharedLocale, MessagesOf<typeof date>>

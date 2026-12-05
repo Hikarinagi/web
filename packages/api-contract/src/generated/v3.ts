@@ -747,7 +747,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** 获取各数据库最近一次成功定时备份的临时下载地址 */
+        /** Temporary download addresses of the latest successful scheduled backup of each database */
         get: operations["AdminBackupController_getLatest"];
         put?: never;
         post?: never;
@@ -12684,7 +12684,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** 条目变更事件流 */
+        /** Entry change event stream */
         get: operations["catalog.changes"];
         put?: never;
         post?: never;
@@ -12701,7 +12701,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** 角色详情 */
+        /** Character detail */
         get: operations["character.get"];
         put?: never;
         post?: never;
@@ -12718,7 +12718,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Galgame 详情 */
+        /** Galgame detail */
         get: operations["galgame.get"];
         put?: never;
         post?: never;
@@ -12735,7 +12735,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Galgame 角色 */
+        /** Galgame characters */
         get: operations["galgame.characters.list"];
         put?: never;
         post?: never;
@@ -12752,7 +12752,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Galgame 开发商 */
+        /** Galgame developers */
         get: operations["galgame.developers.list"];
         put?: never;
         post?: never;
@@ -12769,7 +12769,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Galgame 厂商 */
+        /** Galgame producers */
         get: operations["galgame.producers.list"];
         put?: never;
         post?: never;
@@ -12786,7 +12786,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Galgame 相关作品 */
+        /** Galgame related works */
         get: operations["galgame.relations.list"];
         put?: never;
         post?: never;
@@ -12820,7 +12820,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** 轻小说详情 */
+        /** Light novel detail */
         get: operations["light-novel.get"];
         put?: never;
         post?: never;
@@ -12837,7 +12837,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** 轻小说角色 */
+        /** Light novel characters */
         get: operations["light-novel.characters.list"];
         put?: never;
         post?: never;
@@ -12854,7 +12854,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** 轻小说人物 */
+        /** Light novel people */
         get: operations["light-novel.people.list"];
         put?: never;
         post?: never;
@@ -12871,7 +12871,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** 轻小说厂商 */
+        /** Light novel producers */
         get: operations["light-novel.producers.list"];
         put?: never;
         post?: never;
@@ -12888,7 +12888,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** 轻小说分卷 */
+        /** Light novel volumes */
         get: operations["light-novel.volumes.list"];
         put?: never;
         post?: never;
@@ -12905,7 +12905,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** 漫画详情 */
+        /** Manga detail */
         get: operations["manga.get"];
         put?: never;
         post?: never;
@@ -12922,7 +12922,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** 漫画角色 */
+        /** Manga characters */
         get: operations["manga.characters.list"];
         put?: never;
         post?: never;
@@ -12939,7 +12939,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** 漫画人物 */
+        /** Manga people */
         get: operations["manga.people.list"];
         put?: never;
         post?: never;
@@ -12956,7 +12956,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** 漫画厂商 */
+        /** Manga producers */
         get: operations["manga.producers.list"];
         put?: never;
         post?: never;
@@ -12973,7 +12973,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** 漫画单行本 */
+        /** Manga volumes */
         get: operations["manga.volumes.list"];
         put?: never;
         post?: never;
@@ -12990,7 +12990,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** 人物详情 */
+        /** Person detail */
         get: operations["person.get"];
         put?: never;
         post?: never;
@@ -13007,7 +13007,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** 厂商详情 */
+        /** Producer detail */
         get: operations["producer.get"];
         put?: never;
         post?: never;
@@ -13024,7 +13024,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** 条目搜索 */
+        /** Entry search */
         get: operations["search"];
         put?: never;
         post?: never;
@@ -13041,7 +13041,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** 公开资料 */
+        /** Public profile */
         get: operations["user.profile.get"];
         put?: never;
         post?: never;
@@ -13058,10 +13058,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** 收藏夹列表 */
+        /** List collections */
         get: operations["user.collection.list"];
         put?: never;
-        /** 创建收藏夹 */
+        /** Create a collection */
         post: operations["user.collection.create"];
         delete?: never;
         options?: never;
@@ -13076,15 +13076,15 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** 收藏夹详情 */
+        /** Collection detail */
         get: operations["user.collection.get"];
         put?: never;
         post?: never;
-        /** 删除收藏夹 */
+        /** Delete a collection */
         delete: operations["user.collection.remove"];
         options?: never;
         head?: never;
-        /** 修改收藏夹 */
+        /** Update a collection */
         patch: operations["user.collection.update"];
         trace?: never;
     };
@@ -13096,10 +13096,10 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** 将 Galgame 收入收藏夹 */
+        /** Add a Galgame to a collection */
         put: operations["user.collection.galgame.add"];
         post?: never;
-        /** 从收藏夹移除 Galgame */
+        /** Remove a Galgame from a collection */
         delete: operations["user.collection.galgame.remove"];
         options?: never;
         head?: never;
@@ -13113,7 +13113,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** 收藏夹内的条目 */
+        /** Entries in a collection */
         get: operations["user.collection.items.list"];
         put?: never;
         post?: never;
@@ -13131,10 +13131,10 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** 将轻小说收入收藏夹 */
+        /** Add a light novel to a collection */
         put: operations["user.collection.light-novel.add"];
         post?: never;
-        /** 从收藏夹移除轻小说 */
+        /** Remove a light novel from a collection */
         delete: operations["user.collection.light-novel.remove"];
         options?: never;
         head?: never;
@@ -13149,10 +13149,10 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** 将漫画收入收藏夹 */
+        /** Add a manga to a collection */
         put: operations["user.collection.manga.add"];
         post?: never;
-        /** 从收藏夹移除漫画 */
+        /** Remove a manga from a collection */
         delete: operations["user.collection.manga.remove"];
         options?: never;
         head?: never;
@@ -13166,7 +13166,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** 状态与评分记录 */
+        /** Status and rating records */
         get: operations["user.rate.list"];
         put?: never;
         post?: never;
@@ -13186,8 +13186,8 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * 批量记录 Galgame 的状态与评分
-         * @description 每次 1 至 100 条，同一作品不能重复出现。各条按请求顺序逐条写入，规则与单条写入相同，某条失败不影响其余各条，结果按请求顺序返回。
+         * Record the status and rating of Galgames in bulk
+         * @description 1 to 100 items per call, with no work repeated. Items are written one by one in request order under the same rules as a single write; a failed item does not affect the others, and results come back in request order.
          */
         post: operations["user.rate.galgame.batch"];
         delete?: never;
@@ -13203,15 +13203,15 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Galgame 的状态与评分 */
+        /** Status and rating of a Galgame */
         get: operations["user.rate.galgame.get"];
         /**
-         * 记录 Galgame 的状态与评分
-         * @description 只更新请求体中出现的字段，未出现的字段保留原值，可为空的字段传入 null 即可清空。状态为 PLAN（想玩）时不能带有评分。
+         * Record the status and rating of a Galgame
+         * @description Only fields present in the request body are updated; absent fields keep their values, and a nullable field is cleared by passing null. A rating is not allowed while the status is PLAN (want to play).
          */
         put: operations["user.rate.galgame.upsert"];
         post?: never;
-        /** 撤回 Galgame 的记录 */
+        /** Withdraw the record of a Galgame */
         delete: operations["user.rate.galgame.withdraw"];
         options?: never;
         head?: never;
@@ -13228,8 +13228,8 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * 批量记录轻小说的状态与评分
-         * @description 每次 1 至 100 条，同一作品不能重复出现。各条按请求顺序逐条写入，规则与单条写入相同，某条失败不影响其余各条，结果按请求顺序返回。
+         * Record the status and rating of light novels in bulk
+         * @description 1 to 100 items per call, with no work repeated. Items are written one by one in request order under the same rules as a single write; a failed item does not affect the others, and results come back in request order.
          */
         post: operations["user.rate.light-novel.batch"];
         delete?: never;
@@ -13245,15 +13245,15 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** 轻小说的状态与评分 */
+        /** Status and rating of a light novel */
         get: operations["user.rate.light-novel.get"];
         /**
-         * 记录轻小说的状态与评分
-         * @description 只更新请求体中出现的字段，未出现的字段保留原值，可为空的字段传入 null 即可清空。状态为 PLAN（想读）时不能带有评分。
+         * Record the status and rating of a light novel
+         * @description Only fields present in the request body are updated; absent fields keep their values, and a nullable field is cleared by passing null. A rating is not allowed while the status is PLAN (want to read).
          */
         put: operations["user.rate.light-novel.upsert"];
         post?: never;
-        /** 撤回轻小说的记录 */
+        /** Withdraw the record of a light novel */
         delete: operations["user.rate.light-novel.withdraw"];
         options?: never;
         head?: never;
@@ -13270,8 +13270,8 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * 批量记录漫画的状态与评分
-         * @description 每次 1 至 100 条，同一作品不能重复出现。各条按请求顺序逐条写入，规则与单条写入相同，某条失败不影响其余各条，结果按请求顺序返回。
+         * Record the status and rating of manga in bulk
+         * @description 1 to 100 items per call, with no work repeated. Items are written one by one in request order under the same rules as a single write; a failed item does not affect the others, and results come back in request order.
          */
         post: operations["user.rate.manga.batch"];
         delete?: never;
@@ -13287,15 +13287,15 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** 漫画的状态与评分 */
+        /** Status and rating of a manga */
         get: operations["user.rate.manga.get"];
         /**
-         * 记录漫画的状态与评分
-         * @description 只更新请求体中出现的字段，未出现的字段保留原值，可为空的字段传入 null 即可清空。状态为 PLAN（想读）时不能带有评分。
+         * Record the status and rating of a manga
+         * @description Only fields present in the request body are updated; absent fields keep their values, and a nullable field is cleared by passing null. A rating is not allowed while the status is PLAN (want to read).
          */
         put: operations["user.rate.manga.upsert"];
         post?: never;
-        /** 撤回漫画的记录 */
+        /** Withdraw the record of a manga */
         delete: operations["user.rate.manga.withdraw"];
         options?: never;
         head?: never;
@@ -16963,11 +16963,11 @@ export interface components {
             result: "ok" | "unset" | "rejected" | "failed";
         };
         AddAiModelRouteDto: {
-            /** @description 每百万 token 美元 */
+            /** @description USD per million tokens */
             input_price?: number;
-            /** @description 每百万 token 美元 */
+            /** @description USD per million tokens */
             output_price?: number;
-            /** @description 关闭时跟随模型目录的价格 */
+            /** @description When off, prices follow the model catalog */
             price_manual?: boolean;
             protocol: components["schemas"]["AiProtocol"];
             provider_id: number;
@@ -17014,7 +17014,7 @@ export interface components {
             user_id: number;
         };
         AdjustAiCreditDto: {
-            /** @description 正数增加，负数扣减 */
+            /** @description A positive amount adds, a negative one deducts */
             amount: number;
             reason: string;
         };
@@ -17042,21 +17042,21 @@ export interface components {
             name: string;
             output_limit: number | null;
             reasoning: boolean;
-            /** @description 按备用顺序 */
+            /** @description In fallback order */
             routes: components["schemas"]["AiRouteDto"][];
             scenes: components["schemas"]["AiModelSceneDto"][];
-            /** @description 最近 24 小时场景调用的统计 */
+            /** @description Stats of scene calls in the last 24 hours */
             stats: components["schemas"]["AiStatsDto"];
             tool_call: boolean;
             vision: boolean;
         };
         AdminAiToolDetailDto: {
             default_timeout_ms: number;
-            /** @description 提供给模型的描述 */
+            /** @description Description given to the model */
             description: string;
             /** @enum {string} */
             group: "site" | "member" | "bangumi" | "vndb" | "openbd" | "web" | "wiki";
-            /** @description 由模型填写的参数 */
+            /** @description Arguments filled in by the model */
             input: {
                 [key: string]: unknown;
             };
@@ -17066,10 +17066,10 @@ export interface components {
             min_timeout_ms: number;
             scenes: components["schemas"]["AiToolSceneDto"][];
             settings: components["schemas"]["AiToolSettingDto"][];
-            /** @description 最近 7 天的统计 */
+            /** @description Stats of the last 7 days */
             stats: components["schemas"]["AiToolStatsDto"];
             /**
-             * @description 工具的配置状态
+             * @description Configuration state of the tool
              * @enum {string}
              */
             status: "ok" | "no_service" | "all_unavailable" | "bangumi_disconnected";
@@ -17081,10 +17081,10 @@ export interface components {
             key: string;
             label: string;
             scenes: components["schemas"]["AiToolSceneDto"][];
-            /** @description 最近 7 天的统计 */
+            /** @description Stats of the last 7 days */
             stats: components["schemas"]["AiToolStatsDto"];
             /**
-             * @description 工具的配置状态
+             * @description Configuration state of the tool
              * @enum {string}
              */
             status: "ok" | "no_service" | "all_unavailable" | "bangumi_disconnected";
@@ -17166,7 +17166,7 @@ export interface components {
             avatar_url: string | null;
             /** Format: date-time */
             created_at: string;
-            /** @description 该身份的应用数上限覆盖值，null 表示跟随全局配置 */
+            /** @description Override of the app limit for this identity; null follows the global setting */
             developer_app_limit: number | null;
             /** Format: email */
             email: string;
@@ -17185,7 +17185,7 @@ export interface components {
             auth_web_url: string | null;
             bcrypt_cost: number;
             cdn_host: string | null;
-            /** @description 每个开发者可创建的应用数上限，0 表示关闭自助创建 */
+            /** @description Apps each developer can create; 0 turns off self-service creation */
             developer_app_limit: number;
             email_provider: string;
             email_provider_api_key_set: boolean;
@@ -17194,21 +17194,21 @@ export interface components {
             email_sender_name: string | null;
             forbidden_email_domains: string[];
             issuer: string | null;
-            /** @description 登录页浅色背景图对象存储 key */
+            /** @description Object storage key of the light sign-in background */
             login_background: string | null;
-            /** @description 登录页深色背景图对象存储 key */
+            /** @description Object storage key of the dark sign-in background */
             login_background_dark: string | null;
-            /** @description 登录页深色背景图 CDN 地址 */
+            /** @description CDN address of the dark sign-in background */
             login_background_dark_url: string | null;
-            /** @description 登录页浅色背景图 CDN 地址 */
+            /** @description CDN address of the light sign-in background */
             login_background_url: string | null;
             /**
-             * @description 浅色主题下登录表单所在侧
+             * @description Side of the sign-in form in the light theme
              * @enum {string}
              */
             login_form_side: "left" | "right";
             /**
-             * @description 深色主题下登录表单所在侧
+             * @description Side of the sign-in form in the dark theme
              * @enum {string}
              */
             login_form_side_dark: "left" | "right";
@@ -17337,22 +17337,22 @@ export interface components {
             user: components["schemas"]["AdminLotteryWinnerUserDto"];
         };
         AdminLotteryWinnerUserDto: {
-            /** @description 头像 */
+            /** @description Avatar */
             avatar: components["schemas"]["MediaAssetDto"] | null;
             /** Format: date-time */
             created_at: string;
-            /** @description 当前佩戴的徽章 */
+            /** @description Badges worn now */
             equipped_badges: components["schemas"]["EquippedBadgeDto"][];
-            /** @description 当前佩戴的头像框 */
+            /** @description Avatar frame worn now */
             equipped_frame: components["schemas"]["EquippedFrameDto"] | null;
-            /** @description 用户 ID */
+            /** @description User ID */
             id: number;
-            /** @description 用户名 */
+            /** @description Username */
             name: string;
-            /** @description 昵称 */
+            /** @description Nickname */
             nickname: string | null;
             /**
-             * @description 用户角色
+             * @description User role
              * @enum {string}
              */
             role: "USER" | "ADMIN" | "SUPER_ADMIN";
@@ -17373,7 +17373,7 @@ export interface components {
             id: number;
             is_active: boolean;
             last_page: number;
-            /** @description 这一话在来源的标题 */
+            /** @description Title of this chapter on the source */
             name: string | null;
             page_count: number;
             source_chapter_id: string;
@@ -17551,7 +17551,7 @@ export interface components {
             other_names: string[];
             /** Format: date */
             publication_date: string | null;
-            /** @description 出版状态编码 */
+            /** @description Publication status code */
             publication_status: string | null;
             readers: number;
             related: components["schemas"]["AdminMangaSummaryDto"][];
@@ -17569,7 +17569,7 @@ export interface components {
             other_names: string[];
             /** Format: date */
             publication_date: string | null;
-            /** @description 出版状态编码 */
+            /** @description Publication status code */
             publication_status: string | null;
             readers: number;
             staff: components["schemas"]["AdminMangaStaffMarkDto"][];
@@ -17716,7 +17716,7 @@ export interface components {
             name_cn: string | null;
             /** Format: date */
             publication_date: string | null;
-            /** @description 出版状态编码 */
+            /** @description Publication status code */
             publication_status: string | null;
             readers: number;
             staff: components["schemas"]["AdminMangaStaffMarkDto"][];
@@ -17724,7 +17724,7 @@ export interface components {
         AdminMangaStaffMarkDto: {
             ai_names: string[];
             art: boolean;
-            /** @description 制作信息编码 */
+            /** @description Credit code */
             code: string;
             credited: boolean;
             name: string;
@@ -17760,7 +17760,7 @@ export interface components {
             id: number;
             is_active: boolean;
             last_page: number;
-            /** @description 这一话在来源的标题 */
+            /** @description Title of this chapter on the source */
             name: string | null;
             page_count: number;
             source_key: string;
@@ -17784,7 +17784,7 @@ export interface components {
             nsfw: boolean;
             origin_country: string | null;
             primary_source_key: string | null;
-            /** @description 出版状态编码 */
+            /** @description Publication status code */
             publication_status: string | null;
             recent_errors: components["schemas"]["AdminMangaWorkErrorDto"][];
             views: number;
@@ -17813,7 +17813,7 @@ export interface components {
             name_cn: string | null;
             origin_country: string | null;
             pending_count: number;
-            /** @description 出版状态编码 */
+            /** @description Publication status code */
             publication_status: string | null;
             /** Format: date-time */
             updated_at: string;
@@ -17847,10 +17847,10 @@ export interface components {
             /** Format: date-time */
             created_at: string;
             height: number | null;
-            /** @description 外链所在 host;内部对象键为 null */
+            /** @description Host of the external link; null for an internal object key */
             host: string | null;
             id: number;
-            /** @description src 仍是第三方外链(尚未落库到对象存储) */
+            /** @description src is still a third-party link (not yet stored in object storage) */
             is_external: boolean;
             /** @enum {string} */
             kind: "GENERAL" | "EMOJI" | "MANGA_PAGE";
@@ -17868,10 +17868,10 @@ export interface components {
             /** Format: date-time */
             created_at: string;
             height: number | null;
-            /** @description 外链所在 host;内部对象键为 null */
+            /** @description Host of the external link; null for an internal object key */
             host: string | null;
             id: number;
-            /** @description src 仍是第三方外链(尚未落库到对象存储) */
+            /** @description src is still a third-party link (not yet stored in object storage) */
             is_external: boolean;
             /** @enum {string} */
             kind: "GENERAL" | "EMOJI" | "MANGA_PAGE";
@@ -17881,9 +17881,9 @@ export interface components {
             width: number | null;
         };
         AdminMediaStatsDto: {
-            /** @description src 仍为外链、待落库的数量 */
+            /** @description Count whose src is still an external link waiting to be stored */
             external: number;
-            /** @description 已落库到对象存储的数量 */
+            /** @description Count already stored in object storage */
             internal: number;
             total: number;
         };
@@ -17898,11 +17898,20 @@ export interface components {
             session_set: boolean;
             source_key: string;
         };
+        AdminNovelSourceAccountProfileDto: {
+            coin: number | null;
+            level: number;
+            name: string;
+        };
         AdminNovelSourceAccountTestDto: {
             daily_limit: number | null;
             downloads_today: number | null;
-            message: string;
+            /** @description Error text the source returned, for FAILED and KEY_ACCEPTED */
+            message: string | null;
             ok: boolean;
+            /** @description Account the source signed in, for SIGNED_IN_AS */
+            profile: components["schemas"]["AdminNovelSourceAccountProfileDto"] | null;
+            result: components["schemas"]["NovelSourceAccountCheck"];
         };
         AdminNovelSourceLinkCreatedDto: {
             id: number;
@@ -17986,7 +17995,7 @@ export interface components {
             name: string;
             name_cn: string | null;
             primary_source_key: string | null;
-            /** @description 作品的各版本套，原版在前 */
+            /** @description Volume sets of the work, the original first */
             sets: components["schemas"]["VolumeSetRefDto"][];
             volumes: components["schemas"]["AdminNovelWorkVolumeDto"][];
         };
@@ -18011,7 +18020,7 @@ export interface components {
             id: number;
             /** @enum {string} */
             matched_by: "TITLE" | "AUTHOR" | "ISBN" | "NUMBER" | "COVER" | "LLM" | "MANUAL";
-            /** @description 来源所属的版本套，为空时按原版那一套对齐分卷 */
+            /** @description Volume set of the source; when null, volumes align with the original set */
             set_entry_id: number | null;
             source_key: string;
             source_series_id: string;
@@ -18027,7 +18036,7 @@ export interface components {
             name: string | null;
             name_cn: string | null;
             publication_date: string | null;
-            /** @description 分卷所在的版本套 */
+            /** @description Volume set the volume belongs to */
             set_entry_id: number | null;
             sources: components["schemas"]["AdminNovelWorkVolumeSourceDto"][];
             volume_number: number | null;
@@ -18051,11 +18060,11 @@ export interface components {
         };
         AdminOauthProviderDto: {
             authorize_endpoint: string | null;
-            /** @description 按钮品牌色 #RRGGBB */
+            /** @description Button brand color #RRGGBB */
             button_color: string | null;
             button_label: string | null;
             button_logo_key: string | null;
-            /** @description CDN 预览地址 */
+            /** @description CDN preview address */
             button_logo_url: string | null;
             button_style: string | null;
             client_id: string;
@@ -18089,9 +18098,9 @@ export interface components {
             id: number;
             is_first_party: boolean;
             logo_key: string | null;
-            /** @description CDN 预览地址 */
+            /** @description CDN preview address */
             logo_url: string | null;
-            /** @description 公开 API 每分钟请求上限；null 使用服务端默认值 */
+            /** @description Open API requests per minute; null uses the server default */
             open_throttle_limit: number | null;
             owner_id: number | null;
             post_logout_redirect_uris: string[];
@@ -18104,11 +18113,11 @@ export interface components {
         };
         AdminOpenUsageDto: {
             client_id: string;
-            /** @description 单小时请求数的峰值，用于判断离额度还有多远 */
+            /** @description Peak requests in a single hour, to see how far it is from the limit */
             peak_hour_requests: number;
-            /** @description 窗口内的开放 API 请求总数 */
+            /** @description Open API requests in the window */
             requests: number;
-            /** @description 其中被限流拒绝的次数 */
+            /** @description Of those, requests refused by the rate limit */
             throttled: number;
         };
         AdminPointRecordItemDto: {
@@ -18163,14 +18172,14 @@ export interface components {
             updated_at: string;
         };
         AdminPromoSlideCandidateDto: {
-            /** @description 已经是轮播项 */
+            /** @description Already a slide */
             added: boolean;
             /** @description 封面列表，按得票数由高到低排序 */
             covers: components["schemas"]["GalgameCoverRelationDto"][];
             /** @description Galgame ID */
             id: number;
             maker: string | null;
-            /** @description 用作品自己的资料做轮播项时缺的资料 */
+            /** @description What is missing to make a slide from the work's own data */
             missing: ("LOGO" | "IMAGE" | "INTRO")[];
             /** @description 是否为NSFW 内容 */
             nsfw: boolean;
@@ -18191,13 +18200,13 @@ export interface components {
         };
         AdminPromoSlideDto: {
             action_label: string | null;
-            /** @description 运营指定的横幅图 */
+            /** @description Banner image chosen by the operators */
             banner: components["schemas"]["MediaAssetDto"] | null;
             /** Format: date-time */
             created_at: string;
             created_by: components["schemas"]["UserRefDto"] | null;
             description: string | null;
-            /** @description 停留的秒数；为空时按默认时长 */
+            /** @description Seconds to stay; the default duration when null */
             duration_seconds: number | null;
             /** Format: date-time */
             end_at: string | null;
@@ -18208,7 +18217,7 @@ export interface components {
             kind: components["schemas"]["PromoSlideKind"];
             link: string | null;
             logo: components["schemas"]["MediaAssetDto"] | null;
-            /** @description 作品轮播项缺的资料：标题徽标、横幅图、文案；缺任一项时不在首页显示 */
+            /** @description What a work slide is missing: title logo, banner image, copy; with any missing it is not shown on the home page */
             missing: ("LOGO" | "IMAGE" | "INTRO")[];
             open_in_new: boolean;
             partner: components["schemas"]["PromoPartner"] | null;
@@ -18222,14 +18231,14 @@ export interface components {
         AdminPromoSlideWorkDto: {
             /** @description 封面列表，按得票数由高到低排序 */
             covers: components["schemas"]["GalgameCoverRelationDto"][];
-            /** @description 游戏条目编号 */
+            /** @description Game entry ID */
             entry_id: number;
             genre: string | null;
             /** @description Galgame ID */
             id: number;
-            /** @description 可公开的示例 CG */
+            /** @description Sample CGs that can be shown publicly */
             images: components["schemas"]["RatedMediaAssetDto"][];
-            /** @description 简介开头，中文简介优先 */
+            /** @description Opening of the introduction, the Chinese one first */
             intro: string | null;
             logos: components["schemas"]["GalgameLogoDto"][];
             maker: string | null;
@@ -18277,7 +18286,7 @@ export interface components {
             epub_sha: string | null;
             id: number;
             light_novel_title: string | null;
-            /** @description 阅读器/Rito 运行时快照 */
+            /** @description Runtime snapshot of the reader and Rito */
             metadata: {
                 [key: string]: unknown;
             };
@@ -18298,7 +18307,7 @@ export interface components {
             epub_sha: string | null;
             id: number;
             light_novel_title: string | null;
-            /** @description 阅读器/Rito 运行时快照 */
+            /** @description Runtime snapshot of the reader and Rito */
             metadata: {
                 [key: string]: unknown;
             };
@@ -18347,39 +18356,39 @@ export interface components {
             welcome_text: string;
         };
         AdminUploadResultDto: {
-            /** @description 对应 MediaAsset id；持久化为媒体 FK 时使用（不入个人媒体库） */
+            /** @description Matching MediaAsset id; used when saving a media foreign key (not added to the personal media library) */
             id: number;
-            /** @description 对象存储 key；持久化到目标字段，前端用 CDN host 拼接展示 */
+            /** @description Object storage key; saved to the target field, and the frontend joins it with the CDN host to display it */
             key: string;
         };
         AdminUserDetailDto: {
-            /** @description 头像 */
+            /** @description Avatar */
             avatar: components["schemas"]["MediaAssetDto"] | null;
             bio: string | null;
             /** Format: date-time */
             created_at: string;
-            /** @description 当前佩戴的徽章 */
+            /** @description Badges worn now */
             equipped_badges: components["schemas"]["EquippedBadgeDto"][];
-            /** @description 当前佩戴的头像框 */
+            /** @description Avatar frame worn now */
             equipped_frame: components["schemas"]["EquippedFrameDto"] | null;
-            /** @description 个人主页的头图 */
+            /** @description Header image of the profile page */
             head_cover: components["schemas"]["MediaAssetDto"] | null;
-            /** @description 用户 ID */
+            /** @description User ID */
             id: number;
             is_bot: boolean;
-            /** @description 手机端个人主页的头图 */
+            /** @description Header image of the profile page on mobile */
             mobile_head_cover: components["schemas"]["MediaAssetDto"] | null;
             moderation_counts: components["schemas"]["ModerationCountDto"][];
-            /** @description 用户名 */
+            /** @description Username */
             name: string;
-            /** @description 昵称 */
+            /** @description Nickname */
             nickname: string | null;
             permission_groups: components["schemas"]["UserPermissionGroupDto"][];
-            /** @description 直接授予该用户的权限键(不含角色 / 权限组继承的部分) */
+            /** @description Permission keys granted to this user directly (excluding those inherited from roles or permission groups) */
             permissions: string[];
             reports_against: number;
             /**
-             * @description 用户角色
+             * @description User role
              * @enum {string}
              */
             role: "USER" | "ADMIN" | "SUPER_ADMIN";
@@ -18388,22 +18397,22 @@ export interface components {
             status: "ACTIVE" | "INACTIVE" | "BANNED";
         };
         AdminUserItemDto: {
-            /** @description 头像 */
+            /** @description Avatar */
             avatar: components["schemas"]["MediaAssetDto"] | null;
             /** Format: date-time */
             created_at: string;
-            /** @description 当前佩戴的徽章 */
+            /** @description Badges worn now */
             equipped_badges: components["schemas"]["EquippedBadgeDto"][];
-            /** @description 当前佩戴的头像框 */
+            /** @description Avatar frame worn now */
             equipped_frame: components["schemas"]["EquippedFrameDto"] | null;
-            /** @description 用户 ID */
+            /** @description User ID */
             id: number;
-            /** @description 用户名 */
+            /** @description Username */
             name: string;
-            /** @description 昵称 */
+            /** @description Nickname */
             nickname: string | null;
             /**
-             * @description 用户角色
+             * @description User role
              * @enum {string}
              */
             role: "USER" | "ADMIN" | "SUPER_ADMIN";
@@ -18487,9 +18496,9 @@ export interface components {
             id: number;
         };
         AiAddResultDto: {
-            /** @description 新建的线路 */
+            /** @description Routes created */
             route_ids: number[];
-            /** @description 该渠道上已有线路的上游模型 ID */
+            /** @description Upstream model IDs of the routes already on this provider */
             skipped: string[];
         };
         AiAdjustmentDto: {
@@ -18498,9 +18507,9 @@ export interface components {
             error_kind: components["schemas"]["AiErrorKind"];
             id: number;
             kind: components["schemas"]["AiAdjustmentKind"];
-            /** @description 调整前的协议 */
+            /** @description Protocol before the adaptation */
             previous: string | null;
-            /** @description 新的协议、不再发送的参数或 json */
+            /** @description New protocol, a parameter no longer sent, or json */
             value: string;
         };
         /** @enum {string} */
@@ -18510,23 +18519,23 @@ export interface components {
         };
         AiBreakdownRowDto: {
             cost_usd: number;
-            /** @description 总耗时的 P95 */
+            /** @description P95 of the total duration */
             duration_ms: number | null;
             failures: number;
             first_token_ms: number | null;
             input_tokens: number;
-            /** @description 模型、渠道或用户的 ID，场景为标识 */
+            /** @description ID of the model, provider or user; the key for a scene */
             key: string;
             label: string;
             output_tokens: number;
             requests: number;
-            /** @description 按模型汇总时为备用顺序中的渠道名称 */
+            /** @description Provider names in fallback order when grouped by model */
             routes: string[];
         };
         AiBudgetAccountDto: {
             /** @enum {string|null} */
             binding: "five_hour" | "week" | "month" | null;
-            /** @description 现在每小时可用，美元 */
+            /** @description Available per hour now, in USD */
             hourly: number | null;
             provider: components["schemas"]["AiBudgetProviderDto"];
             /** Format: date-time */
@@ -18536,20 +18545,20 @@ export interface components {
         };
         AiBudgetDto: {
             accounts: components["schemas"]["AiBudgetAccountDto"][];
-            /** @description 各渠道现在每小时可用之和，美元 */
+            /** @description Sum of what every provider can spend per hour now, in USD */
             capacity: number;
-            /** @description 是否有渠道登记了额度上限 */
+            /** @description Whether any provider has a quota cap set */
             configured: boolean;
             /**
              * Format: date-time
-             * @description 下一次进入或离开高峰的时刻
+             * @description Next time peak hours start or end
              */
             next_switch: string | null;
             peak: boolean;
-            /** @description 线上功能每小时预留，美元 */
+            /** @description Hourly reserve for live features, in USD */
             reserve: number;
             today: components["schemas"]["AiBudgetTodayDto"];
-            /** @description 每小时分给维基机器人，美元 */
+            /** @description Hourly share for the wiki bot, in USD */
             wiki: number;
         };
         AiBudgetProviderDto: {
@@ -18557,9 +18566,9 @@ export interface components {
             name: string;
         };
         AiBudgetTodayDto: {
-            /** @description 不由维基任务发起的调用，美元 */
+            /** @description Calls not started by wiki tasks, in USD */
             online: number;
-            /** @description 维基任务发起的调用，美元 */
+            /** @description Calls started by wiki tasks, in USD */
             wiki: number;
         };
         AiCatalogModelDto: {
@@ -18568,10 +18577,10 @@ export interface components {
             decision: boolean;
             input_price: number | null;
             lab: string;
-            /** @description 已添加的站内模型 */
+            /** @description Site model already added */
             model_id: number | null;
             name: string;
-            /** @description 提供此模型的渠道 */
+            /** @description Providers offering this model */
             offers: components["schemas"]["AiCatalogOfferDto"][];
             output_price: number | null;
             reasoning: boolean;
@@ -18617,25 +18626,25 @@ export interface components {
             adjustments: components["schemas"]["AiCreditAdjustmentDto"][];
             balance: number;
             daily_free: number;
-            /** @description 今天使用的免费积分 */
+            /** @description Free credits used today */
             free_used: number;
             held: number;
             holds: components["schemas"]["AiCreditHoldDto"][];
             /** Format: date-time */
             last_used_at: string | null;
-            /** @description 累计购买的积分 */
+            /** @description Credits bought in total */
             purchased: number;
             purchases: components["schemas"]["AiCreditPurchaseDto"][];
             user: components["schemas"]["AiUserRefDto"];
         };
         AiCreditAccountDto: {
             balance: number;
-            /** @description 今天使用的免费积分 */
+            /** @description Free credits used today */
             free_used: number;
             held: number;
             /** Format: date-time */
             last_used_at: string | null;
-            /** @description 累计购买的积分 */
+            /** @description Credits bought in total */
             purchased: number;
             user: components["schemas"]["AiUserRefDto"];
         };
@@ -18683,15 +18692,15 @@ export interface components {
             points: number;
         };
         AiCreditSummaryDto: {
-            /** @description 全部用户的积分余额 */
+            /** @description Credit balance of all users */
             balance: number;
-            /** @description 进行中的预扣 */
+            /** @description Holds in progress */
             held: number;
-            /** @description 本月售出的积分 */
+            /** @description Credits sold this month */
             sold_month: number;
-            /** @description 本月售出积分收取的光点 */
+            /** @description Points collected for credits sold this month */
             sold_points_month: number;
-            /** @description 本月已结算的积分 */
+            /** @description Credits settled this month */
             spent_month: number;
         };
         AiCreditsDto: {
@@ -18723,14 +18732,14 @@ export interface components {
             decision: boolean;
             input_price: number | null;
             lab: string | null;
-            /** @description 已有的站内模型 */
+            /** @description Existing site model */
             model_id: number | null;
             name: string;
             output_price: number | null;
             protocol: components["schemas"]["AiProtocol"];
             protocols: components["schemas"]["AiProtocol"][];
             reasoning: boolean;
-            /** @description 该渠道上已有的线路 */
+            /** @description Existing route on this provider */
             route_id: number | null;
             tool_call: boolean;
             upstream_id: string;
@@ -18743,12 +18752,12 @@ export interface components {
         AiDiscoveryErrorDto: {
             detail: string;
             kind: components["schemas"]["AiErrorKind"];
-            /** @description 上游返回的错误消息 */
+            /** @description Error message returned upstream */
             message: string;
         };
         AiErrorDto: {
             kind: components["schemas"]["AiErrorKind"];
-            /** @description 上游返回的错误消息 */
+            /** @description Error message returned upstream */
             message: string;
         };
         /** @enum {string} */
@@ -18768,10 +18777,10 @@ export interface components {
         };
         AiMetricsDto: {
             cost_usd: number;
-            /** @description 期间内已结算的用户积分 */
+            /** @description User credits settled in the period */
             credits_spent: number;
             failures: number;
-            /** @description 成功请求首字耗时的中位数 */
+            /** @description Median time to first token of successful requests */
             first_token_ms: number | null;
             requests: number;
         };
@@ -18802,34 +18811,34 @@ export interface components {
             key: string;
             label: string;
             /**
-             * @description 主模型、默认模型或用户可选
+             * @description Main model, default model or user-selectable
              * @enum {string}
              */
             role: "primary" | "default" | "choice";
         };
         AiOverviewDto: {
             current: components["schemas"]["AiMetricsDto"];
-            /** @description 紧邻的上一周期 */
+            /** @description The preceding period */
             previous: components["schemas"]["AiMetricsDto"];
         };
         AiPeakHoursDto: {
-            /** @description 星期，0 为周日，按 UTC */
+            /** @description Weekdays, 0 is Sunday, in UTC */
             days: number[];
-            /** @description 开始时刻 HH:MM，UTC */
+            /** @description Start time HH:MM, UTC */
             from: string;
-            /** @description 结束时刻 HH:MM，UTC */
+            /** @description End time HH:MM, UTC */
             to: string;
         };
         AiPeakHoursInputDto: {
-            /** @description 星期，0 为周日，按 UTC */
+            /** @description Weekdays, 0 is Sunday, in UTC */
             days: number[];
-            /** @description 开始时刻 HH:MM，UTC */
+            /** @description Start time HH:MM, UTC */
             from: string;
-            /** @description 结束时刻 HH:MM，UTC，可为 24:00 */
+            /** @description End time HH:MM, UTC; may be 24:00 */
             to: string;
         };
         AiPlaygroundDto: {
-            /** @description 与请求中的目标一一对应 */
+            /** @description One per target in the request, in the same order */
             results: components["schemas"]["AiPlaygroundResultDto"][];
         };
         AiPlaygroundMessageDto: {
@@ -18838,20 +18847,20 @@ export interface components {
             role: "user" | "assistant";
         };
         AiPlaygroundResultDto: {
-            /** @description 按时间先后的全部尝试 */
+            /** @description All attempts in time order */
             attempts: components["schemas"]["AiRequestDto"][];
             error: components["schemas"]["AiErrorDto"] | null;
             ok: boolean;
             output: string | null;
         };
         AiPlaygroundTargetDto: {
-            /** @description 场景标识，或模型、线路的 ID */
+            /** @description Scene key, or a model or route ID */
             id: string;
             /** @enum {string} */
             kind: "scene" | "model" | "route";
         };
         /**
-         * @description 该类型的渠道只能使用的协议
+         * @description The only protocol a provider of this kind can use
          * @enum {string}
          */
         AiProtocol: "CHAT" | "RESPONSES" | "MESSAGES" | "GEMINI" | "DECISION";
@@ -18877,39 +18886,39 @@ export interface components {
             /** Format: date-time */
             created_at: string;
             enabled: boolean;
-            /** @description 每 5 小时的额度上限，美元 */
+            /** @description Quota cap per 5 hours, in USD */
             five_hour_limit: number | null;
-            /** @description 该类型的渠道只能使用的协议 */
+            /** @description The only protocol a provider of this kind can use */
             fixed_protocol: components["schemas"]["AiProtocol"] | null;
-            /** @description 每次请求附带的请求头 */
+            /** @description Headers sent with every request */
             headers: components["schemas"]["AiProviderHeaderDto"][];
             id: number;
-            /** @description 密钥的首尾几位 */
+            /** @description First and last few characters of the key */
             key_hint: string;
             kind: components["schemas"]["AiProviderKind"];
             /** Format: date-time */
             last_used_at: string | null;
-            /** @description 每月的额度上限，美元 */
+            /** @description Monthly quota cap, in USD */
             monthly_limit: number | null;
             /**
              * Format: date-time
-             * @description 服务商显示的某一次每月重置时间
+             * @description One monthly reset time shown by the provider
              */
             monthly_reset_at: string | null;
             name: string;
             price_multiplier: number;
             route_counts: components["schemas"]["AiRouteCountsDto"];
             routes: components["schemas"]["AiRouteDto"][];
-            /** @description 最近 24 小时场景调用的统计 */
+            /** @description Stats of scene calls in the last 24 hours */
             stats: components["schemas"]["AiStatsDto"];
             suspended_kinds: components["schemas"]["AiErrorKind"][];
-            /** @description 该渠道上的上游模型 ID */
+            /** @description Upstream model IDs on this provider */
             upstream_ids: string[];
-            /** @description 每周的额度上限，美元 */
+            /** @description Weekly quota cap, in USD */
             weekly_limit: number | null;
             /**
              * Format: date-time
-             * @description 服务商显示的某一次每周重置时间
+             * @description One weekly reset time shown by the provider
              */
             weekly_reset_at: string | null;
         };
@@ -18921,38 +18930,38 @@ export interface components {
             /** Format: date-time */
             created_at: string;
             enabled: boolean;
-            /** @description 每 5 小时的额度上限，美元 */
+            /** @description Quota cap per 5 hours, in USD */
             five_hour_limit: number | null;
-            /** @description 该类型的渠道只能使用的协议 */
+            /** @description The only protocol a provider of this kind can use */
             fixed_protocol: components["schemas"]["AiProtocol"] | null;
-            /** @description 每次请求附带的请求头 */
+            /** @description Headers sent with every request */
             headers: components["schemas"]["AiProviderHeaderDto"][];
             id: number;
-            /** @description 密钥的首尾几位 */
+            /** @description First and last few characters of the key */
             key_hint: string;
             kind: components["schemas"]["AiProviderKind"];
             /** Format: date-time */
             last_used_at: string | null;
-            /** @description 每月的额度上限，美元 */
+            /** @description Monthly quota cap, in USD */
             monthly_limit: number | null;
             /**
              * Format: date-time
-             * @description 服务商显示的某一次每月重置时间
+             * @description One monthly reset time shown by the provider
              */
             monthly_reset_at: string | null;
             name: string;
             price_multiplier: number;
             route_counts: components["schemas"]["AiRouteCountsDto"];
-            /** @description 最近 24 小时场景调用的统计 */
+            /** @description Stats of scene calls in the last 24 hours */
             stats: components["schemas"]["AiStatsDto"];
             suspended_kinds: components["schemas"]["AiErrorKind"][];
-            /** @description 该渠道上的上游模型 ID */
+            /** @description Upstream model IDs on this provider */
             upstream_ids: string[];
-            /** @description 每周的额度上限，美元 */
+            /** @description Weekly quota cap, in USD */
             weekly_limit: number | null;
             /**
              * Format: date-time
-             * @description 服务商显示的某一次每周重置时间
+             * @description One weekly reset time shown by the provider
              */
             weekly_reset_at: string | null;
         };
@@ -18974,17 +18983,17 @@ export interface components {
         AiQuotaDto: {
             /** @enum {string|null} */
             binding: "five_hour" | "week" | "month" | null;
-            /** @description 现在每小时可用，美元 */
+            /** @description Available per hour now, in USD */
             hourly: number | null;
             /** Format: date-time */
             recovers_at: string | null;
-            /** @description 用量是否来自服务商回报 */
+            /** @description Whether the usage comes from the provider's report */
             reported: boolean;
             /** @enum {string} */
             status: "ok" | "exhausted" | "unlimited";
             /**
              * Format: date-time
-             * @description 服务商回复额度用完的时间
+             * @description When the provider reported the quota as used up
              */
             suspended_at: string | null;
             windows: components["schemas"]["AiQuotaUsageDto"][];
@@ -18992,13 +19001,13 @@ export interface components {
         AiQuotaUsageDto: {
             /**
              * Format: date-time
-             * @description 滚动计算时最早一笔移出的时间
+             * @description When the earliest charge leaves the rolling window
              */
             frees_at: string | null;
             limit: number;
             /**
              * Format: date-time
-             * @description 按登记的重置时间算出的下次重置
+             * @description Next reset, computed from the recorded reset time
              */
             resets_at: string | null;
             used: number;
@@ -19012,14 +19021,14 @@ export interface components {
             scene: string;
             scene_label: string;
             /**
-             * @description 每千字或每页
+             * @description Per thousand characters or per page
              * @enum {string}
              */
             unit: "kchar" | "page";
         };
         AiRequestDetailDto: {
             adaptation: string | null;
-            /** @description 同一次调用中的全部尝试 */
+            /** @description All attempts in the same call */
             attempts: components["schemas"]["AiRequestDto"][];
             cache_read_tokens: number;
             cache_write_tokens: number;
@@ -19030,7 +19039,7 @@ export interface components {
             duration_ms: number;
             error_detail: string | null;
             error_kind: components["schemas"]["AiErrorKind"] | null;
-            /** @description 上游返回的错误消息 */
+            /** @description Error message returned upstream */
             error_message: string | null;
             finish_reason: string | null;
             first_token_ms: number | null;
@@ -19039,7 +19048,7 @@ export interface components {
             model: components["schemas"]["AiModelRefDto"] | null;
             ok: boolean;
             output_tokens: number;
-            /** @description 超过保留期后为空 */
+            /** @description Null after the retention period */
             payload: components["schemas"]["AiRequestPayloadDto"] | null;
             protocol: components["schemas"]["AiProtocol"];
             provider: components["schemas"]["AiRequestProviderRefDto"] | null;
@@ -19048,9 +19057,9 @@ export interface components {
             scene: string | null;
             scene_label: string | null;
             source: components["schemas"]["AiRequestSource"];
-            /** @description Telegram 会话 ID */
+            /** @description Telegram chat ID */
             telegram_chat_id: number | null;
-            /** @description Telegram 用户 ID */
+            /** @description Telegram user ID */
             telegram_user_id: number | null;
             tool_calls: components["schemas"]["AiToolCallDto"][];
             upstream_id: string;
@@ -19065,7 +19074,7 @@ export interface components {
             created_at: string;
             duration_ms: number;
             error_kind: components["schemas"]["AiErrorKind"] | null;
-            /** @description 上游返回的错误消息 */
+            /** @description Error message returned upstream */
             error_message: string | null;
             first_token_ms: number | null;
             id: string;
@@ -19079,19 +19088,19 @@ export interface components {
             scene: string | null;
             scene_label: string | null;
             source: components["schemas"]["AiRequestSource"];
-            /** @description Telegram 会话 ID */
+            /** @description Telegram chat ID */
             telegram_chat_id: number | null;
-            /** @description Telegram 用户 ID */
+            /** @description Telegram user ID */
             telegram_user_id: number | null;
             upstream_id: string;
             user: components["schemas"]["AiUserRefDto"] | null;
         };
         AiRequestPayloadDto: {
-            /** @description 决策请求的状态与问题 */
+            /** @description State and questions of a decision request */
             decision: {
                 [key: string]: unknown;
             } | null;
-            /** @description 附带的图片数量 */
+            /** @description Number of attached images */
             images: number;
             messages: components["schemas"]["AiMessageDto"][];
             output: string | null;
@@ -19105,7 +19114,7 @@ export interface components {
         /** @enum {string} */
         AiRequestSource: "SCENE" | "CHECK" | "PLAYGROUND";
         AiRequestSummaryDto: {
-            /** @description 分桶宽度（毫秒） */
+            /** @description Bucket width in milliseconds */
             bucket_ms: number;
             buckets: components["schemas"]["AiSeriesBucketDto"][];
             stats: components["schemas"]["AiStatsDto"];
@@ -19115,9 +19124,9 @@ export interface components {
         };
         AiResolvedModelDto: {
             canonical_id: string | null;
-            /** @description 模型目录中的名称 */
+            /** @description Name in the model catalog */
             catalog_name: string | null;
-            /** @description 对应的站内模型，null 表示新模型 */
+            /** @description Matching site model; null for a new model */
             model_id: number | null;
             model_name: string | null;
             upstream_id: string;
@@ -19141,19 +19150,19 @@ export interface components {
             id: number;
             input_price: number;
             json_mode: boolean;
-            /** @description 最近一次请求，含检测 */
+            /** @description Latest request, probes included */
             last: components["schemas"]["AiLastRequestDto"] | null;
             model: components["schemas"]["AiRouteModelDto"];
-            /** @description 渠道的上游模型清单中是否仍有此模型，尚未同步清单时为空 */
+            /** @description Whether the provider's upstream model list still has this model; null before the list is synced */
             offered: boolean | null;
             output_price: number;
-            /** @description 高峰时段与高峰单价 */
+            /** @description Peak hours and peak prices */
             peak: components["schemas"]["AiRoutePeakDto"] | null;
             price_manual: boolean;
             priority: number;
             protocol: components["schemas"]["AiProtocol"];
             provider: components["schemas"]["AiProviderRefDto"];
-            /** @description 最近 24 小时场景调用的统计 */
+            /** @description Stats of scene calls in the last 24 hours */
             stats: components["schemas"]["AiStatsDto"];
             status: components["schemas"]["AiRouteStatus"];
             /** Format: date-time */
@@ -19161,7 +19170,7 @@ export interface components {
             status_kind: components["schemas"]["AiErrorKind"] | null;
             status_message: string | null;
             upstream_id: string;
-            /** @description 这条线路是否接受图片输入 */
+            /** @description Whether this route accepts image input */
             vision: boolean;
         };
         AiRouteItemDto: {
@@ -19178,31 +19187,31 @@ export interface components {
             vision: boolean;
         };
         AiRouteOrderDto: {
-            /** @description 此模型全部线路的 ID，按备用顺序 */
+            /** @description IDs of all routes of this model, in fallback order */
             ids: number[];
         };
         AiRoutePeakDto: {
             cache_read_price: number | null;
             hours: components["schemas"]["AiPeakHoursDto"][];
-            /** @description 每百万 token 美元 */
+            /** @description USD per million tokens */
             input_price: number;
             /**
              * Format: date-time
-             * @description 下一次进入或离开高峰的时刻
+             * @description Next time peak hours start or end
              */
             next_switch: string | null;
-            /** @description 现在是否在高峰时段 */
+            /** @description Whether it is peak hours now */
             now: boolean;
-            /** @description 每百万 token 美元 */
+            /** @description USD per million tokens */
             output_price: number;
         };
         AiRoutePeakInputDto: {
-            /** @description 每百万 token 美元 */
+            /** @description USD per million tokens */
             cache_read_price?: number | null;
             hours: components["schemas"]["AiPeakHoursInputDto"][];
-            /** @description 每百万 token 美元 */
+            /** @description USD per million tokens */
             input_price: number;
-            /** @description 每百万 token 美元 */
+            /** @description USD per million tokens */
             output_price: number;
         };
         /** @enum {string} */
@@ -19211,30 +19220,30 @@ export interface components {
             /** @enum {string} */
             billing: "user" | "platform";
             choices: components["schemas"]["AiModelRefDto"][];
-            /** @description 不能使用工具的场景为空 */
+            /** @description Null for a scene that cannot use tools */
             default_max_tool_calls: number | null;
-            /** @description 实际生效的模型 */
+            /** @description Model in effect */
             effective: components["schemas"]["AiModelRefDto"] | null;
             key: string;
             label: string;
             max_output_tokens: number | null;
-            /** @description 为空时采用场景的默认值 */
+            /** @description Null uses the scene default */
             max_tool_calls: number | null;
-            /** @description 为场景单独设置的模型 */
+            /** @description Model set for this scene */
             model: components["schemas"]["AiModelRefDto"] | null;
             /** @enum {string} */
             output: "object" | "text" | "decision";
-            /** @description 实际生效的模型无法用于此场景的原因 */
+            /** @description Why the model in effect cannot serve this scene */
             problem: string | null;
             /** @description Whether the scene must run on a model that can call tools */
             requires_tools: boolean;
-            /** @description 固定使用的线路 */
+            /** @description Pinned route */
             route: components["schemas"]["AiSceneRouteDto"] | null;
-            /** @description 最近 24 小时的统计 */
+            /** @description Stats of the last 24 hours */
             stats: components["schemas"]["AiStatsDto"];
             temperature: number | null;
             timeout_ms: number | null;
-            /** @description 场景可以使用的工具；不能使用工具的场景为空 */
+            /** @description Tools the scene can use; null for a scene that cannot use tools */
             tools: components["schemas"]["AiSceneToolDto"][];
             vision: boolean;
         };
@@ -19248,7 +19257,7 @@ export interface components {
             key: string;
         };
         AiSceneToolDto: {
-            /** @description 前提条件已满足，例如网页搜索有可用的搜索服务 */
+            /** @description Prerequisites are met, such as web search having a search service available */
             available: boolean;
             enabled: boolean;
             /** @enum {string} */
@@ -19278,9 +19287,9 @@ export interface components {
             checked_at: string | null;
             /** Format: date-time */
             cooldown_until: string | null;
-            /** @description 最近 30 天的费用 */
+            /** @description Cost over the last 30 days */
             cost_30d: number;
-            /** @description 非密钥凭据的值 */
+            /** @description Values of non-secret credentials */
             credentials: {
                 [key: string]: string;
             };
@@ -19295,13 +19304,13 @@ export interface components {
             };
             position: number;
             price_per_1k: number | null;
-            /** @description 密钥的前 3 位与后 4 位 */
+            /** @description First 3 and last 4 characters of the key */
             secret_hints: {
                 [key: string]: string;
             };
             service: components["schemas"]["AiSearchService"];
             status: components["schemas"]["AiSearchProviderStatus"];
-            /** @description 今日计费的查询次数 */
+            /** @description Billed queries today */
             today_calls: number;
         };
         /** @enum {string} */
@@ -19320,7 +19329,7 @@ export interface components {
             error_message: string | null;
             ok: boolean;
             results: components["schemas"]["AiSearchHitDto"][];
-            /** @description 测试通过时与所测取值绑定的测试令牌 */
+            /** @description Test token bound to the tested values when the test passes */
             token: string | null;
         };
         AiSeriesBucketDto: {
@@ -19332,22 +19341,22 @@ export interface components {
             requests: number;
         };
         AiSeriesDto: {
-            /** @description 分桶宽度（毫秒） */
+            /** @description Bucket width in milliseconds */
             bucket_ms: number;
             buckets: components["schemas"]["AiSeriesBucketDto"][];
             models: components["schemas"]["AiSeriesModelDto"][];
         };
         AiSeriesModelDto: {
-            /** @description 与分桶一一对应的费用 */
+            /** @description Cost of each bucket, in bucket order */
             costs: number[];
             label: string | null;
-            /** @description 费用最高的几个模型之外的合并为空 */
+            /** @description Null for the merged rest beyond the costliest models */
             model_id: number | null;
         };
         AiStatsDto: {
             cost_usd: number;
             failures: number;
-            /** @description 成功请求首字耗时的中位数 */
+            /** @description Median time to first token of successful requests */
             first_token_ms: number | null;
             requests: number;
         };
@@ -19766,7 +19775,7 @@ export interface components {
             enqueued: number;
         };
         BackfillTriggerDto: {
-            /** @description 忽略 located_at 冷却，强制重试找不到源的条目 */
+            /** @description Ignore the located_at cooldown and retry entries with no source found */
             force?: boolean;
             /** @default 100 */
             limit: number;
@@ -19779,7 +19788,7 @@ export interface components {
         BackupDownloadItemDto: {
             /** @enum {string} */
             database: "MAIN" | "IDENTITY";
-            /** @description 对象存储临时下载地址 */
+            /** @description Temporary download address in object storage */
             download_url: string;
         };
         BackupRunItemDto: {
@@ -19807,11 +19816,11 @@ export interface components {
             keep_last: number;
             keep_monthly: number;
             keep_weekly: number;
-            /** @description 6 段 cron 表达式(秒在最前) */
+            /** @description Six-field cron expression, seconds first */
             schedule: string;
         };
         BangumiAuthorizeUrlDto: {
-            /** @description Bangumi OAuth 授权页 URL,前端跳转后回调 redirect_uri */
+            /** @description URL of the Bangumi OAuth consent page; after the redirect it calls back redirect_uri */
             authorize_url: string;
         };
         BangumiConnectDto: {
@@ -19819,13 +19828,13 @@ export interface components {
             state: string;
         };
         BangumiStatusDto: {
-            /** @description 是否已配置 client_id */
+            /** @description Whether client_id is configured */
             client_id_set: boolean;
-            /** @description 是否已连接(库中有有效 token) */
+            /** @description Whether connected (a valid token is stored) */
             connected: boolean;
             /**
              * Format: date-time
-             * @description access_token 到期时间(ISO)
+             * @description When access_token expires (ISO)
              */
             token_expires_at: string | null;
         };
@@ -20100,7 +20109,7 @@ export interface components {
             type: string;
         };
         /**
-         * @description upsert 后应重读资源详情；delete 表示资源已不可见；merge 表示资源并入 merged_to_id
+         * @description After upsert, read the resource detail again; delete means the resource is no longer visible; merge means it was merged into merged_to_id
          * @enum {string}
          */
         CatalogEventKind: "UPSERT" | "DELETE" | "MERGE";
@@ -20113,12 +20122,12 @@ export interface components {
             op: string;
         };
         CatalogOriginStatDto: {
-            /** @description 策略判定为上架的条目数 */
+            /** @description Entries the policy lists */
             listed: number;
             origin_country: string | null;
-            /** @description 其中站点真正能读到的作品数 */
+            /** @description Of those, works the site can actually read */
             readable: number;
-            /** @description 未删除的条目数 */
+            /** @description Entries not deleted */
             total: number;
         };
         CatalogRecomputeResultDto: {
@@ -20183,9 +20192,9 @@ export interface components {
             username: string;
         };
         ChapterSourceRetryDto: {
-            /** @description 只重试该漫画的失败章节 */
+            /** @description Retry only the failed chapters of this manga */
             manga_id?: number;
-            /** @description 只重试该源的失败章节 */
+            /** @description Retry only the failed chapters of this source */
             source_key?: string;
         };
         ChapterSourceRetryResultDto: {
@@ -20672,7 +20681,7 @@ export interface components {
         };
         ContentContextDto: {
             images: string[];
-            note: string | null;
+            note: components["schemas"]["ContextNoteDto"] | null;
             references: components["schemas"]["ContextRefDto"][];
             reply_to: components["schemas"]["ContextReplyToDto"] | null;
             subject: components["schemas"]["ContextRefDto"] | null;
@@ -20736,18 +20745,32 @@ export interface components {
             emoji_sets: components["schemas"]["EmojiSetDisplayResDto"][];
             entity_summaries: components["schemas"]["EntitySummariesResDto"];
         };
+        ContextNoteDto: {
+            /** @description Excerpt of the topic description */
+            description: string | null;
+            /** @description Items in the favorite collection */
+            items: number | null;
+            /** @description The rating is marked as a spoiler */
+            spoiler: boolean;
+            /** @enum {string|null} */
+            status: "GOING" | "COMPLETED" | "ON_HOLD" | "DROPPED" | "PLAN" | null;
+            /** @description Times the topic has been used */
+            uses: number | null;
+        };
         ContextRefDto: {
             cover: string | null;
             id: number;
             kind: string;
             title: string;
+            /** @description Volume number to show after the title when the volume has no name */
+            volume_number?: number | null;
         };
         ContextReplyToDto: {
             author: components["schemas"]["UserRefDto"] | null;
             excerpt: string;
         };
         /**
-         * @description 发生变更的资源类型
+         * @description Type of the changed resource
          * @enum {string}
          */
         ContributionResourceType: "GALGAME" | "LIGHT_NOVEL" | "LIGHT_NOVEL_VOLUME" | "MANGA" | "MANGA_VOLUME" | "MANGA_CHAPTER" | "PERSON" | "PRODUCER" | "CHARACTER" | "TAG";
@@ -20817,11 +20840,11 @@ export interface components {
             pair_id?: number | null;
         };
         CreateAiModelDto: {
-            /** @description 模型目录中的规范 ID */
+            /** @description Canonical ID in the model catalog */
             canonical_id: string;
             description?: string | null;
             name: string;
-            /** @description 按备用顺序 */
+            /** @description In fallback order */
             routes: components["schemas"]["AiModelRouteDto"][];
         };
         CreateAiProviderDto: {
@@ -20830,9 +20853,9 @@ export interface components {
             base_url?: string | null;
             /** @description Fields set in the body of every request sent through the channel */
             body_fields?: components["schemas"]["AiProviderBodyFieldItemDto"][];
-            /** @description 模型目录中的服务商 */
+            /** @description Provider in the model catalog */
             catalog_provider_id?: string | null;
-            /** @description 每次请求附带的请求头 */
+            /** @description Headers sent with every request */
             headers?: components["schemas"]["AiProviderHeaderItemDto"][];
             kind: components["schemas"]["AiProviderKind"];
             name: string;
@@ -20850,7 +20873,7 @@ export interface components {
             };
             price_per_1k?: number | null;
             service: components["schemas"]["AiSearchService"];
-            /** @description 测试接口返回的测试令牌 */
+            /** @description Test token returned by the test endpoint */
             test_token: string;
         };
         CreateArticleDto: {
@@ -20938,7 +20961,7 @@ export interface components {
         CreateDiscoveryLabelDto: {
             kind: components["schemas"]["DiscoveryLabelKind"];
             name: string;
-            /** @description 出版条漫译本的文库 */
+            /** @description An imprint that publishes translated webtoons */
             translated_webtoon?: boolean;
         };
         CreateDownloadTaskDto: {
@@ -21119,9 +21142,9 @@ export interface components {
         };
         CreateNovelSourceLinkDto: {
             light_novel_id: number;
-            /** @description 关联到作品的哪一套，必须属于该作品；不填时关联原版那一套 */
+            /** @description Which set of the work to link, which must belong to the work; the original set when omitted */
             set_entry_id?: number | null;
-            /** @description 源站书号，或包含书号的源站链接 */
+            /** @description Book ID on the source site, or a source link that contains it */
             source: string;
             source_key: string;
         };
@@ -21137,32 +21160,32 @@ export interface components {
         };
         CreateOauthProviderDto: {
             authorize_endpoint?: string | null;
-            /** @description 按钮品牌色 #RRGGBB */
+            /** @description Button brand color #RRGGBB */
             button_color?: string | null;
             button_label?: string | null;
-            /** @description 对象存储 key */
+            /** @description Object storage key */
             button_logo_key?: string | null;
-            /** @description 按钮样式预设名 */
+            /** @description Name of the button style preset */
             button_style?: string | null;
             client_id: string;
-            /** @description 加密存储于 IdP；响应中不回显 */
+            /** @description Stored encrypted in the IdP; never echoed in responses */
             client_secret?: string;
             display_name: string;
             enabled?: boolean;
             /**
-             * @description 协议方言：standard 或 kungal（JSON 信封）
+             * @description Protocol flavor: standard, or kungal (JSON envelope)
              * @enum {string}
              */
             flavor?: "standard" | "kungal";
-            /** @description OIDC 自动发现 issuer */
+            /** @description Issuer for OIDC discovery */
             issuer_url?: string | null;
             jwks_uri?: string | null;
-            /** @description 稳定标识符，如 google；创建后不可修改 */
+            /** @description Stable identifier such as google; cannot change after creation */
             provider_id: string;
-            /** @description 空格分隔，默认 openid profile email */
+            /** @description Space-separated; defaults to openid profile email */
             scopes?: string;
             token_endpoint?: string | null;
-            /** @description 信任该源邮箱已验证（源不返回 email_verified 时） */
+            /** @description Trust emails from this source as verified (when it returns no email_verified) */
             trust_email_verified?: boolean;
             userinfo_endpoint?: string | null;
         };
@@ -21175,9 +21198,9 @@ export interface components {
             enabled?: boolean;
             grant_types: string[];
             is_first_party?: boolean;
-            /** @description 对象存储 key */
+            /** @description Object storage key */
             logo_key?: string | null;
-            /** @description 公开 API 每分钟请求上限；null 使用服务端默认值 */
+            /** @description Open API requests per minute; null uses the server default */
             open_throttle_limit?: number | null;
             post_logout_redirect_uris?: string[];
             redirect_uris: string[];
@@ -21244,20 +21267,20 @@ export interface components {
         };
         CreatePromoSlideDto: {
             action_label?: string | null;
-            /** @description 横幅图 */
+            /** @description Banner image */
             banner_id?: number | null;
             description?: string | null;
-            /** @description 停留的秒数，3 到 120；为空时按默认时长 */
+            /** @description Seconds to stay, 3 to 120; the default duration when null */
             duration_seconds?: number | null;
             end_at?: string | null;
-            /** @description 作品轮播项的游戏 */
+            /** @description Game of a work slide */
             galgame_id?: number | null;
             is_active?: boolean;
             is_ad?: boolean;
             kind: components["schemas"]["PromoSlideKind"];
-            /** @description 站内路径或 http(s) 网址 */
+            /** @description Site path or http(s) URL */
             link?: string | null;
-            /** @description 自定义轮播项的标题图 */
+            /** @description Title image of a custom slide */
             logo_id?: number | null;
             open_in_new?: boolean;
             partner?: components["schemas"]["PromoPartner"] | null;
@@ -21324,9 +21347,9 @@ export interface components {
             chat_id: number;
             enabled: boolean;
             kind: components["schemas"]["TelegramScheduleKind"];
-            /** @description 北京时间 HH:mm */
+            /** @description Beijing time HH:mm */
             time: string;
-            /** @description 1 为星期一，7 为星期日；空数组表示每天 */
+            /** @description 1 is Monday, 7 is Sunday; an empty array means every day */
             weekdays: number[];
         };
         CreateTopicDto: {
@@ -21374,7 +21397,7 @@ export interface components {
             status: string;
         };
         /**
-         * @description 发行日期的精度；只到年或月的，release_date 是当年 1 月 1 日或当月 1 日
+         * @description Precision of the release date; for a year or month only, release_date is January 1 of the year or the 1st of the month
          * @enum {string}
          */
         DatePrecision: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY";
@@ -21565,14 +21588,14 @@ export interface components {
             };
         };
         DiscoveryCountersDto: {
-            /** @description 内容有变的来源记录数 */
+            /** @description Source records whose content changed */
             changed: number;
             date_changes: number;
             doubtful: number;
             failed: number;
-            /** @description 来源已不再列出的来源记录数 */
+            /** @description Source records the source no longer lists */
             gone: number;
-            /** @description 新登记的线索数 */
+            /** @description Leads newly recorded */
             leads: number;
             new: number;
             new_volumes: number;
@@ -21591,7 +21614,7 @@ export interface components {
             /** @enum {string} */
             edition: "package" | "download" | "limited" | "trial" | "other";
             partial: string | null;
-            /** @description 页面原文 */
+            /** @description Original text of the page */
             quote: string;
         };
         DiscoveryLabelCountDto: {
@@ -21609,9 +21632,9 @@ export interface components {
         /** @enum {string} */
         DiscoveryLabelKind: "LIGHT_NOVEL" | "COMICS";
         DiscoveryLabelPreviewDto: {
-            /** @description 按改动后的名单，上一次 JPRO 运行会多收的记录数 */
+            /** @description Records the last JPRO run would have added under the changed list */
             admitted: number;
-            /** @description 按改动后的名单，上一次 JPRO 运行会少收的记录数 */
+            /** @description Records the last JPRO run would have left out under the changed list */
             dropped: number;
             run_id: number | null;
         };
@@ -21621,7 +21644,7 @@ export interface components {
             id: number;
             /** Format: date-time */
             last_read_at: string | null;
-            /** @description 页面上写日期的那句话 */
+            /** @description The sentence on the page that gives the date */
             says: string | null;
             status: components["schemas"]["DiscoveryPageStatus"];
             url: string;
@@ -21659,7 +21682,7 @@ export interface components {
             comics_labels: components["schemas"]["DiscoveryLabelDto"][];
             light_novel_labels: components["schemas"]["DiscoveryLabelDto"][];
             policy: components["schemas"]["DiscoveryPolicyDto"];
-            /** @description 近 30 天 JPRO 被拒文库及次数 */
+            /** @description Imprints JPRO rejected in the last 30 days and how often */
             turned_away: components["schemas"]["DiscoveryLabelCountDto"][];
         };
         DiscoveryRunBriefDto: {
@@ -21688,7 +21711,7 @@ export interface components {
             started_at: string;
             status: components["schemas"]["DiscoveryRunStatus"];
             trigger: components["schemas"]["DiscoveryTrigger"];
-            /** @description 被拒文库及次数 */
+            /** @description Rejected imprints and how often */
             turned_away: components["schemas"]["DiscoveryLabelCountDto"][];
             /** Format: date-time */
             until: string | null;
@@ -21730,21 +21753,21 @@ export interface components {
         /** @enum {string} */
         DiscoverySection: "GALGAME" | "LIGHT_NOVEL" | "MANGA";
         DiscoverySectionStatDto: {
-            /** @description 近 7 天新增的条目 */
+            /** @description Entries added in the last 7 days */
             added_7d: number;
-            /** @description 近 7 天跟随的改期 */
+            /** @description Date changes followed in the last 7 days */
             date_changes_7d: number;
-            /** @description 书音提交、仍在审核中的请求 */
+            /** @description Requests the wiki bot submitted that are still under review */
             in_review: number;
             section: components["schemas"]["DiscoverySection"];
-            /** @description 未来 30 天内发售、站内已有的条目 */
+            /** @description Entries on the site released within the next 30 days */
             upcoming_30d: number;
         };
         DiscoverySourceDto: {
-            /** @description 所需的密钥已配置 */
+            /** @description The required keys are configured */
             configured: boolean;
             enabled: boolean;
-            /** @description 近 7 天失败的运行数 */
+            /** @description Failed runs in the last 7 days */
             errors_7d: number;
             first_hand: boolean;
             key: components["schemas"]["DiscoverySourceKey"];
@@ -21757,9 +21780,9 @@ export interface components {
             /** Format: date-time */
             permitted_at: string | null;
             permitter: components["schemas"]["UserRefDto"] | null;
-            /** @description 该来源保存的来源记录数 */
+            /** @description Source records kept for this source */
             records: number;
-            /** @description 已有可用的采集实现 */
+            /** @description A working collector exists */
             runnable: boolean;
             schedule: string;
             sections: components["schemas"]["DiscoverySection"][];
@@ -21770,7 +21793,7 @@ export interface components {
         DiscoveryTrigger: "CRON" | "MANUAL" | "ANCHOR";
         DiscoveryTriggerResultDto: {
             run_id: number;
-            /** @description 为 false 时同一来源已有进行中的运行 */
+            /** @description False when a run of the same source is already in progress */
             started: boolean;
         };
         DismissRunQuestionDto: {
@@ -21903,13 +21926,13 @@ export interface components {
             series_id: number;
         };
         DownloadStatsDto: {
-            /** @description 统计窗口的天数 */
+            /** @description Days in the window */
             days: number;
-            /** @description 窗口内新授权的内容字节数 */
+            /** @description Content bytes newly granted in the window */
             granted_bytes: number;
-            /** @description 窗口内再次保存过的任务数 */
+            /** @description Jobs saved again in the window */
             resaved: number;
-            /** @description 窗口内创建的下载任务数 */
+            /** @description Download jobs created in the window */
             tasks: number;
         };
         DownloadTaskDto: {
@@ -22501,11 +22524,11 @@ export interface components {
         };
         EpubBulkDto: {
             /**
-             * @description curate 标记已校订；uncurate 取消校订；remove 下架并删除文件
+             * @description curate marks as curated; uncurate removes the mark; remove takes the files down and deletes them
              * @enum {string}
              */
             action: "curate" | "uncurate" | "remove";
-            /** @description 分卷 ID */
+            /** @description Volume IDs */
             ids: number[];
         };
         EpubCorrectionDto: {
@@ -22520,9 +22543,9 @@ export interface components {
             volume: components["schemas"]["LightNovelVolumeSummaryDto"];
         };
         EpubDuplicateGroupDto: {
-            /** @description 文件 sha256 */
+            /** @description File sha256 */
             epub_sha: string;
-            /** @description 引用该文件的分卷数 */
+            /** @description Volumes using this file */
             volume_count: number;
             volumes: components["schemas"]["EpubDuplicateVolumeDto"][];
         };
@@ -22571,31 +22594,31 @@ export interface components {
             items: components["schemas"]["EpubIdentificationDto"][];
         };
         EpubOverviewDto: {
-            /** @description 被多个分卷共用的文件数 */
+            /** @description Files shared by several volumes */
             duplicate_files: number;
-            /** @description 已发布但没有 EPUB 的分卷数 */
+            /** @description Published volumes without an EPUB */
             missing_volumes: number;
-            /** @description 待处理的阅读器渲染反馈数 */
+            /** @description Open reader rendering reports */
             pending_render_reports: number;
-            /** @description 待处理的 EPUB 举报数 */
+            /** @description Open EPUB reports */
             pending_reports: number;
-            /** @description 待人工接管的纠错复核数 */
+            /** @description Correction reviews waiting for a person to take over */
             pending_reviews: number;
-            /** @description 其中文件已被替换、需要在两个版本间取舍的举报数 */
+            /** @description Of those, reports whose file was replaced and need a choice between two versions */
             superseded_reports: number;
         };
         /** @enum {string} */
         EpubRenderReportStatus: "PENDING" | "RESOLVED" | "DISMISSED";
         EpubReportCurrentFileDto: {
-            /** @description 该版本的文件当前是否仍然存在 */
+            /** @description Whether the file of this version still exists */
             available: boolean;
-            /** @description 限时下载地址，用于比对两个版本 */
+            /** @description Time-limited download address for comparing the two versions */
             download_url: string | null;
-            /** @description 是否已人工校订 */
+            /** @description Whether it has been curated by hand */
             epub_curated: boolean;
-            /** @description 对象存储 key */
+            /** @description Object storage key */
             epub_key: string | null;
-            /** @description 文件 sha256 */
+            /** @description File sha256 */
             epub_sha: string | null;
         };
         EpubReportDto: {
@@ -22604,42 +22627,42 @@ export interface components {
             reason: "MISSING" | "WRONG_VOLUME" | "BUNDLE" | "JAPANESE_ORIGINAL" | "MACHINE_TRANSLATION" | "CORRUPT" | "OTHER";
         };
         EpubReportFileDto: {
-            /** @description 该版本的文件当前是否仍然存在 */
+            /** @description Whether the file of this version still exists */
             available: boolean;
-            /** @description 限时下载地址，用于比对两个版本 */
+            /** @description Time-limited download address for comparing the two versions */
             download_url: string | null;
-            /** @description 对象存储 key */
+            /** @description Object storage key */
             epub_key: string | null;
-            /** @description 文件 sha256 */
+            /** @description File sha256 */
             epub_sha: string | null;
         };
         EpubReportVersionDto: {
             /**
-             * @description 保留哪个版本：current 保留当前文件并驳回举报；reported 回退到被举报时的文件；none 两个都不要，直接下架
+             * @description Which version to keep: current keeps the current file and rejects the report; reported rolls back to the reported file; none keeps neither and takes it down
              * @enum {string}
              */
             keep: "current" | "reported" | "none";
-            /** @description 处理备注 */
+            /** @description Handling note */
             process_comments?: string;
         };
         EpubReportVersionsDto: {
-            /** @description 分卷当前的文件 */
+            /** @description Current file of the volume */
             current: components["schemas"]["EpubReportCurrentFileDto"];
             report_id: number;
-            /** @description 举报时的文件 */
+            /** @description File at the time of the report */
             reported: components["schemas"]["EpubReportFileDto"];
-            /** @description 被举报的文件是否已被新版本替换。为 true 时不能直接下架，需要在两个版本之间取舍 */
+            /** @description Whether the reported file has been replaced by a newer version. When true it cannot be taken down directly; choose between the two versions */
             superseded: boolean;
             volume_id: number;
         };
         EpubResourceDetailDto: {
-            /** @description 当前 EPUB 的 15 分钟临时下载地址 */
+            /** @description 15-minute temporary download address of the current EPUB */
             download_url: string | null;
             epub_curated: boolean;
             epub_is_collection: boolean;
             epub_key: string | null;
             epub_sha: string | null;
-            /** @description 对象大小，字节 */
+            /** @description Object size in bytes */
             epub_size: number | null;
             /** @enum {string} */
             epub_source: "none" | "collected" | "curated";
@@ -22650,11 +22673,11 @@ export interface components {
             online_reading_available: boolean;
             pending_report_count: number;
             series: components["schemas"]["EpubResourceSeriesDto"];
-            /** @description 引用同一个文件的其他分卷，非空通常意味着合集误挂或错卷 */
+            /** @description Other volumes using the same file; non-empty usually means a misattached bundle or a wrong volume */
             shared_volumes: components["schemas"]["EpubResourceSharedVolumeDto"][];
             /** Format: date-time */
             updated_at: string;
-            /** @description 文件来自纠错上传时的提交者，采集来源为空 */
+            /** @description Submitter when the file came from a correction upload; null for a collected source */
             uploader: components["schemas"]["UserRefDto"] | null;
             volume_number: number | null;
         };
@@ -22706,12 +22729,12 @@ export interface components {
             volume_number: number | null;
         };
         EpubReviewDetailDto: {
-            /** @description 候选 epub 的临时下载地址(15 分钟有效),供审核者验货 */
+            /** @description Temporary download address of the candidate EPUB (valid for 15 minutes) for the reviewer to inspect */
             candidate_url: string | null;
             confidence: number | null;
             /** Format: date-time */
             created_at: string;
-            /** @description 当前线上 epub 的临时下载地址 */
+            /** @description Temporary download address of the live EPUB */
             current_url: string | null;
             /** Format: date-time */
             decided_at: string | null;
@@ -22774,19 +22797,19 @@ export interface components {
             equipped_frame_id: number | null;
         };
         EquippedBadgeDto: {
-            /** @description 徽章装扮信息 */
+            /** @description Badge decoration */
             decoration: components["schemas"]["EquippedFrameDto"];
         };
         EquippedFrameDto: {
-            /** @description 装扮 ID */
+            /** @description Decoration ID */
             id: number;
-            /** @description 装扮图片 */
+            /** @description Decoration image */
             image: components["schemas"]["MediaAssetDto"];
-            /** @description 装扮标识 */
+            /** @description Decoration key */
             key: string;
-            /** @description 装扮名称 */
+            /** @description Decoration name */
             name: string;
-            /** @description 装扮相对头像的缩放比例 */
+            /** @description Scale of the decoration relative to the avatar */
             scale: number;
         };
         ErogameScapeAccessDto: {
@@ -23236,7 +23259,7 @@ export interface components {
             count: number;
         };
         /**
-         * @description 封面类型：数字版宣传图或实体版包装正面
+         * @description Cover kind: digital key art or the front of a physical package
          * @enum {string}
          */
         GalgameCoverKind: "DIG" | "PKGFRONT";
@@ -23311,7 +23334,7 @@ export interface components {
             vndb_id: number | null;
         };
         /**
-         * @description 开发状态
+         * @description Development status
          * @enum {string}
          */
         GalgameDevStatus: "RELEASED" | "IN_DEVELOPMENT" | "CANCELLED";
@@ -23349,25 +23372,25 @@ export interface components {
             url: string;
         };
         GalgameDownloadStatusDto: {
-            /** @description shionlib 对接是否已配置 */
+            /** @description Whether the shionlib integration is configured */
             configured: boolean;
-            /** @description 这些作品的文件总数 */
+            /** @description Total files of these works */
             files: number;
             /** Format: date-time */
             last_synced_at: string | null;
-            /** @description shionlib 开放接口当前是否可达 */
+            /** @description Whether the shionlib open API can be reached now */
             reachable: boolean;
-            /** @description 这些作品的资源总数 */
+            /** @description Total resources of these works */
             resources: number;
-            /** @description 是否有同步正在进行 */
+            /** @description Whether a sync is in progress */
             syncing: boolean;
-            /** @description 文件总体积字节数 */
+            /** @description Total file size in bytes */
             total_size: string;
-            /** @description 已同步到本站的作品数 */
+            /** @description Works synced to the site */
             works: number;
         };
         GalgameDownloadSyncResultDto: {
-            /** @description 是否已开始同步；已有同步在进行时为 false */
+            /** @description Whether a sync was started; false when one is already in progress */
             started: boolean;
         };
         GalgameEditionDto: {
@@ -23858,7 +23881,7 @@ export interface components {
             trans_title: string | null;
         };
         /**
-         * @description 当前条目相对目标作品的关系类型
+         * @description Relation type of this entry to the target work
          * @enum {string}
          */
         GalgameRelationType: "SEQUEL" | "PREQUEL" | "SIDE_STORY" | "MAIN_STORY" | "VARIANT" | "MAIN_VERSION" | "COLLECTION" | "COLLECTED_WORK" | "SAME_UNIVERSE" | "DIFFERENT_ADAPTATION" | "EXPANSION" | "REMAKE" | "ORIGINAL" | "FAN_DISC" | "MAIN_GAME" | "SAME_SERIES";
@@ -24168,13 +24191,13 @@ export interface components {
         IdpRestartStatusDto: {
             /**
              * Format: date-time
-             * @description IdP 进程启动时间(ISO);null 表示未捕获
+             * @description When the IdP process started (ISO); null when not captured
              */
             booted_at: string | null;
             needs_restart: boolean;
-            /** @description issuer / api_audience 已改但未生效 */
+            /** @description issuer or api_audience changed but not yet in effect */
             pending_settings: boolean;
-            /** @description 签名密钥已变但未生效 */
+            /** @description Signing keys changed but not yet in effect */
             pending_signing_keys: boolean;
         };
         IdpSigningKeyStatsDto: {
@@ -25138,27 +25161,27 @@ export interface components {
         };
         LightNovelVolumeSetDto: {
             /**
-             * @description 版本类别编码，未记录时为空
+             * @description Edition kind code; null when not recorded
              * @enum {string|null}
              */
             edition: "TANKOBON" | "COMPLETE" | "REVISED" | "BUNKO" | "DELUXE" | "DIGITAL" | "SPLIT" | "WIDE" | "REPRINT" | "COLOR" | "OMNIBUS" | null;
-            /** @description 版本套的条目 ID */
+            /** @description Entry ID of the volume set */
             id: number;
             labels: components["schemas"]["VolumeSetProducerDto"][];
-            /** @description 版本套的名称，未记录时为空 */
+            /** @description Name of the volume set; null when not recorded */
             name: string | null;
-            /** @description 是否为原版，即首卷发售最早的一套 */
+            /** @description Whether this is the original set, the one whose first volume came out first */
             original: boolean;
             /**
              * Format: date-time
-             * @description 首卷发售日
+             * @description Release date of the first volume
              */
             publication_date: string | null;
             publication_date_precision: components["schemas"]["DatePrecision"] | null;
-            /** @description 出版状态编码 */
+            /** @description Publication status code */
             publication_status: string | null;
             publishers: components["schemas"]["VolumeSetProducerDto"][];
-            /** @description 已收录的卷数 */
+            /** @description Number of volumes recorded */
             volume_count: number;
             /** @description 按卷序排列 */
             volumes: components["schemas"]["LightNovelVolumeRelationDto"][];
@@ -25230,7 +25253,7 @@ export interface components {
             /** Format: date-time */
             finished_at: string | null;
             id: number;
-            /** @description 扫描的条目数 */
+            /** @description Entries scanned */
             scanned: number;
             /** Format: date-time */
             started_at: string;
@@ -25507,7 +25530,7 @@ export interface components {
             visible: "PUBLIC" | "PRIVATE";
         };
         /**
-         * @description 受众分类
+         * @description Audience category
          * @enum {string}
          */
         MangaAudience: "SHONEN" | "SEINEN" | "SHOJO" | "JOSEI";
@@ -26039,7 +26062,7 @@ export interface components {
             role: components["schemas"]["MangaProducerRole"] | null;
         };
         /**
-         * @description 承担的角色，由 code 反推，对不上旧角色的为空
+         * @description Role taken, derived from code; null when it matches no old role
          * @enum {string}
          */
         MangaProducerRole: "PUBLISHER" | "MAGAZINE" | "LABEL";
@@ -26522,7 +26545,7 @@ export interface components {
             serial_status: components["schemas"]["MangaSerialStatus"];
         };
         /**
-         * @description 阅读方向
+         * @description Reading direction
          * @enum {string}
          */
         MangaReadingMode: "PAGED_RTL" | "PAGED_LTR" | "WEBTOON";
@@ -26668,7 +26691,7 @@ export interface components {
         /** @enum {string} */
         MangaRelationType: "SERIES" | "PREQUEL" | "SEQUEL" | "SIDE_STORY" | "MAIN_STORY" | "SAME_UNIVERSE" | "DIFFERENT_UNIVERSE" | "VARIANT" | "DIFFERENT_ADAPTATION" | "CHARACTER" | "COLLABORATION" | "OTHER" | "SETTING_BOOK" | "SETTING_SOURCE" | "ANTHOLOGY" | "ANTHOLOGY_SOURCE";
         /**
-         * @description 连载状态，由 publication_status 反推；系列没有记录出版状态时为空
+         * @description Serialization status, derived from publication_status; null when the series records none
          * @enum {string}
          */
         MangaSerialStatus: "SERIALIZING" | "FINISHED" | "PAUSED" | "ABANDONED";
@@ -26748,7 +26771,7 @@ export interface components {
             role: components["schemas"]["MangaStaffRole"] | null;
         };
         /**
-         * @description 担任的职位，由 code 反推，对不上旧职位的为空
+         * @description Position held, derived from code; null when it matches no old position
          * @enum {string}
          */
         MangaStaffRole: "AUTHOR" | "ART" | "ORIGINAL_CREATOR" | "SCRIPT" | "ILLUSTRATION" | "CHARACTER_DESIGN";
@@ -26965,27 +26988,27 @@ export interface components {
         };
         MangaVolumeSetDto: {
             /**
-             * @description 版本类别编码，未记录时为空
+             * @description Edition kind code; null when not recorded
              * @enum {string|null}
              */
             edition: "TANKOBON" | "COMPLETE" | "REVISED" | "BUNKO" | "DELUXE" | "DIGITAL" | "SPLIT" | "WIDE" | "REPRINT" | "COLOR" | "OMNIBUS" | null;
-            /** @description 版本套的条目 ID */
+            /** @description Entry ID of the volume set */
             id: number;
             labels: components["schemas"]["VolumeSetProducerDto"][];
-            /** @description 版本套的名称，未记录时为空 */
+            /** @description Name of the volume set; null when not recorded */
             name: string | null;
-            /** @description 是否为原版，即首卷发售最早的一套 */
+            /** @description Whether this is the original set, the one whose first volume came out first */
             original: boolean;
             /**
              * Format: date-time
-             * @description 首卷发售日
+             * @description Release date of the first volume
              */
             publication_date: string | null;
             publication_date_precision: components["schemas"]["DatePrecision"] | null;
-            /** @description 出版状态编码 */
+            /** @description Publication status code */
             publication_status: string | null;
             publishers: components["schemas"]["VolumeSetProducerDto"][];
-            /** @description 已收录的卷数 */
+            /** @description Number of volumes recorded */
             volume_count: number;
             /** @description 按卷序排列 */
             volumes: components["schemas"]["MangaVolumeRelationDto"][];
@@ -27030,15 +27053,15 @@ export interface components {
             permissions: string[];
         };
         MediaAssetDto: {
-            /** @description 图片高度，单位像素 */
+            /** @description Image height in pixels */
             height: number | null;
-            /** @description 媒体资源 ID */
+            /** @description Media asset ID */
             id: number;
-            /** @description 图片地址，开放接口返回可直接访问的完整 URL */
+            /** @description Image address; the open API returns a full URL that can be fetched directly */
             src: string;
-            /** @description ThumbHash 占位图编码（base64），图片加载前用来绘制模糊预览 */
+            /** @description ThumbHash placeholder (base64), used to draw a blurred preview before the image loads */
             thumb_hash: string | null;
-            /** @description 图片宽度，单位像素 */
+            /** @description Image width in pixels */
             width: number | null;
         };
         /** @enum {string} */
@@ -27093,7 +27116,7 @@ export interface components {
             batch_size: number;
             enabled: boolean;
             grace_days: number;
-            /** @description 6 段 cron 表达式(秒在最前) */
+            /** @description Six-field cron expression, seconds first */
             schedule: string;
         };
         MediaReferenceDto: {
@@ -27148,7 +27171,7 @@ export interface components {
             concurrency: number;
             enabled: boolean;
             max_bytes: number;
-            /** @description 6 段 cron 表达式(秒在最前) */
+            /** @description Six-field cron expression, seconds first */
             schedule: string;
         };
         MemoryPageDto: {
@@ -27222,10 +27245,10 @@ export interface components {
             into: number;
         };
         MergeMoveDto: {
-            /** @description 重复项上该类内容的数量 */
+            /** @description Amount of this content on the duplicate */
             count: number;
             /**
-             * @description 将移到保留条目的内容类别
+             * @description Kind of content to move to the kept entry
              * @enum {string}
              */
             key: "covers" | "images" | "volumes" | "chapters" | "characters" | "staff" | "producers" | "works" | "voices" | "tagged" | "rates" | "favorites" | "progress" | "sources" | "projects";
@@ -27746,19 +27769,19 @@ export interface components {
             version: number;
         };
         NovelSeriesItemDto: {
-            /** @description 其中已有 EPUB 的分卷数 */
+            /** @description Of those, volumes with an EPUB */
             available_count: number;
             download_times: number;
             id: number;
-            /** @description 缺 EPUB 的分卷，按卷的排列顺序 */
+            /** @description Volumes without an EPUB, in volume order */
             missing_volumes: components["schemas"]["NovelSeriesMissingVolumeDto"][];
             name: string;
             name_cn: string | null;
-            /** @description 该系列下待处理的 EPUB 举报数 */
+            /** @description Open EPUB reports in this series */
             pending_report_count: number;
             read_times: number;
             views: number;
-            /** @description 分卷总数 */
+            /** @description Total volumes */
             volume_count: number;
         };
         NovelSeriesMissingVolumeDto: {
@@ -27766,6 +27789,8 @@ export interface components {
             name: string | null;
             volume_number: number | null;
         };
+        /** @enum {string} */
+        NovelSourceAccountCheck: "LOGIN_MISSING" | "CLIENT_DISABLED" | "SIGNED_IN" | "SIGNED_IN_AS" | "KEY_VALID" | "KEY_QUOTA_USED" | "KEY_ACCEPTED" | "FAILED";
         NovelSourceDashboardDto: {
             links_pending: number;
             recent_errors: components["schemas"]["NovelSourceRecentErrorDto"][];
@@ -27854,7 +27879,7 @@ export interface components {
             unreachable_cooldown_ms: number;
         };
         /**
-         * @description 连载状态，由 publication_status 反推；系列没有记录出版状态时为空
+         * @description Serialization status, derived from publication_status; null when the series records none
          * @enum {string}
          */
         NovelStatus: "SERIALIZING" | "FINISHED" | "PAUSED" | "ABANDONED";
@@ -27920,9 +27945,9 @@ export interface components {
             warnings: string[];
         };
         NovelVolumeDetailDto: {
-            /** @description EPUB 下载次数 */
+            /** @description EPUB downloads */
             download_times: number;
-            /** @description 15 分钟临时下载地址 */
+            /** @description 15-minute temporary download address */
             download_url: string | null;
             epub_curated: boolean;
             epub_is_collection: boolean;
@@ -27932,35 +27957,35 @@ export interface components {
             name: string | null;
             name_cn: string | null;
             online_reading_available: boolean;
-            /** @description 待处理举报数 */
+            /** @description Open reports */
             pending_report_count: number;
-            /** @description 评分条数 */
+            /** @description Ratings */
             rate_count: number;
-            /** @description 在线阅读次数 */
+            /** @description Online reads */
             read_times: number;
-            /** @description 最近 10 条渲染反馈 */
+            /** @description Latest 10 rendering reports */
             render_reports: components["schemas"]["NovelVolumeRenderReportDto"][];
-            /** @description 最近 10 条举报 */
+            /** @description Latest 10 reports */
             reports: components["schemas"]["NovelVolumeReportDto"][];
-            /** @description 最近 10 条纠错复核 */
+            /** @description Latest 10 correction reviews */
             reviews: components["schemas"]["NovelVolumeReviewDto"][];
             series: components["schemas"]["EpubResourceSeriesDto"];
             /** Format: date-time */
             updated_at: string;
-            /** @description 详情页浏览次数 */
+            /** @description Detail page views */
             views: number;
             volume_number: number | null;
             /** @enum {string} */
             volume_type: "MAIN" | "EXTRA";
         };
         NovelVolumeFlagsDto: {
-            /** @description 文件是否已人工校订 */
+            /** @description Whether the file has been curated by hand */
             epub_curated?: boolean;
-            /** @description 文件是否是合集而非单卷 */
+            /** @description Whether the file is a bundle rather than a single volume */
             epub_is_collection?: boolean;
         };
         NovelVolumeItemDto: {
-            /** @description EPUB 下载次数 */
+            /** @description EPUB downloads */
             download_times: number;
             epub_curated: boolean;
             epub_is_collection: boolean;
@@ -27968,16 +27993,16 @@ export interface components {
             name: string | null;
             name_cn: string | null;
             online_reading_available: boolean;
-            /** @description 待处理举报数 */
+            /** @description Open reports */
             pending_report_count: number;
-            /** @description 评分条数 */
+            /** @description Ratings */
             rate_count: number;
-            /** @description 在线阅读次数 */
+            /** @description Online reads */
             read_times: number;
             series: components["schemas"]["EpubResourceSeriesDto"];
             /** Format: date-time */
             updated_at: string;
-            /** @description 详情页浏览次数 */
+            /** @description Detail page views */
             views: number;
             volume_number: number | null;
             /** @enum {string} */
@@ -28055,655 +28080,655 @@ export interface components {
             following: number;
         };
         OpenCatalogChangesDto: {
-            /** @description 本页之后是否还有更多事件 */
+            /** @description Whether more events follow this page */
             has_more: boolean;
-            /** @description 按序号升序排列的变更事件 */
+            /** @description Change events in ascending sequence order */
             items: components["schemas"]["OpenCatalogEventDto"][];
-            /** @description 当前最新事件序号；首次同步时可先记录该值再做全量 */
+            /** @description Latest event sequence number now; on the first sync, record it before taking a full copy */
             latest_id: number;
         };
         OpenCatalogEventDto: {
             /**
              * Format: date-time
-             * @description 事件发生时间
+             * @description When the event happened
              */
             created_at: string;
-            /** @description 事件序号，单调递增，可作为增量游标 */
+            /** @description Event sequence number; increases monotonically and can serve as an incremental cursor */
             id: number;
-            /** @description upsert 后应重读资源详情；delete 表示资源已不可见；merge 表示资源并入 merged_to_id */
+            /** @description After upsert, read the resource detail again; delete means the resource is no longer visible; merge means it was merged into merged_to_id */
             kind: components["schemas"]["CatalogEventKind"];
-            /** @description merge 事件的目标资源 ID */
+            /** @description Target resource ID of a merge event */
             merged_to_id: number | null;
-            /** @description 发生变更的资源 ID */
+            /** @description ID of the changed resource */
             resource_id: number;
-            /** @description 发生变更的资源类型 */
+            /** @description Type of the changed resource */
             resource_type: components["schemas"]["ContributionResourceType"];
         };
         OpenCharacterAppearanceDto: {
-            /** @description 标签为未公开记录的出场角色；名字可能是剧透，是否显示由调用方决定 */
+            /** @description An appearance whose label is an unpublished record; the name may be a spoiler, and the caller decides whether to show it */
             hidden: boolean;
-            /** @description 出场角色 ID */
+            /** @description Appearance ID */
             id: number;
-            /** @description 该作中的名字 */
+            /** @description Name in this work */
             label: string;
-            /** @description 该作中的全部名字 */
+            /** @description All names in this work */
             names: components["schemas"]["OpenCharacterAppearanceNameDto"][];
-            /** @description 与其他出场角色的关系 */
+            /** @description Relations with other appearances */
             relations: components["schemas"]["OpenCharacterAppearanceRelationDto"][];
-            /** @description 未公开记录的来源；公开记录为空数组 */
+            /** @description Sources of an unpublished record; an empty array for a published one */
             sources: components["schemas"]["OpenCharacterAppearanceSourceDto"][];
-            /** @description 作品 */
+            /** @description Work */
             work: components["schemas"]["OpenCharacterAppearanceWorkDto"] | null;
         };
         OpenCharacterAppearanceNameDto: {
-            /** @description 未公开记录；名字可能是剧透，是否显示由调用方决定 */
+            /** @description Unpublished record; the name may be a spoiler, and the caller decides whether to show it */
             hidden: boolean;
-            /** @description 适用于作品的哪一部分 */
+            /** @description Which part of the work it applies to */
             part: string | null;
-            /** @description 读音 */
+            /** @description Reading */
             reading: string | null;
-            /** @description 未公开记录的来源；公开记录为空数组 */
+            /** @description Sources of an unpublished record; an empty array for a published one */
             sources: components["schemas"]["OpenCharacterAppearanceSourceDto"][];
-            /** @description 名字 */
+            /** @description Name */
             text: string;
         };
         OpenCharacterAppearanceRelationDto: {
-            /** @description 另一个出场角色的 ID */
+            /** @description ID of the other appearance */
             appearance: number;
-            /** @description 关系：SAME_PERSON 为同一人物 */
+            /** @description Relation; SAME_PERSON means the same person */
             code: string;
-            /** @description 未公开记录；关系可能是剧透，是否显示由调用方决定 */
+            /** @description Unpublished record; the relation may be a spoiler, and the caller decides whether to show it */
             hidden: boolean;
-            /** @description 另一个出场角色的名字 */
+            /** @description Name of the other appearance */
             label: string;
-            /** @description 适用于作品的哪一部分 */
+            /** @description Which part of the work it applies to */
             part: string | null;
-            /** @description 未公开记录的来源；公开记录为空数组 */
+            /** @description Sources of an unpublished record; an empty array for a published one */
             sources: components["schemas"]["OpenCharacterAppearanceSourceDto"][];
         };
         OpenCharacterAppearanceSourceDto: {
-            /** @description 在作品中的位置 */
+            /** @description Position in the work */
             location: string | null;
-            /** @description 来源类型，作品内截图为 SCREENSHOT */
+            /** @description Source type; SCREENSHOT for a screenshot inside the work */
             method: string;
-            /** @description 所依的发行版本或出版版本的条目 ID */
+            /** @description Entry ID of the release or edition it is based on */
             version_entry_id: number | null;
         };
         OpenCharacterAppearanceWorkDto: {
-            /** @description 作品 ID */
+            /** @description Work ID */
             id: number;
-            /** @description 作品类型：GAME、LIGHT_NOVEL、MANGA */
+            /** @description Work type: GAME, LIGHT_NOVEL, MANGA */
             kind: string;
         };
         OpenCharacterDetailDto: {
-            /** @description 年龄 */
+            /** @description Age */
             age: number | null;
-            /** @description 别名列表 */
+            /** @description Aliases */
             aliases: string[];
-            /** @description 各作品中的出场角色，含标签为未公开记录的；name、aliases 与 intro 只取公开记录，未公开记录只出现在这里 */
+            /** @description Appearances in each work, including those whose label is unpublished; name, aliases and intro take only published records, and unpublished ones appear only here */
             appearances: components["schemas"]["OpenCharacterAppearanceDto"][];
-            /** @description 生日日 */
+            /** @description Birthday day of the month */
             birthday_day: number | null;
-            /** @description 生日月份 */
+            /** @description Birthday month */
             birthday_month: number | null;
-            /** @description 血型 */
+            /** @description Blood type */
             blood_type: string | null;
-            /** @description 胸围，单位厘米 */
+            /** @description Bust in centimeters */
             bust: number | null;
             /**
              * Format: date-time
-             * @description 条目创建时间
+             * @description When the entry was created
              */
             created_at: string;
-            /** @description 罩杯 */
+            /** @description Cup size */
             cup: string | null;
-            /** @description 英文简介 */
+            /** @description English introduction */
             en_intro: string | null;
-            /** @description 英文名或罗马字 */
+            /** @description English or romanized name */
             en_name: string | null;
-            /** @description 外部数据源 ID */
+            /** @description External source IDs */
             external_source: components["schemas"]["OpenExternalSourceDto"];
-            /** @description 性别 */
+            /** @description Gender */
             gender: string | null;
-            /** @description 身高，单位厘米 */
+            /** @description Height in centimeters */
             height: number | null;
-            /** @description 臀围，单位厘米 */
+            /** @description Hips in centimeters */
             hips: number | null;
-            /** @description 角色 ID */
+            /** @description Character ID */
             id: number;
-            /** @description 角色头像 */
+            /** @description Portrait of the character */
             image: components["schemas"]["OpenMediaDto"] | null;
-            /** @description 原文简介 */
+            /** @description Introduction in the original language */
             intro: string;
-            /** @description 补充信息标签，键值对形式 */
+            /** @description Extra information as key-value labels */
             labels: components["schemas"]["OpenEntityLabelDto"][];
-            /** @description 原名 */
+            /** @description Original name */
             name: string;
             /**
              * Format: date-time
-             * @description 最近一次修订通过审核的时间
+             * @description When the latest revision was approved
              */
             revised_at: string | null;
-            /** @description 简介译文 */
+            /** @description Translated introduction */
             trans_intro: string | null;
-            /** @description 译名 */
+            /** @description Translated name */
             trans_name: string | null;
             /**
              * Format: date-time
-             * @description 条目最后更新时间
+             * @description When the entry was last updated
              */
             updated_at: string;
-            /** @description 腰围，单位厘米 */
+            /** @description Waist in centimeters */
             waist: number | null;
-            /** @description 体重，单位千克 */
+            /** @description Weight in kilograms */
             weight: number | null;
         };
         OpenCoverDto: {
-            /** @description 图片高度，单位像素 */
+            /** @description Image height in pixels */
             height: number | null;
-            /** @description 色情内容分级，0 为安全 */
+            /** @description Sexual content rating; 0 is safe */
             sexual: number;
-            /** @description ThumbHash 占位图编码（base64），图片加载前用来绘制模糊预览 */
+            /** @description ThumbHash placeholder (base64), used to draw a blurred preview before the image loads */
             thumb_hash: string | null;
-            /** @description 完整图片 URL */
+            /** @description Full image URL */
             url: string;
-            /** @description 暴力内容分级，0 为安全 */
+            /** @description Violence rating; 0 is safe */
             violence: number;
-            /** @description 封面得票数 */
+            /** @description Votes for the cover */
             votes: number;
-            /** @description 图片宽度，单位像素 */
+            /** @description Image width in pixels */
             width: number | null;
         };
         OpenEntityLabelDto: {
-            /** @description 标签名 */
+            /** @description Label name */
             key: string;
-            /** @description 标签值 */
+            /** @description Label value */
             value: string;
         };
         OpenEntityRefDto: {
-            /** @description 条目 ID */
+            /** @description Entry ID */
             id: number;
-            /** @description 人物与角色为头像或立绘，厂商为 Logo */
+            /** @description Portrait or standing art for a person or character; the logo for a producer */
             image: components["schemas"]["OpenMediaDto"] | null;
-            /** @description 原名 */
+            /** @description Original name */
             name: string;
-            /** @description 译名 */
+            /** @description Translated name */
             trans_name: string | null;
         };
         OpenExternalSourceDto: {
-            /** @description Bangumi 条目 ID，数字字符串 */
+            /** @description Bangumi subject ID as a numeric string */
             bangumi: string | null;
-            /** @description VNDB ID，带类型前缀：作品 v123、厂商 p45、角色 c67 */
+            /** @description VNDB ID with its type prefix: v123 for a work, p45 for a producer, c67 for a character */
             vndb: string | null;
         };
         OpenFavoriteCollectionDto: {
-            /** @description 收藏夹 ID */
+            /** @description Collection ID */
             id: number;
-            /** @description 是否为默认收藏夹 */
+            /** @description Whether it is the default collection */
             is_default: boolean;
-            /** @description 是否为私密收藏夹 */
+            /** @description Whether the collection is private */
             is_private: boolean;
-            /** @description 收藏夹内的条目总数，含板块与话题收藏，因此可能大于收藏项接口能返回的条数 */
+            /** @description Total items in the collection, including saved sections and topics, so it may exceed what the items endpoint can return */
             item_count: number;
-            /** @description 收藏夹名称 */
+            /** @description Collection name */
             name: string;
         };
         OpenGalgameCharacterDto: {
-            /** @description 配音演员列表 */
+            /** @description Voice actors */
             actors: components["schemas"]["OpenEntityRefDto"][];
-            /** @description 角色信息 */
+            /** @description Character */
             character: components["schemas"]["OpenEntityRefDto"];
-            /** @description 角色定位 */
+            /** @description Character role */
             role: components["schemas"]["CharacterRole"];
         };
         OpenGalgameCoverDto: {
-            /** @description 图片高度，单位像素 */
+            /** @description Image height in pixels */
             height: number | null;
-            /** @description 封面类型：数字版宣传图或实体版包装正面 */
+            /** @description Cover kind: digital key art or the front of a physical package */
             kind: components["schemas"]["GalgameCoverKind"] | null;
-            /** @description 封面对应发行版本的语言 */
+            /** @description Language of the release the cover belongs to */
             language: string | null;
-            /** @description 色情内容分级，0 为安全 */
+            /** @description Sexual content rating; 0 is safe */
             sexual: number;
-            /** @description ThumbHash 占位图编码（base64），图片加载前用来绘制模糊预览 */
+            /** @description ThumbHash placeholder (base64), used to draw a blurred preview before the image loads */
             thumb_hash: string | null;
-            /** @description 完整图片 URL */
+            /** @description Full image URL */
             url: string;
-            /** @description 暴力内容分级，0 为安全 */
+            /** @description Violence rating; 0 is safe */
             violence: number;
-            /** @description 封面得票数 */
+            /** @description Votes for the cover */
             votes: number;
-            /** @description 图片宽度，单位像素 */
+            /** @description Image width in pixels */
             width: number | null;
         };
         OpenGalgameDetailDto: {
-            /** @description 游戏类型 */
+            /** @description Game genre */
             adv_type: string | null;
-            /** @description 别名列表 */
+            /** @description Aliases */
             aliases: string[];
-            /** @description 封面列表，按得票数由高到低排序 */
+            /** @description Covers, most voted first */
             covers: components["schemas"]["OpenGalgameCoverDto"][];
             /**
              * Format: date-time
-             * @description 条目创建时间
+             * @description When the entry was created
              */
             created_at: string;
-            /** @description 开发状态 */
+            /** @description Development status */
             dev_status: components["schemas"]["GalgameDevStatus"] | null;
-            /** @description 开发商名称，取首个开发商 */
+            /** @description Developer name, from the first developer */
             developer: string | null;
-            /** @description 英文简介 */
+            /** @description English introduction */
             en_intro: string | null;
-            /** @description 官方英文标题 */
+            /** @description Official English title */
             en_title: string | null;
-            /** @description 游戏引擎；收录规则不单独记录引擎，恒为空，引擎照录在发行版本的规格与运行环境中 */
+            /** @description Game engine; the cataloging rules do not record it on its own, so it is always null, and the engine is copied into the specs and runtime of each release */
             engine: string | null;
-            /** @description 官网、商店页等外部链接 */
+            /** @description External links such as the official site and store pages */
             external_links: components["schemas"]["OpenGalgameExternalLinkDto"][];
-            /** @description 外部数据源 ID */
+            /** @description External source IDs */
             external_source: components["schemas"]["OpenExternalSourceDto"];
-            /** @description 官方网站 */
+            /** @description Official website */
             homepage: string | null;
             /** @description Galgame ID */
             id: number;
-            /** @description 游戏截图 */
+            /** @description Game screenshots */
             images: components["schemas"]["OpenMediaDto"][];
-            /** @description 标题徽标：透明背景的作品标题图，每种语言一张 */
+            /** @description Title logos: title images of the work on a transparent background, one per language */
             logos: components["schemas"]["OpenGalgameLogoDto"][];
-            /** @description 是否为NSFW 内容 */
+            /** @description Whether it is NSFW content */
             nsfw: boolean;
-            /** @description 原文简介 */
+            /** @description Introduction in the original language */
             origin_intro: string | null;
-            /** @description 原始语言 */
+            /** @description Original language */
             origin_lang: string | null;
-            /** @description 原名 */
+            /** @description Original title */
             origin_title: string;
-            /** @description 支持的平台 */
+            /** @description Supported platforms */
             platforms: string[];
-            /** @description 各版本定价 */
+            /** @description Prices of each edition */
             prices: components["schemas"]["OpenGalgamePriceDto"][];
-            /** @description 评分统计 */
+            /** @description Rating statistics */
             rating: components["schemas"]["OpenRatingDto"];
             /**
              * Format: date-time
-             * @description 发行日期
+             * @description Release date
              */
             release_date: string | null;
-            /** @description 发行日期的精度；只到年或月的，release_date 是当年 1 月 1 日或当月 1 日 */
+            /** @description Precision of the release date; for a year or month only, release_date is January 1 of the year or the 1st of the month */
             release_date_precision: components["schemas"]["DatePrecision"] | null;
-            /** @description 发行日期是否待定 */
+            /** @description Whether the release date is to be determined */
             release_date_tbd: boolean;
-            /** @description 发行日期待定时的补充说明 */
+            /** @description Note when the release date is to be determined */
             release_date_tbd_note: string;
-            /** @description 发售状态编码：PLANNED、RELEASED、CANCELLED；dev_status 由它反推 */
+            /** @description Release status code: PLANNED, RELEASED, CANCELLED; dev_status is derived from it */
             release_status: string | null;
             /**
              * Format: date-time
-             * @description 最近一次修订通过审核的时间
+             * @description When the latest revision was approved
              */
             revised_at: string | null;
-            /** @description Steam 商店页，首项为主商店页 */
+            /** @description Steam store pages, the main one first */
             steam_apps: components["schemas"]["OpenGalgameSteamAppDto"][];
-            /** @description 标签列表 */
+            /** @description Tags */
             tags: components["schemas"]["OpenTagDto"][];
-            /** @description 简介译文 */
+            /** @description Translated introduction */
             trans_intro: string | null;
-            /** @description 译名 */
+            /** @description Translated title */
             trans_title: string | null;
             /**
              * Format: date-time
-             * @description 条目最后更新时间
+             * @description When the entry was last updated
              */
             updated_at: string;
         };
         OpenGalgameDeveloperDto: {
-            /** @description 别名列表 */
+            /** @description Aliases */
             aliases: string[];
-            /** @description 所属国家或地区 */
+            /** @description Country or region */
             country: string;
-            /** @description 英文简介 */
+            /** @description English introduction */
             en_intro: string | null;
-            /** @description 成立日期，按 established_precision 截到年（YYYY）或月（YYYY-MM） */
+            /** @description Founding date, cut to the year (YYYY) or month (YYYY-MM) by established_precision */
             established: string | null;
-            /** @description 成立日期的精度 */
+            /** @description Precision of the founding date */
             established_precision: components["schemas"]["DatePrecision"] | null;
-            /** @description 厂商 ID */
+            /** @description Producer ID */
             id: number;
-            /** @description 原文简介 */
+            /** @description Introduction in the original language */
             intro: string | null;
-            /** @description 厂商 Logo */
+            /** @description Producer logo */
             logo: components["schemas"]["OpenMediaDto"] | null;
-            /** @description 厂商名 */
+            /** @description Producer name */
             name: string;
-            /** @description 该作品下的厂商备注 */
+            /** @description Note on the producer for this work */
             note: string;
-            /** @description 组织类型编码 */
+            /** @description Organization type code */
             organization_type: string | null;
-            /** @description 简介译文 */
+            /** @description Translated introduction */
             trans_intro: string | null;
             /**
-             * @description 厂商类型，由 organization_type 反推；没有记录类型时为空
+             * @description Producer type, derived from organization_type; null when no type is recorded
              * @enum {string|null}
              */
             type: "COMPANY" | "MAGAZINE" | "DOUJIN" | "INDIVIDUAL" | null;
-            /** @description 官方网站 */
+            /** @description Official website */
             website: string | null;
         };
         OpenGalgameExternalLinkDto: {
-            /** @description 链接显示名称 */
+            /** @description Display name of the link */
             label: string;
-            /** @description 链接来源标识，如 steam、website */
+            /** @description Link source key, such as steam or website */
             name: string;
-            /** @description 链接 URL */
+            /** @description Link URL */
             url: string;
         };
         OpenGalgameLogoDto: {
-            /** @description 图片高度，单位像素 */
+            /** @description Image height in pixels */
             height: number | null;
-            /** @description 标题徽标上文字的语言；为空表示作品原文的语言 */
+            /** @description Language of the text on the title logo; null means the work's original language */
             language: string | null;
-            /** @description 色情内容分级，0 为安全 */
+            /** @description Sexual content rating; 0 is safe */
             sexual: number;
-            /** @description ThumbHash 占位图编码（base64），图片加载前用来绘制模糊预览 */
+            /** @description ThumbHash placeholder (base64), used to draw a blurred preview before the image loads */
             thumb_hash: string | null;
-            /** @description 完整图片 URL */
+            /** @description Full image URL */
             url: string;
-            /** @description 暴力内容分级，0 为安全 */
+            /** @description Violence rating; 0 is safe */
             violence: number;
-            /** @description 图片宽度，单位像素 */
+            /** @description Image width in pixels */
             width: number | null;
         };
         OpenGalgamePriceDto: {
-            /** @description 价格金额 */
+            /** @description Price amount */
             amount: number | null;
-            /** @description 货币代码 */
+            /** @description Currency code */
             currency: string | null;
-            /** @description 金额是否已含税 */
+            /** @description Whether the amount includes tax */
             tax_included: boolean | null;
-            /** @description 版本名 */
+            /** @description Edition name */
             version: string | null;
         };
         OpenGalgameProducerDto: {
-            /** @description 职责编码 */
+            /** @description Credit code */
             code: string;
-            /** @description 角色备注 */
+            /** @description Role note */
             note: string;
-            /** @description 厂商信息 */
+            /** @description Producer */
             producer: components["schemas"]["OpenEntityRefDto"];
-            /** @description 厂商承担的角色，由 code 反推，对不上旧角色的为空 */
+            /** @description The producer's role, derived from code; null when it matches no old role */
             role: components["schemas"]["ProducerRole"] | null;
         };
         OpenGalgameRelationDto: {
-            /** @description 目标作品 */
+            /** @description Target work */
             galgame: components["schemas"]["OpenGalgameRelationTargetDto"];
-            /** @description 当前条目相对目标作品的关系类型 */
+            /** @description Relation type of this entry to the target work */
             relation: components["schemas"]["GalgameRelationType"];
         };
         OpenGalgameRelationTargetDto: {
-            /** @description 主封面 */
+            /** @description Main cover */
             covers: components["schemas"]["OpenCoverDto"][];
             /** @description Galgame ID */
             id: number;
-            /** @description 是否为NSFW 内容 */
+            /** @description Whether it is NSFW content */
             nsfw: boolean;
-            /** @description 原名 */
+            /** @description Original name */
             origin_title: string;
             /**
              * Format: date-time
-             * @description 发行日期
+             * @description Release date
              */
             release_date: string | null;
-            /** @description 发行日期的精度 */
+            /** @description Precision of the release date */
             release_date_precision: components["schemas"]["DatePrecision"] | null;
-            /** @description 译名 */
+            /** @description Translated name */
             trans_title: string | null;
         };
         OpenGalgameStaffDto: {
-            /** @description 职责编码 */
+            /** @description Credit code */
             code: string;
-            /** @description 人物信息 */
+            /** @description Person */
             person: components["schemas"]["OpenEntityRefDto"];
-            /** @description 担任的职位，由 code 反推，对不上旧职位的为空 */
+            /** @description Position held, derived from code; null when it matches no old position */
             role: components["schemas"]["GalgameStaffRole"] | null;
         };
         OpenGalgameSteamAppDto: {
-            /** @description Steam 商店 App ID */
+            /** @description Steam store App ID */
             app_id: number;
         };
         OpenLightNovelDetailDto: {
-            /** @description 封面列表，按得票数由高到低排序 */
+            /** @description Covers, most voted first */
             covers: components["schemas"]["OpenCoverDto"][];
             /**
              * Format: date-time
-             * @description 条目创建时间
+             * @description When the entry was created
              */
             created_at: string;
-            /** @description 轻小说 ID */
+            /** @description Light novel ID */
             id: number;
-            /** @description 原名 */
+            /** @description Original title */
             name: string;
-            /** @description 中文名 */
+            /** @description Chinese title */
             name_cn: string | null;
-            /** @description 连载状态，由 publication_status 反推；系列没有记录出版状态时为空 */
+            /** @description Serialization status, derived from publication_status; null when the series records none */
             novel_status: components["schemas"]["NovelStatus"] | null;
-            /** @description 是否为NSFW 内容 */
+            /** @description Whether it is NSFW content */
             nsfw: boolean;
-            /** @description 别名列表 */
+            /** @description Aliases */
             other_names: string[];
             /**
              * Format: date-time
-             * @description 首卷出版日期
+             * @description Publication date of the first volume
              */
             publication_date: string | null;
-            /** @description 首卷出版日期的精度；只到年或月的，publication_date 是当年 1 月 1 日或当月 1 日 */
+            /** @description Precision of the first volume date; for a year or month only, publication_date is January 1 of the year or the 1st of the month */
             publication_date_precision: components["schemas"]["DatePrecision"] | null;
-            /** @description 出版状态编码：ONGOING、COMPLETED、HIATUS */
+            /** @description Publication status code: ONGOING, COMPLETED, HIATUS */
             publication_status: string | null;
-            /** @description 评分统计 */
+            /** @description Rating statistics */
             rating: components["schemas"]["OpenRatingDto"];
             /**
              * Format: date-time
-             * @description 最近一次修订通过审核的时间
+             * @description When the latest revision was approved
              */
             revised_at: string | null;
-            /** @description 原文简介 */
+            /** @description Introduction in the original language */
             summary: string | null;
-            /** @description 简介译文 */
+            /** @description Translated introduction */
             summary_cn: string | null;
-            /** @description 标签列表 */
+            /** @description Tags */
             tags: components["schemas"]["OpenTagDto"][];
-            /** @description 已收录的分卷数 */
+            /** @description Number of volumes recorded */
             total_volumes: number;
             /**
              * Format: date-time
-             * @description 条目最后更新时间
+             * @description When the entry was last updated
              */
             updated_at: string;
         };
         OpenLightNovelPersonDto: {
-            /** @description 职责编码 */
+            /** @description Credit code */
             code: string;
-            /** @description 职位备注 */
+            /** @description Position note */
             note: string | null;
-            /** @description 人物信息 */
+            /** @description Person */
             person: components["schemas"]["OpenEntityRefDto"];
-            /** @description 担任的职位：author、illustrator，其余职责为 other */
+            /** @description Position held: author or illustrator; other for any other credit */
             relation: string;
         };
         OpenLightNovelProducerDto: {
-            /** @description 职责编码 */
+            /** @description Credit code */
             code: string;
-            /** @description 角色备注 */
+            /** @description Role note */
             note: string | null;
-            /** @description 厂商信息 */
+            /** @description Producer */
             producer: components["schemas"]["OpenEntityRefDto"];
-            /** @description 承担的角色：bunko、publisher，对不上的为空 */
+            /** @description Role taken: bunko or publisher; null when it matches neither */
             relation: string | null;
         };
         OpenLightNovelVolumeDto: {
-            /** @description 封面列表，按得票数由高到低排序 */
+            /** @description Covers, most voted first */
             covers: components["schemas"]["OpenCoverDto"][];
-            /** @description 分卷 ID */
+            /** @description Volume ID */
             id: number;
-            /** @description 原名 */
+            /** @description Original title */
             name: string | null;
-            /** @description 中文名 */
+            /** @description Chinese title */
             name_cn: string | null;
             /**
              * Format: date-time
-             * @description 出版日期
+             * @description Publication date
              */
             publication_date: string | null;
-            /** @description 出版日期的精度 */
+            /** @description Precision of the publication date */
             publication_date_precision: components["schemas"]["DatePrecision"] | null;
-            /** @description 与所属作品的关联说明 */
+            /** @description Note on how it relates to its work */
             relation: string;
-            /** @description 卷号的展示文本 */
+            /** @description Display text of the volume number */
             volume_label: string | null;
-            /** @description 卷号 */
+            /** @description Volume number */
             volume_number: number | null;
-            /** @description 分卷类型 */
+            /** @description Volume type */
             volume_type: components["schemas"]["VolumeType"];
         };
         OpenMangaDetailDto: {
-            /** @description 受众分类 */
+            /** @description Audience category */
             audience: components["schemas"]["MangaAudience"] | null;
-            /** @description 封面列表，按得票数由高到低排序 */
+            /** @description Covers, most voted first */
             covers: components["schemas"]["OpenCoverDto"][];
             /**
              * Format: date-time
-             * @description 条目创建时间
+             * @description When the entry was created
              */
             created_at: string;
-            /** @description 版本信息 */
+            /** @description Editions */
             editions: components["schemas"]["OpenMangaEditionDto"][];
-            /** @description 官方网站 */
+            /** @description Official website */
             homepage: string | null;
-            /** @description 漫画 ID */
+            /** @description Manga ID */
             id: number;
             /** @description ISBN */
             isbn: string | null;
             /**
              * Format: date-time
-             * @description 最新一话的更新时间，暂无章节信息时为空
+             * @description When the latest chapter was updated; null without chapter data
              */
             latest_chapter_at: string | null;
-            /** @description 原名 */
+            /** @description Original title */
             name: string;
-            /** @description 中文名 */
+            /** @description Chinese title */
             name_cn: string | null;
-            /** @description 是否为NSFW 内容 */
+            /** @description Whether it is NSFW content */
             nsfw: boolean;
-            /** @description 出品国家或地区 */
+            /** @description Country or region of origin */
             origin_country: string | null;
-            /** @description 别名列表 */
+            /** @description Aliases */
             other_names: string[];
-            /** @description 页数 */
+            /** @description Page count */
             pages: number | null;
-            /** @description 价格金额 */
+            /** @description Price amount */
             price_amount: number | null;
-            /** @description 货币代码 */
+            /** @description Currency code */
             price_currency: string | null;
             /**
              * Format: date-time
-             * @description 开始连载日期
+             * @description Serialization start date
              */
             publication_date: string | null;
-            /** @description 开始日期的精度；只到年或月的，publication_date 是当年 1 月 1 日或当月 1 日 */
+            /** @description Precision of the start date; for a year or month only, publication_date is January 1 of the year or the 1st of the month */
             publication_date_precision: components["schemas"]["DatePrecision"] | null;
             /**
              * Format: date-time
-             * @description 完结日期
+             * @description End date
              */
             publication_end_date: string | null;
-            /** @description 出版状态编码：ONGOING、COMPLETED、HIATUS */
+            /** @description Publication status code: ONGOING, COMPLETED, HIATUS */
             publication_status: string | null;
-            /** @description 评分统计 */
+            /** @description Rating statistics */
             rating: components["schemas"]["OpenRatingDto"];
-            /** @description 阅读方向 */
+            /** @description Reading direction */
             reading_mode: components["schemas"]["MangaReadingMode"];
             /**
              * Format: date-time
-             * @description 最近一次修订通过审核的时间
+             * @description When the latest revision was approved
              */
             revised_at: string | null;
-            /** @description 连载状态，由 publication_status 反推；系列没有记录出版状态时为空 */
+            /** @description Serialization status, derived from publication_status; null when the series records none */
             serial_status: components["schemas"]["MangaSerialStatus"] | null;
-            /** @description 原文简介 */
+            /** @description Introduction in the original language */
             summary: string | null;
-            /** @description 简介译文 */
+            /** @description Translated introduction */
             summary_cn: string | null;
-            /** @description 标签列表 */
+            /** @description Tags */
             tags: components["schemas"]["OpenTagDto"][];
             /**
              * Format: date-time
-             * @description 条目最后更新时间
+             * @description When the entry was last updated
              */
             updated_at: string;
         };
         OpenMangaEditionDto: {
-            /** @description 该版本的补充字段，键值对形式 */
+            /** @description Extra fields of this edition as key-value pairs */
             fields: {
                 [key: string]: string;
             };
-            /** @description 版本名 */
+            /** @description Edition name */
             label: string;
         };
         OpenMangaProducerDto: {
-            /** @description 职责编码 */
+            /** @description Credit code */
             code: string;
-            /** @description 角色备注 */
+            /** @description Role note */
             note: string;
-            /** @description 厂商信息 */
+            /** @description Producer */
             producer: components["schemas"]["OpenEntityRefDto"];
-            /** @description 承担的角色，由 code 反推，对不上旧角色的为空 */
+            /** @description Role taken, derived from code; null when it matches no old role */
             role: components["schemas"]["MangaProducerRole"] | null;
         };
         OpenMangaStaffDto: {
-            /** @description 职责编码 */
+            /** @description Credit code */
             code: string;
-            /** @description 职位备注 */
+            /** @description Position note */
             note: string;
-            /** @description 人物信息 */
+            /** @description Person */
             person: components["schemas"]["OpenEntityRefDto"];
-            /** @description 担任的职位，由 code 反推，对不上旧职位的为空 */
+            /** @description Position held, derived from code; null when it matches no old position */
             role: components["schemas"]["MangaStaffRole"] | null;
         };
         OpenMangaVolumeDto: {
-            /** @description 分卷封面 */
+            /** @description Volume cover */
             cover: components["schemas"]["OpenMediaDto"] | null;
-            /** @description 分卷 ID */
+            /** @description Volume ID */
             id: number;
             /** @description ISBN */
             isbn: string | null;
-            /** @description 原名 */
+            /** @description Original title */
             name: string | null;
-            /** @description 中文名 */
+            /** @description Chinese title */
             name_cn: string | null;
-            /** @description 页数 */
+            /** @description Page count */
             page_count: number | null;
             /**
              * Format: date-time
-             * @description 出版日期
+             * @description Publication date
              */
             publication_date: string | null;
-            /** @description 出版日期的精度 */
+            /** @description Precision of the publication date */
             publication_date_precision: components["schemas"]["DatePrecision"] | null;
-            /** @description 卷号 */
+            /** @description Volume number */
             volume_number: number | null;
         };
         OpenMediaDto: {
-            /** @description 图片高度，单位像素 */
+            /** @description Image height in pixels */
             height: number | null;
-            /** @description 色情内容分级，0 为安全 */
+            /** @description Sexual content rating; 0 is safe */
             sexual: number;
-            /** @description ThumbHash 占位图编码（base64），图片加载前用来绘制模糊预览 */
+            /** @description ThumbHash placeholder (base64), used to draw a blurred preview before the image loads */
             thumb_hash: string | null;
-            /** @description 完整图片 URL */
+            /** @description Full image URL */
             url: string;
-            /** @description 暴力内容分级，0 为安全 */
+            /** @description Violence rating; 0 is safe */
             violence: number;
-            /** @description 图片宽度，单位像素 */
+            /** @description Image width in pixels */
             width: number | null;
         };
         OpenPanelPublicConfigDto: {
@@ -28713,147 +28738,147 @@ export interface components {
             client_id: string;
         };
         OpenPersonDetailDto: {
-            /** @description 别名列表 */
+            /** @description Aliases */
             aliases: string[];
             /**
              * Format: date-time
-             * @description 条目创建时间
+             * @description When the entry was created
              */
             created_at: string;
-            /** @description 性别 */
+            /** @description Gender */
             gender: string | null;
-            /** @description 人物 ID */
+            /** @description Person ID */
             id: number;
-            /** @description 人物头像 */
+            /** @description Portrait of the person */
             image: components["schemas"]["OpenMediaDto"] | null;
-            /** @description 原文简介 */
+            /** @description Introduction in the original language */
             intro: string;
-            /** @description 补充信息标签，键值对形式 */
+            /** @description Extra information as key-value labels */
             labels: components["schemas"]["OpenEntityLabelDto"][];
-            /** @description 原名 */
+            /** @description Original name */
             name: string;
             /**
              * Format: date-time
-             * @description 最近一次修订通过审核的时间
+             * @description When the latest revision was approved
              */
             revised_at: string | null;
-            /** @description 简介译文 */
+            /** @description Translated introduction */
             trans_intro: string | null;
-            /** @description 译名 */
+            /** @description Translated name */
             trans_name: string | null;
             /**
              * Format: date-time
-             * @description 条目最后更新时间
+             * @description When the entry was last updated
              */
             updated_at: string;
         };
         OpenProducerDetailDto: {
-            /** @description 别名列表 */
+            /** @description Aliases */
             aliases: string[];
-            /** @description 所属国家或地区 */
+            /** @description Country or region */
             country: string;
             /**
              * Format: date-time
-             * @description 条目创建时间
+             * @description When the entry was created
              */
             created_at: string;
-            /** @description 英文简介 */
+            /** @description English introduction */
             en_intro: string | null;
-            /** @description 成立日期，按 established_precision 截到年（YYYY）或月（YYYY-MM） */
+            /** @description Founding date, cut to the year (YYYY) or month (YYYY-MM) by established_precision */
             established: string | null;
-            /** @description 成立日期的精度 */
+            /** @description Precision of the founding date */
             established_precision: components["schemas"]["DatePrecision"] | null;
-            /** @description 外部数据源 ID */
+            /** @description External source IDs */
             external_source: components["schemas"]["OpenExternalSourceDto"];
-            /** @description 厂商 ID */
+            /** @description Producer ID */
             id: number;
-            /** @description 原文简介 */
+            /** @description Introduction in the original language */
             intro: string | null;
-            /** @description 补充信息标签，键值对形式 */
+            /** @description Extra information as key-value labels */
             labels: components["schemas"]["OpenEntityLabelDto"][];
-            /** @description 厂商 Logo */
+            /** @description Producer logo */
             logo: components["schemas"]["OpenMediaDto"] | null;
-            /** @description 厂商名 */
+            /** @description Producer name */
             name: string;
-            /** @description 组织类型编码：COMPANY、BRAND、LABEL、MAGAZINE、PLATFORM、CIRCLE、TRANSLATION_GROUP */
+            /** @description Organization type code: COMPANY, BRAND, LABEL, MAGAZINE, PLATFORM, CIRCLE, TRANSLATION_GROUP */
             organization_type: string | null;
             /**
              * Format: date-time
-             * @description 最近一次修订通过审核的时间
+             * @description When the latest revision was approved
              */
             revised_at: string | null;
-            /** @description 简介译文 */
+            /** @description Translated introduction */
             trans_intro: string | null;
             /**
-             * @description 厂商类型，由 organization_type 反推；没有记录类型时为空
+             * @description Producer type, derived from organization_type; null when no type is recorded
              * @enum {string|null}
              */
             type: "COMPANY" | "MAGAZINE" | "DOUJIN" | "INDIVIDUAL" | null;
             /**
              * Format: date-time
-             * @description 条目最后更新时间
+             * @description When the entry was last updated
              */
             updated_at: string;
-            /** @description 官方网站 */
+            /** @description Official website */
             website: string | null;
         };
         OpenRatingCountDto: {
-            /** @description 打 1 分的人数 */
+            /** @description People who rated 1 */
             1: number;
-            /** @description 打 2 分的人数 */
+            /** @description People who rated 2 */
             2: number;
-            /** @description 打 3 分的人数 */
+            /** @description People who rated 3 */
             3: number;
-            /** @description 打 4 分的人数 */
+            /** @description People who rated 4 */
             4: number;
-            /** @description 打 5 分的人数 */
+            /** @description People who rated 5 */
             5: number;
-            /** @description 打 6 分的人数 */
+            /** @description People who rated 6 */
             6: number;
-            /** @description 打 7 分的人数 */
+            /** @description People who rated 7 */
             7: number;
-            /** @description 打 8 分的人数 */
+            /** @description People who rated 8 */
             8: number;
-            /** @description 打 9 分的人数 */
+            /** @description People who rated 9 */
             9: number;
-            /** @description 打 10 分的人数 */
+            /** @description People who rated 10 */
             10: number;
         };
         OpenRatingDto: {
-            /** @description 各分数对应的评分人数 */
+            /** @description Number of ratings for each score */
             count: components["schemas"]["OpenRatingCountDto"];
-            /** @description 平均分，保留一位小数，无人评分时为 0 */
+            /** @description Average score to one decimal place; 0 when nobody has rated */
             score: number;
-            /** @description 参与评分的人数 */
+            /** @description People who rated */
             total: number;
         };
         OpenSearchHitDto: {
-            /** @description 条目封面 */
+            /** @description Entry cover */
             cover: components["schemas"]["OpenCoverDto"] | null;
-            /** @description 开发厂商，仅 galgame 命中携带 */
+            /** @description Developer; only on galgame matches */
             developer: string | null;
-            /** @description 条目 ID，需与 type 搭配定位资源 */
+            /** @description Entry ID; use it together with type to locate the resource */
             id: number;
-            /** @description 随条目类型而异的一行摘要：galgame 为发行年份，轻小说与漫画为连载状态加年份，轻小说分卷为所属系列，角色为所属作品，厂商为厂商类型，人物为空 */
+            /** @description One-line summary that varies by entry type: the release year for a galgame, the serialization status and year for a light novel or manga, the series for a light novel volume, the work for a character, the producer type for a producer, and null for a person */
             subtitle: string | null;
-            /** @description 条目名称，有译名时优先返回译名 */
+            /** @description Entry name; the translated name when there is one */
             title: string;
             /**
-             * @description 命中的条目类型
+             * @description Type of the matched entry
              * @enum {string}
              */
             type: "galgame" | "light_novel" | "manga" | "character" | "person" | "producer";
         };
         OpenTagDto: {
-            /** @description 标签获得的赞同数 */
+            /** @description Agreements the tag has received */
             likes: number;
-            /** @description 标签名 */
+            /** @description Tag name */
             name: string;
         };
         OpenWorkCharacterDto: {
-            /** @description 角色信息 */
+            /** @description Character */
             character: components["schemas"]["OpenEntityRefDto"];
-            /** @description 角色定位 */
+            /** @description Character role */
             role: components["schemas"]["CharacterRole"];
         };
         OrderAiSearchProvidersDto: {
@@ -28909,15 +28934,15 @@ export interface components {
             items: components["schemas"]["OwnedDecorationDto"][];
         };
         PageMetaDto: {
-            /** @description 当前页返回的条数 */
+            /** @description Number of items on this page */
             item_count: number;
-            /** @description 当前页码，从 1 开始 */
+            /** @description Current page, starting at 1 */
             page: number;
-            /** @description 每页条数 */
+            /** @description Items per page */
             page_size: number;
-            /** @description 符合条件的总条数 */
+            /** @description Total number of matching items */
             total_items: number;
-            /** @description 总页数 */
+            /** @description Total number of pages */
             total_pages: number;
         };
         PatrolEditsDto: {
@@ -29490,7 +29515,7 @@ export interface components {
             target_producer: components["schemas"]["ProducerSummaryDto"];
         };
         /**
-         * @description 厂商承担的角色，由 code 反推，对不上旧角色的为空
+         * @description The producer's role, derived from code; null when it matches no old role
          * @enum {string}
          */
         ProducerRole: "DEVELOPER" | "PUBLISHER" | "LOCALIZER";
@@ -29708,13 +29733,13 @@ export interface components {
             rybbit: components["schemas"]["RybbitPublicConfigDto"] | null;
         };
         PublicUserDto: {
-            /** @description 头像 */
+            /** @description Avatar */
             avatar: components["schemas"]["MediaAssetDto"] | null;
             /** @description 个人简介 */
             bio: string | null;
-            /** @description 当前佩戴的徽章 */
+            /** @description Badges worn now */
             equipped_badges: components["schemas"]["EquippedBadgeDto"][];
-            /** @description 当前佩戴的头像框 */
+            /** @description Avatar frame worn now */
             equipped_frame: components["schemas"]["EquippedFrameDto"] | null;
             /** @description 粉丝数 */
             follower_count: number;
@@ -29722,7 +29747,7 @@ export interface components {
             following_count: number;
             /** @description 个人主页封面 */
             head_cover: components["schemas"]["MediaAssetDto"] | null;
-            /** @description 用户 ID */
+            /** @description User ID */
             id: number;
             /** @description 请求方是否已关注该用户；查看自己的资料时恒为 false */
             is_following: boolean;
@@ -29730,12 +29755,12 @@ export interface components {
             is_mutual: boolean;
             /** @description 移动端个人主页封面 */
             mobile_head_cover: components["schemas"]["MediaAssetDto"] | null;
-            /** @description 用户名 */
+            /** @description Username */
             name: string;
-            /** @description 昵称 */
+            /** @description Nickname */
             nickname: string | null;
             /**
-             * @description 用户角色
+             * @description User role
              * @enum {string}
              */
             role: "USER" | "ADMIN" | "SUPER_ADMIN";
@@ -29963,21 +29988,21 @@ export interface components {
             work_type: "GALGAME" | "LIGHT_NOVEL" | "MANGA";
         };
         RatedMediaAssetDto: {
-            /** @description 图片高度，单位像素 */
+            /** @description Image height in pixels */
             height: number | null;
-            /** @description 媒体资源 ID */
+            /** @description Media asset ID */
             id: number;
-            /** @description 图片未分级时为 true，与所属作品的 NSFW 标记无关 */
+            /** @description True when the image is unrated, regardless of the NSFW flag of its work */
             nsfw: boolean;
-            /** @description 色情内容分级，0 为安全，未分级时为 0 */
+            /** @description Sexual content rating; 0 is safe, 0 when unrated */
             sexual: number;
-            /** @description 图片地址，开放接口返回可直接访问的完整 URL */
+            /** @description Image address; the open API returns a full URL that can be fetched directly */
             src: string;
-            /** @description ThumbHash 占位图编码（base64），图片加载前用来绘制模糊预览 */
+            /** @description ThumbHash placeholder (base64), used to draw a blurred preview before the image loads */
             thumb_hash: string | null;
-            /** @description 暴力内容分级，0 为安全，未分级时为 0 */
+            /** @description Violence rating; 0 is safe, 0 when unrated */
             violence: number;
-            /** @description 图片宽度，单位像素 */
+            /** @description Image width in pixels */
             width: number | null;
         };
         ReadAllResDto: {
@@ -30192,7 +30217,7 @@ export interface components {
             view: number;
         };
         RecomputeListingDto: {
-            /** @description 只出预览记录，不改条目 */
+            /** @description Only produce a preview record without changing entries */
             dry_run?: boolean;
         };
         RedirectChangeDto: {
@@ -30224,21 +30249,21 @@ export interface components {
             items: components["schemas"]["RefItemDto"][];
         };
         RefMediaDto: {
-            /** @description 图片高度，单位像素 */
+            /** @description Image height in pixels */
             height: number | null;
-            /** @description 媒体资源 ID */
+            /** @description Media asset ID */
             id: number;
-            /** @description 色情内容分级，0 为安全，未分级时为空 */
+            /** @description Sexual content rating; 0 is safe, null when unrated */
             sexual: number | null;
-            /** @description 图片地址，开放接口返回可直接访问的完整 URL */
+            /** @description Image address; the open API returns a full URL that can be fetched directly */
             src: string;
-            /** @description ThumbHash 占位图编码（base64），图片加载前用来绘制模糊预览 */
+            /** @description ThumbHash placeholder (base64), used to draw a blurred preview before the image loads */
             thumb_hash: string | null;
             /** @description Up to three values holding the media */
             uses: components["schemas"]["RefMediaUseDto"][];
-            /** @description 暴力内容分级，0 为安全，未分级时为空 */
+            /** @description Violence rating; 0 is safe, null when unrated */
             violence: number | null;
-            /** @description 图片宽度，单位像素 */
+            /** @description Image width in pixels */
             width: number | null;
         };
         RefMediaUseDto: {
@@ -30383,7 +30408,7 @@ export interface components {
             page_ids: number[];
         };
         ReorderPromoSlidesDto: {
-            /** @description 轮播项编号，按播放顺序排列 */
+            /** @description Slide IDs in playing order */
             ids: number[];
         };
         ReplyRunPermissionDto: {
@@ -31566,38 +31591,38 @@ export interface components {
             text: string;
         };
         ScoredMediaAssetDto: {
-            /** @description 图片高度，单位像素 */
+            /** @description Image height in pixels */
             height: number | null;
-            /** @description 媒体资源 ID */
+            /** @description Media asset ID */
             id: number;
-            /** @description 色情内容分级，0 为安全，未分级时为空 */
+            /** @description Sexual content rating; 0 is safe, null when unrated */
             sexual: number | null;
-            /** @description 图片地址，开放接口返回可直接访问的完整 URL */
+            /** @description Image address; the open API returns a full URL that can be fetched directly */
             src: string;
-            /** @description ThumbHash 占位图编码（base64），图片加载前用来绘制模糊预览 */
+            /** @description ThumbHash placeholder (base64), used to draw a blurred preview before the image loads */
             thumb_hash: string | null;
-            /** @description 暴力内容分级，0 为安全，未分级时为空 */
+            /** @description Violence rating; 0 is safe, null when unrated */
             violence: number | null;
-            /** @description 图片宽度，单位像素 */
+            /** @description Image width in pixels */
             width: number | null;
         };
         SearchCoverDto: {
-            /** @description 图片高度，单位像素 */
+            /** @description Image height in pixels */
             height: number | null;
-            /** @description 媒体资源 ID */
+            /** @description Media asset ID */
             id: number;
-            /** @description 图片未分级时为 true，与所属作品的 NSFW 标记无关 */
+            /** @description True when the image is unrated, regardless of the NSFW flag of its work */
             nsfw: boolean;
-            /** @description 色情内容分级，0 为安全，未分级时为 0 */
+            /** @description Sexual content rating; 0 is safe, 0 when unrated */
             sexual: number;
-            /** @description 图片地址，开放接口返回可直接访问的完整 URL */
+            /** @description Image address; the open API returns a full URL that can be fetched directly */
             src: string;
-            /** @description ThumbHash 占位图编码（base64），图片加载前用来绘制模糊预览 */
+            /** @description ThumbHash placeholder (base64), used to draw a blurred preview before the image loads */
             thumb_hash: string | null;
-            /** @description 暴力内容分级，0 为安全，未分级时为 0 */
+            /** @description Violence rating; 0 is safe, 0 when unrated */
             violence: number;
             votes: number;
-            /** @description 图片宽度，单位像素 */
+            /** @description Image width in pixels */
             width: number | null;
         };
         SearchHitDto: {
@@ -31707,7 +31732,7 @@ export interface components {
         };
         SetMangaListingDto: {
             listing: components["schemas"]["MangaListing"];
-            /** @description 覆盖原因，便于后续复核 */
+            /** @description Reason for the override, for later review */
             reason?: string;
         };
         SetMangaRegionStateDto: {
@@ -31729,7 +31754,7 @@ export interface components {
             engine: "pg_trgm" | "manticore" | "opensearch";
         };
         SetUserPermissionsDto: {
-            /** @description 直接授予该用户的权限键(不含角色 / 权限组继承的部分) */
+            /** @description Permission keys granted to this user directly (excluding those inherited from roles or permission groups) */
             permissions: string[];
         };
         SetUserRoleDto: {
@@ -32090,7 +32115,7 @@ export interface components {
         TagHiddenGroupDto: {
             examples: string[];
             links: number;
-            /** @description 为空表示名字不在不收的名字表里 */
+            /** @description Null when the name is not on the excluded-name list */
             reason: components["schemas"]["TagRefusalReason"] | null;
             tags: number;
         };
@@ -32115,17 +32140,17 @@ export interface components {
         TagProposalGroupAdminDto: {
             /**
              * Format: date-time
-             * @description 最早那条提议的时间
+             * @description Time of the earliest proposal
              */
             created_at: string;
             members: number;
-            /** @description 最早那条提议的写法 */
+            /** @description Spelling of the earliest proposal */
             name: string;
             name_key: string;
             works: number;
         };
         /**
-         * @description 为空表示名字不在不收的名字表里
+         * @description Null when the name is not on the excluded-name list
          * @enum {string}
          */
         TagRefusalReason: "FIELD" | "PERSONAL" | "OPINION" | "COMMENT" | "RATING";
@@ -32381,7 +32406,7 @@ export interface components {
             caption: string;
             cover: string | null;
             id: number;
-            /** @description 富消息 HTML */
+            /** @description Rich message HTML */
             rich: string;
             title: string;
             /** @enum {string} */
@@ -32615,13 +32640,13 @@ export interface components {
             world_knowledge: string;
         };
         TelegramPersonaTestDto: {
-            /** @description 群聊试聊时消息是否 @ 或回复了书音；为 false 时按只提到触发词处理，默认 true */
+            /** @description In a group trial, whether the message mentions or replies to the bot; false treats it as only naming a trigger word; true by default */
             addressed?: boolean;
-            /** @description 群聊试聊所在的群组；省略时使用通用群名 */
+            /** @description Group for the group trial; a generic group name when omitted */
             chat_id?: number;
             messages: components["schemas"]["TelegramTestMessageDto"][];
             persona: components["schemas"]["TelegramPersonaInputDto"];
-            /** @description 以该站内账号的身份私聊；省略则在群聊中试聊 */
+            /** @description Chat privately as this site account; omitted tries the chat in a group */
             user_id?: number;
         };
         TelegramPollDto: {
@@ -32636,7 +32661,7 @@ export interface components {
                 text: string;
                 url?: string;
             }[][];
-            /** @description 内容为空，到点时跳过定时发送 */
+            /** @description The content is empty, so the scheduled send is skipped when due */
             empty?: boolean;
             /** @description Telegram HTML */
             parts: string[];
@@ -32719,7 +32744,7 @@ export interface components {
             input_tokens: number;
             model: string | null;
             output_tokens: number;
-            /** @description Telegram HTML，按 4096 字符分段 */
+            /** @description Telegram HTML, split into 4096-character parts */
             parts: string[];
             reply: string;
             status: components["schemas"]["TelegramTurnStatus"];
@@ -32731,7 +32756,7 @@ export interface components {
             tool_key: string;
         };
         TelegramTrendDto: {
-            /** @description 北京时间日期 YYYY-MM-DD */
+            /** @description Beijing date YYYY-MM-DD */
             date: string;
             replies: number;
             spend_usd: number;
@@ -32758,7 +32783,7 @@ export interface components {
             model: string | null;
             output_tokens: number;
             reply: string | null;
-            /** @description AI 请求记录 ID */
+            /** @description AI request record ID */
             request_id: string | null;
             status: components["schemas"]["TelegramTurnStatus"];
             tool_calls: components["schemas"]["TelegramTurnToolDto"][];
@@ -32800,39 +32825,39 @@ export interface components {
             options: {
                 [key: string]: string;
             };
-            /** @description 编辑已有服务时，未填写的密钥沿用该服务已存储的值 */
+            /** @description When editing a service, a secret left empty keeps its stored value */
             provider_id?: number;
             query: string;
             service: components["schemas"]["AiSearchService"];
         };
         TitleLogoDisplayDto: {
-            /** @description 深色主题下的显示方式 */
+            /** @description Display mode in the dark theme */
             dark: components["schemas"]["LogoDisplay"];
-            /** @description 浅色主题下的显示方式 */
+            /** @description Display mode in the light theme */
             light: components["schemas"]["LogoDisplay"];
-            /** @description 徽标图片的媒体资源编号 */
+            /** @description Media asset ID of the logo image */
             media_id: number;
-            /** @description 最后设置的人 */
+            /** @description Who set it last */
             set_by: components["schemas"]["UserRefDto"] | null;
             /** Format: date-time */
             updated_at: string;
         };
         TitleLogoDto: {
-            /** @description 显示方式；尚未设置时为空，读者端按不显示对待 */
+            /** @description Display mode; null until set, which the reader side treats as hidden */
             display: components["schemas"]["TitleLogoDisplayDto"] | null;
             game: components["schemas"]["TitleLogoGameDto"];
-            /** @description 标题徽标的记录编号 */
+            /** @description Record ID of the title logo */
             id: number;
-            /** @description 徽标上文字的语言；为空表示作品原文的语言 */
+            /** @description Language of the text on the logo; null means the work's original language */
             language: string | null;
             media: components["schemas"]["MediaAssetDto"];
         };
         TitleLogoGameDto: {
-            /** @description 游戏条目编号 */
+            /** @description Game entry ID */
             entry_id: number;
-            /** @description 读者端游戏编号 */
+            /** @description Game ID on the reader side */
             galgame_id: number | null;
-            /** @description 条目标题 */
+            /** @description Entry title */
             title: string;
         };
         TopReporterDto: {
@@ -32988,15 +33013,15 @@ export interface components {
             pair_id?: number | null;
         };
         UpdateAiBudgetDto: {
-            /** @description 线上功能每小时预留，美元 */
+            /** @description Hourly reserve for live features, in USD */
             reserve: number;
         };
         UpdateAiModelDto: {
-            /** @description 空值取消关联模型目录 */
+            /** @description Null unlinks the model from the catalog */
             canonical_id?: string | null;
             description?: string | null;
             enabled?: boolean;
-            /** @description 只能设为 true，原默认模型随之取消 */
+            /** @description Can only be set to true; the previous default model is unset */
             is_default?: boolean;
             name?: string;
             vision?: boolean;
@@ -33007,61 +33032,61 @@ export interface components {
             base_url?: string | null;
             /** @description Fields set in the body of every request sent through the channel */
             body_fields?: components["schemas"]["AiProviderBodyFieldItemDto"][];
-            /** @description 模型目录中的服务商 */
+            /** @description Provider in the model catalog */
             catalog_provider_id?: string | null;
             enabled?: boolean;
-            /** @description 每 5 小时的额度上限，美元 */
+            /** @description Quota cap per 5 hours, in USD */
             five_hour_limit?: number | null;
-            /** @description 每次请求附带的请求头 */
+            /** @description Headers sent with every request */
             headers?: components["schemas"]["AiProviderHeaderItemDto"][];
             kind?: components["schemas"]["AiProviderKind"];
-            /** @description 每月的额度上限，美元 */
+            /** @description Monthly quota cap, in USD */
             monthly_limit?: number | null;
-            /** @description 服务商显示的每月重置时间 */
+            /** @description Monthly reset time shown by the provider */
             monthly_reset_at?: string | null;
             name?: string;
             /** @default 1 */
             price_multiplier: number;
-            /** @description 每周的额度上限，美元 */
+            /** @description Weekly quota cap, in USD */
             weekly_limit?: number | null;
-            /** @description 服务商显示的每周重置时间 */
+            /** @description Weekly reset time shown by the provider */
             weekly_reset_at?: string | null;
         };
         UpdateAiRouteDto: {
-            /** @description 每百万 token 美元 */
+            /** @description USD per million tokens */
             cache_read_price?: number | null;
-            /** @description 每百万 token 美元 */
+            /** @description USD per million tokens */
             input_price?: number;
-            /** @description 每百万 token 美元 */
+            /** @description USD per million tokens */
             output_price?: number;
-            /** @description 为空时没有高峰价 */
+            /** @description No peak pricing when null */
             peak?: components["schemas"]["AiRoutePeakInputDto"] | null;
-            /** @description 关闭时跟随模型目录的价格 */
+            /** @description When off, prices follow the model catalog */
             price_manual?: boolean;
             protocol?: components["schemas"]["AiProtocol"];
             /** @enum {string} */
             status?: "ACTIVE" | "DISABLED";
             upstream_id?: string;
-            /** @description 这条线路是否接受图片输入 */
+            /** @description Whether this route accepts image input */
             vision?: boolean;
         };
         UpdateAiSceneDto: {
-            /** @description 用户可选的模型 */
+            /** @description Models users can choose */
             choices: number[];
             max_output_tokens?: number | null;
-            /** @description 每次运行最多调用工具的次数 */
+            /** @description Maximum tool calls per run */
             max_tool_calls?: number | null;
-            /** @description 空值使用默认模型 */
+            /** @description Null uses the default model */
             model_id?: number | null;
-            /** @description 只走这条线路；空值在模型的线路间自动切换 */
+            /** @description Use only this route; null switches among the model's routes automatically */
             route_id?: number | null;
             temperature?: number | null;
             timeout_ms?: number | null;
-            /** @description 可选工具的开关 */
+            /** @description Switches for optional tools */
             tools?: components["schemas"]["AiSceneToolChoiceDto"][];
         };
         UpdateAiSearchProviderDto: {
-            /** @description 留空的密钥沿用已存储的值 */
+            /** @description A secret left empty keeps its stored value */
             credentials?: {
                 [key: string]: string;
             };
@@ -33072,7 +33097,7 @@ export interface components {
                 [key: string]: string;
             };
             price_per_1k?: number | null;
-            /** @description 凭据或选项改变时必填 */
+            /** @description Required when credentials or options change */
             test_token?: string;
         };
         UpdateAiToolSettingsDto: {
@@ -33082,12 +33107,12 @@ export interface components {
             timeout_ms: number;
         };
         UpdateAnalyticsSettingsDto: {
-            /** @description 自建实例 API 基址，如 https://op.example.com/api */
+            /** @description API base of the self-hosted instance, such as https://op.example.com/api */
             openpanel_api_url?: string | null;
             openpanel_client_id?: string | null;
             openpanel_enabled?: boolean;
             rybbit_enabled?: boolean;
-            /** @description 自建实例 analyticsHost（API 基址），如 https://rybbit.example.com/api */
+            /** @description analyticsHost (API base) of the self-hosted instance, such as https://rybbit.example.com/api */
             rybbit_host?: string | null;
             rybbit_site_id?: string | null;
         };
@@ -33230,18 +33255,18 @@ export interface components {
             translated_webtoon: boolean;
         };
         UpdateDiscoveryPolicyDto: {
-            /** @description 收录的 Steam 原始语言 */
+            /** @description Original Steam languages to collect */
             steam_languages?: string[];
         };
         UpdateDiscoverySourceDto: {
             enabled?: boolean;
-            /** @description 首次运行的回溯天数 */
+            /** @description Days to look back on the first run */
             look_back_days?: number;
-            /** @description 许可的说明或凭据位置 */
+            /** @description Note on the permission, or where its proof is kept */
             permission_note?: string | null;
-            /** @description 已取得来源方许可 */
+            /** @description Permission from the source has been obtained */
             permitted?: boolean;
-            /** @description cron 表达式，含秒字段 */
+            /** @description Cron expression with a seconds field */
             schedule?: string;
         };
         UpdateDlsitePolicyDto: {
@@ -33308,18 +33333,18 @@ export interface components {
         UpdateFeedCarouselSettingsDto: {
             feed_carousel_autoplay?: boolean;
             feed_carousel_enabled?: boolean;
-            /** @description 自动播放间隔(毫秒) */
+            /** @description Autoplay interval in milliseconds */
             feed_carousel_interval?: number;
             feed_carousel_show_arrows?: boolean;
             feed_carousel_show_dots?: boolean;
         };
         UpdateIdentityDto: {
-            /** @description 应用数上限覆盖值，null 表示跟随全局配置，0 表示禁止该身份创建应用 */
+            /** @description Override of the app limit; null follows the global setting, 0 forbids this identity from creating apps */
             developer_app_limit?: number | null;
             /** Format: email */
             email?: string;
             is_verified?: boolean;
-            /** @description 改变账号状态的理由，状态改变时记入维基日志 */
+            /** @description Reason for changing the account status, written to the wiki log when the status changes */
             reason?: string;
             /** @enum {string} */
             status?: "ACTIVE" | "INACTIVE" | "BANNED";
@@ -33330,7 +33355,7 @@ export interface components {
             auth_web_url?: string | null;
             bcrypt_cost?: number;
             cdn_host?: string | null;
-            /** @description 每个开发者可创建的应用数上限，0 表示关闭自助创建 */
+            /** @description Apps each developer can create; 0 turns off self-service creation */
             developer_app_limit?: number;
             /** @enum {string} */
             email_provider?: "elastic" | "postal";
@@ -33341,17 +33366,17 @@ export interface components {
             email_sender_name?: string | null;
             forbidden_email_domains?: string[];
             issuer?: string | null;
-            /** @description 登录页浅色背景图对象存储 key */
+            /** @description Object storage key of the light sign-in background */
             login_background?: string | null;
-            /** @description 登录页深色背景图对象存储 key */
+            /** @description Object storage key of the dark sign-in background */
             login_background_dark?: string | null;
             /**
-             * @description 浅色主题下登录表单所在侧
+             * @description Side of the sign-in form in the light theme
              * @enum {string}
              */
             login_form_side?: "left" | "right";
             /**
-             * @description 深色主题下登录表单所在侧
+             * @description Side of the sign-in form in the dark theme
              * @enum {string}
              */
             login_form_side_dark?: "left" | "right";
@@ -33365,9 +33390,9 @@ export interface components {
             verification_ticket_ttl_seconds?: number;
         };
         UpdateListingPolicyDto: {
-            /** @description 上架的产地 */
+            /** @description Origins to list */
             origins: string[];
-            /** @description 产地未知的作品是否上架 */
+            /** @description Whether works of unknown origin are listed */
             unknown_listed: boolean;
         };
         UpdateMangaChapterDto: {
@@ -33524,11 +33549,11 @@ export interface components {
             transfer_timeout_seconds: number;
         };
         UpdateNovelSourceAccountDto: {
-            /** @description 每日下载上限；留空表示未知或不限 */
+            /** @description Daily download limit; empty when unknown or unlimited */
             daily_limit?: number;
-            /** @description 登录名或邮箱；密钥型账号留空 */
+            /** @description Login name or email; empty for a key-only account */
             login?: string;
-            /** @description 密码或密钥；留空表示不改 */
+            /** @description Password or key; empty leaves it unchanged */
             secret?: string;
         };
         UpdateNovelSourceEntryDto: {
@@ -33543,7 +33568,7 @@ export interface components {
             retry_cap_ms: number;
         };
         UpdateNovelSourceLinkSetDto: {
-            /** @description 来源对应的版本套，必须属于来源所关联的作品；为空时按原版那一套对齐分卷 */
+            /** @description Volume set of the source, which must belong to the source's work; when null, volumes align with the original set */
             set_entry_id: number | null;
         };
         UpdateNovelSourceMatchingDto: {
@@ -33584,13 +33609,13 @@ export interface components {
         };
         UpdateOauthProviderDto: {
             authorize_endpoint?: string | null;
-            /** @description 按钮品牌色 #RRGGBB */
+            /** @description Button brand color #RRGGBB */
             button_color?: string | null;
             button_label?: string | null;
             button_logo_key?: string | null;
             button_style?: string | null;
             client_id?: string;
-            /** @description null 清除密钥 */
+            /** @description null clears the secret */
             client_secret?: string | null;
             display_name?: string;
             enabled?: boolean;
@@ -33611,7 +33636,7 @@ export interface components {
             enabled?: boolean;
             grant_types?: string[];
             logo_key?: string | null;
-            /** @description 公开 API 每分钟请求上限；null 恢复服务端默认值 */
+            /** @description Open API requests per minute; null restores the server default */
             open_throttle_limit?: number | null;
             post_logout_redirect_uris?: string[];
             redirect_uris?: string[];
@@ -33645,14 +33670,14 @@ export interface components {
             event: components["schemas"]["PointEventInputDto"] | null;
             first_time: components["schemas"]["FirstTimeBonusInputDto"];
             frozen: boolean;
-            /** @description 注册未满这么多天的账号不发放光点，0 表示不限制 */
+            /** @description Accounts registered fewer days ago than this earn no points; 0 means no limit */
             new_account_days?: number;
             post: components["schemas"]["PointChannelInputDto"];
             rate: components["schemas"]["PointChannelInputDto"];
             reading: components["schemas"]["PointChannelInputDto"];
             review: components["schemas"]["PointChannelInputDto"];
             review_min_length: number;
-            /** @description 单次奖励按每一千字或每一页计 */
+            /** @description A single reward counts per thousand characters or per page */
             translation: components["schemas"]["PointChannelInputDto"];
         };
         UpdatePollDto: {
@@ -33724,17 +33749,17 @@ export interface components {
         };
         UpdatePromoSlideDto: {
             action_label?: string | null;
-            /** @description 横幅图 */
+            /** @description Banner image */
             banner_id?: number | null;
             description?: string | null;
-            /** @description 停留的秒数，3 到 120；为空时按默认时长 */
+            /** @description Seconds to stay, 3 to 120; the default duration when null */
             duration_seconds?: number | null;
             end_at?: string | null;
             is_active?: boolean;
             is_ad?: boolean;
-            /** @description 站内路径或 http(s) 网址 */
+            /** @description Site path or http(s) URL */
             link?: string | null;
-            /** @description 自定义轮播项的标题图 */
+            /** @description Title image of a custom slide */
             logo_id?: number | null;
             open_in_new?: boolean;
             partner?: components["schemas"]["PromoPartner"] | null;
@@ -33824,7 +33849,7 @@ export interface components {
             groups: string[];
         };
         UpdateSourceLinkSetDto: {
-            /** @description 来源对应的版本套，必须属于来源所关联的作品；为空时按原版那一套挂卷 */
+            /** @description Volume set of the source, which must belong to the source's work; when null, volumes attach to the original set */
             set_entry_id: number | null;
         };
         UpdateTagDto: {
@@ -33861,13 +33886,13 @@ export interface components {
         };
         UpdateTelegramScheduleDto: {
             enabled: boolean;
-            /** @description 北京时间 HH:mm */
+            /** @description Beijing time HH:mm */
             time: string;
-            /** @description 1 为星期一，7 为星期日；空数组表示每天 */
+            /** @description 1 is Monday, 7 is Sunday; an empty array means every day */
             weekdays: number[];
         };
         UpdateTelegramSettingsDto: {
-            /** @description 仅在轮换时传入，省略则保持现值 */
+            /** @description Pass only when rotating; omitted keeps the current value */
             bot_token?: string;
             chat: components["schemas"]["TelegramChatInputDto"];
             check_in_enabled: boolean;
@@ -33875,15 +33900,15 @@ export interface components {
             join_gate: components["schemas"]["TelegramJoinGateInputDto"];
             messages: components["schemas"]["TelegramMessagesInputDto"];
             notifications: components["schemas"]["TelegramNotificationsInputDto"];
-            /** @description 群里只给发送者本人看回复的命令；省略则保持现值 */
+            /** @description Commands whose replies in a group only the sender sees; omitted keeps the current value */
             private_replies?: ("checkin" | "me" | "help")[];
             settings_poll_seconds: number;
             verification: components["schemas"]["TelegramVerificationInputDto"];
         };
         UpdateTitleLogoDto: {
-            /** @description 深色主题下的显示方式 */
+            /** @description Display mode in the dark theme */
             dark: components["schemas"]["LogoDisplay"];
-            /** @description 浅色主题下的显示方式 */
+            /** @description Display mode in the light theme */
             light: components["schemas"]["LogoDisplay"];
         };
         UpdateTranslationTeamDto: {
@@ -34085,28 +34110,28 @@ export interface components {
         UserProfileDto: {
             avatar_id?: number | null;
             bio?: string | null;
-            /** @description 个人主页的头图 */
+            /** @description Header image of the profile page */
             head_cover_id?: number | null;
-            /** @description 手机端个人主页的头图 */
+            /** @description Header image of the profile page on mobile */
             mobile_head_cover_id?: number | null;
             nickname?: string;
             signature?: string | null;
         };
         UserRefDto: {
-            /** @description 头像 */
+            /** @description Avatar */
             avatar: components["schemas"]["MediaAssetDto"] | null;
-            /** @description 当前佩戴的徽章 */
+            /** @description Badges worn now */
             equipped_badges: components["schemas"]["EquippedBadgeDto"][];
-            /** @description 当前佩戴的头像框 */
+            /** @description Avatar frame worn now */
             equipped_frame: components["schemas"]["EquippedFrameDto"] | null;
-            /** @description 用户 ID */
+            /** @description User ID */
             id: number;
-            /** @description 用户名 */
+            /** @description Username */
             name: string;
-            /** @description 昵称 */
+            /** @description Nickname */
             nickname: string | null;
             /**
-             * @description 用户角色
+             * @description User role
              * @enum {string}
              */
             role: "USER" | "ADMIN" | "SUPER_ADMIN";
@@ -34261,25 +34286,25 @@ export interface components {
             versions: components["schemas"]["VersionRefDto"][];
         };
         VolumeSetProducerDto: {
-            /** @description 厂商 ID，组织条目没有对应厂商时为空 */
+            /** @description Producer ID; null when the organization entry has no producer */
             id: number | null;
             name: string;
         };
         VolumeSetRefDto: {
             /**
-             * @description 版本类别编码，未记录时为空
+             * @description Edition kind code; null when not recorded
              * @enum {string|null}
              */
             edition: "TANKOBON" | "COMPLETE" | "REVISED" | "BUNKO" | "DELUXE" | "DIGITAL" | "SPLIT" | "WIDE" | "REPRINT" | "COLOR" | "OMNIBUS" | null;
-            /** @description 版本套的条目 ID */
+            /** @description Entry ID of the volume set */
             id: number;
-            /** @description 版本的显示名称：版本类别的中文名，未记版本类别时依次取版本套的名称、文库名、出版社名，都没有时为原版或其他版本 */
+            /** @description Display name of the edition: the Chinese name of its edition kind; without one, the set name, then the imprint, then the publisher; with none of those, "original" or "other edition" */
             name: string;
-            /** @description 是否为原版，即首卷发售最早的一套 */
+            /** @description Whether this is the original set, the one whose first volume came out first */
             original: boolean;
         };
         /**
-         * @description 分卷类型
+         * @description Volume type
          * @enum {string}
          */
         VolumeType: "MAIN" | "EXTRA";
@@ -34521,9 +34546,9 @@ export interface components {
             buckets: components["schemas"]["WorkYearBucketDto"][];
         };
         WorkbenchAiPolicyInputDto: {
-            /** @description 每批送入模型的段落数 */
+            /** @description Paragraphs sent to the model per batch */
             batch_segments: number;
-            /** @description 提示词附带的前文段落数 */
+            /** @description Preceding paragraphs included in the prompt */
             context_segments: number;
         };
         WorkbenchPolicyDto: {
@@ -34531,13 +34556,13 @@ export interface components {
             projects: components["schemas"]["WorkbenchProjectsPolicyInputDto"];
         };
         WorkbenchProjectsPolicyInputDto: {
-            /** @description 草稿多少天没有动作后自动归档 */
+            /** @description Days without action before a draft is archived */
             draft_days: number;
-            /** @description 导入文件的大小上限（MB） */
+            /** @description Size limit of an imported file in MB */
             import_max_mb: number;
-            /** @description 段落锁的有效秒数，客户端按心跳续期 */
+            /** @description Seconds a paragraph lock lasts; the client renews it by heartbeat */
             lock_ttl_seconds: number;
-            /** @description 无活动多少天后标记为停滞并释放 */
+            /** @description Days without activity before a claim is marked stalled and released */
             stale_days: number;
         };
     };
@@ -34672,7 +34697,7 @@ export interface operations {
     AdminAiCreditController_accounts: {
         parameters: {
             query: {
-                /** @description 用户名、昵称或用户 ID */
+                /** @description Username, nickname or user ID */
                 q?: string;
                 page: number;
                 page_size: number;
@@ -35275,7 +35300,7 @@ export interface operations {
     AdminAiProviderController_resolve: {
         parameters: {
             query: {
-                /** @description 逗号分隔的上游模型 ID */
+                /** @description Comma-separated upstream model IDs */
                 ids: string[];
             };
             header?: never;
@@ -36140,7 +36165,7 @@ export interface operations {
     AdminCatalogController_listingItems: {
         parameters: {
             query: {
-                /** @description 按标题模糊匹配 */
+                /** @description Fuzzy match on the title */
                 keyword?: string;
                 page: number;
                 page_size: number;
@@ -36298,7 +36323,7 @@ export interface operations {
         parameters: {
             query: {
                 status?: components["schemas"]["DiscoveryPageStatus"];
-                /** @description 按地址或游戏标题模糊匹配 */
+                /** @description Fuzzy match on the address or the game title */
                 keyword?: string;
                 page: number;
                 page_size: number;
@@ -36398,7 +36423,7 @@ export interface operations {
             query: {
                 outcome?: components["schemas"]["DiscoveryOutcome"];
                 section?: components["schemas"]["DiscoverySection"];
-                /** @description 按标题模糊匹配 */
+                /** @description Fuzzy match on the title */
                 keyword?: string;
                 page: number;
                 page_size: number;
@@ -39063,10 +39088,10 @@ export interface operations {
                 keyword?: string;
                 link_status?: "linked" | "pending" | "none";
                 health?: "failed";
-                /** @description 只看已上架 / 只看已下架 */
+                /** @description Only listed works, or only unlisted ones */
                 listed?: boolean;
                 listing?: components["schemas"]["MangaListing"];
-                /** @description 按产地筛选，传 unknown 表示产地未知 */
+                /** @description Filter by origin; unknown for works of unknown origin */
                 origin?: string;
                 page: number;
                 page_size: number;
@@ -39831,7 +39856,7 @@ export interface operations {
         parameters: {
             query: {
                 source_key: string;
-                /** @description 源站书号，或包含书号的源站链接 */
+                /** @description Book ID on the source site, or a source link that contains it */
                 source: string;
             };
             header?: never;
@@ -40140,9 +40165,9 @@ export interface operations {
     AdminNovelSeriesController_list: {
         parameters: {
             query: {
-                /** @description 系列名或系列 ID */
+                /** @description Series name or series ID */
                 q?: string;
-                /** @description 只看还有分卷缺 EPUB 的系列 */
+                /** @description Only series that still have volumes without an EPUB */
                 incomplete?: boolean;
                 page: number;
                 page_size: number;
@@ -40169,11 +40194,11 @@ export interface operations {
     AdminNovelVolumeController_list: {
         parameters: {
             query: {
-                /** @description 卷名、系列名或分卷 ID */
+                /** @description Volume name, series name or volume ID */
                 q?: string;
-                /** @description 只看已校订 / 未校订 */
+                /** @description Only curated, or only uncurated */
                 curated?: boolean;
-                /** @description 只看被标记为合集的分卷 */
+                /** @description Only volumes marked as bundles */
                 is_collection?: boolean;
                 page: number;
                 page_size: number;
@@ -40326,7 +40351,7 @@ export interface operations {
     AdminBangumiController_authorize: {
         parameters: {
             query: {
-                /** @description OAuth 回调地址(须与 Bangumi 应用登记的一致) */
+                /** @description OAuth callback address (must match the one registered with the Bangumi app) */
                 redirect_uri: string;
             };
             header?: never;
@@ -40915,7 +40940,7 @@ export interface operations {
     AdminPromoSlideController_getCandidates: {
         parameters: {
             query?: {
-                /** @description 标题或游戏编号；不填时列出近期发售的作品 */
+                /** @description Title or game ID; recent releases when omitted */
                 q?: string;
             };
             header?: never;
@@ -41402,9 +41427,9 @@ export interface operations {
             query: {
                 kind?: components["schemas"]["TelegramChatKind"];
                 chat_id?: number;
-                /** @description Telegram 名称、站内账号名或 Telegram ID */
+                /** @description Telegram name, site account name or Telegram ID */
                 search?: string;
-                /** @description 最近多少天，默认 7 */
+                /** @description How many recent days; 7 by default */
                 days?: number;
                 page: number;
                 page_size: number;
@@ -45574,9 +45599,9 @@ export interface operations {
     AdminTitleLogoController_getList: {
         parameters: {
             query: {
-                /** @description 只列出尚未设置显示方式的徽标 */
+                /** @description List only logos whose display mode is not set */
                 unset?: boolean;
-                /** @description 只列出这个游戏条目的徽标 */
+                /** @description List only the logos of this game entry */
                 entry_id?: number;
                 page: number;
                 page_size: number;
@@ -47009,7 +47034,7 @@ export interface operations {
             query: {
                 q?: string;
                 status?: components["schemas"]["PublishStatus"];
-                /** @description 为真时只列出已删除的标签 */
+                /** @description When true, list only deleted tags */
                 deleted: boolean;
                 media?: "galgame" | "light_novel" | "manga";
                 spoiler?: boolean;
@@ -47057,7 +47082,7 @@ export interface operations {
     AdminTagController_listLegacy: {
         parameters: {
             query: {
-                /** @description 不传时列出名字不在不收的名字表里的旧标签 */
+                /** @description When omitted, list old tags whose names are not on the excluded-name list */
                 reason?: components["schemas"]["TagRefusalReason"];
                 page: number;
                 page_size: number;
@@ -56490,9 +56515,9 @@ export interface operations {
     "catalog.changes": {
         parameters: {
             query?: {
-                /** @description 事件游标，返回 id 大于该值的事件；默认 0 */
+                /** @description Event cursor; returns events whose id is greater than it; 0 by default */
                 since?: number;
-                /** @description 单次返回的最大事件数，取值 1-500 */
+                /** @description Maximum events per response, 1 to 500 */
                 limit?: number;
             };
             header?: never;
@@ -56933,7 +56958,7 @@ export interface operations {
     search: {
         parameters: {
             query: {
-                /** @description 搜索关键词 */
+                /** @description Search keywords */
                 q: string;
                 types?: ("galgame" | "light_novel" | "manga" | "character" | "person" | "producer")[];
                 page: number;
