@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { Card, Empty, Inline, Ripple, ScrollArea, Stack, Text } from '@hina-ui/vue'
+  import { Card, Center, Empty, Inline, Ripple, ScrollArea, Stack, Text } from '@hina-ui/vue'
   import { Circle, Lock } from '@lucide/vue'
   import type { components } from '@hikarinagi/api-contract/v3'
   import { useMangaEditor } from '~/features/workbench/manga/composables/editor-context'
@@ -78,7 +78,12 @@
       >
         <Ripple />
         <Inline gap="sm" align="start" :wrap="false" class="min-w-0">
-          <Inline gap="xs" align="center" :wrap="false" class="h-5 w-8 shrink-0">
+          <Inline
+            gap="xs"
+            align="center"
+            :wrap="false"
+            class="h-(--text-sm--line-height) w-8 shrink-0"
+          >
             <Circle :class="cn('size-2 shrink-0', option.dot)" aria-hidden="true" />
             <Text as="span" size="xs" tone="muted" class="tabular-nums">
               {{ option.index }}
@@ -98,11 +103,9 @@
             :max="2"
             size="sm"
           />
-          <Lock
-            v-else-if="option.locked"
-            class="mt-0.5 size-3.5 shrink-0 text-warning-text"
-            aria-label="正在被其他成员编辑"
-          />
+          <Center v-else-if="option.locked" class="h-(--text-sm--line-height) shrink-0">
+            <Lock class="size-3.5 text-warning-text" aria-label="正在被其他成员编辑" />
+          </Center>
         </Inline>
       </Card>
     </Stack>

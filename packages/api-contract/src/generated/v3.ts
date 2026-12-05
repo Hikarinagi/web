@@ -6725,6 +6725,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/wiki/runs/entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRunController_getEntries"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/wiki/runs/issues": {
         parameters: {
             query?: never;
@@ -19929,7 +19945,7 @@ export interface components {
         BotFaultDto: {
             /**
              * Format: date-time
-             * @description When it was last seen failing, or when the account was refused
+             * @description Since when it has been failing: MODEL, the first failed call after the last good one of its scene; TOOLS, the first of the failed health checks in a row of the tools host service; ACCOUNT, when the site refused the account. Null when not known: BUDGET (today), a model route that cannot be used, the page rendering service
              */
             at: string | null;
             /** @description MODEL: the bot */
@@ -30905,7 +30921,7 @@ export interface components {
             status: components["schemas"]["WikiRunStatus"];
             /** @description The automation the session belongs to; null for a session a person started */
             task: components["schemas"]["RunTaskDto"] | null;
-            /** @description The title of a session a person started: the name a person gave it, or else the first sentence of its first message, at most 20 characters, with entry and session references and addresses shortened; given in the list of sessions */
+            /** @description The title of a session a person started: the name a person gave it, or else the whole first sentence of its first message, which a view cuts only at the width it has, with entry and session references and addresses shortened; given in the list of sessions */
             title?: string | null;
             /** @description A session that finished with changes still in place that the person asking has not opened since, given in the list of sessions */
             unread?: boolean;
@@ -31127,7 +31143,7 @@ export interface components {
             status: components["schemas"]["WikiRunStatus"];
             /** @description The automation the session belongs to; null for a session a person started */
             task: components["schemas"]["RunTaskDto"] | null;
-            /** @description The title of a session a person started: the name a person gave it, or else the first sentence of its first message, at most 20 characters, with entry and session references and addresses shortened; given in the list of sessions */
+            /** @description The title of a session a person started: the name a person gave it, or else the whole first sentence of its first message, which a view cuts only at the width it has, with entry and session references and addresses shortened; given in the list of sessions */
             title?: string | null;
             /** @description A session that finished with changes still in place that the person asking has not opened since, given in the list of sessions */
             unread?: boolean;
@@ -46157,6 +46173,29 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    AdminRunController_getEntries: {
+        parameters: {
+            query: {
+                /** @description Words the person typed into the session search */
+                q: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The entries the session search finds besides its sessions: up to ten, those whose name is the words, then those whose name starts with them, then those that contain them, as the site search ranks names, and within each the entries the bot worked on most recently first, then the ones with more readers */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntrySearchItemDto"][];
+                };
             };
         };
     };

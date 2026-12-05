@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { Inline, Text } from '@hina-ui/vue'
+  import { Center, Inline, Text } from '@hina-ui/vue'
   import type { Component } from 'vue'
 
   defineOptions({ name: 'ResourceArchiveRow' })
@@ -12,12 +12,9 @@
 
 <template>
   <Inline gap="sm" :align="align" :wrap="false">
-    <component
-      :is="icon"
-      class="size-3.5 shrink-0 text-faint"
-      :class="align === 'start' ? 'mt-0.5' : undefined"
-      aria-hidden="true"
-    />
+    <Center class="h-(--text-sm--line-height) shrink-0">
+      <component :is="icon" class="size-3.5 text-faint" aria-hidden="true" />
+    </Center>
     <Inline gap="xs" align="baseline" class="min-w-0">
       <Text v-if="label" as="span" size="xs" tone="faint" class="shrink-0">{{ label }}</Text>
       <Text as="span" size="sm" class="min-w-0 wrap-anywhere"><slot /></Text>

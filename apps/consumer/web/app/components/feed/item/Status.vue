@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { Inline, Link, Text } from '@hina-ui/vue'
+  import { Center, Inline, Link, Text } from '@hina-ui/vue'
   import { NuxtLink } from '#components'
   import { workPath as toWorkPath } from '#shared/utils/work'
   import type { FeedItemByType } from '~/features/feed/feed'
@@ -35,8 +35,10 @@
 </script>
 
 <template>
-  <Inline gap="none" align="center" :wrap="false" class="gap-1.5">
-    <component :is="icon" class="mt-0.5 size-4 shrink-0 text-accent-text" />
+  <Inline gap="none" align="start" :wrap="false" class="gap-1.5">
+    <Center class="h-(--text-base--line-height) shrink-0">
+      <component :is="icon" class="size-4 text-accent-text" />
+    </Center>
     <Text as="span">
       {{ verb }}
       <WorkCardTrigger :work-type="item.work_ref.work_type" :work-id="item.work_ref.id">

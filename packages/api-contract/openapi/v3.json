@@ -12161,7 +12161,7 @@
       "BotFaultDto": {
         "properties": {
           "at": {
-            "description": "When it was last seen failing, or when the account was refused",
+            "description": "Since when it has been failing: MODEL, the first failed call after the last good one of its scene; TOOLS, the first of the failed health checks in a row of the tools host service; ACCOUNT, when the site refused the account. Null when not known: BUDGET (today), a model route that cannot be used, the page rendering service",
             "format": "date-time",
             "nullable": true,
             "type": "string"
@@ -55086,7 +55086,7 @@
             "type": "object"
           },
           "title": {
-            "description": "The title of a session a person started: the name a person gave it, or else the first sentence of its first message, at most 20 characters, with entry and session references and addresses shortened; given in the list of sessions",
+            "description": "The title of a session a person started: the name a person gave it, or else the whole first sentence of its first message, which a view cuts only at the width it has, with entry and session references and addresses shortened; given in the list of sessions",
             "nullable": true,
             "type": "string"
           },
@@ -55872,7 +55872,7 @@
             "type": "object"
           },
           "title": {
-            "description": "The title of a session a person started: the name a person gave it, or else the first sentence of its first message, at most 20 characters, with entry and session references and addresses shortened; given in the list of sessions",
+            "description": "The title of a session a person started: the name a person gave it, or else the whole first sentence of its first message, which a view cuts only at the width it has, with entry and session references and addresses shortened; given in the list of sessions",
             "nullable": true,
             "type": "string"
           },
@@ -88638,6 +88638,42 @@
         "responses": {
           "204": {
             "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/runs/entries": {
+      "get": {
+        "operationId": "AdminRunController_getEntries",
+        "parameters": [
+          {
+            "description": "Words the person typed into the session search",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/EntrySearchItemDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "The entries the session search finds besides its sessions: up to ten, those whose name is the words, then those whose name starts with them, then those that contain them, as the site search ranks names, and within each the entries the bot worked on most recently first, then the ones with more readers"
           }
         },
         "tags": [

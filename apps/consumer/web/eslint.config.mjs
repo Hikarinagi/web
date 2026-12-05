@@ -5,6 +5,7 @@ import {
   noNotificationTemplates,
   noRawI18n,
 } from '@hikarinagi/config/eslint/i18n'
+import { noIconNudges } from '@hikarinagi/config/eslint/ui'
 import withNuxt from './.nuxt/eslint.config.mjs'
 import baseline from './i18n-baseline.json' with { type: 'json' }
 import thirdParty from './i18n-third-party.json' with { type: 'json' }
@@ -90,6 +91,7 @@ export default withNuxt(
     files: ['app/**/*.{ts,vue}', 'i18n/**/*.ts', 'server/**/*.ts', 'shared/**/*.ts'],
   }),
   noNotificationTemplates({ files: ['app/**/*.{ts,vue}', 'server/**/*.ts', 'shared/**/*.ts'] }),
+  noIconNudges({ files: ['app/**/*.{ts,vue}'] }),
   noRawI18n({
     files: ['app/**/*.{ts,vue}'],
     ignores: [
