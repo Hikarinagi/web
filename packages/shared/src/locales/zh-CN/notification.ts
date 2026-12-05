@@ -40,6 +40,10 @@ export const notification = {
     dm: {
       one: '给你发了私信',
       many: '给你发了 {count} 条私信',
+      excerpt: {
+        image: '[图片]',
+        emoji: '[表情]',
+      },
     },
   },
   contribution: {
@@ -234,6 +238,17 @@ export const notification = {
       title: '在 APM 指派了一个错误给你',
       error: '错误：{error_name}',
       link: '处理地址：{url}',
+    },
+    render: {
+      timeout: '超过 {seconds} 秒未答复',
+      unreachable: '无法连接（{reason}）',
+      http: '/{path} 返回 HTTP {status}{detail}',
+      busy: '{limit} 个并发位全部占用',
+      probe_timeout: '探测超过 30 秒未答复',
+      unrecorded: '未记录',
+      reminder: '{open}截至 {stamp} 仍未恢复：{failure}。',
+      fault:
+        '渲染服务 {base} 故障：最近 {minutes} 分钟内 {attempts} 次渲染请求中有 {failures} 次因渲染服务本身失败，最多的错误为 {top}（{count} 次），判定于 {stamp}。',
     },
   },
   lottery: {

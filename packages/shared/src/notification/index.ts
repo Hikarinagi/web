@@ -1,10 +1,12 @@
 import { TYPE, parse, type MessageFormatElement } from '@formatjs/icu-messageformat-parser'
 import { IntlMessageFormat } from 'intl-messageformat'
 import type { MessageKeyOf, MessagesOf, SharedLocale } from '../locales'
+import { book } from '../locales/zh-CN/book'
 import { date } from '../locales/zh-CN/date'
 import { editSummary } from '../locales/zh-CN/edit-summary'
 import { email } from '../locales/zh-CN/email'
 import { notification } from '../locales/zh-CN/notification'
+import { og } from '../locales/zh-CN/og'
 import { openPlatform } from '../locales/zh-CN/open-platform'
 import { review } from '../locales/zh-CN/review'
 import { telegram } from '../locales/zh-CN/telegram'
@@ -45,7 +47,17 @@ export const TELEGRAM_MESSAGES = { 'zh-CN': telegram } satisfies Record<
   MessagesOf<typeof telegram>
 >
 
-const DATE_PATTERNS = { 'zh-CN': date } satisfies Record<SharedLocale, MessagesOf<typeof date>>
+export const BOOK_MESSAGES = { 'zh-CN': book } satisfies Record<
+  SharedLocale,
+  MessagesOf<typeof book>
+>
+
+export const OG_MESSAGES = { 'zh-CN': og } satisfies Record<SharedLocale, MessagesOf<typeof og>>
+
+export const DATE_PATTERNS = { 'zh-CN': date } satisfies Record<
+  SharedLocale,
+  MessagesOf<typeof date>
+>
 
 export const DEFAULT_TIME_ZONE = 'Asia/Shanghai'
 

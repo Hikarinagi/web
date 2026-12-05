@@ -9,12 +9,12 @@
                 "$ref": "#/components/schemas/MediaAssetDto"
               }
             ],
-            "description": "文章封面",
+            "description": "Article cover",
             "nullable": true,
             "type": "object"
           },
           "created_at": {
-            "description": "发布时间",
+            "description": "Published at",
             "format": "date-time",
             "type": "string"
           },
@@ -24,43 +24,43 @@
                 "$ref": "#/components/schemas/UserRefDto"
               }
             ],
-            "description": "作者",
+            "description": "Author",
             "nullable": true,
             "type": "object"
           },
           "id": {
-            "description": "文章 ID",
+            "description": "Article ID",
             "type": "number"
           },
           "like_count": {
-            "description": "点赞数",
+            "description": "Like count",
             "type": "number"
           },
           "sections": {
-            "description": "所属板块",
+            "description": "Sections",
             "items": {
               "$ref": "#/components/schemas/SectionRelationDto"
             },
             "type": "array"
           },
           "title": {
-            "description": "文章标题",
+            "description": "Article title",
             "type": "string"
           },
           "topics": {
-            "description": "关联话题",
+            "description": "Related topics",
             "items": {
               "$ref": "#/components/schemas/TopicRelationDto"
             },
             "type": "array"
           },
           "updated_at": {
-            "description": "最后更新时间",
+            "description": "Last updated at",
             "format": "date-time",
             "type": "string"
           },
           "view_count": {
-            "description": "浏览量",
+            "description": "View count",
             "type": "number"
           }
         },
@@ -81,7 +81,7 @@
       "BatchGalgameRateDto": {
         "properties": {
           "items": {
-            "description": "要写入的记录，1 至 100 条",
+            "description": "Records to write, 1 to 100",
             "items": {
               "$ref": "#/components/schemas/BatchGalgameRateItemDto"
             },
@@ -104,65 +104,65 @@
             "type": "number"
           },
           "is_spoiler": {
-            "description": "短评是否含剧透",
+            "description": "Whether the short review has spoilers",
             "type": "boolean"
           },
           "rate": {
-            "description": "总评分",
+            "description": "Overall rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_character": {
-            "description": "角色评分",
+            "description": "Character rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_content": {
-            "description": "短评正文",
+            "description": "Short review text",
             "maxLength": 5000,
             "type": "string"
           },
           "rate_direction": {
-            "description": "演出评分",
+            "description": "Direction rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_music": {
-            "description": "音乐评分",
+            "description": "Music rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_scenario": {
-            "description": "剧本评分",
+            "description": "Scenario rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_system": {
-            "description": "系统评分",
+            "description": "System rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_visual": {
-            "description": "CG 评分",
+            "description": "CG rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "status": {
-            "description": "标记状态",
+            "description": "Marked status",
             "enum": [
               "GOING",
               "COMPLETED",
@@ -174,11 +174,11 @@
             "type": "string"
           },
           "status_private": {
-            "description": "状态标记仅自己可见",
+            "description": "Status mark visible only to the user",
             "type": "boolean"
           },
           "time_to_finish_minutes": {
-            "description": "通关耗时，单位分钟",
+            "description": "Time to finish, in minutes",
             "maximum": 525600,
             "minimum": 0,
             "type": "number"
@@ -192,7 +192,7 @@
       "BatchLightNovelRateDto": {
         "properties": {
           "items": {
-            "description": "要写入的记录，1 至 100 条",
+            "description": "Records to write, 1 to 100",
             "items": {
               "$ref": "#/components/schemas/BatchLightNovelRateItemDto"
             },
@@ -210,70 +210,70 @@
       "BatchLightNovelRateItemDto": {
         "properties": {
           "is_spoiler": {
-            "description": "短评是否含剧透",
+            "description": "Whether the short review has spoilers",
             "type": "boolean"
           },
           "light_novel_id": {
-            "description": "轻小说 ID",
+            "description": "Light novel ID",
             "minimum": 1,
             "type": "number"
           },
           "rate": {
-            "description": "总评分",
+            "description": "Overall rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_character": {
-            "description": "角色评分",
+            "description": "Character rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_content": {
-            "description": "短评正文",
+            "description": "Short review text",
             "maxLength": 5000,
             "type": "string"
           },
           "rate_illustration": {
-            "description": "插画评分",
+            "description": "Illustration rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_pacing": {
-            "description": "节奏评分",
+            "description": "Pacing rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_plot": {
-            "description": "剧情评分",
+            "description": "Plot rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_worldview": {
-            "description": "世界观评分",
+            "description": "Worldbuilding rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_writing": {
-            "description": "文笔评分",
+            "description": "Prose rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "status": {
-            "description": "标记状态",
+            "description": "Marked status",
             "enum": [
               "GOING",
               "COMPLETED",
@@ -285,11 +285,11 @@
             "type": "string"
           },
           "status_private": {
-            "description": "状态标记仅自己可见",
+            "description": "Status mark visible only to the user",
             "type": "boolean"
           },
           "time_to_finish_minutes": {
-            "description": "阅读耗时，单位分钟",
+            "description": "Reading time, in minutes",
             "maximum": 525600,
             "minimum": 0,
             "type": "number"
@@ -303,7 +303,7 @@
       "BatchMangaRateDto": {
         "properties": {
           "items": {
-            "description": "要写入的记录，1 至 100 条",
+            "description": "Records to write, 1 to 100",
             "items": {
               "$ref": "#/components/schemas/BatchMangaRateItemDto"
             },
@@ -321,28 +321,28 @@
       "BatchMangaRateItemDto": {
         "properties": {
           "is_spoiler": {
-            "description": "短评是否含剧透",
+            "description": "Whether the short review has spoilers",
             "type": "boolean"
           },
           "manga_id": {
-            "description": "漫画 ID",
+            "description": "Manga ID",
             "minimum": 1,
             "type": "number"
           },
           "rate": {
-            "description": "总评分",
+            "description": "Overall rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_content": {
-            "description": "短评正文",
+            "description": "Short review text",
             "maxLength": 5000,
             "type": "string"
           },
           "status": {
-            "description": "标记状态",
+            "description": "Marked status",
             "enum": [
               "GOING",
               "COMPLETED",
@@ -354,7 +354,7 @@
             "type": "string"
           },
           "status_private": {
-            "description": "状态标记仅自己可见",
+            "description": "Status mark visible only to the user",
             "type": "boolean"
           }
         },
@@ -406,16 +406,16 @@
       "CreateFavoriteCollectionDto": {
         "properties": {
           "description": {
-            "description": "收藏夹简介",
+            "description": "Collection description",
             "maxLength": 2000,
             "type": "string"
           },
           "is_private": {
-            "description": "是否设为私密收藏夹",
+            "description": "Whether the collection is private",
             "type": "boolean"
           },
           "name": {
-            "description": "收藏夹名称",
+            "description": "Collection name",
             "maxLength": 255,
             "type": "string"
           }
@@ -490,28 +490,28 @@
       "FavoriteCollectionDto": {
         "properties": {
           "description": {
-            "description": "收藏夹简介",
+            "description": "Collection description",
             "nullable": true,
             "type": "string"
           },
           "id": {
-            "description": "收藏夹 ID",
+            "description": "Collection ID",
             "type": "number"
           },
           "is_default": {
-            "description": "是否为默认收藏夹",
+            "description": "Whether this is the default collection",
             "type": "boolean"
           },
           "is_private": {
-            "description": "是否为私密收藏夹",
+            "description": "Whether the collection is private",
             "type": "boolean"
           },
           "name": {
-            "description": "收藏夹名称",
+            "description": "Collection name",
             "type": "string"
           },
           "owner_id": {
-            "description": "收藏夹所有者的用户 ID",
+            "description": "User ID of the collection owner",
             "type": "number"
           }
         },
@@ -528,27 +528,27 @@
       "FavoriteCollectionItemCountsDto": {
         "properties": {
           "article": {
-            "description": "文章收藏数",
+            "description": "Article favorites",
             "type": "number"
           },
           "galgame": {
-            "description": "Galgame 收藏数",
+            "description": "Galgame favorites",
             "type": "number"
           },
           "light_novel": {
-            "description": "轻小说收藏数",
+            "description": "Light novel favorites",
             "type": "number"
           },
           "manga": {
-            "description": "漫画收藏数",
+            "description": "Manga favorites",
             "type": "number"
           },
           "post": {
-            "description": "图文收藏数",
+            "description": "Post favorites",
             "type": "number"
           },
           "total": {
-            "description": "下列五种内容类型的收藏项合计，不含板块与话题",
+            "description": "Total favorites of the five content types below, without sections and topics",
             "type": "number"
           }
         },
@@ -570,10 +570,10 @@
                 "$ref": "#/components/schemas/ArticleSummaryDto"
               }
             ],
-            "description": "文章条目，仅当 type 为 article 时返回"
+            "description": "Article entry, only when type is article"
           },
           "created_at": {
-            "description": "收藏时间",
+            "description": "Favorited at",
             "format": "date-time",
             "type": "string"
           },
@@ -583,10 +583,10 @@
                 "$ref": "#/components/schemas/GalgameSummaryDto"
               }
             ],
-            "description": "Galgame 条目，仅当 type 为 galgame 时返回"
+            "description": "Galgame entry, only when type is galgame"
           },
           "id": {
-            "description": "收藏项 ID",
+            "description": "Favorite item ID",
             "type": "number"
           },
           "light_novel": {
@@ -595,7 +595,7 @@
                 "$ref": "#/components/schemas/LightNovelSummaryDto"
               }
             ],
-            "description": "轻小说条目，仅当 type 为 light_novel 时返回"
+            "description": "Light novel entry, only when type is light_novel"
           },
           "manga": {
             "allOf": [
@@ -603,10 +603,10 @@
                 "$ref": "#/components/schemas/MangaSummaryDto"
               }
             ],
-            "description": "漫画条目，仅当 type 为 manga 时返回"
+            "description": "Manga entry, only when type is manga"
           },
           "note": {
-            "description": "收藏备注",
+            "description": "Favorite note",
             "type": "string"
           },
           "post": {
@@ -615,10 +615,10 @@
                 "$ref": "#/components/schemas/PostSummaryDto"
               }
             ],
-            "description": "图文条目，仅当 type 为 post 时返回"
+            "description": "Post entry, only when type is post"
           },
           "type": {
-            "description": "收藏的内容类型，决定下方哪个条目字段非空",
+            "description": "Content type of the favorite; decides which entry field below is set",
             "enum": [
               "galgame",
               "light_novel",
@@ -647,7 +647,7 @@
       "FavoriteCollectionItemsDto": {
         "properties": {
           "items": {
-            "description": "收藏项列表",
+            "description": "Favorite items",
             "items": {
               "$ref": "#/components/schemas/FavoriteCollectionItemDto"
             },
@@ -659,7 +659,7 @@
                 "$ref": "#/components/schemas/PageMetaDto"
               }
             ],
-            "description": "分页信息"
+            "description": "Pagination"
           },
           "type_counts": {
             "allOf": [
@@ -667,7 +667,7 @@
                 "$ref": "#/components/schemas/FavoriteCollectionItemCountsDto"
               }
             ],
-            "description": "各内容类型的收藏数统计"
+            "description": "Favorite counts per content type"
           }
         },
         "required": [
@@ -680,7 +680,7 @@
       "FavoriteStateDto": {
         "properties": {
           "favorited": {
-            "description": "请求方是否已收藏该条目",
+            "description": "Whether the requester has favorited this entry",
             "type": "boolean"
           }
         },
@@ -705,10 +705,10 @@
                 "$ref": "#/components/schemas/RatedMediaAssetDto"
               }
             ],
-            "description": "封面图片"
+            "description": "Cover image"
           },
           "votes": {
-            "description": "封面得票数",
+            "description": "Cover votes",
             "type": "number"
           }
         },
@@ -735,7 +735,7 @@
       "GalgameRateBatchResultDto": {
         "properties": {
           "items": {
-            "description": "各条的结果，顺序与请求一致",
+            "description": "Result of each item, in request order",
             "items": {
               "$ref": "#/components/schemas/GalgameRateBatchResultItemDto"
             },
@@ -755,7 +755,7 @@
                 "$ref": "#/components/schemas/RateBatchErrorDto"
               }
             ],
-            "description": "失败原因，成功时为 null",
+            "description": "Why it failed, null on success",
             "nullable": true,
             "type": "object"
           },
@@ -764,7 +764,7 @@
             "type": "number"
           },
           "ok": {
-            "description": "是否写入成功",
+            "description": "Whether the write succeeded",
             "type": "boolean"
           },
           "rate": {
@@ -773,7 +773,7 @@
                 "$ref": "#/components/schemas/GalgameRateDetailDto"
               }
             ],
-            "description": "写入后的记录，失败时为 null",
+            "description": "Record after the write, null on failure",
             "nullable": true,
             "type": "object"
           }
@@ -789,67 +789,67 @@
       "GalgameRateDetailDto": {
         "properties": {
           "created_at": {
-            "description": "创建时间",
+            "description": "Created at",
             "format": "date-time",
             "type": "string"
           },
           "dislike_count": {
-            "description": "短评被踩数",
+            "description": "Short review dislikes",
             "type": "number"
           },
           "id": {
-            "description": "评分记录 ID",
+            "description": "Rating record ID",
             "type": "number"
           },
           "is_spoiler": {
-            "description": "短评是否含剧透",
+            "description": "Whether the short review has spoilers",
             "type": "boolean"
           },
           "like_count": {
-            "description": "短评获赞数",
+            "description": "Short review likes",
             "type": "number"
           },
           "rate": {
-            "description": "总评分",
+            "description": "Overall rating",
             "nullable": true,
             "type": "number"
           },
           "rate_character": {
-            "description": "角色评分",
+            "description": "Character rating",
             "nullable": true,
             "type": "number"
           },
           "rate_content": {
-            "description": "短评正文",
+            "description": "Short review text",
             "type": "string"
           },
           "rate_direction": {
-            "description": "演出评分",
+            "description": "Direction rating",
             "nullable": true,
             "type": "number"
           },
           "rate_music": {
-            "description": "音乐评分",
+            "description": "Music rating",
             "nullable": true,
             "type": "number"
           },
           "rate_scenario": {
-            "description": "剧本评分",
+            "description": "Scenario rating",
             "nullable": true,
             "type": "number"
           },
           "rate_system": {
-            "description": "系统评分",
+            "description": "System rating",
             "nullable": true,
             "type": "number"
           },
           "rate_visual": {
-            "description": "CG 评分",
+            "description": "CG rating",
             "nullable": true,
             "type": "number"
           },
           "status": {
-            "description": "标记状态",
+            "description": "Marked status",
             "enum": [
               "GOING",
               "COMPLETED",
@@ -868,15 +868,15 @@
             }
           },
           "status_private": {
-            "description": "状态标记仅自己可见",
+            "description": "Status mark visible only to the user",
             "type": "boolean"
           },
           "time_to_finish_minutes": {
-            "description": "通关耗时，单位分钟",
+            "description": "Time to finish, in minutes",
             "type": "number"
           },
           "updated_at": {
-            "description": "最后更新时间",
+            "description": "Last updated at",
             "format": "date-time",
             "type": "string"
           }
@@ -1000,7 +1000,7 @@
       "GalgameSummaryDto": {
         "properties": {
           "covers": {
-            "description": "封面列表，按得票数由高到低排序",
+            "description": "Covers, most voted first",
             "items": {
               "$ref": "#/components/schemas/GalgameCoverRelationDto"
             },
@@ -1011,22 +1011,22 @@
             "type": "number"
           },
           "nsfw": {
-            "description": "是否为NSFW 内容",
+            "description": "Whether it is NSFW content",
             "type": "boolean"
           },
           "origin_title": {
-            "description": "原名",
+            "description": "Original title",
             "type": "string"
           },
           "producers": {
-            "description": "相关厂商",
+            "description": "Related producers",
             "items": {
               "$ref": "#/components/schemas/GalgameSummaryProducerRelationDto"
             },
             "type": "array"
           },
           "release_date": {
-            "description": "发行日期",
+            "description": "Release date",
             "format": "date-time",
             "nullable": true,
             "type": "string"
@@ -1037,11 +1037,11 @@
                 "$ref": "#/components/schemas/DatePrecision"
               }
             ],
-            "description": "发行日期的精度",
+            "description": "Precision of the release date",
             "nullable": true
           },
           "trans_title": {
-            "description": "译名",
+            "description": "Translated title",
             "nullable": true,
             "type": "string"
           }
@@ -1061,11 +1061,11 @@
       "GalgameSummaryProducerDto": {
         "properties": {
           "id": {
-            "description": "厂商 ID",
+            "description": "Producer ID",
             "type": "number"
           },
           "name": {
-            "description": "厂商名",
+            "description": "Producer name",
             "type": "string"
           }
         },
@@ -1078,7 +1078,7 @@
       "GalgameSummaryProducerRelationDto": {
         "properties": {
           "note": {
-            "description": "角色备注",
+            "description": "Role note",
             "type": "string"
           },
           "producer": {
@@ -1087,10 +1087,10 @@
                 "$ref": "#/components/schemas/GalgameSummaryProducerDto"
               }
             ],
-            "description": "厂商信息"
+            "description": "Producer"
           },
           "role": {
-            "description": "厂商承担的角色",
+            "description": "Role the producer took",
             "enum": [
               "DEVELOPER",
               "PUBLISHER",
@@ -1120,10 +1120,10 @@
                 "$ref": "#/components/schemas/RatedMediaAssetDto"
               }
             ],
-            "description": "封面图片"
+            "description": "Cover image"
           },
           "votes": {
-            "description": "封面得票数",
+            "description": "Cover votes",
             "type": "number"
           }
         },
@@ -1136,7 +1136,7 @@
       "LightNovelRateBatchResultDto": {
         "properties": {
           "items": {
-            "description": "各条的结果，顺序与请求一致",
+            "description": "Result of each item, in request order",
             "items": {
               "$ref": "#/components/schemas/LightNovelRateBatchResultItemDto"
             },
@@ -1156,16 +1156,16 @@
                 "$ref": "#/components/schemas/RateBatchErrorDto"
               }
             ],
-            "description": "失败原因，成功时为 null",
+            "description": "Why it failed, null on success",
             "nullable": true,
             "type": "object"
           },
           "light_novel_id": {
-            "description": "轻小说 ID",
+            "description": "Light novel ID",
             "type": "number"
           },
           "ok": {
-            "description": "是否写入成功",
+            "description": "Whether the write succeeded",
             "type": "boolean"
           },
           "rate": {
@@ -1174,7 +1174,7 @@
                 "$ref": "#/components/schemas/LightNovelRateDetailDto"
               }
             ],
-            "description": "写入后的记录，失败时为 null",
+            "description": "Record after the write, null on failure",
             "nullable": true,
             "type": "object"
           }
@@ -1190,67 +1190,67 @@
       "LightNovelRateDetailDto": {
         "properties": {
           "created_at": {
-            "description": "创建时间",
+            "description": "Created at",
             "format": "date-time",
             "type": "string"
           },
           "dislike_count": {
-            "description": "短评被踩数",
+            "description": "Short review dislikes",
             "type": "number"
           },
           "id": {
-            "description": "评分记录 ID",
+            "description": "Rating record ID",
             "type": "number"
           },
           "is_spoiler": {
-            "description": "短评是否含剧透",
+            "description": "Whether the short review has spoilers",
             "type": "boolean"
           },
           "like_count": {
-            "description": "短评获赞数",
+            "description": "Short review likes",
             "type": "number"
           },
           "rate": {
-            "description": "总评分",
+            "description": "Overall rating",
             "nullable": true,
             "type": "number"
           },
           "rate_character": {
-            "description": "角色评分",
+            "description": "Character rating",
             "nullable": true,
             "type": "number"
           },
           "rate_content": {
-            "description": "短评正文",
+            "description": "Short review text",
             "type": "string"
           },
           "rate_illustration": {
-            "description": "插画评分",
+            "description": "Illustration rating",
             "nullable": true,
             "type": "number"
           },
           "rate_pacing": {
-            "description": "节奏评分",
+            "description": "Pacing rating",
             "nullable": true,
             "type": "number"
           },
           "rate_plot": {
-            "description": "剧情评分",
+            "description": "Plot rating",
             "nullable": true,
             "type": "number"
           },
           "rate_worldview": {
-            "description": "世界观评分",
+            "description": "Worldbuilding rating",
             "nullable": true,
             "type": "number"
           },
           "rate_writing": {
-            "description": "文笔评分",
+            "description": "Prose rating",
             "nullable": true,
             "type": "number"
           },
           "status": {
-            "description": "标记状态",
+            "description": "Marked status",
             "enum": [
               "GOING",
               "COMPLETED",
@@ -1269,15 +1269,15 @@
             }
           },
           "status_private": {
-            "description": "状态标记仅自己可见",
+            "description": "Status mark visible only to the user",
             "type": "boolean"
           },
           "time_to_finish_minutes": {
-            "description": "阅读耗时，单位分钟",
+            "description": "Reading time, in minutes",
             "type": "number"
           },
           "updated_at": {
-            "description": "最后更新时间",
+            "description": "Last updated at",
             "format": "date-time",
             "type": "string"
           }
@@ -1311,7 +1311,7 @@
                 "$ref": "#/components/schemas/LightNovelSummaryPersonDto"
               }
             ],
-            "description": "作者",
+            "description": "Author",
             "nullable": true,
             "type": "object"
           },
@@ -1321,32 +1321,32 @@
                 "$ref": "#/components/schemas/LightNovelSummaryProducerDto"
               }
             ],
-            "description": "所属文库",
+            "description": "Imprint",
             "nullable": true,
             "type": "object"
           },
           "covers": {
-            "description": "封面列表，按得票数由高到低排序",
+            "description": "Covers, most voted first",
             "items": {
               "$ref": "#/components/schemas/LightNovelCoverRelationDto"
             },
             "type": "array"
           },
           "id": {
-            "description": "轻小说 ID",
+            "description": "Light novel ID",
             "type": "number"
           },
           "name": {
-            "description": "原名",
+            "description": "Original title",
             "type": "string"
           },
           "name_cn": {
-            "description": "中文名",
+            "description": "Chinese title",
             "nullable": true,
             "type": "string"
           },
           "novel_status": {
-            "description": "连载状态，系列没有记录出版状态时为空",
+            "description": "Serialization status; null when the series has no recorded publication status",
             "enum": [
               "SERIALIZING",
               "FINISHED",
@@ -1363,11 +1363,11 @@
             }
           },
           "nsfw": {
-            "description": "是否为NSFW 内容",
+            "description": "Whether it is NSFW content",
             "type": "boolean"
           },
           "publication_date": {
-            "description": "首卷出版日期",
+            "description": "Publication date of the first volume",
             "format": "date-time",
             "nullable": true,
             "type": "string"
@@ -1381,12 +1381,12 @@
             "nullable": true
           },
           "publication_status": {
-            "description": "新的出版状态编码",
+            "description": "New publication status code",
             "nullable": true,
             "type": "string"
           },
           "publishers": {
-            "description": "出版方",
+            "description": "Publishers",
             "items": {
               "$ref": "#/components/schemas/LightNovelSummaryProducerRelationDto"
             },
@@ -1412,11 +1412,11 @@
       "LightNovelSummaryPersonDto": {
         "properties": {
           "id": {
-            "description": "人物 ID",
+            "description": "Person ID",
             "type": "number"
           },
           "name": {
-            "description": "人物名",
+            "description": "Person name",
             "type": "string"
           }
         },
@@ -1429,11 +1429,11 @@
       "LightNovelSummaryProducerDto": {
         "properties": {
           "id": {
-            "description": "厂商 ID",
+            "description": "Producer ID",
             "type": "number"
           },
           "name": {
-            "description": "厂商名",
+            "description": "Producer name",
             "type": "string"
           }
         },
@@ -1446,7 +1446,7 @@
       "LightNovelSummaryProducerRelationDto": {
         "properties": {
           "note": {
-            "description": "角色备注",
+            "description": "Role note",
             "type": "string"
           },
           "producer": {
@@ -1455,7 +1455,7 @@
                 "$ref": "#/components/schemas/LightNovelSummaryProducerDto"
               }
             ],
-            "description": "厂商信息"
+            "description": "Producer"
           }
         },
         "required": [
@@ -1488,10 +1488,10 @@
                 "$ref": "#/components/schemas/RatedMediaAssetDto"
               }
             ],
-            "description": "封面图片"
+            "description": "Cover image"
           },
           "votes": {
-            "description": "封面得票数",
+            "description": "Cover votes",
             "type": "number"
           }
         },
@@ -1518,7 +1518,7 @@
       "MangaRateBatchResultDto": {
         "properties": {
           "items": {
-            "description": "各条的结果，顺序与请求一致",
+            "description": "Result of each item, in request order",
             "items": {
               "$ref": "#/components/schemas/MangaRateBatchResultItemDto"
             },
@@ -1538,16 +1538,16 @@
                 "$ref": "#/components/schemas/RateBatchErrorDto"
               }
             ],
-            "description": "失败原因，成功时为 null",
+            "description": "Why it failed, null on success",
             "nullable": true,
             "type": "object"
           },
           "manga_id": {
-            "description": "漫画 ID",
+            "description": "Manga ID",
             "type": "number"
           },
           "ok": {
-            "description": "是否写入成功",
+            "description": "Whether the write succeeded",
             "type": "boolean"
           },
           "rate": {
@@ -1556,7 +1556,7 @@
                 "$ref": "#/components/schemas/MangaRateDetailDto"
               }
             ],
-            "description": "写入后的记录，失败时为 null",
+            "description": "Record after the write, null on failure",
             "nullable": true,
             "type": "object"
           }
@@ -1572,37 +1572,37 @@
       "MangaRateDetailDto": {
         "properties": {
           "created_at": {
-            "description": "创建时间",
+            "description": "Created at",
             "format": "date-time",
             "type": "string"
           },
           "dislike_count": {
-            "description": "短评被踩数",
+            "description": "Short review dislikes",
             "type": "number"
           },
           "id": {
-            "description": "评分记录 ID",
+            "description": "Rating record ID",
             "type": "number"
           },
           "is_spoiler": {
-            "description": "短评是否含剧透",
+            "description": "Whether the short review has spoilers",
             "type": "boolean"
           },
           "like_count": {
-            "description": "短评获赞数",
+            "description": "Short review likes",
             "type": "number"
           },
           "rate": {
-            "description": "总评分",
+            "description": "Overall rating",
             "nullable": true,
             "type": "number"
           },
           "rate_content": {
-            "description": "短评正文",
+            "description": "Short review text",
             "type": "string"
           },
           "status": {
-            "description": "标记状态",
+            "description": "Marked status",
             "enum": [
               "GOING",
               "COMPLETED",
@@ -1621,11 +1621,11 @@
             }
           },
           "status_private": {
-            "description": "状态标记仅自己可见",
+            "description": "Status mark visible only to the user",
             "type": "boolean"
           },
           "updated_at": {
-            "description": "最后更新时间",
+            "description": "Last updated at",
             "format": "date-time",
             "type": "string"
           }
@@ -1697,37 +1697,37 @@
       "MangaSummaryDto": {
         "properties": {
           "covers": {
-            "description": "封面列表，按得票数由高到低排序",
+            "description": "Covers, most voted first",
             "items": {
               "$ref": "#/components/schemas/MangaCoverRelationDto"
             },
             "type": "array"
           },
           "id": {
-            "description": "漫画 ID",
+            "description": "Manga ID",
             "type": "number"
           },
           "latest_chapter_at": {
-            "description": "最新一话的更新时间",
+            "description": "When the latest chapter was updated",
             "format": "date-time",
             "nullable": true,
             "type": "string"
           },
           "name": {
-            "description": "原名",
+            "description": "Original title",
             "type": "string"
           },
           "name_cn": {
-            "description": "中文名",
+            "description": "Chinese title",
             "nullable": true,
             "type": "string"
           },
           "nsfw": {
-            "description": "是否为NSFW 内容",
+            "description": "Whether it is NSFW content",
             "type": "boolean"
           },
           "publication_date": {
-            "description": "开始连载日期",
+            "description": "Serialization start date",
             "format": "date-time",
             "nullable": true,
             "type": "string"
@@ -1741,7 +1741,7 @@
             "nullable": true
           },
           "publication_status": {
-            "description": "新的出版状态编码",
+            "description": "New publication status code",
             "nullable": true,
             "type": "string"
           },
@@ -1751,7 +1751,7 @@
                 "$ref": "#/components/schemas/MangaSerialStatus"
               }
             ],
-            "description": "连载状态，系列没有记录出版状态时为空",
+            "description": "Serialization status; null when the series has no recorded publication status",
             "nullable": true,
             "x-enum-descriptions": {
               "ABANDONED": "中止连载",
@@ -4299,10 +4299,10 @@
                 "$ref": "#/components/schemas/MediaAssetDto"
               }
             ],
-            "description": "图片资源"
+            "description": "Image asset"
           },
           "order": {
-            "description": "图片展示顺序，从 0 开始",
+            "description": "Image display order, from 0",
             "type": "number"
           }
         },
@@ -4315,14 +4315,14 @@
       "PostSummaryDto": {
         "properties": {
           "covers": {
-            "description": "图文配图",
+            "description": "Post images",
             "items": {
               "$ref": "#/components/schemas/PostCoverResDto"
             },
             "type": "array"
           },
           "created_at": {
-            "description": "发布时间",
+            "description": "Published at",
             "format": "date-time",
             "type": "string"
           },
@@ -4332,43 +4332,43 @@
                 "$ref": "#/components/schemas/UserRefDto"
               }
             ],
-            "description": "作者",
+            "description": "Author",
             "nullable": true,
             "type": "object"
           },
           "id": {
-            "description": "图文 ID",
+            "description": "Post ID",
             "type": "number"
           },
           "like_count": {
-            "description": "点赞数",
+            "description": "Like count",
             "type": "number"
           },
           "sections": {
-            "description": "所属板块",
+            "description": "Sections",
             "items": {
               "$ref": "#/components/schemas/SectionRelationDto"
             },
             "type": "array"
           },
           "title": {
-            "description": "图文标题",
+            "description": "Post title",
             "type": "string"
           },
           "topics": {
-            "description": "关联话题",
+            "description": "Related topics",
             "items": {
               "$ref": "#/components/schemas/TopicRelationDto"
             },
             "type": "array"
           },
           "updated_at": {
-            "description": "最后更新时间",
+            "description": "Last updated at",
             "format": "date-time",
             "type": "string"
           },
           "view_count": {
-            "description": "浏览量",
+            "description": "View count",
             "type": "number"
           }
         },
@@ -4413,7 +4413,7 @@
             "type": "object"
           },
           "bio": {
-            "description": "个人简介",
+            "description": "Bio",
             "nullable": true,
             "type": "string"
           },
@@ -4435,11 +4435,11 @@
             "type": "object"
           },
           "follower_count": {
-            "description": "粉丝数",
+            "description": "Follower count",
             "type": "number"
           },
           "following_count": {
-            "description": "关注数",
+            "description": "Following count",
             "type": "number"
           },
           "head_cover": {
@@ -4448,7 +4448,7 @@
                 "$ref": "#/components/schemas/MediaAssetDto"
               }
             ],
-            "description": "个人主页封面",
+            "description": "Profile page cover",
             "nullable": true,
             "type": "object"
           },
@@ -4457,11 +4457,11 @@
             "type": "number"
           },
           "is_following": {
-            "description": "请求方是否已关注该用户；查看自己的资料时恒为 false",
+            "description": "Whether the requester follows this user; always false on your own profile",
             "type": "boolean"
           },
           "is_mutual": {
-            "description": "是否与该用户互相关注；查看自己的资料时恒为 false",
+            "description": "Whether the requester and this user follow each other; always false on your own profile",
             "type": "boolean"
           },
           "mobile_head_cover": {
@@ -4470,7 +4470,7 @@
                 "$ref": "#/components/schemas/MediaAssetDto"
               }
             ],
-            "description": "移动端个人主页封面",
+            "description": "Profile page cover on mobile",
             "nullable": true,
             "type": "object"
           },
@@ -4498,12 +4498,12 @@
             }
           },
           "signature": {
-            "description": "个性签名",
+            "description": "Signature",
             "nullable": true,
             "type": "string"
           },
           "status": {
-            "description": "账号状态",
+            "description": "Account status",
             "enum": [
               "ACTIVE",
               "INACTIVE",
@@ -4540,18 +4540,18 @@
       "RateBatchErrorDto": {
         "properties": {
           "code": {
-            "description": "错误码，与单条写入失败时返回的 error.code 相同",
+            "description": "Error code, the same error.code a single failed write returns",
             "type": "string"
           },
           "field_errors": {
-            "description": "字段错误，没有时为空数组",
+            "description": "Field errors, an empty array when there are none",
             "items": {
               "$ref": "#/components/schemas/RateBatchFieldErrorDto"
             },
             "type": "array"
           },
           "message": {
-            "description": "错误说明",
+            "description": "Error message",
             "type": "string"
           }
         },
@@ -4565,15 +4565,15 @@
       "RateBatchFieldErrorDto": {
         "properties": {
           "code": {
-            "description": "校验规则代码",
+            "description": "Validation rule code",
             "type": "string"
           },
           "field": {
-            "description": "出错的字段",
+            "description": "Field in error",
             "type": "string"
           },
           "message": {
-            "description": "错误说明",
+            "description": "Error message",
             "type": "string"
           }
         },
@@ -4586,11 +4586,11 @@
       "RateDimensionDto": {
         "properties": {
           "key": {
-            "description": "评分维度标识",
+            "description": "Rating dimension key",
             "type": "string"
           },
           "score": {
-            "description": "该维度的评分",
+            "description": "Rating of this dimension",
             "type": "number"
           }
         },
@@ -4608,46 +4608,46 @@
                 "$ref": "#/components/schemas/RatedMediaAssetDto"
               }
             ],
-            "description": "作品封面",
+            "description": "Work cover",
             "nullable": true,
             "type": "object"
           },
           "dimensions": {
-            "description": "已打分的维度，未打分的维度不会出现；漫画没有维度评分，恒为空数组",
+            "description": "Rated dimensions; unrated ones are left out. Manga has no dimension ratings, so it is always empty",
             "items": {
               "$ref": "#/components/schemas/RateDimensionDto"
             },
             "type": "array"
           },
           "id": {
-            "description": "作品 ID",
+            "description": "Work ID",
             "type": "number"
           },
           "is_spoiler": {
-            "description": "短评是否含剧透",
+            "description": "Whether the short review has spoilers",
             "type": "boolean"
           },
           "last_activity_at": {
-            "description": "该评分记录的最后更新时间，短评被点赞或点踩同样会刷新它",
+            "description": "Last update of this rating record; a like or dislike on the short review also refreshes it",
             "format": "date-time",
             "type": "string"
           },
           "rate": {
-            "description": "总评分",
+            "description": "Overall rating",
             "nullable": true,
             "type": "number"
           },
           "rate_content": {
-            "description": "短评正文",
+            "description": "Short review text",
             "nullable": true,
             "type": "string"
           },
           "rate_id": {
-            "description": "评分记录 ID",
+            "description": "Rating record ID",
             "type": "number"
           },
           "status": {
-            "description": "标记状态，具体文案随 work_type 而异",
+            "description": "Marked status; its wording depends on work_type",
             "enum": [
               "GOING",
               "COMPLETED",
@@ -4666,15 +4666,15 @@
             }
           },
           "status_private": {
-            "description": "状态标记仅自己可见",
+            "description": "Status mark visible only to the user",
             "type": "boolean"
           },
           "title": {
-            "description": "作品标题",
+            "description": "Work title",
             "type": "string"
           },
           "work_type": {
-            "description": "作品类型",
+            "description": "Work type",
             "enum": [
               "GALGAME",
               "LIGHT_NOVEL",
@@ -4757,15 +4757,15 @@
       "SectionRefDto": {
         "properties": {
           "id": {
-            "description": "板块 ID",
+            "description": "Section ID",
             "type": "number"
           },
           "name": {
-            "description": "板块名",
+            "description": "Section name",
             "type": "string"
           },
           "slug": {
-            "description": "板块标识，用于拼接板块页地址",
+            "description": "Section slug, used to build the section page URL",
             "nullable": true,
             "type": "string"
           }
@@ -4785,7 +4785,7 @@
                 "$ref": "#/components/schemas/SectionRefDto"
               }
             ],
-            "description": "板块信息"
+            "description": "Section"
           }
         },
         "required": [
@@ -4804,11 +4804,11 @@
       "TopicRefDto": {
         "properties": {
           "id": {
-            "description": "话题 ID",
+            "description": "Topic ID",
             "type": "number"
           },
           "name": {
-            "description": "话题名",
+            "description": "Topic name",
             "type": "string"
           }
         },
@@ -4826,7 +4826,7 @@
                 "$ref": "#/components/schemas/TopicRefDto"
               }
             ],
-            "description": "话题信息"
+            "description": "Topic"
           }
         },
         "required": [
@@ -4837,16 +4837,16 @@
       "UpdateFavoriteCollectionDto": {
         "properties": {
           "description": {
-            "description": "收藏夹简介",
+            "description": "Collection description",
             "maxLength": 2000,
             "type": "string"
           },
           "is_private": {
-            "description": "是否设为私密收藏夹",
+            "description": "Whether the collection is private",
             "type": "boolean"
           },
           "name": {
-            "description": "收藏夹名称",
+            "description": "Collection name",
             "maxLength": 255,
             "type": "string"
           }
@@ -4856,7 +4856,7 @@
       "UpsertFavoriteItemDto": {
         "properties": {
           "note": {
-            "description": "收藏备注",
+            "description": "Favorite note",
             "maxLength": 2000,
             "type": "string"
           }
@@ -4866,65 +4866,65 @@
       "UpsertGalgameRateDto": {
         "properties": {
           "is_spoiler": {
-            "description": "短评是否含剧透",
+            "description": "Whether the short review has spoilers",
             "type": "boolean"
           },
           "rate": {
-            "description": "总评分",
+            "description": "Overall rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_character": {
-            "description": "角色评分",
+            "description": "Character rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_content": {
-            "description": "短评正文",
+            "description": "Short review text",
             "maxLength": 5000,
             "type": "string"
           },
           "rate_direction": {
-            "description": "演出评分",
+            "description": "Direction rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_music": {
-            "description": "音乐评分",
+            "description": "Music rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_scenario": {
-            "description": "剧本评分",
+            "description": "Scenario rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_system": {
-            "description": "系统评分",
+            "description": "System rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_visual": {
-            "description": "CG 评分",
+            "description": "CG rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "status": {
-            "description": "标记状态",
+            "description": "Marked status",
             "enum": [
               "GOING",
               "COMPLETED",
@@ -4943,11 +4943,11 @@
             }
           },
           "status_private": {
-            "description": "状态标记仅自己可见",
+            "description": "Status mark visible only to the user",
             "type": "boolean"
           },
           "time_to_finish_minutes": {
-            "description": "通关耗时，单位分钟",
+            "description": "Time to finish, in minutes",
             "maximum": 525600,
             "minimum": 0,
             "type": "number"
@@ -4958,65 +4958,65 @@
       "UpsertLightNovelRateDto": {
         "properties": {
           "is_spoiler": {
-            "description": "短评是否含剧透",
+            "description": "Whether the short review has spoilers",
             "type": "boolean"
           },
           "rate": {
-            "description": "总评分",
+            "description": "Overall rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_character": {
-            "description": "角色评分",
+            "description": "Character rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_content": {
-            "description": "短评正文",
+            "description": "Short review text",
             "maxLength": 5000,
             "type": "string"
           },
           "rate_illustration": {
-            "description": "插画评分",
+            "description": "Illustration rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_pacing": {
-            "description": "节奏评分",
+            "description": "Pacing rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_plot": {
-            "description": "剧情评分",
+            "description": "Plot rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_worldview": {
-            "description": "世界观评分",
+            "description": "Worldbuilding rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_writing": {
-            "description": "文笔评分",
+            "description": "Prose rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "status": {
-            "description": "标记状态",
+            "description": "Marked status",
             "enum": [
               "GOING",
               "COMPLETED",
@@ -5035,11 +5035,11 @@
             }
           },
           "status_private": {
-            "description": "状态标记仅自己可见",
+            "description": "Status mark visible only to the user",
             "type": "boolean"
           },
           "time_to_finish_minutes": {
-            "description": "阅读耗时，单位分钟",
+            "description": "Reading time, in minutes",
             "maximum": 525600,
             "minimum": 0,
             "type": "number"
@@ -5050,23 +5050,23 @@
       "UpsertMangaRateDto": {
         "properties": {
           "is_spoiler": {
-            "description": "短评是否含剧透",
+            "description": "Whether the short review has spoilers",
             "type": "boolean"
           },
           "rate": {
-            "description": "总评分",
+            "description": "Overall rating",
             "maximum": 10,
             "minimum": 1,
             "nullable": true,
             "type": "number"
           },
           "rate_content": {
-            "description": "短评正文",
+            "description": "Short review text",
             "maxLength": 5000,
             "type": "string"
           },
           "status": {
-            "description": "标记状态",
+            "description": "Marked status",
             "enum": [
               "GOING",
               "COMPLETED",
@@ -5085,7 +5085,7 @@
             }
           },
           "status_private": {
-            "description": "状态标记仅自己可见",
+            "description": "Status mark visible only to the user",
             "type": "boolean"
           }
         },

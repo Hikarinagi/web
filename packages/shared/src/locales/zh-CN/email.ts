@@ -6,6 +6,8 @@ export const email = {
   apmIssueAssigned: {
     title: '{actor} 在 APM 指派了一个错误给你',
     open: '打开错误详情',
+    subject: '[Hikarinagi APM] 指派给你的错误：{error_name}',
+    actorFallback: '用户 {actor_id}',
   },
   verificationCode: {
     title: 'Hikarinagi 验证码',

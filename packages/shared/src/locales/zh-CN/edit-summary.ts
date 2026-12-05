@@ -34,6 +34,7 @@ export const editSummary = {
   revertEditor: '撤回账号 {id} 的近期编辑',
   revertRun: '撤销维基机器人第 {id} 次运行写入的内容',
   restoreRevision: '恢复修订 {number}',
+  snapshotRevert: '管理员切换到版本快照 #{revision}',
   adminEdit: '管理员直接编辑',
   mergeFields: '合并 #{id} 的字段',
   orphans: '依收录规则 A.3.2 删除没有任何作品引用的人物与组织',
