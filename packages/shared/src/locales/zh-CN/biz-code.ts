@@ -109,6 +109,7 @@ export const bizCode = {
   [HIKARI_BIZ_CODE.WIKI_RUN_NOT_FOUND]: '此运行记录不存在',
   [HIKARI_BIZ_CODE.WIKI_RUN_ENDED]: '此会话当前未在运行，无需停止',
   [HIKARI_BIZ_CODE.WIKI_RUN_MESSAGE_DELIVERED]: '这条消息已经送达，无法再修改或撤回',
+  [HIKARI_BIZ_CODE.WIKI_RUN_ATTACHMENT_GONE]: '附件已经发出或已移除，请重新添加',
   [HIKARI_BIZ_CODE.WIKI_RUN_REQUEST_NOT_FOUND]: '此提问或权限确认不存在',
   [HIKARI_BIZ_CODE.WIKI_RUN_REQUEST_SETTLED]: '此提问或权限确认已经处理过',
   [HIKARI_BIZ_CODE.WIKI_PERMISSION_NOT_FOUND]: '此权限规则不存在',

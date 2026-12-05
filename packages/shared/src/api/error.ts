@@ -131,6 +131,8 @@ export const HIKARI_BIZ_CODE = {
   WIKI_RUN_ENDED: 'WIKI_RUN_ENDED',
   /** The message has already been delivered to the bot: it can no longer be changed or withdrawn. */
   WIKI_RUN_MESSAGE_DELIVERED: 'WIKI_RUN_MESSAGE_DELIVERED',
+  /** An attachment given with a message is not an unsent upload of the sender: it was sent, removed or never theirs. */
+  WIKI_RUN_ATTACHMENT_GONE: 'WIKI_RUN_ATTACHMENT_GONE',
   WIKI_RUN_REQUEST_NOT_FOUND: 'WIKI_RUN_REQUEST_NOT_FOUND',
   /** The question or permission request has already been answered, dismissed or withdrawn. */
   WIKI_RUN_REQUEST_SETTLED: 'WIKI_RUN_REQUEST_SETTLED',

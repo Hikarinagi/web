@@ -17540,6 +17540,15 @@
       },
       "CreateRunDto": {
         "properties": {
+          "attachment_ids": {
+            "description": "Uploads of the person, not yet sent, that go with the first message",
+            "items": {
+              "minimum": 1,
+              "type": "number"
+            },
+            "maxItems": 10,
+            "type": "array"
+          },
           "bot_id": {
             "description": "The bot to take the session; may be left out while only one bot is working",
             "minimum": 1,
@@ -17555,7 +17564,7 @@
             "type": "array"
           },
           "prompt": {
-            "description": "What the person asks the bot to do",
+            "description": "What the person asks the bot to do; may be empty when attachments go with it",
             "maxLength": 2000,
             "minLength": 1,
             "type": "string"
@@ -54148,6 +54157,52 @@
         ],
         "type": "object"
       },
+      "RunAttachmentDto": {
+        "properties": {
+          "bytes": {
+            "type": "number"
+          },
+          "height": {
+            "nullable": true,
+            "type": "number"
+          },
+          "id": {
+            "type": "number"
+          },
+          "mime": {
+            "type": "string"
+          },
+          "name": {
+            "description": "The file name the person gave",
+            "type": "string"
+          },
+          "src": {
+            "description": "Object-storage key of the file",
+            "type": "string"
+          },
+          "view": {
+            "description": "Object-storage key of the reduced JPEG of an image, which the bot sees",
+            "nullable": true,
+            "type": "string"
+          },
+          "width": {
+            "description": "Pixel width of an image",
+            "nullable": true,
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "mime",
+          "bytes",
+          "width",
+          "height",
+          "src",
+          "view"
+        ],
+        "type": "object"
+      },
       "RunBrowserDto": {
         "properties": {
           "at": {
@@ -55114,6 +55169,12 @@
       },
       "RunInboxItemDto": {
         "properties": {
+          "attachments": {
+            "items": {
+              "$ref": "#/components/schemas/RunAttachmentDto"
+            },
+            "type": "array"
+          },
           "created_at": {
             "format": "date-time",
             "type": "string"
@@ -55145,6 +55206,7 @@
         "required": [
           "id",
           "text",
+          "attachments",
           "delivery",
           "user",
           "created_at"
@@ -55263,6 +55325,27 @@
         },
         "required": [
           "id",
+          "title"
+        ],
+        "type": "object"
+      },
+      "RunLinkDto": {
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "title": {
+            "description": "The page title, when it could be read",
+            "nullable": true,
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "host",
           "title"
         ],
         "type": "object"
@@ -55552,6 +55635,62 @@
           "done",
           "before",
           "after"
+        ],
+        "type": "object"
+      },
+      "RunMessageAttachmentDto": {
+        "properties": {
+          "bytes": {
+            "type": "number"
+          },
+          "failed": {
+            "description": "Why the file could not be put in the workspace",
+            "type": "string"
+          },
+          "height": {
+            "nullable": true,
+            "type": "number"
+          },
+          "id": {
+            "type": "number"
+          },
+          "mime": {
+            "type": "string"
+          },
+          "name": {
+            "description": "The file name the person gave",
+            "type": "string"
+          },
+          "path": {
+            "description": "Where the file sits in the session workspace; null when it could not be put there",
+            "nullable": true,
+            "type": "string"
+          },
+          "src": {
+            "description": "Object-storage key of the file",
+            "type": "string"
+          },
+          "view": {
+            "description": "Object-storage key of the reduced JPEG of an image, which the bot sees",
+            "nullable": true,
+            "type": "string"
+          },
+          "width": {
+            "description": "Pixel width of an image",
+            "nullable": true,
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "mime",
+          "bytes",
+          "width",
+          "height",
+          "src",
+          "view",
+          "path"
         ],
         "type": "object"
       },
@@ -57299,6 +57438,15 @@
       },
       "SendRunMessageDto": {
         "properties": {
+          "attachment_ids": {
+            "description": "Uploads of the sender, not yet sent, that go with the message",
+            "items": {
+              "minimum": 1,
+              "type": "number"
+            },
+            "maxItems": 10,
+            "type": "array"
+          },
           "delivery": {
             "allOf": [
               {
@@ -57309,6 +57457,7 @@
             "description": "STEER hands the message over between two steps of the current turn; QUEUE keeps it until the turn is done"
           },
           "text": {
+            "description": "May be empty when attachments go with it",
             "maxLength": 2000,
             "minLength": 1,
             "type": "string"
@@ -65972,17 +66121,29 @@
       },
       "UpdateRunInboxDto": {
         "properties": {
+          "attachment_ids": {
+            "description": "The attachments the waiting message keeps or gains, in place of its current ones",
+            "items": {
+              "minimum": 1,
+              "type": "number"
+            },
+            "maxItems": 10,
+            "type": "array"
+          },
           "delivery": {
             "allOf": [
               {
                 "$ref": "#/components/schemas/WikiAgentDelivery"
               }
             ]
+          },
+          "text": {
+            "description": "The new text of a waiting message; give attachment_ids with it",
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
           }
         },
-        "required": [
-          "delivery"
-        ],
         "type": "object"
       },
       "UpdateSessionSettingsDto": {
@@ -87984,6 +88145,69 @@
         ]
       }
     },
+    "/api/v3/admin/wiki/runs/attachments": {
+      "post": {
+        "operationId": "AdminRunController_uploadAttachment",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "file": {
+                    "format": "binary",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "file"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunAttachmentDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/runs/attachments/{attachment_id}": {
+      "delete": {
+        "operationId": "AdminRunController_removeAttachment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "attachment_id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
     "/api/v3/admin/wiki/runs/issues": {
       "get": {
         "operationId": "AdminRunController_getIssues",
@@ -88050,6 +88274,39 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/RunIssuesDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/runs/link": {
+      "get": {
+        "operationId": "AdminRunController_getLink",
+        "parameters": [
+          {
+            "description": "An http or https address the person pasted",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "schema": {
+              "format": "uri",
+              "maxLength": 2000,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunLinkDto"
                 }
               }
             },

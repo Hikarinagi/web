@@ -6677,6 +6677,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/wiki/runs/attachments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminRunController_uploadAttachment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/runs/attachments/{attachment_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["AdminRunController_removeAttachment"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/wiki/runs/issues": {
         parameters: {
             query?: never;
@@ -6685,6 +6717,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["AdminRunController_getIssues"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/runs/link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRunController_getLink"];
         put?: never;
         post?: never;
         delete?: never;
@@ -21150,11 +21198,13 @@ export interface components {
             entries: number[];
         };
         CreateRunDto: {
+            /** @description Uploads of the person, not yet sent, that go with the first message */
+            attachment_ids?: number[];
             /** @description The bot to take the session; may be left out while only one bot is working */
             bot_id?: number;
             /** @description Entries the person mentions, the first one being what the session is about */
             entry_ids?: number[];
-            /** @description What the person asks the bot to do */
+            /** @description What the person asks the bot to do; may be empty when attachments go with it */
             prompt: string;
         };
         CreateSigningKeyDto: {
@@ -30533,6 +30583,20 @@ export interface components {
             /** @description The first request still waiting */
             request_id: number;
         };
+        RunAttachmentDto: {
+            bytes: number;
+            height: number | null;
+            id: number;
+            mime: string;
+            /** @description The file name the person gave */
+            name: string;
+            /** @description Object-storage key of the file */
+            src: string;
+            /** @description Object-storage key of the reduced JPEG of an image, which the bot sees */
+            view: string | null;
+            /** @description Pixel width of an image */
+            width: number | null;
+        };
         RunBrowserDto: {
             /**
              * Format: date-time
@@ -30815,6 +30879,7 @@ export interface components {
             width?: number;
         };
         RunInboxItemDto: {
+            attachments: components["schemas"]["RunAttachmentDto"][];
             /** Format: date-time */
             created_at: string;
             delivery: components["schemas"]["WikiAgentDelivery"];
@@ -30854,6 +30919,12 @@ export interface components {
         RunLeadDto: {
             id: number;
             title: string;
+        };
+        RunLinkDto: {
+            host: string;
+            /** @description The page title, when it could be read */
+            title: string | null;
+            url: string;
         };
         RunListDto: {
             /** @description Sessions in each group under the same filters, whichever group is asked for */
@@ -30922,6 +30993,24 @@ export interface components {
             path: string;
             /** @description The one-sentence summary the item has after the write */
             summary?: string | null;
+        };
+        RunMessageAttachmentDto: {
+            bytes: number;
+            /** @description Why the file could not be put in the workspace */
+            failed?: string;
+            height: number | null;
+            id: number;
+            mime: string;
+            /** @description The file name the person gave */
+            name: string;
+            /** @description Where the file sits in the session workspace; null when it could not be put there */
+            path: string | null;
+            /** @description Object-storage key of the file */
+            src: string;
+            /** @description Object-storage key of the reduced JPEG of an image, which the bot sees */
+            view: string | null;
+            /** @description Pixel width of an image */
+            width: number | null;
         };
         RunMessageDto: {
             /** @description The message waiting in the inbox of the session */
@@ -31391,11 +31480,14 @@ export interface components {
             };
         };
         SendRunMessageDto: {
+            /** @description Uploads of the sender, not yet sent, that go with the message */
+            attachment_ids?: number[];
             /**
              * @description STEER hands the message over between two steps of the current turn; QUEUE keeps it until the turn is done
              * @default STEER
              */
             delivery: components["schemas"]["WikiAgentDelivery"];
+            /** @description May be empty when attachments go with it */
             text: string;
         };
         SessionLimitDto: {
@@ -33521,7 +33613,11 @@ export interface components {
             status: "PENDING" | "RESOLVED" | "DISMISSED";
         };
         UpdateRunInboxDto: {
-            delivery: components["schemas"]["WikiAgentDelivery"];
+            /** @description The attachments the waiting message keeps or gains, in place of its current ones */
+            attachment_ids?: number[];
+            delivery?: components["schemas"]["WikiAgentDelivery"];
+            /** @description The new text of a waiting message; give attachment_ids with it */
+            text?: string;
         };
         UpdateSessionSettingsDto: {
             /** @description USD the wiki bots may spend a day (Beijing time) before no new session starts; null for no cap */
@@ -45814,6 +45910,51 @@ export interface operations {
             };
         };
     };
+    AdminRunController_uploadAttachment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunAttachmentDto"];
+                };
+            };
+        };
+    };
+    AdminRunController_removeAttachment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attachment_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     AdminRunController_getIssues: {
         parameters: {
             query: {
@@ -45837,6 +45978,28 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RunIssuesDto"];
+                };
+            };
+        };
+    };
+    AdminRunController_getLink: {
+        parameters: {
+            query: {
+                /** @description An http or https address the person pasted */
+                url: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunLinkDto"];
                 };
             };
         };
