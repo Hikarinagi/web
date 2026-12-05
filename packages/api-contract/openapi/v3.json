@@ -12407,6 +12407,10 @@
             "nullable": true,
             "type": "object"
           },
+          "renamed": {
+            "description": "Whether a person gave the session its title",
+            "type": "boolean"
+          },
           "started_at": {
             "format": "date-time",
             "type": "string"
@@ -12430,6 +12434,21 @@
             ],
             "type": "string"
           },
+          "task": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunTaskDto"
+              }
+            ],
+            "description": "The automation the session belongs to; null for a session a person started",
+            "nullable": true,
+            "type": "object"
+          },
+          "title": {
+            "description": "The title of a session a person started, given as for the list of sessions and for a session, so all three name it alike",
+            "nullable": true,
+            "type": "string"
+          },
           "values": {
             "description": "Values the session changed",
             "type": "number"
@@ -12441,6 +12460,9 @@
           "status",
           "entry",
           "lead",
+          "task",
+          "title",
+          "renamed",
           "started_by",
           "started_at",
           "ended_at",

@@ -20014,12 +20014,18 @@ export interface components {
             id: number;
             kind: components["schemas"]["WikiAgentKind"];
             lead: components["schemas"]["RunLeadDto"] | null;
+            /** @description Whether a person gave the session its title */
+            renamed: boolean;
             /** Format: date-time */
             started_at: string;
             /** @description Who started it, if a person did */
             started_by: components["schemas"]["RunUserDto"] | null;
             /** @enum {string} */
             status: "RUNNING" | "WAITING" | "IDLE" | "ERROR";
+            /** @description The automation the session belongs to; null for a session a person started */
+            task: components["schemas"]["RunTaskDto"] | null;
+            /** @description The title of a session a person started, given as for the list of sessions and for a session, so all three name it alike */
+            title: string | null;
             /** @description Values the session changed */
             values: number;
         };
