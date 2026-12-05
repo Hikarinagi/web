@@ -16,6 +16,7 @@
   const props = defineProps<{ project: WorkbenchMangaProjectPageData['project'] }>()
   const emit = defineEmits<{ uploaded: [] }>()
 
+  const { t } = useLocaleText()
   const { uploading, done, total, failed, stopped, upload } = useMangaEditor().upload
   const manage = computed(
     () =>
@@ -28,7 +29,7 @@
     if (!files.length) return
     const count = await upload(files)
     if (count) {
-      toast.success(`已上传 ${count} 页`)
+      toast.success(t('workbench.manga.upload.uploaded', { count }))
       emit('uploaded')
     }
   }
@@ -38,11 +39,8 @@
   <Card>
     <Stack v-if="manage" gap="lg" align="center" class="py-10">
       <Stack gap="xs" align="center" class="text-center">
-        <Heading :level="3" size="md">上传页面</Heading>
-        <Text size="sm" tone="muted">
-          支持 JPG、PNG 和 WEBP 图片以及 ZIP、CBZ 或 EPUB 文件。压缩包中的图片按文件名排序；EPUB
-          中的页面按其阅读顺序。
-        </Text>
+        <Heading :level="3" size="md">{{ t('workbench.manga.upload.title') }}</Heading>
+        <Text size="sm" tone="muted">{{ t('workbench.manga.upload.formats') }}</Text>
       </Stack>
       <FileUpload
         :model-value="[]"
@@ -50,23 +48,23 @@
         :list="false"
         accept="image/*,.zip,.cbz,.epub"
         :loading="uploading"
-        aria-label="选择图片、压缩包或 EPUB"
+        :aria-label="t('workbench.manga.upload.pick')"
         class="w-full max-w-xl"
         @update:model-value="receive"
       >
-        将图片、压缩包或 EPUB 拖至此处，或单击以选择文件
+        {{ t('workbench.manga.upload.drop') }}
       </FileUpload>
       <Stack v-if="uploading" gap="xs" class="w-full max-w-xl">
         <Progress :value="done" :max="Math.max(total, 1)" size="sm" />
         <Text size="xs" tone="muted" class="tabular-nums">
-          已上传 {{ done }} 页，共 {{ total }} 页
+          {{ t('workbench.manga.upload.progress', { done, total }) }}
         </Text>
       </Stack>
       <Alert
         :open="!!stopped"
         tone="danger"
         :closable="false"
-        title="上传已停止，已传的页面保留"
+        :title="t('workbench.manga.upload.stopped')"
         class="w-full max-w-xl"
       >
         <Text size="sm">{{ stopped }}</Text>
@@ -75,12 +73,14 @@
         :open="failed.length > 0"
         tone="danger"
         :closable="false"
-        :title="stopped ? '以下图片没有上传' : '以下图片上传失败'"
+        :title="
+          stopped ? t('workbench.manga.upload.notUploaded') : t('workbench.manga.upload.failed')
+        "
         class="w-full max-w-xl"
       >
-        <Text size="sm">{{ failed.join('、') }}</Text>
+        <Text size="sm">{{ failed.join(t('common.listSeparator')) }}</Text>
       </Alert>
     </Stack>
-    <Empty v-else title="还没有页面" />
+    <Empty v-else :title="t('workbench.manga.actions.noPages')" />
   </Card>
 </template>

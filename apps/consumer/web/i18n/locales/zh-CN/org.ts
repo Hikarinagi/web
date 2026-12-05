@@ -1,11 +1,9 @@
 export default {
   span: '{first} 年至 {last} 年',
   dateUnknown: '日期不详',
-  month: '{year} 年 {month} 月',
   releaseDay: '{month} 月 {day} 日发售',
   releaseMonth: '{year} 年 {month} 月发售',
   releaseOn: '{date} 发售',
-  volumes: '{count} 卷',
   collaborators: {
     title: '合作最多',
     all: '全部 {count} 位',
@@ -16,9 +14,7 @@ export default {
     showAll: '显示全部年份',
   },
   sort: {
-    label: '排序',
     oldest: '最早',
-    rating: '评分',
   },
   history: {
     title: '作品年表',
@@ -43,7 +39,13 @@ export default {
     popular: '人气连载',
     all: '全部连载',
     byStatus: '按连载状态',
-    author: '作者',
     period: '连载期间',
   },
+  facts: {
+    established: '成立日期',
+    ended: '停止活动',
+    location: '所在地',
+  },
+  logo: '{name}的标志',
+  average: '均分',
 }

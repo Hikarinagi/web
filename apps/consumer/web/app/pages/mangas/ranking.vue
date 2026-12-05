@@ -22,10 +22,11 @@
     void router.push(rankingRoute('mangas', period))
   }
 
+  const { t } = useLocaleText()
   useHikariSeoMeta({
-    title: '漫画排行榜',
-    headerTitle: '漫画',
-    description: '漫画日榜、周榜与月榜，看看大家最近都在读什么！',
+    title: t('mangas.ranking.title'),
+    headerTitle: t('layout.nav.manga'),
+    description: t('mangas.ranking.description'),
   })
 </script>
 

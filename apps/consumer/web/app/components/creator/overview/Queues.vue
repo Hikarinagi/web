@@ -8,23 +8,24 @@
   defineOptions({ name: 'CreatorOverviewQueues' })
   const props = defineProps<{ counts: CreatorOverviewPageData['review_counts'] }>()
   const { canAny } = useCreatorPermissions()
+  const { t } = useLocaleText()
 
   const queues = computed(() =>
     [
       {
-        label: '尚未巡查的更改',
+        label: t('creator.overview.unpatrolled'),
         to: '/create/wiki/changes?f=unchecked',
         value: props.counts.unpatrolled,
         permission: WIKI_PERMISSIONS.PATROL,
       },
       {
-        label: '小说投稿',
+        label: t('creator.overview.novelProjects'),
         to: '/create/project-review',
         value: props.counts.novel_projects,
         permission: WORKBENCH_PERMISSIONS.REVIEW_NOVEL,
       },
       {
-        label: '漫画投稿',
+        label: t('creator.overview.mangaProjects'),
         to: '/create/manga-review',
         value: props.counts.manga_projects,
         permission: WORKBENCH_PERMISSIONS.REVIEW_MANGA,
@@ -34,7 +35,7 @@
 </script>
 
 <template>
-  <Panel v-if="queues.length" title="待你审核">
+  <Panel v-if="queues.length" :title="t('creator.overview.queues')">
     <template #icon><ClipboardCheck /></template>
     <SimpleGrid min="12rem" gap="md">
       <Card

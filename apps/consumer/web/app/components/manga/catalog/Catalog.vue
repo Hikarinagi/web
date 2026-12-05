@@ -16,6 +16,8 @@
     load: (page: number, sort: CatalogSort) => Promise<PageResult<CatalogItem>>
   }>()
 
+  const { t } = useLocaleText()
+  const sorts = computed(() => CATALOG_SORTS.map(option => ({ ...option, label: t(option.label) })))
   const sort = ref<CatalogSort>('recent')
   const { list, pending, loadPage } = usePagedList(props.initial, page =>
     props.load(page, sort.value),
@@ -42,12 +44,14 @@
     <Stack gap="md" class="mx-auto w-full max-w-app">
       <Inline gap="sm" align="center" justify="between" wrap>
         <Inline gap="sm" align="baseline">
-          <Heading :level="2" size="xl">全部作品</Heading>
-          <Text as="span" size="sm" tone="muted">{{ total.toLocaleString() }} 部</Text>
+          <Heading :level="2" size="xl">{{ t('common.allWorks') }}</Heading>
+          <Text as="span" size="sm" tone="muted">{{
+            t('common.workCount', { count: total.toLocaleString() })
+          }}</Text>
         </Inline>
         <SegmentedControl
           :model-value="sort"
-          :options="[...CATALOG_SORTS]"
+          :options="sorts"
           size="sm"
           @update:model-value="value => changeSort(value as CatalogSort)"
         />
@@ -70,7 +74,9 @@
         />
         <LoadingOverlay :visible="pending" />
       </Grid>
-      <Text v-else as="p" size="sm" tone="muted" class="py-16 text-center">还没有收录作品</Text>
+      <Text v-else as="p" size="sm" tone="muted" class="py-16 text-center">{{
+        t('common.catalog.noWorks')
+      }}</Text>
 
       <Paginator
         v-if="list.meta.total_items > list.meta.page_size"

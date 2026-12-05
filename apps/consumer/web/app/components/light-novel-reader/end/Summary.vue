@@ -15,6 +15,7 @@
 
   const { end, highlights, bookmarks } = useReader()
   const { stats } = end
+  const { t } = useLocaleText()
 
   const title = computed(() => getLightNovelVolumeTitle(props.data.volume))
   const lead = computed(() => {
@@ -28,17 +29,25 @@
   })
   const cells = computed(() => [
     {
-      label: '阅读时长',
+      label: t('lightNovelReader.end.readTime'),
       value: stats.value ? readTime(stats.value.read_time) : null,
       loading: stats.value === undefined,
     },
-    { label: '高亮', value: highlights.entries.value.length, loading: false },
     {
-      label: '笔记',
+      label: t('lightNovelReader.highlight.label'),
+      value: highlights.entries.value.length,
+      loading: false,
+    },
+    {
+      label: t('lightNovelReader.note'),
       value: highlights.entries.value.filter(entry => entry.note).length,
       loading: false,
     },
-    { label: '书签', value: bookmarks.entries.value.length, loading: false },
+    {
+      label: t('lightNovelReader.bookmark.label'),
+      value: bookmarks.entries.value.length,
+      loading: false,
+    },
   ])
 </script>
 
@@ -56,7 +65,7 @@
         <template #error><VisuallyHidden /></template>
       </HikariImage>
       <Stack gap="xs" class="min-w-0 pt-2">
-        <Heading :level="2">《{{ title }}》已读完</Heading>
+        <Heading :level="2">{{ t('lightNovelReader.end.finished', { title }) }}</Heading>
         <Inline gap="sm">
           <Text v-for="part in lead" :key="part" size="sm" tone="muted">{{ part }}</Text>
         </Inline>

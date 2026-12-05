@@ -21,18 +21,19 @@
     empty: string
   }>()
 
+  const { t } = useLocaleText()
   const state = computed(() => ({ f: props.filter, page: 1, page_size: CHANGES_PAGE_SIZE }))
   const text = (change: WikiChange) =>
     change.note ??
     changeLines(change)
       .map(line => line.text)
-      .join('；')
+      .join(t('common.clauseSeparator'))
 </script>
 
 <template>
   <Panel :title="title" :count="total">
     <template #actions>
-      <Link :as="NuxtLink" :to="changesRoute(state)" class="text-sm">全部</Link>
+      <Link :as="NuxtLink" :to="changesRoute(state)" class="text-sm">{{ t('common.all') }}</Link>
     </template>
     <Empty v-if="!items.length" :title="empty" />
     <Stack v-else gap="md">
@@ -52,7 +53,7 @@
           tone="neutral"
           class="line-clamp-2 text-sm"
         >
-          {{ changeTitle(change) }}：{{ text(change) }}
+          {{ t('wiki.history.line', { entry: changeTitle(change), text: text(change) }) }}
         </Link>
       </Stack>
     </Stack>

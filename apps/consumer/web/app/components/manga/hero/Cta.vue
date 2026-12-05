@@ -21,7 +21,8 @@
     favorited: boolean
   }>()
 
-  const pickerTitle = computed(() => `将「${props.title}」添加到收藏夹`)
+  const { t } = useLocaleText()
+  const pickerTitle = computed(() => t('common.favoritePicker', { title: props.title }))
 
   const units = computed(() => contentsUnits(props.chapters, props.sets))
   const latest = computed(() => units.value.chapter.at(-1) ?? null)
@@ -35,7 +36,7 @@
   const statusOptions: WorkStatusOption[] = MANGA_STATUS_ORDER.map(value => ({
     value,
     label: codeText('mangaRateStatus', value),
-    sub: MANGA_STATUS_SUB[value],
+    sub: t(MANGA_STATUS_SUB[value]),
     icon: STATUS_ICON[value],
   }))
 
@@ -56,22 +57,23 @@
   <Inline gap="sm" align="center">
     <SplitButton
       v-if="target"
-      label="阅读"
-      menu-label="更多阅读选项"
+      :label="t('common.read')"
+      :menu-label="t('manga.cta.moreOptions')"
       align="start"
       class="w-full sm:w-auto [&>*:first-child]:flex-1"
       @click="read(target.id)"
     >
       <template #icon><BookOpen /></template>
-      {{ target.resume ? '继续阅读' : '开始阅读' }} {{ target.label }}
+      {{ target.resume ? t('common.continueReading') : t('common.startReading') }}
+      {{ target.label }}
       <template #content>
         <DropdownMenuItem v-if="latest" @select="read(latest.id)">
           <template #icon><Sparkles /></template>
-          阅读最新一话（{{ mangaChapterLabel(latest) }}）
+          {{ t('manga.cta.readLatest', { label: mangaChapterLabel(latest) }) }}
         </DropdownMenuItem>
         <DropdownMenuItem v-if="target.resume && first" @select="read(first.id)">
           <template #icon><RotateCcw /></template>
-          从{{ mangaChapterLabel(first) }}重新阅读
+          {{ t('manga.cta.restart', { label: mangaChapterLabel(first) }) }}
         </DropdownMenuItem>
       </template>
     </SplitButton>
@@ -103,7 +105,7 @@
       tone="neutral"
       @click="dialogOpen = true"
     >
-      写个评分
+      {{ t('common.rate.write') }}
       <template #trailing><ArrowRight /></template>
     </Button>
 
@@ -115,7 +117,7 @@
       size="md"
       :picker-title="pickerTitle"
     />
-    <ShareButton :to="`/mangas/${mangaId}`" tooltip="分享" size="md" />
+    <ShareButton :to="`/mangas/${mangaId}`" :tooltip="t('common.share')" size="md" />
     <MangaDownloadAction :id="mangaId" :title="title" :chapters="chapters" />
     <WorkEditButton resource-type="manga" :resource-id="mangaId" />
 

@@ -33,6 +33,7 @@
   const emit = defineEmits<{ cropped: [media: MediaValue] }>()
 
   const config = useRuntimeConfig()
+  const { t } = useLocaleText()
   const cropper = useTemplateRef<CropperInstance>('cropper')
   const saving = ref(false)
   const ready = ref(false)
@@ -76,13 +77,13 @@
     try {
       const canvas = cropper.value?.getResult().canvas
       if (!canvas) {
-        toast.danger('无法生成裁剪结果')
+        toast.danger(t('mediaLibrary.crop.failed'))
         return
       }
 
       const blob = await toBlob(canvas)
       if (!blob) {
-        toast.danger('无法生成裁剪结果')
+        toast.danger(t('mediaLibrary.crop.failed'))
         return
       }
 
@@ -93,7 +94,7 @@
       emit('cropped', result)
       visible.value = false
     } catch {
-      toast.danger('当前图片无法在浏览器中裁剪')
+      toast.danger(t('mediaLibrary.crop.unsupported'))
     } finally {
       saving.value = false
     }
@@ -169,7 +170,7 @@
 
     <template #footer>
       <IconButton
-        label="重置"
+        :label="t('mediaLibrary.crop.reset')"
         variant="outline"
         tone="neutral"
         :disabled="!ready || saving"
@@ -178,9 +179,11 @@
         <RotateCcw />
       </IconButton>
       <Button variant="ghost" tone="neutral" :disabled="saving" @click="visible = false">
-        取消
+        {{ t('common.cancel') }}
       </Button>
-      <Button :loading="saving" :disabled="!ready || failed" @click="save">确认</Button>
+      <Button :loading="saving" :disabled="!ready || failed" @click="save">
+        {{ t('common.confirmAction') }}
+      </Button>
     </template>
   </Dialog>
 </template>

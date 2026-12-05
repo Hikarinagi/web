@@ -7,6 +7,7 @@
   const props = defineProps<{ projectId: number; term: BackendNovelTerm | null }>()
   const visible = defineModel<boolean>('visible', { required: true })
   const emit = defineEmits<{ saved: [] }>()
+  const { t } = useLocaleText()
 
   const form = useTemplateRef<InstanceType<typeof Form>>('form')
   const submitting = ref(false)
@@ -57,7 +58,7 @@
 <template>
   <Dialog
     v-model:open="visible"
-    :title="term ? '修改术语' : '新增术语'"
+    :title="term ? t('workbench.glossary.form.edit') : t('workbench.glossary.form.create')"
     size="sm"
     :locked="submitting"
   >
@@ -70,17 +71,31 @@
         @submit="onSubmit"
       >
         <Stack gap="md">
-          <FormField name="source" label="原文写法" required>
+          <FormField name="source" :label="t('workbench.glossary.form.source')" required>
             <Input v-model="values.source" />
           </FormField>
-          <FormField name="target" :label="values.forbidden ? '不应该使用的译法' : '译法'" required>
+          <FormField
+            name="target"
+            :label="
+              values.forbidden
+                ? t('workbench.glossary.form.forbiddenTarget')
+                : t('workbench.glossary.form.target')
+            "
+            required
+          >
             <Input v-model="values.target" />
           </FormField>
-          <FormField name="note" label="备注">
-            <Textarea v-model="values.note" :rows="2" placeholder="发音、出处、用法等" />
+          <FormField name="note" :label="t('workbench.glossary.form.note')">
+            <Textarea
+              v-model="values.note"
+              :rows="2"
+              :placeholder="t('workbench.glossary.form.notePlaceholder')"
+            />
           </FormField>
           <FormField name="forbidden">
-            <Checkbox v-model="values.forbidden">标记为禁用译法。包含它的译文无法定稿。</Checkbox>
+            <Checkbox v-model="values.forbidden">{{
+              t('workbench.glossary.form.forbidden')
+            }}</Checkbox>
           </FormField>
         </Stack>
       </Form>
@@ -88,9 +103,9 @@
 
     <template #footer>
       <Button variant="ghost" tone="neutral" :disabled="submitting" @click="visible = false">
-        取消
+        {{ t('common.cancel') }}
       </Button>
-      <Button :loading="submitting" @click="form?.submit()">保存</Button>
+      <Button :loading="submitting" @click="form?.submit()">{{ t('common.save') }}</Button>
     </template>
   </Dialog>
 </template>

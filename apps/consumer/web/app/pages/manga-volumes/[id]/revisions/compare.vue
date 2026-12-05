@@ -20,7 +20,7 @@
     if (!data.value) return ''
     if (data.value.title) return data.value.title
     return data.value.volume_number
-      ? t('mangaVolumes.revisions.volumeNumber', { number: data.value.volume_number })
+      ? t('common.volumeNumber', { number: data.value.volume_number })
       : t('mangaVolumes.revisions.untitled', { id: volumeId })
   })
 

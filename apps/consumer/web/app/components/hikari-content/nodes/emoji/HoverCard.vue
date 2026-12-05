@@ -14,6 +14,7 @@
   }>()
 
   const auth = useAuthStore()
+  const { t } = useLocaleText()
   const { sets, loaded, refresh } = useUserEmojiCatalog()
   const submitting = ref(false)
 
@@ -25,7 +26,9 @@
     if (auth.isAuthenticated && !loaded.value) return true
     return alreadySubscribed.value
   })
-  const label = computed(() => (alreadySubscribed.value ? '已添加' : '添加到我的贴纸'))
+  const label = computed(() =>
+    alreadySubscribed.value ? t('common.added') : t('hikariContent.emoji.subscribe'),
+  )
 
   async function onSubscribe() {
     if (!props.setId || disabled.value) return

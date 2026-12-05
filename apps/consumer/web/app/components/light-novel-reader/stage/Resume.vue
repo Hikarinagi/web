@@ -6,6 +6,7 @@
 
   const { resume } = useReader()
   const { offer } = resume
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -18,21 +19,23 @@
     <Card
       v-if="offer"
       role="dialog"
-      aria-label="跨设备阅读位置"
+      :aria-label="t('lightNovelReader.stage.resume.label')"
       class="absolute inset-x-3 bottom-6 z-20 mx-auto max-w-lg shadow-lg"
     >
       <Inline align="center" gap="md" :wrap="false" class="w-full">
         <Text size="sm" class="min-w-0 flex-1">
           {{
             offer.chapter
-              ? `你在另一台设备上已读到${offer.chapter}，是否跳转？`
-              : '你在另一台设备上的阅读位置更靠后，是否跳转？'
+              ? t('lightNovelReader.stage.resume.chapter', { chapter: offer.chapter })
+              : t('lightNovelReader.stage.resume.position')
           }}
         </Text>
         <Button variant="ghost" tone="neutral" size="sm" class="shrink-0" @click="resume.ignore()">
-          忽略
+          {{ t('lightNovelReader.stage.resume.ignore') }}
         </Button>
-        <Button size="sm" class="shrink-0" @click="resume.accept()">跳转</Button>
+        <Button size="sm" class="shrink-0" @click="resume.accept()">
+          {{ t('common.jump') }}
+        </Button>
       </Inline>
     </Card>
   </Transition>

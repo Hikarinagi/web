@@ -26,14 +26,14 @@
 <template>
   <Stack gap="lg">
     <Stack gap="sm">
-      <Text size="sm" weight="medium">{{ t('galgame.facts.platform') }}</Text>
+      <Text size="sm" weight="medium">{{ t('common.platform') }}</Text>
       <GalgameBrowsePlatforms
         :model-value="state.platforms"
         @update:model-value="platforms => emit('update', { platforms })"
       />
     </Stack>
     <Stack gap="sm">
-      <Text size="sm" weight="medium">{{ t('galgame.facts.language') }}</Text>
+      <Text size="sm" weight="medium">{{ t('common.language') }}</Text>
       <BrowseChoices
         :model-value="state.origin_lang"
         :options="languages"
@@ -63,7 +63,7 @@
         v-if="state.staff_person_ids.length"
         :model-value="state.staff_role ?? ''"
         :options="roles"
-        :aria-label="t('galgame.browse.role')"
+        :aria-label="t('common.staffRole')"
         @update:model-value="
           value =>
             emit('update', { staff_role: (value || undefined) as GalgameBrowseState['staff_role'] })

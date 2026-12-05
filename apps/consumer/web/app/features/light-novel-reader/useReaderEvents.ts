@@ -38,9 +38,9 @@ export function useReaderEvents(options: {
 
   function openExternal(href: string) {
     confirm({
-      title: '打开外部链接',
+      title: translate('lightNovelReader.events.externalLink'),
       description: href,
-      confirmText: '打开',
+      confirmText: translate('lightNovelReader.events.open'),
       onConfirm: () => window.open(href, '_blank', 'noopener,noreferrer'),
     })
   }
@@ -91,7 +91,8 @@ export function useReaderEvents(options: {
           picture.value = { src: blobUrl, alt, bounds: screenBounds }
         }),
         controller.on('error', ({ source }) => {
-          if (source === 'annotation-target') toast.danger('这段文字无法高亮')
+          if (source === 'annotation-target')
+            toast.danger(translate('lightNovelReader.highlight.failed'))
         }),
       ]
       onCleanup(() => offs.forEach(off => off()))
@@ -144,7 +145,8 @@ export function useReaderEvents(options: {
           highlights.redraw(reader, annotations),
         ),
         controller.on('error', ({ source }) => {
-          if (source === 'annotation-target') toast.danger('这段文字无法高亮')
+          if (source === 'annotation-target')
+            toast.danger(translate('lightNovelReader.highlight.failed'))
         }),
         view.on('scroll', ({ offset, extent }) => {
           const still = !moved || moved.extent !== extent || Math.abs(offset - moved.offset) <= 1

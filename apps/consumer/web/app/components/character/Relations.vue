@@ -14,7 +14,7 @@
   const route = useRoute()
   const levels = SPOILER_LEVELS.map(value => ({
     value,
-    label: t(`entity.character.reveal.${value}`),
+    label: t(`character.reveal.${value}`),
   }))
   const chosen = computed({
     get: () => props.level,
@@ -29,13 +29,13 @@
 <template>
   <Stack v-if="character.relations.length || character.concealed || level !== 'NONE'" gap="sm">
     <Inline justify="between" align="center" gap="md">
-      <Heading :level="2" class="text-lg">{{ t('entity.character.samePerson') }}</Heading>
+      <Heading :level="2" class="text-lg">{{ t('character.samePerson') }}</Heading>
       <SegmentedControl
         v-if="character.concealed || level !== 'NONE'"
         v-model="chosen"
         :options="levels"
         size="sm"
-        :aria-label="t('entity.character.spoiler')"
+        :aria-label="t('common.spoiler')"
       />
     </Inline>
     <Inline v-if="character.relations.length" gap="md">

@@ -22,6 +22,7 @@
   const props = defineProps<{ book: RulesPageData; clause: string | null }>()
   const route = useRoute()
   const nav = usePageNav()
+  const { t } = useLocaleText()
 
   const clauses = computed(() => new Map(props.book.clauses.map(item => [item.id, item])))
   const query = computed(() => (typeof route.query.q === 'string' ? route.query.q : ''))
@@ -71,7 +72,7 @@
   <Flex gap="none" class="h-full min-h-0">
     <ScrollArea class="w-72 shrink-0 border-r border-line bg-surface max-lg:hidden">
       <Stack gap="md" class="p-4">
-        <SearchInput v-model="search" placeholder="查找条文" />
+        <SearchInput v-model="search" :placeholder="t('wiki.rules.search')" />
         <Stack gap="none">
           <Link
             v-for="section in book.sections"
@@ -100,17 +101,20 @@
             <Text size="sm" tone="muted">{{ book.note }}</Text>
           </Stack>
           <Stack gap="sm" class="lg:hidden">
-            <SearchInput v-model="search" placeholder="查找条文" />
+            <SearchInput v-model="search" :placeholder="t('wiki.rules.search')" />
             <Select
               :model-value="current ?? null"
               :options="chapters"
-              placeholder="选择章节"
-              aria-label="选择章节"
+              :placeholder="t('wiki.rules.chapter')"
+              :aria-label="t('wiki.rules.chapter')"
               @update:model-value="jump"
             />
           </Stack>
           <template v-if="query.trim()">
-            <Empty v-if="!found.length" :title="`未找到「${query.trim()}」`" />
+            <Empty
+              v-if="!found.length"
+              :title="t('wiki.rules.notFound', { query: query.trim() })"
+            />
             <WikiRulesClause
               v-for="item in found"
               :key="item.id"

@@ -12,6 +12,7 @@
   const route = useRoute()
   const { displayed, state, pending, reload } = useChangesResults(props.initial)
   const { canAny } = useCreatorPermissions()
+  const { t } = useLocaleText()
   provide(RELOAD_CHANGES, reload)
   useRefreshOnSaved(reload)
 
@@ -62,14 +63,14 @@
         class="h-14 shrink-0 border-b border-line px-4"
       >
         <Heading :level="2" size="xs">
-          {{ CHANGE_TITLES[state.f] }}
+          {{ t(CHANGE_TITLES[state.f]) }}
           <Text as="span" size="xs" tone="muted">{{ displayed.list.meta.total_items }}</Text>
         </Heading>
         <Button v-if="selected.length" size="sm" variant="soft" :loading="marking" @click="mark">
-          将 {{ selected.length }} 条标记为已检查
+          {{ t('wiki.changes.markPatrolled', { count: selected.length }) }}
         </Button>
       </Inline>
-      <Empty v-if="!displayed.list.items.length" title="没有修改" class="py-12" />
+      <Empty v-if="!displayed.list.items.length" :title="t('wiki.changes.empty')" class="py-12" />
       <ScrollArea v-else class="min-h-0 flex-1">
         <Stack gap="none">
           <WikiChangesItem

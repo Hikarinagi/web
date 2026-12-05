@@ -46,7 +46,7 @@
       <Inline align="center" gap="sm" :wrap="false" class="min-w-0">
         <Tag v-if="badge" :tone="badge.tone" size="sm" class="shrink-0">{{ t(badge.label) }}</Tag>
         <Tag v-if="item.visible === 'PRIVATE'" tone="neutral" size="sm" class="shrink-0">
-          {{ t('space.manage.private') }}
+          {{ t('common.visibility.PRIVATE') }}
         </Tag>
         <Text weight="medium" truncate>{{ item.title || t('space.manage.untitled') }}</Text>
       </Inline>
@@ -85,7 +85,7 @@
 
     <DropdownMenu :label="t('space.manage.actions')" align="end" class="w-40">
       <IconButton
-        :label="t('space.manage.more')"
+        :label="t('common.moreActions')"
         variant="ghost"
         tone="neutral"
         size="sm"

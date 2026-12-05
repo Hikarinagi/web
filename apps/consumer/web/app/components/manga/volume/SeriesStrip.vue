@@ -11,11 +11,12 @@
     set: MangaVolumePageData['set_name']
   }>()
 
+  const { t } = useLocaleText()
   const area = useTemplateRef<InstanceType<typeof ScrollArea>>('area')
   const today = new Date().toISOString().slice(0, 10)
   const dateLine = (date: string | null | undefined, precision: string | null) => {
-    if (!date) return '发售日不详'
-    return date.slice(0, 10) > today ? '未发售' : monthText(date, precision)
+    if (!date) return t('common.releaseDateUnknown')
+    return date.slice(0, 10) > today ? t('common.volume.unreleased') : monthText(date, precision)
   }
 
   watch(
@@ -31,7 +32,7 @@
 </script>
 
 <template>
-  <EntrySectionHead id="series" title="同系列" :count="volumes.length">
+  <EntrySectionHead id="series" :title="t('common.volume.sameSeries')" :count="volumes.length">
     <template v-if="set" #actions>
       <Text size="sm" tone="muted" truncate class="min-w-0">{{ set }}</Text>
     </template>
@@ -53,7 +54,7 @@
         >
           <EntryBookCover
             :media="volume.display_cover"
-            :alt="`${getMangaVolumeTitle(volume)} 封面`"
+            :alt="t('common.coverAlt', { title: getMangaVolumeTitle(volume) })"
             :width="240"
             :class="
               volume.id === current

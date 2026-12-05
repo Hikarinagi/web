@@ -49,7 +49,7 @@
               {{ yearOf(voice.works[0]?.date) }}
             </Text>
             <Text v-if="voice.works.length > 1" size="xs" tone="muted" class="tabular-nums">
-              {{ t('entity.person.otherWorks', { count: voice.works.length - 1 }) }}
+              {{ t('person.otherWorks', { count: voice.works.length - 1 }) }}
             </Text>
           </Inline>
         </Stack>

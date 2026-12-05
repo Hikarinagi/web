@@ -1,8 +1,6 @@
 export default {
-  tag: '投票',
   edit: '编辑投票',
   create: '创建投票',
-  insert: '插入投票',
   remove: '移除投票',
   delete: '删除投票',
   unavailable: '投票不可用',
@@ -15,7 +13,6 @@ export default {
   multiple: '可多选',
   noChange: '不可修改',
   closed: '投票已结束',
-  separator: '，',
   form: {
     question: '问题',
     questionHint: '请输入问题',

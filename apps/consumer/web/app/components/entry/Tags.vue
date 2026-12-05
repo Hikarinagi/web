@@ -22,15 +22,17 @@
   const reveal = ref(false)
   const listed = computed(() => [...shown.value, ...(reveal.value ? spoilers.value : [])])
   const visible = computed(() => (all.value ? listed.value : listed.value.slice(0, COLLAPSED)))
-  const hint = (tag: WorkTag) => (tag.proposed ? '仅你可见' : `${tag.likes} 位成员认为符合`)
+  const { t } = useLocaleText()
+  const hint = (tag: WorkTag) =>
+    tag.proposed ? t('entry.tags.private') : t('entry.tags.likes', { count: tag.likes })
 </script>
 
 <template>
   <Stack gap="sm">
     <Inline justify="between" align="center">
-      <Text size="sm" tone="muted">标签</Text>
+      <Text size="sm" tone="muted">{{ t('common.tags') }}</Text>
       <IconButton
-        label="添加标签"
+        :label="t('entry.tags.add')"
         login-required
         size="sm"
         variant="ghost"
@@ -71,7 +73,7 @@
         size="sm"
         @click="all = !all"
       >
-        {{ all ? '收起' : `全部 ${listed.length}` }}
+        {{ all ? t('common.collapse') : t('common.allCount', { count: listed.length }) }}
       </HnButton>
       <HnButton
         v-if="spoilers.length && !reveal"
@@ -81,7 +83,7 @@
         @click="reveal = true"
       >
         <template #icon><Eye /></template>
-        显示 {{ spoilers.length }} 个可能剧透的标签
+        {{ t('entry.tags.revealSpoilers', { count: spoilers.length }) }}
       </HnButton>
     </Inline>
     <EntryTagsDialog

@@ -33,7 +33,7 @@ export async function loadFont(
   const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)))
     .map(byte => byte.toString(16).padStart(2, '0'))
     .join('')
-  if (digest !== font.sha256) throw new Error('字体文件校验失败')
+  if (digest !== font.sha256) throw new Error('Font file checksum mismatch')
   await writeCached(`font/${font.sha256}`, bytes)
   return bytes
 }

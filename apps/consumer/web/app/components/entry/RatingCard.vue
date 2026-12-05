@@ -11,6 +11,7 @@
 
   defineOptions({ name: 'EntryRatingCard' })
   const props = defineProps<{ rating: EntryRating; plain?: boolean }>()
+  const { t } = useLocaleText()
 
   const peak = computed(() => Math.max(...props.rating.distribution.map(item => item.count), 1))
   const bars = computed(() =>
@@ -39,7 +40,9 @@
             readonly
             size="sm"
           />
-          <Text size="xs" tone="muted" class="tabular-nums">{{ rating.rated }} 人评分</Text>
+          <Text size="xs" tone="muted" class="tabular-nums">
+            {{ t('common.ratedCount', { count: rating.rated }) }}
+          </Text>
         </Stack>
       </Inline>
 
@@ -48,15 +51,15 @@
           <Stack
             v-for="item in bars"
             :key="item.score"
-            v-tooltip="`${item.score} 分，${item.count} 人`"
+            v-tooltip="t('entry.rating.bar', { score: item.score, count: item.count })"
             gap="none"
             :class="cn('flex-1 rounded-sm', item.count === peak ? 'bg-accent' : 'bg-accent/45')"
             :style="{ height: `max(2px, ${(item.count / peak) * 100}%)` }"
           />
         </Inline>
         <Inline justify="between">
-          <Text size="xs" tone="muted">1 分</Text>
-          <Text size="xs" tone="muted">10 分</Text>
+          <Text size="xs" tone="muted">{{ t('common.rate.score', { score: 1 }) }}</Text>
+          <Text size="xs" tone="muted">{{ t('common.rate.score', { score: 10 }) }}</Text>
         </Inline>
       </Stack>
 

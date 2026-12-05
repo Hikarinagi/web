@@ -28,6 +28,7 @@ async function handler(event: H3Event) {
     image: person.image,
     shape: 'circle' as const,
     meta: [] as string[],
+    established: null,
     website: null,
   }
 

@@ -8,7 +8,7 @@
     middleware: ['auth', 'wiki-editor-content-limit', 'wiki-editor-target'],
     floatingToolbar: false,
     fill: true,
-    title: '编辑条目',
+    title: 'common.editEntry',
     key: route => `/entries/${String(route.params.id)}/edit`,
   })
 
@@ -27,7 +27,7 @@
 
   useCreatorPage({
     loading: () => !data.value && status.value === 'pending',
-    title: () => (data.value?.entry ? data.value.entry.label || '未命名' : undefined),
+    title: () => (data.value?.entry ? data.value.entry.label || t('common.untitled') : undefined),
     kind: () => data.value?.entry?.type,
     crumbs: () => {
       const entry = data.value?.entry
@@ -39,10 +39,10 @@
         ...(owner
           ? [
               { label: owner.label, to: `/entries/${owner.id}/edit` },
-              { label: '出场角色', to: `/entries/${owner.id}/edit/cast` },
+              { label: t('wiki.part.cast'), to: `/entries/${owner.id}/edit/cast` },
             ]
           : []),
-        { label: entry.label || '未命名', to: `/entries/${entry.id}/edit` },
+        { label: entry.label || t('common.untitled'), to: `/entries/${entry.id}/edit` },
         ...(part ? [{ label: t(`wiki.part.${part.label}`) }] : []),
       ]
     },

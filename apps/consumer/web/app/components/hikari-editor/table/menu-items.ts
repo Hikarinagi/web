@@ -24,44 +24,88 @@ export const TABLE_ALIGN_ITEMS: {
   label: string
   value: TableCellAlign | null
 }[] = [
-  { id: 'align-left', icon: AlignLeft, label: '左对齐', value: null },
-  { id: 'align-center', icon: AlignCenter, label: '居中', value: 'center' },
-  { id: 'align-right', icon: AlignRight, label: '右对齐', value: 'right' },
+  {
+    id: 'align-left',
+    icon: AlignLeft,
+    get label() {
+      return translate('hikariEditor.align.left')
+    },
+    value: null,
+  },
+  {
+    id: 'align-center',
+    icon: AlignCenter,
+    get label() {
+      return translate('hikariEditor.align.center')
+    },
+    value: 'center',
+  },
+  {
+    id: 'align-right',
+    icon: AlignRight,
+    get label() {
+      return translate('hikariEditor.align.right')
+    },
+    value: 'right',
+  },
 ]
 
 export function lineItems(axis: TableAxis): EditorMenuItem[] {
   return axis === 'column'
     ? [
-        { id: 'insert-before', icon: BetweenVerticalStart, label: '在左侧插入列' },
-        { id: 'insert-after', icon: BetweenVerticalEnd, label: '在右侧插入列' },
+        {
+          id: 'insert-before',
+          icon: BetweenVerticalStart,
+          label: translate('hikariEditor.table.insertLeft'),
+        },
+        {
+          id: 'insert-after',
+          icon: BetweenVerticalEnd,
+          label: translate('hikariEditor.table.insertRight'),
+        },
       ]
     : [
-        { id: 'insert-before', icon: BetweenHorizontalStart, label: '在上方插入行' },
-        { id: 'insert-after', icon: BetweenHorizontalEnd, label: '在下方插入行' },
+        {
+          id: 'insert-before',
+          icon: BetweenHorizontalStart,
+          label: translate('hikariEditor.table.insertAbove'),
+        },
+        {
+          id: 'insert-after',
+          icon: BetweenHorizontalEnd,
+          label: translate('hikariEditor.table.insertBelow'),
+        },
       ]
 }
 
 export function headerItem(axis: TableAxis): EditorMenuItem {
   return axis === 'column'
-    ? { id: 'header-column', icon: PanelLeft, label: '设为表头列' }
-    : { id: 'header-row', icon: PanelTop, label: '设为表头行' }
+    ? { id: 'header-column', icon: PanelLeft, label: translate('hikariEditor.table.headerColumn') }
+    : { id: 'header-row', icon: PanelTop, label: translate('hikariEditor.table.headerRow') }
 }
 
 export function cellItems(canMerge: boolean): EditorMenuItem[] {
   return canMerge
-    ? [{ id: 'merge', icon: TableCellsMerge, label: '合并单元格' }]
-    : [{ id: 'split', icon: TableCellsSplit, label: '拆分单元格' }]
+    ? [{ id: 'merge', icon: TableCellsMerge, label: translate('hikariEditor.table.merge') }]
+    : [{ id: 'split', icon: TableCellsSplit, label: translate('hikariEditor.table.split') }]
 }
 
 export function deleteItem(axis: TableAxis): EditorMenuItem {
   return axis === 'column'
-    ? { id: 'delete', icon: Columns3, label: '删除列', danger: true }
-    : { id: 'delete', icon: Rows3, label: '删除行', danger: true }
+    ? {
+        id: 'delete',
+        icon: Columns3,
+        label: translate('hikariEditor.table.deleteColumn'),
+        danger: true,
+      }
+    : { id: 'delete', icon: Rows3, label: translate('hikariEditor.table.deleteRow'), danger: true }
 }
 
 export const DELETE_TABLE_ITEM: EditorMenuItem = {
   id: 'delete-table',
   icon: Trash2,
-  label: '删除表格',
+  get label() {
+    return translate('hikariEditor.table.delete')
+  },
   danger: true,
 }

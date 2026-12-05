@@ -1,6 +1,5 @@
 <script setup lang="ts">
   import { Alert, Button, Card, Divider, Inline, ScrollArea, Stack, Text } from '@hina-ui/vue'
-  import type { ChapterSaveStatus } from '~/features/workbench/composables/useChapterEditor'
   import type {
     BackendNovelChapter,
     BackendNovelProject,
@@ -13,13 +12,7 @@
     segments: BackendNovelSegment[]
   }>()
 
-  const STATUS_LABEL: Record<ChapterSaveStatus, string> = {
-    saved: '已保存',
-    dirty: '有未保存的修改',
-    saving: '正在保存…',
-    conflict: '内容冲突。请重新加载。',
-    error: '保存失败',
-  }
+  const { t } = useLocaleText()
 
   const editable =
     props.project.viewer_capabilities.includes('write') &&
@@ -50,9 +43,15 @@
     >
       <Text weight="semibold" truncate>{{ chapter.title }}</Text>
       <Inline gap="md" align="center" justify="end" :wrap="false" class="min-w-0 flex-1">
-        <Text size="xs" tone="muted" class="tabular-nums">{{ chars }} 字</Text>
+        <Text size="xs" tone="muted" class="tabular-nums">
+          {{ t('workbench.novel.entry.chars', { chars }) }}
+        </Text>
         <Text size="xs" :tone="status === 'conflict' || status === 'error' ? 'danger' : 'muted'">
-          {{ editable ? STATUS_LABEL[status] : '只读' }}
+          {{
+            editable
+              ? t(`workbench.novel.entry.status.${status}`)
+              : t('workbench.novel.entry.readonly')
+          }}
         </Text>
         <Button
           v-if="editable"
@@ -61,7 +60,7 @@
           :disabled="status !== 'dirty' && status !== 'error'"
           @click="save"
         >
-          立即保存
+          {{ t('workbench.novel.entry.saveNow') }}
         </Button>
       </Inline>
     </Inline>
@@ -69,12 +68,14 @@
       :open="remoteChanged || status === 'conflict'"
       tone="warning"
       :closable="false"
-      title="另一位成员更改了本章"
+      :title="t('workbench.novel.entry.remoteTitle')"
       class="m-4 mb-0"
     >
-      重新加载将放弃你未保存的更改。
+      {{ t('workbench.novel.entry.remoteBody') }}
       <template #actions>
-        <Button size="sm" variant="soft" @click="reload">重新载入</Button>
+        <Button size="sm" variant="soft" @click="reload">
+          {{ t('workbench.novel.entry.reload') }}
+        </Button>
       </template>
     </Alert>
     <ScrollArea class="min-h-0 flex-1">

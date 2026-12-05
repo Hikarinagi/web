@@ -40,7 +40,7 @@
     parts
       .values(props.release, 'PLATFORM')
       .flatMap(value => (value.code ? [codeLabel('PLATFORM', value.code)] : []))
-      .join(t('wiki.qualifier.listSeparator')),
+      .join(t('common.listSeparator')),
   )
   const rating = computed(() => {
     const code = parts.first(props.release, 'AGE_RATING')?.code

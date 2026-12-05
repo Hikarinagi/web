@@ -20,9 +20,4 @@ export default {
     down: '下降',
     same: '持平',
   },
-  range: {
-    full: '{year} 年 {month} 月 {day} 日',
-    monthDay: '{month} 月 {day} 日',
-    span: '{from}至 {to}',
-  },
 }

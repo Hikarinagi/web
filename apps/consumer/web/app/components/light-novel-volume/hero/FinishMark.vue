@@ -12,6 +12,7 @@
   }>()
   const emit = defineEmits<{ change: [NonNullable<LightNovelVolumePageData['progresses']>] }>()
 
+  const { t } = useLocaleText()
   const busy = ref(false)
   const marked = computed(() => Boolean(props.progress?.marked_finished_at))
 
@@ -24,9 +25,13 @@
         { method: 'put', path: { volume_id: props.volumeId }, body: { through } },
       )
       emit('change', result.progresses)
-      toast.success(through ? `已将 ${props.precedingCount} 卷标记为已读` : '已将本卷标记为已读')
+      toast.success(
+        through
+          ? t('lightNovelVolume.finish.markedThrough', { count: props.precedingCount })
+          : t('lightNovelVolume.finish.markedOne'),
+      )
     } catch {
-      /* empty */
+      return
     } finally {
       busy.value = false
     }
@@ -41,9 +46,9 @@
         { method: 'delete', path: { volume_id: props.volumeId } },
       )
       emit('change', result.progresses)
-      toast.success('已撤销标记')
+      toast.success(t('lightNovelVolume.finish.undone'))
     } catch {
-      /* empty */
+      return
     } finally {
       busy.value = false
     }
@@ -60,7 +65,7 @@
     :loading="busy"
     @click="undo"
   >
-    撤销标记
+    {{ t('lightNovelVolume.finish.undo') }}
   </Button>
 
   <Button
@@ -72,18 +77,20 @@
     :loading="busy"
     @click="mark(false)"
   >
-    标记为已读
+    {{ t('lightNovelVolume.finish.mark') }}
   </Button>
 
-  <DropdownMenu v-else label="标记为已读" align="start">
+  <DropdownMenu v-else :label="t('lightNovelVolume.finish.mark')" align="start">
     <Button variant="link" tone="neutral" size="sm" class="text-xs" :loading="busy">
-      标记为已读
+      {{ t('lightNovelVolume.finish.mark') }}
       <template #trailing><ChevronDown /></template>
     </Button>
     <template #content>
-      <DropdownMenuItem @select="mark(false)">仅本卷</DropdownMenuItem>
+      <DropdownMenuItem @select="mark(false)">
+        {{ t('lightNovelVolume.finish.onlyThis') }}
+      </DropdownMenuItem>
       <DropdownMenuItem @select="mark(true)">
-        本卷及之前的 {{ precedingCount - 1 }} 卷
+        {{ t('lightNovelVolume.finish.throughThis', { count: precedingCount - 1 }) }}
       </DropdownMenuItem>
     </template>
   </DropdownMenu>

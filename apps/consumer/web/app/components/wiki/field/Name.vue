@@ -50,7 +50,7 @@
         ? t('wiki.pick.credited', { name: item.matched })
         : describeFound(item, typeName(item.type)),
     })),
-    ...(text.value.trim() && side ? [{ value: FIND, label: '按其他名字查找' }] : []),
+    ...(text.value.trim() && side ? [{ value: FIND, label: t('wiki.field.findOther') }] : []),
   ])
   const differs = computed(
     () => Boolean(target.value && text.value.trim()) && !sameName(text.value, target.value!.label),
@@ -115,7 +115,7 @@
       :loading="loading"
       :get-completion="fill"
       :aria-label="props.label"
-      :placeholder="placeholder ?? t('wiki.credit.name')"
+      :placeholder="placeholder ?? t('common.name')"
       lang="ja"
       @update:model-value="input"
       @select="pick"
@@ -132,12 +132,14 @@
           </IconButton>
           <template #content>
             <DropdownMenuItem v-if="target.id > 0 || side" @select="open(target.id)">
-              打开「{{ target.label }}」
+              {{ t('wiki.field.open', { name: target.label }) }}
             </DropdownMenuItem>
-            <DropdownMenuItem v-if="side" @select="find">改为关联其他人</DropdownMenuItem>
+            <DropdownMenuItem v-if="side" @select="find">
+              {{ t('wiki.field.relink') }}
+            </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem @select="model = { ...model, target: null }">
-              解除关联
+              {{ t('wiki.field.unlink') }}
             </DropdownMenuItem>
           </template>
         </DropdownMenu>
@@ -155,7 +157,7 @@
       <template #option="{ option }">
         <Inline v-if="option.value === FIND" gap="sm" align="center" :wrap="false">
           <Search class="size-4 text-muted" />
-          <Text as="span" size="sm">按其他名字查找</Text>
+          <Text as="span" size="sm">{{ t('wiki.field.findOther') }}</Text>
         </Inline>
         <Stack v-else gap="none" class="min-w-0">
           <Text as="span" size="sm" lang="ja" truncate>{{ option.label }}</Text>
@@ -166,15 +168,20 @@
       </template>
     </Autocomplete>
     <Text v-if="differs && target" size="xs" tone="muted">
-      即
-      <Link as="button" type="button" lang="ja" @click="open(target.id)">{{ target.label }}</Link>
+      <LocaleMessage keypath="wiki.field.alias">
+        <template #name>
+          <Link as="button" type="button" lang="ja" @click="open(target.id)">
+            {{ target.label }}
+          </Link>
+        </template>
+      </LocaleMessage>
     </Text>
     <Inline v-if="unknown && target" gap="sm" align="baseline">
       <Text size="xs" tone="warning" lang="ja">
-        {{ target.label }}的名字里没有「{{ text.trim() }}」
+        {{ t('wiki.field.missingName', { owner: target.label, name: text.trim() }) }}
       </Text>
       <Button size="sm" variant="link" @click="addName(target.id, text.trim())">
-        添加为其他名字
+        {{ t('wiki.field.addName') }}
       </Button>
     </Inline>
   </Stack>

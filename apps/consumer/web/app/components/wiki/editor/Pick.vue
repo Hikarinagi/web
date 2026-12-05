@@ -24,6 +24,7 @@
   const emit = defineEmits<{ close: []; pick: [item: WikiSearchItem] }>()
   defineSlots<{ default?: (props: { picked: WikiSearchItem | null }) => unknown }>()
   const { typeName } = useWikiDefinitions()
+  const { t } = useLocaleText()
   const visible = computed({
     get: () => props.open,
     set: next => {
@@ -52,7 +53,7 @@
       label: item.type === 'APPEARANCE' ? work(item).label : item.label,
       item,
       disabled: taken,
-      description: taken ? (props.note ?? '已添加') : undefined,
+      description: taken ? (props.note ?? t('common.added')) : undefined,
     }
   }
   const options = computed(() =>
@@ -84,8 +85,8 @@
           :selected-option="picked ? optionOf(picked) : null"
           :loading="loading"
           ignore-filter
-          :placeholder="placeholder ?? '名字'"
-          aria-label="搜索名字"
+          :placeholder="placeholder ?? t('common.name')"
+          :aria-label="t('wiki.editor.searchName')"
           @update:model-value="pick"
         >
           <template #option="{ option }">
@@ -111,13 +112,13 @@
                   {{ option.item.label }}
                 </Text>
                 <Text size="xs" tone="muted" lang="ja" truncate>
-                  {{ option.description ?? option.item.voices.join('、') }}
+                  {{ option.description ?? option.item.voices.join(t('common.listSeparator')) }}
                 </Text>
               </Stack>
             </Inline>
           </template>
         </Combobox>
-        <Empty v-if="missing" size="sm" title="未找到">
+        <Empty v-if="missing" size="sm" :title="t('wiki.editor.notFound')">
           <template v-if="create" #actions>
             <Button
               :as="NuxtLink"
@@ -126,7 +127,7 @@
               variant="outline"
               tone="neutral"
             >
-              新建「{{ query.trim() }}」
+              {{ t('wiki.editor.createNamed', { name: query.trim() }) }}
             </Button>
           </template>
         </Empty>
@@ -141,7 +142,7 @@
           <Stack v-if="picked.type === 'APPEARANCE'" gap="none" class="shrink-0 text-right">
             <Text size="sm" lang="ja">{{ picked.label }}</Text>
             <Text size="xs" tone="muted" lang="ja">
-              {{ picked.voices.join('、') || '配音未记录' }}
+              {{ picked.voices.join(t('common.listSeparator')) || t('wiki.pick.noVoice') }}
             </Text>
           </Stack>
         </Inline>
@@ -149,7 +150,9 @@
       </Stack>
     </template>
     <template #footer>
-      <Button variant="ghost" tone="neutral" @click="visible = false">取消</Button>
+      <Button variant="ghost" tone="neutral" @click="visible = false">
+        {{ t('common.cancel') }}
+      </Button>
       <Button :disabled="!picked || !ready" @click="submit">{{ confirm }}</Button>
     </template>
   </Dialog>

@@ -6,7 +6,6 @@ export default {
     register: '注册新账号',
   },
   logout: {
-    title: '退出登录',
     scope: '选择登出范围',
     global: '登出全部',
     globalHint: '撤销本设备所有站点的 Hikarinagi ID 登录态',
@@ -16,7 +15,6 @@ export default {
   nickname: {
     saved: '昵称已设置',
     title: '想起个昵称吗？',
-    label: '昵称',
     description: '你的昵称将会在所有地方展示，随时可以在个人设置里修改',
     placeholder: '给自己起个名字',
     later: '以后再说',

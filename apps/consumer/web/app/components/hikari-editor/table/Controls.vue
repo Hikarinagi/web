@@ -23,6 +23,7 @@
   defineOptions({ name: 'HikariEditorTableControls' })
 
   const props = defineProps<{ editor: Editor | null }>()
+  const { t } = useLocaleText()
 
   const menu = ref<{ axis: TableAxis; index: number } | null>(null)
   const anchor = shallowRef<HTMLElement | null>(null)
@@ -59,7 +60,7 @@
     const groups: EditorMenuGroup[] = [
       { items: lineItems(at.axis) },
       {
-        label: '对齐',
+        label: t('hikariEditor.align.title'),
         items: TABLE_ALIGN_ITEMS.map(item => ({
           id: item.id,
           icon: item.icon,

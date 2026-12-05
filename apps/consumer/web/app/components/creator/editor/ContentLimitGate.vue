@@ -6,6 +6,7 @@
     redirectTo: string
   }>()
 
+  const { t } = useLocaleText()
   const auth = useAuthStore()
   const submitting = ref(false)
   const nav = usePageNav()
@@ -52,25 +53,24 @@
 
 <template>
   <Panel
-    title="确认内容显示等级"
-    description="Wiki编辑需要完整检索条目。继续前需要至少能看到 NSFW 条目（可带模糊遮罩），否则部分条目会被门禁过滤。"
+    :title="t('creator.contentLimit.title')"
+    :description="t('creator.contentLimit.description')"
     class="mx-auto w-full max-w-2xl"
   >
     <template #icon><ShieldAlert /></template>
     <Stack gap="md">
       <Alert tone="warning">
-        确认后，成人内容中设为「不显示」的档位改为「模糊」。编辑器内的搜索、关联和详情不再过滤 NSFW
-        条目，图片仍按显示设置处理。
+        {{ t('creator.contentLimit.alert') }}
       </Alert>
 
       <Inline gap="sm">
         <Button :loading="submitting" @click="enableAndContinue">
           <template #icon><Check /></template>
-          切换并继续
+          {{ t('creator.contentLimit.confirm') }}
         </Button>
         <Button variant="outline" tone="neutral" @click="back">
           <template #icon><ArrowLeft /></template>
-          返回
+          {{ t('common.back') }}
         </Button>
       </Inline>
     </Stack>

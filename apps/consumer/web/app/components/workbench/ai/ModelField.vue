@@ -8,6 +8,7 @@
     unit: 'kchar' | 'page'
   }>()
   const model = defineModel<string | null>({ required: true })
+  const { t } = useLocaleText()
 
   const options = computed(() =>
     props.models.map(item => ({
@@ -15,8 +16,8 @@
       label: item.name,
       description:
         props.unit === 'kchar'
-          ? `每千字约 ${item.credits_per_kchar} 积分`
-          : `每页约 ${item.credits_per_page} 积分`,
+          ? t('workbench.ai.perKchar', { credits: item.credits_per_kchar })
+          : t('workbench.ai.perPage', { credits: item.credits_per_page }),
     })),
   )
   const description = computed(

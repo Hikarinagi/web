@@ -19,12 +19,19 @@
       .map(source => source.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
     return sources.length ? new RegExp(`(${sources.join('|')})`) : null
   })
+  const { t } = useLocaleText()
   const termOf = (part: string) => props.terms?.find(term => term.source === part) ?? null
   const hint = (term: BackendNovelTerm) =>
-    [term.forbidden ? `禁用：${term.target}` : term.target, term.note].filter(Boolean).join('\n')
+    [
+      term.forbidden ? t('workbench.markup.forbidden', { target: term.target }) : term.target,
+      term.note,
+    ]
+      .filter(Boolean)
+      .join('\n')
   const tagHint = (id: number) => {
     const kind = props.tags?.find(tag => tag.id === id)?.kind
-    return kind ? (SOURCE_TAG_LABEL[kind] ?? null) : null
+    const label = kind ? SOURCE_TAG_LABEL[kind] : undefined
+    return label ? t(label) : null
   }
 
   const runs = computed(() =>
@@ -40,8 +47,9 @@
   <Text class="leading-loose whitespace-pre-wrap">
     <template v-for="(run, index) in runs" :key="index">
       <ruby v-if="run.kind === 'ruby'">
-        {{ run.base }}<rp>（</rp><rt class="text-xs text-muted">{{ run.ruby }}</rt
-        ><rp>）</rp>
+        {{ run.base }}<rp>{{ t('workbench.markup.rubyOpen') }}</rp
+        ><rt class="text-xs text-muted">{{ run.ruby }}</rt
+        ><rp>{{ t('workbench.markup.rubyClose') }}</rp>
       </ruby>
       <Text
         v-else-if="run.kind === 'emphasis'"

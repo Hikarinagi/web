@@ -28,6 +28,7 @@
   const emit = defineEmits<{ select: [item: ContentsItem] }>()
   const range = defineModel<string | null>('range', { default: null })
 
+  const { t } = useLocaleText()
   const groups = computed(() => contentsGroups(props.units.volume))
 </script>
 
@@ -49,9 +50,13 @@
     <Stack v-for="group in groups" :key="group.key" gap="sm">
       <Inline v-if="groups.length > 1" gap="sm" align="baseline">
         <Text weight="medium">{{ group.name }}</Text>
-        <Text size="sm" tone="muted" class="tabular-nums">{{ group.items.length }} 卷</Text>
+        <Text size="sm" tone="muted" class="tabular-nums">{{
+          t('common.browse.volumeCount', { count: group.items.length })
+        }}</Text>
       </Inline>
-      <Text v-else-if="!group.original" size="sm" tone="muted">目录中的卷为{{ group.name }}</Text>
+      <Text v-else-if="!group.original" size="sm" tone="muted">{{
+        t('manga.contents.setNote', { name: group.name })
+      }}</Text>
       <MangaContentsVolumeGrid
         :volumes="group.items"
         :current-id="currentId"

@@ -72,7 +72,7 @@
         <ArrowLeft />
       </IconButton>
 
-      <TabsList :label="t('inbox.tabs.label')" class="min-w-0 flex-1">
+      <TabsList :label="t('notifications.tabs.label')" class="min-w-0 flex-1">
         <TabsTrigger v-for="tab in MESSAGE_TABS" :key="tab.key" :value="tab.key">
           {{ t(tab.label) }}
           <Tag v-if="tabBadge(tab.key) > 0" tone="danger" size="sm">{{ tabBadge(tab.key) }}</Tag>
@@ -89,7 +89,7 @@
         @click="markAll"
       >
         <template #icon><CheckCheck aria-hidden="true" /></template>
-        <Text as="span" size="sm" class="hidden sm:inline">{{ t('inbox.readAll') }}</Text>
+        <Text as="span" size="sm" class="hidden sm:inline">{{ t('notifications.readAll') }}</Text>
       </Button>
     </Inline>
 
@@ -100,7 +100,7 @@
             <NotificationsItem v-for="m in page.items" :key="m.id" :item="m" />
             <LoadingOverlay :visible="pending" />
           </Stack>
-          <CreatorEmpty v-else :icon="BellOff" :text="t('inbox.empty')" />
+          <CreatorEmpty v-else :icon="BellOff" :text="t('common.noMessages')" />
         </Stack>
       </ScrollArea>
     </TabsContent>

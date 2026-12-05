@@ -10,7 +10,7 @@ export function makeUpCardItem(card: CheckInStatus['make_up']['card'], windowDay
     image: MAKE_UP_CARD_IMAGE,
     price: card.next_price,
     details: [
-      translate('items.makeUpCard.held', { count: card.available }),
+      translate('common.held', { count: card.available }),
       translate('common.purchasedThisMonth', {
         purchased: card.purchased,
         limit: card.purchase_limit,

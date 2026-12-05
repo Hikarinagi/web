@@ -8,9 +8,14 @@
   const { events, shell } = useReader()
   const { footnote } = events
   const { phone } = shell
+  const { t } = useLocaleText()
 
   const kind = computed(() =>
-    footnote.entry?.kind === 'endnote' || footnote.entry?.kind === 'rearnote' ? '尾注' : '注释',
+    t(
+      footnote.entry?.kind === 'endnote' || footnote.entry?.kind === 'rearnote'
+        ? 'lightNovelReader.stage.footnote.endnote'
+        : 'lightNovelReader.stage.footnote.note',
+    ),
   )
   const html = computed(() =>
     DOMPurify.sanitize(footnote.entry?.html ?? '', {

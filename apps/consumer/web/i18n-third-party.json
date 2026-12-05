@@ -8,5 +8,38 @@
     "file": "app/features/entity/infobox.ts",
     "source": "Bangumi 人物信息框（infobox）的字段名与占位值，用来取出生日、出生地、事务所三项并滤掉未填写的值",
     "literals": ["未知", "暂无", "暂無", "无", "生日", "出生地", "事务所"]
+  },
+  {
+    "file": "app/features/manga/edition-fields.ts",
+    "source": "Bangumi 书籍条目信息框（infobox）里单行本版本的字段名，MangaEditionDto.fields 以这些名字为键，用来按名取出各版本的出版社、发售日、价格与语言",
+    "literals": ["出版社", "发售日", "价格", "语言"]
+  },
+  {
+    "file": "app/features/workbench/manga/typeset.ts",
+    "source": "Unicode 竖排标点（Vertical Forms 与 CJK Compatibility Forms 区块）的对照表：竖排嵌字时，把漫画页文字（原图识别出的原文与成员写的译文）里的横排标点换成对应的竖排字形，键是横排标点，值是竖排字形",
+    "literals": [
+      "（",
+      "）",
+      "「",
+      "」",
+      "『",
+      "』",
+      "【",
+      "】",
+      "《",
+      "》",
+      "〈",
+      "〉",
+      "～",
+      "〜",
+      "、",
+      "。",
+      "，",
+      "！",
+      "？",
+      "：",
+      "；",
+      "丨"
+    ]
   }
 ]

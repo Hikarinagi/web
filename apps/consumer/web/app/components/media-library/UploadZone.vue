@@ -5,6 +5,7 @@
 
   defineProps<{ uploading?: boolean }>()
   const emit = defineEmits<{ files: [files: File[]] }>()
+  const { t } = useLocaleText()
 
   function onPicked(value: File | File[] | null) {
     const files = Array.isArray(value) ? value : value ? [value] : []
@@ -24,6 +25,6 @@
     @update:model-value="onPicked"
   >
     <template #icon><ImagePlus /></template>
-    {{ uploading ? '上传中' : '点击或拖拽上传' }}
+    {{ uploading ? t('common.uploading') : t('mediaLibrary.uploadHint') }}
   </FileUpload>
 </template>

@@ -101,7 +101,7 @@
       }}</DescriptionDetails>
     </template>
     <template v-if="data.display.platforms.length">
-      <DescriptionTerm>{{ t('galgame.facts.platform') }}</DescriptionTerm>
+      <DescriptionTerm>{{ t('common.platform') }}</DescriptionTerm>
       <DescriptionDetails>
         <Stack gap="none">
           <Text v-for="code in data.display.platforms" :key="code" as="span" size="sm">
@@ -111,11 +111,11 @@
       </DescriptionDetails>
     </template>
     <template v-if="languages.length">
-      <DescriptionTerm>{{ t('galgame.facts.language') }}</DescriptionTerm>
+      <DescriptionTerm>{{ t('common.language') }}</DescriptionTerm>
       <DescriptionDetails>{{ formatList(languages) }}</DescriptionDetails>
     </template>
     <template v-if="website">
-      <DescriptionTerm>{{ t('galgame.facts.website') }}</DescriptionTerm>
+      <DescriptionTerm>{{ t('common.facts.website') }}</DescriptionTerm>
       <DescriptionDetails class="min-w-0">
         <Link
           as="a"
@@ -130,7 +130,7 @@
       </DescriptionDetails>
     </template>
     <template v-if="aliases.length">
-      <DescriptionTerm>{{ t('galgame.facts.alias') }}</DescriptionTerm>
+      <DescriptionTerm>{{ t('common.facts.aliases') }}</DescriptionTerm>
       <DescriptionDetails class="wrap-anywhere">
         <Stack gap="none">
           <Text v-for="alias in shownAliases" :key="alias" as="span" size="sm">{{ alias }}</Text>
@@ -143,8 +143,8 @@
           >
             {{
               allAliases
-                ? t('galgame.facts.collapse')
-                : t('galgame.facts.moreAliases', { count: aliases.length - 3 })
+                ? t('common.collapse')
+                : t('common.facts.moreAliases', { count: aliases.length - 3 })
             }}
           </HnButton>
         </Stack>

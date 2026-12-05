@@ -1,0 +1,36 @@
+export default {
+  title: '我的媒体库',
+  pick: '从媒体库选择',
+  addMany: '添加 {count} 张',
+  selected: '已选 {count}',
+  selectedAlt: '已选图片 {index}',
+  drag: '拖动排序',
+  maxSelect: '最多选择 {max} 张',
+  removeOne: '从媒体库移除',
+  removeMany: '从媒体库移除 {count} 张',
+  removeOneConfirm: '将这张图片从媒体库移除？',
+  removeManyConfirm: '将这些图片从媒体库移除？',
+  dropToUpload: '松开以上传',
+  uploadHint: '点击或拖拽上传',
+  menu: {
+    label: '图片操作',
+    deselect: '取消选择',
+    open: '在新标签页打开',
+    copy: '复制图片链接',
+    downloadMany: '下载 {count} 张',
+  },
+  crop: {
+    failed: '无法生成裁剪结果',
+    unsupported: '当前图片无法在浏览器中裁剪',
+    reset: '重置',
+  },
+  download: {
+    failed: '下载失败',
+    partFailed: '{count} 张下载失败',
+    done: '已下载 {count} 张',
+  },
+  upload: {
+    unsupported: '不支持的图片格式',
+    tooLarge: '图片不能超过 {size} MB',
+  },
+}

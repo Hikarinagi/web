@@ -6,6 +6,7 @@
 
   const props = defineProps<{ editor: Editor; initialReading?: string; base: string }>()
 
+  const { t } = useLocaleText()
   const { closeOverlay } = useEditorOverlays()
   const values = reactive({ reading: props.initialReading ?? '' })
 
@@ -22,14 +23,19 @@
 
 <template>
   <Form :values="values" :rules="rubySchema" class="w-full sm:w-72" @submit="onSubmit">
-    <FormField name="reading" :label="`为「${base}」注音`" required>
-      <Input v-model="values.reading" autofocus size="sm" placeholder="读音" />
+    <FormField name="reading" :label="t('hikariEditor.ruby.label', { base })" required>
+      <Input
+        v-model="values.reading"
+        autofocus
+        size="sm"
+        :placeholder="t('common.pronunciation')"
+      />
     </FormField>
     <Inline gap="xs" justify="end" class="mt-3">
       <Button v-if="initialReading" size="sm" variant="ghost" tone="danger" @click="remove">
-        移除注音
+        {{ t('hikariEditor.ruby.remove') }}
       </Button>
-      <Button size="sm" type="submit">确定</Button>
+      <Button size="sm" type="submit">{{ t('common.confirm') }}</Button>
     </Inline>
   </Form>
 </template>

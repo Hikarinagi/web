@@ -35,7 +35,9 @@
           <HikariImage
             :src="entry.image ?? entry.work.cover"
             :alt="
-              entry.image ? t('landing.screenshot', { title: entry.work.title }) : entry.work.title
+              entry.image
+                ? t('common.screenshotAlt', { title: entry.work.title })
+                : entry.work.title
             "
             :processing="{ width: 640, quality: 82, fit: 'cover' }"
             class="absolute inset-0 size-full"

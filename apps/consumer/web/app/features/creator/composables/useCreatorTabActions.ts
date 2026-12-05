@@ -31,7 +31,7 @@ export function useCreatorTabActions() {
   function closeMany(ids: string[]) {
     const tabs = store.tabs.filter(tab => ids.includes(tab.id))
     const kept = tabs.filter(tab => tab.pinned || dirty(tab))
-    if (kept.length) toast.info(`${kept.length} 个标签页没有关闭`)
+    if (kept.length) toast.info(translate('creator.tab.kept', { count: kept.length }))
     void remove(tabs.filter(tab => !kept.includes(tab)).map(tab => tab.id))
   }
 
@@ -44,7 +44,7 @@ export function useCreatorTabActions() {
 
   async function copy(tab: CreatorTab) {
     await copyText(new URL(tab.path, window.location.origin).toString())
-    toast.success('已复制链接')
+    toast.success(translate('creator.tab.copied'))
   }
 
   return {

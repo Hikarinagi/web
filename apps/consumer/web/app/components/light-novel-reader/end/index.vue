@@ -15,6 +15,7 @@
   const { end } = useReader()
   const { open } = end
   const composer = usePostComposerDialog()
+  const { t } = useLocaleText()
   const root = useTemplateRef('root')
   const canvas = useTemplateRef('canvas')
   let fire: confetti.CreateTypes | null = null
@@ -78,7 +79,7 @@
       v-if="open"
       ref="root"
       as="section"
-      aria-label="本卷读完"
+      :aria-label="t('lightNovelReader.end.label')"
       tabindex="-1"
       class="@container absolute inset-0 z-20 bg-surface outline-none"
     >
@@ -92,11 +93,11 @@
           <Inline gap="sm">
             <Button variant="outline" tone="neutral" @click="discuss">
               <template #icon><MessageSquare aria-hidden="true" /></template>
-              发布讨论帖
+              {{ t('lightNovelReader.end.discuss') }}
             </Button>
             <Button variant="outline" tone="neutral" @click="end.close()">
               <template #icon><ChevronLeft aria-hidden="true" /></template>
-              返回最后一页
+              {{ t('lightNovelReader.end.lastPage') }}
             </Button>
           </Inline>
         </Stack>

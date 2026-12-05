@@ -24,7 +24,9 @@ export const emphasis: EditorPlugin = {
   extensions: () => [EmphasisMark],
   toolbarItem: {
     icon: Highlighter,
-    tooltip: '着重号',
+    get tooltip() {
+      return translate('hikariEditor.toolbar.emphasis')
+    },
     isActive: editor => editor.isActive('emphasis'),
     onClick: editor => {
       editor.chain().focus().toggleMark('emphasis').run()

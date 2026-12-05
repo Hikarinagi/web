@@ -9,10 +9,10 @@
   const { t } = useLocaleText()
 
   const items = [
-    { label: 'setting.nav.profile', icon: User, to: '/setting' },
-    { label: 'setting.nav.account', icon: ShieldCheck, to: '/setting/account' },
-    { label: 'setting.nav.preference', icon: SlidersHorizontal, to: '/setting/preference' },
-    { label: 'setting.nav.notification', icon: Bell, to: '/setting/notification' },
+    { label: 'space.setting.nav.profile', icon: User, to: '/setting' },
+    { label: 'space.setting.nav.account', icon: ShieldCheck, to: '/setting/account' },
+    { label: 'space.setting.nav.preference', icon: SlidersHorizontal, to: '/setting/preference' },
+    { label: 'space.setting.nav.notification', icon: Bell, to: '/setting/notification' },
   ] as const
 </script>
 

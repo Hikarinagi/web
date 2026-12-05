@@ -21,8 +21,8 @@
   defineOptions({ name: 'HikariEditorPluginsEntityCardEditorView' })
 
   const props = defineProps(nodeViewProps)
+  const { t } = useLocaleText()
 
-  // 让 Container 让出 my-[0.8em],NodeViewWrapper 接管，使 selected ring 紧贴卡片。
   provide(ENTITY_CARD_IN_EDITOR_KEY, true)
 
   const NODE_VIEW_MAP: Record<string, Component> = {
@@ -76,7 +76,11 @@
           : 'opacity-100 md:opacity-0 md:group-hover/card:opacity-100 md:focus-within:opacity-100'
       "
     >
-      <HikariEditorNodeViewChromeButton label="删除卡片" tone="danger" @click="deleteNode">
+      <HikariEditorNodeViewChromeButton
+        :label="t('hikariEditor.entityCard.delete')"
+        tone="danger"
+        @click="deleteNode"
+      >
         <Trash2 />
       </HikariEditorNodeViewChromeButton>
     </Inline>

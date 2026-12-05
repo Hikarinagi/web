@@ -12,6 +12,7 @@
   const values = reactive<{ reason: string; until: string | null }>({ reason: '', until: null })
   const submitting = ref(false)
   const locked = computed(() => Boolean(props.entry.protection))
+  const { t } = useLocaleText()
 
   watch(open, next => {
     if (!next) return
@@ -39,7 +40,7 @@
           path: { id: props.entry.id },
           body: { reason, until: values.until },
         })
-      toast.success(locked.value ? '已解除锁定' : '已锁定')
+      toast.success(locked.value ? t('wiki.editor.unprotectDone') : t('wiki.editor.protectDone'))
       open.value = false
       emit('done')
     } finally {
@@ -51,7 +52,7 @@
 <template>
   <Dialog
     v-model:open="open"
-    :title="locked ? '解除锁定' : '锁定条目'"
+    :title="locked ? t('wiki.frame.unprotect') : t('wiki.editor.protectTitle')"
     size="sm"
     :locked="submitting"
   >
@@ -63,20 +64,20 @@
         :disabled="submitting"
         @submit="submit"
       >
-        <FormField name="reason" label="理由" required>
+        <FormField name="reason" :label="t('wiki.editor.reason')" required>
           <Textarea v-model="values.reason" :min-rows="2" />
         </FormField>
-        <FormField v-if="!locked" name="until" label="到期">
+        <FormField v-if="!locked" name="until" :label="t('wiki.editor.until')">
           <DateField v-model="values.until" clearable />
         </FormField>
       </Form>
     </template>
     <template #footer>
       <Button variant="ghost" tone="neutral" :disabled="submitting" @click="open = false">
-        取消
+        {{ t('common.cancel') }}
       </Button>
       <Button :loading="submitting" @click="form?.submit()">
-        {{ locked ? '解除锁定' : '锁定' }}
+        {{ locked ? t('wiki.frame.unprotect') : t('wiki.frame.protect') }}
       </Button>
     </template>
   </Dialog>

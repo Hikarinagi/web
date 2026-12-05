@@ -23,12 +23,19 @@
   }>()
   const emit = defineEmits<{ done: [emoji: DoneEmoji] }>()
 
+  const { t } = useLocaleText()
   const isReplace = computed(() => !!props.emoji)
   const header = computed(() =>
-    props.emoji ? `替换图片：${props.emoji.name}` : `上传贴纸到 ${props.setName}`,
+    props.emoji
+      ? t('emoji.upload.replaceTitle', { name: props.emoji.name })
+      : t('emoji.upload.title', { name: props.setName }),
   )
-  const fileLabel = computed(() => (isReplace.value ? '新图片' : '图片文件'))
-  const submitLabel = computed(() => (isReplace.value ? '替换' : '上传'))
+  const fileLabel = computed(() =>
+    isReplace.value ? t('emoji.upload.newFile') : t('emoji.upload.file'),
+  )
+  const submitLabel = computed(() =>
+    isReplace.value ? t('emoji.upload.replace') : t('common.upload'),
+  )
   const schema = computed(() => (isReplace.value ? emojiReplaceImageSchema : emojiUploadSchema))
 
   const form = useTemplateRef<InstanceType<typeof Form>>('form')
@@ -81,7 +88,9 @@
           name="file"
           :label="fileLabel"
           required
-          :description="`支持 WebP / PNG / JPEG / GIF，最大 ${Math.round(EMOJI_MAX_FILE_BYTES / 1024)} KB`"
+          :description="
+            t('emoji.upload.fileHint', { size: Math.round(EMOJI_MAX_FILE_BYTES / 1024) })
+          "
         >
           <FileUpload
             v-model="values.file"
@@ -89,15 +98,15 @@
             :max-size="EMOJI_MAX_FILE_BYTES"
           >
             <template #icon><ImagePlus /></template>
-            选择或拖入图片
+            {{ t('emoji.upload.pick') }}
           </FileUpload>
         </FormField>
 
-        <FormField v-if="!isReplace" name="name" label="名称" required>
+        <FormField v-if="!isReplace" name="name" :label="t('common.nameField')" required>
           <Input
             v-model="values.name"
             autocomplete="off"
-            placeholder="描述这个贴纸，会显示为 :name:"
+            :placeholder="t('emoji.upload.namePlaceholder')"
           />
         </FormField>
       </Form>
@@ -105,7 +114,7 @@
 
     <template #footer>
       <Button variant="ghost" tone="neutral" :disabled="submitting" @click="open = false">
-        取消
+        {{ t('common.cancel') }}
       </Button>
       <Button :loading="submitting" @click="form?.submit()">{{ submitLabel }}</Button>
     </template>

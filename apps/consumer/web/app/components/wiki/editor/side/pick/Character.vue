@@ -132,7 +132,7 @@
         : t('wiki.pick.work', { work: item.owner.label })
   const voiceLine = (item: WikiSearchItem) =>
     item.voices.length
-      ? t('wiki.pick.voices', { names: item.voices.join(t('wiki.qualifier.listSeparator')) })
+      ? t('wiki.pick.voices', { names: item.voices.join(t('common.listSeparator')) })
       : t('wiki.pick.noVoice')
 
   async function choose(value: PickOption['value']) {

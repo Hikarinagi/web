@@ -178,7 +178,7 @@ function volumeRateText(item: Extract<BackendFeedItem, { type: 'light_novel_volu
   const name =
     item.volume_ref.name_cn ||
     item.volume_ref.name ||
-    translate('feed.volumeRate.number', { number: item.volume_ref.volume_number ?? '?' })
+    translate('common.volumeNumber', { number: item.volume_ref.volume_number ?? '?' })
 
   return translate('feed.volumeRate.finished', { name })
 }

@@ -11,28 +11,34 @@
   const active = usePageActive()
   const nav = usePageNav()
   const edit = computed(() => `/entries/${props.data.entry.id}/edit`)
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <Page size="lg" class="max-md:py-4">
     <WikiPageHead
-      :eyebrow="`${typeName(data.entry.type)}：${data.entry.label || '未命名'}`"
-      title="与重复的条目合并"
+      :eyebrow="
+        t('wiki.revision.eyebrow', {
+          type: typeName(data.entry.type),
+          label: data.entry.label || t('common.untitled'),
+        })
+      "
+      :title="t('wiki.frame.merge')"
     >
       <template #actions>
         <Button :as="NuxtLink" :to="edit" variant="outline" tone="neutral" size="sm">
           <template #icon><ArrowLeft /></template>
-          返回编辑
+          {{ t('wiki.merge.back') }}
         </Button>
       </template>
     </WikiPageHead>
   </Page>
   <WikiEditorPick
     :open="active"
-    title="选择重复的条目"
+    :title="t('wiki.merge.pick')"
     :types="[data.entry.type]"
     :exclude="[data.entry.id]"
-    confirm="下一步"
+    :confirm="t('common.next')"
     @close="nav.finish(edit)"
     @pick="item => nav.push(`/entries/${data.entry.id}/merge/${item.id}`)"
   />

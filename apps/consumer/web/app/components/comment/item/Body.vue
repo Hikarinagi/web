@@ -11,6 +11,7 @@
   )
 
   const thread = inject(COMMENT_THREAD_KEY)!
+  const { t } = useLocaleText()
   const editAttachments = computed(() =>
     props.comment.attachments.map(a => ({
       id: a.media.id,
@@ -30,7 +31,7 @@
       :document-emoji-sets="thread.emojiSets.value"
       :initial-summaries="thread.summaries.value"
       :initial-attachments="editAttachments"
-      submit-label="保存"
+      :submit-label="t('common.save')"
       show-cancel
       autofocus
       :submitting="thread.posting.value"
@@ -40,7 +41,7 @@
       @cancel="thread.setEditing(null)"
     />
     <Text v-else-if="comment.is_deleted" as="p" size="sm" tone="muted" class="italic">
-      该评论已删除
+      {{ t('common.commentDeleted') }}
     </Text>
     <template v-else>
       <HikariContent

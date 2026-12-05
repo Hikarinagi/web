@@ -102,7 +102,7 @@
       <Center class="shrink-0 px-3">
         <IconButton
           login-required
-          :label="t('layout.publish.label')"
+          :label="t('common.publish')"
           :tooltip="false"
           variant="solid"
           tone="accent"
@@ -162,7 +162,7 @@
           @click="go('/articles/new')"
         >
           <Ripple />
-          {{ t('layout.publish.article') }}
+          {{ t('common.writeArticle') }}
           <Center class="size-9 rounded-full bg-subtle text-accent-text">
             <FileText :size="17" />
           </Center>

@@ -10,6 +10,7 @@
 
   const props = defineProps<{ node: EditorNode }>()
   const summaries = useContentSummaries()
+  const { t } = useLocaleText()
 
   const id = computed(() => {
     const v = props.node.attrs?.galgame_rate_id
@@ -21,7 +22,7 @@
   const href = computed(() =>
     summary.value ? rateWorkHref('galgame_rate', summary.value.galgame_id) : null,
   )
-  const title = computed(() => summary.value?.galgame_title ?? '未命名作品')
+  const title = computed(() => summary.value?.galgame_title ?? t('common.untitledWork'))
   const cover = computed(() => summary.value?.galgame_cover ?? null)
   const hasBackdrop = computed(() => !!cover.value)
   const rate = computed(() => summary.value?.rate ?? null)
@@ -82,7 +83,9 @@
         >
           <UserName v-if="rater" :user="rater" :handle="false" class="min-w-0 shrink truncate" />
           <Text as="span" size="xs" class="shrink-0">
-            {{ rater ? '的 Galgame 评分' : 'Galgame 评分' }}
+            {{
+              rater ? t('hikariContent.card.galgameRateBy') : t('common.entityCard.galgame_rate')
+            }}
           </Text>
         </Inline>
         <Text

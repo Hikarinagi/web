@@ -26,10 +26,11 @@
   }>()
   const open = defineModel<boolean>('open', { required: true })
   const emit = defineEmits<{ changed: [] }>()
+  const { t } = useLocaleText()
 
   const SCOPE_OPTIONS = [
-    { value: 'volume', label: '全卷' },
-    { value: 'chapter', label: '本章' },
+    { value: 'volume', label: t('workbench.novel.ai.volume') },
+    { value: 'chapter', label: t('workbench.novel.ai.chapter') },
   ]
 
   const scope = ref<'volume' | 'chapter'>('volume')
@@ -61,9 +62,16 @@
 
   const rangeOf = (batch: WorkbenchProjectPageData['pretranslations'][number]) => {
     const { first_number: first, last_number: last, segment_count: count } = batch
-    if (first === null || last === null) return `${count} 段`
-    const range = first === last ? `第 ${first} 段` : `第 ${first}–${last} 段`
-    return last - first + 1 === count ? range : `${range}，共 ${count} 段`
+    if (first === null || last === null) return t('workbench.novel.segments', { count })
+    const range =
+      first === last
+        ? t('workbench.novel.segmentNumber', { number: first })
+        : t('workbench.novel.ai.range', { first, last })
+    return last - first + 1 === count ? range : t('workbench.novel.ai.rangeTotal', { range, count })
+  }
+  const statusLabel = (status: string) => {
+    const meta = PRETRANSLATION_STATUS_META[status]
+    return meta ? t(meta.label) : status
   }
   const running = computed(() =>
     list.value.some(batch => batch.status === 'PENDING' || batch.status === 'RUNNING'),
@@ -98,7 +106,7 @@
     } finally {
       requesting.value = false
       if (queued) {
-        toast.success(`已将 ${queued} 章添加到翻译队列中。`)
+        toast.success(t('workbench.novel.ai.queued', { queued }))
         await Promise.all([refresh(), loadCredits()])
         emit('changed')
       }
@@ -118,7 +126,7 @@
         method: 'delete',
         path: { chapter_id: props.chapter.id },
       })
-      toast.success('已取消排队中的请求')
+      toast.success(t('workbench.novel.ai.cancelled'))
       await loadCredits()
       emit('changed')
     } finally {
@@ -128,32 +136,41 @@
 </script>
 
 <template>
-  <Dialog v-model:open="open" title="AI 翻译" size="md" :locked="requesting || cancelling">
+  <Dialog
+    v-model:open="open"
+    :title="t('workbench.ai.translate')"
+    size="md"
+    :locked="requesting || cancelling"
+  >
     <template #content>
       <Stack gap="lg">
-        <FormField label="范围">
+        <FormField :label="t('workbench.novel.ai.scope')">
           <SegmentedControl v-model="scope" :options="SCOPE_OPTIONS" />
         </FormField>
         <WorkbenchAiModelField
           v-if="models.length"
           v-model="model"
-          label="模型"
+          :label="t('workbench.ai.model')"
           :models="models"
           unit="kchar"
         />
-        <Statistic label="未翻译的段落" :value="submittable" suffix="段" />
+        <Statistic
+          :label="t('workbench.novel.ai.pending')"
+          :value="submittable"
+          :suffix="t('workbench.novel.ai.segmentUnit')"
+        />
         <Card v-if="credits && models.length" class="bg-subtle">
           <WorkbenchAiWallet :credits="credits" @purchase="purchase()" />
         </Card>
         <Text v-if="models.length" size="sm" tone="muted">
-          提交时先按原文字数预扣积分，完成后按实际用量结算，多扣的会退回。
+          {{ t('workbench.ai.hold') }}
         </Text>
         <Text size="sm" tone="muted">
-          AI 译文保存为你自己的译文并标记为机翻。一旦你编辑了一个段落，它就不再算作未经编辑的机翻。
+          {{ t('workbench.novel.ai.note') }}
         </Text>
         <Stack v-if="list.length" gap="xs">
           <Inline align="center" justify="between" gap="sm">
-            <Text size="sm" weight="medium">最近对本章的请求</Text>
+            <Text size="sm" weight="medium">{{ t('workbench.novel.ai.recent') }}</Text>
             <Button
               v-if="cancellable"
               size="sm"
@@ -162,7 +179,7 @@
               :loading="cancelling"
               @click="cancel"
             >
-              取消排队
+              {{ t('workbench.novel.ai.cancel') }}
             </Button>
           </Inline>
           <Stack gap="none" class="divide-y divide-line">
@@ -185,7 +202,7 @@
                 </Inline>
               </Stack>
               <Tag size="sm" :tone="PRETRANSLATION_STATUS_META[batch.status]?.tone ?? 'neutral'">
-                {{ PRETRANSLATION_STATUS_META[batch.status]?.label ?? batch.status }}
+                {{ statusLabel(batch.status) }}
               </Tag>
             </Inline>
           </Stack>
@@ -194,9 +211,11 @@
     </template>
     <template #footer>
       <Button variant="ghost" tone="neutral" :disabled="requesting" @click="open = false">
-        取消
+        {{ t('common.cancel') }}
       </Button>
-      <Button :loading="requesting" :disabled="!submittable" @click="start">开始翻译</Button>
+      <Button :loading="requesting" :disabled="!submittable" @click="start">
+        {{ t('workbench.novel.ai.start') }}
+      </Button>
     </template>
   </Dialog>
 </template>

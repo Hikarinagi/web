@@ -21,6 +21,7 @@
   const { shell, bookmarks, highlights, search } = useReader()
   const { tab } = shell
   const list = useTemplateRef<ComponentPublicInstance>('list')
+  const { t } = useLocaleText()
 
   const counted = (label: string, count: number) => (count ? `${label} ${count}` : label)
 
@@ -43,23 +44,23 @@
     <Flex class="shrink-0">
       <TabsList
         ref="list"
-        label="导航"
+        :label="t('lightNovelReader.navigation.label')"
         data-tour="navigation-tabs"
         class="min-w-0 flex-1 [&_[role=tablist]]:ps-1"
       >
-        <TabsTrigger value="toc">目录</TabsTrigger>
+        <TabsTrigger value="toc">{{ t('common.toc') }}</TabsTrigger>
         <TabsTrigger value="bookmarks">
-          {{ counted('书签', bookmarks.entries.value.length) }}
+          {{ counted(t('lightNovelReader.bookmark.label'), bookmarks.entries.value.length) }}
         </TabsTrigger>
         <TabsTrigger value="highlights">
-          {{ counted('高亮', highlights.entries.value.length) }}
+          {{ counted(t('lightNovelReader.highlight.label'), highlights.entries.value.length) }}
         </TabsTrigger>
         <TabsTrigger value="search">
-          {{ counted('搜索', search.results.value.length) }}
+          {{ counted(t('common.search'), search.results.value.length) }}
         </TabsTrigger>
       </TabsList>
       <Center v-if="standalone" class="shrink-0 border-b border-line pe-2">
-        <CloseButton label="关闭导航" @click="emit('close')" />
+        <CloseButton :label="t('lightNovelReader.navigation.close')" @click="emit('close')" />
       </Center>
     </Flex>
     <LightNovelReaderSearchQuery

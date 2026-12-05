@@ -112,7 +112,12 @@
 </script>
 
 <template>
-  <Drawer v-model:open="open" :title="t('wiki.save.title')" size="lg" :locked="flow.saving.value">
+  <Drawer
+    v-model:open="open"
+    :title="t('common.saveChanges')"
+    size="lg"
+    :locked="flow.saving.value"
+  >
     <template #content>
       <Stack gap="lg">
         <Inline gap="sm" align="center" justify="between">
@@ -153,7 +158,7 @@
                 @update:model-value="value => editor.note(String(value))"
               />
             </FormField>
-            <FormField name="url" :label="t('wiki.save.basis')">
+            <FormField name="url" :label="t('common.basis')">
               <Stack gap="sm">
                 <Callout>{{ t('wiki.save.basisHint') }}</Callout>
                 <WikiSaveBasis />
@@ -171,14 +176,14 @@
             :disabled="flow.saving.value"
             @click="open = false"
           >
-            {{ t('wiki.save.keepEditing') }}
+            {{ t('common.continueEditing') }}
           </Button>
           <Button
             :loading="flow.saving.value || flow.checking.value"
             :disabled="blocked"
             @click="form?.submit()"
           >
-            {{ t('wiki.save.submit') }}
+            {{ t('common.save') }}
           </Button>
         </Inline>
       </Stack>

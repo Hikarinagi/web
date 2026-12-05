@@ -13,6 +13,7 @@
   const { confirm } = useHikariConfirm()
   const config = useRuntimeConfig()
   const { copy } = useClipboard()
+  const { t } = useLocaleText()
 
   const pending = ref<PendingUpload[]>([])
   const dragging = ref(false)
@@ -31,7 +32,7 @@
       return
     }
     if (max.value != null && selected.value.length >= max.value) {
-      toast.info(`最多选择 ${max.value} 张`)
+      toast.info(t('mediaLibrary.maxSelect', { max: max.value }))
       return
     }
     selected.value = [...selected.value, media]
@@ -48,7 +49,7 @@
     if (!added.length) return
     selected.value = [...selected.value, ...added]
     if (max.value != null && picks.filter(p => !existing.has(p.id)).length > added.length) {
-      toast.info(`最多选择 ${max.value} 张`)
+      toast.info(t('mediaLibrary.maxSelect', { max: max.value }))
     }
   }
 
@@ -77,7 +78,6 @@
             autoSelect(media)
           }
         } finally {
-          // 先卸下 <img> 再 revoke,否则可能短暂指向已失效 URL
           pending.value = pending.value.filter(item => item.id !== entry.id)
           await nextTick()
           URL.revokeObjectURL(entry.previewUrl)
@@ -112,15 +112,19 @@
 
   async function copyLink(media: MediaValue) {
     await copy(mediaUrl(media))
-    toast.success('链接已复制')
+    toast.success(t('common.linkCopied'))
   }
 
   function requestDelete(items: MediaValue[]) {
     if (!items.length) return
     confirm({
-      title: items.length > 1 ? `从媒体库移除 ${items.length} 张` : '从媒体库移除',
-      description: items.length > 1 ? '将这些图片从媒体库移除？' : '将这张图片从媒体库移除？',
-      confirmText: '移除',
+      title:
+        items.length > 1
+          ? t('mediaLibrary.removeMany', { count: items.length })
+          : t('mediaLibrary.removeOne'),
+      description:
+        items.length > 1 ? t('mediaLibrary.removeManyConfirm') : t('mediaLibrary.removeOneConfirm'),
+      confirmText: t('common.remove'),
       tone: 'danger',
       onConfirm: () => deleteMedia(items),
     })
@@ -180,7 +184,7 @@
         >
           <Stack gap="sm" align="center">
             <CloudUpload class="size-8" aria-hidden="true" />
-            <Text as="span" size="sm" weight="medium">松开以上传</Text>
+            <Text as="span" size="sm" weight="medium">{{ t('mediaLibrary.dropToUpload') }}</Text>
           </Stack>
         </Center>
       </Transition>

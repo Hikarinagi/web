@@ -21,6 +21,7 @@
   const range = defineModel<string | null>('range', { default: null })
 
   const desc = useContentsDesc()
+  const { t } = useLocaleText()
   const scroller = useTemplateRef<InstanceType<typeof ScrollArea>>('scroller')
 
   watch(
@@ -38,11 +39,11 @@
 </script>
 
 <template>
-  <Sheet v-model:open="open" title="目录" :description="status ?? undefined">
+  <Sheet v-model:open="open" :title="t('common.toc')" :description="status ?? undefined">
     <template #body>
       <Stack gap="none" class="h-manga-sheet min-h-0">
         <Inline gap="sm" :wrap="false" class="shrink-0 px-4 pb-2">
-          <Heading :level="2" class="text-lg">目录</Heading>
+          <Heading :level="2" class="text-lg">{{ t('common.toc') }}</Heading>
           <TruncatedText
             v-if="status"
             :text="status"
@@ -51,7 +52,7 @@
             class="min-w-0 flex-1 tabular-nums"
           />
           <IconButton
-            :label="desc ? '正序' : '倒序'"
+            :label="desc ? t('manga.contents.asc') : t('manga.contents.desc')"
             size="sm"
             :class="desc ? 'ms-auto text-accent-text' : 'ms-auto'"
             @click="desc = !desc"

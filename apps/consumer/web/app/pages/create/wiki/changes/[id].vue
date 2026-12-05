@@ -5,11 +5,12 @@
   import type { ChangePageData } from '~~/server/api/pages/create/wiki/changes/[id].get'
 
   definePageMeta({
-    title: '修改详情',
+    title: 'wiki.history.detail',
     key: () => '/create/wiki/changes/detail',
   })
 
   const route = useRoute()
+  const { t } = useLocaleText()
   const request = computed(() => {
     const page = readPage(route.query.entry_page)
     return `/api/pages/create/wiki/changes/${String(route.params.id)}${page > 1 ? `?entry_page=${page}` : ''}` as `/api/pages/${string}`
@@ -21,7 +22,7 @@
     crumbs: () =>
       data.value
         ? [
-            { label: CHANGE_TITLES[state.value.f], to: list.value },
+            { label: t(CHANGE_TITLES[state.value.f]), to: list.value },
             {
               label: changeTitle({
                 entry_count: data.value.edit.entry_count,
@@ -41,7 +42,7 @@
     :key="data.edit.id"
     :data="data"
     :back="list"
-    :back-label="CHANGE_TITLES[state.f]"
+    :back-label="t(CHANGE_TITLES[state.f])"
     @changed="refresh()"
   />
 </template>

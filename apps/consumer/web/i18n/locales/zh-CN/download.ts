@@ -4,24 +4,15 @@ export default {
     label: '下载记录',
     empty: '暂无下载',
     search: '搜索作品',
-    title: '作品',
     format: '格式',
-    items: '数量',
-    size: '大小',
-    time: '时间',
-    status: '状态',
-    actions: '操作',
     chapters: '{count} 话',
-    volumes: '{count} 卷',
   },
   center: {
     remaining: '今日剩余',
   },
   run: {
     preparing: '正在准备',
-    saving: '正在保存',
     savingTo: '正在保存到「{location}」',
-    saved: '已保存',
     interrupted: '保存已中断',
     remaining: '剩余{eta}',
     waiting: '等待',
@@ -46,7 +37,6 @@ export default {
     pause: '暂停',
     resume: '继续',
     again: '再次保存',
-    remove: '移除',
     removeConfirm: '移除这条下载记录？',
   },
   eta: {
@@ -57,11 +47,9 @@ export default {
   card: {
     purchase: '购买下载卡',
     description: '用于下载漫画与轻小说',
-    held: '持有 {count} 张',
     purchased: '本月已购买 {count} 张',
   },
   dialog: {
-    title: '下载',
     saveToFolder: '保存到文件夹',
     saveToDevice: '保存到设备',
     center: '前往下载中心',
@@ -73,7 +61,6 @@ export default {
     chapters: '{from}–{to} 话',
   },
   quote: {
-    files: '文件',
     filesValue: '{count} 个，{size}',
     held: '持有',
     purchase: '需购买',
@@ -92,9 +79,6 @@ export default {
       '轻小说与漫画共用相同的档位。例如当月下载轻小说 {novel} 卷和漫画 {manga} 话，总共需要 3 张下载卡。每月的计数在月初重置。再次下载相同内容不会使用下载卡，除非内容已更新。',
   },
   selection: {
-    volumeUnit: '卷',
-    volumes: '分卷',
-    chapters: '章节',
     all: '全选',
     start: '起始{noun}',
     end: '结束{noun}',

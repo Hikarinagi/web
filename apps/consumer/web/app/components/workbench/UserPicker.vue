@@ -3,6 +3,7 @@
   import { displayName } from '~/utils/user'
 
   const userId = defineModel<number | null>({ required: true })
+  const { t } = useLocaleText()
 
   const search = ref('')
   const keyword = refDebounced(search, 250)
@@ -23,7 +24,10 @@
       })
       options.value = result.items.map(user => ({
         value: user.id,
-        label: `${displayName(user)}（@${user.name}）`,
+        label: t('workbench.userPicker.option', {
+          displayName: displayName(user),
+          name: user.name,
+        }),
       }))
     } catch {
       options.value = []
@@ -41,7 +45,7 @@
     :loading="loading"
     ignore-filter
     clearable
-    placeholder="按用户名或昵称搜索"
-    aria-label="用户"
+    :placeholder="t('workbench.userPicker.placeholder')"
+    :aria-label="t('workbench.userPicker.label')"
   />
 </template>

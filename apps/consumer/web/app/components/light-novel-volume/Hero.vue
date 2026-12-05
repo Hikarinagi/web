@@ -22,6 +22,7 @@
     progressChange: [NonNullable<LightNovelVolumePageData['progresses']>]
   }>()
 
+  const { t } = useLocaleText()
   const title = computed(() => getLightNovelVolumeTitle(props.volume))
   const seriesTitle = computed(() => getLightNovelTitle(props.lightNovel))
   const cover = computed(() => props.volume.display_cover)
@@ -54,7 +55,7 @@
         >
           <EntryBookCover
             :media="cover"
-            :alt="`${title} 封面`"
+            :alt="t('common.coverAlt', { title })"
             preload
             :width="480"
             class="w-(--volume-cover-sm) shrink-0 shadow-2xl lg:w-(--volume-cover)"
@@ -66,7 +67,7 @@
           <IconButton
             :as="previous ? NuxtLink : undefined"
             :to="previous ? `/light-novel-volumes/${previous.id}` : undefined"
-            label="上一卷"
+            :label="t('common.volume.previous')"
             size="sm"
             variant="ghost"
             tone="neutral"
@@ -80,7 +81,7 @@
           <IconButton
             :as="next ? NuxtLink : undefined"
             :to="next ? `/light-novel-volumes/${next.id}` : undefined"
-            label="下一卷"
+            :label="t('common.volume.next')"
             size="sm"
             variant="ghost"
             tone="neutral"
@@ -121,7 +122,9 @@
             >
               <Inline gap="none" align="baseline" :wrap="false">
                 <template v-for="(person, i) in group.people" :key="person.id">
-                  <Text v-if="i" as="span" size="sm" tone="muted">、</Text>
+                  <Text v-if="i" as="span" size="sm" tone="muted">
+                    {{ t('common.listSeparator') }}
+                  </Text>
                   <Link
                     :as="NuxtLink"
                     :to="`/people/${person.id}`"
@@ -137,7 +140,11 @@
             </Inline>
           </Inline>
           <Text v-if="volume.publication_date" size="sm" tone="muted" class="tabular-nums">
-            {{ dateText(volume.publication_date, volume.publication_date_precision) }}发售
+            {{
+              t('common.released', {
+                date: dateText(volume.publication_date, volume.publication_date_precision),
+              })
+            }}
           </Text>
         </Stack>
 

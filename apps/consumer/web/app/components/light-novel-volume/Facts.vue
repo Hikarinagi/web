@@ -28,14 +28,14 @@
   const organizations = computed(() =>
     [
       {
-        key: t('book.facts.label'),
+        key: t('common.facts.label'),
         items: props.volume.labels.map(item => ({
           ...item,
           to: `/light-novels/bunko/${item.id}`,
         })),
       },
       {
-        key: t('book.facts.publisher'),
+        key: t('common.facts.publisher'),
         items: props.volume.publishers.map(item => ({ ...item, to: `/producers/${item.id}` })),
       },
     ].filter(group => group.items.length),
@@ -47,28 +47,30 @@
     orientation="horizontal"
     class="gap-x-4 gap-y-2 text-sm [&_dd]:text-fg [&_dt]:text-muted"
   >
-    <DescriptionTerm>系列</DescriptionTerm>
+    <DescriptionTerm>{{ t('common.facts.series') }}</DescriptionTerm>
     <DescriptionDetails>
       <Link :as="NuxtLink" :to="`/light-novels/${lightNovel.id}`" tone="neutral">
         {{ getLightNovelTitle(lightNovel) }}
       </Link>
     </DescriptionDetails>
     <template v-if="label">
-      <DescriptionTerm>卷次</DescriptionTerm>
+      <DescriptionTerm>{{ t('common.facts.volumeNumber') }}</DescriptionTerm>
       <DescriptionDetails class="tabular-nums">{{ label }}</DescriptionDetails>
     </template>
     <template v-if="volume.publication_date">
-      <DescriptionTerm>发售日</DescriptionTerm>
+      <DescriptionTerm>{{ t('common.facts.releaseDate') }}</DescriptionTerm>
       <DescriptionDetails class="tabular-nums">
         {{ dateText(volume.publication_date, volume.publication_date_precision) }}
       </DescriptionDetails>
     </template>
     <template v-if="volume.pages">
-      <DescriptionTerm>页数</DescriptionTerm>
-      <DescriptionDetails class="tabular-nums">{{ volume.pages }} 页</DescriptionDetails>
+      <DescriptionTerm>{{ t('common.facts.pages') }}</DescriptionTerm>
+      <DescriptionDetails class="tabular-nums">
+        {{ t('common.facts.pageCount', { count: volume.pages }) }}
+      </DescriptionDetails>
     </template>
     <template v-if="price">
-      <DescriptionTerm>价格</DescriptionTerm>
+      <DescriptionTerm>{{ t('common.facts.price') }}</DescriptionTerm>
       <DescriptionDetails class="tabular-nums">{{ price }}</DescriptionDetails>
     </template>
     <template v-if="volume.isbn">
@@ -112,8 +114,10 @@
       </DescriptionDetails>
     </template>
     <template v-if="volume.read_times">
-      <DescriptionTerm>阅读</DescriptionTerm>
-      <DescriptionDetails class="tabular-nums">{{ volume.read_times }} 次</DescriptionDetails>
+      <DescriptionTerm>{{ t('common.read') }}</DescriptionTerm>
+      <DescriptionDetails class="tabular-nums">
+        {{ t('common.facts.readCount', { count: volume.read_times }) }}
+      </DescriptionDetails>
     </template>
   </DescriptionList>
 </template>

@@ -39,7 +39,9 @@ export const table: EditorPlugin = {
   ],
   toolbarItem: {
     icon: TableIcon,
-    tooltip: '插入表格',
+    get tooltip() {
+      return translate('hikariEditor.toolbar.table')
+    },
     isActive: editor => editor.isActive('table'),
     isDisabled: editor => editor.isActive('table'),
     onClick: insertTable,

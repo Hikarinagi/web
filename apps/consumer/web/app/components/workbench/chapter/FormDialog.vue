@@ -11,6 +11,7 @@
   }>()
   const visible = defineModel<boolean>('visible', { required: true })
   const emit = defineEmits<{ saved: [] }>()
+  const { t } = useLocaleText()
 
   const form = useTemplateRef<InstanceType<typeof Form>>('form')
   const submitting = ref(false)
@@ -59,7 +60,7 @@
 <template>
   <Dialog
     v-model:open="visible"
-    :title="chapter ? '修改章节' : '新增章节'"
+    :title="chapter ? t('workbench.chapter.edit') : t('workbench.chapter.create')"
     size="sm"
     :locked="submitting"
   >
@@ -72,10 +73,14 @@
         @submit="onSubmit"
       >
         <Stack gap="md">
-          <FormField name="title" label="章节标题" required>
+          <FormField name="title" :label="t('workbench.chapter.title')" required>
             <Input v-model="values.title" />
           </FormField>
-          <FormField v-if="translation" name="source_title" label="原标题">
+          <FormField
+            v-if="translation"
+            name="source_title"
+            :label="t('workbench.chapter.sourceTitle')"
+          >
             <Input v-model="values.source_title" />
           </FormField>
         </Stack>
@@ -84,9 +89,9 @@
 
     <template #footer>
       <Button variant="ghost" tone="neutral" :disabled="submitting" @click="visible = false">
-        取消
+        {{ t('common.cancel') }}
       </Button>
-      <Button :loading="submitting" @click="form?.submit()">保存</Button>
+      <Button :loading="submitting" @click="form?.submit()">{{ t('common.save') }}</Button>
     </template>
   </Dialog>
 </template>

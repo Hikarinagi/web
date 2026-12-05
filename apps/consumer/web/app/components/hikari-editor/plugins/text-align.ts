@@ -22,28 +22,43 @@ export const textAlign: EditorPlugin = {
   extensions: () => [TextAlignExtension],
   toolbarItem: {
     icon: AlignLeft,
-    tooltip: '对齐',
+    get tooltip() {
+      return translate('hikariEditor.align.title')
+    },
     variant: 'dropdown',
     isActive: editor =>
       hasAlign(editor, 'center') || hasAlign(editor, 'right') || hasAlign(editor, 'justify'),
     dropdownItems: [
-      { id: 'left', icon: AlignLeft, label: '左对齐', onClick: editor => setAlign(editor, null) },
+      {
+        id: 'left',
+        icon: AlignLeft,
+        get label() {
+          return translate('hikariEditor.align.left')
+        },
+        onClick: editor => setAlign(editor, null),
+      },
       {
         id: 'center',
         icon: AlignCenter,
-        label: '居中',
+        get label() {
+          return translate('hikariEditor.align.center')
+        },
         onClick: editor => setAlign(editor, 'center'),
       },
       {
         id: 'right',
         icon: AlignRight,
-        label: '右对齐',
+        get label() {
+          return translate('hikariEditor.align.right')
+        },
         onClick: editor => setAlign(editor, 'right'),
       },
       {
         id: 'justify',
         icon: AlignJustify,
-        label: '两端对齐',
+        get label() {
+          return translate('hikariEditor.align.justify')
+        },
         onClick: editor => setAlign(editor, 'justify'),
       },
     ],

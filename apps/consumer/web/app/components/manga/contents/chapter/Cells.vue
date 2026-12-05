@@ -20,6 +20,7 @@
   }>()
   const emit = defineEmits<{ select: [item: ContentsItem] }>()
 
+  const { t } = useLocaleText()
   const size = computed(() => (props.variant === 'sheet' ? 'lg' : 'md'))
   const layout = computed(() =>
     props.variant === 'page'
@@ -41,7 +42,12 @@
         as="span"
         align="center"
         gap="none"
-        :aria-label="`第 ${cell.number} 话，${cell.collecting ? '收录中' : '暂无'}`"
+        :aria-label="
+          t('manga.contents.gap', {
+            number: cell.number,
+            state: cell.collecting ? t('manga.contents.collecting') : t('manga.contents.none'),
+          })
+        "
         :class="
           cn(
             'rounded-lg border border-dashed border-line-strong px-1',
@@ -50,7 +56,9 @@
         "
       >
         <Text as="span" size="sm" tone="disabled" class="tabular-nums">{{ cell.number }}</Text>
-        <Text as="span" size="xs" tone="disabled">{{ cell.collecting ? '收录中' : '暂无' }}</Text>
+        <Text as="span" size="xs" tone="disabled">{{
+          cell.collecting ? t('manga.contents.collecting') : t('manga.contents.none')
+        }}</Text>
       </Stack>
       <MangaContentsChapterCell
         v-else

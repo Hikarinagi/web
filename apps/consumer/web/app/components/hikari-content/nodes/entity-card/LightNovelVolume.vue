@@ -11,6 +11,7 @@
 
   const props = defineProps<{ node: EditorNode }>()
   const summaries = useContentSummaries()
+  const { t } = useLocaleText()
 
   const id = computed(() => {
     const v = props.node.attrs?.light_novel_volume_id
@@ -24,21 +25,27 @@
   )
   const title = computed(() => {
     const s = summary.value
-    if (!s) return '未命名'
+    if (!s) return t('common.untitled')
     return (
       s.name_cn ||
       s.name ||
       s.volume_label ||
-      (s.volume_number != null ? `第 ${s.volume_number} 卷` : '未命名')
+      (s.volume_number != null
+        ? t('common.volumeNumber', { number: s.volume_number })
+        : t('common.untitled'))
     )
   })
   const volumeTag = computed(() => {
     if (summary.value?.volume_label) return summary.value.volume_label
     const n = summary.value?.volume_number
-    return typeof n === 'number' ? `第 ${n} 卷` : null
+    return typeof n === 'number' ? t('common.volumeNumber', { number: n }) : null
   })
   const meta = computed(() =>
-    metaParts(['轻小说卷', volumeTag.value, yearOf(summary.value?.publication_date)]),
+    metaParts([
+      t('common.entityCard.light_novel_volume'),
+      volumeTag.value,
+      yearOf(summary.value?.publication_date),
+    ]),
   )
   const cover = computed(() => summary.value?.top_cover ?? null)
   const hasBackdrop = computed(() => !!cover.value)

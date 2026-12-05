@@ -18,6 +18,7 @@
 
   const { shell } = useReader()
   const { volumes } = shell
+  const { t } = useLocaleText()
 
   function nameOf(volume: Parameters<typeof getLightNovelVolumeTitle>[0]) {
     const label = getLightNovelVolumeLabel(volume)
@@ -38,9 +39,9 @@
         name: nameOf({ ...volume, volume_set: null }),
         readable: volume.online_reading_available,
         state: !volume.online_reading_available
-          ? '暂无 EPUB'
+          ? t('lightNovelReader.noEpub')
           : entry?.finished
-            ? '已读完'
+            ? t('common.finishedReading')
             : entry && entry.percentage > 0
               ? `${Math.floor(entry.percentage)}%`
               : '',
@@ -57,7 +58,7 @@
 </script>
 
 <template>
-  <DropdownMenu v-model:open="volumes" label="切换分卷" align="start">
+  <DropdownMenu v-model:open="volumes" :label="t('lightNovelReader.volume.switch')" align="start">
     <Button
       variant="ghost"
       tone="neutral"

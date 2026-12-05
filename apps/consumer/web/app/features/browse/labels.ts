@@ -2,7 +2,7 @@ import type { TagCondition } from '~/features/browse/tag-groups'
 import { FIRST_YEAR, type YearRange } from '~/features/browse/years'
 
 export function rangeText(range: YearRange): string {
-  if (range.from === range.to) return translate('browse.year.single', { year: range.from })
+  if (range.from === range.to) return translate('time.year', { year: range.from })
   if (range.from <= FIRST_YEAR) return translate('browse.year.before', { year: range.to })
   return translate('browse.year.span', { from: range.from, to: range.to })
 }

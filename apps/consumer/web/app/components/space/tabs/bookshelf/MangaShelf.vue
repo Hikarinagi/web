@@ -36,7 +36,7 @@
     {
       value: String(stats.value.reading_count),
       unit: t('space.bookshelf.stats.works'),
-      label: t('space.bookshelf.stats.reading'),
+      label: t('common.reading'),
     },
     {
       value: String(stats.value.chapters_read),

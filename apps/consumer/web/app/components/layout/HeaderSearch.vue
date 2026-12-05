@@ -21,7 +21,7 @@
   const { t } = useLocaleText()
   const mounted = useMounted()
   const triggerLabel = computed(() => {
-    if (!mounted.value) return t('layout.search.label')
+    if (!mounted.value) return t('common.search')
     const key = /Mac/i.test(navigator.userAgent) ? '⌘K' : 'Ctrl+K'
     return t('layout.search.shortcut', { key })
   })
@@ -46,7 +46,7 @@
   </IconButton>
 
   <Dialog
-    :title="t('layout.search.label')"
+    :title="t('common.search')"
     placement="top"
     size="lg"
     :header="false"
@@ -60,7 +60,7 @@
           variant="bare"
           size="lg"
           :loading="search.loading"
-          :aria-label="t('layout.search.label')"
+          :aria-label="t('common.search')"
           :placeholder="t('layout.search.placeholder')"
           role="combobox"
           aria-expanded="true"

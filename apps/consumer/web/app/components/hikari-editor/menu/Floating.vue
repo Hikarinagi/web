@@ -35,6 +35,7 @@
   )
 
   const emit = defineEmits<{ select: [id: string]; close: [] }>()
+  const { t } = useLocaleText()
 
   const side = computed(
     () => (props.placement.split('-')[0] ?? 'left') as 'top' | 'right' | 'bottom' | 'left',
@@ -83,7 +84,7 @@
     :anchor="anchor"
     :side="side"
     :align="align"
-    label="编辑器操作"
+    :label="t('hikariEditor.menu')"
     class="min-w-50"
   >
     <template #content>

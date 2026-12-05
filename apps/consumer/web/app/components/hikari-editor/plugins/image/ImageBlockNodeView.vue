@@ -10,6 +10,7 @@
   defineOptions({ name: 'HikariEditorPluginsImageBlockNodeView' })
 
   const props = defineProps(nodeViewProps)
+  const { t } = useLocaleText()
   const { openOverlay, closeOverlay } = useEditorOverlays()
   const imageRef = useTemplateRef<{ getFigure: () => HTMLElement | null }>('imageRef')
   const actionsRef = useTemplateRef<ComponentPublicInstance>('actionsRef')
@@ -75,10 +76,14 @@
               : 'opacity-100 md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100'
           "
         >
-          <HikariEditorNodeViewChromeButton label="编辑图片信息" @click="openEdit">
+          <HikariEditorNodeViewChromeButton :label="t('hikariEditor.image.edit')" @click="openEdit">
             <Pencil />
           </HikariEditorNodeViewChromeButton>
-          <HikariEditorNodeViewChromeButton label="删除图片" tone="danger" @click="onDelete">
+          <HikariEditorNodeViewChromeButton
+            :label="t('hikariEditor.image.delete')"
+            tone="danger"
+            @click="onDelete"
+          >
             <Trash2 />
           </HikariEditorNodeViewChromeButton>
         </Inline>

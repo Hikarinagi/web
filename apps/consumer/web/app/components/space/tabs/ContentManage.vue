@@ -38,16 +38,16 @@
           :model-value="status"
           :options="statusOptions"
           size="sm"
-          :aria-label="t('space.manage.statusFilter')"
+          :aria-label="t('common.status')"
           class="min-w-0 sm:w-36 sm:shrink-0"
           @update:model-value="selectStatus"
         />
         <DateRangePicker
           v-model="updatedRange"
-          :placeholder="t('space.manage.updatedAt')"
+          :placeholder="t('common.updatedAt')"
           size="sm"
           class="min-w-0 sm:w-56 sm:shrink-0"
-          :aria-label="t('space.manage.updatedAt')"
+          :aria-label="t('common.updatedAt')"
         />
         <SearchInput
           v-model="search"

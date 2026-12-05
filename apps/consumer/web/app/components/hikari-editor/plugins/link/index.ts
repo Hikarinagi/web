@@ -48,8 +48,6 @@ export const link: EditorPlugin = {
   group: 'insert-link',
   order: 0,
   extensions: () => [
-    // 不 override HTMLAttributes: 继承 schema LinkMark 的 class / rel,
-    // 与详情页 display 输出对齐 (WYSIWYG)。autolink/linkOnPaste 仅是编辑期 UX。
     ClickableLink.configure({
       autolink: true,
       linkOnPaste: true,
@@ -57,7 +55,9 @@ export const link: EditorPlugin = {
   ],
   toolbarItem: {
     icon: Link2,
-    tooltip: '插入链接',
+    get tooltip() {
+      return translate('hikariEditor.toolbar.link')
+    },
     isActive: editor => editor.isActive('link'),
     onClick: (editor, ctx) => {
       ctx.openOverlay('link', getSelectionAnchor(editor), {

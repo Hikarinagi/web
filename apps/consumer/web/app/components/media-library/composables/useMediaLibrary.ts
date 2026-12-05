@@ -15,7 +15,9 @@ let resolver: ((result: MediaValue[]) => void) | null = null
 
 export function useMediaLibrary() {
   const confirmLabel = computed(() =>
-    selected.value.length ? `添加 ${selected.value.length} 张` : '添加',
+    selected.value.length
+      ? translate('mediaLibrary.addMany', { count: selected.value.length })
+      : translate('common.add'),
   )
 
   function open(options: MediaLibraryOpenOptions = {}): Promise<MediaValue[]> {

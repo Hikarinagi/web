@@ -2,7 +2,6 @@
   import { Button, Card, Dialog, Stack, Statistic, Text, toast } from '@hina-ui/vue'
   import { useAiCredits } from '~/features/items/ai-credits'
   import { useAiModels } from '~/features/workbench/composables/useAi'
-  import { MANGA_TASK_LABEL } from '~/features/workbench/manga/labels'
   import type { BackendMangaProject } from '~/features/workbench/manga/manga'
 
   const props = defineProps<{
@@ -15,6 +14,7 @@
   const open = defineModel<boolean>('open', { required: true })
   const emit = defineEmits<{ queued: [] }>()
 
+  const { t } = useLocaleText()
   const submitting = ref(false)
   const { credits, load: loadCredits, purchase } = useAiCredits()
   const vision = useAiModels('manga_vision', true)
@@ -31,7 +31,7 @@
     vision.selected.value ? vision.selected.value.credits_per_page * props.pageCount : 0,
   )
   const title = computed(() =>
-    props.follow ? '全部自动处理' : (MANGA_TASK_LABEL[props.kind] ?? props.kind),
+    props.follow ? t('workbench.manga.ai.all') : t(`workbench.manga.task.${props.kind}`),
   )
 
   watch(open, next => {
@@ -61,7 +61,7 @@
           follow_model: props.follow ? (translation.model.value ?? undefined) : undefined,
         },
       })
-      toast.success(`任务已添加到处理队列：${title.value}`)
+      toast.success(t('workbench.manga.ai.queued', { title: title.value }))
       open.value = false
       emit('queued')
     } finally {
@@ -74,25 +74,27 @@
   <Dialog v-model:open="open" :title="title" size="sm" :locked="submitting">
     <template #content>
       <Stack gap="lg">
-        <Text size="sm" tone="muted">将处理 {{ pageCount }} 页。</Text>
+        <Text size="sm" tone="muted">{{
+          t('workbench.manga.ai.pages', { count: pageCount })
+        }}</Text>
         <WorkbenchAiModelField
           v-if="byModel && vision.models.value.length"
           v-model="vision.model.value"
-          label="识别模型"
+          :label="t('workbench.manga.ai.visionModel')"
           :models="vision.models.value"
           unit="page"
         />
         <Statistic
           v-if="byModel && recognizeCost"
-          label="识别预计消耗"
+          :label="t('workbench.manga.ai.visionCost')"
           :value="recognizeCost"
-          prefix="约 "
-          suffix=" 积分"
+          :prefix="t('workbench.manga.ai.costPrefix')"
+          :suffix="t('workbench.manga.ai.costSuffix')"
         />
         <WorkbenchAiModelField
           v-if="translates && translation.models.value.length"
           v-model="translation.model.value"
-          label="翻译模型"
+          :label="t('workbench.manga.ai.translateModel')"
           :models="translation.models.value"
           unit="kchar"
         />
@@ -100,18 +102,18 @@
           <WorkbenchAiWallet :credits="credits" @purchase="purchase()" />
         </Card>
         <Text v-if="billed" size="sm" tone="muted">
-          提交时先按预计用量预扣积分，完成后按实际用量结算，多扣的会退回。
+          {{ t('workbench.manga.ai.billing') }}
         </Text>
         <Text v-if="follow && translation.models.value.length" size="sm" tone="muted">
-          标出文本框后才能算出翻译要用的积分；那时积分不够，就跳过这一页的翻译，其余步骤照常进行。
+          {{ t('workbench.manga.ai.followNote') }}
         </Text>
       </Stack>
     </template>
     <template #footer>
       <Button variant="ghost" tone="neutral" :disabled="submitting" @click="open = false">
-        取消
+        {{ t('common.cancel') }}
       </Button>
-      <Button :loading="submitting" @click="submit">开始</Button>
+      <Button :loading="submitting" @click="submit">{{ t('common.start') }}</Button>
     </template>
   </Dialog>
 </template>

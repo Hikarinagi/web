@@ -10,6 +10,7 @@
   const { sets, loaded, refresh, replace, remove, prepend } = useMySets()
   const { refresh: refreshCatalog } = useUserEmojiCatalog()
   const createOpen = ref(false)
+  const { t } = useLocaleText()
 
   watch(
     () => store.open,
@@ -31,11 +32,11 @@
   <Stack gap="sm">
     <Inline justify="between" align="center" gap="sm" :wrap="false">
       <Text size="sm" tone="muted">
-        在这里创建、编辑和删除你自己的贴纸包，公开后其他用户可订阅。
+        {{ t('emoji.owned.intro') }}
       </Text>
       <Button size="sm" class="shrink-0" @click="createOpen = true">
         <template #icon><Plus /></template>
-        新建
+        {{ t('emoji.owned.create') }}
       </Button>
     </Inline>
 
@@ -43,7 +44,7 @@
       <Skeleton v-for="index in 2" :key="index" class="h-20" />
     </Stack>
 
-    <Empty v-else-if="sets.length === 0" size="sm" title="还没有创建任何贴纸包" />
+    <Empty v-else-if="sets.length === 0" size="sm" :title="t('emoji.owned.empty')" />
 
     <EmojiOwnedSet
       v-for="set in sets"

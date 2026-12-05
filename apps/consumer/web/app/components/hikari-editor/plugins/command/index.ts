@@ -51,18 +51,73 @@ const ENTITY_CARD_COMMANDS: Record<EntityCardType, string> = {
 }
 
 const ENTITY_CARD_KEYWORDS: Record<EntityCardType, readonly string[]> = {
-  galgame: ['game', 'gal', '游戏', '作品'],
-  light_novel: ['light novel', 'novel', 'lnovel', '轻小说', '小说'],
-  light_novel_volume: ['light novel volume', 'volume', 'lnvolume', '轻小说卷', '分卷'],
-  manga: ['manga', 'comic', '漫画'],
-  person: ['people', 'staff', '人物', '作者', '声优'],
-  producer: ['company', 'brand', 'studio', '开发商', '制作组', '会社'],
-  character: ['char', 'role', '角色'],
-  article: ['news', '文章', '专栏'],
-  post: ['community', 'thread', '帖子', '图文', '动态'],
-  galgame_rate: ['rate', 'score', '评分', '打分', '我的评分', 'gal 评分'],
-  light_novel_rate: ['rate', 'score', '评分', '打分', '我的评分', 'ln 评分'],
-  manga_rate: ['rate', 'score', '评分', '打分', '我的评分', '漫画评分'],
+  get galgame() {
+    return ['game', 'gal', ...translate('hikariEditor.command.cardKeywords.galgame').split(',')]
+  },
+  get light_novel() {
+    return [
+      'light novel',
+      'novel',
+      'lnovel',
+      ...translate('hikariEditor.command.cardKeywords.light_novel').split(','),
+    ]
+  },
+  get light_novel_volume() {
+    return [
+      'light novel volume',
+      'volume',
+      'lnvolume',
+      ...translate('hikariEditor.command.cardKeywords.light_novel_volume').split(','),
+    ]
+  },
+  get manga() {
+    return ['manga', 'comic', ...translate('hikariEditor.command.cardKeywords.manga').split(',')]
+  },
+  get person() {
+    return ['people', 'staff', ...translate('hikariEditor.command.cardKeywords.person').split(',')]
+  },
+  get producer() {
+    return [
+      'company',
+      'brand',
+      'studio',
+      ...translate('hikariEditor.command.cardKeywords.producer').split(','),
+    ]
+  },
+  get character() {
+    return ['char', 'role', ...translate('hikariEditor.command.cardKeywords.character').split(',')]
+  },
+  get article() {
+    return ['news', ...translate('hikariEditor.command.cardKeywords.article').split(',')]
+  },
+  get post() {
+    return [
+      'community',
+      'thread',
+      ...translate('hikariEditor.command.cardKeywords.post').split(','),
+    ]
+  },
+  get galgame_rate() {
+    return [
+      'rate',
+      'score',
+      ...translate('hikariEditor.command.cardKeywords.galgame_rate').split(','),
+    ]
+  },
+  get light_novel_rate() {
+    return [
+      'rate',
+      'score',
+      ...translate('hikariEditor.command.cardKeywords.light_novel_rate').split(','),
+    ]
+  },
+  get manga_rate() {
+    return [
+      'rate',
+      'score',
+      ...translate('hikariEditor.command.cardKeywords.manga_rate').split(','),
+    ]
+  },
   get lottery() {
     return ['lottery', 'giveaway', translate('lottery.name'), translate('lottery.prize.heading')]
   },
@@ -129,13 +184,16 @@ function createCommandItems(): CommandMenuItem[] {
     id: `entity-${entityType}`,
     icon: ENTITY_CARD_META[entityType].icon,
     command: ENTITY_CARD_COMMANDS[entityType],
-    label: `${ENTITY_CARD_META[entityType].label} 卡片`,
-    description: `搜索并插入${ENTITY_CARD_META[entityType].label}`,
+    label: translate('hikariEditor.command.card.label', {
+      label: ENTITY_CARD_META[entityType].label,
+    }),
+    description: translate('hikariEditor.command.card.description', {
+      label: ENTITY_CARD_META[entityType].label,
+    }),
     keywords: [
       'card',
       'entity',
-      '关联',
-      '卡片',
+      ...translate('hikariEditor.command.card.keywords').split(','),
       entityType.replaceAll('_', ' '),
       ENTITY_CARD_META[entityType].label,
       ...ENTITY_CARD_KEYWORDS[entityType],
@@ -148,81 +206,115 @@ function createCommandItems(): CommandMenuItem[] {
       id: 'paragraph',
       icon: Pilcrow,
       command: '/p',
-      label: '正文',
-      description: '转为普通段落',
-      keywords: ['p', 'paragraph', '正文', '段落'],
+      label: translate('hikariEditor.block.paragraph'),
+      description: translate('hikariEditor.command.paragraph.description'),
+      keywords: [
+        'p',
+        'paragraph',
+        ...translate('hikariEditor.command.paragraph.keywords').split(','),
+      ],
       action: insertParagraph,
     },
     {
       id: 'heading-2',
       icon: Heading2,
       command: '/h2',
-      label: '标题 H2',
-      description: '大段落标题',
-      keywords: ['h2', 'heading', 'title', '标题'],
+      label: translate('hikariEditor.block.h2'),
+      description: translate('hikariEditor.command.h2.description'),
+      keywords: [
+        'h2',
+        'heading',
+        'title',
+        ...translate('hikariEditor.command.h2.keywords').split(','),
+      ],
       action: ctx => setHeading(ctx, 2),
     },
     {
       id: 'heading-3',
       icon: Heading3,
       command: '/h3',
-      label: '标题 H3',
-      description: '小节标题',
-      keywords: ['h3', 'heading', 'subtitle', '标题'],
+      label: translate('hikariEditor.block.h3'),
+      description: translate('hikariEditor.command.h3.description'),
+      keywords: [
+        'h3',
+        'heading',
+        'subtitle',
+        ...translate('hikariEditor.command.h3.keywords').split(','),
+      ],
       action: ctx => setHeading(ctx, 3),
     },
     {
       id: 'heading-4',
       icon: Heading4,
       command: '/h4',
-      label: '标题 H4',
-      description: '更小的标题',
-      keywords: ['h4', 'heading', '标题'],
+      label: translate('hikariEditor.block.h4'),
+      description: translate('hikariEditor.command.h4.description'),
+      keywords: ['h4', 'heading', ...translate('hikariEditor.command.h4.keywords').split(',')],
       action: ctx => setHeading(ctx, 4),
     },
     {
       id: 'bullet-list',
       icon: List,
       command: '/ul',
-      label: '无序列表',
-      description: '创建项目符号列表',
-      keywords: ['ul', 'list', 'bullet', '列表', '无序'],
+      label: translate('hikariEditor.block.bulletList'),
+      description: translate('hikariEditor.command.bulletList.description'),
+      keywords: [
+        'ul',
+        'list',
+        'bullet',
+        ...translate('hikariEditor.command.bulletList.keywords').split(','),
+      ],
       action: ctx => ctx.editor.chain().focus().deleteRange(ctx.range).toggleBulletList().run(),
     },
     {
       id: 'ordered-list',
       icon: ListOrdered,
       command: '/ol',
-      label: '有序列表',
-      description: '创建编号列表',
-      keywords: ['ol', 'list', 'ordered', 'number', '列表', '有序', '编号'],
+      label: translate('hikariEditor.block.orderedList'),
+      description: translate('hikariEditor.command.orderedList.description'),
+      keywords: [
+        'ol',
+        'list',
+        'ordered',
+        'number',
+        ...translate('hikariEditor.command.orderedList.keywords').split(','),
+      ],
       action: ctx => ctx.editor.chain().focus().deleteRange(ctx.range).toggleOrderedList().run(),
     },
     {
       id: 'blockquote',
       icon: Quote,
       command: '/quote',
-      label: '引用块',
-      description: '引用一段内容',
-      keywords: ['quote', 'blockquote', '引用'],
+      label: translate('hikariEditor.block.blockquote'),
+      description: translate('hikariEditor.command.blockquote.description'),
+      keywords: [
+        'quote',
+        'blockquote',
+        ...translate('hikariEditor.command.blockquote.keywords').split(','),
+      ],
       action: ctx => ctx.editor.chain().focus().deleteRange(ctx.range).toggleBlockquote().run(),
     },
     {
       id: 'code-block',
       icon: Braces,
       command: '/code',
-      label: '代码块',
-      description: '插入多行代码',
-      keywords: ['code', 'pre', '代码'],
+      label: translate('hikariEditor.block.codeBlock'),
+      description: translate('hikariEditor.command.codeBlock.description'),
+      keywords: ['code', 'pre', ...translate('hikariEditor.command.codeBlock.keywords').split(',')],
       action: ctx => ctx.editor.chain().focus().deleteRange(ctx.range).toggleCodeBlock().run(),
     },
     {
       id: 'horizontal-rule',
       icon: Minus,
       command: '/hr',
-      label: '分隔线',
-      description: '插入内容分隔线',
-      keywords: ['hr', 'rule', 'divider', '分割', '分隔线'],
+      label: translate('hikariEditor.block.horizontalRule'),
+      description: translate('hikariEditor.command.horizontalRule.description'),
+      keywords: [
+        'hr',
+        'rule',
+        'divider',
+        ...translate('hikariEditor.command.horizontalRule.keywords').split(','),
+      ],
       action: ctx => {
         ctx.editor.chain().focus().deleteRange(ctx.range).run()
         insertHorizontalRule(ctx.editor)
@@ -232,18 +324,28 @@ function createCommandItems(): CommandMenuItem[] {
       id: 'image',
       icon: ImageIcon,
       command: '/image',
-      label: '图片',
-      description: '从媒体库插入图片',
-      keywords: ['image', 'media', 'photo', '图片', '媒体'],
+      label: translate('common.image.label'),
+      description: translate('hikariEditor.command.image.description'),
+      keywords: [
+        'image',
+        'media',
+        'photo',
+        ...translate('hikariEditor.command.image.keywords').split(','),
+      ],
       action: insertImage,
     },
     {
       id: 'link',
       icon: Link2,
       command: '/link',
-      label: '链接',
-      description: '插入或编辑链接',
-      keywords: ['link', 'url', 'href', '链接'],
+      label: translate('common.link'),
+      description: translate('hikariEditor.command.link.description'),
+      keywords: [
+        'link',
+        'url',
+        'href',
+        ...translate('hikariEditor.command.link.keywords').split(','),
+      ],
       action: ctx =>
         openOverlay(ctx, 'link', {
           editor: ctx.editor,
@@ -254,18 +356,22 @@ function createCommandItems(): CommandMenuItem[] {
       id: 'emoji',
       icon: Smile,
       command: '/emoji',
-      label: '贴纸',
-      description: '打开贴纸选择器',
-      keywords: ['emoji', 'sticker', '表情', '贴纸'],
+      label: translate('hikariEditor.command.emoji.label'),
+      description: translate('hikariEditor.command.emoji.description'),
+      keywords: [
+        'emoji',
+        'sticker',
+        ...translate('hikariEditor.command.emoji.keywords').split(','),
+      ],
       action: ctx => openOverlay(ctx, 'emoji-picker', { editor: ctx.editor }),
     },
     {
       id: 'poll',
       icon: Vote,
       command: '/poll',
-      label: '投票',
-      description: '插入一个社区投票',
-      keywords: ['poll', 'vote', '投票', '调查', '问卷'],
+      label: translate('common.poll'),
+      description: translate('hikariEditor.command.poll.description'),
+      keywords: ['poll', 'vote', ...translate('hikariEditor.command.poll.keywords').split(',')],
       action: ctx => {
         ctx.editor.chain().focus().deleteRange(ctx.range).run()
         openPollInsert(ctx.editor)
@@ -275,9 +381,9 @@ function createCommandItems(): CommandMenuItem[] {
       id: 'table',
       icon: Table,
       command: '/table',
-      label: '表格',
-      description: '插入 3×3 表格',
-      keywords: ['table', 'grid', '表格', '数据表'],
+      label: translate('hikariEditor.command.table.label'),
+      description: translate('hikariEditor.command.table.description'),
+      keywords: ['table', 'grid', ...translate('hikariEditor.command.table.keywords').split(',')],
       action: ctx => {
         ctx.editor.chain().focus().deleteRange(ctx.range).run()
         insertTable(ctx.editor)
@@ -287,18 +393,27 @@ function createCommandItems(): CommandMenuItem[] {
       id: 'mention',
       icon: AtSign,
       command: '/mention',
-      label: '提及用户',
-      description: '继续输入用户名搜索',
-      keywords: ['mention', 'user', '@', '提及', '用户'],
+      label: translate('common.editor.mention'),
+      description: translate('hikariEditor.command.mention.description'),
+      keywords: [
+        'mention',
+        'user',
+        '@',
+        ...translate('hikariEditor.command.mention.keywords').split(','),
+      ],
       action: ctx => ctx.editor.chain().focus().insertContentAt(ctx.range, '@').run(),
     },
     {
       id: 'text-color',
       icon: Baseline,
       command: '/color',
-      label: '文字颜色',
-      description: '打开颜色面板',
-      keywords: ['color', 'text', '颜色', '文字'],
+      label: translate('common.textColor'),
+      description: translate('hikariEditor.command.textColor.description'),
+      keywords: [
+        'color',
+        'text',
+        ...translate('hikariEditor.command.textColor.keywords').split(','),
+      ],
       action: ctx => openOverlay(ctx, 'text-color', { editor: ctx.editor }),
     },
     ...entityItems,

@@ -10,11 +10,18 @@
 
   const { data } = await useHikariApiData(`/api/pages/mangas/magazine/${id}`, { fatal: true })
 
+  const { t } = useLocaleText()
   useHikariSeoMeta({
-    title: () => (data.value ? `${data.value.masthead.name} 连载漫画一览` : '连载杂志'),
+    title: () =>
+      data.value
+        ? t('mangas.magazine.title', { name: data.value.masthead.name })
+        : t('mangas.magazine.eyebrow'),
     description: () =>
       data.value
-        ? `${data.value.masthead.name} 连载的全部漫画，共 ${data.value.works.meta.total_items} 部，可在 Hikarinagi 在线阅读。`
+        ? t('mangas.magazine.description', {
+            name: data.value.masthead.name,
+            count: data.value.works.meta.total_items,
+          })
         : undefined,
   })
 

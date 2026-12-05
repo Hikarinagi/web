@@ -7,6 +7,7 @@
   const mounted = useMounted()
   const asSheet = computed(() => mounted.value && narrow.value)
   const asPopover = computed(() => style.value === 'popover' && !asSheet.value)
+  const { t } = useLocaleText()
 
   function onOpenChange(value: boolean | undefined) {
     if (!value) finish([])
@@ -14,7 +15,12 @@
 </script>
 
 <template>
-  <Sheet v-if="asSheet" :open="visible" title="我的媒体库" @update:open="onOpenChange">
+  <Sheet
+    v-if="asSheet"
+    :open="visible"
+    :title="t('mediaLibrary.title')"
+    @update:open="onOpenChange"
+  >
     <template #content>
       <MediaLibraryBrowser />
     </template>
@@ -40,7 +46,13 @@
     </template>
   </Popover>
 
-  <Dialog v-else :open="visible" title="我的媒体库" size="2xl" @update:open="onOpenChange">
+  <Dialog
+    v-else
+    :open="visible"
+    :title="t('mediaLibrary.title')"
+    size="2xl"
+    @update:open="onOpenChange"
+  >
     <template #content>
       <MediaLibraryBrowser />
     </template>

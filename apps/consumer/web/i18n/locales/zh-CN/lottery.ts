@@ -8,7 +8,6 @@ export default {
   joinedToast: '已参与，中奖后将通过系统消息通知你',
   recheck: '开奖时如不再满足参与条件，将无法中奖。',
   ineligible: '无法参与：{reason}',
-  follow: '关注',
   comment: '发表评论',
   action: {
     code: '查看兑换码',
@@ -117,7 +116,6 @@ export default {
     limits: '每人最多获得一个奖项。Hikarinagi 工作人员和本次抽奖的主办方不得参与。',
     limitsWithAge:
       '每人最多获得一个奖项。截至开奖时注册不满 {days} 天的账号、Hikarinagi 工作人员和本次抽奖的主办方不得参与。',
-    time: '时间',
     claim: '领奖',
     delivery:
       '光点和装扮在开奖时自动发放。兑换码和需要填写账号的奖品，须在开奖后 {days} 天内到「我的奖品」领取，逾期视为放弃。',

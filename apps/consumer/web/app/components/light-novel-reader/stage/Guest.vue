@@ -5,19 +5,24 @@
   defineOptions({ name: 'LightNovelReaderStageGuest' })
 
   const { toLogin } = useAuthGate()
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <Center class="absolute inset-0 bg-canvas p-4">
     <Empty
-      title="登录后即可阅读"
-      description="阅读进度、高亮和笔记将保存至你的账号，可在其他设备上继续阅读。"
+      :title="t('lightNovelReader.stage.guest.title')"
+      :description="t('lightNovelReader.stage.guest.description')"
       class="max-w-sm"
     >
       <template #icon><LogIn aria-hidden="true" /></template>
       <template #actions>
-        <Button size="sm" @click="toLogin('login')">登录</Button>
-        <Button size="sm" variant="ghost" tone="neutral" @click="toLogin('register')">注册</Button>
+        <Button size="sm" @click="toLogin('login')">
+          {{ t('common.login') }}
+        </Button>
+        <Button size="sm" variant="ghost" tone="neutral" @click="toLogin('register')">
+          {{ t('common.register') }}
+        </Button>
       </template>
     </Empty>
   </Center>

@@ -44,7 +44,6 @@
     initialSort: focusId != null ? 'time_desc' : 'hot',
   })
   provide(COMMENT_THREAD_KEY, thread)
-  // 详情页提供了互动上下文 → 移动端用 CommentMobileBar(composer + 赞/收藏/分享)取代 sticky dock
   const detailActions = inject(COMMENT_DETAIL_ACTIONS_KEY, null)
 
   const {
@@ -60,10 +59,12 @@
     setReplyTarget,
   } = thread
 
-  const sortTabs: { value: CommentSort; label: string }[] = [
-    { value: 'hot', label: '热门' },
-    { value: 'time_desc', label: '最新' },
-  ]
+  const { t } = useLocaleText()
+
+  const sortTabs = computed<{ value: CommentSort; label: string }[]>(() => [
+    { value: 'hot', label: t('common.hot') },
+    { value: 'time_desc', label: t('common.latest') },
+  ])
 
   const sectionRef = ref<ComponentPublicInstance>()
   const topRef = ref<ComponentPublicInstance>()
@@ -100,7 +101,9 @@
     return a ? displayName(a) : null
   })
   const dockPlaceholder = computed(() =>
-    replyToName.value ? `回复 @${replyToName.value}…` : '写下你的评论…',
+    replyToName.value
+      ? t('comment.replyTo', { name: replyToName.value })
+      : t('comment.placeholder'),
   )
 
   const rootComposer = ref<{ focus: () => void; reset: () => void }>()
@@ -172,7 +175,7 @@
   >
     <Inline justify="between" :wrap="false" class="mb-5">
       <Heading :level="2" size="xl">
-        评论
+        {{ t('comment.title') }}
         <Text as="span" tone="muted">{{ total }}</Text>
       </Heading>
       <SegmentedControl
@@ -184,7 +187,7 @@
       />
     </Inline>
 
-    <Empty v-if="!allowComment" title="评论已关闭" />
+    <Empty v-if="!allowComment" :title="t('comment.closed')" />
 
     <template v-else>
       <Stack ref="topRef" gap="none">

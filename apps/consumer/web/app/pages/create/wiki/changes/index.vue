@@ -1,7 +1,9 @@
 <script setup lang="ts">
   import { Empty } from '@hina-ui/vue'
+
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <Empty title="选择一条修改以查看对照" class="py-24" />
+  <Empty :title="t('create.changes.pick')" class="py-24" />
 </template>

@@ -22,6 +22,7 @@
     next?: MangaVolumePageData['volumes'][number]
   }>()
 
+  const { t } = useLocaleText()
   const title = computed(() => getMangaVolumeTitle(props.volume))
   const seriesTitle = computed(() => props.volume.manga.name_cn || props.volume.manga.name)
   const original = computed(() =>
@@ -42,7 +43,7 @@
         key: `magazine-${item.producer.id}`,
         to: `/producers/${item.producer.id}`,
         name: item.producer.name,
-        label: '连载',
+        label: t('manga.serialized'),
       })),
   ])
 </script>
@@ -61,7 +62,7 @@
         >
           <EntryBookCover
             :media="cover"
-            :alt="`${title} 封面`"
+            :alt="t('common.coverAlt', { title })"
             preload
             preview
             :width="480"
@@ -74,7 +75,7 @@
           <IconButton
             :as="previous ? NuxtLink : undefined"
             :to="previous ? `/manga-volumes/${previous.id}` : undefined"
-            label="上一卷"
+            :label="t('common.volume.previous')"
             size="sm"
             variant="ghost"
             tone="neutral"
@@ -88,7 +89,7 @@
           <IconButton
             :as="next ? NuxtLink : undefined"
             :to="next ? `/manga-volumes/${next.id}` : undefined"
-            label="下一卷"
+            :label="t('common.volume.next')"
             size="sm"
             variant="ghost"
             tone="neutral"
@@ -141,7 +142,11 @@
             </Inline>
           </Inline>
           <Text v-if="volume.publication_date" size="sm" tone="muted" class="tabular-nums">
-            {{ dateText(volume.publication_date, volume.publication_date_precision) }}发售
+            {{
+              t('common.released', {
+                date: dateText(volume.publication_date, volume.publication_date_precision),
+              })
+            }}
           </Text>
         </Stack>
 

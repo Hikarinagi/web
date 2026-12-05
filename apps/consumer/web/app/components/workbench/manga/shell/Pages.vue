@@ -30,6 +30,7 @@
   const emit = defineEmits<{ select: [id: number]; changed: []; upload: [] }>()
 
   const { confirm } = useHikariConfirm()
+  const { t } = useLocaleText()
   const manage = computed(
     () =>
       props.project.viewer_capabilities.includes('manage') &&
@@ -48,12 +49,12 @@
     page.rendered_url ?? page.cleaned_url ?? page.original_url
   const progressOf = (page: BackendMangaPage) => {
     const count = props.counts.get(page.id) ?? { total: 0, done: 0 }
-    if (page.rendered_url) return { value: 1, max: 1, text: '已嵌字' }
-    if (!count.total) return { value: 0, max: 1, text: '还没有文本框' }
+    if (page.rendered_url) return { value: 1, max: 1, text: t('workbench.manga.pageState.typeset') }
+    if (!count.total) return { value: 0, max: 1, text: t('workbench.manga.pages.noRegions') }
     return {
       value: count.done,
       max: count.total,
-      text: `已翻译 ${count.done} / ${count.total} 个文本框`,
+      text: t('workbench.manga.pages.translated', { done: count.done, total: count.total }),
     }
   }
 
@@ -72,10 +73,10 @@
 
   function remove(page: BackendMangaPage, index: number) {
     confirm({
-      title: '删除页面',
-      description: `你确定要删除第 ${index + 1} 页吗？此页面上的文本框和译文也将被删除。`,
-      confirmText: '删除',
-      cancelText: '取消',
+      title: t('workbench.manga.pages.removeTitle'),
+      description: t('workbench.manga.pages.removeNote', { page: index + 1 }),
+      confirmText: t('common.delete'),
+      cancelText: t('common.cancel'),
       tone: 'danger',
       onConfirm: async () => {
         await hikariRequest('/api/v3/manga-project-pages/{page_id}', {
@@ -89,7 +90,12 @@
 </script>
 
 <template>
-  <Stack as="nav" gap="none" aria-label="页面" class="h-full bg-surface">
+  <Stack
+    as="nav"
+    gap="none"
+    :aria-label="t('workbench.manga.editor.pages')"
+    class="h-full bg-surface"
+  >
     <Inline
       align="center"
       justify="between"
@@ -98,12 +104,12 @@
       class="h-11 shrink-0 border-b border-line pr-2 pl-4"
     >
       <Inline gap="sm" align="center">
-        <Text size="sm" weight="semibold">页面</Text>
+        <Text size="sm" weight="semibold">{{ t('workbench.manga.editor.pages') }}</Text>
         <Text size="sm" tone="muted" class="tabular-nums">{{ pages.length }}</Text>
       </Inline>
       <IconButton
         v-if="manage"
-        label="上传页面"
+        :label="t('workbench.manga.upload.title')"
         size="sm"
         variant="ghost"
         tone="neutral"
@@ -119,7 +125,7 @@
             as="button"
             type="button"
             :aria-current="page.id === current ? 'page' : undefined"
-            :aria-label="`第 ${index + 1} 页`"
+            :aria-label="t('common.pageNumber', { page: index + 1 })"
             :padded="false"
             :class="
               cn(
@@ -155,9 +161,9 @@
               size="sm"
               class="min-w-0 flex-1"
             />
-            <DropdownMenu v-if="manage" label="页面操作" align="end">
+            <DropdownMenu v-if="manage" :label="t('workbench.manga.pages.actions')" align="end">
               <IconButton
-                label="页面操作"
+                :label="t('workbench.manga.pages.actions')"
                 variant="ghost"
                 tone="neutral"
                 size="sm"
@@ -168,15 +174,15 @@
               <template #content>
                 <DropdownMenuItem :disabled="index === 0" @select="move(index, -1)">
                   <template #icon><ArrowUp /></template>
-                  前移一页
+                  {{ t('workbench.manga.pages.moveUp') }}
                 </DropdownMenuItem>
                 <DropdownMenuItem :disabled="index === pages.length - 1" @select="move(index, 1)">
                   <template #icon><ArrowDown /></template>
-                  后移一页
+                  {{ t('workbench.manga.pages.moveDown') }}
                 </DropdownMenuItem>
                 <DropdownMenuItem tone="danger" @select="remove(page, index)">
                   <template #icon><Trash2 /></template>
-                  删除这一页
+                  {{ t('workbench.manga.pages.remove') }}
                 </DropdownMenuItem>
               </template>
             </DropdownMenu>

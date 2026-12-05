@@ -43,13 +43,13 @@
         label ||
         [...platforms.map(platformLabel), dateText(date, precision)]
           .filter(Boolean)
-          .join(t('wiki.version.separator')) ||
+          .join(t('common.commaSeparator')) ||
         t(type === 'BOOK' ? 'wiki.version.untitledBook' : 'wiki.version.untitledProduct'),
     })),
   )
   const editor = useEntryEditor({
     key: () => editKey(props.entry.id),
-    title: () => props.entry.label || '未命名',
+    title: () => props.entry.label || t('common.untitled'),
     entries: () => [props.entry, ...props.parts],
     definitions: () => props.definitions,
     versions: () => versions.value,

@@ -20,6 +20,7 @@
     current: number | null
   }>()
   const emit = defineEmits<{ changed: [] }>()
+  const { t } = useLocaleText()
 
   const { confirm } = useHikariConfirm()
   const formOpen = ref(false)
@@ -58,10 +59,13 @@
 
   function remove(chapter: BackendNovelChapter) {
     confirm({
-      title: '删除章节',
-      description: `「${chapter.title}」及其 ${chapter.segment_count} 个段落、译文和批注将被删除。此操作无法撤消。`,
-      confirmText: '删除',
-      cancelText: '取消',
+      title: t('workbench.novel.chapters.remove'),
+      description: t('workbench.novel.chapters.removeConfirm', {
+        title: chapter.title,
+        count: chapter.segment_count,
+      }),
+      confirmText: t('common.delete'),
+      cancelText: t('common.cancel'),
       tone: 'danger',
       onConfirm: async () => {
         await hikariRequest('/api/v3/novel-chapters/{chapter_id}', {
@@ -75,7 +79,7 @@
 </script>
 
 <template>
-  <Stack as="nav" gap="none" aria-label="章节" class="h-full bg-surface">
+  <Stack as="nav" gap="none" :aria-label="t('common.chapters')" class="h-full bg-surface">
     <Inline
       align="center"
       justify="between"
@@ -84,12 +88,12 @@
       class="h-11 shrink-0 border-b border-line pr-2 pl-4"
     >
       <Inline gap="sm" align="center">
-        <Text size="sm" weight="semibold">章节</Text>
+        <Text size="sm" weight="semibold">{{ t('common.chapters') }}</Text>
         <Text size="sm" tone="muted" class="tabular-nums">{{ chapters.length }}</Text>
       </Inline>
       <IconButton
         v-if="editable"
-        label="新增章节"
+        :label="t('workbench.chapter.create')"
         size="sm"
         variant="ghost"
         tone="neutral"
@@ -120,20 +124,20 @@
                 <Check
                   v-if="chapter.segment_count && chapter.done_count === chapter.segment_count"
                   class="size-4 shrink-0 text-success-text"
-                  aria-label="已完成"
+                  :aria-label="t('workbench.novel.chapters.done')"
                 />
                 <Text v-else as="span" size="xs" tone="muted" class="shrink-0 tabular-nums">
                   {{ percent(chapter) }}%
                 </Text>
               </template>
               <Text v-else as="span" size="xs" tone="muted" class="shrink-0 tabular-nums">
-                {{ chapter.segment_count }} 段
+                {{ t('workbench.novel.segments', { count: chapter.segment_count }) }}
               </Text>
             </Inline>
           </NavLink>
-          <DropdownMenu v-if="editable" label="章节操作" align="end">
+          <DropdownMenu v-if="editable" :label="t('workbench.novel.chapters.actions')" align="end">
             <IconButton
-              label="章节操作"
+              :label="t('workbench.novel.chapters.actions')"
               size="sm"
               variant="ghost"
               tone="neutral"
@@ -144,19 +148,19 @@
             <template #content>
               <DropdownMenuItem @select="openForm(chapter)">
                 <template #icon><Pencil /></template>
-                修改章节
+                {{ t('workbench.chapter.edit') }}
               </DropdownMenuItem>
               <DropdownMenuItem :disabled="index === 0" @select="move(index, -1)">
                 <template #icon><ArrowUp /></template>
-                上移
+                {{ t('workbench.novel.chapters.moveUp') }}
               </DropdownMenuItem>
               <DropdownMenuItem :disabled="index === chapters.length - 1" @select="move(index, 1)">
                 <template #icon><ArrowDown /></template>
-                下移
+                {{ t('workbench.novel.chapters.moveDown') }}
               </DropdownMenuItem>
               <DropdownMenuItem tone="danger" @select="remove(chapter)">
                 <template #icon><Trash2 /></template>
-                删除章节
+                {{ t('workbench.novel.chapters.remove') }}
               </DropdownMenuItem>
             </template>
           </DropdownMenu>

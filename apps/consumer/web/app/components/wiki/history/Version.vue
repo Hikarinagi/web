@@ -16,7 +16,7 @@
   import { editKey } from '~/features/creator/tabs'
   import { revisionTime } from '~/features/entry/time'
   import { restoreInto } from '~/features/wiki/editor/restore'
-  import { versionName } from '~/features/wiki/history'
+  import { versionName } from '~/features/wiki/version-name'
   import type { VersionPageData } from '~~/server/api/pages/entries/[id]/history/[revision].get'
 
   defineOptions({ name: 'WikiHistoryVersion' })
@@ -28,6 +28,7 @@
   const drafts = useWikiDraftsStore()
   const { typeName } = useWikiDefinitions()
   const active = usePageActive()
+  const { t } = useLocaleText()
 
   const entry = computed(() => props.data.entry)
   const version = computed(() => props.data.version)
@@ -57,7 +58,7 @@
     )
     drafts.update(
       editKey(entry.value.id),
-      { title: entry.value.label || '未命名', path: editPath.value },
+      { title: entry.value.label || t('common.untitled'), path: editPath.value },
       draft => restoreInto(draft, entry.value, values),
     )
     void nav.push({ path: editPath.value, query: { save: '1' } })
@@ -67,13 +68,18 @@
 <template>
   <Page size="lg" class="max-md:py-4">
     <WikiPageHead
-      :eyebrow="`${typeName(entry.type)}：${entry.label || '未命名'}`"
+      :eyebrow="
+        t('wiki.revision.eyebrow', {
+          type: typeName(entry.type),
+          label: entry.label || t('common.untitled'),
+        })
+      "
       :title="versionName(version.created_at)"
     >
       <template #actions>
         <Button :as="NuxtLink" :to="base" variant="outline" tone="neutral" size="sm">
           <template #icon><ArrowLeft /></template>
-          修改记录
+          {{ t('wiki.history.title') }}
         </Button>
         <Button
           v-if="undoable"
@@ -82,7 +88,7 @@
           size="sm"
           @click="nav.query({ panel: 'undo' })"
         >
-          撤销本次修改
+          {{ t('wiki.revision.undo') }}
         </Button>
         <Button
           v-if="version.number < version.latest"
@@ -91,12 +97,12 @@
           size="sm"
           @click="nav.query({ panel: 'restore' })"
         >
-          恢复到此版本
+          {{ t('wiki.revision.restore') }}
         </Button>
       </template>
     </WikiPageHead>
     <PageBody>
-      <Panel :title="part?.summary || data.edit.summary || '未改动内容'">
+      <Panel :title="part?.summary || data.edit.summary || t('wiki.revision.unchanged')">
         <Stack gap="md">
           <Inline gap="sm" align="center" :wrap="false" class="min-w-0">
             <Avatar :user="version.editor" size="sm" />
@@ -104,7 +110,9 @@
             <Text as="span" size="sm" tone="muted" class="shrink-0">
               {{ revisionTime(version.created_at) }}
             </Text>
-            <Text v-if="reverted" as="span" size="sm" tone="muted" class="shrink-0">已撤销</Text>
+            <Text v-if="reverted" as="span" size="sm" tone="muted" class="shrink-0">
+              {{ t('wiki.history.reverted') }}
+            </Text>
           </Inline>
           <Text v-if="version.note" size="sm">{{ version.note }}</Text>
           <WikiBasis v-if="version.basis" :basis="version.basis" />
@@ -124,7 +132,7 @@
           size="sm"
         >
           <template #icon><ChevronLeft /></template>
-          上一个版本
+          {{ t('wiki.revision.previous') }}
         </Button>
         <Space v-else />
         <Button
@@ -135,7 +143,7 @@
           tone="neutral"
           size="sm"
         >
-          下一个版本
+          {{ t('wiki.revision.next') }}
           <template #trailing><ChevronRight /></template>
         </Button>
       </Inline>
@@ -150,10 +158,12 @@
   />
   <AlertDialog
     v-model:open="restoreOpen"
-    title="恢复到此版本"
-    :description="`将此版本的内容填入编辑页${pending ? '，与尚未保存的修改不同的地方以此版本为准' : ''}，保存后生效。`"
-    confirm-text="填入编辑页"
-    cancel-text="取消"
+    :title="t('wiki.revision.restore')"
+    :description="
+      pending ? t('wiki.revision.restorePending') : t('wiki.revision.restoreDescription')
+    "
+    :confirm-text="t('wiki.revision.restoreConfirm')"
+    :cancel-text="t('common.cancel')"
     @confirm="restore"
   />
 </template>

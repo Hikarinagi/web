@@ -34,7 +34,7 @@
   const dimensions = computed(() =>
     props.item.dimensions.map(d => {
       const label = RATE_DIMENSION_LABELS[d.key]
-      return { label: label ? (tryTranslate(label) ?? label) : d.key, score: d.score }
+      return { label: label ? t(label) : d.key, score: d.score }
     }),
   )
 </script>

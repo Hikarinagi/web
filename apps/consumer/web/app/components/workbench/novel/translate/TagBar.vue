@@ -5,6 +5,11 @@
 
   const props = defineProps<{ source: string; tags: BackendNovelSegment['tags'] }>()
   const emit = defineEmits<{ insert: [open: string, close: string] }>()
+  const { t } = useLocaleText()
+  const tagLabel = (kind: string) => {
+    const key = SOURCE_TAG_LABEL[kind]
+    return key ? t(key) : undefined
+  }
 
   const items = computed(() =>
     props.tags.map(tag => {
@@ -29,7 +34,7 @@
       @click="emit('insert', item.open, item.close)"
     >
       <Text as="span" size="sm" class="font-mono">{{ item.open }}{{ item.close }}</Text>
-      <Text as="span" size="xs" tone="muted">{{ SOURCE_TAG_LABEL[item.kind] }}</Text>
+      <Text as="span" size="xs" tone="muted">{{ tagLabel(item.kind) }}</Text>
     </Button>
   </Inline>
 </template>

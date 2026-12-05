@@ -114,7 +114,7 @@
         <WikiEditorRow
           v-for="form in forms"
           :key="form.id"
-          :label="form.name || t('wiki.check.untitled')"
+          :label="form.name || t('common.untitled')"
           :state="form.state"
           :active="side.top.value === form.id"
           @open="side.push(form.id)"
@@ -127,7 +127,7 @@
             truncate
             :class="cn('min-w-0 flex-1', form.state === 'deleted' && 'line-through')"
           >
-            {{ form.name || t('wiki.check.untitled') }}
+            {{ form.name || t('common.untitled') }}
           </Text>
           <template v-if="form.id < 0 || deletable || others.length" #menu>
             <DropdownMenu align="end">
@@ -145,7 +145,7 @@
                     :key="other.id"
                     @select="rehome(form.id, other)"
                   >
-                    {{ other.label || t('wiki.check.untitled') }}
+                    {{ other.label || t('common.untitled') }}
                   </DropdownMenuItem>
                 </DropdownMenuSub>
                 <DropdownMenuItem v-if="form.id < 0" @select="erase(form.id, true)">

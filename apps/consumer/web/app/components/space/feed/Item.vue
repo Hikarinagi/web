@@ -42,7 +42,7 @@
       case 'manga_rate':
         return t('space.feed.rated', { type: codeText('workType', item.work_ref.work_type) })
       case 'light_novel_volume_rate':
-        return t('space.feed.volumeRate')
+        return t('common.rate.volume')
     }
     return ''
   })
@@ -55,7 +55,7 @@
         title:
           item.volume_ref.name_cn ||
           item.volume_ref.name ||
-          t('space.feed.volumeNumber', { number: item.volume_ref.volume_number }),
+          t('common.volumeNumber', { number: item.volume_ref.volume_number }),
         rate: item.rate,
         note: item.rate_content || null,
       }

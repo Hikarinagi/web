@@ -10,8 +10,15 @@
   const props = defineProps<{ state: MangaBrowseState; genres: { key: string; name: string }[] }>()
   const emit = defineEmits<{ update: [next: Partial<MangaBrowseState>] }>()
 
+  const { t } = useLocaleText()
   const genreOptions = computed(() =>
     props.genres.map(genre => ({ value: genre.key, label: genre.name })),
+  )
+  const audienceOptions = computed(() =>
+    MANGA_AUDIENCE_OPTIONS.map(option => ({ ...option, label: t(option.label) })),
+  )
+  const regionOptions = computed(() =>
+    MANGA_REGION_OPTIONS.map(option => ({ ...option, label: t(option.label) })),
   )
   const loadMagazines = (search: string) =>
     hikariRequest('/api/v3/mangas/magazines', { query: { search: search || undefined } })
@@ -20,7 +27,7 @@
 <template>
   <Stack gap="lg">
     <Stack v-if="genreOptions.length" gap="sm">
-      <Text size="sm" weight="medium">题材</Text>
+      <Text size="sm" weight="medium">{{ t('manga.browse.genre') }}</Text>
       <BrowseChoices
         :model-value="state.genre"
         :options="genreOptions"
@@ -28,33 +35,33 @@
       />
     </Stack>
     <Stack gap="sm">
-      <Text size="sm" weight="medium">读者对象</Text>
+      <Text size="sm" weight="medium">{{ t('manga.audience') }}</Text>
       <BrowseChoices
         single
         :model-value="state.audience ? [state.audience] : []"
-        :options="MANGA_AUDIENCE_OPTIONS"
+        :options="audienceOptions"
         @update:model-value="
           values => emit('update', { audience: values[0] as MangaBrowseState['audience'] })
         "
       />
     </Stack>
     <Stack gap="sm">
-      <Text size="sm" weight="medium">地区</Text>
+      <Text size="sm" weight="medium">{{ t('manga.browse.region') }}</Text>
       <BrowseChoices
         single
         :model-value="state.region ? [state.region] : []"
-        :options="MANGA_REGION_OPTIONS"
+        :options="regionOptions"
         @update:model-value="
           values => emit('update', { region: values[0] as MangaBrowseState['region'] })
         "
       />
     </Stack>
     <Stack gap="sm">
-      <Text size="sm" weight="medium">杂志</Text>
+      <Text size="sm" weight="medium">{{ t('manga.browse.magazine') }}</Text>
       <BrowseNamePicker
         single
         kind="magazine"
-        placeholder="杂志名"
+        :placeholder="t('manga.browse.magazinePlaceholder')"
         :load="loadMagazines"
         :model-value="state.magazine_id ? [state.magazine_id] : []"
         @update:model-value="ids => emit('update', { magazine_id: ids[0] })"

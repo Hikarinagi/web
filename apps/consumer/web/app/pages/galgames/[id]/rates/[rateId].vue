@@ -39,11 +39,11 @@
   useHikariSeoMeta({
     title: () =>
       data.value
-        ? t('galgames.rate.title', {
+        ? t('common.rate.permalink', {
             name: displayName(data.value.rate.rater),
             title: data.value.rate.work_ref.title,
           })
-        : t('galgames.rate.fallback'),
+        : t('common.rate.title'),
     description: () => data.value?.rate.rate_content || undefined,
   })
 

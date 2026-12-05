@@ -1,3 +1,5 @@
+import type { MessageKey } from '~~/i18n/keys'
+
 export type WorkTagResource = 'galgames' | 'light-novels' | 'mangas'
 
 export interface WorkTag {
@@ -9,24 +11,24 @@ export interface WorkTag {
   spoiler: boolean
 }
 
-export const TAG_REJECT_LABELS: Record<string, string> = {
-  opinion: '是评价',
-  comment: '是评论',
-  personal: '是个人备注',
-  rating: '表示年龄分级',
-  character: '是角色名',
-  brand: '是品牌名称',
-  person: '是人名',
-  year: '是年份',
-  platform: '是平台名称',
-  field: '属于作品资料',
+export const TAG_REJECT_LABELS: Record<string, MessageKey> = {
+  opinion: 'entry.tags.reject.opinion',
+  comment: 'entry.tags.reject.comment',
+  personal: 'entry.tags.reject.personal',
+  rating: 'entry.tags.reject.rating',
+  character: 'entry.tags.reject.character',
+  brand: 'entry.tags.reject.brand',
+  person: 'entry.tags.reject.person',
+  year: 'entry.tags.reject.year',
+  platform: 'entry.tags.reject.platform',
+  field: 'entry.tags.reject.field',
 }
 
-export const TAG_REJECT_ACTIONS: Record<string, { label: string; target: string }> = {
-  opinion: { label: '为作品评分', target: 'reviews' },
-  comment: { label: '写短评', target: 'reviews' },
-  personal: { label: '标记状态', target: 'top' },
-  cast: { label: '查看出场角色', target: 'cast' },
+export const TAG_REJECT_ACTIONS: Record<string, { label: MessageKey; target: string }> = {
+  opinion: { label: 'entry.tags.action.opinion', target: 'reviews' },
+  comment: { label: 'entry.reviews.write', target: 'reviews' },
+  personal: { label: 'entry.tags.action.personal', target: 'top' },
+  cast: { label: 'entry.tags.action.cast', target: 'cast' },
 }
 
 export const tagKey = (text: string) => text.normalize('NFKC').toLowerCase().replace(/\s+/g, '')

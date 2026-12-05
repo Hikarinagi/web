@@ -8,21 +8,22 @@
     Stack,
     Text,
   } from '@hina-ui/vue'
+  import { EDITION_FIELDS } from '~/features/manga/edition-fields'
 
   defineOptions({ name: 'MangaEditionList' })
   const props = defineProps<{
     editions: { label: string; fields: Record<string, string> }[]
   }>()
 
+  const { t } = useLocaleText()
   const open = ref(false)
 
   const rows = computed(() =>
     props.editions.map(edition => ({
       label: edition.label,
-      text: ['出版社', '发售日', 'ISBN', '价格', '语言']
-        .map(key => edition.fields[key])
+      text: EDITION_FIELDS.map(key => edition.fields[key])
         .filter(Boolean)
-        .join('，'),
+        .join(t('common.commaSeparator')),
     })),
   )
 </script>
@@ -32,7 +33,7 @@
     <CollapsibleTrigger as-child>
       <Button variant="link" size="sm" class="self-start">
         <template #trailing><DisclosureIcon /></template>
-        {{ open ? '收起' : `其他版本 ${rows.length}` }}
+        {{ open ? t('common.collapse') : t('manga.edition.others', { count: rows.length }) }}
       </Button>
     </CollapsibleTrigger>
     <CollapsibleContent>
@@ -40,7 +41,7 @@
         <Text v-for="row in rows" :key="row.label" as="li" size="xs" class="min-w-0">
           {{ row.label
           }}<Text v-if="row.text" as="span" size="xs" tone="muted" class="wrap-anywhere"
-            >，{{ row.text }}</Text
+            >{{ t('common.commaSeparator') }}{{ row.text }}</Text
           >
         </Text>
       </Stack>

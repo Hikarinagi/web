@@ -9,8 +9,8 @@
 
   const thread = inject(COMMENT_THREAD_KEY)!
   const { items, loading, hasMoreUp, hasMoreDown, loadMoreUp, loadMoreDown } = thread
+  const { t } = useLocaleText()
 
-  // 已删除评论只在「顶层 + 有子回复」时保留 tombstone(承载回复线索);顶层无子的删除评论不显示。
   const visibleItems = computed(() => items.value.filter(c => !c.is_deleted || c.child_total > 0))
 
   const listEl = ref<ComponentPublicInstance | null>(null)
@@ -18,7 +18,6 @@
   const bottomSentinel = ref<ComponentPublicInstance | null>(null)
   const loadingUp = ref(false)
 
-  // 视口顶部第一个仍可见的评论，作为向上加载的锚
   function topAnchor(): HTMLElement | null {
     const nodes = unrefElement(listEl)?.querySelectorAll<HTMLElement>('article[id^="comment-"]')
     if (!nodes) return null
@@ -26,8 +25,6 @@
     return null
   }
 
-  // 向上加载：顶部骨架、prepend 都会把已读内容顶下去。以真实锚评论为基准，
-  // 每次 DOM 变化后把 scrollTop 校回锚点原视口位置(不依赖 scrollHeight,免受 flush 时序/级联影响),阅读位置不动。
   async function onTopEnter() {
     if (!hasMoreUp.value || loading.value || loadingUp.value) return
     const el = document.scrollingElement ?? document.documentElement
@@ -61,7 +58,7 @@
 <template>
   <Stack gap="none">
     <Text v-if="!visibleItems.length && !loading" size="sm" tone="muted" class="py-8 text-center">
-      还没有人评论，你来发第一条！
+      {{ t('comment.empty') }}
     </Text>
 
     <template v-else>
@@ -85,7 +82,7 @@
         tone="muted"
         class="py-5 text-center"
       >
-        没有更多了
+        {{ t('common.noMore') }}
       </Text>
     </template>
   </Stack>

@@ -24,6 +24,7 @@
     rating?: EntryRating
   }>()
 
+  const { t } = useLocaleText()
   const STRIP = 12
   const title = computed(() => getMangaTitle(props.manga))
   const original = computed(() =>
@@ -36,7 +37,7 @@
   const statusLabel = computed(() => publicationStatusLabel(props.manga.publication_status))
   const update = computed(() => {
     const text = contentsStatus(contentsUnits(props.chapters, props.sets), finished.value)
-    return text?.replace('更新至 ', '更新至')
+    return text?.replace(t('manga.hero.updatePrefix'), t('manga.hero.updatePrefixTight'))
   })
   const credits = computed(() =>
     props.people.map(item => ({
@@ -90,7 +91,7 @@
       >
         <EntryBookCover
           :media="front"
-          :alt="`${title} 封面`"
+          :alt="t('common.coverAlt', { title })"
           preload
           :width="480"
           class="absolute! inset-x-0 bottom-0 shadow-2xl"
@@ -147,7 +148,7 @@
             >
               {{ magazine.name }}
             </Link>
-            <Text as="span" size="sm" tone="muted">连载</Text>
+            <Text as="span" size="sm" tone="muted">{{ t('manga.serialized') }}</Text>
           </Inline>
           <Text v-if="publisher" as="span" size="sm" tone="muted" lang="ja">
             {{ publisher.name }}

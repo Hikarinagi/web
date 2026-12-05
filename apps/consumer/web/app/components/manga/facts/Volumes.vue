@@ -12,6 +12,7 @@
     sets: MangaPageData['sets']
   }>()
 
+  const { t } = useLocaleText()
   const groups = computed(() =>
     props.sets.length > 1
       ? props.sets.map(set => ({
@@ -20,7 +21,14 @@
           name: volumeSetName(set),
           volumes: set.volumes,
         }))
-      : [{ key: 0, label: `${props.volumes.length} 卷`, name: '', volumes: props.volumes }],
+      : [
+          {
+            key: 0,
+            label: t('common.browse.volumeCount', { count: props.volumes.length }),
+            name: '',
+            volumes: props.volumes,
+          },
+        ],
   )
   const latest = (volumes: MangaPageData['volumes']) =>
     volumes.findLast(volume => volume.publication_date)
@@ -35,7 +43,8 @@
         id: entry.id,
         to: `/manga-volumes/${entry.id}`,
         cover: entry.display_cover,
-        label: number != null ? `第 ${number} 卷` : name || '单行本',
+        label:
+          number != null ? t('common.volumeNumber', { number }) : name || t('common.facts.volumes'),
         name: number != null ? name : '',
         meta: volumeDrawerMeta(entry),
       }
@@ -55,8 +64,8 @@
         {{ group.label }}
       </HnButton>
       <Text v-if="latest(group.volumes)" as="span" size="sm" tone="muted" class="tabular-nums">
-        最新一卷
-        {{
+        {{ t('common.browse.latestVolume')
+        }}{{
           dateText(
             latest(group.volumes)?.publication_date,
             latest(group.volumes)?.publication_date_precision,
@@ -66,8 +75,12 @@
     </Stack>
     <EntryVolumeDrawer
       v-model:open="open"
-      title="单行本"
-      :description="chosen?.name ? `${chosen.name} ${rows.length} 卷` : `${rows.length} 卷`"
+      :title="t('common.facts.volumes')"
+      :description="
+        chosen?.name
+          ? t('common.volume.setCount', { name: chosen.name, count: rows.length })
+          : t('common.browse.volumeCount', { count: rows.length })
+      "
       :rows="rows"
     />
   </Stack>

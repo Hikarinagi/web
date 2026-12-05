@@ -37,21 +37,26 @@
     workId: number
   }>()
   defineEmits<{ write: [] }>()
+  const { t } = useLocaleText()
 
   const details = (review: EntryReview) =>
-    [review.status, review.hours ? `${review.hours} 小时` : '', review.date].filter(Boolean)
+    [
+      review.status,
+      review.hours ? t('common.hours', { hours: review.hours }) : '',
+      review.date,
+    ].filter(Boolean)
 </script>
 
 <template>
-  <EntrySectionHead id="reviews" title="短评" :count="count">
+  <EntrySectionHead id="reviews" :title="t('common.rate.content')" :count="count">
     <template v-if="reviews.length" #actions>
       <Inline gap="xs">
         <Button login-required variant="ghost" tone="neutral" size="sm" @click="$emit('write')">
           <template #icon><PenLine /></template>
-          写短评
+          {{ t('entry.reviews.write') }}
         </Button>
         <HnButton v-if="count > 4" :as="NuxtLink" :to="to" variant="ghost" tone="neutral" size="sm">
-          全部短评
+          {{ t('entry.reviews.all') }}
         </HnButton>
       </Inline>
     </template>
@@ -100,7 +105,13 @@
           <Spoiler v-if="review.spoiler" force-fallback class="flex-1 text-sm leading-relaxed">
             {{ review.text }}
           </Spoiler>
-          <LineClamp v-else :lines="3" expand-label="展开" collapse-label="收起" class="flex-1">
+          <LineClamp
+            v-else
+            :lines="3"
+            :expand-label="t('common.expand')"
+            :collapse-label="t('common.collapse')"
+            class="flex-1"
+          >
             <Text size="sm" class="leading-relaxed wrap-anywhere whitespace-pre-line">
               {{ review.text }}
             </Text>
@@ -117,11 +128,11 @@
     </Inline>
   </ScrollRail>
   <Card v-else>
-    <Empty title="暂无短评" size="sm">
+    <Empty :title="t('entry.reviews.empty')" size="sm">
       <template #actions>
         <Button login-required variant="soft" tone="neutral" size="sm" @click="$emit('write')">
           <template #icon><PenLine /></template>
-          写短评
+          {{ t('entry.reviews.write') }}
         </Button>
       </template>
     </Empty>

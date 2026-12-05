@@ -22,10 +22,11 @@
     void router.push(rankingRoute('light-novels', period))
   }
 
+  const { t } = useLocaleText()
   useHikariSeoMeta({
-    title: '轻小说排行榜',
-    headerTitle: '轻小说',
-    description: '轻小说日榜、周榜与月榜，看看大家最近都在读什么！',
+    title: t('lightNovels.ranking.title'),
+    headerTitle: t('code.workType.LIGHT_NOVEL'),
+    description: t('lightNovels.ranking.description'),
   })
 </script>
 

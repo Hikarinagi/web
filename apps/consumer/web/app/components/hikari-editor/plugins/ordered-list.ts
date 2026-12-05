@@ -14,7 +14,9 @@ export const orderedList: EditorPlugin = {
   ],
   toolbarItem: {
     icon: ListOrderedIcon,
-    tooltip: '有序列表',
+    get tooltip() {
+      return translate('hikariEditor.block.orderedList')
+    },
     isActive: editor => editor.isActive('ordered_list'),
     onClick: editor => {
       editor.chain().focus().toggleOrderedList().run()

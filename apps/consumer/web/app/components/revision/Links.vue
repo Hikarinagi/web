@@ -22,7 +22,7 @@
     <Link :as="NuxtLink" :to="historyTo" tone="neutral">{{ t('wiki.history.title') }}</Link>
     <Text as="span" size="xs" aria-hidden="true">/</Text>
     <Link :as="NuxtLink" :to="editTo" target="_blank" tone="neutral">
-      {{ t('wiki.history.edit') }}
+      {{ t('common.editEntry') }}
     </Link>
   </Inline>
 </template>

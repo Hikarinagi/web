@@ -42,7 +42,9 @@ function clipboardImages(event: ClipboardEvent): File[] {
 
 async function uploadAndInsert(editor: Editor, files: File[]) {
   for (const file of files) {
-    const id = isAcceptedImage(file) ? toast.loading('正在上传图片…') : null
+    const id = isAcceptedImage(file)
+      ? toast.loading(translate('hikariEditor.image.uploading'))
+      : null
     const media = await uploadImage(file)
     if (media) insertUploadedImage(editor, media)
     if (id !== null) toast.dismiss(id)
@@ -53,7 +55,6 @@ const ImageBlock = ImageBlockExtension.extend({
   addNodeView() {
     return VueNodeViewRenderer(ImageBlockNodeView)
   },
-  // 粘贴上传：只在注册了 image 插件的 profile(community/文章)生效；post/comment 不含本插件。
   addProseMirrorPlugins() {
     const parentPlugins = this.parent?.() ?? []
     const editor = this.editor
@@ -81,7 +82,9 @@ export const image: EditorPlugin = {
   extensions: () => [ImageBlock],
   toolbarItem: {
     icon: ImageIcon,
-    tooltip: '插入图片',
+    get tooltip() {
+      return translate('hikariEditor.toolbar.image')
+    },
     onClick: async (editor, _ctx, trigger) => {
       const picks = await useMediaLibrary().open({
         mode: 'single',

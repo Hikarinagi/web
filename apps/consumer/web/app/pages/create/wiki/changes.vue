@@ -6,7 +6,7 @@
     layout: 'creator',
     middleware: 'auth',
     floatingToolbar: false,
-    title: '全部修改',
+    title: 'wiki.changes.filter.all',
     fill: true,
   })
 
@@ -15,7 +15,8 @@
     changesBff(readChangesQuery(route.query)),
     { watch: false },
   )
-  const title = computed(() => CHANGE_TITLES[readChangesQuery(route.query).f])
+  const { t } = useLocaleText()
+  const title = computed(() => t(CHANGE_TITLES[readChangesQuery(route.query).f]))
   useCreatorPage({
     title,
     crumbs: () => (route.params.id ? undefined : [{ label: title.value }]),

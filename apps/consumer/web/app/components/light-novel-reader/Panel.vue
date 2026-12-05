@@ -5,6 +5,7 @@
 
   defineProps<{ title: string }>()
   const emit = defineEmits<{ close: [] }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -16,7 +17,7 @@
       class="h-10 shrink-0 border-b border-line ps-4 pe-2"
     >
       <Heading :level="2" size="sm">{{ title }}</Heading>
-      <CloseButton :label="`关闭${title}`" @click="emit('close')" />
+      <CloseButton :label="t('lightNovelReader.panel.close', { title })" @click="emit('close')" />
     </Inline>
     <ScrollArea class="min-h-0 flex-1">
       <Stack gap="none" class="p-4"><slot /></Stack>

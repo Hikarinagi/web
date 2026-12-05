@@ -90,7 +90,7 @@ export function useTopics(opts: UseTopicsOptions) {
           },
           {
             key: 'results',
-            label: translate('topic.picker.results'),
+            label: translate('common.searchResults'),
             items: results.value.filter(t => !followedIds.value.has(t.id)),
           },
         ]
@@ -98,7 +98,7 @@ export function useTopics(opts: UseTopicsOptions) {
           { key: 'followed', label: translate('common.following'), items: followed.value },
           {
             key: 'hot',
-            label: translate('topic.picker.hot'),
+            label: translate('common.hot'),
             items: hot.value.filter(t => !followedIds.value.has(t.id)),
           },
         ]

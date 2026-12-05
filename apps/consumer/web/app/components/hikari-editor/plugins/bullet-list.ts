@@ -14,7 +14,9 @@ export const bulletList: EditorPlugin = {
   ],
   toolbarItem: {
     icon: ListIcon,
-    tooltip: '无序列表',
+    get tooltip() {
+      return translate('hikariEditor.block.bulletList')
+    },
     isActive: editor => editor.isActive('bullet_list'),
     onClick: editor => {
       editor.chain().focus().toggleBulletList().run()

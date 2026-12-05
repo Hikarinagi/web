@@ -21,7 +21,14 @@
   usePageTone(hash, { paper: true })
 
   const summary = computed(() => props.data.manga.summary_cn || props.data.manga.summary || '')
-  const rating = computed(() => entryRating(props.data.rate_stats, ['想看', '在看', '看过']))
+  const { t } = useLocaleText()
+  const rating = computed(() =>
+    entryRating(props.data.rate_stats, [
+      t('manga.rating.plan'),
+      t('manga.rating.going'),
+      t('manga.rating.completed'),
+    ]),
+  )
   const reviews = computed<EntryReview[]>(() =>
     props.data.top_rates.items.map(item => ({
       id: item.id,
@@ -83,8 +90,12 @@
     >
       <Stack gap="none" class="min-w-0 gap-12">
         <Stack v-if="summary" gap="md">
-          <EntrySectionHead id="intro" title="简介" />
-          <LineClamp :lines="3" expand-label="展开" collapse-label="收起">
+          <EntrySectionHead id="intro" :title="t('common.intro')" />
+          <LineClamp
+            :lines="3"
+            :expand-label="t('common.expand')"
+            :collapse-label="t('common.collapse')"
+          >
             <Text class="leading-relaxed wrap-anywhere whitespace-pre-line">{{ summary }}</Text>
           </LineClamp>
         </Stack>

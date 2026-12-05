@@ -45,6 +45,7 @@
     return count.value ? null : page.value
   })
   const nav = usePageNav()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -54,13 +55,15 @@
         <Inline gap="sm" align="center" :wrap="false">
           <Button variant="ghost" tone="neutral" size="sm" @click="nav.close(['panel'])">
             <template #icon><ArrowLeft /></template>
-            返回编辑
+            {{ t('wiki.editor.backToEdit') }}
           </Button>
           <Text size="sm" :tone="count ? undefined : 'muted'">
-            {{ count ? `已修改 ${count} 处` : '没有未保存的修改' }}
+            {{ count ? t('wiki.editor.changed', { count }) : t('wiki.editor.unchanged') }}
           </Text>
         </Inline>
-        <Button size="sm" :disabled="!count" @click="nav.query({ save: '1' })">保存</Button>
+        <Button size="sm" :disabled="!count" @click="nav.query({ save: '1' })">
+          {{ t('common.save') }}
+        </Button>
       </Inline>
     </Card>
     <ScrollArea class="min-h-0 flex-1">

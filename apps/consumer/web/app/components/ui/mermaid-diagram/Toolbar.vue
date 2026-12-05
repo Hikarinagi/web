@@ -18,7 +18,7 @@
       size="sm"
       variant="soft"
       tone="neutral"
-      :label="t('ui.mermaid.zoomIn')"
+      :label="t('common.zoomIn')"
       @click="emit('zoom', 1.2)"
     >
       <Plus />
@@ -28,7 +28,7 @@
       size="sm"
       variant="soft"
       tone="neutral"
-      :label="t('ui.mermaid.zoomOut')"
+      :label="t('common.zoomOut')"
       @click="emit('zoom', 1 / 1.2)"
     >
       <Minus />

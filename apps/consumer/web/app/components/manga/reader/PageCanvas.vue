@@ -17,6 +17,7 @@
   }>()
 
   const emit = defineEmits<{ retry: [page: number] }>()
+  const { t } = useLocaleText()
 
   const canvas = ref<HTMLCanvasElement | null>(null)
 
@@ -67,7 +68,7 @@
   <Center v-else :class="cn(placeholderClass)" :style="ratioStyle">
     <Skeleton v-if="status !== 'error'" class="size-full rounded-none bg-neutral-0/5" />
     <Stack v-else align="center" gap="sm" class="px-6 text-center">
-      <Text size="sm" class="text-neutral-400">这一页加载失败了</Text>
+      <Text size="sm" class="text-neutral-400">{{ t('manga.reader.loadFailed') }}</Text>
       <Button
         variant="outline"
         tone="neutral"
@@ -75,7 +76,7 @@
         @click.stop="emit('retry', page.page_number)"
       >
         <template #icon><RotateCw /></template>
-        重试
+        {{ t('common.retry') }}
       </Button>
     </Stack>
   </Center>

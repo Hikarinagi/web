@@ -13,6 +13,7 @@
     { value: 'CBZ', label: 'CBZ' },
     { value: 'EPUB', label: 'EPUB' },
   ]
+  const { t } = useLocaleText()
   const format = ref<DownloadFormat>('CBZ')
   const chapters = computed(() => props.chapters.filter(chapter => chapter.readable))
   const options = computed(() =>
@@ -20,7 +21,9 @@
   )
   const unit = computed(() => {
     const units = new Set(chapters.value.map(chapter => mangaReadingUnit(chapter.chapter_type)))
-    return units.size === 1 ? MANGA_READING_UNIT_NOUN[[...units][0]!] : '项'
+    return units.size === 1
+      ? MANGA_READING_UNIT_NOUN[[...units][0]!]
+      : t('manga.download.mixedUnit')
   })
   const flow = useDownloadDialog({ kind: 'MANGA', seriesId: () => props.id, format })
   watch(
@@ -54,7 +57,7 @@
           :options="FORMAT_OPTIONS"
           size="sm"
           :disabled="locked"
-          aria-label="文件格式"
+          :aria-label="t('manga.download.format')"
         />
       </template>
     </DownloadSelection>

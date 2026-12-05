@@ -5,16 +5,16 @@ describe('groupsOf', () => {
   it('places every defined property, putting the ones without a group last', () => {
     const groups = groupsOf('PERSON', ['NAME', 'WEBSITE', 'GENDER', 'ALIAS'])
     expect(groups).toEqual([
-      { title: '基本资料', properties: ['NAME', 'GENDER'] },
-      { title: '链接', properties: ['WEBSITE'] },
-      { title: '其他', properties: ['ALIAS'] },
+      { title: 'wiki.group.basic', properties: ['NAME', 'GENDER'] },
+      { title: 'common.link', properties: ['WEBSITE'] },
+      { title: 'common.other', properties: ['ALIAS'] },
     ])
   })
 
   it('edits the credits of a game, its developer among them, as its own section', () => {
     expect(groupsOf('GAME', ['TITLE', 'CREDIT'])).toEqual([
-      { title: '标题', properties: ['TITLE'] },
-      { title: '制作信息', properties: ['CREDIT'] },
+      { title: 'common.title', properties: ['TITLE'] },
+      { title: 'common.credits', properties: ['CREDIT'] },
     ])
   })
 

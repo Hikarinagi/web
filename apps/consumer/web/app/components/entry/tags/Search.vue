@@ -26,6 +26,7 @@
     cast: { name: string; names: string[] }[]
   }>()
   defineEmits<{ go: [target: string] }>()
+  const { t } = useLocaleText()
 
   const text = ref('')
   const listOpen = ref(false)
@@ -92,13 +93,17 @@
   })
   const notice = computed(() => {
     if (!reject.value) return null
+    const label = TAG_REJECT_LABELS[reject.value]
     const body =
       reject.value === 'cast'
-        ? `指本作角色${castMember.value?.name}`
-        : (TAG_REJECT_LABELS[reject.value] ?? '')
+        ? t('entry.tags.reject.cast', { name: castMember.value?.name })
+        : label
+          ? t(label)
+          : ''
+    const action = TAG_REJECT_ACTIONS[reject.value]
     return {
-      text: `「${text.value.trim()}」${body}，不能作为标签。`,
-      action: TAG_REJECT_ACTIONS[reject.value],
+      text: t('entry.tags.rejected', { text: text.value.trim(), body }),
+      action: action && { label: t(action.label), target: action.target },
       tone:
         reject.value === 'opinion' || reject.value === 'comment'
           ? ('warning' as const)
@@ -128,8 +133,8 @@
       :open="listOpen && options.length > 0"
       :options="options"
       :get-completion="(_, context) => ({ range: [0, context.text.length], text: '' })"
-      placeholder="搜索或添加标签"
-      aria-label="搜索或添加标签"
+      :placeholder="t('entry.tags.search')"
+      :aria-label="t('entry.tags.search')"
       @update:open="listOpen = $event"
       @select="select"
       @submit="submit"
@@ -144,17 +149,19 @@
           class="text-accent-text"
         >
           <Plus class="size-4" />
-          <Text weight="medium" class="text-accent-text">提议新标签「{{ option.label }}」</Text>
+          <Text weight="medium" class="text-accent-text">
+            {{ t('entry.tags.propose', { name: option.label }) }}
+          </Text>
         </Inline>
         <Inline v-else gap="md" align="center" justify="between" :wrap="false" class="w-full">
           <Stack gap="none" class="min-w-0">
             <Text weight="medium" truncate>{{ option.label }}</Text>
             <Text v-if="option.alias" size="xs" tone="muted" truncate>
-              又称 {{ option.alias }}
+              {{ t('entry.tags.alias', { alias: option.alias }) }}
             </Text>
           </Stack>
           <Text size="xs" tone="muted" class="shrink-0 tabular-nums">
-            {{ option.count?.toLocaleString() }} 部作品
+            {{ t('common.catalog.worksCount', { count: option.count?.toLocaleString() }) }}
           </Text>
         </Inline>
       </template>

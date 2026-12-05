@@ -21,33 +21,111 @@ interface EntityCardMeta {
 }
 
 export const ENTITY_CARD_META: Record<EntityCardType, EntityCardMeta> = {
-  galgame: { label: 'Galgame', icon: GamepadDirectional, searchPlaceholder: '搜索 Galgame...' },
-  light_novel: { label: '轻小说', icon: BookA, searchPlaceholder: '搜索轻小说...' },
-  light_novel_volume: {
-    label: '轻小说卷',
-    icon: BookOpen,
-    searchPlaceholder: '搜索轻小说卷...',
+  galgame: {
+    label: 'Galgame',
+    icon: GamepadDirectional,
+    get searchPlaceholder() {
+      return translate('hikariEditor.entityCard.search.galgame')
+    },
   },
-  manga: { label: '漫画', icon: BookImage, searchPlaceholder: '搜索漫画...' },
-  person: { label: '人物', icon: User, searchPlaceholder: '搜索人物...' },
-  producer: { label: '厂商', icon: Building2, searchPlaceholder: '搜索厂商...' },
-  character: { label: '角色', icon: UserSquare, searchPlaceholder: '搜索角色...' },
-  article: { label: '文章', icon: Newspaper, searchPlaceholder: '搜索文章...' },
-  post: { label: '图文', icon: MessageSquareText, searchPlaceholder: '搜索图文...' },
+  light_novel: {
+    get label() {
+      return translate('code.contentType.light_novel')
+    },
+    icon: BookA,
+    get searchPlaceholder() {
+      return translate('hikariEditor.entityCard.search.light_novel')
+    },
+  },
+  light_novel_volume: {
+    get label() {
+      return translate('common.entityCard.light_novel_volume')
+    },
+    icon: BookOpen,
+    get searchPlaceholder() {
+      return translate('hikariEditor.entityCard.search.light_novel_volume')
+    },
+  },
+  manga: {
+    get label() {
+      return translate('code.contentType.manga')
+    },
+    icon: BookImage,
+    get searchPlaceholder() {
+      return translate('hikariEditor.entityCard.search.manga')
+    },
+  },
+  person: {
+    get label() {
+      return translate('common.entityCard.person')
+    },
+    icon: User,
+    get searchPlaceholder() {
+      return translate('hikariEditor.entityCard.search.person')
+    },
+  },
+  producer: {
+    get label() {
+      return translate('common.entityCard.producer')
+    },
+    icon: Building2,
+    get searchPlaceholder() {
+      return translate('hikariEditor.entityCard.search.producer')
+    },
+  },
+  character: {
+    get label() {
+      return translate('common.entityCard.character')
+    },
+    icon: UserSquare,
+    get searchPlaceholder() {
+      return translate('hikariEditor.entityCard.search.character')
+    },
+  },
+  article: {
+    get label() {
+      return translate('code.contentType.article')
+    },
+    icon: Newspaper,
+    get searchPlaceholder() {
+      return translate('hikariEditor.entityCard.search.article')
+    },
+  },
+  post: {
+    get label() {
+      return translate('code.contentType.post')
+    },
+    icon: MessageSquareText,
+    get searchPlaceholder() {
+      return translate('hikariEditor.entityCard.search.post')
+    },
+  },
   galgame_rate: {
-    label: 'Galgame 评分',
+    get label() {
+      return translate('common.entityCard.galgame_rate')
+    },
     icon: Star,
-    searchPlaceholder: '搜索你评分过的 Galgame...',
+    get searchPlaceholder() {
+      return translate('hikariEditor.entityCard.search.galgame_rate')
+    },
   },
   light_novel_rate: {
-    label: '轻小说评分',
+    get label() {
+      return translate('common.entityCard.light_novel_rate')
+    },
     icon: Star,
-    searchPlaceholder: '搜索你评分过的轻小说...',
+    get searchPlaceholder() {
+      return translate('hikariEditor.entityCard.search.light_novel_rate')
+    },
   },
   manga_rate: {
-    label: '漫画评分',
+    get label() {
+      return translate('common.entityCard.manga_rate')
+    },
     icon: Star,
-    searchPlaceholder: '搜索你评分过的漫画...',
+    get searchPlaceholder() {
+      return translate('hikariEditor.entityCard.search.manga_rate')
+    },
   },
   lottery: {
     get label() {

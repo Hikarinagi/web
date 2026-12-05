@@ -11,6 +11,7 @@
   const visible = defineModel<boolean>('visible', { required: true })
   const emit = defineEmits<{ saved: [] }>()
 
+  const { t } = useLocaleText()
   const form = useTemplateRef<InstanceType<typeof Form>>('form')
   const submitting = ref(false)
   const values = reactive<MangaHintValues>({ hint: '' })
@@ -41,7 +42,12 @@
 </script>
 
 <template>
-  <Dialog v-model:open="visible" title="卷号或话号" size="sm" :locked="submitting">
+  <Dialog
+    v-model:open="visible"
+    :title="t('common.contribution.hint')"
+    size="sm"
+    :locked="submitting"
+  >
     <template #content>
       <Form
         ref="form"
@@ -50,16 +56,16 @@
         :disabled="submitting"
         @submit="onSubmit"
       >
-        <FormField name="hint" label="卷号或话号">
-          <Input v-model="values.hint" placeholder="例如：第 3 卷、第 17 至 20 话" />
+        <FormField name="hint" :label="t('common.contribution.hint')">
+          <Input v-model="values.hint" :placeholder="t('common.contribution.hintPlaceholder')" />
         </FormField>
       </Form>
     </template>
     <template #footer>
       <Button variant="ghost" tone="neutral" :disabled="submitting" @click="visible = false">
-        取消
+        {{ t('common.cancel') }}
       </Button>
-      <Button :loading="submitting" @click="form?.submit()">保存</Button>
+      <Button :loading="submitting" @click="form?.submit()">{{ t('common.save') }}</Button>
     </template>
   </Dialog>
 </template>

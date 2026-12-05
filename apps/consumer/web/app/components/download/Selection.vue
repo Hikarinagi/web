@@ -33,9 +33,7 @@
   } = props.selection
   const { t } = useLocaleText()
   const noun = computed(() =>
-    props.unit === t('download.selection.volumeUnit')
-      ? t('download.selection.volumes')
-      : t('download.selection.chapters'),
+    props.unit === t('common.volumeUnit') ? t('common.bookVolume') : t('common.chapters'),
   )
   const all = computed(() => selected.value.length === options.value.length)
 </script>

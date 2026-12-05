@@ -1,12 +1,10 @@
 export default {
   page: {
     title: '{name}的个人空间',
-    defaultTitle: '个人空间',
   },
   tabs: {
     label: '主页内容',
     feed: '动态',
-    rates: '状态',
     contributions: '贡献',
     bookshelf: '书架',
   },
@@ -20,7 +18,6 @@ export default {
     days: '天',
   },
   sidebar: {
-    info: '资料',
     joinDays: '加入天数',
     articles: '发布文章',
     posts: '发布图文',
@@ -39,8 +36,6 @@ export default {
     review: '写了长评',
     article: '发布文章',
     rated: '评分 {type}',
-    volumeRate: '卷评',
-    volumeNumber: '第 {number} 卷',
     empty: {
       self: '你还没有任何动态',
       other: 'TA 还没有任何动态',
@@ -80,19 +75,14 @@ export default {
     DROPPED: '弃坑',
   },
   manage: {
-    private: '私密',
     untitled: '未命名草稿',
     actions: '内容操作',
-    more: '更多操作',
     status: {
       PUBLISHED: '已发布',
       DRAFT: '草稿',
       PENDING: '审核中',
       REJECTED: '未通过',
     },
-    continueEdit: '继续编辑',
-    statusFilter: '状态',
-    updatedAt: '更新时间',
     search: '搜索标题或正文',
     createPost: '发图文',
     empty: {
@@ -104,7 +94,6 @@ export default {
   contribution: {
     merged: '已合并',
     empty: '还没有 Wiki 贡献',
-    volume: '分卷',
     resource: {
       LIGHT_NOVEL_VOLUME: '轻小说卷',
       MANGA_VOLUME: '漫画单行本',
@@ -115,7 +104,6 @@ export default {
     shelf: '书架分类',
     status: {
       label: '阅读状态',
-      reading: '在读',
       finished: '读完',
     },
     searchBook: '搜索书名',
@@ -129,21 +117,15 @@ export default {
     },
     remove: '移出书架',
     removed: '已移出书架。再次阅读时将重新加入。',
-    progress: '阅读进度',
-    finished: '已读完',
     notStarted: '还未开始',
     readTo: '读到 {position}',
     reading: '阅读中',
     latest: '已是最新',
     reread: '重读',
-    continue: '继续阅读',
-    start: '开始阅读',
-    totalVolumes: '全 {count} 卷',
     serialFinished: '已完结，全 {count} {unit}',
     serialOngoing: '连载中，共 {count} {unit}',
     chapterProgress: '{current} / {total} 话',
     stats: {
-      hours: '小时',
       days: '天',
       totalTime: '总阅读时长',
       weekTime: '本周时长',
@@ -152,7 +134,6 @@ export default {
       finishedVolumes: '读完卷数',
       works: '部',
       chapters: '话',
-      reading: '在读',
       read: '读过',
       finished: '读完',
     },
@@ -160,7 +141,6 @@ export default {
   favorite: {
     manage: '管理收藏夹',
     editTitle: '编辑收藏夹',
-    name: '名称',
     introPlaceholder: '这个收藏夹收什么（可选）',
     untitledPost: '无标题图文',
     ownerSuffix: '的收藏夹',
@@ -170,5 +150,93 @@ export default {
   },
   decoration: {
     badgeLimit: '最多佩戴 {limit} 枚徽章',
+  },
+  setting: {
+    nav: {
+      profile: '个人资料',
+      account: '账号安全',
+      preference: '内容偏好',
+      notification: '消息提醒',
+    },
+    profile: {
+      description: '在此页面更新你的个人资料，所有更改需点击 保存修改 按钮后才能生效',
+      avatarHint: '支持 JPG / PNG / WebP，展示为圆形',
+      avatarButton: '更换头像',
+      avatarCrop: '裁剪头像',
+      cover: '个人主页封面',
+      coverHint: '建议 6:1（如 3000×500），展示在主页顶部',
+      coverCrop: '裁剪个人主页封面',
+      username: '用户名',
+      usernameOnce: '你的唯一标识，你有一次修改机会',
+      usernameLocked: '你的唯一标识，无法再次更改',
+      nicknameHint: '展示在主页和动态，可随时修改；留空则显示用户名',
+      signature: '个性签名',
+      signatureHint: '显示在你名字下方，最多 120 字',
+      bioHint: '介绍一下自己，会显示在动态侧的资料区',
+      saved: '资料已更新',
+    },
+    account: {
+      description: '前往 Hikarinagi ID 管理中心管理你的账号信息',
+      email: '当前登录邮箱',
+      manage: '前往账号管理',
+    },
+    contentLimit: {
+      help: '查看图片显示说明',
+      sexual: '成人内容',
+      violence: '血腥暴力',
+      field: '{group}：{level}',
+      options: {
+        JUST_SHOW: '直接显示',
+        SHOW_WITH_SPOILER: '模糊',
+        NEVER_SHOW_NSFW_CONTENT: '不显示',
+      },
+      rules: {
+        sexual: '成人内容：轻度为裸露，重度为性爱场景。',
+        violence: '血腥暴力：轻度为不写实的打斗与流血，重度为写实或残忍的暴力。',
+        blur: '设为「模糊」的图片，点开后可以查看；设为「不显示」的图片无法点开。',
+        none: '分级为「无」的图片总是直接显示。',
+        unrated: '未分级的图片按「成人内容：重度」处理。',
+        nsfw: '「成人内容：重度」设为「不显示」时，标为 NSFW 的作品不出现在列表、搜索与动态中。',
+        order: '同一类中，高一档的处理不能比低一档宽松。',
+      },
+      saved: '已更新图片显示设置',
+    },
+    otome: {
+      title: '乙女 / BL 内容',
+      description: '在浏览、图鉴、首页与社区动态中隐藏乙女 / BL 作品',
+      hint: '隐藏Tag中包含“乙女”或者“BL”关键词的条目。因为是通过关键词筛选，可能会存在少量误伤。',
+      toggle: '隐藏乙女 / BL 作品',
+      saved: '已更新内容偏好',
+    },
+    notify: {
+      manga: {
+        title: '漫画追更提醒',
+        description: '关注的漫画有新章节时，给你发一条站内通知',
+        off: '关闭后不再收到任何漫画更新通知',
+      },
+      novel: {
+        title: '轻小说追更提醒',
+        description: '关注的轻小说有新卷可以在线阅读时，给你发一条站内通知',
+        off: '关闭后不再收到任何轻小说更新通知',
+      },
+      enabled: '接收追更提醒',
+      sources: {
+        on_progress: { label: '我读过的作品', description: '任何我打开过、有阅读进度的作品' },
+        on_status: { label: '我标记过状态的作品', description: '按下面选中的状态筛选' },
+        on_favorite: { label: '我收藏的作品', description: '加入过收藏夹的作品' },
+      },
+      statuses: {
+        GOING: '在看',
+        PLAN: '想看',
+        COMPLETED: '看过',
+        ON_HOLD: '搁置',
+        DROPPED: '弃坑',
+      },
+      statusPlaceholder: '不按状态提醒',
+      statusLabel: '触发提醒的状态',
+      statusHint:
+        '只有被标成所选状态的作品才会触发提醒。连载中的作品被标为「看过」通常意味着已追平，所以默认也会提醒。',
+      saved: '已更新追更提醒',
+    },
   },
 }

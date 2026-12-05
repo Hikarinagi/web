@@ -9,6 +9,7 @@
   const { search, shell } = useReader()
   const { term, results, current, pinned } = search
   const lifted = computed(() => shell.chrome.value && shell.dock.value > 0)
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -21,7 +22,7 @@
     <Inline
       v-if="pinned"
       role="search"
-      aria-label="搜索结果导航"
+      :aria-label="t('lightNovelReader.search.navigation')"
       data-tour="search-bar"
       :wrap="false"
       align="center"
@@ -40,7 +41,7 @@
         </Text>
       </Inline>
       <IconButton
-        label="上一处"
+        :label="t('lightNovelReader.search.prev')"
         size="lg"
         variant="ghost"
         tone="neutral"
@@ -49,7 +50,7 @@
         <ChevronUp aria-hidden="true" />
       </IconButton>
       <IconButton
-        label="下一处"
+        :label="t('lightNovelReader.search.next')"
         size="lg"
         variant="ghost"
         tone="neutral"
@@ -58,7 +59,13 @@
         <ChevronDown aria-hidden="true" />
       </IconButton>
       <Divider orientation="vertical" class="mx-0.5 h-5 self-center" />
-      <IconButton label="关闭搜索" size="lg" variant="ghost" tone="neutral" @click="search.close()">
+      <IconButton
+        :label="t('lightNovelReader.search.close')"
+        size="lg"
+        variant="ghost"
+        tone="neutral"
+        @click="search.close()"
+      >
         <X aria-hidden="true" />
       </IconButton>
     </Inline>

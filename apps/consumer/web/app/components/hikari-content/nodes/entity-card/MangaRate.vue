@@ -10,6 +10,7 @@
 
   const props = defineProps<{ node: EditorNode }>()
   const summaries = useContentSummaries()
+  const { t } = useLocaleText()
 
   const id = computed(() => {
     const v = props.node.attrs?.manga_rate_id
@@ -21,7 +22,7 @@
   const href = computed(() =>
     summary.value ? rateWorkHref('manga_rate', summary.value.manga_id) : null,
   )
-  const title = computed(() => summary.value?.manga_title ?? '未命名作品')
+  const title = computed(() => summary.value?.manga_title ?? t('common.untitledWork'))
   const cover = computed(() => summary.value?.manga_cover ?? null)
   const hasBackdrop = computed(() => !!cover.value)
   const rate = computed(() => summary.value?.rate ?? null)
@@ -78,7 +79,7 @@
         >
           <UserName v-if="rater" :user="rater" :handle="false" class="min-w-0 shrink truncate" />
           <Text as="span" size="xs" class="shrink-0">
-            {{ rater ? '的漫画评分' : '漫画评分' }}
+            {{ rater ? t('hikariContent.card.mangaRateBy') : t('common.entityCard.manga_rate') }}
           </Text>
         </Inline>
         <Text

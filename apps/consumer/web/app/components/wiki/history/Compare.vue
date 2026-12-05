@@ -2,13 +2,14 @@
   import { Button, Card, Link, Page, PageBody, Panel } from '@hina-ui/vue'
   import { ArrowLeft } from '@lucide/vue'
   import { NuxtLink } from '#components'
-  import { versionName } from '~/features/wiki/history'
+  import { versionName } from '~/features/wiki/version-name'
   import type { ComparePageData } from '~~/server/api/pages/entries/[id]/history/compare.get'
 
   defineOptions({ name: 'WikiHistoryCompare' })
 
   const props = defineProps<{ data: ComparePageData }>()
   const { typeName } = useWikiDefinitions()
+  const { t } = useLocaleText()
   const base = computed(() => `/entries/${props.data.entry.id}/history`)
   const name = (at: string | null) => (at ? versionName(at) : '')
 </script>
@@ -16,24 +17,36 @@
 <template>
   <Page size="lg" class="max-md:py-4">
     <WikiPageHead
-      :eyebrow="`${typeName(data.entry.type)}：${data.entry.label || '未命名'}`"
-      title="两个版本的对照"
+      :eyebrow="
+        t('wiki.revision.eyebrow', {
+          type: typeName(data.entry.type),
+          label: data.entry.label || t('common.untitled'),
+        })
+      "
+      :title="t('wiki.revision.compareTitle')"
     >
       <template #actions>
         <Button :as="NuxtLink" :to="base" variant="outline" tone="neutral" size="sm">
           <template #icon><ArrowLeft /></template>
-          修改记录
+          {{ t('wiki.history.title') }}
         </Button>
       </template>
     </WikiPageHead>
     <PageBody>
-      <Panel :title="`从${name(data.comparison.from_at)}到${name(data.comparison.to_at)}`">
+      <Panel
+        :title="
+          t('wiki.revision.range', {
+            from: name(data.comparison.from_at),
+            to: name(data.comparison.to_at),
+          })
+        "
+      >
         <template #actions>
           <Link :as="NuxtLink" :to="`${base}/${data.comparison.from}`" class="text-sm">
-            较早的版本
+            {{ t('wiki.revision.earlier') }}
           </Link>
           <Link :as="NuxtLink" :to="`${base}/${data.comparison.to}`" class="text-sm">
-            较晚的版本
+            {{ t('wiki.revision.later') }}
           </Link>
         </template>
         <Card :padded="false" class="overflow-hidden">

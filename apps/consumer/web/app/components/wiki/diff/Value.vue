@@ -21,10 +21,12 @@
     withdrawal?: Withdrawal | null
   }>()
 
+  const { t } = useLocaleText()
   const describe = (statement: ComparedStatement | null) => {
     if (!statement) return ''
     const qualifier = qualifierText(statement)
-    return `${valueText(statement, props.type)}${qualifier ? `（${qualifier}）` : ''}`
+    const text = valueText(statement, props.type)
+    return qualifier ? t('wiki.merge.qualified', { text, qualifier }) : text
   }
   const removed = (statement: ComparedStatement | null) => statement?.status === 'DEPRECATED'
   const shown = computed(() => ({
@@ -34,8 +36,10 @@
   const note = computed(() => {
     const reason = props.after?.deprecation_reason
     if (removed(props.after) && !removed(props.before))
-      return reason ? `已作废，理由：${reasonLabel(reason)}` : '已作废'
-    if (removed(props.before) && !removed(props.after)) return '已恢复'
+      return reason
+        ? t('wiki.diff.withdrawnReason', { reason: reasonLabel(reason) })
+        : t('wiki.diff.withdrawn')
+    if (removed(props.before) && !removed(props.after)) return t('common.restored')
     return null
   })
   const sources = computed(() => {
@@ -72,11 +76,16 @@
       size="xs"
       tone="muted"
     >
-      说明：{{ after.deprecation_note }}
+      {{ t('wiki.diff.note', { note: after.deprecation_note }) }}
     </Text>
-    <Text v-if="kept" size="xs" tone="danger">此后已有新的修改，此处保持不变</Text>
+    <Text v-if="kept" size="xs" tone="danger">{{ t('wiki.diff.kept') }}</Text>
     <Text v-if="sources" size="xs" tone="muted">
-      来源：{{ sources.before || '无' }} → {{ sources.after || '无' }}
+      {{
+        t('wiki.diff.sources', {
+          before: sources.before || t('common.none'),
+          after: sources.after || t('common.none'),
+        })
+      }}
     </Text>
     <WikiDiffWithdrawal v-if="withdrawal" :withdrawal="withdrawal" />
   </Stack>

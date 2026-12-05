@@ -5,7 +5,7 @@
     layout: 'creator',
     middleware: 'auth',
     floatingToolbar: false,
-    title: '发起投稿',
+    title: 'common.contribution.start',
   })
 
   const { data, error, status, refresh } =

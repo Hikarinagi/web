@@ -5,6 +5,7 @@
   defineOptions({ name: 'WikiDiffImages' })
 
   defineProps<{ before: ComparedStatement['media']; after: ComparedStatement['media'] }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -12,7 +13,7 @@
     <HikariImage
       v-if="before"
       :src="before"
-      alt="修改前的图片"
+      :alt="t('wiki.diff.imageBefore')"
       preset="small"
       preview
       class="size-16 overflow-hidden rounded-sm opacity-60 ring-2 ring-danger"
@@ -22,7 +23,7 @@
     <HikariImage
       v-if="after"
       :src="after"
-      alt="修改后的图片"
+      :alt="t('wiki.diff.imageAfter')"
       preset="small"
       preview
       class="size-16 overflow-hidden rounded-sm ring-2 ring-success"

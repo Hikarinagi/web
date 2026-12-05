@@ -28,7 +28,7 @@
 
 <template>
   <Stack gap="sm">
-    <Heading :level="4" size="sm">{{ t('galgame.section.credits') }}</Heading>
+    <Heading :level="4" size="sm">{{ t('common.credits') }}</Heading>
     <DescriptionList
       orientation="horizontal"
       class="gap-x-4 gap-y-2 text-sm [&_dd]:text-fg [&_dt]:w-20 [&_dt]:font-normal [&_dt]:text-muted"

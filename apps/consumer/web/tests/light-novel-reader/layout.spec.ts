@@ -64,9 +64,9 @@ describe('locatorOf', () => {
 
 describe('reader themes', () => {
   it('follows the system between the default and the night theme', () => {
-    expect(readerTheme(READER_SYSTEM_THEME, false).label).toBe('默认')
-    expect(readerTheme(READER_SYSTEM_THEME, true).label).toBe('夜间')
-    expect(readerTheme(2, true).label).toBe('暖米')
+    expect(translate(readerTheme(READER_SYSTEM_THEME, false).label)).toBe('默认')
+    expect(translate(readerTheme(READER_SYSTEM_THEME, true).label)).toBe('夜间')
+    expect(translate(readerTheme(2, true).label)).toBe('暖米')
   })
 
   it('colours the shell after the chosen theme, above the site dark mode', () => {

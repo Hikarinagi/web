@@ -11,6 +11,7 @@
   const { refresh: refreshCatalog } = useUserEmojiCatalog()
   const { confirm } = useHikariConfirm()
   const unsubscribingId = ref<number | null>(null)
+  const { t } = useLocaleText()
 
   watch(
     () => store.open,
@@ -36,10 +37,10 @@
 
   function onUnsubscribeRequest(id: number, name: string) {
     confirm({
-      title: '取消订阅',
-      description: `确认取消订阅「${name}」？取消后该贴纸包将不再出现在编辑器中。`,
-      confirmText: '取消订阅',
-      cancelText: '保留',
+      title: t('emoji.subscription.unsubscribe'),
+      description: t('emoji.subscription.unsubscribeConfirm', { name }),
+      confirmText: t('emoji.subscription.unsubscribe'),
+      cancelText: t('common.keep'),
       onConfirm: () => performUnsubscribe(id),
     })
   }
@@ -47,7 +48,7 @@
 
 <template>
   <Stack gap="none" class="gap-3">
-    <Text as="p" size="sm" tone="muted">你订阅的他人公开贴纸包，取消订阅后将从编辑器中移除。</Text>
+    <Text as="p" size="sm" tone="muted">{{ t('emoji.subscription.intro') }}</Text>
 
     <Stack v-if="!loaded" gap="sm">
       <Skeleton class="h-16" />
@@ -57,8 +58,8 @@
     <Empty
       v-else-if="subscriptions.length === 0"
       size="sm"
-      title="还没有订阅任何贴纸包"
-      description="在文章/图文里 hover 别人的贴纸即可订阅"
+      :title="t('emoji.subscription.empty')"
+      :description="t('emoji.subscription.emptyHint')"
       class="rounded-lg border border-dashed border-line py-10"
     >
       <template #icon><Sticker /></template>

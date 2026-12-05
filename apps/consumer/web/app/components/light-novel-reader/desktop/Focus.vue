@@ -12,6 +12,7 @@
   const { shell, location, bookmarks, engine } = useReader()
   const { title, current, laid, position } = location
   const { marked } = bookmarks
+  const { t } = useLocaleText()
   const zone = useTemplateRef('zone')
   const hovered = useElementHover(() => zone.value?.$el as HTMLElement | undefined, {
     delayLeave: 1000,
@@ -24,7 +25,12 @@
 
 <template>
   <Stack ref="zone" gap="none" align="center" class="absolute inset-x-0 top-0 z-20 min-h-6">
-    <Progress :value="percent ?? 0" size="sm" aria-label="全书进度" class="w-full rounded-none" />
+    <Progress
+      :value="percent ?? 0"
+      size="sm"
+      :aria-label="t('lightNovelReader.focus.progress')"
+      class="w-full rounded-none"
+    />
     <Transition
       enter-active-class="hn-transition ease-(--hn-ease-enter)"
       leave-active-class="hn-transition ease-(--hn-ease-exit)"
@@ -33,12 +39,12 @@
     >
       <Toolbar
         v-if="hovered"
-        label="专注模式工具条"
+        :label="t('lightNovelReader.focus.toolbar')"
         size="sm"
         class="mt-3 max-w-[calc(100%-(--spacing(8)))] rounded-full shadow-lg"
       >
         <ToolbarButton
-          label="返回分卷详情"
+          :label="t('lightNovelReader.backToVolume')"
           :as="NuxtLink"
           :to="`/light-novel-volumes/${data.volume.id}`"
         >
@@ -46,21 +52,21 @@
         </ToolbarButton>
         <Text size="sm" truncate class="min-w-0 px-1">{{ title || current?.label }}</Text>
         <Text v-if="percent !== null" size="sm" tone="muted" class="shrink-0 px-1 tabular-nums">
-          全书 {{ percent }}%
+          {{ t('lightNovelReader.focus.percent', { percent }) }}
         </Text>
         <ToolbarButton
-          :label="marked ? '移除书签' : '添加书签'"
+          :label="t(marked ? 'lightNovelReader.bookmark.remove' : 'lightNovelReader.bookmark.add')"
           :aria-pressed="marked"
           :disabled="engine.phase.value !== 'ready'"
           @click="bookmarks.toggle()"
         >
           <Bookmark :fill="marked ? 'currentColor' : 'none'" aria-hidden="true" />
         </ToolbarButton>
-        <ToolbarButton label="阅读设置" @click="shell.togglePanel('settings')">
+        <ToolbarButton :label="t('common.reader.settings')" @click="shell.togglePanel('settings')">
           <Type aria-hidden="true" />
         </ToolbarButton>
         <ToolbarButton variant="soft" class="shrink-0" @click="shell.toggleFocus()">
-          退出专注模式
+          {{ t('lightNovelReader.focus.exit') }}
           <template #trailing><Kbd>F</Kbd></template>
         </ToolbarButton>
       </Toolbar>

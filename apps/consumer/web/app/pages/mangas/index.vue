@@ -13,10 +13,10 @@
     () => refresh(),
   )
 
+  const { t } = useLocaleText()
   useHikariSeoMeta({
-    title: '漫画',
-    description: () =>
-      '在线浏览漫画库，收录连载与完结漫画的作品信息、章节更新与连载杂志，找到你下一部想看的漫画。',
+    title: t('layout.nav.manga'),
+    description: () => t('mangas.index.description'),
   })
 </script>
 

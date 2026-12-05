@@ -6,11 +6,12 @@
   definePageMeta({
     layout: 'creator',
     floatingToolbar: false,
-    title: '漫画投稿审核',
+    title: 'common.contribution.mangaReview',
     middleware: ['auth', 'creator-permission'],
     requiredPermission: WORKBENCH_PERMISSIONS.REVIEW_MANGA,
   })
 
+  const { t } = useLocaleText()
   const page = ref(1)
   const requestUrl = computed<`/api/pages/${string}`>(
     () => `/api/pages/create/manga-review?page=${page.value}`,
@@ -26,11 +27,11 @@
     v-else-if="data"
     v-model:page="page"
     purpose="review"
-    title="待审核的漫画投稿"
+    :title="t('create.review.manga')"
     :icon="BookImage"
     :list="data.projects"
     :loading="pending"
-    empty-text="没有待审核的投稿"
+    :empty-text="t('create.review.empty')"
     @changed="refresh"
   />
 </template>

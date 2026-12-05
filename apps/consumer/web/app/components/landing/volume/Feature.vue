@@ -78,7 +78,7 @@
     <Inline gap="sm" :wrap="false" class="col-span-2 sm:col-span-1 sm:col-start-2 sm:pb-1">
       <Button v-if="volume.readable" :as="NuxtLink" :to="`/light-novel-volumes/${volume.id}/read`">
         <template #icon><BookOpen /></template>
-        {{ t('landing.volumeFeature.read') }}
+        {{ t('common.read') }}
       </Button>
       <LandingVolumeMark v-else :key="volume.series.id" :light-novel-id="volume.series.id" />
       <Button

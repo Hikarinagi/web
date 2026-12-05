@@ -17,9 +17,7 @@
   const { state } = useCreatorSidebar()
   const { t } = useLocaleText()
   const { currentRoute: route } = useRouter()
-  const title = computed(
-    () => (route.value.meta.title as string | undefined) ?? t('common.section.creator'),
-  )
+  const title = computed(() => t(route.value.meta.title ?? 'common.section.creator'))
   const content = useTemplateRef<ComponentPublicInstance>('content')
   useTabRouter()
   useTabLinks()

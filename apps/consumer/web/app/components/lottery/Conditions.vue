@@ -40,7 +40,7 @@
           :loading="followPending"
           @click="$emit('follow')"
         >
-          {{ t('lottery.follow') }}
+          {{ t('common.follow') }}
         </Button>
         <Button
           v-else-if="item.kind === 'COMMENT' && home"

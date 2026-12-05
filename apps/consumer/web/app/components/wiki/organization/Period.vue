@@ -7,6 +7,7 @@
   const props = defineProps<{ row: RelationRow | null }>()
   const open = defineModel<boolean>('open', { required: true })
   const emit = defineEmits<{ done: [period: RelationRow['period']] }>()
+  const { t } = useLocaleText()
   const period = ref<RelationRow['period']>({
     period_from: null,
     period_from_precision: null,
@@ -25,7 +26,7 @@
 </script>
 
 <template>
-  <Dialog v-model:open="open" title="修改期间" size="md">
+  <Dialog v-model:open="open" :title="t('wiki.organization.editPeriod')" size="md">
     <template #content>
       <Stack gap="md">
         <Text v-if="row" size="sm" lang="ja">{{ row.other.label }}</Text>
@@ -33,8 +34,10 @@
       </Stack>
     </template>
     <template #footer>
-      <Button variant="ghost" tone="neutral" @click="open = false">取消</Button>
-      <Button @click="confirm">确定</Button>
+      <Button variant="ghost" tone="neutral" @click="open = false">
+        {{ t('common.cancel') }}
+      </Button>
+      <Button @click="confirm">{{ t('common.confirm') }}</Button>
     </template>
   </Dialog>
 </template>

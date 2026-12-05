@@ -5,7 +5,7 @@
     layout: 'creator',
     middleware: ['auth', 'wiki-editor-content-limit'],
     floatingToolbar: false,
-    title: '修改记录',
+    title: 'wiki.history.title',
     fill: true,
   })
 
@@ -21,13 +21,13 @@
     loading: () => pending.value && !data.value,
     title: () =>
       data.value
-        ? t('wiki.history.of', { title: data.value.title || t('wiki.check.untitled') })
+        ? t('wiki.history.of', { title: data.value.title || t('common.untitled') })
         : t('wiki.history.title'),
     crumbs: () =>
       data.value
         ? [
             {
-              label: data.value.title || t('wiki.check.untitled'),
+              label: data.value.title || t('common.untitled'),
               to: `/entries/${String(route.params.id)}/edit`,
             },
             { label: t('wiki.history.title') },

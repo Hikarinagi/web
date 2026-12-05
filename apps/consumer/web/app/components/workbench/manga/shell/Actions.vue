@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { Inline } from '@hina-ui/vue'
   import { useMangaEditor } from '~/features/workbench/manga/composables/editor-context'
-  import { MANGA_GUIDE } from '~/features/workbench/manga/guide'
+  import { mangaGuide } from '~/features/workbench/manga/guide'
   import { projectEpisode } from '~/features/workbench/manga/series'
   import type {
     BackendMangaPage,
@@ -16,28 +16,35 @@
   }>()
   const emit = defineEmits<{ changed: []; manage: [action: string] }>()
 
+  const { t } = useLocaleText()
   const { uploading } = useMangaEditor().upload
   const translation = computed(() => props.project.mode === 'TRANSLATION')
+  const guide = computed(() => mangaGuide()[props.project.mode])
   const blocker = computed(() => {
-    if (uploading.value) return '上传完成后可提交'
-    if (!props.pages.length) return '还没有页面'
+    if (uploading.value) return t('workbench.manga.actions.uploading')
+    if (!props.pages.length) return t('workbench.manga.actions.noPages')
     if (props.tasks.some(task => task.status === 'PENDING' || task.status === 'RUNNING')) {
-      return '页面任务完成后可提交'
+      return t('workbench.manga.actions.tasks')
     }
     const missing = props.pages.filter(page => !page.rendered_url).length
-    return translation.value && missing > 0 ? `${missing} 页仍然没有成品图` : ''
+    return translation.value && missing > 0
+      ? t('workbench.manga.actions.unrendered', { count: missing })
+      : ''
   })
   const submitHint = computed(() =>
     props.project.placement_complete && props.project.replaces
-      ? `审核通过后，上传的图片将替换${projectEpisode(props.project)}现有的 ${props.project.replaces.page_count} 页。`
+      ? t('workbench.manga.actions.replaces', {
+          episode: projectEpisode(props.project),
+          count: props.project.replaces.page_count,
+        })
       : undefined,
   )
 </script>
 
 <template>
   <Inline gap="xs" align="center" :wrap="false" class="shrink-0">
-    <Question title="使用说明" size="lg" aria-label="查看使用说明">
-      <WorkbenchGuide :sections="MANGA_GUIDE[project.mode]" />
+    <Question :title="t('workbench.guide.title')" size="lg" :aria-label="t('workbench.guide.view')">
+      <WorkbenchGuide :sections="guide" />
     </Question>
     <WorkbenchMangaPageTaskMenu
       v-if="translation && pages.length"

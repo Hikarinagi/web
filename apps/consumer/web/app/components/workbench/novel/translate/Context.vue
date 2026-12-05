@@ -30,6 +30,7 @@
     readonly: boolean
   }>()
   const emit = defineEmits<{ useText: [text: string]; changed: [] }>()
+  const { t } = useLocaleText()
 
   const auth = useAuthStore()
   const hits = computed(() => {
@@ -50,19 +51,23 @@
   <Stack gap="none" class="h-full">
     <Inline gap="sm" align="center" class="h-11 shrink-0 border-b border-line px-4">
       <Text size="sm" weight="semibold">
-        {{ number === null ? '参考资料' : `第 ${number} 段` }}
+        {{
+          number === null
+            ? t('workbench.novel.translate.reference')
+            : t('workbench.novel.segmentNumber', { number })
+        }}
       </Text>
     </Inline>
     <Empty
       v-if="!segment"
-      title="单击一个段落即可在此处查看其参考资料。"
+      :title="t('workbench.novel.translate.referenceEmpty')"
       size="sm"
       class="flex-1"
     />
     <ScrollArea v-else class="min-h-0 flex-1">
       <Stack gap="none" class="divide-y divide-line [&>*]:px-4 [&>*]:py-3.5">
         <Stack v-if="hits.length" gap="sm">
-          <Heading :level="3" size="sm">术语</Heading>
+          <Heading :level="3" size="sm">{{ t('workbench.novel.translate.terms') }}</Heading>
           <Inline
             v-for="term in hits"
             :key="term.id"
@@ -73,16 +78,27 @@
             :wrap="false"
           >
             <Text size="sm" class="min-w-0">
-              {{ term.source }} → {{ term.forbidden ? `禁用 ${term.target}` : term.target }}
+              {{ term.source }} →
+              {{
+                term.forbidden
+                  ? t('workbench.novel.translate.forbiddenTarget', { target: term.target })
+                  : term.target
+              }}
             </Text>
             <Tag size="sm" :tone="term.forbidden ? 'danger' : 'neutral'">
-              {{ term.forbidden ? '禁用' : term.character_id ? '角色' : '通用' }}
+              {{
+                term.forbidden
+                  ? t('workbench.glossary.table.forbidden')
+                  : term.character_id
+                    ? t('common.kind.character')
+                    : t('workbench.glossary.table.general')
+              }}
             </Tag>
           </Inline>
         </Stack>
         <Stack v-if="draft" gap="sm">
           <Inline gap="sm" align="center" justify="between">
-            <Heading :level="3" size="sm">机翻原稿</Heading>
+            <Heading :level="3" size="sm">{{ t('workbench.novel.translate.draft') }}</Heading>
             <Button
               v-if="!readonly"
               size="sm"
@@ -91,7 +107,7 @@
               @click="emit('useText', draft)"
             >
               <template #icon><RotateCcw /></template>
-              恢复机翻
+              {{ t('workbench.novel.translate.restoreDraft') }}
             </Button>
           </Inline>
           <WorkbenchMarkupText
@@ -102,7 +118,7 @@
           />
         </Stack>
         <Stack v-if="others.length" gap="sm">
-          <Heading :level="3" size="sm">译文和校对</Heading>
+          <Heading :level="3" size="sm">{{ t('workbench.novel.translate.candidates') }}</Heading>
           <WorkbenchNovelTranslatePanelCandidates
             :project="project"
             :segment="segment"
@@ -115,14 +131,14 @@
           @use-text="value => emit('useText', value)"
         />
         <Stack gap="sm">
-          <Heading :level="3" size="sm">批注</Heading>
+          <Heading :level="3" size="sm">{{ t('workbench.novel.translate.notes') }}</Heading>
           <WorkbenchNovelTranslatePanelNotes :segment-id="segment.id" />
         </Stack>
         <Collapsible>
           <Stack gap="sm" align="start">
             <CollapsibleTrigger as-child>
               <Button variant="link" tone="neutral" size="sm">
-                修订历史
+                {{ t('workbench.novel.translate.history') }}
                 <template #trailing><DisclosureIcon /></template>
               </Button>
             </CollapsibleTrigger>

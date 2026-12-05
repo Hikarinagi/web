@@ -118,12 +118,14 @@
   <Stack gap="md">
     <Affix class="z-10">
       <Inline gap="md" align="center" class="bg-canvas py-2">
-        <Heading :level="2" size="xs" class="shrink-0">出场角色 {{ rows.length }}</Heading>
+        <Heading :level="2" size="xs" class="shrink-0">
+          {{ t('wiki.work.castCount', { count: rows.length }) }}
+        </Heading>
         <WikiFieldRule v-if="clauses.length" :label="t('wiki.part.cast')" :clauses="clauses" />
         <SearchInput
           v-model="filter"
-          aria-label="筛选出场角色"
-          placeholder="按名字或配音筛选"
+          :aria-label="t('wiki.work.filter')"
+          :placeholder="t('wiki.work.filterPlaceholder')"
           class="min-w-0 flex-1 @max-md:order-last @max-md:basis-full"
         />
         <Button
@@ -138,7 +140,9 @@
         </Button>
       </Inline>
     </Affix>
-    <Text v-if="filter && !shown.length" size="sm" tone="muted">无符合条件的出场角色</Text>
+    <Text v-if="filter && !shown.length" size="sm" tone="muted">
+      {{ t('wiki.work.noMatch') }}
+    </Text>
     <template v-else>
       <Card v-if="shown.length" :padded="false" class="px-1 pb-1">
         <WikiWorkCastGroup

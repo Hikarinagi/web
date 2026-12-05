@@ -52,7 +52,7 @@ export function useProfileForm(user: CurrentUser) {
         },
       })
       auth.setUser(updated)
-      toast.success(translate('setting.profile.saved'))
+      toast.success(translate('space.setting.profile.saved'))
     } catch (error) {
       form.value?.setErrors(getFieldErrors(error))
     } finally {

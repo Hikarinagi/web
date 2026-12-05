@@ -88,7 +88,7 @@
             <TableRow>
               <TableHead>{{ t('common.works') }}</TableHead>
               <TableHead class="hidden md:table-cell">
-                {{ t('org.serials.author') }}
+                {{ t('common.author') }}
               </TableHead>
               <TableHead align="end" class="hidden md:table-cell">
                 {{ t('org.serials.period') }}

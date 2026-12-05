@@ -46,7 +46,9 @@ export const poll: EditorPlugin = {
   extensions: () => [PollNode],
   toolbarItem: {
     icon: Vote,
-    tooltip: '插入投票',
+    get tooltip() {
+      return translate('common.editor.poll')
+    },
     onClick: editor => openPollInsert(editor),
   },
 }

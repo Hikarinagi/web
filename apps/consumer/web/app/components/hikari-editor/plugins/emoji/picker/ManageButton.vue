@@ -4,12 +4,13 @@
   defineOptions({ name: 'HikariEditorPluginsEmojiPickerManageButton' })
 
   const store = useEmojiManageStore()
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <IconButton
     login-required
-    label="管理贴纸包"
+    :label="t('hikariEditor.emoji.manage')"
     side="bottom"
     class="shrink-0"
     @click="store.show()"

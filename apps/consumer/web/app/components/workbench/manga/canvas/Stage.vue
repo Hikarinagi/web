@@ -28,6 +28,7 @@
   }>()
 
   const auth = useAuthStore()
+  const { t } = useLocaleText()
   const viewport = useTemplateRef<HTMLDivElement>('viewport')
   const surface = useTemplateRef<SVGSVGElement>('surface')
   const canvas = useTemplateRef<HTMLCanvasElement>('canvas')
@@ -103,7 +104,7 @@
         if (ticket !== renders || !canvas.value) return
         await renderTypeset(canvas.value, image, props.typeset)
       } catch {
-        if (ticket === renders) toast.danger('生成嵌字预览失败。请刷新页面并重试。')
+        if (ticket === renders) toast.danger(t('workbench.manga.canvas.previewFailed'))
       }
     },
     { debounce: 300, deep: true, immediate: true },

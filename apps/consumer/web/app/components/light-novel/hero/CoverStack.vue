@@ -9,6 +9,7 @@
     title: string
   }>()
 
+  const { t } = useLocaleText()
   const covers = computed(() => {
     const items = props.volumes.slice(-3).map(volume => volume.display_cover)
     return items.length ? items : [props.fallback]
@@ -39,7 +40,12 @@
       alt=""
       class="absolute! inset-0 translate-x-1.5 -translate-y-1.5 brightness-90 lg:translate-x-2 lg:-translate-y-2"
     />
-    <EntryBookCover :media="front" :alt="`${title} 封面`" preload class="shadow-2xl">
+    <EntryBookCover
+      :media="front"
+      :alt="t('common.coverAlt', { title })"
+      preload
+      class="shadow-2xl"
+    >
       <NsfwControl :images="allCovers" class="absolute bottom-2 left-3" />
     </EntryBookCover>
   </Stack>

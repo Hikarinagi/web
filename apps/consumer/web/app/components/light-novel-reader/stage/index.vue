@@ -14,6 +14,7 @@
   const { phase } = engine
   const pointer = useMediaQuery('(hover: hover) and (pointer: fine)')
   const hover = ref<'prev' | 'next' | null>(null)
+  const { t } = useLocaleText()
   const arrows = computed(
     () =>
       pointer.value &&
@@ -74,7 +75,7 @@
       <LightNovelReaderStagePicture />
       <template v-if="arrows">
         <IconButton
-          label="上一页"
+          :label="t('common.prevPage')"
           variant="soft"
           pill
           size="lg"
@@ -84,7 +85,7 @@
           <ChevronLeft aria-hidden="true" />
         </IconButton>
         <IconButton
-          label="下一页"
+          :label="t('common.nextPage')"
           variant="soft"
           pill
           size="lg"

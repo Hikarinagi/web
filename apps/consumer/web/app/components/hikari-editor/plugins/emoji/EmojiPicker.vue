@@ -12,6 +12,7 @@
 
   const props = defineProps<{ editor: Editor }>()
 
+  const { t } = useLocaleText()
   const { closeOverlay } = useEditorOverlays()
   const { sets, refresh: refreshCatalog } = useUserEmojiCatalog()
   const { items: recent, loaded: recentLoaded, refresh: refreshRecent } = useEmojiRecent()
@@ -35,8 +36,6 @@
     if (!docRef) return
     const fromCatalog = sets.value.find(s => s.name === setName)
     if (!fromCatalog) return
-    // upsert by id:线程已有的 set 可能是后端按已用 code 裁剪过的
-    // 直接替换为目录里的完整集，保证刚选中的表情(及 src)进入 doc 快照
     docRef.value = [
       ...docRef.value.filter(s => s.id !== fromCatalog.id),
       {
@@ -99,7 +98,7 @@
     </HikariEditorPluginsEmojiPickerTabBar>
 
     <ScrollArea ref="scrollerRef" class="min-h-0 grow sm:h-80 sm:grow-0">
-      <HikariEditorPluginsEmojiPickerSection id="recent" title="最近使用">
+      <HikariEditorPluginsEmojiPickerSection id="recent" :title="t('hikariEditor.emoji.recent')">
         <SimpleGrid v-if="!recentLoaded" min="2.5rem" gap="xs" class="p-1">
           <Center v-for="i in 14" :key="i" class="size-10">
             <Skeleton class="size-8 rounded-sm" />

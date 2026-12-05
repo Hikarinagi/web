@@ -6,6 +6,7 @@
   defineOptions({ name: 'HikariEditorUndoRedo' })
 
   const props = defineProps<{ editor: Editor | null }>()
+  const { t } = useLocaleText()
 
   const canUndo = computed(() => props.editor?.can().undo() ?? false)
   const canRedo = computed(() => props.editor?.can().redo() ?? false)
@@ -22,7 +23,7 @@
 <template>
   <Inline align="center" gap="xs" :wrap="false">
     <IconButton
-      label="撤销"
+      :label="t('common.undo')"
       tooltip
       side="top"
       size="sm"
@@ -33,7 +34,7 @@
       <Undo2 />
     </IconButton>
     <IconButton
-      label="重做"
+      :label="t('hikariEditor.redo')"
       tooltip
       side="top"
       size="sm"

@@ -5,13 +5,14 @@
 
   const props = defineProps<{ project: WorkbenchProjectPageData['project']; hasEpub: boolean }>()
   const emit = defineEmits<{ preview: [draft: NovelImportDraft]; created: [] }>()
+  const { t } = useLocaleText()
 
   const busy = ref(false)
   const blankOpen = ref(false)
   const translation = computed(() => props.project.mode === 'TRANSLATION')
   const intro = computed(
     () =>
-      `${translation.value ? 'EPUB 文件按原书的目录分成章节。当项目发布时，译文被写回原书，并保留其所有格式。' : ''}TXT 文件按章节标题分为章节，并按换行符分为段落。选择文件后，会显示章节，以便你可以在导入之前查看它们。`,
+      `${translation.value ? t('workbench.novel.import.epubIntro') : ''}${t('workbench.novel.import.txtIntro')}`,
   )
   const manage = computed(
     () =>
@@ -38,7 +39,7 @@
           '/api/v3/novel-projects/{project_id}/import/current/preview',
           { path },
         )
-        emit('preview', { preview, file: null, name: '本网站现有的 EPUB' })
+        emit('preview', { preview, file: null, name: t('workbench.novel.import.current') })
       }
     } finally {
       busy.value = false
@@ -55,7 +56,9 @@
   <Card>
     <Stack v-if="manage" gap="lg" align="center" class="py-10">
       <Stack gap="xs" align="center" class="text-center">
-        <Heading :level="3" size="md">{{ translation ? '导入原文' : '导入正文' }}</Heading>
+        <Heading :level="3" size="md">
+          {{ translation ? t('workbench.novel.importSource') : t('workbench.novel.importText') }}
+        </Heading>
         <Text size="sm" tone="muted" class="max-w-2xl">{{ intro }}</Text>
       </Stack>
       <FileUpload
@@ -63,22 +66,22 @@
         :list="false"
         accept=".epub,.txt"
         :loading="busy"
-        aria-label="选择 EPUB 或 TXT 文件"
+        :aria-label="t('workbench.novel.import.pickBook')"
         class="w-full max-w-xl"
         @update:model-value="pick"
       >
-        将 EPUB 或 TXT 文件拖至此处，或单击选择文件
+        {{ t('workbench.novel.import.drop') }}
       </FileUpload>
       <Inline v-if="!translation" gap="sm" justify="center">
         <Button v-if="hasEpub" variant="soft" :disabled="busy" @click="load(null)">
-          导入网站上已有的电子书
+          {{ t('workbench.novel.import.fromSite') }}
         </Button>
         <Button variant="outline" tone="neutral" :disabled="busy" @click="blankOpen = true">
-          手动输入
+          {{ t('workbench.novel.import.manual') }}
         </Button>
       </Inline>
     </Stack>
-    <Empty v-else title="还没有正文" />
+    <Empty v-else :title="t('workbench.novel.noText')" />
     <WorkbenchChapterFormDialog
       v-model:visible="blankOpen"
       :project-id="project.id"

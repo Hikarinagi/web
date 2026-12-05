@@ -9,6 +9,7 @@
 
   const props = defineProps<{ node: EditorNode }>()
   const summaries = useContentSummaries()
+  const { t } = useLocaleText()
 
   const id = computed(() => {
     const v = props.node.attrs?.character_id
@@ -18,7 +19,7 @@
     id.value !== null ? (summaries.value.characters.get(id.value) ?? null) : null,
   )
   const href = computed(() => (summary.value ? entityHref('character', summary.value.id) : null))
-  const name = computed(() => summary.value?.name ?? '未知角色')
+  const name = computed(() => summary.value?.name ?? t('hikariContent.card.unknownCharacter'))
   const image = computed(() => summary.value?.image?.src ?? null)
 </script>
 
@@ -42,7 +43,9 @@
         <Text as="span" weight="semibold" truncate class="text-(--editor-text-color)">
           {{ name }}
         </Text>
-        <Text as="span" size="xs" class="text-(--editor-text-muted)">角色</Text>
+        <Text as="span" size="xs" class="text-(--editor-text-muted)">
+          {{ t('common.entityCard.character') }}
+        </Text>
       </Stack>
     </Inline>
   </HikariContentNodesEntityCardContainer>

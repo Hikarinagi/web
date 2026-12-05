@@ -37,22 +37,6 @@ export interface MangaTourContext {
   narrow: boolean
 }
 
-const TAP_COPY = {
-  rtl: {
-    touch: '点击左侧前往下一页，点击右侧回到上一页。也可左右滑动。',
-    mouse: '点击左侧前往下一页，点击右侧回到上一页。也可使用方向键或空格键。',
-  },
-  ltr: {
-    touch: '点击右侧前往下一页，点击左侧回到上一页。也可左右滑动。',
-    mouse: '点击右侧前往下一页，点击左侧回到上一页。也可使用方向键或空格键。',
-  },
-}
-
-const SWIPE_COPY = {
-  rtl: '向右滑动前往下一页，向左滑动回到上一页。',
-  ltr: '向左滑动前往下一页，向右滑动回到上一页。',
-}
-
 export function mangaTourSteps(context: MangaTourContext): MangaTourStep[] {
   const { coarsePointer, zoomable, mode, direction, tapSides, narrow } = context
   const paged = mode === 'paged'
@@ -65,8 +49,8 @@ export function mangaTourSteps(context: MangaTourContext): MangaTourStep[] {
   if (!paged) {
     steps.push({
       key: 'scroll',
-      title: '阅读',
-      description: coarsePointer ? '上下滑动即可连续阅读。' : '使用鼠标滚轮即可连续阅读。',
+      title: translate('common.read'),
+      description: translate(`manga.reader.tour.scroll.${device}`),
       target: 'page',
       side: narrow ? 'bottom' : 'right',
       padding: 0,
@@ -75,8 +59,8 @@ export function mangaTourSteps(context: MangaTourContext): MangaTourStep[] {
   } else if (sides) {
     steps.push({
       key: 'tap',
-      title: '翻页',
-      description: TAP_COPY[direction][device],
+      title: translate('common.reader.paged'),
+      description: translate(`manga.reader.tour.tap.${direction}.${device}`),
       target: 'next',
       side: beside,
       align: narrow ? (rtl ? 'start' : 'end') : 'center',
@@ -86,10 +70,10 @@ export function mangaTourSteps(context: MangaTourContext): MangaTourStep[] {
   } else {
     steps.push({
       key: 'swipe',
-      title: '翻页',
+      title: translate('common.reader.paged'),
       description: coarsePointer
-        ? SWIPE_COPY[direction]
-        : '拖动页面或使用方向键翻页。空格键前往下一页。',
+        ? translate(`manga.reader.tour.swipe.${direction}`)
+        : translate('manga.reader.tour.drag'),
       target: 'page',
       side: beside,
       padding: 0,
@@ -100,10 +84,8 @@ export function mangaTourSteps(context: MangaTourContext): MangaTourStep[] {
   if (paged && zoomable) {
     steps.push({
       key: 'zoom',
-      title: '缩放',
-      description: coarsePointer
-        ? '双击放大，拖动移动画面，再次双击即可缩小。也可使用双指缩放。'
-        : '双击放大，拖动移动画面，再次双击即可缩小。也可按住 Ctrl 并使用鼠标滚轮。',
+      title: translate('manga.reader.tour.zoom'),
+      description: translate(`manga.reader.tour.zoomHint.${device}`),
       target: 'page',
       side: beside,
       padding: 0,
@@ -114,8 +96,10 @@ export function mangaTourSteps(context: MangaTourContext): MangaTourStep[] {
   steps.push(
     {
       key: 'toolbar',
-      title: '工具栏',
-      description: sides ? '点击屏幕中央可显示或隐藏工具栏。' : '点击页面可显示或隐藏工具栏。',
+      title: translate('common.reader.toolbar'),
+      description: sides
+        ? translate('manga.reader.tour.toolbarHint.sides')
+        : translate('manga.reader.tour.toolbarHint.page'),
       target: sides ? 'center' : 'page',
       side: narrow ? 'bottom' : 'right',
       padding: 0,
@@ -123,18 +107,18 @@ export function mangaTourSteps(context: MangaTourContext): MangaTourStep[] {
     },
     {
       key: 'pager',
-      title: '跳页',
-      description: '拖动进度条可预览页面，松开即可跳转。点击页码可输入页码。',
+      title: translate('manga.reader.tour.pager'),
+      description: translate('manga.reader.tour.pagerHint'),
       target: 'pager',
       side: 'top',
       chrome: true,
     },
     {
       key: 'settings',
-      title: '阅读设置',
+      title: translate('common.reader.settings'),
       description: paged
-        ? '可在此更改阅读方式、翻页方向和点击两侧翻页。点击底部的「操作说明」可再次观看本引导。'
-        : '可在此更改阅读方式和其他设置。点击底部的「操作说明」可再次观看本引导。',
+        ? translate('manga.reader.tour.settingsHint.paged')
+        : translate('manga.reader.tour.settingsHint.scroll'),
       target: 'settings',
       side: narrow ? 'top' : 'bottom',
       align: 'end',

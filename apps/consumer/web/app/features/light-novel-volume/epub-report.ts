@@ -1,4 +1,5 @@
 import type { components } from '@hikarinagi/api-contract/v3'
+import type { MessageKey } from '~~/i18n/keys'
 
 export type EpubReportBody = components['schemas']['EpubReportDto']
 export type EpubReportReason = EpubReportBody['reason']
@@ -6,13 +7,13 @@ export type EpubReportReason = EpubReportBody['reason']
 type ReportableReason = Exclude<EpubReportReason, 'MISSING'>
 
 const EPUB_REPORT_REASON_LABELS = {
-  WRONG_VOLUME: '卷号 / 卷名错误',
-  BUNDLE: '是合集打包，非单卷',
-  JAPANESE_ORIGINAL: '日文原版，非中文翻译',
-  MACHINE_TRANSLATION: '机翻',
-  CORRUPT: '文件损坏 / 无法阅读',
-  OTHER: '我有更好的版本 / 其他',
-} satisfies Record<ReportableReason, string>
+  WRONG_VOLUME: 'lightNovelVolume.epubReport.reason.WRONG_VOLUME',
+  BUNDLE: 'lightNovelVolume.epubReport.reason.BUNDLE',
+  JAPANESE_ORIGINAL: 'lightNovelVolume.epubReport.reason.JAPANESE_ORIGINAL',
+  MACHINE_TRANSLATION: 'lightNovelVolume.epubReport.reason.MACHINE_TRANSLATION',
+  CORRUPT: 'lightNovelVolume.epubReport.reason.CORRUPT',
+  OTHER: 'lightNovelVolume.epubReport.reason.OTHER',
+} satisfies Record<ReportableReason, MessageKey>
 
 export const EPUB_REPORT_REASON_VALUES = Object.keys(EPUB_REPORT_REASON_LABELS) as [
   ReportableReason,

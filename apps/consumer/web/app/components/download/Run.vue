@@ -17,11 +17,11 @@
       case 'saving':
         return props.run.location
           ? t('download.run.savingTo', { location: props.run.location })
-          : t('download.run.saving')
+          : t('common.saving')
       case 'paused':
         return t('download.state.paused')
       case 'done':
-        return t('download.run.saved')
+        return t('common.saved')
       default:
         return t('download.run.interrupted')
     }
@@ -51,7 +51,7 @@
       case 'saving':
         return `${file.bytes ? Math.round((file.written / file.bytes) * 100) : 0}%`
       case 'done':
-        return t('download.run.saved')
+        return t('common.saved')
       case 'error':
         return t('download.run.failed')
     }

@@ -66,7 +66,7 @@
       <Inline align="baseline" gap="sm">
         <Heading :level="1" size="2xl">
           <template v-if="state.q">{{ t('search.resultsOf', { q: state.q }) }}</template>
-          <template v-else>{{ t('layout.search.label') }}</template>
+          <template v-else>{{ t('common.search') }}</template>
         </Heading>
         <Text as="span" size="sm" tone="muted" class="tabular-nums">
           {{ t('search.results.total', { count: displayed.total }) }}

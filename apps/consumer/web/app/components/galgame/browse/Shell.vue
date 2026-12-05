@@ -80,9 +80,9 @@
     <template #filters>
       <BrowseFilterPopover
         v-model:open="tagsOpen"
-        :label="t('galgame.browse.tags')"
+        :label="t('common.tags')"
         :count="tagCount"
-        :count-label="t('galgame.browse.tagCount', { count: tagCount })"
+        :count-label="t('common.browse.tagsPicked', { count: tagCount })"
       >
         <BrowseTagPicker
           class="w-80"
@@ -94,7 +94,7 @@
         v-model:open="yearOpen"
         :label="yearLabel"
         :count="spans.length > 1 ? spans.length : 0"
-        :count-label="t('galgame.browse.yearCount', { count: spans.length })"
+        :count-label="t('common.browse.yearsPicked', { count: spans.length })"
       >
         <BrowseYearPicker
           :histogram="histogram"
@@ -116,7 +116,7 @@
     <template #sheet>
       <Stack gap="lg">
         <Stack gap="sm">
-          <Text size="sm" weight="medium">{{ t('galgame.browse.tags') }}</Text>
+          <Text size="sm" weight="medium">{{ t('common.tags') }}</Text>
           <BrowseTagPicker
             :limit="8"
             :groups="state.tag_groups"

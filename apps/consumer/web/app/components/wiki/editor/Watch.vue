@@ -12,6 +12,7 @@
     watched.value = next
   })
   const busy = ref(false)
+  const { t } = useLocaleText()
 
   async function toggle() {
     busy.value = true
@@ -29,7 +30,7 @@
 
 <template>
   <IconButton
-    :label="watched ? '取消关注' : '关注此条目'"
+    :label="watched ? t('common.unfollow') : t('wiki.editor.watch')"
     :variant="watched ? 'soft' : 'outline'"
     :tone="watched ? 'accent' : 'neutral'"
     size="sm"

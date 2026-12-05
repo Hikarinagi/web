@@ -10,7 +10,9 @@ export const textColor: EditorPlugin = {
   extensions: () => [TextStyleMark],
   toolbarItem: {
     icon: Baseline,
-    tooltip: '文字颜色',
+    get tooltip() {
+      return translate('common.textColor')
+    },
     isActive: editor => editor.isActive('text_style'),
     onClick: (editor, ctx, trigger) => {
       ctx.openOverlay('text-color', trigger, { editor })

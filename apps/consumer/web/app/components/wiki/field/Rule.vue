@@ -4,10 +4,11 @@
   defineOptions({ name: 'WikiFieldRule' })
 
   defineProps<{ label: string; clauses: string[]; notes?: { term: string; text: string }[] }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <Question :title="label" :aria-label="`查看${label}的编辑规范`" size="md">
+  <Question :title="label" :aria-label="t('wiki.field.ruleOf', { label })" size="md">
     <Stack gap="md">
       <DescriptionList v-if="notes?.length" orientation="horizontal" class="text-sm">
         <template v-for="note in notes" :key="note.term">

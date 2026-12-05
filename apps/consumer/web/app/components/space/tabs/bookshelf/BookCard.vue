@@ -14,7 +14,7 @@
   const { t } = useLocaleText()
 
   const metaParts = computed(() => {
-    const total = t('space.bookshelf.totalVolumes', { count: props.item.total_volumes })
+    const total = t('common.volume.total', { count: props.item.total_volumes })
     return props.item.author ? [props.item.author, total] : [total]
   })
 
@@ -29,7 +29,7 @@
       : null
     const segments: string[] = []
     if (i.is_finished) {
-      segments.push(t('space.bookshelf.finished'))
+      segments.push(t('common.finishedReading'))
       if (vol) segments.push(vol)
     } else if (i.percentage <= 0) {
       segments.push(t('space.bookshelf.notStarted'))
@@ -49,8 +49,8 @@
     props.item.is_finished
       ? t('space.bookshelf.reread')
       : props.item.percentage > 0
-        ? t('space.bookshelf.continue')
-        : t('space.bookshelf.start'),
+        ? t('common.continueReading')
+        : t('common.startReading'),
   )
 </script>
 
@@ -112,7 +112,7 @@
         <Progress
           :value="pct"
           size="sm"
-          :aria-label="t('space.bookshelf.progress')"
+          :aria-label="t('common.readingProgress')"
           class="max-w-sm flex-1"
         />
         <Text as="span" size="xs" weight="medium" class="shrink-0">{{ pct }}%</Text>

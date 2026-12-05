@@ -38,14 +38,14 @@ export function qualifierText(
       ? translate('wiki.qualifier.applies', {
           scope: statement.versions
             .map(version => version.label)
-            .join(translate('wiki.qualifier.listSeparator')),
+            .join(translate('common.listSeparator')),
         })
       : null,
     statement.language ? langLabel(statement.language) : null,
     period,
     statement.spoiler && statement.spoiler !== 'NONE' ? spoilerLabel(statement.spoiler) : null,
   ].filter(Boolean)
-  return parts.length ? parts.join(translate('wiki.value.separator')) : null
+  return parts.length ? parts.join(translate('common.commaSeparator')) : null
 }
 
 export function valueText(
@@ -69,7 +69,7 @@ export function valueText(
   if (statement.property === 'CREDIT') {
     const song = [statement.song, codeText('songKind', statement.song_kind)]
       .filter(Boolean)
-      .join(translate('wiki.value.separator'))
+      .join(translate('common.commaSeparator'))
     const name = statement.text ?? statement.target?.label ?? ''
     const role = roleLabel(statement.code ?? '', type)
     return song

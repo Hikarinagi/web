@@ -6,6 +6,7 @@
 
   defineProps<{ data: ContributePageData }>()
 
+  const { t } = useLocaleText()
   const intake = useNovelIntake()
   const zone = useTemplateRef<{ $el: HTMLElement }>('zone')
   const slip = useTemplateRef<InstanceType<typeof NovelSlip>>('slip')
@@ -18,17 +19,25 @@
 <template>
   <Stack gap="lg">
     <SimpleGrid min="var(--contribute-column-min)" gap="lg" class="items-start">
-      <Panel ref="zone" title="投稿轻小说分卷">
+      <Panel ref="zone" :title="t('creator.submission.novel')">
         <NovelSlip ref="slip" :intake="intake" :dragging="dragging" />
       </Panel>
-      <Panel title="投稿漫画章节">
+      <Panel :title="t('creator.submission.manga')">
         <ContributeMangaSlip :series="data.manga" />
       </Panel>
     </SimpleGrid>
-    <Panel title="正在征集">
+    <Panel :title="t('common.contribution.wanted')">
       <SimpleGrid min="var(--contribute-column-min)" gap="xl" class="items-start">
-        <ContributeNovelList title="小说" :volumes="data.volumes" :target="data.target" />
-        <ContributeMangaList title="漫画" :chapters="data.chapters" :volumes="data.manga_volumes" />
+        <ContributeNovelList
+          :title="t('common.novel')"
+          :volumes="data.volumes"
+          :target="data.target"
+        />
+        <ContributeMangaList
+          :title="t('common.kind.manga')"
+          :chapters="data.chapters"
+          :volumes="data.manga_volumes"
+        />
       </SimpleGrid>
     </Panel>
   </Stack>

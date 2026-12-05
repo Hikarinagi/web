@@ -7,11 +7,12 @@
   const store = useWikiRecentStore()
   const mounted = useMounted()
   const { typeName } = useWikiDefinitions()
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <Panel v-if="mounted" title="最近打开">
-    <Empty v-if="!store.entries.length" title="暂无最近打开的条目" />
+  <Panel v-if="mounted" :title="t('wiki.home.opened')">
+    <Empty v-if="!store.entries.length" :title="t('wiki.home.openedEmpty')" />
     <SimpleGrid v-else min="14rem" gap="md">
       <Card
         v-for="entry in store.entries"
@@ -36,7 +37,9 @@
             />
           </AspectRatio>
           <Stack gap="none" class="min-w-0">
-            <Text size="sm" weight="medium" lang="ja" truncate>{{ entry.label || '未命名' }}</Text>
+            <Text size="sm" weight="medium" lang="ja" truncate>
+              {{ entry.label || t('common.untitled') }}
+            </Text>
             <Text size="xs" tone="muted">{{ typeName(entry.type) }}</Text>
           </Stack>
         </Inline>

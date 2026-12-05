@@ -9,6 +9,8 @@
     emptyText?: string
     hideWhenEmpty?: boolean
   }>()
+
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -24,7 +26,7 @@
 
     <slot v-if="!empty" />
     <slot v-else name="empty">
-      <Empty :title="emptyText ?? '还没有内容'" />
+      <Empty :title="emptyText ?? t('work.section.empty')" />
     </slot>
   </Stack>
 </template>

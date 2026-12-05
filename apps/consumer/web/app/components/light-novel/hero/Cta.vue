@@ -25,6 +25,7 @@
     progress: LightNovelPageData['progress']
   }>()
 
+  const { t } = useLocaleText()
   const startTarget = computed(() => {
     const readable = props.volumes.filter(volume => volume.online_reading_available)
     const pool = readable.length ? readable : props.volumes
@@ -32,7 +33,9 @@
   })
   const canRead = computed(() => props.volumes.some(volume => volume.online_reading_available))
   const startLabel = computed(() =>
-    startTarget.value ? (getLightNovelVolumeLabel(startTarget.value) ?? '第一卷') : '',
+    startTarget.value
+      ? (getLightNovelVolumeLabel(startTarget.value) ?? t('lightNovel.hero.firstVolume'))
+      : '',
   )
   const downloadable = computed(() =>
     [...props.volumes]
@@ -57,14 +60,14 @@
     }
   })
   const continueOpen = ref(false)
-  const pickerTitle = computed(() => `将「${props.title}」加入收藏夹`)
+  const pickerTitle = computed(() => t('lightNovel.hero.favoritePicker', { title: props.title }))
 
   const rateCtl = useLightNovelRate(props.lightNovelId, props.myRate)
 
   const statusOptions: WorkStatusOption[] = LIGHT_NOVEL_STATUS_ORDER.map(value => ({
     value,
     label: codeText('lightNovelRateStatus', value),
-    sub: LIGHT_NOVEL_STATUS_SUB[value],
+    sub: t(LIGHT_NOVEL_STATUS_SUB[value]),
     icon: STATUS_ICON[value],
   }))
 
@@ -112,7 +115,7 @@
       <template #icon>
         <BookOpen aria-hidden="true" />
       </template>
-      继续阅读{{ continueInfo.volumeLabel }}
+      {{ t('lightNovel.hero.continue', { label: continueInfo.volumeLabel }) }}
     </Button>
     <Button
       v-else-if="canRead && startTarget"
@@ -123,13 +126,13 @@
       <template #icon>
         <BookOpen aria-hidden="true" />
       </template>
-      从{{ startLabel }}开始阅读
+      {{ t('lightNovel.hero.startFrom', { label: startLabel }) }}
     </Button>
     <Button v-else class="w-full sm:w-auto" disabled>
       <template #icon>
         <BookOpen aria-hidden="true" />
       </template>
-      开始阅读
+      {{ t('common.startReading') }}
     </Button>
 
     <WorkStatusMenu
@@ -159,7 +162,7 @@
       tone="neutral"
       @click="dialogOpen = true"
     >
-      写个评分
+      {{ t('common.rate.write') }}
       <template #trailing><ArrowRight /></template>
     </Button>
 
@@ -171,7 +174,7 @@
       size="md"
       :picker-title="pickerTitle"
     />
-    <ShareButton :to="`/light-novels/${lightNovelId}`" tooltip="分享" size="md" />
+    <ShareButton :to="`/light-novels/${lightNovelId}`" :tooltip="t('common.share')" size="md" />
     <LightNovelVolumeDownloadAction
       v-if="canRead"
       :series-id="lightNovelId"

@@ -1,15 +1,16 @@
+import type { MessageKey } from '~~/i18n/keys'
 import type { EditableEntry } from './draft'
 
 type EntryType = EditableEntry['type']
 type Property = EditableEntry['statements'][number]['property']
 
 export interface PropertyGroup {
-  title: string
+  title: MessageKey
   properties: Property[]
 }
 
 const LINKS: PropertyGroup = {
-  title: '链接',
+  title: 'common.link',
   properties: ['WEBSITE', 'IDENTIFIER', 'EXTERNAL_LINK'],
 }
 
@@ -37,16 +38,16 @@ export const PANEL_PROPERTIES: readonly Property[] = ['CREDIT', 'COVER', 'IMAGE'
 export const ENTRY_GROUPS: Record<EntryType, PropertyGroup[]> = {
   GAME: [
     {
-      title: '标题',
+      title: 'common.title',
       properties: ['TITLE', 'READING', 'CHINESE_TITLE', 'ENGLISH_TITLE', 'ALIAS'],
     },
-    { title: '介绍', properties: ['GENRE_TEXT', 'ORIGINAL_INTRO', 'CHINESE_INTRO'] },
+    { title: 'wiki.group.intro', properties: ['GENRE_TEXT', 'ORIGINAL_INTRO', 'CHINESE_INTRO'] },
     LINKS,
-    { title: '制作信息', properties: ['CREDIT'] },
+    { title: 'common.credits', properties: ['CREDIT'] },
   ],
   PRODUCT: [
     {
-      title: '发行',
+      title: 'wiki.group.release',
       properties: [
         'INCLUDED_GAME',
         'TITLE',
@@ -56,14 +57,14 @@ export const ENTRY_GROUPS: Record<EntryType, PropertyGroup[]> = {
         'PRICE',
       ],
     },
-    { title: '规格', properties: ['PLATFORM', 'LANGUAGE', 'SPECIFICATION', 'BONUS'] },
-    { title: '编号', properties: ['JAN', 'PRODUCT_CODE', 'CHANNEL_CODE'] },
-    { title: '制作信息', properties: ['CREDIT'] },
-    { title: '封面', properties: ['COVER'] },
+    { title: 'wiki.group.spec', properties: ['PLATFORM', 'LANGUAGE', 'SPECIFICATION', 'BONUS'] },
+    { title: 'wiki.group.codes', properties: ['JAN', 'PRODUCT_CODE', 'CHANNEL_CODE'] },
+    { title: 'common.credits', properties: ['CREDIT'] },
+    { title: 'common.cover', properties: ['COVER'] },
   ],
   SERIES: [
     {
-      title: '基本资料',
+      title: 'wiki.group.basic',
       properties: [
         'TITLE',
         'READING',
@@ -75,44 +76,47 @@ export const ENTRY_GROUPS: Record<EntryType, PropertyGroup[]> = {
         'COVER',
       ],
     },
-    { title: '介绍', properties: ['ORIGINAL_INTRO', 'CHINESE_INTRO'] },
+    { title: 'wiki.group.intro', properties: ['ORIGINAL_INTRO', 'CHINESE_INTRO'] },
     LINKS,
   ],
   VOLUME: [
     {
-      title: '卷',
+      title: 'wiki.group.volume',
       properties: ['TITLE', 'VOLUME_NUMBER', 'ORDER', 'INTRO', 'SERIES', 'VOLUME_SET'],
     },
   ],
   VOLUME_SET: [
     {
-      title: '版本套',
+      title: 'wiki.group.volumeSet',
       properties: ['TITLE', 'EDITION', 'PUBLICATION_STATUS', 'VOLUME_COUNT', 'TRIM_SIZE', 'SERIES'],
     },
-    { title: '制作信息', properties: ['CREDIT'] },
+    { title: 'common.credits', properties: ['CREDIT'] },
   ],
   BOOK: [
     {
-      title: '出版版本',
+      title: 'wiki.group.book',
       properties: ['INCLUDED_VOLUME', 'TITLE', 'READING', 'BOOK_FORMAT', 'ISBN', 'JAN'],
     },
-    { title: '发售', properties: ['RELEASE_DATE', 'AGE_RATING', 'RELEASE_STATUS', 'PRICE'] },
-    { title: '规格', properties: ['PAGE_COUNT', 'TRIM_SIZE', 'BONUS'] },
-    { title: '链接', properties: ['EXTERNAL_LINK'] },
-    { title: '作者与制作信息', properties: ['CREDIT'] },
-    { title: '封面', properties: ['COVER'] },
+    {
+      title: 'wiki.group.sale',
+      properties: ['RELEASE_DATE', 'AGE_RATING', 'RELEASE_STATUS', 'PRICE'],
+    },
+    { title: 'wiki.group.spec', properties: ['PAGE_COUNT', 'TRIM_SIZE', 'BONUS'] },
+    { title: 'common.link', properties: ['EXTERNAL_LINK'] },
+    { title: 'wiki.group.seriesCredits', properties: ['CREDIT'] },
+    { title: 'common.cover', properties: ['COVER'] },
   ],
   PERSON: [
     {
-      title: '基本资料',
+      title: 'wiki.group.basic',
       properties: ['NAME', 'GENDER', 'BIRTH_DATE', 'DEATH_DATE', 'INTRO', 'MEMBER'],
     },
     LINKS,
-    { title: '头像', properties: ['IMAGE'] },
+    { title: 'common.avatar', properties: ['IMAGE'] },
   ],
   ORGANIZATION: [
     {
-      title: '基本资料',
+      title: 'wiki.group.basic',
       properties: [
         'NAME',
         'ORGANIZATION_TYPE',
@@ -125,12 +129,12 @@ export const ENTRY_GROUPS: Record<EntryType, PropertyGroup[]> = {
       ],
     },
     LINKS,
-    { title: '标志', properties: ['IMAGE'] },
+    { title: 'wiki.group.logo', properties: ['IMAGE'] },
   ],
   CHARACTER: [
-    { title: '名字', properties: ['NAME'] },
+    { title: 'common.name', properties: ['NAME'] },
     {
-      title: '介绍与资料',
+      title: 'wiki.group.profile',
       properties: [
         'OFFICIAL_INTRO',
         'GENDER',
@@ -141,17 +145,17 @@ export const ENTRY_GROUPS: Record<EntryType, PropertyGroup[]> = {
         'BLOOD_TYPE',
       ],
     },
-    { title: '角色之间的关系', properties: ['CHARACTER_RELATION'] },
-    { title: '链接', properties: ['EXTERNAL_LINK'] },
-    { title: '立绘', properties: ['IMAGE'] },
+    { title: 'wiki.group.characterRelations', properties: ['CHARACTER_RELATION'] },
+    { title: 'common.link', properties: ['EXTERNAL_LINK'] },
+    { title: 'wiki.group.portrait', properties: ['IMAGE'] },
   ],
   APPEARANCE: [
     {
-      title: '本作中的出场',
+      title: 'wiki.group.appearance',
       properties: ['WORK', 'NAME', 'CREDIT', 'CAST_ROLE', 'PROTAGONIST', 'CAPTURABLE', 'ORDER'],
     },
     {
-      title: '与角色不同的资料',
+      title: 'wiki.group.overrides',
       properties: [
         'OFFICIAL_INTRO',
         'GENDER',
@@ -164,16 +168,16 @@ export const ENTRY_GROUPS: Record<EntryType, PropertyGroup[]> = {
         'SITE_GROUP',
       ],
     },
-    { title: '本作的立绘', properties: ['IMAGE'] },
+    { title: 'wiki.group.workPortrait', properties: ['IMAGE'] },
   ],
   FORM: [
-    { title: '形态', properties: ['NAME', 'CREDIT', 'OFFICIAL_INTRO'] },
+    { title: 'wiki.group.form', properties: ['NAME', 'CREDIT', 'OFFICIAL_INTRO'] },
     {
-      title: '资料',
+      title: 'common.profile',
       properties: ['GENDER', 'AGE', 'BIRTHDAY', 'HEIGHT', 'WEIGHT', 'MEASUREMENTS', 'BLOOD_TYPE'],
     },
-    { title: '链接', properties: ['EXTERNAL_LINK'] },
-    { title: '立绘', properties: ['IMAGE'] },
+    { title: 'common.link', properties: ['EXTERNAL_LINK'] },
+    { title: 'wiki.group.portrait', properties: ['IMAGE'] },
   ],
 }
 
@@ -191,5 +195,5 @@ export function groupsOf(
     .filter(group => group.properties.length)
   const placed = new Set(groups.flatMap(group => group.properties))
   const rest = shown.filter(item => !placed.has(item) && !HIDDEN_PROPERTIES.includes(item))
-  return rest.length ? [...groups, { title: '其他', properties: rest }] : groups
+  return rest.length ? [...groups, { title: 'common.other', properties: rest }] : groups
 }

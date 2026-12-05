@@ -3,6 +3,7 @@ import { readPageQuery } from '#shared/utils/query'
 import type { TagFilterGroup } from '~/features/browse/filter'
 import { encodeTagGroup, normalizeTagGroups, readTagGroups } from '~/features/browse/tag-groups'
 import { readYears, writeYears } from '~/features/browse/years'
+import type { MessageKey } from '~~/i18n/keys'
 
 export const MANGA_BROWSE_PAGE_SIZE = 40
 
@@ -32,46 +33,51 @@ export interface MangaBrowseState {
 }
 
 export const MANGA_SORT_OPTIONS: {
-  label: string
+  label: MessageKey
   sort_field: MangaSortField
   sort_order: MangaSortOrder
   value: string
 }[] = [
   {
-    label: '最近更新',
+    label: 'common.recentlyUpdated',
     sort_field: 'latest_chapter_at',
     sort_order: 'desc',
     value: 'latest_chapter_at:desc',
   },
-  { label: '最热', sort_field: 'heat', sort_order: 'desc', value: 'heat:desc' },
-  { label: '最新收录', sort_field: 'created_at', sort_order: 'desc', value: 'created_at:desc' },
+  { label: 'manga.explore.sort.heat', sort_field: 'heat', sort_order: 'desc', value: 'heat:desc' },
   {
-    label: '开始时间 新→旧',
+    label: 'common.recentlyAdded',
+    sort_field: 'created_at',
+    sort_order: 'desc',
+    value: 'created_at:desc',
+  },
+  {
+    label: 'manga.explore.sort.publicationDesc',
     sort_field: 'publication_date',
     sort_order: 'desc',
     value: 'publication_date:desc',
   },
   {
-    label: '开始时间 旧→新',
+    label: 'manga.explore.sort.publicationAsc',
     sort_field: 'publication_date',
     sort_order: 'asc',
     value: 'publication_date:asc',
   },
-  { label: '标题', sort_field: 'name', sort_order: 'asc', value: 'name:asc' },
+  { label: 'common.title', sort_field: 'name', sort_order: 'asc', value: 'name:asc' },
 ]
 
-export const MANGA_REGION_OPTIONS: { label: string; value: MangaRegion }[] = [
-  { label: '日漫', value: 'jp' },
-  { label: '韩漫', value: 'kr' },
-  { label: '国漫', value: 'cn' },
-  { label: '其他', value: 'other' },
+export const MANGA_REGION_OPTIONS: { label: MessageKey; value: MangaRegion }[] = [
+  { label: 'manga.explore.region.jp', value: 'jp' },
+  { label: 'manga.explore.region.kr', value: 'kr' },
+  { label: 'manga.explore.region.cn', value: 'cn' },
+  { label: 'common.other', value: 'other' },
 ]
 
-export const MANGA_AUDIENCE_OPTIONS: { label: string; value: MangaAudience }[] = [
-  { label: '少年', value: 'SHONEN' },
-  { label: '青年', value: 'SEINEN' },
-  { label: '少女', value: 'SHOJO' },
-  { label: '女性', value: 'JOSEI' },
+export const MANGA_AUDIENCE_OPTIONS: { label: MessageKey; value: MangaAudience }[] = [
+  { label: 'code.mangaAudience.SHONEN', value: 'SHONEN' },
+  { label: 'code.mangaAudience.SEINEN', value: 'SEINEN' },
+  { label: 'code.mangaAudience.SHOJO', value: 'SHOJO' },
+  { label: 'code.mangaAudience.JOSEI', value: 'JOSEI' },
 ]
 
 export const MANGA_STATUS_FILTERS: MangaPublicationStatus[] = ['ONGOING', 'COMPLETED', 'HIATUS']

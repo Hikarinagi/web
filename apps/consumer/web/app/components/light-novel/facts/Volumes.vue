@@ -10,13 +10,14 @@
   defineOptions({ name: 'LightNovelFactsVolumes' })
   const props = defineProps<{ sets: LightNovelPageData['sets'] }>()
 
+  const { t } = useLocaleText()
   const span = (set: VolumeSet) => {
     const first = set.volumes.find(volume => volume.publication_date)
     const last = set.volumes.findLast(volume => volume.publication_date)
     if (!first || !last) return ''
     const from = monthText(first.publication_date, first.publication_date_precision)
     const to = monthText(last.publication_date, last.publication_date_precision)
-    return from === to ? from : `${from}至 ${to}`
+    return from === to ? from : t('common.dateRange', { from, to })
   }
   const open = ref(false)
   const shownId = ref<number | null>(null)
@@ -29,7 +30,7 @@
         id: volume.id,
         to: `/light-novel-volumes/${volume.id}`,
         cover: volume.display_cover,
-        label: label ?? (name || '单行本'),
+        label: label ?? (name || t('common.facts.volumes')),
         name: label ? name : '',
         meta: volumeDrawerMeta(volume),
       }
@@ -54,7 +55,7 @@
     </Stack>
     <EntryVolumeDrawer
       v-model:open="open"
-      title="单行本"
+      :title="t('common.facts.volumes')"
       :description="chosen ? volumeSetLabel(chosen) : ''"
       :rows="rows"
     />

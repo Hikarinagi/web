@@ -19,6 +19,7 @@
   const props = defineProps<{ project: BackendNovelProject; hasEpub: boolean }>()
   const visible = defineModel<boolean>('visible', { required: true })
   const emit = defineEmits<{ preview: [draft: NovelImportDraft] }>()
+  const { t } = useLocaleText()
 
   const form = useTemplateRef<InstanceType<typeof Form>>('form')
   const submitting = ref(false)
@@ -26,8 +27,8 @@
   const sources = computed(() => props.project.mode === 'ENTRY' && props.hasEpub)
 
   const SOURCE_OPTIONS = [
-    { value: 'file', label: '上传文件' },
-    { value: 'current', label: '本网站现有的 EPUB' },
+    { value: 'file', label: t('workbench.novel.import.upload') },
+    { value: 'current', label: t('workbench.novel.import.current') },
   ]
 
   watch(visible, next => {
@@ -57,7 +58,7 @@
           '/api/v3/novel-projects/{project_id}/import/current/preview',
           { path },
         )
-        emit('preview', { preview, file: null, name: '本网站现有的 EPUB' })
+        emit('preview', { preview, file: null, name: t('workbench.novel.import.current') })
       }
       visible.value = false
     } catch (error) {
@@ -69,7 +70,12 @@
 </script>
 
 <template>
-  <Dialog v-model:open="visible" title="导入正文" size="md" :locked="submitting">
+  <Dialog
+    v-model:open="visible"
+    :title="t('workbench.novel.importText')"
+    size="md"
+    :locked="submitting"
+  >
     <template #content>
       <Form
         ref="form"
@@ -79,14 +85,18 @@
         @submit="onSubmit"
       >
         <Stack gap="md">
-          <FormField v-if="sources" name="source" label="来源">
+          <FormField v-if="sources" name="source" :label="t('workbench.novel.import.source')">
             <SegmentedControl v-model="values.source" :options="SOURCE_OPTIONS" />
           </FormField>
-          <FormField v-if="values.source === 'file'" name="file" label="文件" required>
-            <FileUpload v-model="values.file" accept=".epub,.txt" aria-label="选择文件" />
+          <FormField v-if="values.source === 'file'" name="file" :label="t('common.file')" required>
+            <FileUpload
+              v-model="values.file"
+              accept=".epub,.txt"
+              :aria-label="t('common.chooseFile')"
+            />
           </FormField>
           <Text size="sm" tone="muted">
-            下一步显示章节。你可以选择要导入的章节，并重命名、合并或拆分它们。
+            {{ t('workbench.novel.import.nextHint') }}
           </Text>
         </Stack>
       </Form>
@@ -94,9 +104,11 @@
 
     <template #footer>
       <Button variant="ghost" tone="neutral" :disabled="submitting" @click="visible = false">
-        取消
+        {{ t('common.cancel') }}
       </Button>
-      <Button :loading="submitting" @click="form?.submit()">下一步</Button>
+      <Button :loading="submitting" @click="form?.submit()">
+        {{ t('common.next') }}
+      </Button>
     </template>
   </Dialog>
 </template>

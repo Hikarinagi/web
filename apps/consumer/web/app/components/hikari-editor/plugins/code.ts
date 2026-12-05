@@ -10,7 +10,9 @@ export const code: EditorPlugin = {
   extensions: () => [CodeExt],
   toolbarItem: {
     icon: CodeIcon,
-    tooltip: '行内代码',
+    get tooltip() {
+      return translate('hikariEditor.toolbar.code')
+    },
     isActive: editor => editor.isActive('code'),
     onClick: editor => {
       editor.chain().focus().toggleCode().run()

@@ -23,10 +23,11 @@
     void router.push(browseRoute({ ...state.value, ...next, page: next.page ?? 1 }))
   }
 
+  const { t } = useLocaleText()
   useHikariSeoMeta({
-    title: '漫画图鉴',
-    headerTitle: '漫画',
-    description: '按标签、连载状态与开始年份浏览漫画，找到你感兴趣的作品！',
+    title: t('common.mangaBrowse'),
+    headerTitle: t('layout.nav.manga'),
+    description: t('mangas.browse.description'),
   })
 </script>
 

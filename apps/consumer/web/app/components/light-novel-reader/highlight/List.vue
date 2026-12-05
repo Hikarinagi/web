@@ -22,6 +22,7 @@
 
   const { highlights, engine, location, jumps, shell } = useReader()
   const { entries } = highlights
+  const { t } = useLocaleText()
   const colors = ref<string[]>([])
   const noted = ref(false)
 
@@ -57,13 +58,18 @@
 </script>
 
 <template>
-  <Empty v-if="!entries.length" size="sm" title="本卷还没有高亮" class="py-10" />
+  <Empty
+    v-if="!entries.length"
+    size="sm"
+    :title="t('lightNovelReader.highlight.empty')"
+    class="py-10"
+  />
   <Stack v-else gap="sm" class="py-2">
     <Inline gap="xs" align="center" :wrap="false" class="px-3">
       <IconButton
         v-for="color in HIGHLIGHT_COLORS"
         :key="color.value"
-        :label="color.label"
+        :label="t(color.label)"
         size="sm"
         :variant="colors.includes(color.value) ? 'soft' : 'ghost'"
         tone="neutral"
@@ -72,18 +78,20 @@
       >
         <Center as="span" class="size-4 rounded-full" :style="{ background: color.swatch }" />
       </IconButton>
-      <Checkbox v-model="noted" class="ms-auto">含笔记</Checkbox>
+      <Checkbox v-model="noted" class="ms-auto">{{
+        t('lightNovelReader.highlight.noted')
+      }}</Checkbox>
     </Inline>
     <Empty
       v-if="!groups.length && !orphans.length"
       size="sm"
-      title="没有符合筛选条件的高亮"
+      :title="t('lightNovelReader.highlight.noMatch')"
       class="py-6"
     />
     <Stack v-for="chapter in groups" :key="chapter.items[0]!.id" gap="none">
       <Inline justify="between" class="px-3 pt-2">
         <Text size="xs" tone="muted" weight="medium" truncate>
-          {{ chapter.label || '未命名章节' }}
+          {{ chapter.label || t('lightNovelReader.untitledChapter') }}
         </Text>
         <Text size="xs" tone="faint" class="tabular-nums">{{ chapter.items.length }}</Text>
       </Inline>
@@ -91,7 +99,7 @@
         :items="chapter.items"
         item-key="id"
         size="sm"
-        :label="chapter.label || '未命名章节'"
+        :label="chapter.label || t('lightNovelReader.untitledChapter')"
         :min-height="0"
         class="px-3"
       >
@@ -110,17 +118,21 @@
           <Text v-if="item.note" size="sm" tone="muted" class="line-clamp-3">{{ item.note }}</Text>
         </template>
         <template #meta="{ item }">
-          <Tag v-if="item.failed" size="sm" tone="warning">未同步</Tag>
+          <Tag v-if="item.failed" size="sm" tone="warning">
+            {{ t('lightNovelReader.unsynced') }}
+          </Tag>
         </template>
       </DataList>
     </Stack>
     <Stack v-if="orphans.length" gap="none">
-      <Text size="xs" tone="muted" weight="medium" class="px-3 pt-2">原文已变更</Text>
+      <Text size="xs" tone="muted" weight="medium" class="px-3 pt-2">
+        {{ t('lightNovelReader.highlight.changed') }}
+      </Text>
       <DataList
         :items="orphans"
         item-key="id"
         size="sm"
-        label="原文已变更"
+        :label="t('lightNovelReader.highlight.changed')"
         :min-height="0"
         class="px-3"
       >
@@ -130,7 +142,7 @@
         </template>
         <template #actions="{ item }">
           <IconButton
-            label="删除高亮"
+            :label="t('lightNovelReader.highlight.delete')"
             size="sm"
             variant="ghost"
             tone="neutral"

@@ -11,6 +11,7 @@
   const editor = inject(ENTRY_EDITOR)!
   const route = useRoute()
   const parts = composer(editor)
+  const { t } = useLocaleText()
   const releases = computed(() => parts.entriesOf('PRODUCT'))
   const cover = computed(() =>
     editor.definitions.value.get('PRODUCT')?.properties.find(item => item.property === 'COVER'),
@@ -24,11 +25,11 @@
 </script>
 
 <template>
-  <Panel title="各发行版本的封面">
+  <Panel :title="t('wiki.game.covers')">
     <template v-if="cover?.clauses.length" #actions>
-      <WikiFieldRule label="封面" :clauses="cover.clauses" />
+      <WikiFieldRule :label="t('common.cover')" :clauses="cover.clauses" />
     </template>
-    <Empty v-if="!releases.length" title="暂无发行版本" />
+    <Empty v-if="!releases.length" :title="t('wiki.release.empty')" />
     <SimpleGrid v-else min="9rem" gap="md">
       <Card
         v-for="release in releases"
@@ -49,21 +50,26 @@
           />
         </AspectRatio>
         <Text size="xs" tone="muted" lang="ja" truncate class="block px-2 py-1.5">
-          {{ parts.first(release.id, 'TITLE')?.text || '新的发行版本' }}
+          {{ parts.first(release.id, 'TITLE')?.text || t('wiki.game.newRelease') }}
         </Text>
       </Card>
     </SimpleGrid>
   </Panel>
-  <Panel v-if="logo" title="标题徽标">
+  <Panel v-if="logo" :title="t('wiki.game.logo')">
     <template v-if="logo.clauses.length" #actions>
-      <WikiFieldRule label="标题徽标" :clauses="logo.clauses" />
+      <WikiFieldRule :label="t('wiki.game.logo')" :clauses="logo.clauses" />
     </template>
-    <WikiFieldProperty bare :entry="game.id" :definition="logo" label="标题徽标" />
+    <WikiFieldProperty bare :entry="game.id" :definition="logo" :label="t('wiki.game.logo')" />
   </Panel>
-  <Panel v-if="samples" title="示例 CG 与截图">
+  <Panel v-if="samples" :title="t('wiki.game.samples')">
     <template v-if="samples.clauses.length" #actions>
-      <WikiFieldRule label="示例 CG 与截图" :clauses="samples.clauses" />
+      <WikiFieldRule :label="t('wiki.game.samples')" :clauses="samples.clauses" />
     </template>
-    <WikiFieldProperty bare :entry="game.id" :definition="samples" label="示例 CG 与截图" />
+    <WikiFieldProperty
+      bare
+      :entry="game.id"
+      :definition="samples"
+      :label="t('wiki.game.samples')"
+    />
   </Panel>
 </template>

@@ -23,39 +23,71 @@ export const REVIEW_TAG_TONE: Record<
 export function reviewStatus(status: EpubReviewStatus): IntakeStatus {
   switch (status) {
     case 'PASSED':
-      return { ink: 'red', label: '已收录' }
+      return { ink: 'red', label: translate('contribute.listed') }
     case 'NEEDS_HUMAN':
-      return { ink: 'blue', label: '人工复核', hint: '已转交人工复核，通过后自动收录。' }
+      return {
+        ink: 'blue',
+        label: translate('contribute.status.needsHuman'),
+        hint: translate('contribute.status.needsHumanHint'),
+      }
     case 'REJECTED':
-      return { ink: 'ink', label: '未通过' }
+      return { ink: 'ink', label: translate('contribute.status.rejected') }
     case 'FAILED':
-      return { ink: 'ink', label: '校验失败', hint: '校验过程出错，请重新上传。' }
+      return {
+        ink: 'ink',
+        label: translate('contribute.status.failed'),
+        hint: translate('contribute.status.failedHint'),
+      }
     default:
-      return { ink: 'ink', label: '校验中', busy: true }
+      return { ink: 'ink', label: translate('contribute.status.checking'), busy: true }
   }
 }
 
 export function intakeStatus(item: IntakeItem, duplicate: boolean): IntakeStatus {
-  if (item.stage === 'reading') return { ink: 'ink', label: '读取中', busy: true }
-  if (item.stage === 'identifying') return { ink: 'ink', label: '识别中', busy: true }
-  if (item.stage === 'uploading') return { ink: 'ink', label: '上传中', busy: true }
-  if (item.stage === 'failed') return { ink: 'ink', label: '上传失败' }
+  if (item.stage === 'reading')
+    return { ink: 'ink', label: translate('contribute.status.reading'), busy: true }
+  if (item.stage === 'identifying')
+    return { ink: 'ink', label: translate('contribute.status.identifying'), busy: true }
+  if (item.stage === 'uploading')
+    return { ink: 'ink', label: translate('common.uploading'), busy: true }
+  if (item.stage === 'failed')
+    return { ink: 'ink', label: translate('contribute.status.uploadFailed') }
   if (item.review) return reviewStatus(item.review.status)
   if (duplicate) {
-    return { ink: 'ink', label: '重复', hint: '与另一文件对应同一卷，仅提交先加入的文件。' }
+    return {
+      ink: 'ink',
+      label: translate('contribute.status.duplicate'),
+      hint: translate('contribute.status.duplicateHint'),
+    }
   }
   switch (item.verdict) {
     case 'missing':
-      return { ink: 'red', label: '待提交' }
+      return { ink: 'red', label: translate('contribute.status.missing') }
     case 'present':
-      return { ink: 'ink', label: '已收录', hint: '本站已收录此卷，该文件不会提交。' }
+      return {
+        ink: 'ink',
+        label: translate('contribute.listed'),
+        hint: translate('contribute.status.presentHint'),
+      }
     case 'bundle':
-      return { ink: 'ink', label: '合集', hint: '多卷合集，请拆分为单卷后提交。' }
+      return {
+        ink: 'ink',
+        label: translate('contribute.status.bundle'),
+        hint: translate('contribute.status.bundleHint'),
+      }
     case 'unreadable':
-      return { ink: 'ink', label: '无法读取', hint: '文件无法解析，可能不是 EPUB 或已损坏。' }
+      return {
+        ink: 'ink',
+        label: translate('contribute.status.unreadable'),
+        hint: translate('contribute.status.unreadableHint'),
+      }
     case 'oversize':
-      return { ink: 'ink', label: '超出大小', hint: '文件大小超出上传上限。' }
+      return {
+        ink: 'ink',
+        label: translate('contribute.status.oversize'),
+        hint: translate('contribute.status.oversizeHint'),
+      }
     default:
-      return { ink: 'blue', label: '待确认' }
+      return { ink: 'blue', label: translate('contribute.status.unknown') }
   }
 }

@@ -133,7 +133,7 @@
           class="absolute top-3 right-3 opacity-100 transition-opacity md:opacity-0 md:group-hover/cover:opacity-100 md:focus-within:opacity-100"
         >
           <Button variant="solid" tone="neutral" size="sm" @click="openCoverLibrary">
-            {{ t('article.editor.replaceCover') }}
+            {{ t('common.replaceCover') }}
           </Button>
           <Button variant="solid" tone="neutral" size="sm" @click="removeCover">{{
             t('common.remove')
@@ -149,7 +149,7 @@
         @click="openCoverLibrary"
       >
         <template #icon><ImagePlus /></template>
-        {{ t('article.editor.addCover') }}
+        {{ t('common.addCover') }}
       </Button>
 
       <Input
@@ -203,9 +203,7 @@
         <Text tone="muted">{{ t('article.editor.keepDraft') }}</Text>
       </template>
       <template #footer>
-        <Button variant="ghost" tone="neutral" @click="leaveTo">{{
-          t('article.editor.keep')
-        }}</Button>
+        <Button variant="ghost" tone="neutral" @click="leaveTo">{{ t('common.keep') }}</Button>
         <Button tone="danger" @click="discardDraft">{{ t('article.editor.discard') }}</Button>
       </template>
     </Dialog>

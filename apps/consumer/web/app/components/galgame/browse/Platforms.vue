@@ -16,8 +16,8 @@
   <MultiSelect
     :model-value="model"
     :options="platformGroups"
-    :placeholder="t('galgame.facts.platform')"
-    :aria-label="t('galgame.facts.platform')"
+    :placeholder="t('common.platform')"
+    :aria-label="t('common.platform')"
     @update:model-value="value => (model = value.map(String))"
   />
 </template>

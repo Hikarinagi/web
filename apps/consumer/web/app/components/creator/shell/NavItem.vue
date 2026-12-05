@@ -10,6 +10,7 @@
 
   const { currentRoute } = useRouter()
   const finder = useWikiFinder()
+  const { t } = useLocaleText()
 
   const link = computed(() =>
     props.item.filter ? { path: props.item.to, query: { f: props.item.filter } } : props.item.to,
@@ -29,14 +30,14 @@
 </script>
 
 <template>
-  <NavLink v-if="item.find" as="button" type="button" :label="item.label" @click="finder.show()">
+  <NavLink v-if="item.find" as="button" type="button" :label="t(item.label)" @click="finder.show()">
     <template #icon><component :is="item.icon" /></template>
-    {{ item.label }}
+    {{ t(item.label) }}
     <template #trailing><Kbd>Ctrl K</Kbd></template>
   </NavLink>
-  <NavLink v-else :as="NuxtLink" :to="link" :label="item.label" :active="active">
+  <NavLink v-else :as="NuxtLink" :to="link" :label="t(item.label)" :active="active">
     <template #icon><component :is="item.icon" /></template>
-    {{ item.label }}
+    {{ t(item.label) }}
     <template v-if="item.unchecked" #trailing><CreatorShellUncheckedCount /></template>
   </NavLink>
 </template>

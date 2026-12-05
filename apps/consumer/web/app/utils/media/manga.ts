@@ -19,7 +19,7 @@ export function getMangaVolumeLabel(volume: MangaVolumeNumber, t: typeof transla
   const label = volume.volume_label?.trim() || null
   if (label && !/^\d+(\.\d+)?$/.test(label)) return label
   const number = label ?? volume.volume_number
-  return number != null ? t('book.volume.number', { number }) : null
+  return number != null ? t('common.volumeNumber', { number }) : null
 }
 
 export function getMangaVolumeTitle(
@@ -27,6 +27,6 @@ export function getMangaVolumeTitle(
   t: typeof translate = translate,
 ) {
   return (
-    volume.name_cn || volume.name || getMangaVolumeLabel(volume, t) || t('book.volume.untitled')
+    volume.name_cn || volume.name || getMangaVolumeLabel(volume, t) || t('common.volume.untitled')
   )
 }

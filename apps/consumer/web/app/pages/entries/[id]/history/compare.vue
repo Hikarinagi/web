@@ -5,11 +5,12 @@
     layout: 'creator',
     middleware: ['auth', 'wiki-editor-content-limit'],
     floatingToolbar: false,
-    title: '两个版本的对照',
+    title: 'wiki.revision.compareTitle',
     fill: true,
   })
 
   const route = useRoute()
+  const { t } = useLocaleText()
   const request = computed(() => {
     const query = new URLSearchParams({
       from: String(route.query.from ?? ''),
@@ -20,16 +21,22 @@
   const { data, error, status, refresh } = useHikariApiData<ComparePageData>(request)
   useCreatorPage({
     loading: () => status.value === 'pending',
-    title: () => (data.value ? `${data.value.entry.label || '未命名'}：两个版本的对照` : undefined),
+    title: () =>
+      data.value
+        ? t('entries.titled', {
+            label: data.value.entry.label || t('common.untitled'),
+            title: t('wiki.revision.compareTitle'),
+          })
+        : undefined,
     crumbs: () =>
       data.value
         ? [
             {
-              label: data.value.entry.label || '未命名',
+              label: data.value.entry.label || t('common.untitled'),
               to: `/entries/${data.value.entry.id}/edit`,
             },
-            { label: '修改记录', to: `/entries/${data.value.entry.id}/history` },
-            { label: '两个版本的对照' },
+            { label: t('wiki.history.title'), to: `/entries/${data.value.entry.id}/history` },
+            { label: t('wiki.revision.compareTitle') },
           ]
         : undefined,
   })

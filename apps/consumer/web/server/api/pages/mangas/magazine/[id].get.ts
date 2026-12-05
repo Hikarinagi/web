@@ -15,14 +15,13 @@ async function handler(event: H3Event) {
   ])
 
   const masthead = {
-    eyebrow: '连载杂志',
+    eyebrow: 'mangas.magazine.eyebrow' as const,
     name: producer.name,
     sub: producer.aliases.length ? producer.aliases.join(' / ') : null,
     image: producer.logo,
     shape: 'square' as const,
-    meta: [producer.country, producer.established ? `创刊于 ${producer.established}` : null].filter(
-      (v): v is string => Boolean(v),
-    ),
+    meta: [producer.country].filter((v): v is string => Boolean(v)),
+    established: producer.established || null,
     website: producer.website,
   }
 

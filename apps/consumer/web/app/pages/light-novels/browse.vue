@@ -23,10 +23,11 @@
     void router.push(browseRoute({ ...state.value, ...next, page: next.page ?? 1 }))
   }
 
+  const { t } = useLocaleText()
   useHikariSeoMeta({
-    title: '轻小说图鉴',
-    headerTitle: '轻小说',
-    description: '按标签、开始年份与文库浏览轻小说，找到你感兴趣的作品！',
+    title: t('common.lightNovelBrowse'),
+    headerTitle: t('code.workType.LIGHT_NOVEL'),
+    description: t('lightNovels.browse.description'),
   })
 </script>
 

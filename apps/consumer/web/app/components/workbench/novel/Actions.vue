@@ -2,7 +2,7 @@
   import { Button, Inline } from '@hina-ui/vue'
   import { NotebookPen, Sparkles } from '@lucide/vue'
   import { useMediaQuery } from '@vueuse/core'
-  import { NOVEL_GUIDE } from '~/features/workbench/guide'
+  import { novelGuide } from '~/features/workbench/guide'
   import type { WorkbenchProjectPageData } from '~~/server/api/pages/create/projects/[id].get'
 
   const props = defineProps<{
@@ -10,6 +10,7 @@
     chapters: WorkbenchProjectPageData['chapters']
   }>()
   const emit = defineEmits<{ changed: []; glossary: []; ai: []; manage: [action: string] }>()
+  const { t } = useLocaleText()
 
   const roomy = useMediaQuery('(min-width: 768px)', { ssrWidth: 1440 })
   const translation = computed(() => props.project.mode === 'TRANSLATION')
@@ -30,16 +31,19 @@
     ),
   )
   const blocker = computed(() => {
-    if (!totals.value.segments) return '还没有正文'
+    if (!totals.value.segments) return t('workbench.novel.noText')
     const remaining = totals.value.segments - totals.value.done
-    return translation.value && remaining > 0 ? `还有 ${remaining} 段未翻译` : ''
+    return translation.value && remaining > 0
+      ? t('workbench.novel.actions.remaining', { remaining })
+      : ''
   })
+  const guide = computed(() => novelGuide()[props.project.mode])
 </script>
 
 <template>
   <Inline gap="xs" align="center" :wrap="false" class="shrink-0">
-    <Question title="使用说明" size="lg" aria-label="查看使用说明">
-      <WorkbenchGuide :sections="NOVEL_GUIDE[project.mode]" />
+    <Question :title="t('workbench.guide.title')" size="lg" :aria-label="t('workbench.guide.view')">
+      <WorkbenchGuide :sections="guide" />
     </Question>
     <Button
       v-if="translation && roomy"
@@ -49,11 +53,11 @@
       @click="emit('glossary')"
     >
       <template #icon><NotebookPen /></template>
-      术语表
+      {{ t('workbench.glossary.title') }}
     </Button>
     <Button v-if="aiReady && roomy" size="sm" variant="soft" @click="emit('ai')">
       <template #icon><Sparkles /></template>
-      AI 翻译
+      {{ t('workbench.ai.translate') }}
     </Button>
     <WorkbenchSubmitActions
       kind="novel"

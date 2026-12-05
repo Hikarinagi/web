@@ -30,7 +30,7 @@
         size="sm"
       >
         <template #icon><SquarePen /></template>
-        {{ t('wiki.history.edit') }}
+        {{ t('common.editEntry') }}
       </Button>
     </Inline>
     <Stack gap="xs" align="start">

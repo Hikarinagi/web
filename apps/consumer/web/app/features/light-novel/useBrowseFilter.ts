@@ -41,7 +41,7 @@ export function useBrowseFilter(
     if (s.readable)
       out.push({
         key: 'readable',
-        label: '可在站内阅读',
+        label: translate('lightNovel.browse.readable'),
         remove: () => update({ readable: false }),
       })
     if (s.publication_status)

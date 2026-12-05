@@ -75,7 +75,7 @@
       nameOf(props.id) ||
       (character ? nameOf(character.id) || character.label : '') ||
       known.value?.label ||
-      t('wiki.check.untitled')
+      t('common.untitled')
     )
   })
   watch(
@@ -128,7 +128,7 @@
         </template>
       </DropdownMenu>
       <IconButton
-        :label="t('wiki.frame.close')"
+        :label="t('common.close')"
         variant="ghost"
         tone="neutral"
         size="sm"

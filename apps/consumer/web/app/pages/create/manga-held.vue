@@ -6,11 +6,12 @@
   definePageMeta({
     layout: 'creator',
     floatingToolbar: false,
-    title: '已暂停的漫画投稿',
+    title: 'common.contribution.mangaHeld',
     middleware: ['auth', 'creator-permission'],
     requiredPermission: WORKBENCH_PERMISSIONS.REVIEW_MANGA,
   })
 
+  const { t } = useLocaleText()
   const page = ref(1)
   const requestUrl = computed<`/api/pages/${string}`>(
     () => `/api/pages/create/manga-held?page=${page.value}`,
@@ -25,11 +26,11 @@
     v-else-if="data"
     v-model:page="page"
     purpose="held"
-    title="已暂停的漫画投稿"
+    :title="t('common.contribution.mangaHeld')"
     :icon="BookAlert"
     :list="data.projects"
     :loading="pending"
-    empty-text="没有已暂停的投稿"
+    :empty-text="t('create.held.empty')"
     @changed="refresh"
   />
 </template>

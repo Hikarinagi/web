@@ -15,12 +15,13 @@ async function handler(event: H3Event) {
   ])
 
   const masthead = {
-    eyebrow: '插画',
+    eyebrow: 'common.illustrator' as const,
     name: person.trans_name || person.name,
     sub: person.trans_name && person.trans_name !== person.name ? person.name : null,
     image: person.image,
     shape: 'circle' as const,
     meta: [] as string[],
+    established: null,
     website: null,
   }
 

@@ -8,12 +8,13 @@
   defineOptions({ name: 'LightNovelRelationsCard' })
   const props = defineProps<{ item: LightNovelPageData['relations'][number] }>()
 
+  const { t } = useLocaleText()
   const target = computed(() => props.item.target_light_novel)
   const title = computed(() => target.value.name_cn || target.value.name)
   const line = computed(() =>
     [target.value.name_cn ? target.value.name : null, target.value.publication_date?.slice(0, 4)]
       .filter(Boolean)
-      .join('　'),
+      .join(t('common.spaceSeparator')),
   )
 </script>
 

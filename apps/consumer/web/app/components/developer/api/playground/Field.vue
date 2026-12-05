@@ -47,13 +47,13 @@
       v-else-if="control.kind === 'enum'"
       v-model="text"
       :options="control.options"
-      :placeholder="t(required ? 'developer.playground.choose' : 'developer.playground.leaveEmpty')"
+      :placeholder="t(required ? 'common.choose' : 'developer.playground.leaveEmpty')"
     />
     <Select
       v-else-if="control.kind === 'boolean'"
       v-model="text"
       :options="BOOLEAN_OPTIONS"
-      :placeholder="t(required ? 'developer.playground.choose' : 'developer.playground.leaveEmpty')"
+      :placeholder="t(required ? 'common.choose' : 'developer.playground.leaveEmpty')"
     />
     <NumberInput
       v-else-if="control.kind === 'number'"

@@ -13,7 +13,7 @@
   const STATUSES = ['GOING', 'PLAN', 'COMPLETED', 'ON_HOLD', 'DROPPED'] as const
 
   const statusOptions = computed(() =>
-    STATUSES.map(value => ({ value, label: t(`setting.notify.statuses.${value}`) })),
+    STATUSES.map(value => ({ value, label: t(`space.setting.notify.statuses.${value}`) })),
   )
 
   function onEnabled(value: boolean) {
@@ -35,42 +35,42 @@
 
 <template>
   <Panel
-    :title="t(`setting.notify.${kind}.title`)"
-    :description="t(`setting.notify.${kind}.description`)"
+    :title="t(`space.setting.notify.${kind}.title`)"
+    :description="t(`space.setting.notify.${kind}.description`)"
   >
     <Stack gap="sm">
       <Switch
         :model-value="setting.enabled"
-        :description="t(`setting.notify.${kind}.off`)"
+        :description="t(`space.setting.notify.${kind}.off`)"
         control-placement="end"
         block
         :disabled="saving"
         @update:model-value="onEnabled"
       >
-        {{ t('setting.notify.enabled') }}
+        {{ t('space.setting.notify.enabled') }}
       </Switch>
       <Switch
         v-for="source in SOURCES"
         :key="source"
         :model-value="setting[source]"
-        :description="t(`setting.notify.sources.${source}.description`)"
+        :description="t(`space.setting.notify.sources.${source}.description`)"
         control-placement="end"
         block
         :disabled="saving || !setting.enabled"
         @update:model-value="value => onSource(source, value)"
       >
-        {{ t(`setting.notify.sources.${source}.label`) }}
+        {{ t(`space.setting.notify.sources.${source}.label`) }}
       </Switch>
       <MultiSelect
         :model-value="setting.statuses"
         :options="statusOptions"
-        :placeholder="t('setting.notify.statusPlaceholder')"
-        :aria-label="t('setting.notify.statusLabel')"
+        :placeholder="t('space.setting.notify.statusPlaceholder')"
+        :aria-label="t('space.setting.notify.statusLabel')"
         class="w-full"
         :disabled="saving || !setting.enabled || !setting.on_status"
         @update:model-value="onStatuses"
       />
-      <Text size="xs" tone="muted">{{ t('setting.notify.statusHint') }}</Text>
+      <Text size="xs" tone="muted">{{ t('space.setting.notify.statusHint') }}</Text>
     </Stack>
   </Panel>
 </template>

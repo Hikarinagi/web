@@ -43,11 +43,9 @@ export default {
   lightNovel: {
     by: '是{parts}的轻小说',
     byPlain: '是一部轻小说',
-    volumes: '共 {count} 卷',
     readable: '免费在线阅读，',
     description: '「{name}」{by}{meta}。在 Hikarinagi {read}查看角色、评分与各卷发售信息',
     title: '「{name}」{author}轻小说{read}',
-    titleReadable: '在线阅读',
   },
   lightNovelVolume: {
     readable: '免费在线阅读本卷，',

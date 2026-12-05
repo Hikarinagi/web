@@ -10,7 +10,9 @@ export const strike: EditorPlugin = {
   extensions: () => [StrikeExt],
   toolbarItem: {
     icon: StrikeIcon,
-    tooltip: '删除线',
+    get tooltip() {
+      return translate('hikariEditor.toolbar.strike')
+    },
     isActive: editor => editor.isActive('strike'),
     onClick: editor => {
       editor.chain().focus().toggleStrike().run()

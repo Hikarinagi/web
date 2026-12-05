@@ -120,7 +120,7 @@ export function usePollCard(props: {
     }
     if (!p.allow_change) parts.push(translate('poll.noChange'))
     if (p.closed) parts.push(translate('poll.closed'))
-    return parts.join(translate('poll.separator'))
+    return parts.join(translate('common.commaSeparator'))
   })
 
   const hasContent = computed(() => question.value.length > 0 && rows.value.length > 0)

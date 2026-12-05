@@ -7,16 +7,17 @@
   const store = useEmojiManageStore()
   const { open } = storeToRefs(store)
   const narrow = useNarrow()
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <Sheet v-if="narrow" v-model:open="open" title="贴纸包管理">
+  <Sheet v-if="narrow" v-model:open="open" :title="t('emoji.manage')">
     <template #content>
       <EmojiManagePanel />
     </template>
   </Sheet>
 
-  <Drawer v-else v-model:open="open" side="end" size="lg" title="贴纸包管理">
+  <Drawer v-else v-model:open="open" side="end" size="lg" :title="t('emoji.manage')">
     <template #content>
       <EmojiManagePanel />
     </template>

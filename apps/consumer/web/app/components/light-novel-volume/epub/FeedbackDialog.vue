@@ -25,6 +25,11 @@
     props.volumeId,
   )
 
+  const { t } = useLocaleText()
+  const reasonOptions = computed(() =>
+    EPUB_REPORT_REASON_OPTIONS.map(option => ({ ...option, label: t(option.label) })),
+  )
+
   const form = useTemplateRef<InstanceType<typeof Form>>('form')
   const values = reactive<{ reason: string | null; description: string }>({
     reason: null,
@@ -50,7 +55,7 @@
     try {
       const mode = await submit({ reason, description: values.description })
       if (mode === 'reported') {
-        toast.success('已收到，我们会尽快核实')
+        toast.success(t('lightNovelVolume.epub.reported'))
         visible.value = false
       }
     } catch (error) {
@@ -65,7 +70,12 @@
 </script>
 
 <template>
-  <Dialog v-model:open="visible" title="报告 EPUB 问题" size="lg" :locked="submitting">
+  <Dialog
+    v-model:open="visible"
+    :title="t('lightNovelVolume.epub.report')"
+    size="lg"
+    :locked="submitting"
+  >
     <template #content>
       <Form
         v-if="!review"
@@ -75,25 +85,33 @@
         :disabled="submitting"
         @submit="onSubmit"
       >
-        <FormField name="reason" label="问题类型" required>
+        <FormField name="reason" :label="t('lightNovelVolume.epub.reason')" required>
           <Select
             v-model="values.reason"
-            :options="EPUB_REPORT_REASON_OPTIONS"
-            placeholder="请选择问题类型"
+            :options="reasonOptions"
+            :placeholder="t('lightNovelVolume.epub.reasonPlaceholder')"
           />
         </FormField>
 
-        <FormField name="description" label="补充说明" :required="requiresDescription">
+        <FormField
+          name="description"
+          :label="t('common.supplementNote')"
+          :required="requiresDescription"
+        >
           <Textarea
             v-model="values.description"
             autosize
             maxlength="500"
-            :placeholder="requiresDescription ? '请描述具体问题' : '可补充说明具体问题（选填）'"
+            :placeholder="
+              requiresDescription
+                ? t('lightNovelVolume.epub.descriptionRequired')
+                : t('lightNovelVolume.epub.descriptionOptional')
+            "
           />
         </FormField>
 
         <FileUpload v-model="file" accept=".epub,application/epub+zip">
-          有更正确的 EPUB？一并上传，自动校验通过后会替换当前文件
+          {{ t('lightNovelVolume.epub.fixHint') }}
         </FileUpload>
       </Form>
 
@@ -108,9 +126,11 @@
 
     <template v-if="!review || isTerminal" #footer>
       <template v-if="!review">
-        <Button variant="ghost" tone="neutral" :disabled="submitting" @click="close">取消</Button>
+        <Button variant="ghost" tone="neutral" :disabled="submitting" @click="close">
+          {{ t('common.cancel') }}
+        </Button>
         <Button :loading="submitting" @click="form?.submit()">
-          {{ file ? '提交并上传' : '提交报告' }}
+          {{ file ? t('lightNovelVolume.epub.submitWithFile') : t('lightNovelVolume.epub.submit') }}
         </Button>
       </template>
       <template v-else>
@@ -120,9 +140,9 @@
           tone="neutral"
           @click="restart"
         >
-          重新提交
+          {{ t('lightNovelVolume.epub.resubmit') }}
         </Button>
-        <Button @click="visible = false">完成</Button>
+        <Button @click="visible = false">{{ t('common.done') }}</Button>
       </template>
     </template>
   </Dialog>

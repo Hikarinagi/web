@@ -27,8 +27,8 @@
   })
   const organizations = computed(() =>
     [
-      { key: t('book.facts.publisher'), items: props.volume.publishers },
-      { key: t('book.facts.label'), items: props.volume.labels },
+      { key: t('common.facts.publisher'), items: props.volume.publishers },
+      { key: t('common.facts.label'), items: props.volume.labels },
     ].filter(group => group.items.length),
   )
   const magazines = computed(() => [
@@ -45,28 +45,30 @@
     orientation="horizontal"
     class="gap-x-4 gap-y-2 text-sm [&_dd]:text-fg [&_dt]:text-muted"
   >
-    <DescriptionTerm>系列</DescriptionTerm>
+    <DescriptionTerm>{{ t('common.facts.series') }}</DescriptionTerm>
     <DescriptionDetails>
       <Link :as="NuxtLink" :to="`/mangas/${volume.manga.id}`" tone="neutral">
         {{ volume.manga.name_cn || volume.manga.name }}
       </Link>
     </DescriptionDetails>
     <template v-if="label">
-      <DescriptionTerm>{{ t('book.facts.volumeNumber') }}</DescriptionTerm>
+      <DescriptionTerm>{{ t('common.facts.volumeNumber') }}</DescriptionTerm>
       <DescriptionDetails class="tabular-nums">{{ label }}</DescriptionDetails>
     </template>
     <template v-if="volume.publication_date">
-      <DescriptionTerm>发售日</DescriptionTerm>
+      <DescriptionTerm>{{ t('common.facts.releaseDate') }}</DescriptionTerm>
       <DescriptionDetails class="tabular-nums">
         {{ dateText(volume.publication_date, volume.publication_date_precision) }}
       </DescriptionDetails>
     </template>
     <template v-if="volume.page_count">
-      <DescriptionTerm>页数</DescriptionTerm>
-      <DescriptionDetails class="tabular-nums">{{ volume.page_count }} 页</DescriptionDetails>
+      <DescriptionTerm>{{ t('common.facts.pages') }}</DescriptionTerm>
+      <DescriptionDetails class="tabular-nums">{{
+        t('common.facts.pageCount', { count: volume.page_count })
+      }}</DescriptionDetails>
     </template>
     <template v-if="price">
-      <DescriptionTerm>价格</DescriptionTerm>
+      <DescriptionTerm>{{ t('common.facts.price') }}</DescriptionTerm>
       <DescriptionDetails class="tabular-nums">{{ price }}</DescriptionDetails>
     </template>
     <template v-if="volume.isbn">
@@ -92,7 +94,7 @@
       </DescriptionDetails>
     </template>
     <template v-if="magazines.length">
-      <DescriptionTerm>连载</DescriptionTerm>
+      <DescriptionTerm>{{ t('manga.serialized') }}</DescriptionTerm>
       <DescriptionDetails>
         <Stack gap="none">
           <Link

@@ -19,6 +19,8 @@
 
   defineOptions({ name: 'MangaRateDialog' })
 
+  const { t } = useLocaleText()
+
   const statusOptions = MANGA_STATUS_ORDER.filter(value => value !== 'PLAN').map(value => ({
     value,
     label: codeText('mangaRateStatus', value),
@@ -70,19 +72,21 @@
           <WorkRateStatusPills v-model="values.status" :options="statusOptions" />
           <WorkRateScore v-model="values.rate" />
 
-          <FormField name="rate_content" label="短评">
+          <FormField name="rate_content" :label="t('common.rate.content')">
             <Textarea
               v-model="values.rate_content"
               :rows="3"
               autosize
-              placeholder="聊聊剧情、作画、最戳你的桥段…一句话也行"
+              :placeholder="t('manga.rate.placeholder')"
               class="w-full"
             />
           </FormField>
 
           <Stack gap="sm">
-            <Checkbox v-model="values.is_spoiler">包含剧透</Checkbox>
-            <Checkbox v-model="values.status_private">状态仅自己可见</Checkbox>
+            <Checkbox v-model="values.is_spoiler">{{ t('common.rate.isSpoiler') }}</Checkbox>
+            <Checkbox v-model="values.status_private">{{
+              t('common.rate.statusPrivate')
+            }}</Checkbox>
           </Stack>
         </FormLayout>
       </Form>
@@ -96,7 +100,9 @@
         :disabled="submitting"
       />
       <Space size="flex" />
-      <Button :loading="submitting" :disabled="submitting" @click="form?.submit()">更新状态</Button>
+      <Button :loading="submitting" :disabled="submitting" @click="form?.submit()">{{
+        t('common.rate.updateStatus')
+      }}</Button>
     </template>
   </Dialog>
 </template>

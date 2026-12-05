@@ -4,6 +4,7 @@
   import type { WorkbenchMangaProjectPageData } from '~~/server/api/pages/create/manga/[id].get'
 
   const props = defineProps<{ project: WorkbenchMangaProjectPageData['project'] }>()
+  const { t } = useLocaleText()
 
   const reviewing = computed(() => !!props.project.viewer_role && props.project.status === 'REVIEW')
   const retrying = computed(
@@ -21,15 +22,18 @@
 </script>
 
 <template>
-  <Alert :open="judging" tone="info" :closable="false">正在确定所在的卷或话。</Alert>
+  <Alert :open="judging" tone="info" :closable="false">
+    {{ t('workbench.manga.placement.judging') }}
+  </Alert>
   <Alert
     :open="reviewing && !!project.placement && !retrying"
     tone="info"
     :closable="false"
-    title="位置"
+    :title="t('workbench.manga.info.place')"
   >
     <Text v-if="project.placement" size="sm">
-      {{ placementHeading(project.placement) }}{{ pending ? '，待审核员确定' : '' }}
+      {{ placementHeading(project.placement)
+      }}{{ pending ? t('workbench.manga.placement.pendingSuffix') : '' }}
     </Text>
   </Alert>
 </template>

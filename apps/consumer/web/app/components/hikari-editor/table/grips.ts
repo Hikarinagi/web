@@ -40,7 +40,12 @@ function gripFor(axis: TableAxis, index: number, pos: number, onPress: (press: G
     const el = document.createElement('div')
     el.className = `hikari-table-grip is-${axis}`
     el.setAttribute('role', 'button')
-    el.setAttribute('aria-label', axis === 'column' ? '选中该列' : '选中该行')
+    el.setAttribute(
+      'aria-label',
+      axis === 'column'
+        ? translate('hikariEditor.table.selectColumn')
+        : translate('hikariEditor.table.selectRow'),
+    )
     el.addEventListener('mousedown', event => {
       event.preventDefault()
       event.stopPropagation()

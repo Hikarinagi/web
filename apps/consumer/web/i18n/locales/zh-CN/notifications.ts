@@ -1,13 +1,10 @@
 export default {
-  title: '消息',
-  empty: '还没有消息',
   detailTitle: '通知详情',
   readAll: '全部已读',
   viewProfile: '查看主页',
   dmToast: '给你发了一条私信',
   tabs: {
     label: '消息分类',
-    all: '全部',
     interaction: '互动',
     system: '系统',
   },

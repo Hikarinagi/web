@@ -32,7 +32,7 @@ export const FINDER_TYPES = [
 const foldName = (text: string) =>
   text
     .normalize('NFKC')
-    .replace(/[\s・･]/g, '')
+    .replace(/[\s\u30fb\uff65]/g, '')
     .toLowerCase()
 
 export function sameName(a: string, b: string): boolean {
@@ -40,8 +40,11 @@ export function sameName(a: string, b: string): boolean {
 }
 
 export function describeFound(item: WikiSearchItem, typeName: string): string {
-  if (item.owner) return `${typeName}，《${item.owner.label}》`
+  if (item.owner) return translate('wiki.found.owner', { type: typeName, work: item.owner.label })
   if (item.works.length)
-    return `${typeName}，${item.works.map(work => `《${work.label}》`).join('')}`
+    return translate('wiki.found.works', {
+      type: typeName,
+      works: item.works.map(work => translate('wiki.pick.work', { work: work.label })).join(''),
+    })
   return typeName
 }

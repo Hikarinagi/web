@@ -14,6 +14,7 @@
   const emit = defineEmits<{ (e: 'select', id: string): void }>()
 
   const RECENT_ID = 'recent'
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -21,12 +22,12 @@
     <ScrollArea direction="horizontal" :scrollbar="false" class="min-w-0 flex-1">
       <Inline :wrap="false" gap="xs" align="center" class="w-max">
         <Button
-          v-tooltip="{ content: '最近使用', side: 'bottom' }"
+          v-tooltip="{ content: t('hikariEditor.emoji.recent'), side: 'bottom' }"
           :variant="activeId === RECENT_ID ? 'soft' : 'ghost'"
           :tone="activeId === RECENT_ID ? 'accent' : 'neutral'"
           size="sm"
           icon-only
-          aria-label="最近使用"
+          :aria-label="t('hikariEditor.emoji.recent')"
           @click="emit('select', RECENT_ID)"
         >
           <template #icon><Clock /></template>

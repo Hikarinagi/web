@@ -1,4 +1,5 @@
 import type { ApiData, ApiRequestBody } from '@hikarinagi/api-contract/v3'
+import type { MessageKey } from '~~/i18n/keys'
 
 export type LightNovelRate = ApiData<'/api/v3/light-novels/{id}/rate', 'get'>
 export type LightNovelRateStats = ApiData<'/api/v3/light-novels/{id}/rates/statistics', 'get'>
@@ -26,19 +27,19 @@ export const LIGHT_NOVEL_STATUS_ORDER: readonly LightNovelRateStatus[] = [
   'DROPPED',
 ]
 
-export const LIGHT_NOVEL_STATUS_SUB: Record<LightNovelRateStatus, string> = {
-  PLAN: '之后再读',
-  GOING: '正在读',
-  COMPLETED: '读完了',
-  ON_HOLD: '先放一下',
-  DROPPED: '不读了',
+export const LIGHT_NOVEL_STATUS_SUB: Record<LightNovelRateStatus, MessageKey> = {
+  PLAN: 'lightNovel.rate.statusSub.PLAN',
+  GOING: 'lightNovel.rate.statusSub.GOING',
+  COMPLETED: 'lightNovel.rate.statusSub.COMPLETED',
+  ON_HOLD: 'lightNovel.rate.statusSub.ON_HOLD',
+  DROPPED: 'lightNovel.rate.statusSub.DROPPED',
 }
 
 export const LIGHT_NOVEL_RATE_DIMENSIONS = [
-  { key: 'rate_plot', label: '剧情' },
-  { key: 'rate_character', label: '角色' },
-  { key: 'rate_writing', label: '文笔' },
-  { key: 'rate_worldview', label: '世界观' },
-  { key: 'rate_pacing', label: '节奏' },
-  { key: 'rate_illustration', label: '插画' },
-] as const satisfies ReadonlyArray<{ key: keyof UpsertLightNovelRateBody; label: string }>
+  { key: 'rate_plot', label: 'lightNovel.rate.dimension.rate_plot' },
+  { key: 'rate_character', label: 'lightNovel.rate.dimension.rate_character' },
+  { key: 'rate_writing', label: 'lightNovel.rate.dimension.rate_writing' },
+  { key: 'rate_worldview', label: 'lightNovel.rate.dimension.rate_worldview' },
+  { key: 'rate_pacing', label: 'lightNovel.rate.dimension.rate_pacing' },
+  { key: 'rate_illustration', label: 'lightNovel.rate.dimension.rate_illustration' },
+] as const satisfies ReadonlyArray<{ key: keyof UpsertLightNovelRateBody; label: MessageKey }>

@@ -18,7 +18,14 @@
 
   const rateCtl = useLightNovelRate(props.lightNovelId, props.myRate)
   const dialogOpen = ref(false)
-  const rating = computed(() => entryRating(props.stats, ['想读', '在读', '读过']))
+  const { t } = useLocaleText()
+  const rating = computed(() =>
+    entryRating(props.stats, [
+      t('lightNovel.rating.plan'),
+      t('lightNovel.rating.going'),
+      t('lightNovel.rating.completed'),
+    ]),
+  )
 </script>
 
 <template>

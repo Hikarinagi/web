@@ -13,6 +13,7 @@
     lang?: string
   }>()
 
+  const { t } = useLocaleText()
   const { store } = useMangaEditor()
   const busy = ref(false)
   const editable = computed(() => ['DRAFT', 'ACTIVE', 'PUBLISHED'].includes(props.project.status))
@@ -52,12 +53,12 @@
   <Stack gap="md" class="p-4">
     <Inline gap="sm" align="center" :wrap="false">
       <Text size="sm" weight="semibold" class="tabular-nums">
-        文本框 {{ index + 1 }} / {{ total }}
+        {{ t('workbench.manga.dock.position', { index: index + 1, total }) }}
       </Text>
-      <Tag size="sm" :tone="state?.tone ?? 'neutral'">{{ state?.label }}</Tag>
+      <Tag size="sm" :tone="state?.tone ?? 'neutral'">{{ state ? t(state.label) : '' }}</Tag>
     </Inline>
     <Text size="sm" tone="muted" :lang="lang" class="whitespace-pre-wrap">
-      {{ region.source_text || '（空）' }}
+      {{ region.source_text || t('workbench.manga.regions.blank') }}
     </Text>
     <Stack v-if="region.translations.length" gap="md">
       <WorkbenchMangaSideCandidate
@@ -70,10 +71,10 @@
         @changed="store.reload(region.page_id)"
       />
     </Stack>
-    <Text v-else size="sm" tone="faint">尚未翻译</Text>
+    <Text v-else size="sm" tone="faint">{{ t('workbench.manga.dock.untranslated') }}</Text>
     <Inline v-if="can('finalize') && region.translations.length" gap="xs" justify="end">
       <Button size="sm" variant="ghost" tone="danger" :disabled="busy" @click="setState(10)">
-        标记需修改
+        {{ t('workbench.manga.side.reject') }}
       </Button>
       <Button
         size="sm"
@@ -81,7 +82,7 @@
         :disabled="busy || region.state === 30"
         @click="setState(30)"
       >
-        定稿
+        {{ t('workbench.manga.side.finalize') }}
       </Button>
     </Inline>
     <WorkbenchMangaSideNotes

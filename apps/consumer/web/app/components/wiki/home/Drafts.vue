@@ -6,6 +6,7 @@
   defineOptions({ name: 'WikiHomeDrafts' })
 
   const store = useWikiDraftsStore()
+  const { t } = useLocaleText()
   const items = computed(() =>
     Object.entries(store.drafts)
       .map(([key, draft]) => ({ key, ...draft, count: store.count(key) }))
@@ -25,7 +26,7 @@
 </script>
 
 <template>
-  <Panel v-if="items.length" title="未保存的修改" :count="total">
+  <Panel v-if="items.length" :title="t('wiki.home.drafts')" :count="total">
     <Stack gap="sm">
       <Inline
         v-for="item in items"
@@ -41,19 +42,26 @@
             {{ item.title }}
           </Link>
           <Text as="span" size="xs" tone="muted" class="shrink-0">
-            {{ item.count }} 处修改，{{ revisionTime(item.updated_at) }}
+            {{
+              t('wiki.home.draftCount', {
+                count: item.count,
+                time: revisionTime(item.updated_at),
+              })
+            }}
           </Text>
         </Inline>
-        <Button variant="ghost" tone="neutral" size="sm" @click="dropping = item.key">放弃</Button>
+        <Button variant="ghost" tone="neutral" size="sm" @click="dropping = item.key">
+          {{ t('wiki.home.discard') }}
+        </Button>
       </Inline>
     </Stack>
   </Panel>
   <AlertDialog
     v-model:open="open"
-    title="放弃修改"
+    :title="t('wiki.home.discardTitle')"
     tone="danger"
-    confirm-text="放弃"
-    cancel-text="保留"
+    :confirm-text="t('wiki.home.discard')"
+    :cancel-text="t('common.keep')"
     @confirm="dropping && store.discard(dropping)"
   />
 </template>

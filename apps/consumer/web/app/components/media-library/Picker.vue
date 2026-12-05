@@ -10,6 +10,7 @@
   const props = defineProps<{ disabled?: boolean }>()
   const model = defineModel<MediaValue | null>({ default: null })
   const attrs = useAttrs()
+  const { t } = useLocaleText()
 
   function setOne(picks: MediaValue[]) {
     const [media] = picks
@@ -56,7 +57,7 @@
       size="sm"
       icon-only
       pill
-      aria-label="移除"
+      :aria-label="t('common.remove')"
       class="absolute top-1.5 right-1.5 size-6 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
       @click.stop="clear"
     >

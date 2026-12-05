@@ -58,10 +58,10 @@
       <Heading :level="3" size="sm">{{ t('wiki.side.work') }}</Heading>
       <WikiEditorForm :entry="{ id: appearance, type: 'APPEARANCE' }" :definition="own" />
     </Stack>
-    <Stack v-if="character && shared" gap="md" :data-section="t('wiki.side.character')">
+    <Stack v-if="character && shared" gap="md" :data-section="t('common.kind.character')">
       <Inline gap="sm" align="center" :wrap="false">
         <Stack gap="none" class="min-w-0 flex-1">
-          <Heading :level="3" size="sm">{{ t('wiki.side.character') }}</Heading>
+          <Heading :level="3" size="sm">{{ t('common.kind.character') }}</Heading>
           <Text size="xs" tone="muted" lang="ja" truncate>{{ character.label }}</Text>
         </Stack>
         <Button

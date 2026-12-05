@@ -9,6 +9,7 @@
 
   const props = defineProps<{ node: EditorNode }>()
   const summaries = useContentSummaries()
+  const { t } = useLocaleText()
 
   const id = computed(() => {
     const v = props.node.attrs?.comment_id
@@ -21,8 +22,6 @@
   const author = computed(() => summary.value?.author ?? null)
   const avatarSrc = computed(() => author.value?.avatar?.src ?? null)
   const excerpt = computed(() => summary.value?.excerpt ?? null)
-  // content_json 内的 @mention / emoji 由外层 HikariContent 提供的 summaries/emojiSets
-  // 解析(详情端点已把被引用评论的内部 refs 并进顶层)。
   const contentJson = computed(() => (summary.value?.content_json ?? null) as EditorNode | null)
 </script>
 
@@ -42,7 +41,9 @@
       class="text-(--editor-text-muted)"
     >
       <MessageSquareQuote class="size-3.75 flex-none" />
-      <Text as="span" size="sm">{{ isDeleted ? '该评论已删除' : '评论不可用' }}</Text>
+      <Text as="span" size="sm">
+        {{ isDeleted ? t('common.commentDeleted') : t('hikariContent.card.commentUnavailable') }}
+      </Text>
     </Inline>
     <template v-else>
       <Inline

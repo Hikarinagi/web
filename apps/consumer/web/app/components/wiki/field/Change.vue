@@ -4,6 +4,7 @@
   import type { WorkingValue } from '~/features/wiki/editor/working'
   import { spoilerLabel } from '~/features/wiki/spoiler'
   import { qualifierText, valueText } from '~/features/wiki/value-text'
+  import type { MessageKey } from '~~/i18n/keys'
 
   defineOptions({ name: 'WikiFieldChange' })
 
@@ -26,26 +27,36 @@
   const describe = (value: ValueDraft) => {
     const qualifier = qualifierText(value)
     const text = valueText({ ...value, property: props.item.property }, props.type)
-    return qualifier ? `${text}（${qualifier}）` : text
+    return qualifier ? t('wiki.field.qualified', { text, qualifier }) : text
   }
-  const STATES: Partial<Record<WorkingValue['state'], string>> = {
-    added: '新增',
-    removed: '已删除',
-    restored: '已恢复',
-    moved_out: '移到另一个条目',
-    moved_in: '从另一个条目移来',
+  const STATES: Partial<Record<WorkingValue['state'], MessageKey>> = {
+    added: 'wiki.field.state.added',
+    removed: 'wiki.field.state.removed',
+    restored: 'wiki.field.state.restored',
+    moved_out: 'wiki.field.state.moved_out',
+    moved_in: 'wiki.field.state.moved_in',
   }
+  const stateText = computed(() => {
+    const key = STATES[props.item.state]
+    return key ? t(key) : null
+  })
 </script>
 
 <template>
   <Stack v-if="item.state !== 'same'" gap="xs">
     <Inline gap="sm" align="center">
       <Text v-if="item.state === 'changed' && !long && !image" as="span" size="xs" tone="muted">
-        修改前：{{ item.before ? describe(item.before) || '空' : '空' }}
+        {{
+          t('wiki.field.before', {
+            value: item.before
+              ? describe(item.before) || t('wiki.field.blank')
+              : t('wiki.field.blank'),
+          })
+        }}
       </Text>
       <Text v-else-if="relevelled" as="span" size="xs" tone="muted">{{ relevelled }}</Text>
-      <Text v-else-if="STATES[item.state]" as="span" size="xs" tone="muted">
-        {{ STATES[item.state] }}
+      <Text v-else-if="stateText" as="span" size="xs" tone="muted">
+        {{ stateText }}
       </Text>
       <Button
         v-if="item.state === 'changed' && long && item.before?.text !== item.value.text"
@@ -53,9 +64,11 @@
         size="sm"
         @click="compare = !compare"
       >
-        {{ compare ? '收起对照' : '对照修改前的内容' }}
+        {{ compare ? t('wiki.field.collapseCompare') : t('wiki.field.compare') }}
       </Button>
-      <Button variant="link" size="sm" @click="emit('revert')">撤回</Button>
+      <Button variant="link" size="sm" @click="emit('revert')">{{
+        t('wiki.relation.undo')
+      }}</Button>
     </Inline>
     <WikiDiffImages
       v-if="item.state === 'changed' && image && item.before?.media?.id !== item.value.media?.id"

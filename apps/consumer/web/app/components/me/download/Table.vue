@@ -53,7 +53,7 @@
   const columns = computed<DataTableColumn<Task>[]>(() => [
     {
       key: 'title',
-      label: t('download.table.title'),
+      label: t('common.works'),
       field: 'title',
       sortable: true,
       truncate: true,
@@ -67,19 +67,19 @@
     },
     {
       key: 'items',
-      label: t('download.table.items'),
+      label: t('common.quantity'),
       accessor: row => row.items.length,
       format: (value, row) =>
         row.kind === 'MANGA'
           ? t('download.table.chapters', { count: Number(value) })
-          : t('download.table.volumes', { count: Number(value) }),
+          : t('common.browse.volumeCount', { count: Number(value) }),
       sortable: true,
       filterable: false,
       align: 'end',
     },
     {
       key: 'total_bytes',
-      label: t('download.table.size'),
+      label: t('common.size'),
       field: 'total_bytes',
       format: value => formatBytes(Number(value)),
       sortable: true,
@@ -88,7 +88,7 @@
     },
     {
       key: 'created_at',
-      label: t('download.table.time'),
+      label: t('common.time'),
       field: 'created_at',
       format: value => d(new Date(String(value)), 'numeric'),
       sortable: true,
@@ -96,13 +96,13 @@
     },
     {
       key: 'status',
-      label: t('download.table.status'),
+      label: t('common.status'),
       accessor: row => state(row).label,
       filterable: false,
     },
     {
       key: 'actions',
-      label: t('download.table.actions'),
+      label: t('common.actions'),
       filterable: false,
       align: 'end',
       pin: 'end',
@@ -176,11 +176,11 @@
           <Popconfirm
             :title="t('download.action.removeConfirm')"
             tone="danger"
-            :confirm-text="t('download.action.remove')"
+            :confirm-text="t('common.remove')"
             @confirm="emit('remove', row)"
           >
             <IconButton
-              :label="t('download.action.remove')"
+              :label="t('common.remove')"
               variant="ghost"
               tone="neutral"
               size="sm"

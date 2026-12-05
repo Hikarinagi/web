@@ -5,6 +5,7 @@
   defineProps<{ mangaId: number; title: string }>()
 
   const open = ref(false)
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -17,7 +18,7 @@
     @click="open = true"
   >
     <template #icon><BookUp /></template>
-    投稿
+    {{ t('common.contribute') }}
   </Button>
   <ContributeMangaStartDialog v-model:open="open" :series="{ id: mangaId, title }" />
 </template>

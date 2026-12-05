@@ -11,6 +11,7 @@
   const props = defineProps<{ rate: MangaRateListItem; mangaId: number }>()
   const permalink = computed(() => ratePath('MANGA', props.mangaId, props.rate.id))
 
+  const { t } = useLocaleText()
   const { vote, votingKind } = useRateVote(props.mangaId)
 
   const highlyRated = computed(() => props.rate.like_count >= RATE_HIGHLY_RATED_LIKES)
@@ -26,7 +27,7 @@
           <UserName :user="rate.rater" class="text-sm font-medium" />
           <Tag v-if="highlyRated" tone="warning">
             <Star class="fill-warning text-warning" />
-            高赞
+            {{ t('common.rate.highlyRated') }}
           </Tag>
         </Inline>
 
@@ -78,7 +79,7 @@
           size="sm"
           :loading="votingKind === 'like'"
           :disabled="!!votingKind"
-          aria-label="赞"
+          :aria-label="t('common.like')"
           @click="vote(rate, 'like')"
         >
           <template #icon><InteractionLikeIcon :active="rate.my_value === 1" /></template>
@@ -91,7 +92,7 @@
           size="sm"
           :loading="votingKind === 'dislike'"
           :disabled="!!votingKind"
-          aria-label="踩"
+          :aria-label="t('common.dislike')"
           @click="vote(rate, 'dislike')"
         >
           <template #icon><InteractionDislikeIcon :active="rate.my_value === -1" /></template>

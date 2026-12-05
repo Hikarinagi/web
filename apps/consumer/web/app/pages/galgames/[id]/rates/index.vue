@@ -33,18 +33,14 @@
   useHikariSeoMeta({
     title: () =>
       galgameName.value
-        ? [t('galgames.rates.titleOf', { name: galgameName.value }), t('galgames.rates.title')]
-        : t('galgames.rates.title'),
+        ? [t('galgames.rates.titleOf', { name: galgameName.value }), t('common.rate.all')]
+        : t('common.rate.all'),
   })
 </script>
 
 <template>
   <Stack v-if="data" gap="none" class="-mt-(--app-header-height)">
-    <GalgameBand
-      :galgame="data.galgame"
-      :title="galgameName"
-      :heading="t('galgames.rates.title')"
-    />
+    <GalgameBand :galgame="data.galgame" :title="galgameName" :heading="t('common.rate.all')" />
 
     <Stack gap="lg" class="mx-auto w-full max-w-(--entry-container) px-4 py-8 lg:px-6">
       <RateListLayout>

@@ -60,8 +60,8 @@ export class HikariTableView extends TableView {
     this.dom.appendChild(this.sentinel)
     this.dom.appendChild(sticky)
     this.dom.appendChild(this.scroller)
-    this.dom.appendChild(this.plusButton('column', '在右侧追加一列'))
-    this.dom.appendChild(this.plusButton('row', '在下方追加一行'))
+    this.dom.appendChild(this.plusButton('column', translate('hikariEditor.table.appendColumn')))
+    this.dom.appendChild(this.plusButton('row', translate('hikariEditor.table.appendRow')))
 
     this.scrollbars = OverlayScrollbars(this.scroller, {
       scrollbars: {

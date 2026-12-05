@@ -22,6 +22,10 @@
     state: MangaBrowseState
   }>()
   const emit = defineEmits<{ update: [value: Partial<MangaBrowseState>] }>()
+  const { t } = useLocaleText()
+  const sorts = computed(() =>
+    MANGA_SORT_OPTIONS.map(option => ({ ...option, label: t(option.label) })),
+  )
 
   const filter = useBrowseFilter(
     () => props.state,
@@ -49,7 +53,7 @@
   const spans = computed(() => yearRanges(props.state.years))
   const yearLabel = computed(() => {
     const [only, ...rest] = spans.value
-    return only && !rest.length ? rangeText(only) : '开始年份'
+    return only && !rest.length ? rangeText(only) : t('common.browse.startYear')
   })
   const statusOptions = MANGA_STATUS_FILTERS.map(value => ({
     value,
@@ -71,13 +75,13 @@
 
 <template>
   <BrowsePageShell
-    title="漫画图鉴"
+    :title="t('common.mangaBrowse')"
     kind="manga"
     :items="data.list.items"
     :meta="data.list.meta"
     :pending="pending"
     :chips="chips"
-    :sorts="MANGA_SORT_OPTIONS"
+    :sorts="sorts"
     :sort="sortValue(state)"
     :more-count="more"
     ratio="2/3"
@@ -88,9 +92,9 @@
     <template #filters>
       <BrowseFilterPopover
         v-model:open="tagsOpen"
-        label="标签"
+        :label="t('common.tags')"
         :count="tagCount"
-        :count-label="`已选 ${tagCount} 个标签`"
+        :count-label="t('common.browse.tagsPicked', { count: tagCount })"
       >
         <BrowseTagPicker
           class="w-80"
@@ -100,9 +104,9 @@
       </BrowseFilterPopover>
       <BrowseFilterPopover
         v-model:open="statusOpen"
-        label="连载状态"
+        :label="t('manga.browse.status')"
         :count="status.length"
-        :count-label="`已选 ${status.length} 项`"
+        :count-label="t('common.browse.picked', { count: status.length })"
       >
         <BrowseChoices v-model="status" single :options="statusOptions" class="w-64" />
       </BrowseFilterPopover>
@@ -110,7 +114,7 @@
         v-model:open="yearOpen"
         :label="yearLabel"
         :count="spans.length > 1 ? spans.length : 0"
-        :count-label="`已选 ${spans.length} 段年份`"
+        :count-label="t('common.browse.yearsPicked', { count: spans.length })"
       >
         <BrowseYearPicker
           :histogram="data.histogram.buckets"
@@ -136,7 +140,7 @@
     <template #sheet>
       <Stack gap="lg">
         <Stack gap="sm">
-          <Text size="sm" weight="medium">标签</Text>
+          <Text size="sm" weight="medium">{{ t('common.tags') }}</Text>
           <BrowseTagPicker
             :limit="8"
             :groups="state.tag_groups"
@@ -144,11 +148,11 @@
           />
         </Stack>
         <Stack gap="sm">
-          <Text size="sm" weight="medium">连载状态</Text>
+          <Text size="sm" weight="medium">{{ t('manga.browse.status') }}</Text>
           <BrowseChoices v-model="status" single :options="statusOptions" />
         </Stack>
         <Stack gap="sm">
-          <Text size="sm" weight="medium">开始年份</Text>
+          <Text size="sm" weight="medium">{{ t('common.browse.startYear') }}</Text>
           <BrowseYearPicker
             instant
             :histogram="data.histogram.buckets"

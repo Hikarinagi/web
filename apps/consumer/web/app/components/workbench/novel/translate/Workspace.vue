@@ -37,6 +37,7 @@
     editing?: Map<string, components['schemas']['UserRefDto'][]>
   }>()
   const emit = defineEmits<{ position: [segmentId: string | null] }>()
+  const { t } = useLocaleText()
 
   const editor = useTranslationEditor(() => props.chapter.id, props.segments)
   const { visible, texts, numbers, done, activeId, active, filter, states, failed, saving } = editor
@@ -55,13 +56,25 @@
     const count = (test: (segment: BackendNovelSegment) => boolean) =>
       texts.value.filter(test).length
     return [
-      { value: 'all', label: '全部' },
-      { value: 'empty', label: `未翻译 ${count(segment => segment.state === 0)}` },
+      { value: 'all', label: t('common.all') },
+      {
+        value: 'empty',
+        label: t('workbench.novel.translate.filterEmpty', {
+          count: count(segment => segment.state === 0),
+        }),
+      },
       {
         value: 'machine',
-        label: `未经修改的 AI 翻译 ${count(segment => !!editor.chosen(segment)?.machine)}`,
+        label: t('workbench.novel.translate.filterMachine', {
+          count: count(segment => !!editor.chosen(segment)?.machine),
+        }),
       },
-      { value: 'revise', label: `需修改 ${count(segment => segment.state === 10)}` },
+      {
+        value: 'revise',
+        label: t('workbench.novel.translate.filterRevise', {
+          count: count(segment => segment.state === 10),
+        }),
+      },
     ]
   })
   const machineOf = (segment: BackendNovelSegment) =>
@@ -134,8 +147,12 @@
           class="shrink-0 border-b border-line bg-subtle px-5 py-2 max-lg:hidden"
         >
           <Inline class="w-6 shrink-0" aria-hidden="true" />
-          <Text size="xs" tone="muted" class="flex-1">原文</Text>
-          <Text size="xs" tone="muted" class="flex-1">译文</Text>
+          <Text size="xs" tone="muted" class="flex-1">
+            {{ t('common.originalText') }}
+          </Text>
+          <Text size="xs" tone="muted" class="flex-1">
+            {{ t('workbench.novel.translate.target') }}
+          </Text>
         </Inline>
         <VirtualList
           ref="list"
@@ -143,8 +160,8 @@
           :get-key="segment => segment.id"
           :estimate-size="96"
           height="100%"
-          label="段落"
-          empty-text="没有匹配的段落"
+          :label="t('workbench.novel.status.noun')"
+          :empty-text="t('workbench.novel.translate.noMatch')"
           class="min-h-0 flex-1"
         >
           <template #default="{ item }">
@@ -175,28 +192,36 @@
         >
           <template v-if="!readonly">
             <Text size="xs" tone="muted" class="max-md:hidden">
-              <Kbd>Ctrl</Kbd> + <Kbd>Enter</Kbd> 保存并转到下一段
+              <Kbd>Ctrl</Kbd> + <Kbd>Enter</Kbd> {{ t('workbench.guide.novel.keySaveNext') }}
             </Text>
             <Text size="xs" tone="muted" class="max-lg:hidden">
-              <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>Enter</Kbd> 下一个未翻译的段落
+              <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>Enter</Kbd>
+              {{ t('workbench.novel.translate.nextUntranslated') }}
             </Text>
           </template>
           <Inline gap="xs" align="center" justify="end" class="flex-1">
             <template v-if="failed.length">
-              <Text size="xs" tone="danger">{{ failed.length }} 个段落保存失败</Text>
-              <Button size="sm" variant="ghost" @click="retry">重试</Button>
+              <Text size="xs" tone="danger">
+                {{ t('workbench.novel.translate.failed', { count: failed.length }) }}
+              </Text>
+              <Button size="sm" variant="ghost" @click="retry">{{ t('common.retry') }}</Button>
             </template>
             <template v-else-if="saving">
               <Spinner size="sm" />
-              <Text size="xs" tone="muted">正在保存…</Text>
+              <Text size="xs" tone="muted">{{ t('workbench.novel.entry.status.saving') }}</Text>
             </template>
             <template v-else-if="!readonly">
               <Check class="size-3.5 text-success" aria-hidden="true" />
-              <Text size="xs" tone="muted">已保存所有更改</Text>
+              <Text size="xs" tone="muted">{{ t('workbench.novel.translate.allSaved') }}</Text>
             </template>
           </Inline>
         </Inline>
-        <Drawer v-if="!wide" v-model:open="contextOpen" title="参考资料" size="md">
+        <Drawer
+          v-if="!wide"
+          v-model:open="contextOpen"
+          :title="t('workbench.novel.translate.reference')"
+          size="md"
+        >
           <template #content>
             <WorkbenchNovelTranslateContext
               :project="project"
@@ -213,7 +238,7 @@
       </Stack>
     </SplitterPanel>
     <template v-if="wide">
-      <SplitterHandle label="调整参考资料宽度" />
+      <SplitterHandle :label="t('workbench.novel.translate.resize')" />
       <SplitterPanel :default-size="28" :min-size="20" :max-size="40" collapsible>
         <WorkbenchNovelTranslateContext
           :project="project"

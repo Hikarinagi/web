@@ -17,13 +17,14 @@
     emptyText: string
   }>()
   const page = defineModel<number>('page', { required: true })
+  const { t } = useLocaleText()
 
   const columns: DataTableColumn<Row>[] = [
-    { key: 'volume', label: '分卷' },
-    { key: 'status', label: '结果' },
+    { key: 'volume', label: t('common.bookVolume') },
+    { key: 'status', label: t('common.result') },
     {
       key: 'created_at',
-      label: '提交时间',
+      label: t('common.submittedAt'),
       field: 'created_at',
       format: value => timeFormat(value as string),
       cellClass: 'text-muted',
@@ -64,7 +65,7 @@
           {{ reviewStatus((row as Row).status).label }}
         </Tag>
         <Text v-if="row.status === 'REJECTED' && row.reasons.length" size="xs" tone="muted">
-          {{ row.reasons.join('；') }}
+          {{ row.reasons.join(t('common.clauseSeparator')) }}
         </Text>
       </Stack>
     </template>

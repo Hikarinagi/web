@@ -32,7 +32,11 @@
   const visible = defineModel<boolean>('visible', { required: true })
   const emit = defineEmits<{ saved: [] }>()
 
-  const TYPE_OPTIONS = [...MANGA_CHAPTER_TYPE_OPTIONS, { value: 'VOLUME', label: '单行本' }]
+  const { t } = useLocaleText()
+  const TYPE_OPTIONS = [
+    ...MANGA_CHAPTER_TYPE_OPTIONS.map(option => ({ ...option, label: t(option.label) })),
+    { value: 'VOLUME', label: t('common.facts.volumes') },
+  ]
   const form = useTemplateRef<InstanceType<typeof Form>>('form')
   const submitting = ref(false)
   const values = reactive<MangaChapterEditValues>({
@@ -86,7 +90,7 @@
 <template>
   <Dialog
     v-model:open="visible"
-    :title="wholeVolume ? '编辑卷信息' : '编辑话信息'"
+    :title="wholeVolume ? t('common.editVolumeInfo') : t('common.editChapterInfo')"
     size="sm"
     :locked="submitting"
   >
@@ -99,29 +103,31 @@
         @submit="onSubmit"
       >
         <Stack gap="md">
-          <FormField name="chapter_type" label="类型" required>
+          <FormField name="chapter_type" :label="t('common.type')" required>
             <SegmentedControl v-model="values.chapter_type" :options="TYPE_OPTIONS" />
           </FormField>
           <FormField
             v-if="!wholeVolume"
             name="chapter_number"
-            label="话数"
+            :label="t('common.chapterNumberField')"
             :required="values.chapter_type === 'SERIALIZATION'"
           >
             <Input v-model="values.chapter_number" placeholder="12" />
           </FormField>
           <FormField
             name="title"
-            label="标题"
+            :label="t('common.title')"
             :required="values.chapter_type === 'EXTRA'"
-            :description="values.chapter_type === 'EXTRA' ? undefined : '没有正式标题就留空'"
+            :description="
+              values.chapter_type === 'EXTRA' ? undefined : t('manga.chapter.titleHint')
+            "
             description-placement="control"
           >
             <Input v-model="values.title" />
           </FormField>
           <FormField
             name="volume_id"
-            :label="wholeVolume ? '单行本' : '所属单行本'"
+            :label="wholeVolume ? t('common.facts.volumes') : t('manga.chapter.belongsTo')"
             :required="wholeVolume"
           >
             <Select
@@ -129,10 +135,12 @@
               :options="options"
               :loading="loading"
               :clearable="!wholeVolume"
-              :placeholder="wholeVolume ? '选择单行本' : '未归入'"
+              :placeholder="
+                wholeVolume ? t('manga.chapter.pickVolume') : t('manga.chapter.unassigned')
+              "
             />
           </FormField>
-          <FormField name="publication_date" label="发表日期">
+          <FormField name="publication_date" :label="t('manga.chapter.publishedOn')">
             <DatePicker v-model="values.publication_date" clearable />
           </FormField>
         </Stack>
@@ -141,9 +149,9 @@
 
     <template #footer>
       <Button variant="ghost" tone="neutral" :disabled="submitting" @click="visible = false">
-        取消
+        {{ t('common.cancel') }}
       </Button>
-      <Button :loading="submitting" @click="form?.submit()">保存</Button>
+      <Button :loading="submitting" @click="form?.submit()">{{ t('common.save') }}</Button>
     </template>
   </Dialog>
 </template>

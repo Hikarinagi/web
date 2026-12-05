@@ -16,7 +16,6 @@
     Stamp,
     Wand2,
   } from '@lucide/vue'
-  import { MANGA_TASK_LABEL } from '~/features/workbench/manga/labels'
   import type { BackendMangaPage, BackendMangaProject } from '~/features/workbench/manga/manga'
   import { typesetRegions, uploadRendered } from '~/features/workbench/manga/render'
 
@@ -27,6 +26,7 @@
   }>()
   const emit = defineEmits<{ queued: [] }>()
   defineOptions({ inheritAttrs: false })
+  const { t } = useLocaleText()
 
   const busy = ref(false)
   const progress = ref<{ done: number; total: number } | null>(null)
@@ -40,7 +40,11 @@
     props.project.viewer_capabilities.includes(capability)
   const editable = computed(() => ['DRAFT', 'ACTIVE', 'PUBLISHED'].includes(props.project.status))
   const translation = computed(() => props.project.mode === 'TRANSLATION')
-  const scope = computed(() => (props.pageIds ? '（本页）' : '（所有页面）'))
+  const scope = computed(() =>
+    props.pageIds
+      ? t('workbench.manga.taskMenu.scopePage')
+      : t('workbench.manga.taskMenu.scopeAll'),
+  )
   const items = computed(() =>
     [
       { kind: 'DETECT' as const, icon: SquareDashedMousePointer, show: can('label') },
@@ -70,7 +74,7 @@
         path: { project_id: props.project.id },
         body: { kind, page_ids: props.pageIds },
       })
-      toast.success(`任务已添加到处理队列：${MANGA_TASK_LABEL[kind]}`)
+      toast.success(t('workbench.manga.ai.queued', { title: t(`workbench.manga.task.${kind}`) }))
       emit('queued')
     } finally {
       busy.value = false
@@ -97,8 +101,8 @@
         }
         progress.value.done++
       }
-      toast.success(`已生成 ${targets.length - failed} 页的成品图。`)
-      if (failed) toast.danger(`无法读取 ${failed} 页的图片。这些页面的成品图没有生成。`)
+      toast.success(t('workbench.manga.taskMenu.rendered', { count: targets.length - failed }))
+      if (failed) toast.danger(t('workbench.manga.taskMenu.unreadable', { count: failed }))
       emit('queued')
     } finally {
       busy.value = false
@@ -108,15 +112,20 @@
 </script>
 
 <template>
-  <DropdownMenu v-if="editable && items.length" v-bind="$attrs" label="自动处理" align="end">
+  <DropdownMenu
+    v-if="editable && items.length"
+    v-bind="$attrs"
+    :label="t('workbench.manga.taskMenu.label')"
+    align="end"
+  >
     <Button size="sm" variant="soft" :loading="busy">
       <template #icon><Wand2 /></template>
       {{
         progress
-          ? `正在生成 ${progress.done} / ${progress.total}`
+          ? t('workbench.manga.taskMenu.progress', { done: progress.done, total: progress.total })
           : pageIds
-            ? '自动处理此页面'
-            : '自动处理'
+            ? t('workbench.manga.taskMenu.thisPage')
+            : t('workbench.manga.taskMenu.label')
       }}
       <template #trailing><DisclosureIcon /></template>
     </Button>
@@ -124,19 +133,19 @@
       <template v-if="translation && can('label')">
         <DropdownMenuItem @select="run('DETECT', true)">
           <template #icon><Sparkles /></template>
-          全部自动处理{{ scope }}
+          {{ t('workbench.manga.ai.all') }}{{ scope }}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
       </template>
       <DropdownMenuItem v-for="item in items" :key="item.kind" @select="run(item.kind)">
         <template #icon><component :is="item.icon" /></template>
-        {{ MANGA_TASK_LABEL[item.kind] }}{{ scope }}
+        {{ t(`workbench.manga.task.${item.kind}`) }}{{ scope }}
       </DropdownMenuItem>
       <template v-if="pages && translation && can('typeset')">
         <DropdownMenuSeparator />
         <DropdownMenuItem :disabled="!renderable.length" @select="renderAll">
           <template #icon><Stamp /></template>
-          生成成品图（所有页面）
+          {{ t('workbench.manga.taskMenu.renderAll') }}
         </DropdownMenuItem>
       </template>
     </template>

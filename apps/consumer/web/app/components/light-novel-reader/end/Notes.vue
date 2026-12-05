@@ -21,6 +21,7 @@
 
   const { title, end, highlights, engine, location, jumps, shell, analytics } = useReader()
   const { copy } = useClipboard({ legacy: true })
+  const { t } = useLocaleText()
 
   function chapters(items: readonly HighlightEntry[]) {
     const reader = engine.stack.value?.reader
@@ -48,7 +49,7 @@
   async function exportNotes() {
     await copy(toMarkdown(title.value, chapters(highlights.entries.value)))
     analytics.track('export', { from: 'end' })
-    toast.success('已复制为 Markdown')
+    toast.success(t('lightNovelReader.copiedMarkdown'))
   }
 </script>
 
@@ -58,11 +59,13 @@
     gap="none"
     class="hidden min-w-0 flex-1 basis-0 border-s border-line bg-subtle @3xl:flex"
   >
-    <Heading :level="3" class="px-12 pt-9 pb-2">本卷笔记回顾</Heading>
+    <Heading :level="3" class="px-12 pt-9 pb-2">{{ t('lightNovelReader.end.review') }}</Heading>
     <ScrollArea class="min-h-0 flex-1">
       <Stack gap="sm" class="px-12 pb-4">
         <Stack v-for="group in groups" :key="group.items[0]!.id" gap="xs">
-          <Text size="xs" tone="faint" class="pt-2">{{ group.label || '未命名章节' }}</Text>
+          <Text size="xs" tone="faint" class="pt-2">
+            {{ group.label || t('lightNovelReader.untitledChapter') }}
+          </Text>
           <Card
             v-for="item in group.items"
             :key="item.id"
@@ -86,11 +89,11 @@
     <Inline gap="sm" class="px-12 pt-3 pb-6">
       <Button variant="outline" tone="neutral" size="sm" @click="showAll">
         <template #icon><Highlighter aria-hidden="true" /></template>
-        查看全部高亮
+        {{ t('lightNovelReader.end.allHighlights') }}
       </Button>
       <Button variant="outline" tone="neutral" size="sm" @click="exportNotes">
         <template #icon><Copy aria-hidden="true" /></template>
-        复制为 Markdown
+        {{ t('lightNovelReader.copyMarkdown') }}
       </Button>
     </Inline>
   </Stack>

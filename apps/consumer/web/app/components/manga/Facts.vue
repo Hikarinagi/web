@@ -57,14 +57,14 @@
   const magazines = computed(() => organizations('MAGAZINE'))
   const publishers = computed(() =>
     [
-      { label: t('book.facts.publisher'), items: organizations('PUBLISHER') },
+      { label: t('common.facts.publisher'), items: organizations('PUBLISHER') },
       { label: creditRoleLabel('CHINESE_PUBLISHER'), items: organizations('CHINESE_PUBLISHER') },
     ].filter(group => group.items.length),
   )
   const status = computed(() => publicationStatusLabel(props.manga.publication_status))
   const book = computed(() =>
     [
-      props.manga.pages ? `${props.manga.pages} 页` : '',
+      props.manga.pages ? t('common.facts.pageCount', { count: props.manga.pages }) : '',
       props.manga.price_amount !== null &&
       Number(props.manga.price_amount) === 0 &&
       !props.manga.price_currency
@@ -74,7 +74,7 @@
           : '',
     ]
       .filter(Boolean)
-      .join('，'),
+      .join(t('common.commaSeparator')),
   )
   const host = computed(() =>
     props.manga.homepage?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''),
@@ -107,7 +107,7 @@
       </DescriptionDetails>
     </template>
     <template v-if="magazines.length">
-      <DescriptionTerm>连载</DescriptionTerm>
+      <DescriptionTerm>{{ t('manga.serialized') }}</DescriptionTerm>
       <DescriptionDetails>
         <Stack gap="none">
           <template v-for="magazine in magazines" :key="magazine.id ?? magazine.name">
@@ -147,23 +147,23 @@
       </DescriptionDetails>
     </template>
     <template v-if="manga.publication_date">
-      <DescriptionTerm>{{ t('book.facts.firstVolume') }}</DescriptionTerm>
+      <DescriptionTerm>{{ t('manga.facts.firstVolume') }}</DescriptionTerm>
       <DescriptionDetails class="tabular-nums">
         {{ dateText(manga.publication_date, manga.publication_date_precision) }}
       </DescriptionDetails>
     </template>
     <template v-if="status">
-      <DescriptionTerm>{{ t('book.facts.status') }}</DescriptionTerm>
+      <DescriptionTerm>{{ t('common.status') }}</DescriptionTerm>
       <DescriptionDetails>{{ status }}</DescriptionDetails>
     </template>
     <template v-if="volumes.length || sets.length > 1">
-      <DescriptionTerm>单行本</DescriptionTerm>
+      <DescriptionTerm>{{ t('common.facts.volumes') }}</DescriptionTerm>
       <DescriptionDetails>
         <MangaFactsVolumes :volumes="volumes" :sets="sets" />
       </DescriptionDetails>
     </template>
     <template v-if="book">
-      <DescriptionTerm>单册</DescriptionTerm>
+      <DescriptionTerm>{{ t('manga.facts.single') }}</DescriptionTerm>
       <DescriptionDetails>{{ book }}</DescriptionDetails>
     </template>
     <template v-if="manga.isbn">
@@ -171,17 +171,17 @@
       <DescriptionDetails class="tabular-nums">{{ manga.isbn }}</DescriptionDetails>
     </template>
     <template v-if="manga.audience">
-      <DescriptionTerm>读者对象</DescriptionTerm>
+      <DescriptionTerm>{{ t('manga.audience') }}</DescriptionTerm>
       <DescriptionDetails>{{ t(`code.mangaAudience.${manga.audience}`) }}</DescriptionDetails>
     </template>
     <template v-if="manga.reading_mode">
-      <DescriptionTerm>阅读方向</DescriptionTerm>
+      <DescriptionTerm>{{ t('manga.facts.readingMode') }}</DescriptionTerm>
       <DescriptionDetails>{{
         t(`code.mangaReadingMode.${manga.reading_mode}`)
       }}</DescriptionDetails>
     </template>
     <template v-if="manga.homepage">
-      <DescriptionTerm>官网</DescriptionTerm>
+      <DescriptionTerm>{{ t('common.facts.website') }}</DescriptionTerm>
       <DescriptionDetails class="min-w-0">
         <Link
           as="a"
@@ -196,7 +196,7 @@
       </DescriptionDetails>
     </template>
     <template v-if="manga.other_names.length">
-      <DescriptionTerm>别名</DescriptionTerm>
+      <DescriptionTerm>{{ t('common.facts.aliases') }}</DescriptionTerm>
       <DescriptionDetails class="wrap-anywhere">
         <Stack gap="none">
           <Text v-for="alias in aliases" :key="alias" as="span" size="sm">{{ alias }}</Text>
@@ -207,7 +207,11 @@
             class="self-start"
             @click="allAliases = !allAliases"
           >
-            {{ allAliases ? '收起' : `另有 ${manga.other_names.length - COLLAPSED} 个` }}
+            {{
+              allAliases
+                ? t('common.collapse')
+                : t('common.facts.moreAliases', { count: manga.other_names.length - COLLAPSED })
+            }}
           </HnButton>
         </Stack>
       </DescriptionDetails>

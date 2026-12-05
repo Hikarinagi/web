@@ -10,12 +10,12 @@
   const cells = computed(() => [
     {
       value: readingTimeHours(props.stats.total_read_time),
-      unit: t('space.bookshelf.stats.hours'),
+      unit: t('common.hourUnit'),
       label: t('space.bookshelf.stats.totalTime'),
     },
     {
       value: readingTimeHours(props.stats.week_read_time),
-      unit: t('space.bookshelf.stats.hours'),
+      unit: t('common.hourUnit'),
       label: t('space.bookshelf.stats.weekTime'),
     },
     {

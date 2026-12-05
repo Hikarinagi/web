@@ -48,7 +48,7 @@
         {{ workMonth(work.date) }}
       </Text>
       <Text v-if="work.volumes && !upcoming" as="span" size="xs" tone="muted">
-        {{ t('org.volumes', { count: work.volumes }) }}
+        {{ t('common.browse.volumeCount', { count: work.volumes }) }}
       </Text>
       <Inline v-if="work.rating.average !== null" gap="xs" align="center" :wrap="false">
         <Star class="size-3 fill-current text-warning" />

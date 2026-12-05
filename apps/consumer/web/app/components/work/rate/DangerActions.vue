@@ -12,6 +12,7 @@
 
   const clearOpen = ref(false)
   const removeOpen = ref(false)
+  const { t } = useLocaleText()
 
   function keepFocus(event: Event) {
     if (clearOpen.value || removeOpen.value) event.preventDefault()
@@ -19,37 +20,48 @@
 </script>
 
 <template>
-  <DropdownMenu label="更多操作" side="top" align="start" @close-auto-focus="keepFocus">
-    <IconButton label="更多操作" tooltip variant="ghost" tone="neutral" :disabled="disabled">
+  <DropdownMenu
+    :label="t('common.moreActions')"
+    side="top"
+    align="start"
+    @close-auto-focus="keepFocus"
+  >
+    <IconButton
+      :label="t('common.moreActions')"
+      tooltip
+      variant="ghost"
+      tone="neutral"
+      :disabled="disabled"
+    >
       <Ellipsis />
     </IconButton>
     <template #content>
       <DropdownMenuItem @select="clearOpen = true">
         <template #icon><Eraser /></template>
-        清除评分
+        {{ t('work.rate.clear') }}
       </DropdownMenuItem>
       <DropdownMenuItem tone="danger" @select="removeOpen = true">
         <template #icon><Trash2 /></template>
-        移除状态
+        {{ t('work.status.remove') }}
       </DropdownMenuItem>
     </template>
   </DropdownMenu>
 
   <AlertDialog
     v-model:open="clearOpen"
-    title="清除评分"
-    description="清除后只保留标记，评分与短评会一并移除。"
-    confirm-text="清除"
-    cancel-text="再想想"
+    :title="t('work.rate.clear')"
+    :description="t('work.rate.clearConfirm')"
+    :confirm-text="t('common.clear')"
+    :cancel-text="t('common.thinkAgain')"
     @confirm="props.clear"
   />
   <AlertDialog
     v-model:open="removeOpen"
-    title="移除状态"
-    description="移除后，你对这部作品的标记、评分与短评都会删除。"
+    :title="t('work.status.remove')"
+    :description="t('work.status.removeConfirm')"
     tone="danger"
-    confirm-text="移除"
-    cancel-text="再想想"
+    :confirm-text="t('common.remove')"
+    :cancel-text="t('common.thinkAgain')"
     @confirm="props.remove"
   />
 </template>

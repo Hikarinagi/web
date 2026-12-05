@@ -36,13 +36,17 @@
 
   useNsfwDetailGate(() => data.value?.manifest.manga.nsfw)
 
+  const { t } = useLocaleText()
   useHikariSeoMeta({
     title: () => {
       const pageData = data.value
-      if (!pageData) return '在线阅读'
+      if (!pageData) return t('common.readOnline')
       const mangaTitle = pageData.manifest.manga.name_cn || pageData.manifest.manga.name
       const chapterPart = mangaChapterLabel(pageData.manifest.chapter)
-      return [`${mangaTitle} ${chapterPart} 在线阅读`, `${mangaTitle} 在线阅读`]
+      return [
+        t('mangas.read.chapter', { title: mangaTitle, chapter: chapterPart }),
+        t('mangas.read.work', { title: mangaTitle }),
+      ]
     },
     noindex: true,
   })

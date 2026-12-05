@@ -3,6 +3,7 @@
   import { Button, Dialog, Tabs, TabsContent, TabsList, TabsTrigger, Text } from '@hina-ui/vue'
   import StartForm from '~/components/contribute/novel/StartForm.vue'
   import { PROJECT_COPY } from '~/features/contribute/wanted'
+  import type { MessageKey } from '~~/i18n/keys'
   import EpubForm from '../epub/ContributeForm.vue'
 
   type Mode = 'ENTRY' | 'TRANSLATION'
@@ -12,11 +13,20 @@
   const props = defineProps<{ volumeId: number }>()
   const open = defineModel<boolean>('open', { required: true })
 
-  const MODES: { value: Mode; label: string; resume: string }[] = [
-    { value: 'ENTRY', label: '录入', resume: '继续录入' },
-    { value: 'TRANSLATION', label: '翻译', resume: '继续翻译' },
+  const MODES: { value: Mode; label: MessageKey; resume: MessageKey }[] = [
+    {
+      value: 'ENTRY',
+      label: 'common.projectMode.ENTRY',
+      resume: 'lightNovelVolume.contribute.resume.ENTRY',
+    },
+    {
+      value: 'TRANSLATION',
+      label: 'common.projectMode.TRANSLATION',
+      resume: 'lightNovelVolume.contribute.resume.TRANSLATION',
+    },
   ]
 
+  const { t } = useLocaleText()
   const auth = useAuthStore()
   const tab = ref<'EPUB' | Mode>('EPUB')
   const projects = ref<Project[]>([])
@@ -72,18 +82,20 @@
 </script>
 
 <template>
-  <Dialog v-model:open="open" title="投稿" size="md" :locked="submitting">
+  <Dialog v-model:open="open" :title="t('common.contribute')" size="md" :locked="submitting">
     <template #content>
       <Tabs v-model="tab">
-        <TabsList label="投稿方式">
-          <TabsTrigger value="EPUB" :disabled="submitting">上传 EPUB</TabsTrigger>
+        <TabsList :label="t('lightNovelVolume.contribute.ways')">
+          <TabsTrigger value="EPUB" :disabled="submitting">{{
+            t('common.uploadEpub')
+          }}</TabsTrigger>
           <TabsTrigger
             v-for="item in MODES"
             :key="item.value"
             :value="item.value"
             :disabled="submitting"
           >
-            {{ item.label }}
+            {{ t(item.label) }}
           </TabsTrigger>
         </TabsList>
         <TabsContent value="EPUB" class="h-56 pt-4">
@@ -92,7 +104,7 @@
         <TabsContent v-for="item in MODES" :key="item.value" :value="item.value" class="h-56 pt-4">
           <Text v-if="running" size="sm" tone="muted">
             <UserName :user="running.owner" :handle="false" class="inline-flex" />
-            {{ PROJECT_COPY[item.value] }}
+            {{ t(PROJECT_COPY[item.value]) }}
           </Text>
           <StartForm v-else ref="forms" :volume-id="volumeId" :mode="item.value" />
         </TabsContent>
@@ -102,10 +114,10 @@
     <template v-if="footer" #footer>
       <template v-if="tab === 'EPUB' && !epub?.review">
         <Button variant="ghost" tone="neutral" :disabled="submitting" @click="open = false">
-          取消
+          {{ t('common.cancel') }}
         </Button>
         <Button :disabled="!epub?.file" :loading="submitting" @click="epub?.contribute()">
-          上传
+          {{ t('common.upload') }}
         </Button>
       </template>
       <template v-else-if="tab === 'EPUB'">
@@ -115,18 +127,18 @@
           tone="neutral"
           @click="epub?.reset()"
         >
-          重新上传
+          {{ t('common.reupload') }}
         </Button>
-        <Button @click="open = false">完成</Button>
+        <Button @click="open = false">{{ t('common.done') }}</Button>
       </template>
       <Button v-else-if="mine" @click="navigateTo(`/create/projects/${running?.id}`)">
-        {{ mode?.resume }}
+        {{ mode ? t(mode.resume) : '' }}
       </Button>
       <template v-else>
         <Button variant="ghost" tone="neutral" :disabled="submitting" @click="open = false">
-          取消
+          {{ t('common.cancel') }}
         </Button>
-        <Button :loading="submitting" @click="start?.submit()">开始</Button>
+        <Button :loading="submitting" @click="start?.submit()">{{ t('common.start') }}</Button>
       </template>
     </template>
   </Dialog>

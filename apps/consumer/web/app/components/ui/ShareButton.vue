@@ -23,7 +23,7 @@
   )
 
   const { t } = useLocaleText()
-  const copyText = computed(() => props.copyLabel ?? t('ui.share.copy'))
+  const copyText = computed(() => props.copyLabel ?? t('common.copyLink'))
   const ariaText = computed(() => props.ariaLabel ?? t('common.share'))
   const route = useRoute()
   const { copy, copied, isSupported } = useClipboard({ legacy: true })
@@ -41,7 +41,7 @@
     }
 
     await copy(shareUrl())
-    toast.success(t('ui.share.copied'))
+    toast.success(t('common.linkCopied'))
   }
 </script>
 

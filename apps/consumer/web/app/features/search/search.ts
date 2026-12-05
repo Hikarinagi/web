@@ -19,9 +19,9 @@ export const SEARCH_TYPES = [
 ] as const satisfies readonly SearchType[]
 
 export const SEARCH_TYPE_LABELS: Record<SearchType, MessageKey> = {
-  galgame: 'search.type.galgame',
+  galgame: 'common.galgame',
   light_novel: 'common.kind.lightNovel',
-  light_novel_volume: 'search.type.lightNovelVolume',
+  light_novel_volume: 'common.bookVolume',
   character: 'common.kind.character',
   person: 'common.kind.person',
   producer: 'common.kind.producer',

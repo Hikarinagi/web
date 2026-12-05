@@ -90,7 +90,7 @@ export function workMonth(date: string | null) {
   if (!date) return translate('org.dateUnknown')
   const [year, month, day] = date.split('-')
   const now = today()
-  if (date <= now) return translate('org.month', { year, month: Number(month) })
+  if (date <= now) return translate('time.yearMonth', { year, month: Number(month) })
   return year === now.slice(0, 4)
     ? translate('org.releaseDay', { month: Number(month), day: Number(day) })
     : translate('org.releaseMonth', { year, month: Number(month) })

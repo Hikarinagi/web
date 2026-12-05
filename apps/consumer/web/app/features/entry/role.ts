@@ -4,6 +4,6 @@ import { creditRoleLabel } from './labels'
 
 export function roleLabel(code: string, type: components['schemas']['EntryType'] | null): string {
   return code === 'PUBLISHER' && (type === 'BOOK' || type === 'VOLUME_SET' || type === 'SERIES')
-    ? translate('book.facts.publisher')
+    ? translate('common.facts.publisher')
     : creditRoleLabel(code)
 }

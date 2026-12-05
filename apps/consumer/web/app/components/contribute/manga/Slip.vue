@@ -6,13 +6,14 @@
   defineProps<{ series: MangaTarget | null }>()
 
   const form = useTemplateRef<InstanceType<typeof StartForm>>('form')
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <FormLayout>
     <StartForm ref="form" :series="series" />
     <Button :loading="form?.submitting" :disabled="!form?.ready" @click="form?.submit()">
-      开始
+      {{ t('common.start') }}
     </Button>
   </FormLayout>
 </template>

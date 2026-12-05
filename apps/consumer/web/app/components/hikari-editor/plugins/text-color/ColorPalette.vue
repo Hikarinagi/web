@@ -6,16 +6,18 @@
 
   const props = defineProps<{ editor: Editor }>()
 
+  const { t } = useLocaleText()
+
   const SWATCHES: { value: string; label: string }[] = [
-    { value: '#e5484d', label: '红' },
-    { value: '#f76b15', label: '橙' },
-    { value: '#f5b800', label: '黄' },
-    { value: '#30a46c', label: '绿' },
-    { value: '#00a2c7', label: '青' },
-    { value: '#3b82f6', label: '蓝' },
-    { value: '#8e4ec6', label: '紫' },
-    { value: '#e93d82', label: '粉' },
-    { value: '#6b7280', label: '灰' },
+    { value: '#e5484d', label: t('hikariEditor.textColor.red') },
+    { value: '#f76b15', label: t('hikariEditor.textColor.orange') },
+    { value: '#f5b800', label: t('hikariEditor.textColor.yellow') },
+    { value: '#30a46c', label: t('hikariEditor.textColor.green') },
+    { value: '#00a2c7', label: t('hikariEditor.textColor.cyan') },
+    { value: '#3b82f6', label: t('hikariEditor.textColor.blue') },
+    { value: '#8e4ec6', label: t('hikariEditor.textColor.purple') },
+    { value: '#e93d82', label: t('hikariEditor.textColor.pink') },
+    { value: '#6b7280', label: t('hikariEditor.textColor.gray') },
   ]
 
   const { closeOverlay } = useEditorOverlays()
@@ -55,7 +57,7 @@
     </Grid>
     <Button variant="ghost" tone="neutral" size="sm" @click="clear">
       <template #icon><X /></template>
-      清除颜色
+      {{ t('hikariEditor.textColor.clear') }}
     </Button>
   </Stack>
 </template>

@@ -10,6 +10,7 @@
   const { target } = jumps
   const { pinned } = search
   const lifted = computed(() => shell.chrome.value && shell.dock.value > 0)
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -40,7 +41,11 @@
         @click="jumps.back()"
       >
         <template #icon><Undo2 aria-hidden="true" /></template>
-        {{ target.page == null ? '返回原位置' : `返回第 ${target.page} 页` }}
+        {{
+          target.page == null
+            ? t('lightNovelReader.returnPosition')
+            : t('lightNovelReader.stage.returnPage', { page: target.page })
+        }}
       </Button>
     </Transition>
   </Center>

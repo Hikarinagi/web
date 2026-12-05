@@ -12,7 +12,7 @@
   const { t } = useLocaleText()
   const LANGUAGES = [
     { value: 'CHINESE_INTRO', label: t('galgame.intro.chinese'), lang: 'zh-CN' },
-    { value: 'ORIGINAL_INTRO', label: t('galgame.intro.original'), lang: 'ja' },
+    { value: 'ORIGINAL_INTRO', label: t('common.originalText'), lang: 'ja' },
   ]
   const options = computed(() =>
     LANGUAGES.filter(item => props.intros.some(intro => intro.property === item.value)),

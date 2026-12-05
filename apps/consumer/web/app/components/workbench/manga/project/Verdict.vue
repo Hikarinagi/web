@@ -11,25 +11,35 @@
   defineProps<{
     project: Pick<BackendMangaProject, 'status' | 'hint' | 'placement' | 'placement_complete'>
   }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <DescriptionList orientation="horizontal">
-    <DescriptionTerm>建议位置</DescriptionTerm>
+    <DescriptionTerm>{{ t('workbench.manga.verdict.suggested') }}</DescriptionTerm>
     <DescriptionDetails v-if="project.placement">
-      {{ placementHeading(project.placement) }}（{{ placementMethod(project.placement) }}）
+      {{
+        t('workbench.manga.verdict.placement', {
+          heading: placementHeading(project.placement),
+          method: placementMethod(project.placement),
+        })
+      }}
     </DescriptionDetails>
     <DescriptionDetails v-else-if="project.status === 'REVIEW' && !project.placement_complete">
-      确定中
+      {{ t('workbench.manga.verdict.pending') }}
     </DescriptionDetails>
-    <DescriptionDetails v-else>无</DescriptionDetails>
+    <DescriptionDetails v-else>{{ t('common.none') }}</DescriptionDetails>
     <template v-if="project.placement">
-      <DescriptionTerm>依据</DescriptionTerm>
-      <DescriptionDetails>{{ placementBasis(project.placement) || '无' }}</DescriptionDetails>
-      <DescriptionTerm>结果</DescriptionTerm>
+      <DescriptionTerm>{{ t('common.basis') }}</DescriptionTerm>
+      <DescriptionDetails>
+        {{ placementBasis(project.placement) || t('common.none') }}
+      </DescriptionDetails>
+      <DescriptionTerm>{{ t('common.result') }}</DescriptionTerm>
       <DescriptionDetails>{{ placementOutcome(project.placement) }}</DescriptionDetails>
     </template>
-    <DescriptionTerm>投稿者填写</DescriptionTerm>
-    <DescriptionDetails>{{ project.hint || '未填写' }}</DescriptionDetails>
+    <DescriptionTerm>{{ t('workbench.manga.verdict.hint') }}</DescriptionTerm>
+    <DescriptionDetails>{{
+      project.hint || t('workbench.manga.verdict.blank')
+    }}</DescriptionDetails>
   </DescriptionList>
 </template>

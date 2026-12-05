@@ -15,40 +15,48 @@
   const { shell, settings } = useReader()
   const { shortcuts } = shell
   const mac = computed(() => import.meta.client && /Mac|iPhone|iPad/.test(navigator.platform))
+  const { t } = useLocaleText()
 
   const rows = computed(() => {
     const command = mac.value ? '⌘' : 'Ctrl'
     const option = mac.value ? '⌥' : 'Alt'
+    const space = t('lightNovelReader.shortcuts.space')
     const moves =
       settings.device.value.flow === 'scrolled'
         ? [
-            { label: '向下、向上滚动', keys: [['↓'], ['↑']] },
-            { label: '下一屏、上一屏', keys: [['PageDown'], ['空格'], ['PageUp']] },
-            { label: '卷首、卷末', keys: [['Home'], ['End']] },
+            { label: t('lightNovelReader.shortcuts.scroll'), keys: [['↓'], ['↑']] },
+            {
+              label: t('lightNovelReader.shortcuts.screen'),
+              keys: [['PageDown'], [space], ['PageUp']],
+            },
+            { label: t('lightNovelReader.shortcuts.volumeEnds'), keys: [['Home'], ['End']] },
           ]
         : [
-            { label: '下一页', keys: [['→'], ['PageDown'], ['空格']] },
-            { label: '上一页', keys: [['←'], ['PageUp']] },
-            { label: '第一页、最后一页', keys: [['Home'], ['End']] },
+            { label: t('common.nextPage'), keys: [['→'], ['PageDown'], [space]] },
+            { label: t('common.prevPage'), keys: [['←'], ['PageUp']] },
+            { label: t('lightNovelReader.shortcuts.pageEnds'), keys: [['Home'], ['End']] },
           ]
     return [
       ...moves,
-      { label: '搜索', keys: [[command, 'F']] },
-      { label: '下一处、上一处搜索结果', keys: [['Enter'], ['Shift', 'Enter']] },
-      { label: '添加或移除书签', keys: [[command, 'D']] },
-      { label: '目录', keys: [['T']] },
-      { label: '高亮列表', keys: [['N']] },
-      { label: '阅读设置', keys: [['S']] },
-      { label: '专注模式', keys: [['F']] },
-      { label: '返回原位置', keys: [[option, '←']] },
-      { label: '关闭浮层、退出专注模式', keys: [['Esc']] },
-      { label: '快捷键一览', keys: [['?']] },
+      { label: t('common.search'), keys: [[command, 'F']] },
+      {
+        label: t('lightNovelReader.shortcuts.searchResults'),
+        keys: [['Enter'], ['Shift', 'Enter']],
+      },
+      { label: t('lightNovelReader.shortcuts.bookmark'), keys: [[command, 'D']] },
+      { label: t('common.toc'), keys: [['T']] },
+      { label: t('lightNovelReader.shortcuts.highlights'), keys: [['N']] },
+      { label: t('common.reader.settings'), keys: [['S']] },
+      { label: t('lightNovelReader.focus.label'), keys: [['F']] },
+      { label: t('lightNovelReader.returnPosition'), keys: [[option, '←']] },
+      { label: t('lightNovelReader.shortcuts.close'), keys: [['Esc']] },
+      { label: t('lightNovelReader.shortcuts.list'), keys: [['?']] },
     ]
   })
 </script>
 
 <template>
-  <Dialog v-model:open="shortcuts" title="快捷键" size="md">
+  <Dialog v-model:open="shortcuts" :title="t('common.shortcuts')" size="md">
     <template #content>
       <DescriptionList orientation="horizontal">
         <template v-for="row in rows" :key="row.label">

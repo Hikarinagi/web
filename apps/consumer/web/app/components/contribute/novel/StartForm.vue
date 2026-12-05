@@ -14,6 +14,7 @@
   const LANGUAGE_OPTIONS = codeOptions('language', ORIGIN_LANGUAGE_CODES)
   const CHINESE_OPTIONS = LANGUAGE_OPTIONS.filter(option => option.value.startsWith('zh'))
 
+  const { t } = useLocaleText()
   const { requireLogin } = useAuthGate()
   const { search, results, loading } = useVolumeSearch()
   const form = useTemplateRef<InstanceType<typeof Form>>('form')
@@ -26,7 +27,7 @@
       const label = `${volume.series.name_cn || volume.series.name} ${volumeLabel(volume)}`
       return {
         value: volume.id,
-        label: volume.has_epub ? `${label}（本站已收录）` : label,
+        label: volume.has_epub ? t('contribute.withListed', { label }) : label,
         disabled: volume.has_epub,
       }
     }),
@@ -96,7 +97,12 @@
     @submit="onSubmit"
   >
     <FormLayout>
-      <FormField v-if="volumeId === undefined" name="volume" label="分卷" required>
+      <FormField
+        v-if="volumeId === undefined"
+        name="volume"
+        :label="t('common.bookVolume')"
+        required
+      >
         <Combobox
           v-model:search="search"
           :model-value="picked?.value ?? null"
@@ -104,18 +110,27 @@
           :options="options"
           :loading="loading"
           ignore-filter
-          placeholder="搜索书名，或输入卷、系列 ID"
+          :placeholder="t('contribute.searchVolume')"
           @update:model-value="pick"
         />
       </FormField>
       <FormLayout :columns="translation ? 2 : 1">
-        <FormField name="source_lang" :label="translation ? '原文语言' : '语言'" required>
+        <FormField
+          name="source_lang"
+          :label="translation ? t('contribute.sourceLang') : t('common.language')"
+          required
+        >
           <Select
             v-model="values.source_lang"
             :options="translation ? LANGUAGE_OPTIONS : CHINESE_OPTIONS"
           />
         </FormField>
-        <FormField v-if="translation" name="target_lang" label="译文语言" required>
+        <FormField
+          v-if="translation"
+          name="target_lang"
+          :label="t('contribute.targetLang')"
+          required
+        >
           <Select v-model="values.target_lang" :options="CHINESE_OPTIONS" />
         </FormField>
       </FormLayout>

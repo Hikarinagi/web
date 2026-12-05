@@ -35,12 +35,6 @@
     remove: []
   }>()
 
-  const QUALIFIERS: Record<QualifierKind, string> = {
-    version: '指定适用版本',
-    period: '指定期间',
-    part: '指定适用部分',
-    language: '指定语言',
-  }
   const qualifiers = computed(() =>
     (props.definition.qualifiers as QualifierKind[]).filter(kind => !props.shown.includes(kind)),
   )
@@ -52,9 +46,15 @@
   }
   const extras = computed(() =>
     [
-      props.definition.reading ? { kind: 'reading' as const, label: '填写读音' } : null,
-      props.definition.shape === 'credit' ? { kind: 'song' as const, label: '填写歌曲' } : null,
-      props.definition.archive ? { kind: 'archive' as const, label: '填写存档地址' } : null,
+      props.definition.reading
+        ? { kind: 'reading' as const, label: t('wiki.field.fill.reading') }
+        : null,
+      props.definition.shape === 'credit'
+        ? { kind: 'song' as const, label: t('wiki.field.fill.song') }
+        : null,
+      props.definition.archive
+        ? { kind: 'archive' as const, label: t('wiki.field.fill.archive') }
+        : null,
     ].filter(item => item && !props.extras.includes(item.kind)),
   )
 </script>
@@ -62,7 +62,7 @@
 <template>
   <IconButton
     v-if="!ready"
-    :label="`${label}的更多操作`"
+    :label="t('wiki.field.more', { label })"
     :tooltip="false"
     variant="ghost"
     tone="neutral"
@@ -75,7 +75,7 @@
   </IconButton>
   <DropdownMenu v-else v-model:open="open" align="end">
     <IconButton
-      :label="`${label}的更多操作`"
+      :label="t('wiki.field.more', { label })"
       :tooltip="false"
       variant="ghost"
       tone="neutral"
@@ -86,7 +86,7 @@
     </IconButton>
     <template #content>
       <DropdownMenuItem v-for="kind in qualifiers" :key="kind" @select="emit('qualify', kind)">
-        {{ QUALIFIERS[kind] }}
+        {{ t(`wiki.field.qualify.${kind}`) }}
       </DropdownMenuItem>
       <DropdownMenuItem
         v-for="item in extras"
@@ -120,10 +120,10 @@
       <template v-if="!fixed">
         <DropdownMenuSeparator />
         <DropdownMenuItem v-if="relocatable" @select="emit('relocate')">
-          移到另一个条目
+          {{ t('wiki.field.relocate') }}
         </DropdownMenuItem>
         <DropdownMenuItem @select="emit('remove')">
-          {{ added ? '取消添加' : '删除' }}
+          {{ added ? t('wiki.cast.uncreate') : t('common.delete') }}
         </DropdownMenuItem>
       </template>
     </template>

@@ -27,7 +27,7 @@
   const { t } = useLocaleText()
 
   useHikariSeoMeta({
-    title: t('messages.page.title'),
+    title: t('common.messages'),
     description: t('messages.page.description'),
     noindex: true,
   })

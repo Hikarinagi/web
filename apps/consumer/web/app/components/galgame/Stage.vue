@@ -48,7 +48,7 @@
         <HikariImage
           :key="backdrop?.src ?? 'none'"
           :src="backdrop"
-          :alt="soft ? '' : t('galgame.stage.screenshot', { title })"
+          :alt="soft ? '' : t('common.screenshotAlt', { title })"
           :preload="{ fetchPriority: 'high' }"
           :processing="backdropProcessing"
           class="absolute inset-0 size-full"

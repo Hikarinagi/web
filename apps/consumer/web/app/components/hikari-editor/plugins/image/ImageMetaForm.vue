@@ -16,6 +16,7 @@
   const MAX_PERCENT = 100
   const SNAP_POINTS = [25, 33, 50, 66, 75, 100]
 
+  const { t } = useLocaleText()
   const alt = ref(props.initialAlt ?? '')
   const caption = ref(props.initialCaption ?? '')
   const widthPercent = ref(props.initialWidthPercent)
@@ -31,17 +32,28 @@
 
 <template>
   <Stack gap="sm" class="w-full sm:w-90">
-    <FormField name="alt" label="alt（可访问性描述）">
-      <Input v-model="alt" autofocus size="sm" placeholder="为屏幕阅读器添加描述" />
+    <FormField name="alt" :label="t('hikariEditor.image.alt')">
+      <Input
+        v-model="alt"
+        autofocus
+        size="sm"
+        :placeholder="t('hikariEditor.image.altPlaceholder')"
+      />
     </FormField>
 
-    <FormField name="caption" label="图注">
-      <Input v-model="caption" size="sm" placeholder="图片说明" />
+    <FormField name="caption" :label="t('hikariEditor.image.caption')">
+      <Input
+        v-model="caption"
+        size="sm"
+        :placeholder="t('hikariEditor.image.captionPlaceholder')"
+      />
     </FormField>
 
     <Stack gap="xs">
       <Inline gap="sm" align="center" justify="between">
-        <Text as="span" size="sm" weight="medium" tone="muted">宽度</Text>
+        <Text as="span" size="sm" weight="medium" tone="muted">
+          {{ t('hikariEditor.image.width') }}
+        </Text>
         <Text as="span" size="sm" class="tabular-nums">{{ Math.round(widthPercent) }}%</Text>
       </Inline>
       <Slider v-model="widthPercent" :min="MIN_PERCENT" :max="MAX_PERCENT" :step="1" />

@@ -102,11 +102,11 @@
                 class="w-40"
                 @update:model-value="value => (values.time_to_finish_hours = value ?? null)"
               />
-              <Text size="sm" tone="muted">{{ t('galgame.rate.dialog.hours') }}</Text>
+              <Text size="sm" tone="muted">{{ t('common.hourUnit') }}</Text>
             </Inline>
           </FormField>
 
-          <FormField name="rate_content" :label="t('galgame.rate.dialog.content')">
+          <FormField name="rate_content" :label="t('common.rate.content')">
             <Textarea
               v-model="values.rate_content"
               :rows="3"
@@ -117,9 +117,9 @@
           </FormField>
 
           <Stack gap="sm">
-            <Checkbox v-model="values.is_spoiler">{{ t('galgame.rate.dialog.spoiler') }}</Checkbox>
+            <Checkbox v-model="values.is_spoiler">{{ t('common.rate.isSpoiler') }}</Checkbox>
             <Checkbox v-model="values.status_private">
-              {{ t('galgame.rate.dialog.statusPrivate') }}
+              {{ t('common.rate.statusPrivate') }}
             </Checkbox>
           </Stack>
 
@@ -152,7 +152,7 @@
         {{ t('common.writeReview') }}
       </Button>
       <Button :loading="submitting && !reviewing" :disabled="submitting" @click="save()">
-        {{ t('galgame.rate.dialog.submit') }}
+        {{ t('common.rate.updateStatus') }}
       </Button>
     </template>
   </Dialog>

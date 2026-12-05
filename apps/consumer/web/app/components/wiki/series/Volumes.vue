@@ -64,10 +64,12 @@
   <Stack gap="lg">
     <Stack gap="sm">
       <Inline gap="sm" align="center" justify="between">
-        <Text size="sm" tone="muted">共 {{ volumes.length }} 卷</Text>
+        <Text size="sm" tone="muted">
+          {{ t('common.volume.count', { count: volumes.length }) }}
+        </Text>
         <Button size="sm" variant="outline" tone="neutral" @click="addVolume">
           <template #icon><Plus /></template>
-          新建卷
+          {{ t('wiki.series.addVolume') }}
         </Button>
       </Inline>
       <template v-if="groups.length > 1">
@@ -90,6 +92,6 @@
       :volume="current"
       :book="book"
     />
-    <Empty v-else title="暂无卷" />
+    <Empty v-else :title="t('wiki.series.noVolumes')" />
   </Stack>
 </template>

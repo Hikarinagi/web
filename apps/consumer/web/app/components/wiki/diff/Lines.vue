@@ -6,6 +6,7 @@
   defineOptions({ name: 'WikiDiffLines' })
 
   const props = defineProps<{ before: string; after: string }>()
+  const { t } = useLocaleText()
   const lines = computed(() => lineDiff(props.before, props.after))
   const TONES = {
     same: 'text-muted',
@@ -18,7 +19,7 @@
   <Stack gap="none" class="overflow-hidden rounded-md border border-line">
     <template v-for="(line, index) in lines" :key="index">
       <Text v-if="line.kind === 'gap'" size="xs" tone="muted" class="bg-subtle px-2 py-1">
-        未改动 {{ line.count }} 行
+        {{ t('wiki.diff.unchangedLines', { count: line.count }) }}
       </Text>
       <Text v-else size="sm" :class="cn('px-2 py-0.5 whitespace-pre-wrap', TONES[line.kind])">
         {{ line.text || ' ' }}

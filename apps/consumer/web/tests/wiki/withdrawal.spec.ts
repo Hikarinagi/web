@@ -1,9 +1,13 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
+import Message from '~/components/locale/Message.vue'
 import Item from '~/components/wiki/changes/Item.vue'
 import Withdrawal from '~/components/wiki/diff/Withdrawal.vue'
 import { revisionTime } from '~/features/entry/time'
 import type { WikiChange, Withdrawal as WithdrawalValue } from '~/features/wiki/changes'
+import { i18n } from '../stubs/i18n'
+
+const global = { plugins: [i18n], components: { LocaleMessage: Message } }
 
 const withdrawal = {
   statement_id: 9787996,
@@ -40,7 +44,7 @@ const change = {
 
 describe('WikiDiffWithdrawal', () => {
   it('records when and in which edit a value was withdrawn, by whom, why and against what source', () => {
-    const wrapper = mount(Withdrawal, { props: { withdrawal } })
+    const wrapper = mount(Withdrawal, { props: { withdrawal }, global })
     const lines = wrapper.findAll('p').map(line => line.text())
 
     expect(lines).toEqual([
@@ -60,6 +64,7 @@ describe('WikiDiffWithdrawal', () => {
   it('leaves out the reason, note and sources the withdrawal did not give', () => {
     const wrapper = mount(Withdrawal, {
       props: { withdrawal: { ...withdrawal, reason: null, note: null, sources: [] } },
+      global,
     })
 
     expect(wrapper.findAll('p').map(line => line.text())).toEqual([

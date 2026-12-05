@@ -31,23 +31,26 @@
   const protecting = opened('protect', patrol)
   const restoring = opened('restore', deletable)
   const until = computed(() => props.entry.protection?.until?.slice(0, 10) ?? null)
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <Alert :open="Boolean(entry.protection)" tone="warning" title="条目已锁定">
-    <Text size="sm"> {{ entry.protection?.reason }}{{ until ? `，到 ${until} 为止` : '' }} </Text>
+  <Alert :open="Boolean(entry.protection)" tone="warning" :title="t('wiki.editor.protected')">
+    <Text size="sm">
+      {{ entry.protection?.reason }}{{ until ? t('wiki.editor.protectedUntil', { until }) : '' }}
+    </Text>
   </Alert>
-  <Alert :open="entry.deleted" tone="danger" title="条目已删除">
+  <Alert :open="entry.deleted" tone="danger" :title="t('wiki.editor.deleted')">
     <template v-if="deletable" #actions>
       <Button variant="soft" tone="danger" size="sm" @click="nav.query({ panel: 'restore' })">
-        恢复条目
+        {{ t('wiki.editor.restoreEntry') }}
       </Button>
     </template>
   </Alert>
-  <Alert :open="marked" tone="danger" title="保存后将删除此条目">
+  <Alert :open="marked" tone="danger" :title="t('wiki.editor.markedDelete')">
     <template #actions>
       <Button variant="soft" tone="danger" size="sm" @click="editor.erase(entry.id, false)">
-        撤销删除
+        {{ t('wiki.frame.undoDelete') }}
       </Button>
     </template>
   </Alert>

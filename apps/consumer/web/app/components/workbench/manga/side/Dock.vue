@@ -17,6 +17,7 @@
   const emit = defineEmits<{ advance: [direction: 1 | -1] }>()
 
   const auth = useAuthStore()
+  const { t } = useLocaleText()
   const { store, translations } = useMangaEditor()
   const lock = useRegionLock()
   const input = useTemplateRef<{ focus: () => void }>('input')
@@ -74,13 +75,13 @@
     <Inline gap="sm" align="center" justify="between" :wrap="false">
       <Inline gap="sm" align="center" :wrap="false">
         <Text size="sm" weight="semibold" class="tabular-nums">
-          文本框 {{ index + 1 }} / {{ total }}
+          {{ t('workbench.manga.dock.position', { index: index + 1, total }) }}
         </Text>
-        <Tag size="sm" :tone="state?.tone ?? 'neutral'">{{ state?.label }}</Tag>
+        <Tag size="sm" :tone="state?.tone ?? 'neutral'">{{ state ? t(state.label) : '' }}</Tag>
       </Inline>
       <Inline v-if="can('label')" gap="none" :wrap="false">
         <IconButton
-          label="前移"
+          :label="t('workbench.manga.dock.moveUp')"
           variant="ghost"
           tone="neutral"
           size="sm"
@@ -90,7 +91,7 @@
           <ArrowUp />
         </IconButton>
         <IconButton
-          label="后移"
+          :label="t('workbench.manga.dock.moveDown')"
           variant="ghost"
           tone="neutral"
           size="sm"
@@ -100,7 +101,7 @@
           <ArrowDown />
         </IconButton>
         <IconButton
-          label="删除文本框"
+          :label="t('workbench.manga.dock.remove')"
           variant="ghost"
           tone="danger"
           size="sm"
@@ -123,23 +124,25 @@
       @focus="region.persisted && lock.acquire(region.id)"
     />
 
-    <Text v-if="!region.persisted" size="sm" tone="muted">保存文本框后，你可以输入译文。</Text>
+    <Text v-if="!region.persisted" size="sm" tone="muted">
+      {{ t('workbench.manga.dock.unsaved') }}
+    </Text>
     <Stack v-else-if="can('translate')" gap="xs">
       <Inline gap="xs" align="center">
-        <Text size="sm" weight="medium">我的译文</Text>
-        <Tag v-if="mine?.machine" size="sm" tone="warning" variant="outline"
-          >未经修改的 AI 翻译</Tag
-        >
+        <Text size="sm" weight="medium">{{ t('workbench.manga.dock.mine') }}</Text>
+        <Tag v-if="mine?.machine" size="sm" tone="warning" variant="outline">
+          {{ t('workbench.manga.dock.machine') }}
+        </Tag>
         <Tag v-if="translations.states.get(region.id) === 'error'" size="sm" tone="danger">
-          保存失败
+          {{ t('workbench.manga.dock.saveFailed') }}
         </Tag>
       </Inline>
       <Textarea
         ref="input"
         :model-value="text"
         :autosize="{ minRows: 2 }"
-        placeholder="尚未翻译"
-        aria-label="我的译文"
+        :placeholder="t('workbench.manga.dock.untranslated')"
+        :aria-label="t('workbench.manga.dock.mine')"
         @update:model-value="value => translations.edit(region.id, value ?? '')"
         @blur="translations.save(region.id)"
         @keydown="onKeydown"
@@ -153,12 +156,12 @@
         @click="adopt(machineText)"
       >
         <template #icon><Undo2 /></template>
-        恢复机翻
+        {{ t('workbench.manga.dock.restoreMachine') }}
       </Button>
     </Stack>
 
     <Stack v-if="others.length" gap="sm">
-      <Text size="sm" weight="medium">其他成员的译文</Text>
+      <Text size="sm" weight="medium">{{ t('workbench.manga.dock.others') }}</Text>
       <Stack v-for="row in others" :key="row.id" gap="xs">
         <Inline gap="xs" align="center" justify="between" :wrap="false">
           <UserName :user="row.user" :handle="false" class="text-sm" />
@@ -168,7 +171,7 @@
             variant="ghost"
             @click="adopt(row.proofread_text ?? row.text)"
           >
-            引用
+            {{ t('workbench.manga.dock.quote') }}
           </Button>
         </Inline>
         <Text size="sm" class="whitespace-pre-wrap">{{ row.proofread_text ?? row.text }}</Text>

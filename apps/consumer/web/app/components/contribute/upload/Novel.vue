@@ -7,6 +7,7 @@
 
   const props = defineProps<{ dragging: boolean; intake: ReturnType<typeof useNovelIntake> }>()
 
+  const { t } = useLocaleText()
   const notice = ref('')
   const { items, plan, submitting } = props.intake
   const { requireLogin } = useAuthGate()
@@ -18,7 +19,7 @@
   function receive(value: File | File[] | null) {
     const files = Array.isArray(value) ? value : value ? [value] : []
     const epubs = files.filter(file => /\.epub$/i.test(file.name))
-    notice.value = epubs.length < files.length ? '仅支持 EPUB 文件。' : ''
+    notice.value = epubs.length < files.length ? t('contribute.upload.epubOnly') : ''
     if (epubs.length && requireLogin()) props.intake.add(epubs)
   }
 
@@ -35,9 +36,9 @@
       class="min-h-(--contribute-upload-height) text-center"
     >
       <Text :size="body" weight="medium">
-        {{ dragging ? '松开以添加文件' : '将 EPUB 文件拖入页面' }}
+        {{ dragging ? t('contribute.upload.release') : t('contribute.upload.drop') }}
       </Text>
-      <Text :size="caption" tone="muted">支持一次添加多个单卷 EPUB</Text>
+      <Text :size="caption" tone="muted">{{ t('contribute.upload.multiple') }}</Text>
       <FileUpload
         :model-value="[]"
         multiple
@@ -45,20 +46,21 @@
         variant="button"
         class="w-auto"
         accept=".epub,application/epub+zip"
-        aria-label="选择 EPUB 文件"
+        :aria-label="t('contribute.upload.choose')"
         @update:model-value="receive"
-        @reject="notice = '仅支持 EPUB 文件。'"
+        @reject="notice = t('contribute.upload.epubOnly')"
       >
-        选择文件
+        {{ t('common.chooseFile') }}
       </FileUpload>
     </Stack>
     <template v-else>
       <Inline align="center" justify="between" gap="sm" :wrap="false">
         <Text :size="caption" tone="muted">
-          共 {{ items.length }} 个文件{{ pending ? `，${pending} 个待确认` : '' }}
+          {{ t('contribute.upload.count', { count: items.length })
+          }}{{ pending ? t('contribute.upload.pending', { count: pending }) : '' }}
         </Text>
         <IconButton
-          label="清空"
+          :label="t('common.clearAll')"
           :size="control"
           variant="ghost"
           tone="neutral"
@@ -99,15 +101,15 @@
           variant="button"
           class="w-auto"
           accept=".epub,application/epub+zip"
-          aria-label="添加 EPUB 文件"
+          :aria-label="t('contribute.upload.add')"
           :disabled="submitting"
           @update:model-value="receive"
-          @reject="notice = '仅支持 EPUB 文件。'"
+          @reject="notice = t('contribute.upload.epubOnly')"
         >
-          添加文件
+          {{ t('contribute.upload.addFile') }}
         </FileUpload>
         <Button :loading="submitting" :disabled="!plan.queue.length" @click="intake.submit()">
-          提交 {{ plan.queue.length }} 卷
+          {{ t('contribute.upload.submit', { count: plan.queue.length }) }}
         </Button>
       </Inline>
     </template>

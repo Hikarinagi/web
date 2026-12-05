@@ -6,6 +6,7 @@
   defineOptions({ name: 'WikiSaveChanges' })
 
   const editor = inject(ENTRY_EDITOR)!
+  const { t } = useLocaleText()
   const all = computed(() =>
     reviewOf(
       editor.draft.value,
@@ -33,17 +34,20 @@
     const loaded = editor.entries.value.get(group.id)?.label
     if (loaded) return loaded
     const named = group.rows.find(row => ['TITLE', 'NAME'].includes(row.property) && row.value.text)
-    return named?.value.text ?? '未命名'
+    return named?.value.text ?? t('common.untitled')
   }
   const titleOf = (group: ReviewGroup) => {
     const type = editor.definitions.value.get(group.type)?.label ?? ''
-    if (group.id in editor.draft.value.deleted) return `删除${type}：${nameOf(group)}`
-    return group.created ? `新建${type}：${nameOf(group)}` : `${type}：${nameOf(group)}`
+    const name = nameOf(group)
+    if (group.id in editor.draft.value.deleted) return t('wiki.save.deleteType', { type, name })
+    return group.created
+      ? t('wiki.save.createType', { type, name })
+      : t('wiki.save.typed', { type, name })
   }
 </script>
 
 <template>
-  <Empty v-if="!groups.length && !orders.length" title="暂无修改" />
+  <Empty v-if="!groups.length && !orders.length" :title="t('wiki.save.empty')" />
   <Stack v-else gap="lg">
     <WikiSaveCastOrder v-if="orders.length" :rows="orders" :game="work === 'GAME'" />
     <Stack v-for="group in groups" :key="group.id" gap="sm">
@@ -56,7 +60,7 @@
           tone="neutral"
           @click="editor.uncreate(group.id)"
         >
-          取消新建
+          {{ t('wiki.release.discard') }}
         </Button>
         <Button
           v-else-if="group.id in editor.draft.value.deleted"
@@ -65,7 +69,7 @@
           tone="neutral"
           @click="editor.erase(group.id, false)"
         >
-          撤销删除
+          {{ t('wiki.frame.undoDelete') }}
         </Button>
       </Inline>
       <Stack

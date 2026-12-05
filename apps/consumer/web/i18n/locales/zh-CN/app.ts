@@ -1,6 +1,5 @@
 export default {
   page: {
-    title: '下载 App',
     description:
       '下载 Hikarinagi 手机客户端，刷同好发的图文，追在看的漫画和小说，随时随地继续阅读。',
   },

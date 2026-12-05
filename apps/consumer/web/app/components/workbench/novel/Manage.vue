@@ -9,6 +9,7 @@
     chapter: BackendNovelChapter | null
   }>()
   const emit = defineEmits<{ refresh: []; progress: []; preview: [draft: NovelImportDraft] }>()
+  const { t } = useLocaleText()
 
   const { confirm } = useHikariConfirm()
   const project = computed(() => props.data.project)
@@ -24,7 +25,7 @@
       method: 'POST',
       path: { project_id: project.value.id },
     })
-    toast.success('已归档')
+    toast.success(t('workbench.novel.manage.archived'))
     emit('refresh')
   }
 
@@ -45,10 +46,10 @@
     else if (action === 'view') void navigateTo(`/light-novel-volumes/${project.value.volume.id}`)
     else if (action === 'archive') {
       confirm({
-        title: '归档',
-        description: '归档会停止对此投稿的协作，并允许针对同一分卷开始新的投稿。你可以稍后恢复它。',
-        confirmText: '归档',
-        cancelText: '取消',
+        title: t('workbench.novel.manage.archive'),
+        description: t('workbench.novel.manage.archiveConfirm'),
+        confirmText: t('workbench.novel.manage.archive'),
+        cancelText: t('common.cancel'),
         tone: 'danger',
         onConfirm: archive,
       })
@@ -62,8 +63,8 @@
   <template v-if="translation">
     <Drawer
       v-model:open="glossaryOpen"
-      title="术语表"
-      description="术语表仅适用于此项目。"
+      :title="t('workbench.glossary.title')"
+      :description="t('workbench.novel.manage.glossaryScope')"
       size="lg"
       class="w-240 max-w-full"
     >

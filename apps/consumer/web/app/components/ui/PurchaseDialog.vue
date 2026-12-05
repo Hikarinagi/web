@@ -121,7 +121,7 @@
           </Text>
         </Inline>
 
-        <FormField v-if="unit" name="quantity" :label="t('ui.purchase.quantity')">
+        <FormField v-if="unit" name="quantity" :label="t('common.quantity')">
           <Slider
             v-if="state.maxQuantity > 1"
             v-model="amount"
@@ -135,12 +135,7 @@
           />
           <Text v-else size="sm">{{ amount }} {{ unit.label }}</Text>
         </FormField>
-        <FormField
-          v-else
-          name="quantity"
-          :label="t('ui.purchase.quantity')"
-          orientation="horizontal"
-        >
+        <FormField v-else name="quantity" :label="t('common.quantity')" orientation="horizontal">
           <NumberInput
             v-if="state.maxQuantity > 1"
             v-model="values.quantity"

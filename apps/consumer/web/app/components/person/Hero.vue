@@ -37,7 +37,7 @@
           <HikariImage
             v-if="person.image"
             :src="person.image"
-            :alt="t('entity.person.avatar', { name: person.name })"
+            :alt="t('person.avatar', { name: person.name })"
             :ratio="1"
             preset="thumbnail"
             image-class="object-cover"
@@ -48,7 +48,7 @@
               {{ person.name }}
             </Heading>
             <Inline v-if="person.gender" gap="xs" align="baseline" :wrap="false">
-              <Text as="span" size="sm" tone="muted">{{ t('entity.person.gender') }}</Text>
+              <Text as="span" size="sm" tone="muted">{{ t('common.facts.gender') }}</Text>
               <Text as="span" size="sm">{{ person.gender }}</Text>
             </Inline>
           </Stack>

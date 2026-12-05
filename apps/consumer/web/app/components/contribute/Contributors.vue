@@ -5,10 +5,12 @@
   defineProps<{
     contributors: ContributePageData['contributors'][keyof ContributePageData['contributors']]
   }>()
+
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <Section title="贡献墙">
+  <Section :title="t('contribute.contributors.title')">
     <SimpleGrid v-if="contributors.length" min="6rem" gap="lg">
       <Stack
         v-for="item in contributors"
@@ -22,6 +24,6 @@
         <UserBadges :user="item.user" />
       </Stack>
     </SimpleGrid>
-    <Empty v-else title="还没有贡献者" size="sm" />
+    <Empty v-else :title="t('contribute.contributors.empty')" size="sm" />
   </Section>
 </template>

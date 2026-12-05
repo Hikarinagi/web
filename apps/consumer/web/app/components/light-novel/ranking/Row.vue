@@ -6,6 +6,7 @@
   defineOptions({ name: 'LightNovelRankingRow' })
   const props = defineProps<{ item: BackendNovelRankingItem; eager?: boolean }>()
 
+  const { t } = useLocaleText()
   const work = computed(() => novelWork(props.item))
   const note = computed(() =>
     props.item.publication_status && props.item.publication_status !== 'ONGOING'
@@ -25,7 +26,7 @@
     :cover="item.volume_cover ?? work.cover"
     :tags="item.tags"
     :score="item.rating.count >= 3 ? item.rating.average : null"
-    :detail="item.volume_count ? `${item.volume_count} 卷` : ''"
+    :detail="item.volume_count ? t('common.browse.volumeCount', { count: item.volume_count }) : ''"
     :note="note"
     :eager="eager"
   />

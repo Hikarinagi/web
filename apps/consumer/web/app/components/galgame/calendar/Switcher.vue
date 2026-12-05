@@ -35,7 +35,7 @@
 <template>
   <Inline gap="sm" align="center" :wrap="false">
     <IconButton
-      :label="t('galgame.calendar.prevMonth')"
+      :label="t('common.calendar.prevMonth')"
       variant="outline"
       tone="neutral"
       pill
@@ -75,7 +75,7 @@
               <ChevronLeft />
             </IconButton>
             <Text weight="semibold" class="tabular-nums">
-              {{ t('galgame.calendar.year', { year }) }}
+              {{ t('time.year', { year }) }}
             </Text>
             <IconButton
               :label="t('galgame.calendar.nextYear')"
@@ -121,13 +121,13 @@
             size="sm"
             @click="choose(current)"
           >
-            {{ t('galgame.calendar.thisMonth') }}
+            {{ t('common.calendar.thisMonth') }}
           </Button>
         </Stack>
       </template>
     </Popover>
     <IconButton
-      :label="t('galgame.calendar.nextMonth')"
+      :label="t('common.calendar.nextMonth')"
       variant="outline"
       tone="neutral"
       pill

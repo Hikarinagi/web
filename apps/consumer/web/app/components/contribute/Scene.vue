@@ -5,6 +5,7 @@
   import Counter from './Counter.vue'
 
   defineProps<{ data: ContributePageData }>()
+  const { t } = useLocaleText()
 
   const selected = ref(false)
   const active = ref(false)
@@ -24,9 +25,9 @@
       as="section"
       gap="none"
       class="relative isolate z-10 h-(--contribute-scene-height) bg-contribute-shadow"
-      aria-label="作品投稿"
+      :aria-label="t('contribute.title')"
     >
-      <Heading :level="1" class="sr-only">作品投稿</Heading>
+      <Heading :level="1" class="sr-only">{{ t('contribute.title') }}</Heading>
       <ContributeSceneBackdrop :moment="current" :fade="fade" @ready="markReady" />
     </Stack>
     <Page size="xl">

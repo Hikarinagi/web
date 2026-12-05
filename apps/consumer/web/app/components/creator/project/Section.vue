@@ -13,6 +13,7 @@
     novels: CreatorOverviewPageData['novels']
     mangas: CreatorOverviewPageData['mangas']
   }>()
+  const { t } = useLocaleText()
 
   const items = computed(() =>
     [
@@ -47,11 +48,11 @@
 </script>
 
 <template>
-  <Panel title="正在进行的投稿">
+  <Panel :title="t('creator.project.title')">
     <template #icon><FolderKanban /></template>
     <template #actions>
       <Button :as="NuxtLink" to="/create/projects" variant="ghost" tone="neutral" size="sm">
-        查看全部
+        {{ t('common.viewAll') }}
       </Button>
     </template>
     <Stack v-if="items.length" gap="sm">
@@ -79,11 +80,11 @@
           <WorkbenchProjectStatusTag :status="item.status" class="shrink-0" />
         </Inline>
         <Inline gap="sm">
-          <Text size="xs" tone="muted">{{ item.mode }}</Text>
+          <Text size="xs" tone="muted">{{ item.mode ? t(item.mode) : '' }}</Text>
           <Text size="xs" tone="muted">{{ timeFormat(item.at) }}</Text>
         </Inline>
       </NuxtLink>
     </Stack>
-    <CreatorEmpty v-else text="没有正在进行的投稿。" />
+    <CreatorEmpty v-else :text="t('creator.project.empty')" />
   </Panel>
 </template>

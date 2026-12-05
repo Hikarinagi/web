@@ -10,11 +10,12 @@
   defineOptions({ name: 'MangaStaffCatalogPage' })
   definePageMeta({ container: 'full' })
 
+  const { t } = useLocaleText()
   const route = useRoute()
   const relation = String(route.params.relation) as MangaStaffCatalogSlug
   const catalog = MANGA_STAFF_CATALOGS[relation]
   if (!catalog) {
-    throw createError({ statusCode: 404, message: '页面不存在' })
+    throw createError({ statusCode: 404, message: t('mangas.relation.notFound') })
   }
   const id = Number(Array.isArray(route.params.id) ? route.params.id[0] : route.params.id)
 
@@ -23,10 +24,17 @@
   })
 
   useHikariSeoMeta({
-    title: () => (data.value ? `${data.value.masthead.name} 的漫画作品一览` : catalog.eyebrow),
+    title: () =>
+      data.value
+        ? t('mangas.relation.title', { name: data.value.masthead.name })
+        : t(catalog.eyebrow),
     description: () =>
       data.value
-        ? `${data.value.masthead.name} 以${catalog.eyebrow}身份参与的漫画，共 ${data.value.works.meta.total_items} 部。`
+        ? t('mangas.relation.description', {
+            name: data.value.masthead.name,
+            role: t(catalog.eyebrow),
+            count: data.value.works.meta.total_items,
+          })
         : undefined,
   })
 

@@ -20,12 +20,13 @@
     existing: number
   }>()
   const emit = defineEmits<{ cancel: []; imported: [] }>()
+  const { t } = useLocaleText()
 
   const { confirm } = useHikariConfirm()
   const layout =
     props.project.mode === 'TRANSLATION' &&
     !(props.draft.file?.name.toLowerCase().endsWith('.txt') ?? false)
-  const layoutNote = `未勾选的章节被排除在发布的电子书之外。${props.existing ? '导入替换当前章节。原文不变的段落保留其译文。' : ''}`
+  const layoutNote = `${t('workbench.novel.import.excluded')}${props.existing ? t('workbench.novel.import.replaceNote') : ''}`
   const outline = useImportOutline(props.draft.preview, layout)
   const { chapters, current, stats, total, payload } = outline
   const chapter = computed(() => chapters.value[current.value])
@@ -56,9 +57,14 @@
           body: chosen,
         })
       }
-      const kept = result.kept ? `${result.kept} 个段落保留了译文。` : ''
+      const kept = result.kept ? t('workbench.novel.import.kept', { count: result.kept }) : ''
       toast.success(
-        `导入了 ${result.chapters} 个章节、${result.segments} 个段落和 ${result.images} 幅插图。${kept}`,
+        t('workbench.novel.import.imported', {
+          chapters: result.chapters,
+          segments: result.segments,
+          images: result.images,
+          kept,
+        }),
       )
       emit('imported')
     } finally {
@@ -70,10 +76,13 @@
     if (submitting.value || !payload.value.length) return
     if (layout && props.existing) {
       confirm({
-        title: '重新导入原书',
-        description: `当前的 ${props.existing} 章将替换为 ${total.value.chapters} 个新章节。原文未更改的段落保留其译文、批注和修订历史。其他段落及其译文将被删除。此操作无法撤消。`,
-        confirmText: '重新导入',
-        cancelText: '取消',
+        title: t('workbench.novel.import.reimportTitle'),
+        description: t('workbench.novel.import.reimportConfirm', {
+          existing: props.existing,
+          chapters: total.value.chapters,
+        }),
+        confirmText: t('workbench.novel.menu.reimport'),
+        cancelText: t('common.cancel'),
         tone: 'danger',
         onConfirm: run,
       })
@@ -81,10 +90,13 @@
     }
     if (!replace.value) return void run()
     confirm({
-      title: '替换现有章节',
-      description: `现有的 ${props.existing} 个章节及其段落、译文和批注将被删除，然后导入 ${total.value.chapters} 个新章节。此操作无法撤消。`,
-      confirmText: '替换并导入',
-      cancelText: '取消',
+      title: t('workbench.novel.import.replaceTitle'),
+      description: t('workbench.novel.import.replaceConfirm', {
+        existing: props.existing,
+        chapters: total.value.chapters,
+      }),
+      confirmText: t('workbench.novel.import.replaceAction'),
+      cancelText: t('common.cancel'),
       tone: 'danger',
       onConfirm: run,
     })
@@ -100,15 +112,23 @@
       class="min-h-14 shrink-0 border-b border-line bg-surface px-5 py-2"
     >
       <Stack gap="none" class="min-w-0">
-        <Text size="sm" weight="semibold" truncate>导入预览：{{ draft.name }}</Text>
+        <Text size="sm" weight="semibold" truncate>
+          {{ t('workbench.novel.import.previewTitle', { name: draft.name }) }}
+        </Text>
         <Text size="xs" tone="muted" class="tabular-nums">
-          将导入 {{ total.chapters }} 个章节、{{ total.texts }} 个段落和 {{ total.images }} 幅插图
+          {{
+            t('workbench.novel.import.summary', {
+              chapters: total.chapters,
+              texts: total.texts,
+              images: total.images,
+            })
+          }}
         </Text>
         <Text v-if="layout" size="xs" tone="muted">{{ layoutNote }}</Text>
       </Stack>
       <Inline gap="sm" align="center" justify="end" :wrap="false" class="flex-1">
         <Checkbox v-if="existing && !layout" v-model="replace" size="sm" :disabled="submitting">
-          替换现有的 {{ existing }} 章
+          {{ t('workbench.novel.import.replaceExisting', { existing }) }}
         </Checkbox>
         <Button
           size="sm"
@@ -118,7 +138,7 @@
           class="max-md:hidden"
           @click="outline.reset()"
         >
-          恢复默认设置
+          {{ t('workbench.novel.import.reset') }}
         </Button>
         <Button
           size="sm"
@@ -127,10 +147,10 @@
           :disabled="submitting"
           @click="emit('cancel')"
         >
-          取消
+          {{ t('common.cancel') }}
         </Button>
         <Button size="sm" :loading="submitting" :disabled="!payload.length" @click="submit">
-          导入
+          {{ t('workbench.importAction') }}
         </Button>
       </Inline>
     </Inline>
@@ -150,7 +170,7 @@
           @toggle="outline.toggle"
         />
       </SplitterPanel>
-      <SplitterHandle label="调整章节列表宽度" />
+      <SplitterHandle :label="t('workbench.novel.editor.resize')" />
       <SplitterPanel :default-size="wide ? 74 : 65">
         <WorkbenchNovelImportChapter
           v-if="chapter"

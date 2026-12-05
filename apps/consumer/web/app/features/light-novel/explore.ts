@@ -3,6 +3,7 @@ import { readPageQuery } from '#shared/utils/query'
 import type { TagFilterGroup } from '~/features/browse/filter'
 import { encodeTagGroup, normalizeTagGroups, readTagGroups } from '~/features/browse/tag-groups'
 import { readYears, writeYears } from '~/features/browse/years'
+import type { MessageKey } from '~~/i18n/keys'
 
 export const LIGHT_NOVEL_BROWSE_PAGE_SIZE = 40
 
@@ -27,10 +28,6 @@ export interface LightNovelBrowseState {
   tag_groups: TagFilterGroup[]
 }
 
-/**
- * Structural shape shared by the list summary and the relation target, so one
- * card can render every rail (list rails, author/bunko works, series relations).
- */
 export interface SeriesCardItem {
   id: number
   name: string
@@ -48,26 +45,41 @@ export interface SeriesCardItem {
 }
 
 export const LIGHT_NOVEL_SORT_OPTIONS: {
-  label: string
+  label: MessageKey
   sort_field: LightNovelSortField
   sort_order: LightNovelSortOrder
   value: string
 }[] = [
   {
-    label: '发售日 新→旧',
+    label: 'common.sort.releaseDesc',
     sort_field: 'publication_date',
     sort_order: 'desc',
     value: 'publication_date:desc',
   },
   {
-    label: '发售日 旧→新',
+    label: 'common.sort.releaseAsc',
     sort_field: 'publication_date',
     sort_order: 'asc',
     value: 'publication_date:asc',
   },
-  { label: '最近更新', sort_field: 'revised_at', sort_order: 'desc', value: 'revised_at:desc' },
-  { label: '最多阅读', sort_field: 'read_times', sort_order: 'desc', value: 'read_times:desc' },
-  { label: '最新收录', sort_field: 'created_at', sort_order: 'desc', value: 'created_at:desc' },
+  {
+    label: 'common.recentlyUpdated',
+    sort_field: 'revised_at',
+    sort_order: 'desc',
+    value: 'revised_at:desc',
+  },
+  {
+    label: 'lightNovel.explore.sort.readTimes',
+    sort_field: 'read_times',
+    sort_order: 'desc',
+    value: 'read_times:desc',
+  },
+  {
+    label: 'common.recentlyAdded',
+    sort_field: 'created_at',
+    sort_order: 'desc',
+    value: 'created_at:desc',
+  },
 ]
 
 export const LIGHT_NOVEL_STATUS_FILTERS: LightNovelStatus[] = ['ONGOING', 'COMPLETED', 'HIATUS']
@@ -88,19 +100,10 @@ const LEGACY_DECADES: Record<string, string> = {
   earlier: '1900-1999',
 }
 
-export function titleOf(item: SeriesCardItem): string {
-  return item.name_cn || item.name || `轻小说 #${item.id}`
-}
-
 export function yearOf(item: SeriesCardItem): number | null {
   if (!item.publication_date) return null
   const date = new Date(item.publication_date)
   return Number.isNaN(date.getTime()) ? null : date.getUTCFullYear()
-}
-
-export function subText(item: LightNovelSummary): string {
-  const year = yearOf(item)
-  return item.author?.name || item.bunko?.name || (year ? String(year) : '轻小说')
 }
 
 export function readBrowseQuery(query: Record<string, unknown>): LightNovelBrowseState {

@@ -10,7 +10,9 @@ export const codeBlock: EditorPlugin = {
   extensions: () => [CodeBlockExt.extend({ name: 'code_block' })],
   toolbarItem: {
     icon: BracesIcon,
-    tooltip: '代码块',
+    get tooltip() {
+      return translate('hikariEditor.block.codeBlock')
+    },
     isActive: editor => editor.isActive('code_block'),
     onClick: editor => {
       editor.chain().focus().toggleCodeBlock().run()

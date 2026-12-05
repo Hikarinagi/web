@@ -19,6 +19,7 @@
     ai?: boolean
   }>()
   const emit = defineEmits<{ select: [action: string] }>()
+  const { t } = useLocaleText()
 
   const editable = computed(() => ['DRAFT', 'ACTIVE', 'PUBLISHED'].includes(props.project.status))
   const manage = computed(() => props.project.viewer_capabilities.includes('manage'))
@@ -26,51 +27,51 @@
 </script>
 
 <template>
-  <DropdownMenu label="更多" align="end">
-    <IconButton label="更多" size="sm" variant="ghost" tone="neutral">
+  <DropdownMenu :label="t('common.more')" align="end">
+    <IconButton :label="t('common.more')" size="sm" variant="ghost" tone="neutral">
       <Ellipsis />
     </IconButton>
     <template #content>
       <template v-if="glossary || ai">
         <DropdownMenuItem v-if="glossary" @select="emit('select', 'glossary')">
           <template #icon><NotebookPen /></template>
-          术语表
+          {{ t('workbench.glossary.title') }}
         </DropdownMenuItem>
         <DropdownMenuItem v-if="ai" @select="emit('select', 'ai')">
           <template #icon><Sparkles /></template>
-          AI 翻译
+          {{ t('workbench.ai.translate') }}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
       </template>
       <DropdownMenuItem @select="emit('select', 'volume-info')">
         <template #icon><Pencil /></template>
-        编辑分卷信息
+        {{ t('workbench.novel.menu.volumeInfo') }}
       </DropdownMenuItem>
       <DropdownMenuItem @select="emit('select', 'series-info')">
         <template #icon><Pencil /></template>
-        编辑作品信息
+        {{ t('workbench.novel.menu.seriesInfo') }}
       </DropdownMenuItem>
       <DropdownMenuItem v-if="project.viewer_role" @select="emit('select', 'collaborators')">
         <template #icon><Users /></template>
-        协作者
+        {{ t('workbench.member.title') }}
       </DropdownMenuItem>
       <DropdownMenuItem v-if="project.viewer_role" @select="emit('select', 'credits')">
         <template #icon><ScrollText /></template>
-        制作信息
+        {{ t('common.credits') }}
       </DropdownMenuItem>
       <DropdownMenuItem v-if="manage && editable" @select="emit('select', 'import')">
         <template #icon><FileUp /></template>
-        重新导入
+        {{ t('workbench.novel.menu.reimport') }}
       </DropdownMenuItem>
       <DropdownMenuItem v-if="project.status === 'PUBLISHED'" @select="emit('select', 'view')">
         <template #icon><BookOpen /></template>
-        在分卷页查看
+        {{ t('workbench.novel.menu.view') }}
       </DropdownMenuItem>
       <template v-if="owner && editable">
         <DropdownMenuSeparator />
         <DropdownMenuItem tone="danger" @select="emit('select', 'archive')">
           <template #icon><Archive /></template>
-          归档
+          {{ t('workbench.novel.manage.archive') }}
         </DropdownMenuItem>
       </template>
     </template>

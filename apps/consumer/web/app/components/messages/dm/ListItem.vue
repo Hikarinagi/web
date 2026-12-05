@@ -41,7 +41,7 @@
         <Text v-if="conversation.last_message?.from_me" as="span" size="xs" tone="faint">
           {{ t('messages.dm.fromMe') }}
         </Text>
-        {{ conversation.last_message?.excerpt ?? t('messages.dm.noMessages') }}
+        {{ conversation.last_message?.excerpt ?? t('common.noMessages') }}
       </Text>
     </Stack>
   </Card>

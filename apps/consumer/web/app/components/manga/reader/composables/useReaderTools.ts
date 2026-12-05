@@ -14,7 +14,7 @@ export function useReaderTools(mangaId: () => number) {
 
   async function copyLink() {
     await copy(new URL(`/mangas/${mangaId()}`, window.location.origin).href)
-    toast.success('已复制作品链接')
+    toast.success(translate('manga.reader.copied'))
   }
 
   return { settingsOpen, settingsAnchor, openSettings, isFullscreen, toggleFullscreen, copyLink }

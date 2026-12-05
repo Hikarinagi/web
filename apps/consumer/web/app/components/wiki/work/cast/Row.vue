@@ -49,7 +49,7 @@
     cast.voices.value
       .map(item => item.value.text || item.value.target?.label || '')
       .filter(Boolean)
-      .join(t('wiki.qualifier.listSeparator')),
+      .join(t('common.listSeparator')),
   )
   const forms = computed(
     () =>
@@ -66,13 +66,13 @@
   const marks = computed(() => [
     {
       key: 'protagonist',
-      label: t('wiki.cast.protagonist'),
+      label: t('common.protagonist'),
       model: cast.protagonist,
       partial: cast.partialProtagonist,
     },
     {
       key: 'capturable',
-      label: t('wiki.cast.capturable'),
+      label: t('common.capturable'),
       model: cast.capturable,
       partial: cast.partialCapturable,
     },
@@ -85,7 +85,7 @@
 <template>
   <WikiEditorRow
     :data-cast="appearance"
-    :label="cast.name.value || t('wiki.check.untitled')"
+    :label="cast.name.value || t('common.untitled')"
     :state="state"
     :active="active"
     :class="cn('group/cast', flash && 'bg-accent-soft')"
@@ -116,7 +116,7 @@
         truncate
         :class="cn(cast.deleted.value && 'line-through')"
       >
-        {{ cast.name.value || t('wiki.check.untitled') }}
+        {{ cast.name.value || t('common.untitled') }}
       </Text>
       <Inline gap="sm" align="center" :wrap="false" class="min-w-0">
         <Text size="xs" :tone="voices ? 'muted' : 'faint'" lang="ja" truncate class="min-w-0">
@@ -144,7 +144,7 @@
         <template v-for="mark in marks" :key="mark.key">
           <Link
             v-if="game && mark.partial.value"
-            v-tooltip="mark.partial.value.versions.join(t('wiki.qualifier.listSeparator'))"
+            v-tooltip="mark.partial.value.versions.join(t('common.listSeparator'))"
             as="button"
             type="button"
             class="text-xs"

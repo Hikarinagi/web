@@ -28,6 +28,7 @@
 
   const props = defineProps<{ data: WorkbenchMangaProjectPageData }>()
   const emit = defineEmits<{ refresh: [] }>()
+  const { t } = useLocaleText()
 
   const project = computed(() => props.data.project)
   const translation = computed(() => project.value.mode === 'TRANSLATION')
@@ -121,7 +122,7 @@
     </template>
     <IconButton
       v-if="!wide && data.pages.length"
-      label="页面"
+      :label="t('workbench.manga.editor.pages')"
       variant="ghost"
       tone="neutral"
       class="shrink-0"
@@ -168,7 +169,7 @@
           @upload="manage?.open('upload')"
         />
       </SplitterPanel>
-      <SplitterHandle label="调整页面列表的宽度" />
+      <SplitterHandle :label="t('workbench.manga.editor.resizePages')" />
     </template>
     <SplitterPanel :default-size="translation ? (wide ? 59 : 60) : 100" :min-size="35">
       <Stack gap="none" class="h-full">
@@ -205,7 +206,7 @@
       </Stack>
     </SplitterPanel>
     <template v-if="translation">
-      <SplitterHandle label="调整文本框面板的宽度" />
+      <SplitterHandle :label="t('workbench.manga.editor.resizeRegions')" />
       <SplitterPanel :default-size="wide ? 28 : 40" :min-size="20" :max-size="65" collapsible>
         <WorkbenchMangaSidePanel
           v-model:mode="mode"
@@ -219,7 +220,13 @@
     </template>
   </Splitter>
 
-  <Drawer v-if="!wide && page" v-model:open="pagesOpen" title="页面" side="start" size="sm">
+  <Drawer
+    v-if="!wide && page"
+    v-model:open="pagesOpen"
+    :title="t('workbench.manga.editor.pages')"
+    side="start"
+    size="sm"
+  >
     <template #content>
       <WorkbenchMangaShellPages
         :project="project"

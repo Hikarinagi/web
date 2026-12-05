@@ -171,10 +171,14 @@ export function contentsStatus(units: ContentsUnits, finished: boolean): string 
   const last = list.at(-1)!
   if (finished) {
     return unit === 'chapter'
-      ? `全 ${mangaChapterNumber(last.chapter_number ?? '')} 话`
-      : `全 ${last.volume_number ?? list.length} 卷`
+      ? translate('manga.contents.allChapters', {
+          count: mangaChapterNumber(last.chapter_number ?? ''),
+        })
+      : translate('common.volume.total', { count: last.volume_number ?? list.length })
   }
-  return `更新至 ${mangaChapterLabel({ ...last, ordinal: 1 })}`
+  return translate('manga.contents.updatedTo', {
+    label: mangaChapterLabel({ ...last, ordinal: 1 }),
+  })
 }
 
 export function recentChapters(chapters: ContentsItem[]) {

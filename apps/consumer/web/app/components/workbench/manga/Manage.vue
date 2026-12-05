@@ -6,6 +6,7 @@
   const emit = defineEmits<{ refresh: []; regions: [] }>()
 
   const { confirm } = useHikariConfirm()
+  const { t } = useLocaleText()
   const membersOpen = ref(false)
   const hintOpen = ref(false)
   const chapterOpen = ref(false)
@@ -32,7 +33,7 @@
       method: 'post',
       path: { project_id: props.project.id },
     })
-    toast.success('已归档')
+    toast.success(t('workbench.manga.manage.archived'))
     emit('refresh')
   }
 
@@ -55,10 +56,10 @@
       })
     } else if (action === 'archive') {
       confirm({
-        title: '归档',
-        description: '归档会停止协作，并把这份投稿从列表中隐藏。页面与项目信息都会保留。',
-        confirmText: '归档',
-        cancelText: '取消',
+        title: t('workbench.manga.manage.archive'),
+        description: t('workbench.manga.manage.archiveNote'),
+        confirmText: t('workbench.manga.manage.archive'),
+        cancelText: t('common.cancel'),
         tone: 'danger',
         onConfirm: archive,
       })

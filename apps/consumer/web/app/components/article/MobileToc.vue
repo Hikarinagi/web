@@ -20,7 +20,7 @@
   const { add } = useFloatingToolbar()
   add({
     id: 'article-toc',
-    label: t('article.toc.title'),
+    label: t('common.toc'),
     icon: ListTree,
     order: 5,
     visible: () => belowLg.value && entries.value.length >= 2,
@@ -31,7 +31,7 @@
 </script>
 
 <template>
-  <Sheet v-model:open="open" :title="t('article.toc.title')" class="h-[60dvh]">
+  <Sheet v-model:open="open" :title="t('common.toc')" class="h-[60dvh]">
     <template #content>
       <Anchor :items="items" :label="t('article.toc.label')" @click="open = false" />
     </template>

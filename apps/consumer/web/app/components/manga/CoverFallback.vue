@@ -3,6 +3,7 @@
 
   defineOptions({ name: 'MangaCoverFallback' })
   defineProps<{ title: string }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -16,6 +17,6 @@
     <Text as="span" size="sm" weight="semibold" tone="muted" class="line-clamp-3">
       {{ title }}
     </Text>
-    <Text as="span" size="xs" tone="faint">暂无封面</Text>
+    <Text as="span" size="xs" tone="faint">{{ t('common.noCover') }}</Text>
   </Stack>
 </template>

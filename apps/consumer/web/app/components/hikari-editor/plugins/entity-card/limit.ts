@@ -9,6 +9,6 @@ export function entityCardsFull(editor: Editor, limit: number | undefined) {
     if (ENTITY_CARD_NODE_TYPES.has(node.type.name as never)) count++
   })
   if (count < limit) return false
-  toast.warning(`正文最多插入 ${limit} 个卡片`)
+  toast.warning(translate('hikariEditor.entityCard.limit', { limit }))
   return true
 }

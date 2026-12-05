@@ -58,7 +58,7 @@ export function useImportOutline(preview: BackendNovelImportPreview, keepTitles 
     if (!chapter) return
     const title = asTitle
       ? stripNovelMarkup(preview.blocks[block]?.text ?? '', { tags: true }).slice(0, 200)
-      : `${chapter.title}（续）`.slice(0, 200)
+      : translate('workbench.novel.import.continued', { title: chapter.title }).slice(0, 200)
     const from = asTitle && !keepTitles ? block + 1 : block
     if (block === chapter.from) {
       chapter.title = title

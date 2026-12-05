@@ -10,6 +10,7 @@
     selectedText?: string
   }>()
 
+  const { t } = useLocaleText()
   const { closeOverlay } = useEditorOverlays()
   const isEditing = computed(() => !!props.initialUrl?.length)
 
@@ -71,22 +72,26 @@
         size="sm"
         autocomplete="off"
         autofocus
-        placeholder="https://... 或 /path"
+        :placeholder="t('hikariEditor.link.urlPlaceholder')"
       />
     </FormField>
 
-    <FormField name="text" label="显示文字">
+    <FormField name="text" :label="t('hikariEditor.link.text')">
       <Input
         v-model="values.text"
         size="sm"
         autocomplete="off"
-        :placeholder="selectedText || '可选，默认与 URL 一致'"
+        :placeholder="selectedText || t('hikariEditor.link.textPlaceholder')"
       />
     </FormField>
 
     <Inline gap="sm" justify="end">
-      <Button size="sm" variant="ghost" tone="neutral" @click="onCancel">取消</Button>
-      <Button size="sm" type="submit">{{ isEditing ? '更新' : '插入' }}</Button>
+      <Button size="sm" variant="ghost" tone="neutral" @click="onCancel">
+        {{ t('common.cancel') }}
+      </Button>
+      <Button size="sm" type="submit">
+        {{ isEditing ? t('hikariEditor.link.update') : t('hikariEditor.insert') }}
+      </Button>
     </Inline>
   </Form>
 </template>

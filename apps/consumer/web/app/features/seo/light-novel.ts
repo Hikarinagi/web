@@ -23,7 +23,7 @@ export function lightNovelSeo(data: LightNovelPageData, t: typeof translate) {
     .filter(Boolean)
     .join(t('common.listSeparator'))
   const byText = parts ? t('seo.lightNovel.by', { parts }) : t('seo.lightNovel.byPlain')
-  const meta = [total ? t('seo.lightNovel.volumes', { count: total }) : '', status]
+  const meta = [total ? t('common.volume.count', { count: total }) : '', status]
     .filter(Boolean)
     .join(t('common.commaSeparator'))
   const metaText = meta ? `${t('common.commaSeparator')}${meta}` : ''
@@ -48,7 +48,7 @@ export function lightNovelSeo(data: LightNovelPageData, t: typeof translate) {
     title: t('seo.lightNovel.title', {
       name,
       author: author ? `${author} ` : '',
-      read: readable ? t('seo.lightNovel.titleReadable') : '',
+      read: readable ? t('common.readOnline') : '',
     }),
     headerTitle: name,
     description: [zhText(ln.summary_cn), zhText(ln.summary), fallbackDesc],

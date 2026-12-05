@@ -20,6 +20,7 @@
 
   const props = defineProps<{ data: WorkbenchProjectPageData; pending: boolean }>()
   const emit = defineEmits<{ refresh: [] }>()
+  const { t } = useLocaleText()
 
   const route = useRoute()
   const wide = useMediaQuery('(min-width: 1024px)', { ssrWidth: 1440 })
@@ -62,15 +63,24 @@
     const volume = project.value.volume
     return (
       volume.volume_label ||
-      (volume.volume_number != null ? `第 ${volume.volume_number} 卷` : '') ||
+      (volume.volume_number != null
+        ? t('common.volumeNumber', { number: volume.volume_number })
+        : '') ||
       volume.name_cn ||
       volume.name
     )
   })
   const kind = computed(() =>
     translation.value
-      ? `${PROJECT_MODE_LABEL.TRANSLATION}：${langLabel(project.value.source_lang)} → ${langLabel(project.value.target_lang)}`
-      : `${PROJECT_MODE_LABEL.ENTRY}：${langLabel(project.value.source_lang)}`,
+      ? t('workbench.projectMode.withLangs', {
+          mode: t(PROJECT_MODE_LABEL.TRANSLATION!),
+          source: langLabel(project.value.source_lang),
+          target: langLabel(project.value.target_lang),
+        })
+      : t('workbench.projectMode.withSource', {
+          mode: t(PROJECT_MODE_LABEL.ENTRY!),
+          source: langLabel(project.value.source_lang),
+        }),
   )
   useHead({ title: () => `${series.value} ${volumeLabel.value ?? ''}` })
 
@@ -128,7 +138,7 @@
     </template>
     <IconButton
       v-if="!wide && chapters.length && !draft"
-      label="章节"
+      :label="t('common.chapters')"
       variant="ghost"
       tone="neutral"
       class="shrink-0"
@@ -189,7 +199,7 @@
           @changed="emit('refresh')"
         />
       </SplitterPanel>
-      <SplitterHandle label="调整章节列表宽度" />
+      <SplitterHandle :label="t('workbench.novel.editor.resize')" />
     </template>
     <SplitterPanel :default-size="wide ? 82 : 100">
       <Stack gap="none" class="relative h-full">
@@ -228,7 +238,13 @@
     </SplitterPanel>
   </Splitter>
 
-  <Drawer v-if="!wide" v-model:open="chaptersOpen" title="章节" side="start" size="sm">
+  <Drawer
+    v-if="!wide"
+    v-model:open="chaptersOpen"
+    :title="t('common.chapters')"
+    side="start"
+    size="sm"
+  >
     <template #content>
       <WorkbenchNovelChapters
         :project="project"

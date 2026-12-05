@@ -104,7 +104,9 @@ export function useChapterEditor(options: {
         (error.code === 'NOVEL_SEGMENT_CONFLICT' || error.code === 'NOVEL_SEGMENT_LOCKED')
       status.value = conflict ? 'conflict' : 'error'
       toast.danger(
-        conflict ? '另一位成员同时修改了这一章。编辑前请重新加载。' : '保存失败。稍后将重试。',
+        conflict
+          ? translate('workbench.novel.entry.conflict')
+          : translate('workbench.novel.entry.saveFailed'),
       )
       if (!conflict) void scheduleSave()
     }
@@ -121,7 +123,7 @@ export function useChapterEditor(options: {
     documentEmojiSetsRef,
     initialContent: segmentsToDoc(options.segments),
     editable: options.editable,
-    placeholder: '在这里开始输入文字。按 Enter 键开始一个新段落。',
+    placeholder: translate('workbench.novel.entry.placeholder'),
   })
 
   watch(editor, (ed, _previous, onCleanup) => {

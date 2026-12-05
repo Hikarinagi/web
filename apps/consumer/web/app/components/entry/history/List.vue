@@ -27,8 +27,8 @@
     () =>
       props.data.title ??
       (props.data.number
-        ? t('wiki.history.volume', { number: props.data.number })
-        : t('wiki.check.untitled')),
+        ? t('common.volumeNumber', { number: props.data.number })
+        : t('common.untitled')),
   )
 
   const selected = ref<number[]>([])

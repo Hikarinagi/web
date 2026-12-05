@@ -52,7 +52,7 @@ export function relativeDay(date: string, today: string) {
 }
 
 export function yenLabel(amount: string) {
-  return translate('landing.yen', {
+  return translate('common.yen', {
     amount: Math.round(Number(amount)).toLocaleString('en-US'),
   })
 }
@@ -77,7 +77,7 @@ export function chapterLabel(
       volume_set: chapter.volume_set ?? null,
     })
   if (type === 'serialization' && number)
-    return /^\d+(\.\d+)?$/.test(number) ? translate('landing.chapter', { number }) : number
+    return /^\d+(\.\d+)?$/.test(number) ? translate('common.chapterNumber', { number }) : number
   if (chapter.title) return chapter.title
   return type === 'extra' ? translate('common.volumeType.EXTRA') : ''
 }

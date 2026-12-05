@@ -10,6 +10,7 @@
     title: string
     volumes: { id: number; label: string }[]
   }>()
+  const { t } = useLocaleText()
   const format = ref<DownloadFormat>('EPUB')
   const flow = useDownloadDialog({ kind: 'NOVEL', seriesId: () => props.seriesId, format })
   watch(
@@ -29,12 +30,12 @@
     :loading="flow.creating.value"
     @click="flow.open.value = true"
   />
-  <DownloadDialog :flow="flow" :title="title" unit="卷">
+  <DownloadDialog :flow="flow" :title="title" :unit="t('common.volumeUnit')">
     <template v-if="volumes.length > 1" #default>
       <DownloadSelection
         v-model="flow.selected.value"
         :selection="selection"
-        unit="卷"
+        :unit="t('common.volumeUnit')"
         :disabled="locked"
       />
     </template>

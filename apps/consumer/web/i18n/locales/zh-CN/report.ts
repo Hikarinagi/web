@@ -3,7 +3,6 @@ export default {
   submitted: '举报已提交',
   reasonLabel: '举报原因',
   reasonPlaceholder: '请选择举报原因',
-  descriptionLabel: '补充说明',
   descriptionRequired: '请填写具体原因',
   descriptionOptional: '可补充说明具体原因',
   submit: '提交举报',

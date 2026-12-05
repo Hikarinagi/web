@@ -10,7 +10,9 @@ export const bold: EditorPlugin = {
   extensions: () => [BoldExt],
   toolbarItem: {
     icon: BoldIcon,
-    tooltip: '粗体',
+    get tooltip() {
+      return translate('hikariEditor.toolbar.bold')
+    },
     isActive: editor => editor.isActive('bold'),
     onClick: editor => {
       editor.chain().focus().toggleBold().run()

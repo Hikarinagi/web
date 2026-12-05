@@ -72,7 +72,7 @@
       v-if="scoped(model.code)"
       :model-value="model.target ?? null"
       :types="definition.targets"
-      :label="t('wiki.identifier.platform')"
+      :label="t('common.platform')"
       :placeholder="t('wiki.identifier.platformSearch')"
       class="min-w-0 flex-1"
       @update:model-value="target => patch({ target })"

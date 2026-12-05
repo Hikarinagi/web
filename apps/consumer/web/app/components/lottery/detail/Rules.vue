@@ -48,7 +48,7 @@
             </Text>
           </Stack>
           <Stack gap="xs">
-            <Heading :level="3" size="sm">{{ t('lottery.rules.time') }}</Heading>
+            <Heading :level="3" size="sm">{{ t('common.time') }}</Heading>
             <LotteryDetailSchedule :lottery="lottery" />
           </Stack>
           <Stack gap="xs">

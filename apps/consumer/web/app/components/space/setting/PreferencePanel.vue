@@ -27,16 +27,19 @@
   <Stack gap="lg">
     <SpaceSettingContentLimitPanel :limits="limits" />
 
-    <Panel :title="t('setting.otome.title')" :description="t('setting.otome.description')">
+    <Panel
+      :title="t('space.setting.otome.title')"
+      :description="t('space.setting.otome.description')"
+    >
       <Switch
         :model-value="otomeHidden"
-        :description="t('setting.otome.hint')"
+        :description="t('space.setting.otome.hint')"
         control-placement="end"
         block
         :disabled="otomeSaving"
         @update:model-value="onOtome"
       >
-        {{ t('setting.otome.toggle') }}
+        {{ t('space.setting.otome.toggle') }}
       </Switch>
     </Panel>
   </Stack>

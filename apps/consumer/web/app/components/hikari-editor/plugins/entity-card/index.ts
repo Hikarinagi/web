@@ -67,7 +67,9 @@ export const entityCard: EditorPlugin = {
   extensions: () => ENTITY_CARD_EXTENSIONS,
   toolbarItem: {
     icon: Boxes,
-    tooltip: '插入实体卡片',
+    get tooltip() {
+      return translate('hikariEditor.toolbar.entityCard')
+    },
     variant: 'dropdown',
     dropdownItems,
   },
@@ -75,7 +77,9 @@ export const entityCard: EditorPlugin = {
     'entity-card': {
       component: EntityCardSearch,
       presentation: 'dialog',
-      title: '插入条目',
+      get title() {
+        return translate('hikariEditor.entityCard.title')
+      },
     },
   },
 }

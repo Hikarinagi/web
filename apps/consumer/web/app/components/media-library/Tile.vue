@@ -10,6 +10,7 @@
     order?: number
   }>()
   const emit = defineEmits<{ remove: [] }>()
+  const { t } = useLocaleText()
 
   function onRemoveClick(event: MouseEvent) {
     event.stopPropagation()
@@ -72,7 +73,7 @@
       icon-only
       pill
       data-tile-remove
-      aria-label="删除"
+      :aria-label="t('common.delete')"
       class="absolute top-1.5 left-1.5 size-5 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
       @click="onRemoveClick"
     >

@@ -7,6 +7,7 @@
   defineOptions({ name: 'LightNovelReaderBookmarkList' })
 
   const { bookmarks, engine, jumps, shell } = useReader()
+  const { t } = useLocaleText()
   const sorted = computed(() =>
     [...bookmarks.entries.value].sort((a, b) => a.progress - b.progress),
   )
@@ -25,19 +26,24 @@
 </script>
 
 <template>
-  <Empty v-if="!sorted.length" size="sm" title="本卷还没有书签" class="py-10" />
+  <Empty
+    v-if="!sorted.length"
+    size="sm"
+    :title="t('lightNovelReader.bookmark.empty')"
+    class="py-10"
+  />
   <DataList
     v-else
     :items="sorted"
     item-key="id"
     size="sm"
-    label="书签"
+    :label="t('lightNovelReader.bookmark.label')"
     :min-height="0"
     class="px-3 py-1"
   >
     <template #title="{ item }">
       <Link as="button" type="button" tone="neutral" class="text-start" @click="open(item)">
-        {{ item.chapter || '未命名章节' }}
+        {{ item.chapter || t('lightNovelReader.untitledChapter') }}
       </Link>
     </template>
     <template #description="{ item }">
@@ -48,7 +54,7 @@
           :on-save="(value: string) => bookmarks.annotate(item, value.trim())"
           multiline
           size="sm"
-          placeholder="添加备注"
+          :placeholder="t('lightNovelReader.bookmark.note')"
         />
       </Stack>
     </template>
@@ -56,7 +62,7 @@
       <Inline justify="between" align="center" :wrap="false" class="w-full">
         <Text size="sm" tone="faint">{{ timeFromNow(item.createdAt) }}</Text>
         <IconButton
-          label="删除书签"
+          :label="t('lightNovelReader.bookmark.delete')"
           size="sm"
           variant="ghost"
           tone="neutral"

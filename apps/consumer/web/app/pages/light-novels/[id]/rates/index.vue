@@ -33,9 +33,12 @@
     return ln ? getLightNovelTitle(ln) : ''
   })
 
+  const { t } = useLocaleText()
   useHikariSeoMeta({
     title: () =>
-      lightNovelName.value ? [`${lightNovelName.value}的全部评分`, '全部评分'] : '全部评分',
+      lightNovelName.value
+        ? [t('common.rate.allOf', { title: lightNovelName.value }), t('common.rate.all')]
+        : t('common.rate.all'),
   })
 </script>
 
@@ -62,7 +65,7 @@
           @click="navigate"
         >
           <ArrowLeft class="size-3.5" />
-          返回《{{ lightNovelName }}》的详情页
+          {{ t('common.rate.backToWork', { title: lightNovelName }) }}
         </Link>
       </NuxtLink>
 

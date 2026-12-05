@@ -7,6 +7,7 @@
   const props = defineProps<{ regionId: string; persisted: boolean; member: boolean }>()
 
   const auth = useAuthStore()
+  const { t } = useLocaleText()
   const notes = ref<ApiData<'/api/v3/manga-text-regions/{region_id}/notes', 'get'>>([])
   const content = ref('')
   const posting = ref(false)
@@ -52,7 +53,7 @@
 
 <template>
   <Stack gap="sm">
-    <Text v-if="!notes.length" size="sm" tone="muted">还没有批注。</Text>
+    <Text v-if="!notes.length" size="sm" tone="muted">{{ t('workbench.manga.notes.empty') }}</Text>
     <Stack v-else gap="none" class="divide-y divide-line">
       <Stack v-for="note in notes" :key="note.id" gap="none">
         <Inline gap="sm" align="start" :wrap="false" class="py-2">
@@ -65,7 +66,7 @@
           </Stack>
           <IconButton
             v-if="note.user.id === auth.user?.id"
-            label="删除批注"
+            :label="t('workbench.manga.notes.remove')"
             variant="ghost"
             size="sm"
             @click="remove(note.id)"
@@ -79,8 +80,8 @@
       <Textarea
         v-model="content"
         :rows="2"
-        placeholder="写下有关此文本框的问题或解释"
-        aria-label="批注"
+        :placeholder="t('workbench.manga.notes.placeholder')"
+        :aria-label="t('workbench.manga.notes.label')"
       />
       <Inline justify="end">
         <Button
@@ -90,7 +91,7 @@
           :disabled="!content.trim()"
           @click="post"
         >
-          添加批注
+          {{ t('workbench.manga.notes.add') }}
         </Button>
       </Inline>
     </template>

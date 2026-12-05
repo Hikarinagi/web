@@ -15,7 +15,7 @@
   useHikariSeoMeta({
     title: () => [
       t('space.page.title', { name: displayName(data.value?.profile, t('common.anonymous')) }),
-      t('space.page.defaultTitle'),
+      t('common.personalSpace'),
     ],
     description: () => [data.value?.profile.signature, data.value?.profile.bio],
     card: { type: 'user', id },

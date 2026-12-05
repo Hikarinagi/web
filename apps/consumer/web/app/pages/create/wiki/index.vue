@@ -5,16 +5,17 @@
     layout: 'creator',
     middleware: 'auth',
     floatingToolbar: false,
-    title: '维基工作台',
+    title: 'common.wikiWorkbench',
     fill: true,
   })
 
+  const { t } = useLocaleText()
   const { data, error, status, refresh } =
     useHikariApiData<WorkbenchPageData>('/api/pages/create/wiki')
   useRefreshOnSaved(refresh)
   useCreatorPage({
-    title: '维基工作台',
-    crumbs: [{ label: '维基工作台', to: '/create/wiki' }],
+    title: t('common.wikiWorkbench'),
+    crumbs: [{ label: t('common.wikiWorkbench'), to: '/create/wiki' }],
     loading: () => status.value === 'pending',
   })
 </script>

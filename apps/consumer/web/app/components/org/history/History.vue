@@ -34,7 +34,7 @@
   const sorts = computed(() => [
     { value: 'new', label: t('common.latest') },
     { value: 'old', label: t('org.sort.oldest') },
-    ...(props.rated ? [{ value: 'rating', label: t('org.sort.rating') }] : []),
+    ...(props.rated ? [{ value: 'rating', label: t('common.rate.title') }] : []),
   ])
   const tab = computed({
     get: () => props.state.tab,
@@ -54,7 +54,7 @@
           v-model="sort"
           :options="sorts"
           size="sm"
-          :aria-label="t('org.sort.label')"
+          :aria-label="t('common.sort.label')"
         />
       </template>
     </EntrySectionHead>

@@ -10,12 +10,15 @@
   const { query, results, current, status, summons } = search
   const field = useTemplateRef<InstanceType<typeof Input>>('field')
   const modifier = /Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘' : 'Ctrl'
+  const { t } = useLocaleText()
 
   const count = computed(() => {
     const total = results.value.length
-    if (status.value === 'empty') return '共 0 处'
+    if (status.value === 'empty') return t('lightNovelReader.search.none')
     if (status.value !== 'found') return ''
-    return current.value < 0 ? `共 ${total} 处` : `第 ${current.value + 1} / ${total} 处`
+    return current.value < 0
+      ? t('lightNovelReader.search.total', { total })
+      : t('lightNovelReader.search.position', { current: current.value + 1, total })
   })
 
   watch(summons, () => {
@@ -61,8 +64,8 @@
     <Input
       ref="field"
       v-model="query"
-      placeholder="在本书中搜索"
-      aria-label="在本书中搜索"
+      :placeholder="t('lightNovelReader.search.placeholder')"
+      :aria-label="t('lightNovelReader.search.placeholder')"
       :loading="status === 'preparing' || status === 'searching'"
       @keydown="onKeydown"
     >
@@ -77,7 +80,7 @@
     <template v-else>
       <InputGroupAddon v-if="count" class="tabular-nums">{{ count }}</InputGroupAddon>
       <IconButton
-        label="上一处"
+        :label="t('lightNovelReader.search.prev')"
         variant="ghost"
         tone="neutral"
         :disabled="!results.length"
@@ -86,7 +89,7 @@
         <ChevronUp aria-hidden="true" />
       </IconButton>
       <IconButton
-        label="下一处"
+        :label="t('lightNovelReader.search.next')"
         variant="ghost"
         tone="neutral"
         :disabled="!results.length"
@@ -94,7 +97,12 @@
       >
         <ChevronDown aria-hidden="true" />
       </IconButton>
-      <IconButton label="关闭搜索" variant="ghost" tone="neutral" @click="search.close()">
+      <IconButton
+        :label="t('lightNovelReader.search.close')"
+        variant="ghost"
+        tone="neutral"
+        @click="search.close()"
+      >
         <X aria-hidden="true" />
       </IconButton>
     </template>

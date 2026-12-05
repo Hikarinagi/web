@@ -12,11 +12,18 @@
     fatal: true,
   })
 
+  const { t } = useLocaleText()
   useHikariSeoMeta({
-    title: () => (data.value ? `${data.value.masthead.name} 插画的轻小说作品一览` : '插画'),
+    title: () =>
+      data.value
+        ? t('lightNovels.illustrator.title', { name: data.value.masthead.name })
+        : t('common.illustrator'),
     description: () =>
       data.value
-        ? `${data.value.masthead.name} 担当插画的全部轻小说，共 ${data.value.works.meta.total_items} 部，可在 Hikarinagi 在线阅读。`
+        ? t('lightNovels.illustrator.description', {
+            name: data.value.masthead.name,
+            count: data.value.works.meta.total_items,
+          })
         : undefined,
   })
 

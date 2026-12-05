@@ -41,7 +41,7 @@
           <UserName :user="rate.rater" class="text-sm font-medium" />
           <Tag v-if="highlyRated" tone="warning">
             <Star class="fill-warning text-warning" />
-            {{ t('galgame.rates.highlyRated') }}
+            {{ t('common.rate.highlyRated') }}
           </Tag>
         </Inline>
 

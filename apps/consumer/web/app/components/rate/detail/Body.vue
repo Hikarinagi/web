@@ -21,7 +21,7 @@
   const volumeName = computed(() => {
     const v = volume.value
     if (!v) return null
-    return v.name_cn || v.name || t('rate.detail.volume', { number: v.volume_number ?? '?' })
+    return v.name_cn || v.name || t('common.volumeNumber', { number: v.volume_number ?? '?' })
   })
   const hours = computed(() =>
     'time_to_finish_minutes' in props.rate && props.rate.time_to_finish_minutes > 0

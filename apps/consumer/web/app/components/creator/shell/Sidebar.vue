@@ -3,15 +3,17 @@
   import logoUrl from '~/assets/images/creator-wordmark.svg'
 
   defineOptions({ name: 'CreatorShellSidebar' })
+
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <Sidebar label="创作者中心导航">
+  <Sidebar :label="t('creator.nav.label')">
     <template #wordmark>
-      <NuxtLink to="/create" class="flex items-center" aria-label="创作者中心">
+      <NuxtLink to="/create" class="flex items-center" :aria-label="t('common.section.creator')">
         <HikariImage
           :src="logoUrl"
-          alt="Hikarinagi 创作者中心"
+          :alt="t('creator.nav.logo')"
           class="h-8"
           image-class="object-contain object-left pl-2"
           :lazy="false"

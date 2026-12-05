@@ -60,6 +60,7 @@
   }>()
 
   const ZOOMS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 3]
+  const { t } = useLocaleText()
   const translation = computed(() => props.project.mode === 'TRANSLATION')
   const tool = ref<Tool>('select')
   const scale = ref<number | null>(null)
@@ -74,13 +75,25 @@
   const previous = computed(() => props.pages[index.value - 1] ?? null)
   const following = computed(() => props.pages[index.value + 1] ?? null)
   const layers = computed(() => [
-    { value: 'original', label: '原图' },
-    { value: 'cleaned', label: '清理图', disabled: !props.page.cleaned_url },
-    ...(translation.value ? [{ value: 'typeset', label: '嵌字预览' }] : []),
-    { value: 'rendered', label: '成品', disabled: !props.page.rendered_url },
+    { value: 'original', label: t('workbench.manga.layer.original') },
+    {
+      value: 'cleaned',
+      label: t('workbench.manga.layer.cleaned'),
+      disabled: !props.page.cleaned_url,
+    },
+    ...(translation.value ? [{ value: 'typeset', label: t('workbench.manga.layer.typeset') }] : []),
+    {
+      value: 'rendered',
+      label: t('workbench.manga.layer.rendered'),
+      disabled: !props.page.rendered_url,
+    },
   ])
   const status = computed(() =>
-    props.saving ? '保存中…' : props.dirty ? '有未保存的修改' : '已保存',
+    props.saving
+      ? t('workbench.manga.canvas.saving')
+      : props.dirty
+        ? t('common.unsavedChanges')
+        : t('common.saved'),
   )
 
   function step(direction: -1 | 1) {
@@ -122,12 +135,12 @@
       class="h-11 shrink-0 border-b border-line bg-surface px-4"
     >
       <Text size="sm" weight="semibold" class="shrink-0 tabular-nums">
-        第 {{ index + 1 }} / {{ pages.length }} 页
+        {{ t('workbench.manga.canvas.pageOf', { page: index + 1, total: pages.length }) }}
       </Text>
       <Inline gap="sm" align="center" justify="end" :wrap="false" class="min-w-0 flex-1">
         <Button v-if="stale" size="sm" variant="soft" @click="emit('reload')">
           <template #icon><RefreshCw /></template>
-          其他成员更改了此页面，加载最新版本
+          {{ t('workbench.manga.canvas.stale') }}
         </Button>
         <Text v-else-if="editable" size="xs" tone="muted" class="shrink-0">{{ status }}</Text>
         <WorkbenchMangaCanvasPageActions
@@ -156,10 +169,14 @@
         @create="emit('create', $event)"
         @change="(id, shape) => emit('change', id, shape)"
       />
-      <Toolbar label="画布工具" size="sm" class="absolute top-3 left-3 shadow-sm">
+      <Toolbar
+        :label="t('workbench.manga.canvas.tools')"
+        size="sm"
+        class="absolute top-3 left-3 shadow-sm"
+      >
         <ToolbarToggleGroup
           :model-value="layer"
-          label="图层"
+          :label="t('workbench.manga.canvas.layer')"
           @update:model-value="value => value && (layer = value as Layer)"
         >
           <ToolbarToggleItem
@@ -175,21 +192,33 @@
           <ToolbarSeparator />
           <ToolbarToggleGroup
             :model-value="tool"
-            label="工具"
+            :label="t('workbench.manga.canvas.tool')"
             @update:model-value="value => value && (tool = value as Tool)"
           >
-            <ToolbarToggleItem value="select" label="选择"><MousePointer2 /></ToolbarToggleItem>
-            <ToolbarToggleItem value="box" label="画框"><SquareDashed /></ToolbarToggleItem>
-            <ToolbarToggleItem value="point" label="标点"><Crosshair /></ToolbarToggleItem>
+            <ToolbarToggleItem value="select" :label="t('workbench.manga.tool.select')">
+              <MousePointer2 />
+            </ToolbarToggleItem>
+            <ToolbarToggleItem value="box" :label="t('workbench.manga.tool.box')">
+              <SquareDashed />
+            </ToolbarToggleItem>
+            <ToolbarToggleItem value="point" :label="t('workbench.manga.tool.point')">
+              <Crosshair />
+            </ToolbarToggleItem>
           </ToolbarToggleGroup>
         </template>
         <ToolbarSeparator />
-        <ToolbarButton label="缩小" @click="step(-1)"><Minus /></ToolbarButton>
+        <ToolbarButton :label="t('common.zoomOut')" @click="step(-1)">
+          <Minus />
+        </ToolbarButton>
         <Text size="sm" class="min-w-12 text-center tabular-nums">
           {{ Math.round(zoom * 100) }}%
         </Text>
-        <ToolbarButton label="放大" @click="step(1)"><Plus /></ToolbarButton>
-        <ToolbarButton label="适合页面" @click="scale = null"><Scan /></ToolbarButton>
+        <ToolbarButton :label="t('common.zoomIn')" @click="step(1)">
+          <Plus />
+        </ToolbarButton>
+        <ToolbarButton :label="t('workbench.manga.canvas.fit')" @click="scale = null">
+          <Scan />
+        </ToolbarButton>
       </Toolbar>
       <Inline
         gap="xs"
@@ -198,7 +227,7 @@
         class="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-line bg-surface px-1 shadow-sm"
       >
         <IconButton
-          label="上一页"
+          :label="t('common.prevPage')"
           variant="ghost"
           tone="neutral"
           size="sm"
@@ -209,7 +238,7 @@
         </IconButton>
         <Text size="sm" class="tabular-nums">{{ index + 1 }} / {{ pages.length }}</Text>
         <IconButton
-          label="下一页"
+          :label="t('common.nextPage')"
           variant="ghost"
           tone="neutral"
           size="sm"

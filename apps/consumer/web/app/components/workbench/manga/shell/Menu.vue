@@ -14,6 +14,7 @@
 
   const props = defineProps<{ project: WorkbenchMangaProjectPageData['project'] }>()
   const emit = defineEmits<{ select: [action: string] }>()
+  const { t } = useLocaleText()
 
   const editable = computed(() => ['DRAFT', 'ACTIVE', 'PUBLISHED'].includes(props.project.status))
   const can = (capability: string) =>
@@ -24,36 +25,36 @@
 </script>
 
 <template>
-  <DropdownMenu label="更多" align="end">
-    <IconButton label="更多" size="sm" variant="ghost" tone="neutral">
+  <DropdownMenu :label="t('common.more')" align="end">
+    <IconButton :label="t('common.more')" size="sm" variant="ghost" tone="neutral">
       <Ellipsis />
     </IconButton>
     <template #content>
       <DropdownMenuItem v-if="editable && can('manage')" @select="emit('select', 'upload')">
         <template #icon><ImageUp /></template>
-        上传页面
+        {{ t('workbench.manga.upload.title') }}
       </DropdownMenuItem>
       <DropdownMenuItem
         v-if="editable && can('manage') && project.status !== 'PUBLISHED'"
         @select="emit('select', 'hint')"
       >
         <template #icon><Pencil /></template>
-        填写卷号或话号
+        {{ t('workbench.manga.menu.hint') }}
       </DropdownMenuItem>
       <DropdownMenuItem
         v-else-if="editable && can('manage') && project.chapter"
         @select="emit('select', 'chapter-info')"
       >
         <template #icon><Pencil /></template>
-        {{ wholeVolume ? '编辑卷信息' : '编辑话信息' }}
+        {{ wholeVolume ? t('common.editVolumeInfo') : t('common.editChapterInfo') }}
       </DropdownMenuItem>
       <DropdownMenuItem @select="emit('select', 'series-info')">
         <template #icon><Pencil /></template>
-        编辑漫画信息
+        {{ t('workbench.manga.menu.editSeries') }}
       </DropdownMenuItem>
       <DropdownMenuItem v-if="project.viewer_role" @select="emit('select', 'collaborators')">
         <template #icon><Users /></template>
-        协作者
+        {{ t('workbench.manga.menu.collaborators') }}
       </DropdownMenuItem>
       <template v-if="translation">
         <DropdownMenuSeparator />
@@ -62,30 +63,30 @@
           @select="emit('select', 'labelplus-import')"
         >
           <template #icon><FileUp /></template>
-          导入 LabelPlus 翻译稿
+          {{ t('workbench.manga.labelplus.title') }}
         </DropdownMenuItem>
         <DropdownMenuItem @select="emit('select', 'labelplus-source')">
           <template #icon><FileDown /></template>
-          导出原文稿
+          {{ t('workbench.manga.menu.exportSource') }}
         </DropdownMenuItem>
         <DropdownMenuItem @select="emit('select', 'labelplus-translation')">
           <template #icon><FileDown /></template>
-          导出译文稿
+          {{ t('workbench.manga.menu.exportTranslation') }}
         </DropdownMenuItem>
       </template>
       <DropdownMenuItem v-if="project.status === 'PUBLISHED'" @select="emit('select', 'view')">
         <template #icon><BookOpen /></template>
-        在漫画页查看
+        {{ t('workbench.manga.menu.view') }}
       </DropdownMenuItem>
       <DropdownMenuItem v-else-if="project.replaces" @select="emit('select', 'current')">
         <template #icon><BookOpen /></template>
-        查看现有版本
+        {{ t('workbench.manga.menu.current') }}
       </DropdownMenuItem>
       <template v-if="owner && editable">
         <DropdownMenuSeparator />
         <DropdownMenuItem tone="danger" @select="emit('select', 'archive')">
           <template #icon><Archive /></template>
-          归档
+          {{ t('workbench.manga.manage.archive') }}
         </DropdownMenuItem>
       </template>
     </template>

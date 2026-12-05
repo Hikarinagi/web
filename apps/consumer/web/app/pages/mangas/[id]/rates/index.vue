@@ -16,8 +16,12 @@
 
   const mangaName = computed(() => (data.value ? getMangaTitle(data.value.manga) : ''))
 
+  const { t } = useLocaleText()
   useHikariSeoMeta({
-    title: () => (mangaName.value ? [`${mangaName.value}的全部评分`, '全部评分'] : '全部评分'),
+    title: () =>
+      mangaName.value
+        ? [t('common.rate.allOf', { title: mangaName.value }), t('common.rate.all')]
+        : t('common.rate.all'),
   })
 </script>
 
@@ -45,7 +49,7 @@
           @click="navigate"
         >
           <ArrowLeft class="size-3.5" />
-          返回《{{ mangaName }}》的详情页
+          {{ t('common.rate.backToWork', { title: mangaName }) }}
         </Link>
       </NuxtLink>
 

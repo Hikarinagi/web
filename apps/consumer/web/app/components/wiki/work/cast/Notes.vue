@@ -42,7 +42,7 @@
         :to="`/entries/${appearance}/merge/${twins[0]}`"
         class="text-xs"
       >
-        {{ t('wiki.compose.merge') }}
+        {{ t('common.merge') }}
       </Link>
     </Inline>
   </Stack>

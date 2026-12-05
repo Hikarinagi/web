@@ -34,11 +34,11 @@
 
   const count = computed(() => entry.value?.targets.length ?? 0)
   const batch = computed(() => count.value > 1)
-  const countLabel = computed(() => (batch.value ? ` ${count.value} 张` : ''))
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <ContextMenu v-model:open="open" label="图片操作">
+  <ContextMenu v-model:open="open" :label="t('mediaLibrary.menu.label')">
     <slot />
 
     <template v-if="entry" #content>
@@ -47,31 +47,31 @@
           <X v-if="entry.selected" />
           <Check v-else />
         </template>
-        {{ entry.selected ? '取消选择' : '选择' }}
+        {{ entry.selected ? t('mediaLibrary.menu.deselect') : t('common.select') }}
       </ContextMenuItem>
 
       <ContextMenuSeparator />
 
       <ContextMenuItem v-if="!batch" @select="emit('open', entry.media)">
         <template #icon><ExternalLink /></template>
-        在新标签页打开
+        {{ t('mediaLibrary.menu.open') }}
       </ContextMenuItem>
 
       <ContextMenuItem v-if="!batch" @select="emit('copy', entry.media)">
         <template #icon><Link /></template>
-        复制图片链接
+        {{ t('mediaLibrary.menu.copy') }}
       </ContextMenuItem>
 
       <ContextMenuItem @select="emit('download', entry.targets)">
         <template #icon><Download /></template>
-        下载{{ countLabel }}
+        {{ batch ? t('mediaLibrary.menu.downloadMany', { count }) : t('common.download') }}
       </ContextMenuItem>
 
       <ContextMenuSeparator />
 
       <ContextMenuItem tone="danger" @select="emit('remove', entry.targets)">
         <template #icon><Trash2 /></template>
-        从媒体库移除{{ countLabel }}
+        {{ batch ? t('mediaLibrary.removeMany', { count }) : t('mediaLibrary.removeOne') }}
       </ContextMenuItem>
     </template>
   </ContextMenu>

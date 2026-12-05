@@ -8,6 +8,7 @@
 
   const { location, shell, search } = useReader()
   const { chapter, book, laid, position } = location
+  const { t } = useLocaleText()
   const root = useTemplateRef<ComponentPublicInstance>('root')
   const { height } = useElementSize(() => root.value?.$el as HTMLElement | undefined, undefined, {
     box: 'border-box',
@@ -26,10 +27,25 @@
   }
 
   const actions = [
-    { label: '目录', icon: List, tour: 'toc', run: () => navigate('toc') },
-    { label: '高亮', icon: Highlighter, tour: undefined, run: () => navigate('highlights') },
-    { label: '搜索', icon: Search, tour: 'search', run: () => navigate('search') },
-    { label: '设置', icon: Type, tour: 'settings', run: () => (shell.sheet.value = 'settings') },
+    { label: t('common.toc'), icon: List, tour: 'toc', run: () => navigate('toc') },
+    {
+      label: t('lightNovelReader.highlight.label'),
+      icon: Highlighter,
+      tour: undefined,
+      run: () => navigate('highlights'),
+    },
+    {
+      label: t('common.search'),
+      icon: Search,
+      tour: 'search',
+      run: () => navigate('search'),
+    },
+    {
+      label: t('common.settings'),
+      icon: Type,
+      tour: 'settings',
+      run: () => (shell.sheet.value = 'settings'),
+    },
   ]
 </script>
 
@@ -42,20 +58,29 @@
   >
     <Inline :wrap="false" align="center" gap="md" data-tour="progress" class="px-1.5">
       <Text size="xs" tone="muted" class="min-w-24 shrink-0 tabular-nums">
-        {{ chapter ? `本章 ${chapter.to} / ${chapter.total} 页` : '' }}
+        {{
+          chapter
+            ? t('lightNovelReader.status.chapterPages', {
+                pages: chapter.to,
+                total: chapter.total,
+              })
+            : ''
+        }}
       </Text>
       <Progress
         v-if="percent != null"
         :value="percent"
         size="sm"
-        aria-label="全书阅读进度"
+        :aria-label="t('lightNovelReader.status.progress')"
         class="flex-1"
       />
       <Text size="xs" tone="muted" class="min-w-16 shrink-0 text-end tabular-nums">
-        {{ book ? `${book.to} / ${book.total} 页` : '' }}
+        {{
+          book ? t('lightNovelReader.status.bookPages', { pages: book.to, total: book.total }) : ''
+        }}
       </Text>
     </Inline>
-    <Grid as="nav" :cols="4" gap="xs" aria-label="阅读器功能">
+    <Grid as="nav" :cols="4" gap="xs" :aria-label="t('lightNovelReader.navigation.actions')">
       <Stack
         v-for="action in actions"
         :key="action.label"

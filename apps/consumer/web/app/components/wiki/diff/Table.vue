@@ -14,6 +14,7 @@
     withdrawn?: Withdrawal[]
   }>()
 
+  const { t } = useLocaleText()
   const target = (id: number | null) =>
     id === null ? '' : (props.comparison.entries.find(entry => entry.id === id)?.label ?? '')
   const groups = computed(() =>
@@ -39,7 +40,7 @@
 </script>
 
 <template>
-  <Empty v-if="empty" title="没有内容改动" />
+  <Empty v-if="empty" :title="t('wiki.diff.empty')" />
   <Stack v-else gap="none" align="stretch" class="divide-y divide-line">
     <Inline
       v-if="comparison.deleted"
@@ -48,8 +49,10 @@
       :wrap="false"
       class="px-(--hn-panel-p) py-3"
     >
-      <Text size="sm" tone="muted" class="w-28 shrink-0">条目</Text>
-      <Text size="sm">{{ comparison.deleted.after ? '删除条目' : '恢复条目' }}</Text>
+      <Text size="sm" tone="muted" class="w-28 shrink-0">{{ t('wiki.diff.entry') }}</Text>
+      <Text size="sm">
+        {{ comparison.deleted.after ? t('wiki.diff.deleteEntry') : t('wiki.diff.restoreEntry') }}
+      </Text>
     </Inline>
     <Inline
       v-if="comparison.redirect_id"
@@ -58,7 +61,7 @@
       :wrap="false"
       class="px-(--hn-panel-p) py-3"
     >
-      <Text size="sm" tone="muted" class="w-28 shrink-0">合并到</Text>
+      <Text size="sm" tone="muted" class="w-28 shrink-0">{{ t('wiki.diff.mergedInto') }}</Text>
       <WikiDiffText
         :before="target(comparison.redirect_id.before)"
         :after="target(comparison.redirect_id.after)"

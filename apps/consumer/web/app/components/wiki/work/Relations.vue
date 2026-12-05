@@ -46,7 +46,7 @@
   <Stack gap="lg">
     <WikiWorkRelationGroup
       v-if="work.type === 'GAME' && related"
-      :title="t('wiki.relation.related')"
+      :title="t('common.relatedWorks')"
       :rows="sorted(relations.rows.value)"
       :cards="cards"
       :clauses="related.clauses"

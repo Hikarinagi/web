@@ -6,9 +6,10 @@
     layout: 'creator',
     middleware: 'auth',
     floatingToolbar: false,
-    title: '概览',
+    title: 'common.overview',
   })
 
+  const { t } = useLocaleText()
   const { data, error, status, refresh } = useHikariApiData<CreatorOverviewPageData>(
     '/api/pages/create/overview',
   )
@@ -21,11 +22,15 @@
     <CreatorOverviewQueues :counts="data.review_counts" />
     <CreatorProjectSection :novels="data.novels" :mangas="data.mangas" />
     <SimpleGrid min="24rem" gap="lg">
-      <CreatorOverviewChanges title="我的编辑" :list="data.edits" empty-text="暂无编辑" />
       <CreatorOverviewChanges
-        title="关注的条目"
+        :title="t('create.overview.edits')"
+        :list="data.edits"
+        :empty-text="t('create.overview.editsEmpty')"
+      />
+      <CreatorOverviewChanges
+        :title="t('create.overview.watched')"
         :list="data.watched"
-        empty-text="你关注的条目暂无更改"
+        :empty-text="t('create.overview.watchedEmpty')"
         editor
       />
     </SimpleGrid>

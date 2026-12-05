@@ -42,11 +42,11 @@
   })
 
   const emptyText = computed(() => {
-    if (!browse.value) return '未找到，换个关键词试试'
+    if (!browse.value) return t('hikariEditor.entityCard.notFound')
     if (props.entityType === 'lottery') {
       return query.value.trim() ? t('lottery.picker.noMatch') : t('lottery.picker.empty')
     }
-    return query.value.trim() ? '没有匹配的作品' : '你还没有评分过的作品'
+    return query.value.trim() ? t('common.noMatchingWorks') : t('hikariEditor.entityCard.noRates')
   })
 
   async function runSearch() {
@@ -179,7 +179,10 @@
     />
 
     <ScrollArea class="min-h-0 grow sm:h-96 sm:grow-0">
-      <Empty v-if="state === 'idle'" :description="`输入关键词搜索${meta.label}`" />
+      <Empty
+        v-if="state === 'idle'"
+        :description="t('hikariEditor.entityCard.idle', { label: meta.label })"
+      />
 
       <Empty v-else-if="state === 'empty'" :description="emptyText" />
 

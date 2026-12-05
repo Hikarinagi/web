@@ -18,7 +18,7 @@
 
 <template>
   <MeItemEntry
-    :name="t('items.aiCredits.name')"
+    :name="t('common.aiCredits')"
     :image="AI_CREDITS_IMAGE.src"
     :description="t('items.aiCredits.description')"
     :purchased="credits.purchased"

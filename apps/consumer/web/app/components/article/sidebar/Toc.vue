@@ -11,7 +11,7 @@
 </script>
 
 <template>
-  <Panel v-if="entries.length >= 2" :title="t('article.toc.title')" :padded="false">
+  <Panel v-if="entries.length >= 2" :title="t('common.toc')" :padded="false">
     <ScrollArea class="max-h-80">
       <Anchor
         :items="items"

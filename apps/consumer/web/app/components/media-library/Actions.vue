@@ -5,12 +5,15 @@
   defineOptions({ name: 'MediaLibraryActions' })
 
   const { selected, confirmLabel, finish } = useMediaLibrary()
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <Inline gap="sm" align="center" class="w-full">
-    <Text as="span" size="sm" tone="muted" class="me-auto">已选 {{ selected.length }}</Text>
-    <Button variant="ghost" tone="neutral" @click="finish([])">取消</Button>
+    <Text as="span" size="sm" tone="muted" class="me-auto">
+      {{ t('mediaLibrary.selected', { count: selected.length }) }}
+    </Text>
+    <Button variant="ghost" tone="neutral" @click="finish([])">{{ t('common.cancel') }}</Button>
     <Button :disabled="!selected.length" @click="finish(selected)">{{ confirmLabel }}</Button>
   </Inline>
 </template>

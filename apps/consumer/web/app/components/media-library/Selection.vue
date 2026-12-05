@@ -19,6 +19,7 @@
   )
   const model = defineModel<MediaValue[]>({ default: () => [] })
   const attrs = useAttrs()
+  const { t } = useLocaleText()
 
   defineSlots<{
     overlay?: (props: { media: MediaValue; index: number }) => unknown
@@ -79,7 +80,7 @@
     >
       <HikariImage
         :src="media"
-        :alt="`已选图片 ${index + 1}`"
+        :alt="t('mediaLibrary.selectedAlt', { index: index + 1 })"
         preset="small"
         class="size-full"
         image-class="size-full object-cover"
@@ -96,7 +97,7 @@
         size="sm"
         icon-only
         pill
-        aria-label="拖动排序"
+        :aria-label="t('mediaLibrary.drag')"
         class="media-drag-handle absolute top-1.5 left-1.5 size-6 cursor-grab active:cursor-grabbing md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
       >
         <template #icon><GripVertical class="size-3.5" /></template>
@@ -109,7 +110,7 @@
         size="sm"
         icon-only
         pill
-        aria-label="移除"
+        :aria-label="t('common.remove')"
         class="absolute top-1.5 right-1.5 size-6 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
         @click="remove(media.id)"
       >

@@ -9,11 +9,13 @@
     useEpubFeedback(props.volumeId)
 
   defineExpose({ file, submitting, review, status, isTerminal, contribute, reset, pause })
+
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <FileUpload v-if="!review" v-model="file" accept=".epub,application/epub+zip">
-    选择或拖入 EPUB 文件
+    {{ t('lightNovelVolume.epub.pick') }}
   </FileUpload>
   <ScrollArea v-else>
     <LightNovelVolumeEpubReviewResult

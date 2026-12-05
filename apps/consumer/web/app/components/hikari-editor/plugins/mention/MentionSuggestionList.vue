@@ -13,6 +13,7 @@
   }>()
   const emit = defineEmits<{ select: [index: number]; highlight: [index: number] }>()
 
+  const { t } = useLocaleText()
   const pending = computed(() => props.loading || (!!props.query && !props.resolved))
 </script>
 
@@ -25,7 +26,10 @@
   </Stack>
 
   <Center v-else-if="!items.length" class="w-72 px-3 py-4">
-    <Empty size="sm" :title="query ? '未找到匹配用户' : '输入用户名搜索'" />
+    <Empty
+      size="sm"
+      :title="query ? t('hikariEditor.mention.noMatch') : t('hikariEditor.mention.idle')"
+    />
   </Center>
 
   <ScrollArea v-else class="max-h-72 w-72">

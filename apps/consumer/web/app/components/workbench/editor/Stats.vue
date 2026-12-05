@@ -23,6 +23,7 @@
     threshold: number
     extra?: { label: string; value: string }[]
   }>()
+  const { t } = useLocaleText()
 
   const label = computed(() => {
     if (!props.done) return null
@@ -37,7 +38,13 @@
 
 <template>
   <Popover align="end">
-    <Button size="sm" variant="ghost" tone="neutral" aria-label="翻译进度" class="shrink-0">
+    <Button
+      size="sm"
+      variant="ghost"
+      tone="neutral"
+      :aria-label="t('workbench.editor.stats.progress')"
+      class="shrink-0"
+    >
       <Inline gap="sm" align="center" :wrap="false">
         <Progress :value="done" :max="Math.max(total, 1)" size="sm" class="w-20" />
         <Text as="span" size="xs" tone="muted" class="tabular-nums">
@@ -47,11 +54,11 @@
     </Button>
     <template #content>
       <Stack gap="md" class="w-72">
-        <Heading :level="4" size="sm">翻译进度</Heading>
+        <Heading :level="4" size="sm">{{ t('workbench.editor.stats.progress') }}</Heading>
         <DescriptionList>
-          <DescriptionTerm>已翻译</DescriptionTerm>
+          <DescriptionTerm>{{ t('workbench.editor.stats.translated') }}</DescriptionTerm>
           <DescriptionDetails class="tabular-nums">{{ done }} {{ unit }}</DescriptionDetails>
-          <DescriptionTerm>未翻译</DescriptionTerm>
+          <DescriptionTerm>{{ t('workbench.editor.stats.untranslated') }}</DescriptionTerm>
           <DescriptionDetails class="tabular-nums"
             >{{ total - done }} {{ unit }}</DescriptionDetails
           >
@@ -59,19 +66,22 @@
             <DescriptionTerm>{{ row.label }}</DescriptionTerm>
             <DescriptionDetails class="tabular-nums">{{ row.value }}</DescriptionDetails>
           </template>
-          <DescriptionTerm>未经修改的 AI 翻译</DescriptionTerm>
-          <DescriptionDetails class="tabular-nums"
-            >已翻译{{ noun }}的 {{ ratio }}%</DescriptionDetails
-          >
-          <DescriptionTerm>发布标签</DescriptionTerm>
-          <DescriptionDetails>{{ label ?? '—' }}</DescriptionDetails>
+          <DescriptionTerm>{{ t('workbench.editor.stats.unedited') }}</DescriptionTerm>
+          <DescriptionDetails class="tabular-nums">{{
+            t('workbench.editor.stats.ratio', { noun, ratio })
+          }}</DescriptionDetails>
+          <DescriptionTerm>{{ t('workbench.editor.stats.label') }}</DescriptionTerm>
+          <DescriptionDetails>{{ label ? t(label) : '—' }}</DescriptionDetails>
         </DescriptionList>
         <Text size="xs" tone="muted">
-          当未经修改的 AI 翻译占翻译内容的 {{ threshold }}% 或更多时，发布标签为“{{
-            TRANSLATION_QUALITY_LABEL.MACHINE
-          }}”。如果使用了 AI 翻译但经过编辑，则发布标签为“{{
-            TRANSLATION_QUALITY_LABEL.MACHINE_EDITED
-          }}”。否则发布标签为“{{ TRANSLATION_QUALITY_LABEL.HUMAN }}”。
+          {{
+            t('workbench.editor.stats.note', {
+              threshold,
+              machine: t(TRANSLATION_QUALITY_LABEL.MACHINE!),
+              edited: t(TRANSLATION_QUALITY_LABEL.MACHINE_EDITED!),
+              human: t(TRANSLATION_QUALITY_LABEL.HUMAN!),
+            })
+          }}
         </Text>
       </Stack>
     </template>

@@ -21,7 +21,9 @@ function getEpubLimit(): Promise<number | null> {
 async function validateEpub(picked: File): Promise<boolean> {
   const max = await getEpubLimit()
   if (max && picked.size > max) {
-    toast.danger(`EPUB 不能超过 ${Math.floor(max / 1024 / 1024)} MB`)
+    toast.danger(
+      translate('lightNovelVolume.epub.tooLarge', { size: Math.floor(max / 1024 / 1024) }),
+    )
     return false
   }
   return true
@@ -49,7 +51,7 @@ export function useEpubFeedback(volumeId: number) {
       review.value = next
       if (isTerminalStatus(next.status)) pause()
     } catch {
-      // 轮询期间的瞬时失败保持轮询,持续失败由后端终态兜底
+      return
     }
   }
 
@@ -64,7 +66,6 @@ export function useEpubFeedback(volumeId: number) {
     if (!isTerminalStatus(review.value.status)) resume()
   }
 
-  // epub 已存在：报告问题(幂等),可选附上修正文件
   async function submit(values: {
     reason: EpubReportReason
     description?: string
@@ -85,7 +86,6 @@ export function useEpubFeedback(volumeId: number) {
     }
   }
 
-  // epub 缺失：纯上传补全
   async function contribute() {
     const picked = file.value
     if (!picked || submitting.value) return
@@ -94,7 +94,7 @@ export function useEpubFeedback(volumeId: number) {
     try {
       await upload(picked)
     } catch {
-      // hikariRequest 已弹出错误(如 422 文件不合法),停留在选择态
+      return
     } finally {
       submitting.value = false
     }

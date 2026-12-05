@@ -48,10 +48,10 @@ export async function openPublication(
         ? session.publication.skeleton
         : session.publication.shards.find(shard => shard.id === id)
     let shard = pick()
-    if (!shard) throw new Error(`分片 ${id} 不在本卷的分片清单中`)
+    if (!shard) throw new Error(`Shard ${id} is not in this volume's shard list`)
     if (Date.parse(session.expires_at) <= Date.now()) {
       session = await startSession(volumeId)
-      if (session.publication.book_id !== bookId) throw new Error('本卷文件已更新')
+      if (session.publication.book_id !== bookId) throw new Error('The volume file has changed')
       shard = pick()!
     }
     const bytes = await fetchShard(shard, id === 0 ? onProgress : undefined)

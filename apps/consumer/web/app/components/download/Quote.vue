@@ -47,7 +47,7 @@
 <template>
   <Stack gap="sm" class="relative rounded-lg bg-subtle p-4" aria-live="polite">
     <Inline justify="between" align="center" gap="md" :wrap="false">
-      <Text size="sm" tone="muted">{{ t('download.quote.files') }}</Text>
+      <Text size="sm" tone="muted">{{ t('common.file') }}</Text>
       <Text size="sm" class="tabular-nums">
         {{
           quote

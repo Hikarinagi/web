@@ -70,7 +70,7 @@
         <SmilePlus />
       </IconButton>
       <IconButton
-        :label="t('messages.dm.image')"
+        :label="t('common.image.label')"
         size="sm"
         :disabled="attachmentsFull"
         @click="openMediaLibrary"

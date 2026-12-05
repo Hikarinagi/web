@@ -23,21 +23,24 @@
   const usernameDialog = ref(false)
   const usernameHint = computed(() =>
     props.user.username_changed
-      ? t('setting.profile.usernameLocked')
-      : t('setting.profile.usernameOnce'),
+      ? t('space.setting.profile.usernameLocked')
+      : t('space.setting.profile.usernameOnce'),
   )
 </script>
 
 <template>
-  <Panel :title="t('setting.nav.profile')" :description="t('setting.profile.description')">
+  <Panel
+    :title="t('space.setting.nav.profile')"
+    :description="t('space.setting.profile.description')"
+  >
     <Stack gap="lg">
       <SpaceSettingImageField
         v-model="avatar"
         shape="circle"
-        :label="t('setting.profile.avatar')"
-        :hint="t('setting.profile.avatarHint')"
-        :button-label="t('setting.profile.avatarButton')"
-        :crop-title="t('setting.profile.avatarCrop')"
+        :label="t('common.avatar')"
+        :hint="t('space.setting.profile.avatarHint')"
+        :button-label="t('space.setting.profile.avatarButton')"
+        :crop-title="t('space.setting.profile.avatarCrop')"
       />
 
       <Divider />
@@ -45,16 +48,16 @@
       <SpaceSettingImageField
         v-model="headCover"
         shape="banner"
-        :label="t('setting.profile.cover')"
-        :hint="t('setting.profile.coverHint')"
-        :button-label="t('setting.profile.coverButton')"
-        :crop-title="t('setting.profile.coverCrop')"
+        :label="t('space.setting.profile.cover')"
+        :hint="t('space.setting.profile.coverHint')"
+        :button-label="t('common.replaceCover')"
+        :crop-title="t('space.setting.profile.coverCrop')"
       />
 
       <Divider />
 
       <FormField
-        :label="t('setting.profile.username')"
+        :label="t('space.setting.profile.username')"
         :description="usernameHint"
         description-placement="control"
       >
@@ -67,7 +70,7 @@
             class="shrink-0"
             @click="usernameDialog = true"
           >
-            {{ t('setting.profile.usernameChange') }}
+            {{ t('common.modify') }}
           </Button>
         </Inline>
       </FormField>
@@ -83,8 +86,8 @@
       >
         <FormField
           name="nickname"
-          :label="t('setting.profile.nickname')"
-          :description="t('setting.profile.nicknameHint')"
+          :label="t('common.nickname')"
+          :description="t('space.setting.profile.nicknameHint')"
           description-placement="control"
         >
           <Input v-model="values.nickname" autocomplete="off" />
@@ -92,8 +95,8 @@
 
         <FormField
           name="signature"
-          :label="t('setting.profile.signature')"
-          :description="t('setting.profile.signatureHint')"
+          :label="t('space.setting.profile.signature')"
+          :description="t('space.setting.profile.signatureHint')"
           description-placement="control"
         >
           <Input v-model="values.signature" autocomplete="off" />
@@ -101,8 +104,8 @@
 
         <FormField
           name="bio"
-          :label="t('setting.profile.bio')"
-          :description="t('setting.profile.bioHint')"
+          :label="t('common.intro')"
+          :description="t('space.setting.profile.bioHint')"
           description-placement="control"
         >
           <Textarea v-model="values.bio" :autosize="{ minRows: 4 }" />
@@ -111,7 +114,7 @@
         <Divider />
 
         <Inline gap="sm">
-          <Button type="submit" :loading="submitting">{{ t('setting.profile.submit') }}</Button>
+          <Button type="submit" :loading="submitting">{{ t('common.saveChanges') }}</Button>
           <Button variant="ghost" tone="neutral" :disabled="submitting" @click="reset">
             {{ t('common.cancel') }}
           </Button>

@@ -22,8 +22,8 @@
   const seo = computed(() => (data.value ? mangaSeo(data.value, t) : null))
 
   useHikariSeoMeta({
-    title: () => seo.value?.title ?? '漫画',
-    headerTitle: () => seo.value?.headerTitle ?? '漫画',
+    title: () => seo.value?.title ?? t('layout.nav.manga'),
+    headerTitle: () => seo.value?.headerTitle ?? t('layout.nav.manga'),
     description: () => seo.value?.description,
     card: { type: 'manga', id: mangaId },
     schemaOrg: seo.value?.schema,

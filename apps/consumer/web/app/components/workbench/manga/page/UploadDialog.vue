@@ -5,6 +5,7 @@
   const visible = defineModel<boolean>('visible', { required: true })
   const emit = defineEmits<{ uploaded: [] }>()
 
+  const { t } = useLocaleText()
   const files = ref<File[]>([])
   const { uploading, done, total, failed, stopped, upload } = useMangaEditor().upload
 
@@ -17,14 +18,19 @@
     const count = await upload(files.value)
     emit('uploaded')
     if (!failed.value.length) {
-      toast.success(`已上传 ${count} 页`)
+      toast.success(t('workbench.manga.upload.uploaded', { count }))
       visible.value = false
     }
   }
 </script>
 
 <template>
-  <Dialog v-model:open="visible" title="上传页面" size="md" :locked="uploading">
+  <Dialog
+    v-model:open="visible"
+    :title="t('workbench.manga.upload.title')"
+    size="md"
+    :locked="uploading"
+  >
     <template #content>
       <Stack gap="md">
         <FileUpload
@@ -32,7 +38,7 @@
           multiple
           accept="image/*,.zip,.cbz,.epub"
           :disabled="uploading"
-          aria-label="选择图片、压缩包或 EPUB"
+          :aria-label="t('workbench.manga.upload.pick')"
           @update:model-value="
             value => (files = Array.isArray(value) ? value : value ? [value] : [])
           "
@@ -41,25 +47,34 @@
           <Progress :value="total ? (done / total) * 100 : 0" />
           <Text size="xs" tone="muted">{{ done }} / {{ total }}</Text>
         </Stack>
-        <Alert :open="!!stopped" tone="danger" :closable="false" title="上传已停止，已传的页面保留">
+        <Alert
+          :open="!!stopped"
+          tone="danger"
+          :closable="false"
+          :title="t('workbench.manga.upload.stopped')"
+        >
           <Text size="sm">{{ stopped }}</Text>
         </Alert>
         <Alert
           :open="failed.length > 0"
           tone="danger"
           :closable="false"
-          :title="stopped ? '以下图片没有上传' : '以下图片上传失败'"
+          :title="
+            stopped ? t('workbench.manga.upload.notUploaded') : t('workbench.manga.upload.failed')
+          "
         >
-          <Text size="sm">{{ failed.join('、') }}</Text>
+          <Text size="sm">{{ failed.join(t('common.listSeparator')) }}</Text>
         </Alert>
       </Stack>
     </template>
 
     <template #footer>
       <Button variant="ghost" tone="neutral" :disabled="uploading" @click="visible = false">
-        关闭
+        {{ t('common.close') }}
       </Button>
-      <Button :loading="uploading" :disabled="!files.length" @click="start">开始上传</Button>
+      <Button :loading="uploading" :disabled="!files.length" @click="start">
+        {{ t('workbench.manga.upload.start') }}
+      </Button>
     </template>
   </Dialog>
 </template>

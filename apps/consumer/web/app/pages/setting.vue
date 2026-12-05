@@ -21,13 +21,13 @@
     },
   )
 
-  useHikariSeoMeta({ title: () => t('setting.title'), appendSiteName: true })
+  useHikariSeoMeta({ title: () => t('common.settings'), appendSiteName: true })
 </script>
 
 <template>
   <Stack v-if="data" gap="lg" class="py-8">
     <Stack as="header" gap="xs">
-      <Heading :level="1" size="2xl" class="font-bold">{{ t('setting.title') }}</Heading>
+      <Heading :level="1" size="2xl" class="font-bold">{{ t('common.settings') }}</Heading>
       <Text size="sm" tone="muted">{{ t('setting.description') }}</Text>
     </Stack>
 

@@ -84,7 +84,7 @@ export function useReaderHighlights(options: {
 
   function patch(entry: HighlightEntry, body: Record<string, unknown>) {
     enqueue(entry, () => {
-      if (entry.serverId == null) return Promise.reject(new Error('未同步'))
+      if (entry.serverId == null) return Promise.reject(new Error('Not synced'))
       return hikariRequest('/api/v3/reader/annotations/{id}', {
         method: 'patch',
         path: { id: entry.serverId },
@@ -320,7 +320,7 @@ export function useReaderHighlights(options: {
       ?.createAnnotationTarget?.({ href: locator.href, sourceRange: locator.sourceRange })
       .catch(() => undefined)
     if (!target) {
-      toast.danger('这段文字无法高亮')
+      toast.danger(translate('lightNovelReader.highlight.failed'))
       return
     }
     const record: AnnotationRecord = {

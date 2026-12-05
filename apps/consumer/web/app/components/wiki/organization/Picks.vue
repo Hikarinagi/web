@@ -10,6 +10,7 @@
   const props = defineProps<{ entry: EditableEntry; panel: EditorPanel | null }>()
   const nav = usePageNav()
   const active = usePageActive()
+  const { t } = useLocaleText()
   const EMPTY: RelationRow['period'] = {
     period_from: null,
     period_from_precision: null,
@@ -27,23 +28,23 @@
   const dialogs = [
     {
       panel: 'parent',
-      title: '添加从属',
+      title: t('wiki.organization.addParent'),
       types: ['ORGANIZATION'],
-      placeholder: '组织名',
+      placeholder: t('wiki.organization.orgName'),
       links: parents,
     },
     {
       panel: 'child',
-      title: '添加下属组织',
+      title: t('wiki.organization.addChild'),
       types: ['ORGANIZATION'],
-      placeholder: '组织名',
+      placeholder: t('wiki.organization.orgName'),
       links: children,
     },
     {
       panel: 'member',
-      title: '添加成员',
+      title: t('wiki.organization.addMember'),
       types: ['PERSON'],
-      placeholder: '人物名',
+      placeholder: t('wiki.organization.personName'),
       links: members,
     },
   ].map(item => ({
@@ -77,7 +78,7 @@
     :exclude="[entry.id]"
     :taken="dialog.taken.value"
     :placeholder="dialog.placeholder"
-    confirm="添加"
+    :confirm="t('common.add')"
     @close="close"
     @pick="item => add(dialog.links, item)"
   >

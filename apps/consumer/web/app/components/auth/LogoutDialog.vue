@@ -7,7 +7,7 @@
 </script>
 
 <template>
-  <Dialog v-model:open="visible" :title="t('auth.logout.title')" size="sm" :locked="pending">
+  <Dialog v-model:open="visible" :title="t('common.logout')" size="sm" :locked="pending">
     <template #content>
       <Stack gap="sm">
         <Text tone="muted" size="sm">{{ t('auth.logout.scope') }}</Text>

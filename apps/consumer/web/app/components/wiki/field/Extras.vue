@@ -11,6 +11,7 @@
 
   const patch = (fields: Partial<ValueDraft>) => (model.value = { ...model.value, ...fields })
   const kinds = codeOptions('songKind')
+  const { t } = useLocaleText()
 
   function drop(kind: ExtraKind) {
     extras.value = extras.value.filter(item => item !== kind)
@@ -23,16 +24,18 @@
 <template>
   <Stack v-if="extras.length" gap="xs">
     <Inline v-if="extras.includes('reading')" gap="sm" align="center" :wrap="false">
-      <Text as="span" size="sm" tone="muted" class="w-16 shrink-0">读音</Text>
+      <Text as="span" size="sm" tone="muted" class="w-16 shrink-0">
+        {{ t('common.pronunciation') }}
+      </Text>
       <Inline gap="xs" align="center" :wrap="false" class="min-w-0 flex-1">
         <Input
           :model-value="model.reading ?? ''"
-          aria-label="读音"
+          :aria-label="t('common.pronunciation')"
           class="min-w-0 flex-1"
           @update:model-value="value => patch({ reading: String(value) })"
         />
         <IconButton
-          label="去掉读音"
+          :label="t('wiki.field.extra.dropReading')"
           variant="ghost"
           tone="neutral"
           size="sm"
@@ -43,13 +46,15 @@
       </Inline>
     </Inline>
     <Inline v-if="extras.includes('song')" gap="sm" align="center" :wrap="false">
-      <Text as="span" size="sm" tone="muted" class="w-16 shrink-0">歌曲</Text>
+      <Text as="span" size="sm" tone="muted" class="w-16 shrink-0">
+        {{ t('common.song') }}
+      </Text>
       <Inline gap="xs" align="center" :wrap="false" class="min-w-0 flex-1">
         <Inline gap="sm" align="center" :wrap="false" class="min-w-0 flex-1">
           <Input
             :model-value="model.song ?? ''"
-            aria-label="歌名"
-            placeholder="歌名"
+            :aria-label="t('wiki.field.extra.songName')"
+            :placeholder="t('wiki.field.extra.songName')"
             lang="ja"
             class="min-w-0 flex-1"
             @update:model-value="value => patch({ song: String(value) })"
@@ -57,30 +62,38 @@
           <Select
             :model-value="model.song_kind"
             :options="kinds"
-            aria-label="歌曲类别"
-            placeholder="类别"
+            :aria-label="t('wiki.field.extra.songKind')"
+            :placeholder="t('wiki.field.extra.kind')"
             class="w-28 shrink-0"
             @update:model-value="value => patch({ song_kind: value ? String(value) : null })"
           />
         </Inline>
-        <IconButton label="去掉歌曲" variant="ghost" tone="neutral" size="sm" @click="drop('song')">
+        <IconButton
+          :label="t('wiki.field.extra.dropSong')"
+          variant="ghost"
+          tone="neutral"
+          size="sm"
+          @click="drop('song')"
+        >
           <X />
         </IconButton>
       </Inline>
     </Inline>
     <Inline v-if="extras.includes('archive')" gap="sm" align="center" :wrap="false">
-      <Text as="span" size="sm" tone="muted" class="w-16 shrink-0">存档地址</Text>
+      <Text as="span" size="sm" tone="muted" class="w-16 shrink-0">
+        {{ t('wiki.field.extra.archive') }}
+      </Text>
       <Inline gap="xs" align="center" :wrap="false" class="min-w-0 flex-1">
         <Input
           :model-value="model.archive_url ?? ''"
           type="url"
           placeholder="https://"
-          aria-label="存档地址"
+          :aria-label="t('wiki.field.extra.archive')"
           class="min-w-0 flex-1"
           @update:model-value="value => patch({ archive_url: String(value) })"
         />
         <IconButton
-          label="去掉存档地址"
+          :label="t('wiki.field.extra.dropArchive')"
           variant="ghost"
           tone="neutral"
           size="sm"

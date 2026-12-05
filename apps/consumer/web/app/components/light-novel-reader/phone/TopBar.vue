@@ -13,6 +13,7 @@
   const { location, settings, tour } = useReader()
   const { title, current } = location
   const series = computed(() => getLightNovelTitle(props.data.light_novel))
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -26,7 +27,11 @@
     <Heading :level="1" class="sr-only">
       {{ series }} {{ getLightNovelVolumeTitle(data.volume) }}
     </Heading>
-    <IconButton label="返回分卷详情" :as="NuxtLink" :to="`/light-novel-volumes/${data.volume.id}`">
+    <IconButton
+      :label="t('lightNovelReader.backToVolume')"
+      :as="NuxtLink"
+      :to="`/light-novel-volumes/${data.volume.id}`"
+    >
       <ArrowLeft aria-hidden="true" />
     </IconButton>
     <Stack gap="none" align="start" class="min-w-0 flex-1">
@@ -39,7 +44,7 @@
       <LightNovelReaderBookmarkToggle />
       <IconButton
         v-if="settings.device.value.showGuide && settings.device.value.flow === 'paged'"
-        label="操作指引"
+        :label="t('lightNovelReader.guide')"
         variant="ghost"
         data-tour="guide"
         @click="tour.start()"

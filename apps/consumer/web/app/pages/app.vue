@@ -9,7 +9,7 @@
   const { t } = useLocaleText()
 
   useHikariSeoMeta({
-    title: t('app.page.title'),
+    title: t('common.downloadApp'),
     description: () => t('app.page.description'),
   })
 </script>

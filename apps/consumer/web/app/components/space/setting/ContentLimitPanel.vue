@@ -26,12 +26,10 @@
   const groups = computed(() =>
     (['sexual', 'violence'] as const).map(kind => ({
       kind,
-      title: t(`setting.contentLimit.${kind}`),
+      title: t(`space.setting.contentLimit.${kind}`),
       levels: ([1, 2] as const).map(level => ({
         level,
-        label: t(
-          level === 1 ? 'setting.contentLimit.levels.mild' : 'setting.contentLimit.levels.severe',
-        ),
+        label: t(level === 1 ? 'common.rating.mild' : 'common.rating.severe'),
         field: `${kind}_${level}_limit` as const,
       })),
     })),
@@ -41,7 +39,7 @@
     const lower = CONTENT_LIMIT_ORDER.indexOf(selected.value[`${kind}_1_limit`])
     return VALUES.map(value => ({
       value,
-      label: t(`setting.contentLimit.options.${value}`),
+      label: t(`space.setting.contentLimit.options.${value}`),
       disabled: level === 2 && CONTENT_LIMIT_ORDER.indexOf(value) > lower,
     }))
   }
@@ -53,15 +51,15 @@
 </script>
 
 <template>
-  <Panel :title="t('setting.contentLimit.title')">
+  <Panel :title="t('common.imageDisplay')">
     <template #actions>
       <Question
-        :title="t('setting.contentLimit.title')"
-        :aria-label="t('setting.contentLimit.help')"
+        :title="t('common.imageDisplay')"
+        :aria-label="t('space.setting.contentLimit.help')"
       >
         <List>
           <ListItem v-for="rule in RULES" :key="rule">
-            {{ t(`setting.contentLimit.rules.${rule}`) }}
+            {{ t(`space.setting.contentLimit.rules.${rule}`) }}
           </ListItem>
         </List>
       </Question>
@@ -83,7 +81,9 @@
             :options="options(group.kind, row.level)"
             :disabled="saving"
             size="sm"
-            :aria-label="t('setting.contentLimit.field', { group: group.title, level: row.label })"
+            :aria-label="
+              t('space.setting.contentLimit.field', { group: group.title, level: row.label })
+            "
             @update:model-value="value => onSelect(group.kind, row.level, value)"
           />
         </Inline>

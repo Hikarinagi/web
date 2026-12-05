@@ -9,13 +9,13 @@ export function feedTypeLabel(item: BackendFeedItem): string {
     case 'galgame_rate':
     case 'light_novel_rate':
     case 'manga_rate':
-      return translate('feed.type.rate')
+      return translate('common.rate.title')
     case 'galgame_status':
     case 'light_novel_status':
     case 'manga_status':
       return translate('feed.type.status')
     case 'light_novel_volume_rate':
-      return translate('feed.type.volumeRate')
+      return translate('common.rate.volume')
   }
 }
 

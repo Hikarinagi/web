@@ -23,6 +23,7 @@
   const range = defineModel<string | null>('range', { default: null })
 
   const desc = useContentsDesc()
+  const { t } = useLocaleText()
   const scroller = useTemplateRef<InstanceType<typeof ScrollArea>>('scroller')
 
   watch(
@@ -54,12 +55,18 @@
     :class="dark ? 'dark' : undefined"
     @select="emit('select', $event)"
   />
-  <Drawer v-else v-model:open="open" title="目录" size="md" :class="dark ? 'dark' : undefined">
+  <Drawer
+    v-else
+    v-model:open="open"
+    :title="t('common.toc')"
+    size="md"
+    :class="dark ? 'dark' : undefined"
+  >
     <template #body="{ close }">
       <Stack gap="none" class="h-full min-h-0">
         <Inline gap="xs" :wrap="false" class="shrink-0 px-5 pt-4 pb-2">
           <Stack gap="none" class="min-w-0 flex-1">
-            <Heading :level="2" class="text-lg">目录</Heading>
+            <Heading :level="2" class="text-lg">{{ t('common.toc') }}</Heading>
             <TruncatedText
               v-if="status"
               :text="status"
@@ -69,7 +76,7 @@
             />
           </Stack>
           <IconButton
-            :label="desc ? '正序' : '倒序'"
+            :label="desc ? t('manga.contents.asc') : t('manga.contents.desc')"
             :class="desc ? 'text-accent-text' : undefined"
             @click="desc = !desc"
           >

@@ -26,7 +26,7 @@
         })),
       },
       {
-        title: t('landing.continueReading'),
+        title: t('common.continueReading'),
         items: props.data.reading.map(item => ({
           work: {
             id: item.light_novel_id,
@@ -44,7 +44,7 @@
   const finished = computed(() =>
     props.data.finished.map(item => ({
       work: novelWork(item),
-      note: t('landing.volumeCount', { count: item.volume_count }),
+      note: t('common.volume.count', { count: item.volume_count }),
     })),
   )
 </script>

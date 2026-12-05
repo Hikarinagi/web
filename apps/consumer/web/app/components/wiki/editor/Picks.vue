@@ -93,7 +93,7 @@
     :taken="taken"
     :note="t('wiki.relation.taken')"
     :placeholder="t('wiki.relation.search')"
-    :confirm="t('wiki.relation.confirm')"
+    :confirm="t('common.add')"
     :ready="!kinds.length || Boolean(kind)"
     :create="shown?.types[0] ?? 'GAME'"
     @close="close"

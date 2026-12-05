@@ -10,7 +10,9 @@ export const blockquote: EditorPlugin = {
   extensions: () => [BlockquoteExt],
   toolbarItem: {
     icon: QuoteIcon,
-    tooltip: '引用块',
+    get tooltip() {
+      return translate('hikariEditor.block.blockquote')
+    },
     isActive: editor => editor.isActive('blockquote'),
     onClick: editor => {
       editor.chain().focus().toggleBlockquote().run()

@@ -23,16 +23,17 @@
       }))
       .filter(group => group.values.length),
   )
+  const { t } = useLocaleText()
   const describe = (value: ComparedStatement) => {
     const qualifier = qualifierText(value)
-    const text = valueText(value, props.type) || '空'
-    return qualifier ? `${text}（${qualifier}）` : text
+    const text = valueText(value, props.type) || t('wiki.merge.empty')
+    return qualifier ? t('wiki.merge.qualified', { text, qualifier }) : text
   }
 </script>
 
 <template>
-  <Panel title="这个版本的内容" :padded="false">
-    <Empty v-if="!groups.length" title="没有内容" />
+  <Panel :title="t('wiki.revision.content')" :padded="false">
+    <Empty v-if="!groups.length" :title="t('common.noContent')" />
     <Stack v-else gap="none" align="stretch" class="divide-y divide-line">
       <Inline
         v-for="group in groups"

@@ -13,6 +13,7 @@
 
   defineOptions({ name: 'EntryTagsRows' })
   const props = defineProps<{ control: WorkTagsControl }>()
+  const { t } = useLocaleText()
 
   const proposed = computed(() => props.control.all.value.filter(tag => tag.proposed))
 </script>
@@ -30,7 +31,7 @@
       >
         <Inline gap="sm" align="center" :wrap="false" class="min-w-0 flex-1">
           <Text weight="medium" truncate>{{ tag.name }}</Text>
-          <Tag v-if="tag.proposed">仅你可见</Tag>
+          <Tag v-if="tag.proposed">{{ t('entry.tags.private') }}</Tag>
         </Inline>
         <Text size="sm" tone="muted" class="w-6 text-right tabular-nums">{{ tag.likes }}</Text>
         <Chip
@@ -39,10 +40,10 @@
           size="sm"
           @update:selected="control.vote(tag, 1)"
         >
-          符合
+          {{ t('entry.tags.agree') }}
         </Chip>
         <HnIconButton
-          label="不符合"
+          :label="t('entry.tags.disagree')"
           size="sm"
           :variant="tag.mine === -1 ? 'soft' : 'ghost'"
           :tone="tag.mine === -1 ? 'danger' : 'neutral'"
@@ -56,6 +57,6 @@
     </Stack>
   </ScrollArea>
   <Text v-for="tag in proposed" :key="tag.id" size="sm" tone="muted">
-    「{{ tag.name }}」仅你可见。再有 2 位成员使用后，将对所有人可见。
+    {{ t('entry.tags.proposed', { name: tag.name }) }}
   </Text>
 </template>

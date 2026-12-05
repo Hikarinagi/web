@@ -56,7 +56,7 @@
     <Tabs v-if="kinds.length > 1" v-model="tab">
       <TabsList :label="t('character.appearances.byMedium')">
         <TabsTrigger value="ALL">
-          {{ t('character.appearances.all', { count: appearances.length }) }}
+          {{ t('common.allCount', { count: appearances.length }) }}
         </TabsTrigger>
         <TabsTrigger v-for="item in kinds" :key="item.kind" :value="item.kind">
           {{ item.label }} {{ item.count }}

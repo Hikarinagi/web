@@ -15,6 +15,7 @@
   }>()
 
   const auth = useAuthStore()
+  const { t } = useLocaleText()
   const { store, translations } = useMangaEditor()
   const selectedId = store.selectedId
   const list = useTemplateRef<{ viewport: HTMLElement | undefined }>('list')
@@ -31,7 +32,7 @@
       const chosen = region.translations.find(row => row.selected)
       return {
         value: region.id,
-        label: region.source_text || '（空）',
+        label: region.source_text || t('workbench.manga.regions.blank'),
         index: index + 1,
         target:
           props.mode === 'translate'
@@ -59,7 +60,7 @@
 
 <template>
   <ScrollArea v-if="options.length" ref="list" class="h-full">
-    <Stack gap="xs" class="p-2" aria-label="文本框">
+    <Stack gap="xs" class="p-2" :aria-label="t('workbench.manga.status.noun')">
       <Card
         v-for="option in options"
         :key="option.value"
@@ -94,17 +95,28 @@
               {{ option.label }}
             </Text>
             <Text v-if="option.target" as="span" size="sm" truncate>{{ option.target }}</Text>
-            <Text v-else as="span" size="sm" tone="faint">尚未翻译</Text>
+            <Text v-else as="span" size="sm" tone="faint">
+              {{ t('workbench.manga.dock.untranslated') }}
+            </Text>
           </Stack>
           <AvatarStack
             v-if="option.editors.length"
-            v-tooltip="`${option.editors.map(user => displayName(user)).join('、')}正在编辑`"
+            v-tooltip="
+              t('workbench.manga.regions.editing', {
+                names: option.editors
+                  .map(user => displayName(user))
+                  .join(t('common.listSeparator')),
+              })
+            "
             :users="option.editors"
             :max="2"
             size="sm"
           />
           <Center v-else-if="option.locked" class="h-(--text-sm--line-height) shrink-0">
-            <Lock class="size-3.5 text-warning-text" aria-label="正在被其他成员编辑" />
+            <Lock
+              class="size-3.5 text-warning-text"
+              :aria-label="t('workbench.manga.regions.locked')"
+            />
           </Center>
         </Inline>
       </Card>
@@ -112,8 +124,8 @@
   </ScrollArea>
   <Empty
     v-else
-    title="还没有文本框"
-    description="在图片上的文本周围绘制一个框，或使用「自动处理」自动标记文本。"
+    :title="t('workbench.manga.pages.noRegions')"
+    :description="t('workbench.manga.regions.emptyNote')"
     class="h-full"
   />
 </template>

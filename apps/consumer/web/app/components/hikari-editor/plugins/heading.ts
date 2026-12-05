@@ -14,7 +14,9 @@ export const heading: EditorPlugin = {
   extensions: () => [HeadingExt.configure({ levels: [2, 3, 4] })],
   toolbarItem: {
     icon: HeadingIcon,
-    tooltip: '标题',
+    get tooltip() {
+      return translate('hikariEditor.toolbar.heading')
+    },
     variant: 'dropdown',
     isActive: editor =>
       editor.isActive('heading', { level: 2 }) ||
@@ -24,7 +26,9 @@ export const heading: EditorPlugin = {
       {
         id: 'h2',
         icon: Heading2Icon,
-        label: '标题 H2',
+        get label() {
+          return translate('hikariEditor.block.h2')
+        },
         onClick: editor => {
           editor.chain().focus().toggleHeading({ level: 2 }).run()
         },
@@ -32,7 +36,9 @@ export const heading: EditorPlugin = {
       {
         id: 'h3',
         icon: Heading3Icon,
-        label: '标题 H3',
+        get label() {
+          return translate('hikariEditor.block.h3')
+        },
         onClick: editor => {
           editor.chain().focus().toggleHeading({ level: 3 }).run()
         },
@@ -40,7 +46,9 @@ export const heading: EditorPlugin = {
       {
         id: 'h4',
         icon: Heading4Icon,
-        label: '标题 H4',
+        get label() {
+          return translate('hikariEditor.block.h4')
+        },
         onClick: editor => {
           editor.chain().focus().toggleHeading({ level: 4 }).run()
         },

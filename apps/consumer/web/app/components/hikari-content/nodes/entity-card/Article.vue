@@ -10,6 +10,7 @@
 
   const props = defineProps<{ node: EditorNode }>()
   const summaries = useContentSummaries()
+  const { t } = useLocaleText()
 
   const id = computed(() => {
     const v = props.node.attrs?.article_id
@@ -19,9 +20,11 @@
     id.value !== null ? (summaries.value.articles.get(id.value) ?? null) : null,
   )
   const href = computed(() => (summary.value ? entityHref('article', summary.value.id) : null))
-  const title = computed(() => summary.value?.title ?? '未命名文章')
+  const title = computed(() => summary.value?.title ?? t('hikariContent.card.untitledArticle'))
   const author = computed(() => summary.value?.creator ?? null)
-  const meta = computed(() => metaParts(['文章', summary.value?.top_section_name]))
+  const meta = computed(() =>
+    metaParts([t('code.contentType.article'), summary.value?.top_section_name]),
+  )
   const cover = computed(() => summary.value?.cover?.src ?? null)
 </script>
 

@@ -27,7 +27,7 @@
     [
       props.product.platforms.map(platformLabel).join(t('common.listSeparator')),
       dateText(props.product.release?.date, props.product.release?.precision) ||
-        t('galgame.products.releaseUnknown'),
+        t('common.releaseDateUnknown'),
       props.product.languages.map(langLabel).join(t('common.listSeparator')),
       props.product.publishers.map(credit => credit.text).join(t('common.listSeparator')),
     ].filter(Boolean),
@@ -77,11 +77,7 @@
             size="xs"
             tone="muted"
           >
-            {{
-              product.price.tax_included
-                ? t('galgame.products.taxIncluded')
-                : t('galgame.products.taxExcluded')
-            }}
+            {{ product.price.tax_included ? t('common.tax.included') : t('common.tax.excluded') }}
           </Text>
         </Text>
       </Inline>

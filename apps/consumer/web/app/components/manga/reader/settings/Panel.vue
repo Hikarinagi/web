@@ -11,6 +11,7 @@
   const mode = defineModel<MangaReaderMode>('mode', { required: true })
   const direction = defineModel<MangaReaderDirection>('direction', { required: true })
   const emit = defineEmits<{ guide: [] }>()
+  const { t } = useLocaleText()
 
   function guide() {
     open.value = false
@@ -19,7 +20,12 @@
 </script>
 
 <template>
-  <Sheet v-if="narrow" v-model:open="open" title="阅读设置" :class="dark ? 'dark' : undefined">
+  <Sheet
+    v-if="narrow"
+    v-model:open="open"
+    :title="t('common.reader.settings')"
+    :class="dark ? 'dark' : undefined"
+  >
     <template #content>
       <MangaReaderSettingsForm
         v-model:settings="settings"
@@ -38,11 +44,11 @@
     side="bottom"
     align="end"
     :class="cn('w-80', dark && 'dark')"
-    aria-label="阅读设置"
+    :aria-label="t('common.reader.settings')"
   >
     <template #content>
       <Stack data-tour="settings-panel" gap="md">
-        <Heading :level="2" size="sm">阅读设置</Heading>
+        <Heading :level="2" size="sm">{{ t('common.reader.settings') }}</Heading>
         <MangaReaderSettingsForm
           v-model:settings="settings"
           v-model:mode="mode"

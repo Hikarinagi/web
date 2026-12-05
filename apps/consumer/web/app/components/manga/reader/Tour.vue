@@ -20,6 +20,7 @@
     demo: MangaTourDemo
   }>()
   const emit = defineEmits<{ close: [] }>()
+  const { t } = useLocaleText()
 
   const coarsePointer = useMediaQuery('(pointer: coarse)')
   const step = ref(1)
@@ -149,7 +150,7 @@
     :steps="steps"
     mask="dim"
     block-page
-    finish-text="开始阅读"
+    :finish-text="t('common.startReading')"
     :before-change="beforeChange"
     :class="dark ? 'dark' : undefined"
     @update:open="value => value || emit('close')"

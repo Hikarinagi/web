@@ -17,10 +17,10 @@
   )
 
   const thread = inject(COMMENT_THREAD_KEY)!
+  const { t } = useLocaleText()
 
   const author = computed(() => props.comment.author)
   const children = computed(() => ('children' in props.comment ? props.comment.children : []))
-  // 删除态的回复子评论一律不显示
   const visibleChildren = computed(() => children.value.filter(c => !c.is_deleted))
   const childTotal = computed(() =>
     'child_total' in props.comment ? props.comment.child_total : 0,
@@ -84,8 +84,8 @@
           >
             {{
               hasExpanded
-                ? `继续展开剩余 ${remainingReplies} 条回复`
-                : `共 ${childTotal} 条回复，点击查看`
+                ? t('comment.repliesRemaining', { count: remainingReplies })
+                : t('comment.repliesTotal', { count: childTotal })
             }}
             <template #trailing><ChevronRight /></template>
           </Button>
@@ -97,7 +97,7 @@
             class="text-xs text-muted"
             @click="thread.collapseReplies(comment.id)"
           >
-            收起
+            {{ t('common.collapse') }}
             <template #trailing><ChevronUp /></template>
           </Button>
         </Inline>

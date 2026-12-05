@@ -10,6 +10,7 @@
   defineProps<{ state: LightNovelBrowseState }>()
   const emit = defineEmits<{ update: [next: Partial<LightNovelBrowseState>] }>()
 
+  const { t } = useLocaleText()
   const statusOptions = LIGHT_NOVEL_STATUS_FILTERS.map(value => ({
     value,
     label: publicationStatusLabel(value) ?? value,
@@ -22,7 +23,7 @@
 <template>
   <Stack gap="lg">
     <Stack gap="sm">
-      <Text size="sm" weight="medium">出版状态</Text>
+      <Text size="sm" weight="medium">{{ t('lightNovel.browse.status') }}</Text>
       <BrowseChoices
         single
         :model-value="state.publication_status ? [state.publication_status] : []"
@@ -36,11 +37,11 @@
       />
     </Stack>
     <Stack gap="sm">
-      <Text size="sm" weight="medium">文库</Text>
+      <Text size="sm" weight="medium">{{ t('common.facts.label') }}</Text>
       <BrowseNamePicker
         single
         kind="bunko"
-        placeholder="文库名"
+        :placeholder="t('lightNovel.browse.bunkoPlaceholder')"
         :load="loadBunko"
         :model-value="state.bunko_id ? [state.bunko_id] : []"
         @update:model-value="ids => emit('update', { bunko_id: ids[0] })"

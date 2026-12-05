@@ -18,6 +18,7 @@
     coverOf: (item: T) => HikariImageSource
   }>()
   const shown = defineModel<boolean>('shown', { default: false })
+  const { t } = useLocaleText()
 
   const key = `recommend:${props.resource}:${props.workId}`
   const items = useState<T[]>(`${key}:items`, () => [])
@@ -66,7 +67,7 @@
     gap="md"
     class="mx-auto w-full max-w-(--entry-container) px-4 pb-16 lg:px-6"
   >
-    <EntrySectionHead id="recommend" title="你可能也会喜欢" />
+    <EntrySectionHead id="recommend" :title="t('entry.recommend.title')" />
     <Grid :cols="3" class="gap-x-4 gap-y-7 sm:grid-cols-4 lg:grid-cols-6">
       <BrowseWorkCard
         v-for="item in items"

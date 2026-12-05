@@ -20,12 +20,12 @@ function getImageLimit(): Promise<number | null> {
 
 export async function validateImage(source: File | Blob): Promise<boolean> {
   if (!isAcceptedImage(source)) {
-    toast.danger('不支持的图片格式')
+    toast.danger(translate('mediaLibrary.upload.unsupported'))
     return false
   }
   const max = await getImageLimit()
   if (max && source.size > max) {
-    toast.danger(`图片不能超过 ${Math.floor(max / 1024 / 1024)} MB`)
+    toast.danger(translate('mediaLibrary.upload.tooLarge', { size: Math.floor(max / 1024 / 1024) }))
     return false
   }
   return true

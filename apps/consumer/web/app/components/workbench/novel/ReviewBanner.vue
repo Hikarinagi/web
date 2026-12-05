@@ -10,6 +10,7 @@
     chapters: WorkbenchProjectPageData['chapters']
   }>()
   const emit = defineEmits<{ jump: [note: Note] }>()
+  const { t } = useLocaleText()
 
   const member = computed(() => !!props.project.viewer_role)
   const resolvable = computed(() => props.project.viewer_capabilities.includes('translate'))
@@ -43,26 +44,30 @@
     :closable="false"
     class="m-4 mb-0"
   >
-    正在审核中。在审核完成之前你无法进行更改。
+    {{ t('workbench.novel.review.inReview') }}
   </Alert>
   <Alert
     :open="rejected"
     tone="warning"
     :closable="false"
-    title="审核员退回了此投稿"
+    :title="t('workbench.novel.review.rejected')"
     class="m-4 mb-0"
   >
     <Stack gap="sm">
-      <Text v-if="review?.reasons.length" size="sm">{{ review.reasons.join('；') }}</Text>
+      <Text v-if="review?.reasons.length" size="sm">
+        {{ review.reasons.join(t('common.clauseSeparator')) }}
+      </Text>
       <template v-if="notes.length">
-        <Text size="xs" tone="muted">已处理 {{ resolved }} 条批注（共 {{ notes.length }} 条）</Text>
+        <Text size="xs" tone="muted">
+          {{ t('workbench.novel.review.resolved', { resolved, total: notes.length }) }}
+        </Text>
         <ScrollArea class="max-h-40">
           <Stack gap="xs">
             <Inline v-for="note in notes" :key="note.id" gap="sm" align="center" :wrap="false">
               <Checkbox
                 :model-value="!!note.resolved_at"
                 :disabled="!resolvable"
-                aria-label="标记为已处理"
+                :aria-label="t('workbench.novel.review.markResolved')"
                 @update:model-value="value => toggle(note, !!value)"
               />
               <Text size="xs" tone="muted" class="shrink-0">
@@ -76,7 +81,7 @@
                 {{ note.content }}
               </Text>
               <Button variant="link" size="sm" class="shrink-0" @click="emit('jump', note)">
-                转到段落
+                {{ t('workbench.novel.review.jump') }}
               </Button>
             </Inline>
           </Stack>

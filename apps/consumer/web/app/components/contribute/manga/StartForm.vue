@@ -24,9 +24,10 @@
     lockSeries?: boolean
   }>()
 
+  const { t } = useLocaleText()
   const MODE_OPTIONS = [
-    { value: 'UPLOAD', label: '上传' },
-    { value: 'TRANSLATION', label: '翻译' },
+    { value: 'UPLOAD', label: t('common.upload') },
+    { value: 'TRANSLATION', label: t('common.projectMode.TRANSLATION') },
   ]
   const LANGUAGE_OPTIONS = codeOptions('language', ORIGIN_LANGUAGE_CODES)
   const CHINESE_OPTIONS = LANGUAGE_OPTIONS.filter(option => option.value.startsWith('zh'))
@@ -98,10 +99,10 @@
     @submit="onSubmit"
   >
     <FormLayout>
-      <FormField name="mode" label="类型" required>
+      <FormField name="mode" :label="t('common.type')" required>
         <SegmentedControl v-model="values.mode" :options="MODE_OPTIONS" />
       </FormField>
-      <FormField v-if="!lockSeries" name="series" label="漫画" required>
+      <FormField v-if="!lockSeries" name="series" :label="t('common.kind.manga')" required>
         <Combobox
           v-model:search="search"
           :model-value="target?.id ?? null"
@@ -109,21 +110,30 @@
           :options="mangaOptions"
           :loading="searching"
           ignore-filter
-          placeholder="搜索漫画"
+          :placeholder="t('contribute.manga.search')"
           @update:model-value="pick"
         />
       </FormField>
-      <FormField name="hint" label="卷号或话号">
-        <Input v-model="values.hint" placeholder="例如：第 3 卷、第 17 至 20 话" />
+      <FormField name="hint" :label="t('common.contribution.hint')">
+        <Input v-model="values.hint" :placeholder="t('common.contribution.hintPlaceholder')" />
       </FormField>
       <FormLayout :columns="translation ? 2 : 1">
-        <FormField name="source_lang" :label="translation ? '原文语言' : '图源语言'" required>
+        <FormField
+          name="source_lang"
+          :label="translation ? t('contribute.sourceLang') : t('contribute.manga.imageLang')"
+          required
+        >
           <Select
             v-model="values.source_lang"
             :options="translation ? LANGUAGE_OPTIONS : CHINESE_OPTIONS"
           />
         </FormField>
-        <FormField v-if="translation" name="target_lang" label="译文语言" required>
+        <FormField
+          v-if="translation"
+          name="target_lang"
+          :label="t('contribute.targetLang')"
+          required
+        >
           <Select v-model="values.target_lang" :options="CHINESE_OPTIONS" />
         </FormField>
       </FormLayout>

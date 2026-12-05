@@ -57,7 +57,7 @@
     refs: Share2,
   }
   const portrait = computed(() => props.entry.type === 'GAME' || props.entry.type === 'SERIES')
-  const title = computed(() => props.entry.label || t('wiki.check.untitled'))
+  const title = computed(() => props.entry.label || t('common.untitled'))
   const to = (part: PartKey) => {
     const { side: _side, focus: _focus, q: _q, ...query } = route.query
     const base = `/entries/${props.entry.id}/edit`

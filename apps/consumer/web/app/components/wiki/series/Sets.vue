@@ -63,7 +63,7 @@
       status ? codeLabel('PUBLICATION_STATUS', status) : '',
     ]
       .filter(Boolean)
-      .join(t('wiki.version.separator'))
+      .join(t('common.commaSeparator'))
   }
 
   const link = (id: number) => ({

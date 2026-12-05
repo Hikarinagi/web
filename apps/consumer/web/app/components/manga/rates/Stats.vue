@@ -13,7 +13,14 @@
 
   const rateCtl = useMangaRate(props.mangaId, props.myRate)
   const dialogOpen = ref(false)
-  const rating = computed(() => entryRating(props.stats, ['想看', '在看', '看过']))
+  const { t } = useLocaleText()
+  const rating = computed(() =>
+    entryRating(props.stats, [
+      t('manga.rating.plan'),
+      t('manga.rating.going'),
+      t('manga.rating.completed'),
+    ]),
+  )
 </script>
 
 <template>

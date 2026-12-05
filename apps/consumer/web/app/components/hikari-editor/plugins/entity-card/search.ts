@@ -29,8 +29,6 @@ interface PickedDisplay {
   meta: string[] | null
 }
 
-// Discriminated union by `kind`:让 EntityCardSearch 的 insertItem 可以 switch + exhaustive
-// 收窄到 typed summary,不再需要 `as never` cast 抹平类型。
 interface PickedEntityShape<K extends EntityCardType, S> {
   kind: K
   entity_id: number
@@ -80,7 +78,7 @@ type PickedFor<K extends PickedEntity['kind']> = Extract<PickedEntity, { kind: K
 
 function galgameMap(raw: Schemas['GalgameSummaryDto']): PickedFor<'galgame'> {
   const origin = raw.origin_title ?? null
-  const title = raw.trans_title || origin || '未命名'
+  const title = raw.trans_title || origin || translate('common.untitled')
   const subtitle = raw.trans_title && origin && origin !== title ? origin : null
   const topProducerName = raw.producers?.[0]?.producer?.name ?? null
   const cover = topWorkCover(raw.covers)
@@ -126,7 +124,11 @@ function lightNovelMap(raw: Schemas['LightNovelSummaryDto']): PickedFor<'light_n
       title,
       subtitle,
       cover,
-      meta: metaParts(['轻小说', yearOf(raw.publication_date as string | null), raw.author?.name]),
+      meta: metaParts([
+        translate('code.contentType.light_novel'),
+        yearOf(raw.publication_date as string | null),
+        raw.author?.name,
+      ]),
     },
     summary,
   }
@@ -139,10 +141,15 @@ function lightNovelVolumeMap(
     raw.name_cn ||
     raw.name ||
     raw.volume_label ||
-    (raw.volume_number != null ? `第 ${raw.volume_number} 卷` : '未命名')
+    (raw.volume_number != null
+      ? translate('common.volumeNumber', { number: raw.volume_number })
+      : translate('common.untitled'))
   const series = raw.series?.name_cn || raw.series?.name || null
   const volumeTag =
-    raw.volume_label || (raw.volume_number != null ? `第 ${raw.volume_number} 卷` : null)
+    raw.volume_label ||
+    (raw.volume_number != null
+      ? translate('common.volumeNumber', { number: raw.volume_number })
+      : null)
   const cover = raw.display_cover
   const summary: LightNovelVolumeCardSummary = {
     id: raw.id,
@@ -162,7 +169,11 @@ function lightNovelVolumeMap(
       title,
       subtitle: series,
       cover,
-      meta: metaParts(['轻小说卷', volumeTag, yearOf(raw.publication_date as string | null)]),
+      meta: metaParts([
+        translate('common.entityCard.light_novel_volume'),
+        volumeTag,
+        yearOf(raw.publication_date as string | null),
+      ]),
     },
     summary,
   }
@@ -188,7 +199,10 @@ function mangaMap(raw: Schemas['MangaSummaryDto']): PickedFor<'manga'> {
       title,
       subtitle,
       cover,
-      meta: metaParts(['漫画', yearOf(raw.publication_date as string | null)]),
+      meta: metaParts([
+        translate('code.contentType.manga'),
+        yearOf(raw.publication_date as string | null),
+      ]),
     },
     summary,
   }
@@ -202,7 +216,12 @@ function personMap(raw: Schemas['EntitySummaryDto']): PickedFor<'person'> {
   return {
     kind: 'person',
     entity_id: raw.id,
-    display: { title: raw.name, subtitle: null, cover: raw.cover, meta: ['人物'] },
+    display: {
+      title: raw.name,
+      subtitle: null,
+      cover: raw.cover,
+      meta: [translate('common.entityCard.person')],
+    },
     summary,
   }
 }
@@ -215,7 +234,12 @@ function producerMap(raw: Schemas['EntitySummaryDto']): PickedFor<'producer'> {
   return {
     kind: 'producer',
     entity_id: raw.id,
-    display: { title: raw.name, subtitle: null, cover: raw.cover, meta: ['厂商'] },
+    display: {
+      title: raw.name,
+      subtitle: null,
+      cover: raw.cover,
+      meta: [translate('common.entityCard.producer')],
+    },
     summary,
   }
 }
@@ -228,7 +252,12 @@ function characterMap(raw: Schemas['EntitySummaryDto']): PickedFor<'character'> 
   return {
     kind: 'character',
     entity_id: raw.id,
-    display: { title: raw.name, subtitle: null, cover: raw.cover, meta: ['角色'] },
+    display: {
+      title: raw.name,
+      subtitle: null,
+      cover: raw.cover,
+      meta: [translate('common.entityCard.character')],
+    },
     summary,
   }
 }
@@ -249,7 +278,7 @@ function articleMap(raw: Schemas['ArticleSummaryDto']): PickedFor<'article'> {
       title: raw.title,
       subtitle: raw.creator ? displayName(raw.creator) : null,
       cover: raw.cover?.src ?? null,
-      meta: metaParts(['文章', sectionName]),
+      meta: metaParts([translate('code.contentType.article'), sectionName]),
     },
     summary,
   }
@@ -272,7 +301,7 @@ function postMap(raw: Schemas['PostSummaryDto']): PickedFor<'post'> {
       title: raw.title,
       subtitle: raw.creator ? displayName(raw.creator) : null,
       cover: cover?.src ?? null,
-      meta: metaParts(['图文', sectionName]),
+      meta: metaParts([translate('code.contentType.post'), sectionName]),
     },
     summary,
   }
@@ -283,10 +312,13 @@ function galgameRateMap(raw: Schemas['GalgameRateCardSummaryResDto']): PickedFor
     kind: 'galgame_rate',
     entity_id: raw.id,
     display: {
-      title: raw.galgame_title || '未命名作品',
+      title: raw.galgame_title || translate('common.untitledWork'),
       subtitle: null,
       cover: raw.galgame_cover,
-      meta: metaParts(['Galgame 评分', raw.rate != null ? `${raw.rate} 分` : null]),
+      meta: metaParts([
+        translate('common.entityCard.galgame_rate'),
+        raw.rate != null ? translate('common.rate.score', { score: raw.rate }) : null,
+      ]),
     },
     summary: raw,
   }
@@ -299,10 +331,13 @@ function lightNovelRateMap(
     kind: 'light_novel_rate',
     entity_id: raw.id,
     display: {
-      title: raw.light_novel_title || '未命名作品',
+      title: raw.light_novel_title || translate('common.untitledWork'),
       subtitle: null,
       cover: raw.light_novel_cover,
-      meta: metaParts(['轻小说评分', raw.rate != null ? `${raw.rate} 分` : null]),
+      meta: metaParts([
+        translate('common.entityCard.light_novel_rate'),
+        raw.rate != null ? translate('common.rate.score', { score: raw.rate }) : null,
+      ]),
     },
     summary: raw,
   }
@@ -313,10 +348,13 @@ function mangaRateMap(raw: Schemas['MangaRateCardSummaryResDto']): PickedFor<'ma
     kind: 'manga_rate',
     entity_id: raw.id,
     display: {
-      title: raw.manga_title || '未命名作品',
+      title: raw.manga_title || translate('common.untitledWork'),
       subtitle: null,
       cover: raw.manga_cover,
-      meta: metaParts(['漫画评分', raw.rate != null ? `${raw.rate} 分` : null]),
+      meta: metaParts([
+        translate('common.entityCard.manga_rate'),
+        raw.rate != null ? translate('common.rate.score', { score: raw.rate }) : null,
+      ]),
     },
     summary: raw,
   }

@@ -46,7 +46,7 @@ export const SITE_CONFIG = {
       match: 'exact',
     },
     {
-      label: 'layout.nav.galgame',
+      label: 'common.galgame',
       to: '/galgames',
       icon: 'gamepad',
       match: 'prefix',
@@ -65,7 +65,7 @@ export const SITE_CONFIG = {
       flag: 'manga_section',
     },
     {
-      label: 'layout.nav.contribute',
+      label: 'common.contribute',
       to: '/contribute',
       icon: 'bookUp',
       match: 'prefix',

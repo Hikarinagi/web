@@ -61,10 +61,10 @@
 
 <template>
   <template v-for="group in groups" :key="group.title">
-    <Panel v-if="panel(group)" :title="group.title" :data-section="group.title">
+    <Panel v-if="panel(group)" :title="t(group.title)" :data-section="t(group.title)">
       <template v-if="panel(group)!.clauses.length" #actions>
         <WikiFieldRule
-          :label="group.title"
+          :label="t(group.title)"
           :clauses="panel(group)!.clauses"
           :notes="notesOf(panel(group)!)"
         />
@@ -72,7 +72,7 @@
       <Callout v-if="overriding(group)" class="mb-4">{{ overriding(group) }}</Callout>
       <WikiFieldProperty bare :entry="entry.id" :definition="panel(group)!" />
     </Panel>
-    <Panel v-else :title="group.title" :data-section="group.title">
+    <Panel v-else :title="t(group.title)" :data-section="t(group.title)">
       <Callout v-if="overriding(group)" class="mb-4">{{ overriding(group) }}</Callout>
       <FormLayout
         :columns="columns ?? 1"

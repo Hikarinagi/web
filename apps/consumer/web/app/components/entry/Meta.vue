@@ -35,7 +35,9 @@
         size="sm"
         card
       />
-      <Text size="sm" tone="muted">{{ contributors.count }} 位同好参与编辑</Text>
+      <Text size="sm" tone="muted">
+        {{ t('entry.meta.contributors', { count: contributors.count }) }}
+      </Text>
     </Inline>
     <Inline gap="md">
       <Link
@@ -46,7 +48,7 @@
         class="inline-flex items-center gap-1"
       >
         <PencilLine class="size-3.5" />
-        编辑条目
+        {{ t('common.editEntry') }}
       </Link>
       <Link :as="NuxtLink" :to="historyTo" tone="neutral" class="inline-flex items-center gap-1">
         <History class="size-3.5" />
@@ -67,7 +69,7 @@
         {{ item.label }}
       </Link>
       <Text v-if="views !== undefined" size="xs" tone="muted" class="ml-auto tabular-nums">
-        {{ views.toLocaleString() }} 次浏览
+        {{ t('entry.meta.views', { count: views.toLocaleString() }) }}
       </Text>
     </Inline>
   </Stack>

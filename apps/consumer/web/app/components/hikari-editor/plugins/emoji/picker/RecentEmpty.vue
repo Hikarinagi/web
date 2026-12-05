@@ -3,10 +3,12 @@
   import { Clock } from '@lucide/vue'
 
   defineOptions({ name: 'HikariEditorPluginsEmojiPickerRecentEmpty' })
+
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <Empty size="sm" title="什么都没有" class="px-3 py-6">
+  <Empty size="sm" :title="t('hikariEditor.emoji.recentEmpty')" class="px-3 py-6">
     <template #icon><Clock /></template>
   </Empty>
 </template>

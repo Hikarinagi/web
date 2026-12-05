@@ -15,6 +15,7 @@
 
   const form = useTemplateRef<InstanceType<typeof StartForm>>('form')
   const submitting = computed(() => form.value?.submitting ?? false)
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -33,9 +34,9 @@
     </template>
     <template #footer>
       <Button variant="ghost" tone="neutral" :disabled="submitting" @click="open = false">
-        取消
+        {{ t('common.cancel') }}
       </Button>
-      <Button :loading="submitting" @click="form?.submit()">开始</Button>
+      <Button :loading="submitting" @click="form?.submit()">{{ t('common.start') }}</Button>
     </template>
   </Dialog>
 </template>

@@ -78,7 +78,7 @@
         :disabled="submitting"
         @submit="onSubmit"
       >
-        <FormField name="name" :label="t('space.favorite.name')" required>
+        <FormField name="name" :label="t('common.nameField')" required>
           <Input
             v-model="values.name"
             autocomplete="off"

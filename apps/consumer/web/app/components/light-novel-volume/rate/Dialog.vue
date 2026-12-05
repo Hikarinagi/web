@@ -39,9 +39,12 @@
     is_spoiler: false,
   })
 
+  const { t } = useLocaleText()
   const isEdit = computed(() => props.rate?.rate != null)
   const title = computed(() =>
-    isEdit.value ? `编辑「${props.volumeTitle}」的评分` : `给「${props.volumeTitle}」评分`,
+    isEdit.value
+      ? t('lightNovelVolume.rate.editTitle', { title: props.volumeTitle })
+      : t('lightNovelVolume.rate.createTitle', { title: props.volumeTitle }),
   )
 
   async function prepare() {
@@ -86,17 +89,17 @@
         <FormLayout>
           <WorkRateScore v-model="values.rate" required />
 
-          <FormField name="rate_content" label="短评">
+          <FormField name="rate_content" :label="t('common.rate.content')">
             <Textarea
               v-model="values.rate_content"
               :rows="3"
               autosize
-              placeholder="这一卷读下来如何？一句话也行"
+              :placeholder="t('lightNovelVolume.rate.placeholder')"
               class="w-full"
             />
           </FormField>
 
-          <Checkbox v-model="values.is_spoiler">包含剧透</Checkbox>
+          <Checkbox v-model="values.is_spoiler">{{ t('common.rate.isSpoiler') }}</Checkbox>
         </FormLayout>
       </Form>
     </template>
@@ -104,20 +107,24 @@
     <template #footer>
       <template v-if="isEdit">
         <AlertDialog
-          title="删除评分"
-          description="删除后，你对这一卷的评分会移除。"
+          :title="t('lightNovelVolume.rate.deleteTitle')"
+          :description="t('lightNovelVolume.rate.deleteDescription')"
           tone="danger"
-          confirm-text="删除"
-          cancel-text="再想想"
+          :confirm-text="t('common.delete')"
+          :cancel-text="t('common.thinkAgain')"
           @confirm="removeRate"
         >
-          <Button variant="ghost" tone="danger" :disabled="submitting">删除</Button>
+          <Button variant="ghost" tone="danger" :disabled="submitting">
+            {{ t('common.delete') }}
+          </Button>
         </AlertDialog>
         <Space size="flex" />
-        <Button :loading="submitting" :disabled="submitting" @click="form?.submit()">保存</Button>
+        <Button :loading="submitting" :disabled="submitting" @click="form?.submit()">
+          {{ t('common.save') }}
+        </Button>
       </template>
       <Button v-else block :loading="submitting" :disabled="submitting" @click="form?.submit()">
-        打个分
+        {{ t('lightNovelVolume.rate.submit') }}
       </Button>
     </template>
   </Dialog>

@@ -20,9 +20,10 @@
     rating?: EntryRating
   }>()
 
+  const { t } = useLocaleText()
   const title = computed(() => getLightNovelTitle(props.lightNovel))
   const parts = computed(() => {
-    const match = /^(.+?)\s*([～~].+[～~])$/.exec(title.value)
+    const match = /^(.+?)\s*([\uFF5E~].+[\uFF5E~])$/.exec(title.value)
     return match ? { main: match[1]!, sub: match[2]! } : { main: title.value, sub: '' }
   })
   const original = computed(() =>
@@ -56,7 +57,7 @@
           .filter(item => item.code !== 'CHINESE_PUBLISHER')
           .map(item => item.producer.name),
       ),
-    ].join('、'),
+    ].join(t('common.listSeparator')),
   )
   const summary = computed(() =>
     (props.lightNovel.summary_cn || props.lightNovel.summary || '')
@@ -98,11 +99,15 @@
         <Inline gap="sm" align="center">
           <Tag v-if="statusLabel" :tone="finished ? 'success' : 'info'">{{ statusLabel }}</Tag>
           <Text v-if="shown.length" size="sm" tone="muted" class="tabular-nums">
-            全 {{ shown.length }} 卷
+            {{ t('common.volume.total', { count: shown.length }) }}
           </Text>
           <Text v-if="first && last" size="sm" tone="muted" class="hidden tabular-nums sm:inline">
-            {{ monthText(first.publication_date, first.publication_date_precision) }}至
-            {{ monthText(last.publication_date, last.publication_date_precision) }}
+            {{
+              t('common.dateRange', {
+                from: monthText(first.publication_date, first.publication_date_precision),
+                to: monthText(last.publication_date, last.publication_date_precision),
+              })
+            }}
           </Text>
         </Inline>
         <Heading :level="1" class="text-3xl leading-tight font-bold tracking-tight lg:text-5xl">
@@ -145,8 +150,8 @@
         <LineClamp
           v-if="summary"
           :lines="2"
-          expand-label="展开"
-          collapse-label="收起"
+          :expand-label="t('common.expand')"
+          :collapse-label="t('common.collapse')"
           class="max-w-3xl"
         >
           <Text size="sm" class="leading-relaxed whitespace-pre-line text-fg/85">{{

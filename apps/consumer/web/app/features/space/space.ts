@@ -71,7 +71,7 @@ export function managedStatusBadge(status: string) {
 }
 
 export function managedEditLabel(item: ManagedContentItem): MessageKey {
-  return item.status === 'DRAFT' ? 'space.manage.continueEdit' : 'common.edit'
+  return item.status === 'DRAFT' ? 'common.continueEditing' : 'common.edit'
 }
 
 export function managedTypeLabel(item: ManagedContentItem): MessageKey {
@@ -87,7 +87,7 @@ export const SPACE_TABS = [
   { key: 'articles', label: 'common.kind.article', selfHidden: true },
   { key: 'my-posts', label: 'common.kind.post', selfOnly: true },
   { key: 'my-articles', label: 'common.kind.article', selfOnly: true },
-  { key: 'rates', label: 'space.tabs.rates' },
+  { key: 'rates', label: 'common.status' },
   { key: 'collections', label: 'common.favorite' },
   { key: 'contributions', label: 'space.tabs.contributions' },
   { key: 'follows', label: 'common.follow' },
@@ -110,7 +110,7 @@ export type BookshelfShelfKey = (typeof BOOKSHELF_SHELVES)[number]['key']
 
 export const BOOKSHELF_STATUS_FILTERS = [
   { key: 'all', label: 'common.all' },
-  { key: 'reading', label: 'space.bookshelf.status.reading' },
+  { key: 'reading', label: 'common.reading' },
   { key: 'finished', label: 'space.bookshelf.status.finished' },
 ] as const satisfies readonly { key: string; label: MessageKey }[]
 
@@ -253,7 +253,7 @@ export const CONTRIBUTION_TYPE_FILTERS = [
   },
   {
     type: 'LIGHT_NOVEL_VOLUME',
-    label: 'space.contribution.volume',
+    label: 'common.bookVolume',
     countKey: 'edited_light_novel_volume_count',
   },
 ] as const satisfies readonly { type: string; label: MessageKey; countKey: string }[]

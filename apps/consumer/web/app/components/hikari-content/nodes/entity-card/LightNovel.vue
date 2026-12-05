@@ -11,6 +11,7 @@
 
   const props = defineProps<{ node: EditorNode }>()
   const summaries = useContentSummaries()
+  const { t } = useLocaleText()
 
   const id = computed(() => {
     const v = props.node.attrs?.light_novel_id
@@ -20,14 +21,20 @@
     id.value !== null ? (summaries.value.light_novels.get(id.value) ?? null) : null,
   )
   const href = computed(() => (summary.value ? entityHref('light_novel', summary.value.id) : null))
-  const title = computed(() => summary.value?.name_cn || summary.value?.name || '未命名')
+  const title = computed(
+    () => summary.value?.name_cn || summary.value?.name || t('common.untitled'),
+  )
   const subtitle = computed(() =>
     summary.value?.name_cn && summary.value.name !== summary.value.name_cn
       ? summary.value.name
       : null,
   )
   const meta = computed(() =>
-    metaParts(['轻小说', yearOf(summary.value?.publication_date), summary.value?.author_name]),
+    metaParts([
+      t('code.contentType.light_novel'),
+      yearOf(summary.value?.publication_date),
+      summary.value?.author_name,
+    ]),
   )
   const cover = computed(() => summary.value?.top_cover ?? null)
   const hasBackdrop = computed(() => !!cover.value)

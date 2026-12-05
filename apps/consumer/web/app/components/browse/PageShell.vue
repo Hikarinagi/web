@@ -49,8 +49,8 @@
   const more = ref(false)
   const sheet = ref(false)
   const views = [
-    { value: 'list', label: t('browse.view.list'), icon: List },
-    { value: 'grid', label: t('common.cover'), icon: LayoutGrid },
+    { value: 'list', label: t('common.viewMode.list'), icon: List },
+    { value: 'grid', label: t('common.viewMode.grid'), icon: LayoutGrid },
   ]
   const listId = computed(() => `${props.kind}-browse-list`)
   const total = computed(() => props.meta.total_items)
@@ -72,7 +72,7 @@
         <Badge
           :content="moreCount || null"
           tone="accent"
-          :label="t('browse.selectedItems', { count: moreCount })"
+          :label="t('common.browse.picked', { count: moreCount })"
         >
           <Button variant="outline" tone="neutral" @click="more = true">
             <template #icon><SlidersHorizontal /></template>
@@ -83,7 +83,7 @@
           <Select
             :model-value="sort"
             :options="sorts"
-            :aria-label="t('browse.sort')"
+            :aria-label="t('common.sort.label')"
             class="w-40"
             @update:model-value="changeSort"
           />
@@ -112,7 +112,7 @@
         <Select
           :model-value="sort"
           :options="sorts"
-          :aria-label="t('browse.sort')"
+          :aria-label="t('common.sort.label')"
           class="min-w-0 flex-1"
           @update:model-value="changeSort"
         />

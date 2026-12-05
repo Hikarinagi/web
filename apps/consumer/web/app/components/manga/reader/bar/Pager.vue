@@ -16,6 +16,7 @@
     dark: boolean
   }>()
   const emit = defineEmits<{ jump: [page: number]; peek: [pages: number[]] }>()
+  const { t } = useLocaleText()
 
   const total = computed(() => props.pages.length)
   const span = (list: number[]) =>
@@ -97,13 +98,13 @@
         tone="neutral"
         size="sm"
         class="shrink-0 tabular-nums"
-        :aria-label="`第 ${span(shown)} 页，共 ${total} 页，点击跳页`"
+        :aria-label="t('manga.reader.pager.current', { page: span(shown), total })"
       >
         {{ span(shown) }} / {{ total }}
       </Button>
       <template #content>
         <Stack data-tour="jump" gap="sm" class="w-56">
-          <Text size="sm" weight="medium">跳至页码</Text>
+          <Text size="sm" weight="medium">{{ t('manga.reader.pager.jumpTo') }}</Text>
           <Inline gap="sm" :wrap="false">
             <NumberInput
               v-model="typed"
@@ -111,12 +112,14 @@
               :max="total"
               size="sm"
               class="min-w-0 flex-1"
-              aria-label="页码"
+              :aria-label="t('manga.reader.pager.pageNumber')"
               @keydown.enter="jump"
             />
-            <Button size="sm" @click="jump">跳转</Button>
+            <Button size="sm" @click="jump">{{ t('common.jump') }}</Button>
           </Inline>
-          <Text size="xs" tone="muted" class="tabular-nums">共 {{ total }} 页</Text>
+          <Text size="xs" tone="muted" class="tabular-nums">{{
+            t('manga.reader.pager.total', { total })
+          }}</Text>
         </Stack>
       </template>
     </Popover>
@@ -141,7 +144,9 @@
               :image="imageOf(page.page_number)"
             />
           </Inline>
-          <Text size="xs" tone="muted" class="tabular-nums">第 {{ span(preview) }} 页</Text>
+          <Text size="xs" tone="muted" class="tabular-nums">{{
+            t('common.pageNumber', { page: span(preview) })
+          }}</Text>
         </Stack>
       </Card>
       <Slider
@@ -152,7 +157,7 @@
         :max="Math.max(total, 1)"
         size="sm"
         label="none"
-        :aria-label="`阅读进度，第 ${value} 页，共 ${total} 页`"
+        :aria-label="t('manga.reader.pager.progress', { page: value, total })"
         @update:model-value="drag"
         @commit="commit"
       />

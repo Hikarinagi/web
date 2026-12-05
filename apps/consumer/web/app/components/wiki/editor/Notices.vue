@@ -25,28 +25,29 @@
     },
   })
   const undone = computed(() => route.query.undone === '1')
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <Alert v-model:open="leftover" tone="info" title="上次有未保存的修改" closable>
+  <Alert v-model:open="leftover" tone="info" :title="t('wiki.editor.leftover')" closable>
     <Inline gap="md">
       <Link :as="NuxtLink" :to="{ query: { ...route.query, save: '1' } }" class="text-sm">
-        查看修改
+        {{ t('wiki.editor.viewChanges') }}
       </Link>
       <Link :as="NuxtLink" :to="{ query: { ...route.query, discard: '1' } }" class="text-sm">
-        放弃修改
+        {{ t('wiki.editor.discard') }}
       </Link>
     </Inline>
   </Alert>
   <Alert
     v-model:open="notice"
     :tone="undone ? 'neutral' : 'success'"
-    :title="undone ? '已撤销' : '已保存'"
+    :title="undone ? t('wiki.editor.undone') : t('common.saved')"
     closable
   >
     <Inline gap="md">
       <Link :as="NuxtLink" :to="`/create/wiki/changes/${saved}`" class="text-sm">
-        查看本次修改
+        {{ t('wiki.editor.viewSaved') }}
       </Link>
       <Link
         v-if="!undone"
@@ -54,7 +55,7 @@
         :to="{ path: props.base, query: { ...route.query, panel: 'undo', edit: String(saved) } }"
         class="text-sm"
       >
-        撤销
+        {{ t('common.undo') }}
       </Link>
     </Inline>
   </Alert>

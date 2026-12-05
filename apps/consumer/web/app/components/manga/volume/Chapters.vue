@@ -14,6 +14,7 @@
     progress: MangaVolumePageData['progress']
   }>()
 
+  const { t } = useLocaleText()
   const scoped = computed(() =>
     chaptersInVolume(props.chapters, props.volume, props.volumes).filter(item => item.readable),
   )
@@ -28,13 +29,16 @@
     const last = scoped.value.at(-1)
     if (!first || !last) return ''
     if (first.id === last.id) return mangaChapterLabel(first)
-    return `${mangaChapterLabel(first)} ～ ${mangaChapterLabel(last)}`
+    return t('manga.volume.span', {
+      from: mangaChapterLabel(first),
+      to: mangaChapterLabel(last),
+    })
   })
 </script>
 
 <template>
   <Stack v-if="scoped.length" gap="md">
-    <EntrySectionHead id="contents" title="本卷收录" :count="scoped.length">
+    <EntrySectionHead id="contents" :title="t('manga.volume.chapters')" :count="scoped.length">
       <template #actions>
         <Text size="sm" tone="muted" class="tabular-nums">{{ span }}</Text>
       </template>

@@ -18,6 +18,7 @@
     rename: [title: string]
     toggle: [included: boolean]
   }>()
+  const { t } = useLocaleText()
 
   const indexes = computed(() =>
     Array.from(
@@ -41,13 +42,17 @@
         :maxlength="200"
         required
         size="sm"
-        aria-label="章节标题"
+        :aria-label="t('workbench.chapter.title')"
         class="min-w-0 flex-1"
         @update:model-value="emit('rename', $event)"
       />
       <Inline gap="sm" :wrap="false" class="shrink-0 max-md:hidden">
-        <Text size="xs" tone="muted" class="tabular-nums">{{ stats.texts }} 段</Text>
-        <Text size="xs" tone="muted" class="tabular-nums">{{ stats.images }} 幅插图</Text>
+        <Text size="xs" tone="muted" class="tabular-nums">
+          {{ t('workbench.novel.segments', { count: stats.texts }) }}
+        </Text>
+        <Text size="xs" tone="muted" class="tabular-nums">
+          {{ t('workbench.novel.import.images', { count: stats.images }) }}
+        </Text>
       </Inline>
       <Checkbox
         :model-value="chapter.included"
@@ -55,7 +60,7 @@
         class="shrink-0"
         @update:model-value="value => emit('toggle', value === true)"
       >
-        导入本章
+        {{ t('workbench.novel.import.includeChapter') }}
       </Checkbox>
       <Button
         size="sm"
@@ -66,7 +71,7 @@
         @click="emit('merge')"
       >
         <template #icon><ArrowUpToLine /></template>
-        合并到上一章
+        {{ t('workbench.novel.import.merge') }}
       </Button>
     </Inline>
     <VirtualList
@@ -74,8 +79,8 @@
       :get-key="index => index"
       :estimate-size="52"
       height="100%"
-      label="段落"
-      empty-text="本章无内容。"
+      :label="t('workbench.novel.status.noun')"
+      :empty-text="t('workbench.novel.import.emptyChapter')"
       class="min-h-0 flex-1"
     >
       <template #default="{ item }">
@@ -98,13 +103,15 @@
     >
       <Inline gap="xs" align="center" :wrap="false" class="text-muted">
         <Heading class="size-3.5 shrink-0" aria-hidden="true" />
-        <Text size="xs" tone="muted" truncate>将段落设置为新章节的标题</Text>
+        <Text size="xs" tone="muted" truncate>{{ t('workbench.novel.import.hintTitle') }}</Text>
       </Inline>
       <Inline gap="xs" align="center" :wrap="false" class="text-muted max-md:hidden">
         <Scissors class="size-3.5 shrink-0" aria-hidden="true" />
-        <Text size="xs" tone="muted" truncate>在段落之前拆分章节</Text>
+        <Text size="xs" tone="muted" truncate>{{ t('workbench.novel.import.hintSplit') }}</Text>
       </Inline>
-      <Text size="xs" tone="muted" class="ml-auto shrink-0 max-lg:hidden">点击标题进行编辑</Text>
+      <Text size="xs" tone="muted" class="ml-auto shrink-0 max-lg:hidden">
+        {{ t('workbench.novel.import.hintRename') }}
+      </Text>
     </Inline>
   </Stack>
 </template>

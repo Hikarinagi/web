@@ -12,11 +12,12 @@
   const props = defineProps<{ lightNovelId: number }>()
 
   const auth = useAuthStore()
+  const { t } = useLocaleText()
   const rate = useLightNovelRate(props.lightNovelId, null)
   const options: WorkStatusOption[] = LIGHT_NOVEL_STATUS_ORDER.map(value => ({
     value,
     label: codeText('lightNovelRateStatus', value),
-    sub: LIGHT_NOVEL_STATUS_SUB[value],
+    sub: t(LIGHT_NOVEL_STATUS_SUB[value]),
     icon: LIGHT_NOVEL_STATUS_ICON[value],
   }))
 

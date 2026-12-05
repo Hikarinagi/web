@@ -46,7 +46,7 @@
   <Stack gap="lg">
     <SpaceSidebarCheckIn v-if="isSelf && status" :status="status" />
 
-    <Panel :title="t('space.sidebar.info')" :padded="false">
+    <Panel :title="t('common.profile')" :padded="false">
       <DescriptionList
         class="grid grid-cols-2 gap-y-3 px-(--hn-panel-p) pb-(--hn-panel-p) text-sm [&>dd]:m-0! [&>dt]:m-0!"
       >

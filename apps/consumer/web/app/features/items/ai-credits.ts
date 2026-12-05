@@ -9,7 +9,7 @@ export const AI_CREDITS_IMAGE = { src: aiCreditsUrl }
 
 export function aiCreditsItem(credits: BackendAiCredits) {
   return {
-    name: translate('items.aiCredits.name'),
+    name: translate('common.aiCredits'),
     description: translate('items.aiCredits.description'),
     image: AI_CREDITS_IMAGE,
     price: credits.pack_price,
@@ -36,7 +36,7 @@ export function useAiCredits() {
     if (!current) return
     dialog.open({
       ...aiCreditsItem(current),
-      title: translate('items.aiCredits.purchase', { name: translate('items.aiCredits.name') }),
+      title: translate('items.aiCredits.purchase', { name: translate('common.aiCredits') }),
       balance: current.points,
       maxQuantity: Math.min(Math.floor(current.points / current.pack_price), 100_000),
       onConfirm: async quantity => {
@@ -44,9 +44,7 @@ export function useAiCredits() {
           method: 'POST',
           body: { quantity },
         })
-        toast.success(
-          translate('items.aiCredits.added', { name: translate('items.aiCredits.name') }),
-        )
+        toast.success(translate('items.aiCredits.added', { name: translate('common.aiCredits') }))
         await onPurchased?.(credits.value)
       },
     })

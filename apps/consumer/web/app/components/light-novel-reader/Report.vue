@@ -16,6 +16,7 @@
   const form = useTemplateRef('form')
   const values = reactive({ note: '' })
   const submitting = ref(false)
+  const { t } = useLocaleText()
 
   watch(report, open => {
     if (!open) return
@@ -64,7 +65,7 @@
         },
       })
       report.value = false
-      toast.success('报告已提交')
+      toast.success(t('lightNovelReader.report.submitted'))
     } catch (error) {
       form.value?.setErrors(getFieldErrors(error))
     } finally {
@@ -74,7 +75,12 @@
 </script>
 
 <template>
-  <Dialog v-model:open="report" title="报告渲染问题" size="sm" :locked="submitting">
+  <Dialog
+    v-model:open="report"
+    :title="t('lightNovelReader.report.title')"
+    size="sm"
+    :locked="submitting"
+  >
     <template #content>
       <Form
         ref="form"
@@ -85,22 +91,22 @@
       >
         <FormField
           name="note"
-          label="问题描述"
-          description="报告会附带当前页的位置、窗口尺寸、阅读设置与最近的错误信息。"
+          :label="t('lightNovelReader.report.note')"
+          :description="t('lightNovelReader.report.hint')"
           description-placement="control"
         >
           <Textarea v-model="values.note" :rows="4" :maxlength="1000" autosize />
         </FormField>
       </Form>
       <Text v-if="engine.phase.value !== 'ready'" size="sm" tone="muted">
-        书还没有打开，报告中不含页面位置。
+        {{ t('lightNovelReader.report.closed') }}
       </Text>
     </template>
     <template #footer>
       <Button variant="ghost" tone="neutral" :disabled="submitting" @click="report = false">
-        取消
+        {{ t('common.cancel') }}
       </Button>
-      <Button :loading="submitting" @click="form?.submit()">提交</Button>
+      <Button :loading="submitting" @click="form?.submit()">{{ t('common.submit') }}</Button>
     </template>
   </Dialog>
 </template>

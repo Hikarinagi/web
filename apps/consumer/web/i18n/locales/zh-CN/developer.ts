@@ -132,7 +132,6 @@ export default {
     yes: '是',
     no: '否',
     leaveEmpty: '留空',
-    choose: '请选择',
     response: '响应',
     responseBody: '响应体',
     responseHeaders: '响应头 {count}',
@@ -140,7 +139,6 @@ export default {
     token: {
       title: '调试令牌',
       storage: '令牌只保存在当前标签页，关闭页面即清除，不会随页面上传。',
-      or: '或',
       server: '服务端应用不支持浏览器授权，请在{console}取得密钥后自行换取，令牌有效期 1 小时。',
       description: '随本页的调试请求发往 api.hikarinagi.org，配额计入该令牌所属的应用。',
       placeholder: '粘贴 access token',

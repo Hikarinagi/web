@@ -53,8 +53,8 @@ export function useRegionLock() {
     } catch (error) {
       toast.warning(
         isApiError(error) && error.code === 'MANGA_TEXT_REGION_LOCKED'
-          ? '此文本框正在由另一位成员编辑'
-          : '无法编辑此文本框',
+          ? translate('workbench.manga.lock.taken')
+          : translate('workbench.manga.lock.failed'),
       )
       return false
     }

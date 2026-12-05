@@ -45,9 +45,7 @@
             {{ t('wiki.relation.undo') }}
           </DropdownMenuItem>
           <DropdownMenuItem v-if="props.row.state !== 'removed'" @select="emit('remove')">
-            {{
-              props.row.state === 'added' ? t('wiki.relation.uncreate') : t('wiki.relation.remove')
-            }}
+            {{ props.row.state === 'added' ? t('wiki.relation.uncreate') : t('common.delete') }}
           </DropdownMenuItem>
         </template>
       </DropdownMenu>

@@ -13,6 +13,7 @@
     HIGHLIGHT_COLORS[0].value,
   )
   const { copy } = useClipboard({ legacy: true })
+  const { t } = useLocaleText()
 
   const controller = () => engine.stack.value?.controller
 
@@ -36,7 +37,7 @@
 
   async function copyText() {
     await copy(text.value)
-    toast.success('已复制')
+    toast.success(t('lightNovelReader.selection.copied'))
     engine.clearSelection()
   }
 </script>
@@ -48,7 +49,7 @@
     :modal="false"
     side="top"
     :padded="false"
-    aria-label="选区操作"
+    :aria-label="t('lightNovelReader.selection.label')"
     @open-auto-focus.prevent
     @close-auto-focus.prevent
     @escape-key-down="engine.clearSelection()"
@@ -59,7 +60,7 @@
           <IconButton
             v-for="color in HIGHLIGHT_COLORS"
             :key="color.value"
-            :label="`${color.label}高亮`"
+            :label="t('lightNovelReader.highlight.withColor', { color: t(color.label) })"
             size="sm"
             variant="ghost"
             tone="neutral"
@@ -70,7 +71,7 @@
           </IconButton>
           <Divider orientation="vertical" class="mx-1 h-5 self-center" />
           <IconButton
-            label="写笔记"
+            :label="t('lightNovelReader.selection.note')"
             size="sm"
             variant="ghost"
             tone="neutral"
@@ -79,11 +80,19 @@
           >
             <NotebookPen aria-hidden="true" />
           </IconButton>
-          <IconButton label="复制" size="sm" variant="ghost" tone="neutral" @click="copyText">
+          <IconButton
+            :label="t('lightNovelReader.selection.copy')"
+            size="sm"
+            variant="ghost"
+            tone="neutral"
+            @click="copyText"
+          >
             <Copy aria-hidden="true" />
           </IconButton>
         </Inline>
-        <Text v-if="!chapter" size="xs" tone="muted" class="px-2 pb-1">高亮不能跨章节</Text>
+        <Text v-if="!chapter" size="xs" tone="muted" class="px-2 pb-1">
+          {{ t('lightNovelReader.selection.crossChapter') }}
+        </Text>
       </Stack>
     </template>
   </Popover>

@@ -1,3 +1,4 @@
+import type { MessageKey } from '~~/i18n/keys'
 import { READER_SYSTEM_THEME, READER_THEMES } from './themes'
 
 export type ReaderFontId = 'original' | 'song' | 'kai'
@@ -33,23 +34,23 @@ export function widestPage(windowWidth: number) {
   return min + Math.ceil(Math.max(0, windowWidth - min) / step) * step
 }
 
-export const READER_FLOWS: readonly { value: ReaderFlow; label: string }[] = [
-  { value: 'paged', label: '翻页' },
-  { value: 'scrolled', label: '滚动' },
+export const READER_FLOWS: readonly { value: ReaderFlow; label: MessageKey }[] = [
+  { value: 'paged', label: 'common.reader.paged' },
+  { value: 'scrolled', label: 'lightNovelReader.settings.flows.scrolled' },
 ]
 
-export const READER_SPREADS: readonly { value: ReaderSpread; label: string }[] = [
-  { value: 'auto', label: '自动' },
-  { value: 'single', label: '单页' },
-  { value: 'double', label: '双页' },
+export const READER_SPREADS: readonly { value: ReaderSpread; label: MessageKey }[] = [
+  { value: 'auto', label: 'common.auto' },
+  { value: 'single', label: 'common.reader.single' },
+  { value: 'double', label: 'common.reader.double' },
 ]
 
-export const READER_EFFECTS: readonly { value: ReaderEffect; label: string }[] = [
-  { value: 'paper', label: '仿真' },
-  { value: 'cover', label: '覆盖' },
-  { value: 'slide', label: '滑动' },
-  { value: 'fade', label: '淡入' },
-  { value: 'none', label: '无' },
+export const READER_EFFECTS: readonly { value: ReaderEffect; label: MessageKey }[] = [
+  { value: 'paper', label: 'lightNovelReader.settings.effects.paper' },
+  { value: 'cover', label: 'lightNovelReader.settings.effects.cover' },
+  { value: 'slide', label: 'lightNovelReader.settings.effects.slide' },
+  { value: 'fade', label: 'lightNovelReader.settings.effects.fade' },
+  { value: 'none', label: 'common.none' },
 ]
 
 export function deviceDefaults(phone: boolean): ReaderDeviceSettings {

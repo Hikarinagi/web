@@ -5,6 +5,7 @@
   import type { ApiData } from '@hikarinagi/api-contract/v3'
 
   const props = defineProps<{ segmentId: string }>()
+  const { t } = useLocaleText()
 
   const auth = useAuthStore()
   const notes = ref<ApiData<'/api/v3/novel-segments/{segment_id}/notes', 'get'>>([])
@@ -48,7 +49,9 @@
 
 <template>
   <Stack gap="sm">
-    <Text v-if="!notes.length" size="sm" tone="muted">还没有批注。</Text>
+    <Text v-if="!notes.length" size="sm" tone="muted">
+      {{ t('workbench.novel.panel.noNotes') }}
+    </Text>
     <Stack v-else gap="none" class="divide-y divide-line">
       <Stack v-for="note in notes" :key="note.id" gap="none">
         <Inline gap="sm" align="start" :wrap="false" class="py-2">
@@ -61,7 +64,7 @@
           </Stack>
           <IconButton
             v-if="note.user.id === auth.user?.id"
-            label="删除批注"
+            :label="t('workbench.novel.panel.removeNote')"
             variant="ghost"
             size="sm"
             @click="remove(note.id)"
@@ -74,11 +77,13 @@
     <Textarea
       v-model="content"
       :rows="2"
-      placeholder="写下有关此段落的问题或批注"
-      aria-label="批注"
+      :placeholder="t('workbench.novel.panel.notePlaceholder')"
+      :aria-label="t('workbench.novel.translate.notes')"
     />
     <Inline justify="end">
-      <Button size="sm" :loading="posting" :disabled="!content.trim()" @click="post">发表</Button>
+      <Button size="sm" :loading="posting" :disabled="!content.trim()" @click="post">
+        {{ t('workbench.novel.panel.post') }}
+      </Button>
     </Inline>
   </Stack>
 </template>

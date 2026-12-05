@@ -20,7 +20,7 @@
   <Stack gap="lg">
     <Card v-if="!items.length">
       <Text as="p" size="sm" tone="muted">
-        {{ filtered ? t('galgame.rates.noMatch') : t('common.noShortReviews') }}
+        {{ filtered ? t('common.rate.emptyFiltered') : t('common.noShortReviews') }}
       </Text>
     </Card>
 
@@ -33,6 +33,6 @@
         {{ t('common.loadMore') }}
       </Button>
     </Center>
-    <Divider v-else-if="items.length">{{ t('galgame.rates.allShown', { total }) }}</Divider>
+    <Divider v-else-if="items.length">{{ t('common.rate.shownAll', { total }) }}</Divider>
   </Stack>
 </template>

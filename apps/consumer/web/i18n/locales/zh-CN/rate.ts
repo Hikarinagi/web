@@ -11,9 +11,6 @@ export default {
     title: '热门短评',
     viewAll: '查看全部 {total} 条短评',
   },
-  detail: {
-    volume: '第 {number} 卷',
-  },
   stats: {
     mine: '我的评分 {score}',
     rate: '我来评分',

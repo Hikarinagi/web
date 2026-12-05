@@ -7,6 +7,7 @@
 
   const props = defineProps<{ appearance: number }>()
   const cast = useCastEntry(() => props.appearance)
+  const { t } = useLocaleText()
   const versions = computed(() => cast.editor.versions.value)
   const options = computed(() =>
     versions.value.map(item => ({ value: item.id, label: item.label })),
@@ -39,8 +40,8 @@
       <WikiFieldName
         :model-value="{ text: voice.value.text, target: voice.value.target }"
         :value="voice.id"
-        label="配音"
-        placeholder="配音演员"
+        :label="t('wiki.compose.voice')"
+        :placeholder="t('wiki.work.voiceActor')"
         class="min-w-0 flex-1"
         @update:model-value="next => cast.setVoice(voice, next)"
       />
@@ -49,13 +50,13 @@
         :model-value="voice.value.versions.map(item => item.id)"
         :options="options"
         :max-visible="1"
-        placeholder="原版"
-        aria-label="适用版本"
+        :placeholder="t('wiki.work.original')"
+        :aria-label="t('wiki.field.qualifier.version')"
         class="w-24 shrink-0"
         @update:model-value="ids => cast.setVersions(voice, chosen(ids))"
       />
       <IconButton
-        label="删除配音"
+        :label="t('wiki.work.removeVoice')"
         variant="ghost"
         tone="neutral"
         class="shrink-0"
@@ -66,7 +67,7 @@
     </Inline>
     <Button variant="link" size="sm" class="self-start" @click="add">
       <template #icon><Plus /></template>
-      添加配音
+      {{ t('wiki.work.addVoice') }}
     </Button>
     <WikiFieldBefore
       v-if="altered && cast.field('CREDIT')"

@@ -42,7 +42,7 @@
           :to="`${detail}?panel=undo`"
           class="text-xs opacity-0 hn-transition group-focus-within/history:opacity-100 group-hover/history:opacity-100 max-md:opacity-100"
         >
-          {{ t('wiki.history.undo') }}
+          {{ t('common.undo') }}
         </Link>
         <Text v-if="change.reverted_at" as="span" size="xs" tone="muted">
           {{ t('wiki.history.reverted') }}

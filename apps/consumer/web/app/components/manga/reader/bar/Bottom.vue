@@ -32,9 +32,18 @@
     settings: [event: Event]
   }>()
 
+  const { t } = useLocaleText()
   const ends = computed(() => {
-    const previous = { key: 'previous', label: `上一${props.noun}`, enabled: props.hasPrevious }
-    const next = { key: 'next', label: `下一${props.noun}`, enabled: props.hasNext }
+    const previous = {
+      key: 'previous',
+      label: t('manga.reader.previous', { noun: props.noun }),
+      enabled: props.hasPrevious,
+    }
+    const next = {
+      key: 'next',
+      label: t('manga.reader.next', { noun: props.noun }),
+      enabled: props.hasNext,
+    }
     return props.direction === 'rtl' ? [next, previous] : [previous, next]
   })
 
@@ -44,16 +53,16 @@
   }
 
   const tools = computed(() => [
-    { key: 'directory', label: '目录', icon: List, run: () => emit('directory') },
+    { key: 'directory', label: t('common.toc'), icon: List, run: () => emit('directory') },
     {
       key: 'mode',
-      label: props.mode === 'scroll' ? '条漫' : '翻页',
+      label: props.mode === 'scroll' ? t('manga.reader.scroll') : t('common.reader.paged'),
       icon: props.mode === 'scroll' ? ScrollText : BookOpen,
       run: () => emit('toggleMode'),
     },
     {
       key: 'settings',
-      label: '设置',
+      label: t('common.settings'),
       icon: Settings2,
       run: (event: Event) => emit('settings', event),
     },

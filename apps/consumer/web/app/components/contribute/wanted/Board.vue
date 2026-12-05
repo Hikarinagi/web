@@ -12,6 +12,7 @@
   }>()
   defineSlots<{ item(props: { item: T }): unknown }>()
   const search = defineModel<string>('search', { required: true })
+  const { t } = useLocaleText()
 
   const BATCH = 12
   const batch = ref(0)
@@ -52,7 +53,7 @@
         @click="batch = (batch + 1) % batches"
       >
         <RefreshCw />
-        换一批
+        {{ t('contribute.board.more') }}
       </Button>
     </Inline>
     <Grid v-if="shown.length" :cols="3" class="gap-3 @lg:grid-cols-4 @3xl:grid-cols-6">

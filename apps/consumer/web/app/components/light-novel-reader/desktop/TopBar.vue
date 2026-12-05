@@ -20,6 +20,7 @@
 
   const { shell, settings, tour } = useReader()
   const { medium, wide, stored, drawer, fullscreen } = shell
+  const { t } = useLocaleText()
 
   const series = computed(() => getLightNovelTitle(props.data.light_novel))
   const leftOpen = computed(() => (medium.value ? stored.value.left : drawer.value === 'left'))
@@ -41,7 +42,7 @@
     </Heading>
     <Inline :wrap="false" align="center" gap="sm" class="min-w-0 flex-1">
       <IconButton
-        label="返回分卷详情"
+        :label="t('lightNovelReader.backToVolume')"
         :as="NuxtLink"
         :to="`/light-novel-volumes/${data.volume.id}`"
       >
@@ -58,7 +59,7 @@
       <template v-if="data.reader">
         <LightNovelReaderBookmarkToggle />
         <IconButton
-          label="导航"
+          :label="t('lightNovelReader.navigation.label')"
           data-tour="navigation"
           :variant="leftOpen ? 'soft' : 'ghost'"
           :aria-pressed="leftOpen"
@@ -67,7 +68,7 @@
           <PanelLeft aria-hidden="true" />
         </IconButton>
         <IconButton
-          label="阅读设置"
+          :label="t('common.reader.settings')"
           data-tour="settings"
           :variant="settingsOpen ? 'soft' : 'ghost'"
           :aria-pressed="settingsOpen"
@@ -75,12 +76,22 @@
         >
           <Type aria-hidden="true" />
         </IconButton>
-        <IconButton label="专注模式" variant="ghost" @click="shell.toggleFocus()">
+        <IconButton
+          :label="t('lightNovelReader.focus.label')"
+          variant="ghost"
+          @click="shell.toggleFocus()"
+        >
           <Focus aria-hidden="true" />
         </IconButton>
         <IconButton
           v-if="fullscreen.isSupported.value"
-          :label="fullscreen.isFullscreen.value ? '退出全屏' : '全屏'"
+          :label="
+            t(
+              fullscreen.isFullscreen.value
+                ? 'common.reader.exitFullscreen'
+                : 'common.reader.fullscreen',
+            )
+          "
           :variant="fullscreen.isFullscreen.value ? 'soft' : 'ghost'"
           :aria-pressed="fullscreen.isFullscreen.value"
           @click="fullscreen.toggle()"
@@ -90,7 +101,7 @@
         </IconButton>
         <IconButton
           v-if="settings.device.value.showGuide && settings.device.value.flow === 'paged'"
-          label="操作指引"
+          :label="t('lightNovelReader.guide')"
           variant="ghost"
           data-tour="guide"
           @click="tour.start()"

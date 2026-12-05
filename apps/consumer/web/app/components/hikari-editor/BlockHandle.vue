@@ -28,6 +28,7 @@
   defineOptions({ name: 'HikariEditorBlockHandle' })
 
   const props = defineProps<{ editor: Editor | null }>()
+  const { t } = useLocaleText()
 
   const breakpoints = useBreakpoints(breakpointsTailwind)
   const roomy = breakpoints.greaterOrEqual('lg')
@@ -96,7 +97,7 @@
 
     const actions: EditorMenuGroup = { items: BLOCK_ACTION_ITEMS }
     if (!canConvertBlock(editor, at)) return [actions]
-    return [{ label: '转换为', items: BLOCK_CONVERT_ITEMS }, actions]
+    return [{ label: t('hikariEditor.block.convert'), items: BLOCK_CONVERT_ITEMS }, actions]
   })
 
   function onSelect(id: string) {
@@ -167,9 +168,9 @@
     >
       <div class="hikari-block-handle" :data-shown="shown">
         <button
-          v-tooltip="{ content: '在下方插入', side: 'left' }"
+          v-tooltip="{ content: t('hikariEditor.block.insertBelow'), side: 'left' }"
           type="button"
-          aria-label="在下方插入"
+          :aria-label="t('hikariEditor.block.insertBelow')"
           draggable="false"
           class="hikari-block-handle__btn"
           @mousedown.prevent
@@ -179,9 +180,9 @@
         </button>
         <div
           ref="gripRef"
-          v-tooltip="{ content: '拖动以移动，点击打开菜单', side: 'left' }"
+          v-tooltip="{ content: t('hikariEditor.block.grip'), side: 'left' }"
           role="button"
-          aria-label="拖动以移动，点击打开菜单"
+          :aria-label="t('hikariEditor.block.grip')"
           class="hikari-block-handle__btn hikari-block-handle__grip"
           :data-open="menuOpen"
           @pointerdown="onPointerDown"

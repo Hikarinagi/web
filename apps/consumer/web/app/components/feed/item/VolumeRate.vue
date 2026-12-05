@@ -9,7 +9,7 @@
     () =>
       props.item.volume_ref.name_cn ||
       props.item.volume_ref.name ||
-      t('feed.volumeRate.number', { number: props.item.volume_ref.volume_number ?? '?' }),
+      t('common.volumeNumber', { number: props.item.volume_ref.volume_number ?? '?' }),
   )
 </script>
 

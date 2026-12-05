@@ -19,28 +19,42 @@
     purpose: 'mine' | 'review'
   }>()
   const page = defineModel<number>('page', { required: true })
+  const { t } = useLocaleText()
 
   type Row = BackendNovelProjectListItem
 
   const kindLabel = (row: Row) =>
     row.mode === 'TRANSLATION'
-      ? `${PROJECT_MODE_LABEL.TRANSLATION}：${langLabel(row.source_lang)} → ${langLabel(row.target_lang)}`
-      : `${PROJECT_MODE_LABEL.ENTRY}：${langLabel(row.source_lang)}`
+      ? t('workbench.projectMode.withLangs', {
+          mode: t(PROJECT_MODE_LABEL.TRANSLATION!),
+          source: langLabel(row.source_lang),
+          target: langLabel(row.target_lang),
+        })
+      : t('workbench.projectMode.withSource', {
+          mode: t(PROJECT_MODE_LABEL.ENTRY!),
+          source: langLabel(row.source_lang),
+        })
   const percent = (row: Row) =>
     row.progress.segments ? Math.floor((row.progress.done * 100) / row.progress.segments) : 0
 
   const columns = computed<DataTableColumn<Row>[]>(() => [
-    { key: 'volume', label: '作品' },
-    { key: 'mode', label: '类型', accessor: kindLabel, cellClass: 'text-muted' },
+    { key: 'volume', label: t('common.works') },
+    {
+      key: 'mode',
+      label: t('common.type'),
+      accessor: kindLabel,
+      cellClass: 'text-muted',
+    },
     ...(props.purpose === 'mine'
       ? [
-          { key: 'progress', label: '进度' },
-          { key: 'status', label: '状态' },
+          { key: 'progress', label: t('workbench.project.table.progress') },
+          { key: 'status', label: t('common.status') },
         ]
-      : [{ key: 'owner', label: '发起人' }]),
+      : [{ key: 'owner', label: t('workbench.role.OWNER') }]),
     {
       key: 'last_activity_at',
-      label: props.purpose === 'mine' ? '最近更新' : '提交时间',
+      label:
+        props.purpose === 'mine' ? t('workbench.project.table.updated') : t('common.submittedAt'),
       field: 'last_activity_at',
       format: value => timeFormat(value as string),
       cellClass: 'text-muted',
@@ -86,7 +100,9 @@
         />
         <Text size="xs" tone="muted" class="tabular-nums">{{ percent(row) }}%</Text>
       </Inline>
-      <Text v-else size="sm" tone="muted">{{ row.progress.chapters }} 章</Text>
+      <Text v-else size="sm" tone="muted">
+        {{ t('workbench.novel.status.chapters', { count: row.progress.chapters }) }}
+      </Text>
     </template>
     <template #cell-status="{ row }">
       <WorkbenchProjectStatusTag :status="row.status" />

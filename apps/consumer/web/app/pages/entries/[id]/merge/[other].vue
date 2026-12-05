@@ -5,11 +5,12 @@
     layout: 'creator',
     middleware: ['auth', 'wiki-editor-content-limit'],
     floatingToolbar: false,
-    title: '合并',
+    title: 'common.merge',
     fill: true,
   })
 
   const route = useRoute()
+  const { t } = useLocaleText()
   const request = computed(
     () =>
       `/api/pages/entries/${String(route.params.id)}/merge/${String(route.params.other)}` as `/api/pages/${string}`,
@@ -20,9 +21,12 @@
     crumbs: () =>
       data.value
         ? [
-            { label: data.value.kept.label || '未命名', to: `/entries/${data.value.kept.id}/edit` },
-            { label: '合并', to: `/entries/${data.value.kept.id}/merge` },
-            { label: data.value.merged.label || '未命名' },
+            {
+              label: data.value.kept.label || t('common.untitled'),
+              to: `/entries/${data.value.kept.id}/edit`,
+            },
+            { label: t('common.merge'), to: `/entries/${data.value.kept.id}/merge` },
+            { label: data.value.merged.label || t('common.untitled') },
           ]
         : undefined,
   })

@@ -12,6 +12,7 @@
   const values = reactive({ reason: '' })
   const submitting = ref(false)
   const bus = useWikiSavedBus()
+  const { t } = useLocaleText()
 
   watch(open, next => {
     if (!next) return
@@ -31,9 +32,9 @@
         },
       })
       bus.emit(result.entries)
-      toast.success('已恢复条目', {
+      toast.success(t('wiki.editor.restored'), {
         action: {
-          label: '查看本次修改',
+          label: t('wiki.editor.viewSaved'),
           onClick: () => void navigateTo(`/create/wiki/changes/${result.edit_id}`),
         },
       })
@@ -46,7 +47,7 @@
 </script>
 
 <template>
-  <Dialog v-model:open="open" title="恢复条目" size="sm" :locked="submitting">
+  <Dialog v-model:open="open" :title="t('wiki.editor.restoreEntry')" size="sm" :locked="submitting">
     <template #content>
       <Form
         ref="form"
@@ -55,16 +56,18 @@
         :disabled="submitting"
         @submit="submit"
       >
-        <FormField name="reason" label="理由" required>
+        <FormField name="reason" :label="t('wiki.editor.reason')" required>
           <Textarea v-model="values.reason" :min-rows="2" />
         </FormField>
       </Form>
     </template>
     <template #footer>
       <Button variant="ghost" tone="neutral" :disabled="submitting" @click="open = false">
-        取消
+        {{ t('common.cancel') }}
       </Button>
-      <Button :loading="submitting" @click="form?.submit()">恢复</Button>
+      <Button :loading="submitting" @click="form?.submit()">
+        {{ t('common.restore') }}
+      </Button>
     </template>
   </Dialog>
 </template>

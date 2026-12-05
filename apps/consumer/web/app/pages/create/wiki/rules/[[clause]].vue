@@ -5,11 +5,12 @@
     layout: 'creator',
     middleware: 'auth',
     floatingToolbar: false,
-    title: '编辑规范',
+    title: 'common.editRules',
     key: () => '/create/wiki/rules',
     fill: true,
   })
 
+  const { t } = useLocaleText()
   const route = useRoute()
   const clause = computed(() =>
     typeof route.params.clause === 'string' && route.params.clause ? route.params.clause : null,
@@ -19,9 +20,9 @@
     { key: 'wiki-rules', dedupe: 'defer', getCachedData: reusePayload },
   )
   useCreatorPage({
-    title: '编辑规范',
+    title: t('common.editRules'),
     crumbs: () => [
-      { label: '编辑规范', to: '/create/wiki/rules' },
+      { label: t('common.editRules'), to: '/create/wiki/rules' },
       ...(clause.value ? [{ label: clause.value }] : []),
     ],
     loading: () => status.value === 'pending',

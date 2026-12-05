@@ -28,7 +28,7 @@ export function useDownloadCard(
       name: translate('common.downloadCard'),
       description: translate('download.card.description'),
       details: [
-        translate('download.card.held', { count: cards.available }),
+        translate('common.held', { count: cards.available }),
         translate('download.card.purchased', { count: cards.purchased }),
         translate('common.permanent'),
       ],

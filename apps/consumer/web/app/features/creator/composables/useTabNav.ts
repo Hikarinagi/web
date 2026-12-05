@@ -23,7 +23,8 @@ export function useTabNav() {
     if (resourceKey(target) === resourceKey(router.currentRoute.value.fullPath))
       return router.push(target)
     const resolved = router.resolve(target)
-    store.open(resolved.fullPath, (resolved.meta.title as string | undefined) ?? '')
+    const title = resolved.meta.title
+    store.open(resolved.fullPath, title ? translate(title) : '')
   }
 
   async function resolveTarget(fullPath: string) {

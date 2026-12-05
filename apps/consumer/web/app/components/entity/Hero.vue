@@ -26,7 +26,7 @@
   const { t } = useLocaleText()
   const gender = computed(() => {
     const code = props.kind === 'character' ? entityGender(props.entity) : null
-    return code ? t(`entity.character.genders.${code}`) : null
+    return code ? t(`common.gender.${code}`) : null
   })
   const meta = computed(() => entityHeroMeta(props.kind, props.entity))
   const aliases = computed(() => cleanAliases(props.entity.aliases))

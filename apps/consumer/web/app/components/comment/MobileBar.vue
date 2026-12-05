@@ -9,7 +9,7 @@
 
   defineOptions({ name: 'CommentMobileBar' })
 
-  // 只在 CommentSection(provide thread)内、且页面 provide 了动作上下文时渲染，故断言非空
+  const { t } = useLocaleText()
   const actions = inject(COMMENT_DETAIL_ACTIONS_KEY)!
   const thread = inject(COMMENT_THREAD_KEY)!
   const { emojiSets, posting, replyTarget, postRoot, postReply, setReplyTarget } = thread
@@ -35,7 +35,9 @@
     return a ? displayName(a) : null
   })
   const placeholder = computed(() =>
-    replyToName.value ? `回复 @${replyToName.value}…` : '写下你的评论…',
+    replyToName.value
+      ? t('comment.replyTo', { name: replyToName.value })
+      : t('comment.placeholder'),
   )
 
   async function expand() {
@@ -62,7 +64,6 @@
     }
   }
 
-  // 在评论列表点「回复」会设 replyTarget → 自动展开底栏 composer
   watch(replyTarget, target => {
     if (target) void expand()
   })
@@ -102,7 +103,7 @@
         :tone="view.liked ? 'accent' : 'neutral'"
         :loading="busy"
         :disabled="busy"
-        aria-label="赞"
+        :aria-label="t('common.like')"
         pill
         class="h-9! shrink-0 px-3!"
         @click="like"

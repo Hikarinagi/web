@@ -61,7 +61,7 @@
       size="sm"
       @click="emit('navigate')"
     >
-      {{ t('inbox.viewProfile') }}
+      {{ t('notifications.viewProfile') }}
     </Button>
   </Stack>
 </template>

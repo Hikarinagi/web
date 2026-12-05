@@ -11,6 +11,7 @@
 
   const { engine, highlights } = useReader()
   const { inspector, entries, preview } = highlights
+  const { t } = useLocaleText()
   const found = computed(
     () =>
       entries.value.find(item => item.id === inspector.id) ??
@@ -64,16 +65,19 @@
   async function copyQuote() {
     if (!entry.value) return
     await copy(entry.value.quote)
-    toast.success('已复制引文')
+    toast.success(t('lightNovelReader.highlight.copiedQuote'))
   }
 
   function remove() {
     const current = entry.value
     if (!current) return
     highlights.remove(current.id)
-    toast.success('已删除高亮', {
+    toast.success(t('lightNovelReader.highlight.deleted'), {
       duration: 5000,
-      action: { label: '撤销', onClick: () => highlights.restore(current) },
+      action: {
+        label: t('common.undo'),
+        onClick: () => highlights.restore(current),
+      },
     })
   }
 </script>
@@ -88,11 +92,11 @@
     >
       {{ entry.quote }}
     </Text>
-    <Inline gap="xs" role="group" aria-label="高亮颜色">
+    <Inline gap="xs" role="group" :aria-label="t('lightNovelReader.highlight.colors')">
       <IconButton
         v-for="color in HIGHLIGHT_COLORS"
         :key="color.value"
-        :label="color.label"
+        :label="t(color.label)"
         size="sm"
         :variant="entry.color === color.value ? 'soft' : 'ghost'"
         tone="neutral"
@@ -107,19 +111,23 @@
         ref="field"
         v-model="draft.text"
         :autosize="{ minRows: 4, maxRows: 16 }"
-        aria-label="笔记"
+        :aria-label="t('lightNovelReader.note')"
       />
-      <Text v-if="entry.failed" size="xs" tone="muted">未同步，联网后会自动重试</Text>
-      <Text v-else-if="saved" size="xs" tone="muted">已自动保存</Text>
+      <Text v-if="entry.failed" size="xs" tone="muted">
+        {{ t('lightNovelReader.highlight.retrying') }}
+      </Text>
+      <Text v-else-if="saved" size="xs" tone="muted">
+        {{ t('lightNovelReader.highlight.saved') }}
+      </Text>
     </Stack>
     <Inline gap="sm">
       <Button variant="ghost" tone="neutral" size="sm" @click="copyQuote">
         <template #icon><Copy aria-hidden="true" /></template>
-        复制引文
+        {{ t('lightNovelReader.highlight.copyQuote') }}
       </Button>
       <Button variant="ghost" tone="danger" size="sm" @click="remove">
         <template #icon><Trash2 aria-hidden="true" /></template>
-        删除
+        {{ t('common.delete') }}
       </Button>
     </Inline>
   </Stack>

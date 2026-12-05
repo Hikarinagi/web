@@ -36,11 +36,12 @@
   const editor = inject(ENTRY_EDITOR)!
   const route = useRoute()
   const nav = usePageNav()
+  const { t } = useLocaleText()
   const moved = computed(() =>
     props.item.moved === null
       ? null
       : (editor.members.value.find(member => member.id === props.item.moved)?.entry?.label ??
-        '未命名'),
+        t('common.untitled')),
   )
   const root = useTemplateRef<ComponentPublicInstance>('root')
   onMounted(() =>
@@ -72,7 +73,6 @@
   )
   const shape = computed(() => props.definition.shape)
   const type = computed(() => editor.typeOf(props.entry))
-  const { t } = useLocaleText()
   const long = computed(() => LONG_PROPERTIES.includes(props.definition.property))
   const rating = computed(() => {
     const media = value.value.media
@@ -150,13 +150,15 @@
   >
     <Inline v-if="inactive" gap="sm" align="center" :wrap="false" class="min-h-9">
       <Text size="sm" tone="muted" class="min-w-0 flex-1 truncate line-through">
-        {{ valueText({ ...item.value, property: definition.property }, type) || '空' }}
+        {{
+          valueText({ ...item.value, property: definition.property }, type) || t('wiki.field.blank')
+        }}
       </Text>
       <Text v-if="item.state === 'moved_out' && moved" size="xs" tone="muted" class="shrink-0">
-        移到「{{ moved }}」
+        {{ t('wiki.field.movedTo', { name: moved }) }}
       </Text>
       <IconButton
-        label="恢复"
+        :label="t('common.restore')"
         variant="ghost"
         tone="neutral"
         size="sm"

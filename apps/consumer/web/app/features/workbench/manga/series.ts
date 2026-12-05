@@ -27,8 +27,10 @@ export function seriesHead(series: Series): { title: string; cover: string | nul
 export function projectEpisode(project: Episode): string {
   if (!project.placement_complete) {
     return project.placement && project.placement.kind !== 'unknown'
-      ? `${placementHeading(project.placement)}（待确认）`
-      : '位置待定'
+      ? translate('workbench.manga.series.unconfirmed', {
+          heading: placementHeading(project.placement),
+        })
+      : translate('workbench.manga.series.unplaced')
   }
   return mangaChapterHeading({
     chapter_type: project.scope === 'VOLUME' ? 'VOLUME' : project.chapter_type,

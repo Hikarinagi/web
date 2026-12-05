@@ -47,7 +47,12 @@
     <template #icon><EyeOff /></template>
     {{ t('nsfw.blurred') }}
   </Button>
-  <DropdownMenu v-else-if="shown" :key="String(masked)" :label="t('nsfw.menu')" align="start">
+  <DropdownMenu
+    v-else-if="shown"
+    :key="String(masked)"
+    :label="t('common.imageDisplay')"
+    align="start"
+  >
     <Button v-if="masked" v-bind="$attrs" variant="soft" tone="neutral" size="sm">
       <template #icon><EyeOff /></template>
       {{ t('nsfw.blurred') }}
@@ -55,7 +60,7 @@
     <IconButton
       v-else
       v-bind="$attrs"
-      :label="t('nsfw.menu')"
+      :label="t('common.imageDisplay')"
       variant="soft"
       tone="neutral"
       size="sm"

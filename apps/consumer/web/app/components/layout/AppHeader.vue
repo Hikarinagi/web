@@ -134,7 +134,7 @@
         </template>
         <template v-else-if="auth.loaded && !auth.loading">
           <IconButton
-            :label="t('layout.header.login')"
+            :label="t('common.login')"
             :tooltip="false"
             pill
             class="lg:hidden"
@@ -144,9 +144,9 @@
           </IconButton>
           <Inline gap="sm" class="hidden lg:flex lg:gap-4">
             <Button :as="NuxtLink" :to="loginTo" variant="ghost" tone="neutral">
-              {{ t('layout.header.login') }}
+              {{ t('common.login') }}
             </Button>
-            <Button :as="NuxtLink" :to="registerTo">{{ t('layout.header.register') }}</Button>
+            <Button :as="NuxtLink" :to="registerTo">{{ t('common.register') }}</Button>
           </Inline>
         </template>
         <Space v-else size="xs" class="size-9 lg:w-37" />

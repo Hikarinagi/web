@@ -24,6 +24,7 @@
     blur: []
     move: [target: 'next' | 'prev' | 'empty']
   }>()
+  const { t } = useLocaleText()
 
   const input = useTemplateRef<InstanceType<typeof Textarea>>('input')
 
@@ -87,7 +88,13 @@
     >
       <ImageIcon v-if="segment.kind === 'IMAGE'" class="size-4" aria-hidden="true" />
       <Minus v-else class="size-4" aria-hidden="true" />
-      <Text size="xs" tone="muted">{{ segment.kind === 'IMAGE' ? '插图' : '分隔' }}</Text>
+      <Text size="xs" tone="muted">
+        {{
+          segment.kind === 'IMAGE'
+            ? t('workbench.novel.import.image')
+            : t('workbench.novel.import.divider')
+        }}
+      </Text>
     </Inline>
   </Inline>
   <Inline
@@ -97,7 +104,7 @@
     :wrap="false"
     :role="readonly ? 'button' : undefined"
     :tabindex="readonly ? 0 : undefined"
-    :aria-label="readonly ? `选择第 ${number} 段` : undefined"
+    :aria-label="readonly ? t('workbench.novel.translate.select', { number }) : undefined"
     :class="
       cn(
         'border-b border-line px-5 py-3.5',
@@ -123,7 +130,11 @@
       </Inline>
       <AvatarStack
         v-if="editors?.length"
-        v-tooltip="`${editors.map(user => displayName(user)).join('、')}正在编辑`"
+        v-tooltip="
+          t('workbench.novel.translate.editing', {
+            names: editors.map(user => displayName(user)).join(t('common.listSeparator')),
+          })
+        "
         :users="editors"
         :max="1"
         size="sm"
@@ -145,7 +156,9 @@
       />
       <Stack gap="xs" class="min-w-0 flex-1 max-lg:w-full">
         <WorkbenchMarkupText v-if="readonly && text" :text="text" :tags="segment.tags" tagged />
-        <Text v-else-if="readonly" tone="faint" class="leading-loose">尚未翻译</Text>
+        <Text v-else-if="readonly" tone="faint" class="leading-loose">
+          {{ t('workbench.novel.translate.empty') }}
+        </Text>
         <Textarea
           v-else
           ref="input"
@@ -153,8 +166,8 @@
           variant="bare"
           :autosize="{ minRows: 1 }"
           :data-segment-input="segment.id"
-          :aria-label="`第 ${number} 段译文`"
-          placeholder="尚未翻译"
+          :aria-label="t('workbench.novel.translate.input', { number })"
+          :placeholder="t('workbench.novel.translate.empty')"
           :class="cn('p-0 leading-loose', machine && !active && 'text-muted')"
           @update:model-value="value => emit('update', value ?? '')"
           @focus="emit('focus')"
@@ -172,9 +185,15 @@
           gap="xs"
           align="center"
         >
-          <Tag v-if="segment.state === 10" size="sm" tone="danger">需修改</Tag>
-          <Tag v-if="machine" size="sm" tone="warning" variant="outline">未经修改的 AI 翻译</Tag>
-          <Tag v-if="save === 'error'" size="sm" tone="danger" variant="outline">保存失败</Tag>
+          <Tag v-if="segment.state === 10" size="sm" tone="danger">
+            {{ t('workbench.segmentState.needsWork') }}
+          </Tag>
+          <Tag v-if="machine" size="sm" tone="warning" variant="outline">
+            {{ t('workbench.editor.stats.unedited') }}
+          </Tag>
+          <Tag v-if="save === 'error'" size="sm" tone="danger" variant="outline">
+            {{ t('workbench.novel.entry.status.error') }}
+          </Tag>
           <Text
             v-for="(issue, i) in issues"
             :key="i"

@@ -13,8 +13,7 @@
   const { definitions } = useWikiDefinitions()
 
   const labelOf = (id: number) =>
-    props.preview.entries.find(entry => entry.entry_id === id)?.label_before ||
-    t('wiki.check.untitled')
+    props.preview.entries.find(entry => entry.entry_id === id)?.label_before || t('common.untitled')
   const typeOf = (id: number) => props.preview.entries.find(entry => entry.entry_id === id)?.type
   const propertyOf = (entry: number, property: string) =>
     definitions.value

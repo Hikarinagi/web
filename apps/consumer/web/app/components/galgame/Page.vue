@@ -91,7 +91,7 @@
     [
       { id: 'intro', label: t('common.intro'), shown: true },
       { id: 'cast', label: t('common.kind.character'), shown: props.data.characters.length > 0 },
-      { id: 'reviews', label: t('galgame.nav.reviews'), shown: true },
+      { id: 'reviews', label: t('common.rate.content'), shown: true },
       { id: 'releases', label: t('galgame.nav.releases'), shown: true },
       {
         id: 'credits',

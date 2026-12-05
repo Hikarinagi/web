@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { versionName } from '~/features/wiki/history'
+  import { versionName } from '~/features/wiki/version-name'
   import type { VersionPageData } from '~~/server/api/pages/entries/[id]/history/[revision].get'
 
   definePageMeta({
@@ -7,10 +7,11 @@
     middleware: ['auth', 'wiki-editor-content-limit'],
     floatingToolbar: false,
     fill: true,
-    title: '单个版本',
+    title: 'entries.revision.title',
   })
 
   const route = useRoute()
+  const { t } = useLocaleText()
   const request = computed(
     () =>
       `/api/pages/entries/${String(route.params.id)}/history/${String(route.params.revision)}` as `/api/pages/${string}`,
@@ -20,16 +21,19 @@
     loading: () => status.value === 'pending',
     title: () =>
       data.value
-        ? `${data.value.entry.label || '未命名'}：${versionName(data.value.version.created_at)}`
+        ? t('entries.titled', {
+            label: data.value.entry.label || t('common.untitled'),
+            title: versionName(data.value.version.created_at),
+          })
         : undefined,
     crumbs: () =>
       data.value
         ? [
             {
-              label: data.value.entry.label || '未命名',
+              label: data.value.entry.label || t('common.untitled'),
               to: `/entries/${data.value.entry.id}/edit`,
             },
-            { label: '修改记录', to: `/entries/${data.value.entry.id}/history` },
+            { label: t('wiki.history.title'), to: `/entries/${data.value.entry.id}/history` },
             { label: versionName(data.value.version.created_at) },
           ]
         : undefined,

@@ -9,7 +9,7 @@
 
   defineOptions({ name: 'CommentComposer' })
 
-  withDefaults(
+  const props = withDefaults(
     defineProps<{
       emojiSets?: CommentEmojiSets
       collapsible?: boolean
@@ -24,7 +24,7 @@
       emojiSets: () => [],
       collapsible: false,
       replyToName: null,
-      placeholder: '写下你的评论…',
+      placeholder: undefined,
       submitting: false,
       rows: 3,
       overlayEnabled: true,
@@ -41,6 +41,9 @@
     ]
     cancel: []
   }>()
+
+  const { t } = useLocaleText()
+  const placeholderText = computed(() => props.placeholder ?? t('comment.placeholder'))
 
   const auth = useAuthStore()
   const { requireLogin } = useAuthGate()
@@ -73,7 +76,7 @@
         <Inline gap="xs" class="mb-2 text-xs text-muted">
           <CornerDownRight class="size-3.5 shrink-0" />
           <Text as="span" size="xs">
-            回复
+            {{ t('comment.reply') }}
             <Text as="span" size="xs" tone="accent" weight="medium">@{{ replyToName }}</Text>
           </Text>
         </Inline>
@@ -93,7 +96,7 @@
           @click="requireLogin"
         >
           <Text size="sm" class="leading-normal text-(--editor-placeholder-color)">
-            {{ placeholder }}
+            {{ placeholderText }}
           </Text>
         </Card>
         <CommentEditor
@@ -101,7 +104,7 @@
           ref="editorRef"
           :collapsible="collapsible"
           :reply-to-name="replyToName"
-          :placeholder="placeholder"
+          :placeholder="placeholderText"
           :submitting="submitting"
           :rows="rows"
           :overlay-enabled="overlayEnabled"

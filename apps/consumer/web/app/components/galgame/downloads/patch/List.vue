@@ -41,17 +41,17 @@
   const selects = computed(() => [
     {
       key: 'type',
-      label: t('galgame.downloads.patch.type'),
+      label: t('common.type'),
       options: patchTypeOptions(rows.value.flatMap(row => row.type)),
     },
     {
       key: 'language',
-      label: t('galgame.facts.language'),
+      label: t('common.language'),
       options: patchLanguageOptions(rows.value.flatMap(row => row.language)),
     },
     {
       key: 'platform',
-      label: t('galgame.facts.platform'),
+      label: t('common.platform'),
       options: patchPlatformOptions(rows.value.flatMap(row => row.platform)),
     },
   ])
@@ -68,7 +68,7 @@
     },
     {
       key: 'type',
-      label: t('galgame.downloads.patch.type'),
+      label: t('common.type'),
       accessor: row => typeText(row.type),
       filterValue: (row, value) => row.type.includes(String(value)),
       headerClass: 'max-md:hidden',
@@ -76,7 +76,7 @@
     },
     {
       key: 'language',
-      label: t('galgame.facts.language'),
+      label: t('common.language'),
       accessor: row => patchLanguages(row.language),
       filterValue: (row, value) => row.language.includes(String(value)),
       headerClass: 'max-md:hidden',
@@ -84,7 +84,7 @@
     },
     {
       key: 'platform',
-      label: t('galgame.facts.platform'),
+      label: t('common.platform'),
       accessor: row => patchPlatforms(row.platform),
       filterValue: (row, value) => row.platform.includes(String(value)),
       headerClass: 'max-md:hidden',
@@ -92,7 +92,7 @@
     },
     {
       key: 'size',
-      label: t('galgame.downloads.table.size'),
+      label: t('common.size'),
       align: 'end',
       sortable: true,
       accessor: row => patchSizeBytes(row.size),
@@ -109,7 +109,7 @@
     },
     {
       key: 'updated_at',
-      label: t('galgame.downloads.table.updated'),
+      label: t('common.updatedAt'),
       sortable: true,
       accessor: row => new Date(row.updated_at),
       headerClass: 'max-md:hidden whitespace-nowrap',
@@ -117,7 +117,7 @@
     },
     {
       key: 'actions',
-      label: t('galgame.downloads.table.actions'),
+      label: t('common.actions'),
       align: 'end',
       pin: 'end',
       filterable: false,

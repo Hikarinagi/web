@@ -59,7 +59,7 @@
             :model-value="search.query"
             variant="secondary"
             :loading="search.loading"
-            :aria-label="t('layout.search.label')"
+            :aria-label="t('common.search')"
             :placeholder="t('layout.search.placeholder')"
             role="combobox"
             aria-expanded="true"

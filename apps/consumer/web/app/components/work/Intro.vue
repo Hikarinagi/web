@@ -25,6 +25,7 @@
   )
 
   const open = ref(false)
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -32,11 +33,11 @@
     <Text v-if="text" :size="size" class="leading-relaxed wrap-anywhere whitespace-pre-line">
       {{ text }}
     </Text>
-    <Empty v-else :size="size === 'sm' ? 'sm' : 'md'" title="暂无简介">
+    <Empty v-else :size="size === 'sm' ? 'sm' : 'md'" :title="t('work.intro.empty')">
       <template #actions>
         <Button :as="NuxtLink" :to="editTo" target="_blank" size="sm">
           <template #icon><SquarePen /></template>
-          我来补充
+          {{ t('work.intro.contribute') }}
         </Button>
       </template>
     </Empty>
@@ -45,7 +46,7 @@
       <CollapsibleTrigger as-child>
         <Button variant="link" size="sm">
           <template #trailing><DisclosureIcon /></template>
-          {{ open ? '收起日文原文' : '展开日文原文' }}
+          {{ open ? t('work.intro.hideOriginal') : t('work.intro.showOriginal') }}
         </Button>
       </CollapsibleTrigger>
       <CollapsibleContent>

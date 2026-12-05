@@ -11,19 +11,13 @@ export default {
     manga: '热门完结作品',
   },
   weekday: '周{day}',
-  yen: '{amount} 日元',
-  chapter: '第 {number} 话',
   readTo: '读到{volume}',
   readProgress: '读到第 {number} 卷，共 {total} 卷',
   similar: '与《{title}》相似',
   hotThisWeek: '本周热门',
   forYou: '为你推荐',
-  continueReading: '继续阅读',
-  volumeCount: '共 {count} 卷',
   volumeStage: '新卷与即将发售',
-  screenshot: '{title} 的游戏画面',
   untitled: {
-    lightNovel: '轻小说 #{id}',
     manga: '漫画 #{id}',
   },
   galgame: {
@@ -45,7 +39,6 @@ export default {
     chapterCount: '共 {count} 话',
   },
   volumeFeature: {
-    read: '阅读',
     viewVolume: '查看本卷',
     viewSeries: '查看系列',
   },

@@ -14,6 +14,7 @@
     }>(),
     { preload: false, preview: false, width: 360 },
   )
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -42,7 +43,7 @@
       :aria-label="alt"
     >
       <BookImage class="size-6" />
-      <Text size="xs" tone="faint">暂无封面</Text>
+      <Text size="xs" tone="faint">{{ t('common.noCover') }}</Text>
     </Stack>
     <Stack
       gap="none"

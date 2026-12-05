@@ -28,15 +28,12 @@
       replyToName?: string | null
       initialAttachments?: MediaValue[]
       rows?: number
-      // overlay(贴纸/提及浮层)host 是否渲染。overlay 状态是模块级单例，同页多个编辑器实例
-      // 会有多个 host 抢同一份状态(失活 host 的 mousedown 会抢先关掉浮层)。调用方需保证
-      // 同一时刻只有一个编辑器开启 overlay(见 CommentSection:顶部仅在 !showDock 时开启)。
       overlayEnabled?: boolean
     }>(),
     {
-      placeholder: '说点什么…',
-      submitLabel: '评论',
-      cancelLabel: '取消',
+      placeholder: undefined,
+      submitLabel: undefined,
+      cancelLabel: undefined,
       showCancel: false,
       autofocus: false,
       collapsible: false,
@@ -56,6 +53,11 @@
     ]
     cancel: []
   }>()
+
+  const { t } = useLocaleText()
+  const placeholderText = computed(() => props.placeholder ?? t('comment.editor.placeholder'))
+  const submitText = computed(() => props.submitLabel ?? t('comment.editor.submit'))
+  const cancelText = computed(() => props.cancelLabel ?? t('common.cancel'))
 
   const {
     editor,
@@ -80,7 +82,7 @@
     initialContent: props.initialContent,
     documentEmojiSets: () => props.documentEmojiSets,
     initialSummaries: () => props.initialSummaries,
-    placeholder: props.placeholder,
+    placeholder: placeholderText.value,
     autofocus: props.autofocus,
     isSubmitting: () => props.submitting ?? false,
     initialAttachments: () => props.initialAttachments,
@@ -104,8 +106,6 @@
   watch(focused, f => {
     if (f) opened.value = true
   })
-  // 点「回复」(reply-to-name 由空变为有)时主动聚焦：autofocus 只在编辑器创建时触发，dock
-  // 已挂载(滚动已显示)时不会重新创建，需在此补焦点。仅非空时触发，避免取消(变 null)抢焦点。
   watch(
     () => props.replyToName,
     name => {
@@ -118,8 +118,6 @@
     () =>
       opened.value || !isEmpty.value || props.replyToName !== null || attachments.value.length > 0,
   )
-  // 触发态(激活/聚焦)显示行数 → 输入区 min-height;初始/未激活恒 1 行。
-  // 每行 = 14px 字号 × 1.5 行高 = 21px。注入给真实 surface(ProseMirror)和 SSR 占位 <p>。
   const inputMinH = computed(() => `${(active.value ? props.rows : 1) * 21}px`)
   function reset() {
     opened.value = false
@@ -158,7 +156,7 @@
         class="leading-normal text-(--editor-placeholder-color)"
         :style="{ minHeight: 'var(--editor-input-min-h)' }"
       >
-        {{ placeholder }}
+        {{ placeholderText }}
       </Text>
       <HikariEditor v-else :editor="editor" />
     </Stack>
@@ -192,7 +190,7 @@
                 <template #error />
               </HikariImage>
               <IconButton
-                label="移除"
+                :label="t('common.remove')"
                 :tooltip="false"
                 variant="solid"
                 tone="neutral"
@@ -228,8 +226,8 @@
         >
           <CommentEditorFooter
             :submitting="submitting"
-            :submit-label="submitLabel"
-            :cancel-label="cancelLabel"
+            :submit-label="submitText"
+            :cancel-label="cancelText"
             :show-cancel="showCancel"
             :is-empty="isEmpty && attachments.length === 0"
             :image-full="attachmentsFull"

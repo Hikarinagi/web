@@ -14,7 +14,11 @@
     { size: 'md' },
   )
 
-  const typeLabel = computed(() => RESOURCE_TYPE_LABEL[props.type] ?? props.type)
+  const { t } = useLocaleText()
+  const typeLabel = computed(() => {
+    const key = RESOURCE_TYPE_LABEL[props.type]
+    return key ? t(key) : props.type
+  })
   const title = computed(
     () => props.resource?.title?.trim() || `${typeLabel.value}${props.id ? ` #${props.id}` : ''}`,
   )

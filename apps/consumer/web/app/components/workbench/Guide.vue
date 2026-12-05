@@ -14,6 +14,7 @@
   import type { GuideSection } from '~/features/workbench/guide'
 
   defineProps<{ sections: GuideSection[] }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -28,7 +29,7 @@
             <DescriptionTerm>
               <Inline gap="xs" align="center" :wrap="false">
                 <template v-for="(combo, index) in key.combos" :key="combo.join('+')">
-                  <Text v-if="index" as="span" size="sm" tone="muted">或</Text>
+                  <Text v-if="index" as="span" size="sm" tone="muted">{{ t('common.or') }}</Text>
                   <template v-for="(name, at) in combo" :key="name">
                     <Text v-if="at" as="span" size="sm" tone="faint">+</Text>
                     <Kbd>{{ name }}</Kbd>

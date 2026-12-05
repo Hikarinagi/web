@@ -48,7 +48,7 @@
       >
         <HikariImage
           :src="producer.logo"
-          :alt="t('entity.org.logo', { name: producer.name })"
+          :alt="t('org.logo', { name: producer.name })"
           :processing="LOGO_PROCESSING"
           fit="contain"
           class="size-full"
@@ -80,7 +80,7 @@
           </Link>
           <Inline v-if="newest" gap="xs" align="baseline" :wrap="false" class="min-w-0">
             <Text as="span" size="sm" tone="muted" class="shrink-0">
-              {{ t('entity.org.newest') }}
+              {{ t('common.latest') }}
             </Text>
             <Link
               :as="NuxtLink"
@@ -95,7 +95,7 @@
             </Text>
           </Inline>
           <Inline v-if="score" gap="xs" align="center" :wrap="false">
-            <Text as="span" size="sm" tone="muted">{{ t('entity.org.average') }}</Text>
+            <Text as="span" size="sm" tone="muted">{{ t('org.average') }}</Text>
             <Star class="size-3.5 fill-current text-warning" />
             <Text as="span" size="sm" weight="semibold" class="tabular-nums">
               {{ score.toFixed(1) }}
@@ -131,7 +131,7 @@
           size="sm"
         >
           <template #icon><ExternalLink /></template>
-          {{ t('entity.org.website') }}
+          {{ t('common.facts.website') }}
         </HnButton>
         <ShareButton :to="`/producers/${producer.id}`" :tooltip="t('common.share')" size="sm" />
       </Inline>

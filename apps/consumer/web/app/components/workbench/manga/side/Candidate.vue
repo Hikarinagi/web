@@ -8,6 +8,7 @@
     busy: boolean
   }>()
   const emit = defineEmits<{ select: []; changed: [] }>()
+  const { t } = useLocaleText()
 
   const editing = ref(false)
   const saving = ref(false)
@@ -39,18 +40,29 @@
   <Stack gap="xs">
     <Inline gap="xs" align="center">
       <UserName :user="translation.user" :handle="false" class="text-sm" />
-      <Tag v-if="translation.selected" size="sm" tone="success" variant="soft">已选用</Tag>
-      <Tag v-if="translation.machine" size="sm" tone="warning" variant="outline">机翻</Tag>
-      <Tag v-if="translation.proofread_text" size="sm" tone="info" variant="outline">已校对</Tag>
+      <Tag v-if="translation.selected" size="sm" tone="success" variant="soft">
+        {{ t('workbench.manga.candidate.selected') }}
+      </Tag>
+      <Tag v-if="translation.machine" size="sm" tone="warning" variant="outline">
+        {{ t('workbench.manga.candidate.machine') }}
+      </Tag>
+      <Tag v-if="translation.proofread_text" size="sm" tone="info" variant="outline">
+        {{ t('workbench.manga.candidate.proofread') }}
+      </Tag>
     </Inline>
     <Text size="sm" class="whitespace-pre-wrap">
       {{ translation.proofread_text ?? translation.text }}
     </Text>
     <Text v-if="translation.proofread_text" size="xs" tone="faint" class="whitespace-pre-wrap">
-      原译：{{ translation.text }}
+      {{ t('workbench.manga.candidate.original', { text: translation.text }) }}
     </Text>
     <template v-if="editing">
-      <Textarea v-model="draft" :rows="2" autosize aria-label="校对稿" />
+      <Textarea
+        v-model="draft"
+        :rows="2"
+        autosize
+        :aria-label="t('workbench.manga.candidate.draft')"
+      />
       <Inline gap="xs" justify="end">
         <Button
           size="sm"
@@ -59,7 +71,7 @@
           :disabled="saving"
           @click="editing = false"
         >
-          取消
+          {{ t('common.cancel') }}
         </Button>
         <Button
           v-if="translation.proofread_text"
@@ -69,13 +81,17 @@
           :disabled="saving"
           @click="save(true)"
         >
-          清除校对
+          {{ t('workbench.manga.candidate.clear') }}
         </Button>
-        <Button size="sm" :loading="saving" @click="save(false)">保存校对</Button>
+        <Button size="sm" :loading="saving" @click="save(false)">
+          {{ t('workbench.manga.candidate.save') }}
+        </Button>
       </Inline>
     </template>
     <Inline v-else-if="canProofread" gap="xs" justify="end">
-      <Button size="sm" variant="ghost" tone="neutral" :disabled="busy" @click="open">校对</Button>
+      <Button size="sm" variant="ghost" tone="neutral" :disabled="busy" @click="open">
+        {{ t('workbench.manga.candidate.edit') }}
+      </Button>
       <Button
         v-if="!translation.selected"
         size="sm"
@@ -83,7 +99,7 @@
         :disabled="busy"
         @click="emit('select')"
       >
-        选用
+        {{ t('workbench.manga.candidate.select') }}
       </Button>
     </Inline>
   </Stack>

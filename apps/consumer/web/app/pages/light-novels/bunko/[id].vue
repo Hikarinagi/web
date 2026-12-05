@@ -10,11 +10,18 @@
 
   const { data } = await useHikariApiData(`/api/pages/light-novels/bunko/${id}`, { fatal: true })
 
+  const { t } = useLocaleText()
   useHikariSeoMeta({
-    title: () => (data.value ? `${data.value.masthead.name} 文库・轻小说作品一览` : '文库'),
+    title: () =>
+      data.value
+        ? t('lightNovels.bunko.title', { name: data.value.masthead.name })
+        : t('common.facts.label'),
     description: () =>
       data.value
-        ? `${data.value.masthead.name} 文库收录的全部轻小说，共 ${data.value.works.meta.total_items} 部，可在 Hikarinagi 在线阅读。`
+        ? t('lightNovels.bunko.description', {
+            name: data.value.masthead.name,
+            count: data.value.works.meta.total_items,
+          })
         : undefined,
   })
 

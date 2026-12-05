@@ -9,9 +9,7 @@ export default {
     mutual: '{count} 个共同关注',
   },
   type: {
-    rate: '评分',
     status: '打卡',
-    volumeRate: '卷评',
   },
   statusVerb: {
     galgame: {
@@ -48,7 +46,6 @@ export default {
     time: '，{label} {hours}',
   },
   volumeRate: {
-    number: '第 {number} 卷',
     finished: '读完《{name}》',
   },
   report: {
@@ -97,6 +94,5 @@ export default {
     removeImage: '移除图片',
     dialogTitle: '发布图文',
     searchWorks: '搜索 Galgame / 轻小说 / 漫画…',
-    noMatch: '没有匹配的作品',
   },
 }

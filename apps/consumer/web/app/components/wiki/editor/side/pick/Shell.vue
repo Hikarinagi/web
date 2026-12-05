@@ -65,7 +65,7 @@
         <Text v-if="subtitle" size="xs" tone="muted" lang="ja" truncate>{{ subtitle }}</Text>
       </Stack>
       <IconButton
-        :label="t('wiki.frame.close')"
+        :label="t('common.close')"
         variant="ghost"
         tone="neutral"
         size="sm"

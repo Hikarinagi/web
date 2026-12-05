@@ -1,4 +1,5 @@
 import type { ApiData } from '@hikarinagi/api-contract/v3'
+import type { MessageKey } from '~~/i18n/keys'
 import type { EntryDefinition } from './editor/draft'
 import { codeLabel } from './values'
 
@@ -18,18 +19,18 @@ export interface ReferenceSection {
   rows: ReferenceRow[]
 }
 
-const TITLES: Record<string, string> = {
-  'VOLUME:SERIES': '卷',
-  'BOOK:INCLUDED_VOLUME': '收录本卷的出版版本',
-  'PRODUCT:INCLUDED_GAME': '发行版本',
-  'APPEARANCE:WORK': '出场角色',
-  'APPEARANCE:CHARACTER': '出场角色',
-  'APPEARANCE:CREDIT': '配音的出场角色',
-  'SERIES:CREDIT': '参与创作的系列',
-  'BOOK:CREDIT': '参与创作的出版版本',
-  'PERSON:MEMBER': '所属团体',
-  'ORGANIZATION:MEMBER': '所属组织',
-  'ORGANIZATION:PARENT': '下属组织',
+const TITLES: Record<string, MessageKey> = {
+  'VOLUME:SERIES': 'wiki.reference.volumes',
+  'BOOK:INCLUDED_VOLUME': 'wiki.reference.books',
+  'PRODUCT:INCLUDED_GAME': 'wiki.reference.releases',
+  'APPEARANCE:WORK': 'wiki.reference.cast',
+  'APPEARANCE:CHARACTER': 'wiki.reference.cast',
+  'APPEARANCE:CREDIT': 'wiki.reference.voiced',
+  'SERIES:CREDIT': 'wiki.reference.seriesCredits',
+  'BOOK:CREDIT': 'wiki.reference.bookCredits',
+  'PERSON:MEMBER': 'wiki.reference.groups',
+  'ORGANIZATION:MEMBER': 'wiki.reference.organizations',
+  'ORGANIZATION:PARENT': 'wiki.reference.children',
 }
 
 const OWN_PARTS: Record<string, string[]> = {
@@ -44,10 +45,13 @@ export function referenceTitle(
   definitions: EntryDefinition[],
 ): string {
   const title = TITLES[`${group.type}:${group.property}`]
-  if (title) return title
+  if (title) return translate(title)
   const owner = definitions.find(item => item.type === group.type)
   const label = owner?.properties.find(item => item.property === group.property)?.label
-  return `${owner?.label ?? ''}的「${label ?? group.property}」`
+  return translate('wiki.reference.of', {
+    owner: owner?.label ?? '',
+    property: label ?? group.property,
+  })
 }
 
 export function referenceSections(
@@ -57,6 +61,8 @@ export function referenceSections(
 ): ReferenceSection[] {
   const works = new Map<number, ReferenceRow>()
   const sections: ReferenceSection[] = []
+  const separator = translate('common.listSeparator')
+  const untitled = translate('common.untitled')
   for (const group of groups) {
     const key = `${group.type}:${group.property}`
     if (OWN_PARTS[type]?.includes(key)) continue
@@ -71,11 +77,11 @@ export function referenceSections(
             to: item.owner
               ? `/entries/${game.id}/edit/releases/${item.entry.id}`
               : `/entries/${game.id}/edit`,
-            label: game.label || '未命名',
+            label: game.label || untitled,
             sub: role,
           })
-        else if (role && !row.sub.split('、').includes(role))
-          row.sub = row.sub ? `${row.sub}、${role}` : role
+        else if (role && !row.sub.split(separator).includes(role))
+          row.sub = row.sub ? `${row.sub}${separator}${role}` : role
       }
       continue
     }
@@ -86,9 +92,9 @@ export function referenceSections(
       rows: group.items.map(item => ({
         key: String(item.statement_id),
         to: `/entries/${item.entry.id}/edit`,
-        label: item.entry.label || '未命名',
+        label: item.entry.label || untitled,
         sub: (key === 'APPEARANCE:CREDIT' ? item.works : [...item.works, ...item.credits]).join(
-          '、',
+          separator,
         ),
       })),
     })
@@ -96,7 +102,7 @@ export function referenceSections(
   if (works.size)
     sections.unshift({
       key: 'works',
-      title: '参与的作品',
+      title: translate('wiki.reference.works'),
       total: works.size,
       rows: [...works.values()],
     })

@@ -344,10 +344,15 @@ export function tourSteps(
     const phrase = box(selection.anchor.value, 10) ?? grow(line.rect, 10)
     const locator = controller.selectionSourceLocator
     const quote = controller.selectionText || line.quote
-    const toolbar = box(document.querySelector('[aria-label="选区操作"]'), 10)
+    const toolbar = box(
+      document.querySelector(`[aria-label="${translate('lightNovelReader.selection.label')}"]`),
+      10,
+    )
     await spotlight(toolbar ? union(phrase, toolbar) : phrase, { padding: 0 })
     await sleep(300)
-    const swatch = document.querySelector(`[aria-label="${HIGHLIGHT_COLORS[0].label}高亮"]`)
+    const swatch = document.querySelector(
+      `[aria-label="${translate('lightNovelReader.highlight.withColor', { color: translate(HIGHLIGHT_COLORS[0].label) })}"]`,
+    )
     if (swatch) {
       await pointer.move(swatch, 650)
       await pointer.tap()
@@ -423,9 +428,13 @@ export function tourSteps(
     if (!panel) return
     await spotlight(panel, { padding: 4 })
     for (const part of [
-      panel.querySelector<HTMLElement>('[aria-label="高亮颜色"]'),
+      panel.querySelector<HTMLElement>(
+        `[aria-label="${translate('lightNovelReader.highlight.colors')}"]`,
+      ),
       panel.querySelector<HTMLElement>('textarea'),
-      [...panel.querySelectorAll('button')].find(item => item.textContent?.includes('删除')),
+      [...panel.querySelectorAll('button')].find(item =>
+        item.textContent?.includes(translate('common.delete')),
+      ),
     ]) {
       const rect = box(part)
       if (!rect) continue
@@ -441,10 +450,10 @@ export function tourSteps(
     if (!list) return
     await spotlight(list, { padding: 6 })
     for (const [name, value] of [
-      ['书签', 'bookmarks'],
-      ['高亮', 'highlights'],
-      ['搜索', 'search'],
-      ['目录', 'toc'],
+      [translate('lightNovelReader.bookmark.label'), 'bookmarks'],
+      [translate('lightNovelReader.highlight.label'), 'highlights'],
+      [translate('common.search'), 'search'],
+      [translate('common.toc'), 'toc'],
     ] as const) {
       const trigger = [...list.querySelectorAll<HTMLElement>('[role="tab"]')].find(item =>
         item.textContent?.trim().startsWith(name),
@@ -461,7 +470,7 @@ export function tourSteps(
     const { pointer, sleep, defer, spotlight, waitFor } = run
     await navigation(run, 'toc')
     await nextTick()
-    const toc = document.querySelector('nav[aria-label="目录"]')
+    const toc = document.querySelector(`nav[aria-label="${translate('common.toc')}"]`)
     const rows = [...(toc?.querySelectorAll('button') ?? [])]
     const current = rows.findIndex(row => row.getAttribute('aria-current') === 'page')
     const row = rows[current + 1] ?? rows[current - 1]
@@ -540,7 +549,9 @@ export function tourSteps(
       if (!(await waitFor(tag('search-bar')))) return
       await sleep(600)
       await spotlight(tag('search-bar'), { padding: 4 })
-      const next = document.querySelector<HTMLElement>(`${tag('search-bar')} [aria-label="下一处"]`)
+      const next = document.querySelector<HTMLElement>(
+        `${tag('search-bar')} [aria-label="${translate('lightNovelReader.search.next')}"]`,
+      )
       if (!next) return
       await pointer.move(next, 600)
       await pointer.tap()
@@ -616,14 +627,16 @@ export function tourSteps(
               height: bounds.height * 0.84,
             },
       ),
-      title: '翻页',
-      description: touch
-        ? tapTurn
-          ? '向左滑动或点击右侧翻到下一页'
-          : '向左滑动翻到下一页'
-        : tapTurn
-          ? '点击右侧或按 → 键翻到下一页'
-          : '按 → 键、空格或滚轮翻到下一页',
+      title: translate('common.reader.paged'),
+      description: translate(
+        touch
+          ? tapTurn
+            ? 'lightNovelReader.tour.turn.touchTap'
+            : 'lightNovelReader.tour.turn.touch'
+          : tapTurn
+            ? 'lightNovelReader.tour.turn.tap'
+            : 'lightNovelReader.tour.turn.keys',
+      ),
       side: phone ? 'top' : 'left',
       padding: 0,
       play: turn,
@@ -635,90 +648,95 @@ export function tourSteps(
         width: bounds.width / 3,
         height: bounds.height * 0.36,
       })),
-      title: '工具栏',
-      description: '点页面中间显示或隐藏工具栏',
+      title: translate('common.reader.toolbar'),
+      description: translate('lightNovelReader.tour.chrome.description'),
       side: 'bottom',
       padding: 0,
       play: chrome,
     },
     {
       target: page,
-      title: '高亮',
-      description: touch ? '长按选字，点颜色即可高亮' : '拖选文字，点颜色即可高亮',
+      title: translate('lightNovelReader.highlight.label'),
+      description: translate(
+        touch ? 'lightNovelReader.tour.highlight.touch' : 'lightNovelReader.tour.highlight.pointer',
+      ),
       side: 'bottom',
       padding: 0,
       play: highlight,
     },
     {
       target: () => sample?.phrase ?? page(),
-      title: '高亮详情',
-      description: '点高亮可以改色、写笔记或删除',
+      title: translate('lightNovelReader.tour.inspect.title'),
+      description: translate('lightNovelReader.tour.inspect.description'),
       side: phone ? 'top' : 'right',
       padding: 0,
       play: inspect,
     },
     {
       target: tag('navigation-tabs'),
-      title: '导航',
-      description: '目录、书签、高亮和搜索结果都在这里',
+      title: translate('lightNovelReader.navigation.label'),
+      description: translate('lightNovelReader.tour.navigation'),
       side: phone ? 'top' : 'right',
       wait: WAIT,
       play: tabs,
     },
     {
-      target: () => document.querySelector('nav[aria-label="目录"] [aria-current="page"]'),
-      title: '跳转与返回',
-      description: '点目录跳转，点返回回到原处',
+      target: () =>
+        document.querySelector(
+          `nav[aria-label="${translate('common.toc')}"] [aria-current="page"]`,
+        ),
+      title: translate('lightNovelReader.tour.jump.title'),
+      description: translate('lightNovelReader.tour.jump.description'),
       side: phone ? 'top' : 'right',
       wait: WAIT,
       play: jump,
     },
     {
       target: tag('search'),
-      title: '搜索',
-      description: phone
-        ? '在全书中搜索，点结果跳过去，用底部的搜索条逐处查看'
-        : '按 ⌘F 或 Ctrl F 在全书中搜索，回车跳到下一处',
+      title: translate('common.search'),
+      description: translate(
+        phone ? 'lightNovelReader.tour.search.phone' : 'lightNovelReader.tour.search.desktop',
+      ),
       side: phone ? 'top' : 'bottom',
       wait: WAIT,
       play: searching,
     },
     {
       target: tag('bookmark'),
-      title: '书签',
-      description: '为当前页加书签',
+      title: translate('lightNovelReader.bookmark.label'),
+      description: translate('lightNovelReader.tour.bookmark'),
       side: 'bottom',
       wait: WAIT,
       play: point('bookmark'),
     },
     {
       target: tag('volume'),
-      title: '切换分卷',
-      description: '切换本系列的其他分卷，并查看各卷进度',
+      title: translate('lightNovelReader.volume.switch'),
+      description: translate('lightNovelReader.tour.volume'),
       side: phone ? 'bottom' : 'right',
       wait: WAIT,
       play: volumes,
     },
     {
       target: tag('progress'),
-      title: '阅读进度',
-      description: '进度会同步到其他设备',
+      title: translate('common.readingProgress'),
+      description: translate('lightNovelReader.tour.progress.description'),
       side: 'top',
       wait: WAIT,
       play: point('progress'),
     },
     {
       target: tag('settings-theme'),
-      title: '阅读设置',
-      description: '主题、字号和翻页方式都在这里调整',
+      title: translate('common.reader.settings'),
+      description: translate('lightNovelReader.tour.settings'),
       side: phone ? 'top' : 'left',
       wait: WAIT,
       play: settings,
     },
     context.guide && {
       target: tag('guide'),
-      title: '操作指引',
-      description: '随时点这里重看引导',
+      title: translate('lightNovelReader.guide'),
+      description: translate('lightNovelReader.tour.guide'),
       side: 'bottom',
       wait: WAIT,
       play: point('guide'),

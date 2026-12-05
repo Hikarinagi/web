@@ -8,6 +8,7 @@
 
   const props = defineProps<{ project: BackendNovelProject; segment: BackendNovelSegment }>()
   const emit = defineEmits<{ changed: []; useText: [text: string] }>()
+  const { t } = useLocaleText()
 
   const canProofread = computed(() => props.project.viewer_capabilities.includes('proofread'))
   const proofreading = ref<number | null>(null)
@@ -49,33 +50,39 @@
 </script>
 
 <template>
-  <Text v-if="!segment.translations.length" size="sm" tone="muted">还没有人翻译这一段。</Text>
+  <Text v-if="!segment.translations.length" size="sm" tone="muted">
+    {{ t('workbench.novel.panel.noTranslations') }}
+  </Text>
   <Stack v-else gap="none" class="divide-y divide-line">
     <Stack v-for="item in segment.translations" :key="item.id" gap="none">
       <Stack gap="xs" class="py-3">
         <Inline gap="xs" align="center">
           <UserName :user="item.user" :handle="false" class="text-sm" />
-          <Tag v-if="item.selected" size="sm" tone="success">选定</Tag>
-          <Tag v-if="item.machine" size="sm" tone="warning" variant="outline">机翻</Tag>
-          <Tag v-else-if="item.from_machine" size="sm" tone="warning" variant="outline"
-            >机翻修改</Tag
-          >
+          <Tag v-if="item.selected" size="sm" tone="success">
+            {{ t('workbench.novel.panel.select') }}
+          </Tag>
+          <Tag v-if="item.machine" size="sm" tone="warning" variant="outline">
+            {{ t('workbench.quality.MACHINE') }}
+          </Tag>
+          <Tag v-else-if="item.from_machine" size="sm" tone="warning" variant="outline">{{
+            t('workbench.novel.panel.machineEdited')
+          }}</Tag>
         </Inline>
         <WorkbenchMarkupText :text="item.text" :tags="segment.tags" tagged />
         <Stack v-if="item.proofread_text && proofreading !== item.id" gap="none">
-          <Text size="xs" tone="muted">校对稿</Text>
+          <Text size="xs" tone="muted">{{ t('workbench.novel.panel.proof') }}</Text>
           <WorkbenchMarkupText :text="item.proofread_text" :tags="segment.tags" tagged />
         </Stack>
         <Stack v-if="proofreading === item.id" gap="xs">
           <Textarea
             v-model="proofText"
             :autosize="{ minRows: 2, maxRows: 8 }"
-            aria-label="校对稿"
+            :aria-label="t('workbench.novel.panel.proof')"
           />
           <Inline gap="xs" justify="end">
-            <Button size="sm" variant="ghost" tone="neutral" @click="proofreading = null"
-              >取消</Button
-            >
+            <Button size="sm" variant="ghost" tone="neutral" @click="proofreading = null">{{
+              t('common.cancel')
+            }}</Button>
             <Button
               v-if="item.proofread_text"
               size="sm"
@@ -84,7 +91,7 @@
               :disabled="busy"
               @click="saveProofread(item, null)"
             >
-              清除校对稿
+              {{ t('workbench.novel.panel.clearProof') }}
             </Button>
             <Button
               size="sm"
@@ -92,7 +99,7 @@
               :disabled="!proofText.trim()"
               @click="saveProofread(item, proofText)"
             >
-              保存校对
+              {{ t('workbench.novel.panel.saveProof') }}
             </Button>
           </Inline>
         </Stack>
@@ -102,10 +109,12 @@
             variant="ghost"
             @click="emit('useText', item.proofread_text ?? item.text)"
           >
-            引用
+            {{ t('workbench.novel.panel.quote') }}
           </Button>
           <template v-if="canProofread">
-            <Button size="sm" variant="ghost" @click="startProofread(item)">校对</Button>
+            <Button size="sm" variant="ghost" @click="startProofread(item)">
+              {{ t('workbench.novel.panel.proofread') }}
+            </Button>
             <Button
               v-if="!item.selected"
               size="sm"
@@ -113,7 +122,7 @@
               :disabled="busy"
               @click="select(item)"
             >
-              选定
+              {{ t('workbench.novel.panel.select') }}
             </Button>
           </template>
         </Inline>

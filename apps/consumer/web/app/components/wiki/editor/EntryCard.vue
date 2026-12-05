@@ -16,7 +16,7 @@
     cover: ValueDraft['media']
   }>()
   defineSlots<{ menu?: () => unknown }>()
-  const STATES = { created: '新建', changed: '有修改', deleted: '将删除' }
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -55,7 +55,7 @@
           size="xs"
           :class="cn('shrink-0', state === 'deleted' ? 'text-danger-text' : 'text-accent-text')"
         >
-          {{ STATES[state] }}
+          {{ t(`wiki.editor.state.${state}`) }}
         </Text>
       </Inline>
     </Card>

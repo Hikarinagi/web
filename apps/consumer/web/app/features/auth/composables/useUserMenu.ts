@@ -70,7 +70,7 @@ export function useUserMenu() {
       },
       {
         key: 'profile',
-        label: 'layout.userMenu.space',
+        label: 'common.personalSpace',
         iconComponent: UserRound,
         command: () => void navigateTo(`/space/${id}`),
       },
@@ -127,7 +127,7 @@ export function useUserMenu() {
       { separator: true },
       {
         key: 'logout',
-        label: 'layout.userMenu.logout',
+        label: 'common.logout',
         iconComponent: LogOut,
         danger: true,
         command: openLogout,

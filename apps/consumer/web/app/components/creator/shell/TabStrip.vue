@@ -11,6 +11,7 @@
   const nav = useTabNav()
   const list = useTemplateRef<ComponentPublicInstance>('list')
   const mounted = useMounted()
+  const { t } = useLocaleText()
   let sortable: Sortable | null = null
   useTabShortcuts()
 
@@ -52,13 +53,13 @@
     <ScrollArea
       direction="horizontal"
       :scrollbar="false"
-      label="打开的标签页"
+      :label="t('creator.tab.open')"
       class="h-full min-w-0 shrink"
     >
       <Inline
         ref="list"
         role="tablist"
-        aria-label="打开的标签页"
+        :aria-label="t('creator.tab.open')"
         gap="none"
         align="stretch"
         :wrap="false"
@@ -78,7 +79,7 @@
       variant="ghost"
       tone="neutral"
       size="sm"
-      label="新建标签页"
+      :label="t('creator.tab.create')"
       class="shrink-0 self-center"
       @click="nav.create()"
     >

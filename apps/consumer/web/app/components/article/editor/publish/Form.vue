@@ -105,7 +105,7 @@
         @click="openCoverLibrary"
       >
         <template #icon><ImagePlus /></template>
-        {{ t('article.editor.addCover') }}
+        {{ t('common.addCover') }}
       </Button>
     </FormField>
 
@@ -148,7 +148,7 @@
       </Inline>
     </FormField>
 
-    <FormField :label="t('article.publish.visibility')">
+    <FormField :label="t('common.visibility.label')">
       <SegmentedControl v-model="visible" :options="VISIBILITY" size="sm" />
     </FormField>
 

@@ -40,13 +40,15 @@ export const ruby: EditorPlugin = {
   extensions: () => [RubyMark],
   toolbarItem: {
     icon: Superscript,
-    tooltip: '注音',
+    get tooltip() {
+      return translate('hikariEditor.ruby.title')
+    },
     isActive: editor => editor.isActive('ruby'),
     onClick: (editor, ctx) => {
       const { from, to } = editor.state.selection
       const base = editor.state.doc.textBetween(from, to, '')
       if (!base || base.length > 50 || base.includes('\n')) {
-        toast.warning('先选中一段不超过 50 字、不跨行的文字')
+        toast.warning(translate('hikariEditor.ruby.selectFirst'))
         return
       }
       ctx.openOverlay('ruby', getSelectionAnchor(editor), {

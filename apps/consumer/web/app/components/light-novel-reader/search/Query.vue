@@ -8,6 +8,7 @@
   const { search } = useReader()
   const { query, status, summons } = search
   const field = useTemplateRef<ComponentPublicInstance>('field')
+  const { t } = useLocaleText()
 
   const input = () => {
     const root: unknown = field.value?.$el
@@ -27,8 +28,8 @@
     ref="field"
     v-model="query"
     variant="secondary"
-    placeholder="在本书中搜索"
-    aria-label="在本书中搜索"
+    :placeholder="t('lightNovelReader.search.placeholder')"
+    :aria-label="t('lightNovelReader.search.placeholder')"
     enterkeyhint="search"
     :loading="status === 'preparing' || status === 'searching'"
     @search="input()?.blur()"

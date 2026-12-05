@@ -6,10 +6,11 @@
 
   defineProps<{ intake: ReturnType<typeof useNovelIntake>; dragging: boolean }>()
 
+  const { t } = useLocaleText()
   const MODE_OPTIONS = [
-    { value: 'EPUB', label: '上传 EPUB' },
-    { value: 'ENTRY', label: '录入' },
-    { value: 'TRANSLATION', label: '翻译' },
+    { value: 'EPUB', label: t('common.uploadEpub') },
+    { value: 'ENTRY', label: t('common.projectMode.ENTRY') },
+    { value: 'TRANSLATION', label: t('common.projectMode.TRANSLATION') },
   ]
 
   const mode = ref<'EPUB' | 'ENTRY' | 'TRANSLATION'>('EPUB')
@@ -27,7 +28,7 @@
 
 <template>
   <FormLayout>
-    <FormField label="类型" required>
+    <FormField :label="t('common.type')" required>
       <SegmentedControl v-model="mode" :options="MODE_OPTIONS" />
     </FormField>
     <NovelUpload v-if="mode === 'EPUB'" ref="upload" :intake="intake" :dragging="dragging" />
@@ -38,7 +39,7 @@
       :disabled="!form?.ready"
       @click="form?.submit()"
     >
-      开始
+      {{ t('common.start') }}
     </Button>
   </FormLayout>
 </template>

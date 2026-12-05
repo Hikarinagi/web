@@ -12,6 +12,7 @@
   const emit = defineEmits<{ change: [NonNullable<LightNovelVolumePageData['progresses']>] }>()
 
   const auth = useAuthStore()
+  const { t } = useLocaleText()
 
   const pct = computed(() => Math.min(100, Math.max(0, props.progress?.percentage ?? 0)))
   const finished = computed(() => props.progress?.finished ?? false)
@@ -30,9 +31,15 @@
     >
       <template v-if="started">
         <Text as="span" size="xs" weight="medium" :tone="finished ? 'success' : 'default'">
-          {{ finished ? '已读完' : `已读 ${Math.round(pct)}%` }}
+          {{
+            finished
+              ? t('common.finishedReading')
+              : t('lightNovelVolume.progress.percent', { percent: Math.round(pct) })
+          }}
         </Text>
-        <Text v-if="marked" as="span" size="xs" tone="muted">手动标记</Text>
+        <Text v-if="marked" as="span" size="xs" tone="muted">
+          {{ t('lightNovelVolume.progress.marked') }}
+        </Text>
         <template v-else>
           <Text
             v-if="progress?.current_chapter_title"
@@ -42,14 +49,18 @@
             truncate
             class="min-w-0"
           >
-            上次读到「{{ progress.current_chapter_title }}」
+            {{
+              t('lightNovelVolume.progress.lastRead', { chapter: progress.current_chapter_title })
+            }}
           </Text>
           <Text v-if="progress" as="span" size="xs" tone="muted">
             {{ timeFromNow(progress.last_read) }}
           </Text>
         </template>
       </template>
-      <Text v-else as="span" size="xs" tone="muted">在别处读过？</Text>
+      <Text v-else as="span" size="xs" tone="muted">
+        {{ t('lightNovelVolume.progress.readElsewhere') }}
+      </Text>
 
       <LightNovelVolumeHeroFinishMark
         v-if="markable"

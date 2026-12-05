@@ -9,29 +9,43 @@
   defineOptions({ name: 'WikiDiffWithdrawal' })
 
   defineProps<{ withdrawal: Withdrawal }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <Stack gap="none" class="min-w-0">
     <Text size="xs" tone="warning">
-      已于 {{ revisionTime(withdrawal.withdrawn_at) }} 在<Link
-        :as="NuxtLink"
-        :to="`/create/wiki/changes/${withdrawal.edit_id}`"
-        >另一次修改</Link
-      >中作废
+      <LocaleMessage
+        keypath="wiki.diff.withdrawnIn"
+        :params="{ time: revisionTime(withdrawal.withdrawn_at) }"
+      >
+        <template #link>
+          <Link :as="NuxtLink" :to="`/create/wiki/changes/${withdrawal.edit_id}`">{{
+            t('wiki.changes.another')
+          }}</Link>
+        </template>
+      </LocaleMessage>
     </Text>
-    <Text size="xs" tone="muted">作废人：{{ displayName(withdrawal.editor) }}</Text>
+    <Text size="xs" tone="muted">
+      {{ t('wiki.diff.withdrawnBy', { name: displayName(withdrawal.editor) }) }}
+    </Text>
     <Text v-if="withdrawal.reason" size="xs" tone="muted">
-      理由：{{ reasonLabel(withdrawal.reason) }}
+      {{ t('wiki.diff.reason', { reason: reasonLabel(withdrawal.reason) }) }}
     </Text>
-    <Text v-if="withdrawal.note" size="xs" tone="muted">说明：{{ withdrawal.note }}</Text>
+    <Text v-if="withdrawal.note" size="xs" tone="muted">
+      {{ t('wiki.diff.note', { note: withdrawal.note }) }}
+    </Text>
     <template v-for="(source, index) in withdrawal.sources" :key="index">
       <Text v-if="source.url" size="xs" tone="muted">
-        与之矛盾的来源：<Link :href="source.url" target="_blank" rel="noreferrer">{{
-          source.url
-        }}</Link>
+        <LocaleMessage keypath="wiki.diff.contradicting">
+          <template #link>
+            <Link :href="source.url" target="_blank" rel="noreferrer">{{ source.url }}</Link>
+          </template>
+        </LocaleMessage>
       </Text>
-      <Text v-if="source.excerpt" size="xs" tone="muted">摘录：「{{ source.excerpt }}」</Text>
+      <Text v-if="source.excerpt" size="xs" tone="muted">
+        {{ t('wiki.diff.excerpt', { excerpt: source.excerpt }) }}
+      </Text>
     </template>
   </Stack>
 </template>

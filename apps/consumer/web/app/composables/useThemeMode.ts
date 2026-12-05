@@ -4,7 +4,7 @@ import type { MessageKey } from '~~/i18n/keys'
 type ThemePreference = 'system' | 'light' | 'dark'
 
 const THEME_MODES = [
-  { value: 'system', label: 'layout.theme.system', icon: SunMoon },
+  { value: 'system', label: 'common.followSystem', icon: SunMoon },
   { value: 'light', label: 'layout.theme.light', icon: Sun },
   { value: 'dark', label: 'layout.theme.dark', icon: Moon },
 ] as const satisfies readonly { value: ThemePreference; label: MessageKey; icon: typeof SunMoon }[]

@@ -11,6 +11,7 @@
   }>()
   const emit = defineEmits<{ select: [index: number]; highlight: [index: number] }>()
 
+  const { t } = useLocaleText()
   const scroller = useTemplateRef<{ viewport: HTMLElement | null }>('scroller')
 
   watch(
@@ -33,7 +34,10 @@
 
 <template>
   <Center v-if="!items.length" class="w-80 px-3 py-4">
-    <Empty size="sm" :title="query ? '没有匹配命令' : '输入命令名称'" />
+    <Empty
+      size="sm"
+      :title="query ? t('hikariEditor.command.noMatch') : t('hikariEditor.command.idle')"
+    />
   </Center>
 
   <ScrollArea v-else ref="scroller" class="max-h-80 w-80">

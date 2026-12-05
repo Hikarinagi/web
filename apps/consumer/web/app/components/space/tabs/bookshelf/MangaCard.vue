@@ -41,7 +41,7 @@
     const i = props.item
     const segments: string[] = []
     if (i.is_finished) {
-      segments.push(t('space.bookshelf.finished'))
+      segments.push(t('common.finishedReading'))
     } else {
       segments.push(t('space.bookshelf.readTo', { position: chapterLabel.value }))
       if (i.is_latest) segments.push(t('space.bookshelf.latest'))
@@ -66,7 +66,7 @@
     return `/mangas/${i.manga_id}/read/${chapterId}`
   })
   const ctaLabel = computed(() =>
-    props.item.is_finished ? t('space.bookshelf.reread') : t('space.bookshelf.continue'),
+    props.item.is_finished ? t('space.bookshelf.reread') : t('common.continueReading'),
   )
 </script>
 
@@ -127,7 +127,7 @@
         <Progress
           :value="pct"
           size="sm"
-          :aria-label="t('space.bookshelf.progress')"
+          :aria-label="t('common.readingProgress')"
           class="max-w-sm flex-1"
         />
         <Text as="span" size="xs" weight="medium" class="shrink-0">

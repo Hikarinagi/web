@@ -27,7 +27,7 @@
     <Inline justify="between" align="baseline">
       <Text size="sm" tone="muted">{{ t('galgame.brandWorks.title') }}</Text>
       <Link :as="NuxtLink" :to="`/producers/${works.id}`" class="text-sm">
-        {{ t('galgame.brandWorks.all', { count: works.list.meta.total_items }) }}
+        {{ t('common.allCount', { count: works.list.meta.total_items }) }}
       </Link>
     </Inline>
     <Stack gap="none">

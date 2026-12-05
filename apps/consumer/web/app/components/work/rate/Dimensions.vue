@@ -22,6 +22,7 @@
     labelWidth?: string
   }>()
   const open = defineModel<boolean>('open', { required: true })
+  const { t } = useLocaleText()
 
   function score(key: string) {
     return (props.values[key] as number | null) ?? 0
@@ -34,7 +35,7 @@
     <Collapsible v-model:open="open">
       <CollapsibleTrigger as-child>
         <Button variant="link" size="sm">
-          更详细评分
+          {{ t('work.rate.dimensions') }}
           <template #trailing><DisclosureIcon :open="open" /></template>
         </Button>
       </CollapsibleTrigger>
@@ -48,7 +49,7 @@
                 :min="0"
                 :max="10"
                 :step="1"
-                :format="value => (value === 0 ? '未评分' : String(value))"
+                :format="value => (value === 0 ? t('work.rate.unrated') : String(value))"
                 :aria-label="d.label"
                 class="min-w-0 flex-1"
                 @update:model-value="value => update(d.key, value || null)"

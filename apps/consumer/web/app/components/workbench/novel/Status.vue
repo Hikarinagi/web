@@ -8,6 +8,7 @@
     chapters: WorkbenchProjectPageData['chapters']
     online: components['schemas']['UserRefDto'][]
   }>()
+  const { t } = useLocaleText()
 
   const translation = computed(() => props.project.mode === 'TRANSLATION')
   const totals = computed(() =>
@@ -29,15 +30,19 @@
       v-if="translation && totals.segments"
       :done="totals.done"
       :total="totals.segments"
-      unit="段"
-      noun="段落"
+      :unit="t('workbench.novel.ai.segmentUnit')"
+      :noun="t('workbench.novel.status.noun')"
       :machine="totals.machine"
       :assisted="totals.assisted"
       :threshold="project.machine_label_percent"
     />
     <Inline v-else-if="totals.segments" gap="sm" :wrap="false" class="shrink-0">
-      <Text size="xs" tone="muted" class="tabular-nums">{{ chapters.length }} 章</Text>
-      <Text size="xs" tone="muted" class="tabular-nums">{{ totals.segments }} 段</Text>
+      <Text size="xs" tone="muted" class="tabular-nums">
+        {{ t('workbench.novel.status.chapters', { count: chapters.length }) }}
+      </Text>
+      <Text size="xs" tone="muted" class="tabular-nums">
+        {{ t('workbench.novel.segments', { count: totals.segments }) }}
+      </Text>
     </Inline>
     <WorkbenchPresence :users="online" class="max-lg:hidden" />
   </Inline>

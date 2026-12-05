@@ -36,6 +36,7 @@
     }
   }>()
   const open = defineModel<boolean>('open', { required: true })
+  const { t } = useLocaleText()
 
   const { confirm } = useHikariConfirm()
   const form = useTemplateRef<InstanceType<typeof Form>>('form')
@@ -47,16 +48,21 @@
   })
 
   const manage = computed(() => props.project.viewer_capabilities.includes('manage'))
-  const roleLabel = computed<Record<string, string>>(() =>
-    props.kind === 'manga' ? MANGA_ROLE_LABEL : PROJECT_ROLE_LABEL,
-  )
+  const roleLabel = computed(() => {
+    const labels = props.kind === 'manga' ? MANGA_ROLE_LABEL : PROJECT_ROLE_LABEL
+    return (role: string) => {
+      const key = labels[role]
+      return key ? t(key) : undefined
+    }
+  })
   const roleOptions = computed(() =>
-    props.kind === 'manga' ? MANGA_MEMBER_ROLE_OPTIONS : MEMBER_ROLE_OPTIONS,
+    (props.kind === 'manga' ? MANGA_MEMBER_ROLE_OPTIONS : MEMBER_ROLE_OPTIONS).map(option => ({
+      ...option,
+      label: t(option.label),
+    })),
   )
   const note = computed(() =>
-    props.kind === 'manga'
-      ? '协作者可以根据自己的角色处理本章。管理还可以上传页面并提交审核。'
-      : '协作者可以翻译和编辑此卷。管理还可以导入正文、编辑章节并提交审核。',
+    props.kind === 'manga' ? t('workbench.member.noteManga') : t('workbench.member.noteNovel'),
   )
 
   async function load() {
@@ -132,10 +138,10 @@
 
   function remove(member: Member) {
     confirm({
-      title: '移除协作者',
-      description: `从协作者中移除 ${displayName(member.user)}？他们写的译文将被保留。`,
-      confirmText: '移除',
-      cancelText: '取消',
+      title: t('workbench.member.remove'),
+      description: t('workbench.member.removeConfirm', { name: displayName(member.user) }),
+      confirmText: t('common.remove'),
+      cancelText: t('common.cancel'),
       tone: 'danger',
       onConfirm: () => {
         const path = { project_id: props.project.id, user_id: member.user.id }
@@ -156,7 +162,7 @@
 </script>
 
 <template>
-  <Dialog v-model:open="open" title="协作者" :description="note" size="md">
+  <Dialog v-model:open="open" :title="t('workbench.member.title')" :description="note" size="md">
     <template #content>
       <Stack gap="lg">
         <Form
@@ -168,13 +174,19 @@
           @submit="onAdd"
         >
           <Inline gap="sm" align="end" :wrap="false">
-            <FormField name="user_id" label="用户" class="min-w-0 flex-1">
+            <FormField
+              name="user_id"
+              :label="t('workbench.userPicker.label')"
+              class="min-w-0 flex-1"
+            >
               <WorkbenchUserPicker v-model="values.user_id" />
             </FormField>
-            <FormField name="role" label="角色" class="w-32 shrink-0">
+            <FormField name="role" :label="t('workbench.member.role')" class="w-32 shrink-0">
               <Select v-model="values.role" :options="roleOptions" />
             </FormField>
-            <Button :loading="busy" class="shrink-0" @click="form?.submit()">添加</Button>
+            <Button :loading="busy" class="shrink-0" @click="form?.submit()">
+              {{ t('common.add') }}
+            </Button>
           </Inline>
         </Form>
         <Stack v-if="!members" gap="sm">
@@ -184,7 +196,7 @@
           <Inline gap="sm" align="center" :wrap="false" class="py-3">
             <Avatar :user="project.owner" card class="size-9! shrink-0" />
             <UserName :user="project.owner" class="min-w-0 flex-1 text-sm font-medium" />
-            <Tag size="sm" tone="accent" variant="soft">{{ roleLabel.OWNER }}</Tag>
+            <Tag size="sm" tone="accent" variant="soft">{{ roleLabel('OWNER') }}</Tag>
           </Inline>
           <Inline
             v-for="member in members"
@@ -203,11 +215,11 @@
                 size="sm"
                 class="w-28 shrink-0"
                 :disabled="busy"
-                aria-label="角色"
+                :aria-label="t('workbench.member.role')"
                 @update:model-value="role => changeRole(member.user.id, String(role))"
               />
               <IconButton
-                label="移除协作者"
+                :label="t('workbench.member.remove')"
                 variant="ghost"
                 tone="danger"
                 size="sm"
@@ -219,7 +231,7 @@
               </IconButton>
             </template>
             <Text v-else size="xs" tone="muted" class="shrink-0">
-              {{ roleLabel[member.role] }}
+              {{ roleLabel(member.role) }}
             </Text>
           </Inline>
         </Stack>

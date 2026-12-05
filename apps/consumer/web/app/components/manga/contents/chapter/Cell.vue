@@ -20,12 +20,13 @@
   )
   const emit = defineEmits<{ select: [item: ContentsItem] }>()
 
+  const { t } = useLocaleText()
   const number = computed(() => mangaChapterNumber(props.item.chapter_number ?? ''))
   const reading = computed(() => props.state === 'current' && props.currentPage > 0)
   const caption = computed(() =>
     reading.value
       ? `${props.currentPage} / ${props.item.page_count}`
-      : `${props.item.page_count} 页`,
+      : t('common.facts.pageCount', { count: props.item.page_count }),
   )
   const progress = computed(() =>
     props.item.page_count ? Math.min(1, props.currentPage / props.item.page_count) : 0,
@@ -34,13 +35,20 @@
     [
       mangaChapterHeading(props.item),
       reading.value
-        ? `读到第 ${props.currentPage} 页，共 ${props.item.page_count} 页`
+        ? t('manga.contents.readToOf', {
+            page: props.currentPage,
+            total: props.item.page_count,
+          })
         : caption.value,
-      props.state === 'read' ? '已读' : props.state === 'current' ? '上次读到' : '',
-      props.locked ? '需要登录' : '',
+      props.state === 'read'
+        ? t('manga.contents.read')
+        : props.state === 'current'
+          ? t('manga.contents.lastRead')
+          : '',
+      props.locked ? t('manga.contents.loginRequired') : '',
     ]
       .filter(Boolean)
-      .join('，'),
+      .join(t('common.commaSeparator')),
   )
 </script>
 

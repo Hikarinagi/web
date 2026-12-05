@@ -34,10 +34,11 @@
     progress: LightNovelPageData['progress']
   }>()
 
-  const VIEWS = [
-    { value: 'grid', label: '封面' },
-    { value: 'list', label: '列表' },
-  ]
+  const { t } = useLocaleText()
+  const VIEWS = computed(() => [
+    { value: 'grid', label: t('common.viewMode.grid') },
+    { value: 'list', label: t('common.viewMode.list') },
+  ])
   const view = ref('grid')
   const desc = ref(false)
   const count = computed(() => props.groups.reduce((sum, group) => sum + group.items.length, 0))
@@ -54,20 +55,23 @@
   const label = (volume: Volume) =>
     getLightNovelVolumeLabel({ ...volume, volume_set: null }) ?? getLightNovelVolumeTitle(volume)
   const readLabel = (volume: Volume) => {
-    const base = volume.online_reading_is_collection ? 'EPUB 合集' : 'EPUB'
+    const base = volume.online_reading_is_collection ? t('lightNovel.shelf.collection') : 'EPUB'
     const quality = volume.online_reading_translation
-    return `阅读 ${quality ? `${base} ${TRANSLATION_QUALITY_LABEL[quality]}` : base}`
+    const qualityLabel = quality ? TRANSLATION_QUALITY_LABEL[quality] : undefined
+    return t('lightNovel.shelf.read', {
+      format: qualityLabel ? `${base} ${t(qualityLabel)}` : base,
+    })
   }
   const read = (volume: Volume) =>
     navigateTo(`/light-novel-volumes/${volume.id}/read`, { open: { target: '_blank' } })
 </script>
 
 <template>
-  <EntrySectionHead id="shelf" title="书架" :count="count">
+  <EntrySectionHead id="shelf" :title="t('common.shelf')" :count="count">
     <template #actions>
       <Inline gap="xs" align="center" :wrap="false">
         <IconButton
-          :label="desc ? '按卷次正序' : '按卷次倒序'"
+          :label="desc ? t('lightNovel.shelf.asc') : t('lightNovel.shelf.desc')"
           size="sm"
           variant="ghost"
           tone="neutral"
@@ -75,7 +79,12 @@
         >
           <ArrowDownUp />
         </IconButton>
-        <SegmentedControl v-model="view" :options="VIEWS" size="sm" aria-label="书架的显示方式" />
+        <SegmentedControl
+          v-model="view"
+          :options="VIEWS"
+          size="sm"
+          :aria-label="t('lightNovel.shelf.viewMode')"
+        />
       </Inline>
     </template>
   </EntrySectionHead>
@@ -84,9 +93,13 @@
     <Stack v-for="group in groups" :key="group.key" gap="md">
       <Inline v-if="groups.length > 1" gap="sm" align="baseline">
         <Text weight="medium">{{ group.name }}</Text>
-        <Text size="sm" tone="muted" class="tabular-nums">{{ group.items.length }} 卷</Text>
+        <Text size="sm" tone="muted" class="tabular-nums">
+          {{ t('common.browse.volumeCount', { count: group.items.length }) }}
+        </Text>
       </Inline>
-      <Text v-else-if="!group.original" size="sm" tone="muted">书架中的卷为{{ group.name }}</Text>
+      <Text v-else-if="!group.original" size="sm" tone="muted">
+        {{ t('lightNovel.shelf.setNote', { name: group.name }) }}
+      </Text>
       <Grid
         v-if="view === 'grid'"
         :cols="3"
@@ -106,7 +119,7 @@
           >
             <EntryBookCover
               :media="volume.display_cover"
-              :alt="`${label(volume)}封面`"
+              :alt="t('common.volumeCoverAlt', { label: label(volume) })"
               :class="
                 current === volume.id
                   ? 'ring-2 ring-accent ring-offset-2 ring-offset-(--hn-bg-canvas)'
@@ -119,7 +132,7 @@
               variant="solid"
               class="absolute top-2 left-3"
             >
-              在读
+              {{ t('common.reading') }}
             </Tag>
             <Progress
               v-if="percent(volume) > 0"
@@ -157,12 +170,14 @@
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>卷次</TableHead>
-              <TableHead>书名</TableHead>
-              <TableHead>发售日</TableHead>
-              <TableHead align="end">页数</TableHead>
+              <TableHead>{{ t('common.facts.volumeNumber') }}</TableHead>
+              <TableHead>{{ t('lightNovel.shelf.title') }}</TableHead>
+              <TableHead>{{ t('common.facts.releaseDate') }}</TableHead>
+              <TableHead align="end">{{ t('common.facts.pages') }}</TableHead>
               <TableHead>ISBN</TableHead>
-              <TableHead align="end"><VisuallyHidden>操作</VisuallyHidden></TableHead>
+              <TableHead align="end">
+                <VisuallyHidden>{{ t('common.actions') }}</VisuallyHidden>
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -170,7 +185,7 @@
               <TableCell class="whitespace-nowrap tabular-nums">
                 <Inline gap="sm" align="center" :wrap="false">
                   {{ label(volume) }}
-                  <Tag v-if="current === volume.id" tone="accent">在读</Tag>
+                  <Tag v-if="current === volume.id" tone="accent">{{ t('common.reading') }}</Tag>
                 </Inline>
               </TableCell>
               <TableCell class="max-w-xs">
@@ -207,7 +222,7 @@
                   tone="neutral"
                   @click="read(volume)"
                 >
-                  阅读
+                  {{ t('common.read') }}
                 </Button>
               </TableCell>
             </TableRow>

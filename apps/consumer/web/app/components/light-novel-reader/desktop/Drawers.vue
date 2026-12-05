@@ -6,6 +6,7 @@
 
   const { shell } = useReader()
   const { dockLeft, dockRight, drawer } = shell
+  const { t } = useLocaleText()
 
   const toc = computed({
     get: () => !dockLeft.value && drawer.value === 'left',
@@ -18,14 +19,14 @@
 </script>
 
 <template>
-  <Drawer v-model:open="toc" title="导航" side="start" size="sm">
+  <Drawer v-model:open="toc" :title="t('lightNovelReader.navigation.label')" side="start" size="sm">
     <template #body="{ close }">
       <LightNovelReaderNavigationPanel standalone @close="close" />
     </template>
   </Drawer>
-  <Drawer v-model:open="settings" title="阅读设置" side="end" size="md">
+  <Drawer v-model:open="settings" :title="t('common.reader.settings')" side="end" size="md">
     <template #body="{ close }">
-      <LightNovelReaderPanel title="阅读设置" @close="close">
+      <LightNovelReaderPanel :title="t('common.reader.settings')" @close="close">
         <LightNovelReaderSettingsPanel />
         <template #footer><LightNovelReaderSettingsFooter /></template>
       </LightNovelReaderPanel>

@@ -11,6 +11,7 @@
     work: { kind: AppearanceKind; id: number }
   }>()
 
+  const { t } = useLocaleText()
   const COLLAPSED = 12
   const all = ref(false)
   const shown = computed(() =>
@@ -19,7 +20,7 @@
 </script>
 
 <template>
-  <EntrySectionHead id="characters" title="角色" :count="characters.length">
+  <EntrySectionHead id="characters" :title="t('common.kind.character')" :count="characters.length">
     <template #actions>
       <HnButton
         v-if="characters.length > COLLAPSED"
@@ -28,7 +29,7 @@
         size="sm"
         @click="all = !all"
       >
-        {{ all ? '收起' : '查看全部' }}
+        {{ all ? t('common.collapse') : t('common.viewAll') }}
       </HnButton>
     </template>
   </EntrySectionHead>

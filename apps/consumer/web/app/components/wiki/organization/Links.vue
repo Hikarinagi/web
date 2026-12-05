@@ -41,6 +41,7 @@
     base: string
   }>()
   const route = useRoute()
+  const { t } = useLocaleText()
   const links = useEntryLinks(() => props.entry, props.property, props.side)
   const rows = computed(() =>
     [...links.rows.value].sort((a, b) =>
@@ -75,15 +76,15 @@
         variant="ghost"
       >
         <template #icon><Plus /></template>
-        添加{{ title }}
+        {{ t('wiki.organization.add', { title }) }}
       </Button>
     </template>
-    <Empty v-if="!rows.length" :title="`暂无${title}`" />
+    <Empty v-if="!rows.length" :title="t('wiki.relation.empty', { title })" />
     <Table v-else>
       <TableHeader>
         <TableRow>
           <TableHead>{{ noun }}</TableHead>
-          <TableHead>期间</TableHead>
+          <TableHead>{{ t('wiki.organization.period') }}</TableHead>
           <TableHead class="w-12" />
         </TableRow>
       </TableHeader>
@@ -97,19 +98,19 @@
               :class="cn('truncate text-sm', row.state === 'removed' && 'line-through')"
               @click="openEntry(row.other.id)"
             >
-              {{ row.other.label || '未命名' }}
+              {{ row.other.label || t('common.untitled') }}
             </Link>
           </TableCell>
           <TableCell class="py-2.5 whitespace-nowrap">
             <Text size="sm" :tone="periodOf(row) ? undefined : 'muted'" class="tabular-nums">
-              {{ periodOf(row) ?? '未记录' }}
+              {{ periodOf(row) ?? t('wiki.compose.unrecorded') }}
             </Text>
           </TableCell>
           <TableCell class="py-2.5">
             <Inline justify="end" :wrap="false">
               <IconButton
                 v-if="row.state === 'removed'"
-                label="撤回"
+                :label="t('wiki.relation.undo')"
                 variant="ghost"
                 tone="neutral"
                 size="sm"
@@ -118,16 +119,23 @@
                 <Undo2 />
               </IconButton>
               <DropdownMenu v-else align="end">
-                <IconButton label="更多操作" variant="ghost" tone="neutral" size="sm">
+                <IconButton
+                  :label="t('common.moreActions')"
+                  variant="ghost"
+                  tone="neutral"
+                  size="sm"
+                >
                   <Ellipsis />
                 </IconButton>
                 <template #content>
-                  <DropdownMenuItem @select="editing = row">修改期间</DropdownMenuItem>
+                  <DropdownMenuItem @select="editing = row">
+                    {{ t('wiki.organization.editPeriod') }}
+                  </DropdownMenuItem>
                   <DropdownMenuItem v-if="row.state === 'changed'" @select="links.undo(row)">
-                    撤回修改
+                    {{ t('wiki.organization.undoChange') }}
                   </DropdownMenuItem>
                   <DropdownMenuItem @select="links.remove(row)">
-                    {{ row.state === 'added' ? '取消添加' : '删除' }}
+                    {{ row.state === 'added' ? t('wiki.relation.uncreate') : t('common.delete') }}
                   </DropdownMenuItem>
                 </template>
               </DropdownMenu>

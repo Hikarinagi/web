@@ -15,6 +15,7 @@
     retry: []
   }>()
 
+  const { t } = useLocaleText()
   const { large, control, body, caption } = useDeskSize()
   const status = computed(() => intakeStatus(props.item, props.duplicate))
   const editable = computed(() => props.item.stage === 'ready' && !props.locked)
@@ -43,7 +44,7 @@
       <Stamp v-else :ink="status.ink" :label="status.label" />
       <IconButton
         v-if="editable || item.stage === 'failed'"
-        :label="`移除 ${item.file.name}`"
+        :label="t('contribute.upload.remove', { name: item.file.name })"
         :size="control"
         variant="ghost"
         tone="neutral"
@@ -75,12 +76,12 @@
     />
     <Inline v-else-if="editable && item.verdict === 'missing' && !duplicate" justify="end">
       <Button :size="control" variant="ghost" tone="neutral" @click="emit('release')">
-        重新选择
+        {{ t('contribute.upload.reselect') }}
       </Button>
     </Inline>
     <Inline v-else-if="item.stage === 'failed' && !locked" justify="end">
       <Button :size="control" variant="soft" tone="neutral" @click="emit('retry')">
-        重新上传
+        {{ t('common.reupload') }}
       </Button>
     </Inline>
   </Stack>

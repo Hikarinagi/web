@@ -16,10 +16,10 @@
     if (!citation) return ''
     if (citation.source) return citation.source
     if (citation.imported_from.length)
-      return t('entity.citation.importedFrom', {
+      return t('entry.citation.importedFrom', {
         source: importSourceText(citation.imported_from),
       })
-    return citation.member ? t('entity.citation.member') : ''
+    return citation.member ? t('entry.citation.member') : ''
   }
   const items = (property: Property, values: Value[], other: Value[]) => {
     const keys = new Set(other.map(value => `${factText(property, value)}|${note(value)}`))

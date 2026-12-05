@@ -8,6 +8,7 @@
 
   const { open } = useWikiFinder()
   const { typeName } = useWikiDefinitions()
+  const { t } = useLocaleText()
 
   const search = ref('')
   const found = shallowRef<WikiSearchItem[]>([])
@@ -55,12 +56,16 @@
     :loading="loading"
     hotkey="mod+k"
     ignore-filter
-    label="查找条目"
-    placeholder="条目名"
+    :label="t('creator.nav.findEntry')"
+    :placeholder="t('creator.finder.placeholder')"
   >
     <template #empty="{ search: typed }">
       <Text as="span" size="sm" tone="muted">
-        {{ typed.trim() ? `没有找到「${typed.trim()}」` : '输入条目名' }}
+        {{
+          typed.trim()
+            ? t('creator.finder.notFound', { name: typed.trim() })
+            : t('creator.finder.prompt')
+        }}
       </Text>
     </template>
   </CommandPalette>

@@ -16,20 +16,21 @@
 
   const fresh = shallowRef<Map<number, EditableEntry>>(new Map())
   const choices = ref<Record<number, 'mine' | 'theirs'>>({})
-  const OPTIONS = [
-    { value: 'mine', label: '保留我的' },
-    { value: 'theirs', label: '使用对方的' },
-  ]
+  const { t } = useLocaleText()
+  const options = computed(() => [
+    { value: 'mine', label: t('wiki.save.keepMine') },
+    { value: 'theirs', label: t('wiki.save.useTheirs') },
+  ])
 
   const describe = (
     value: ValueDraft | null,
     property: EditableEntry['statements'][number]['property'],
     entry: number,
   ) => {
-    if (!value) return '已删除'
+    if (!value) return t('wiki.save.deletedValue')
     const qualifier = qualifierText(value)
-    const text = valueText({ ...value, property }, editor.typeOf(entry)) || '空'
-    return qualifier ? `${text}（${qualifier}）` : text
+    const text = valueText({ ...value, property }, editor.typeOf(entry)) || t('wiki.field.blank')
+    return qualifier ? t('wiki.field.qualified', { text, qualifier }) : text
   }
   const rows = computed(() =>
     props.conflicts.flatMap(conflict =>
@@ -90,7 +91,7 @@
 </script>
 
 <template>
-  <Dialog v-model:open="open" title="有人改过同一个值" size="md">
+  <Dialog v-model:open="open" :title="t('wiki.save.conflictTitle')" size="md">
     <template #content>
       <Stack v-if="!fresh.size" gap="sm">
         <Skeleton class="h-16" />
@@ -104,12 +105,12 @@
               <UserName :user="row.editor" class="text-sm" />
             </Inline>
           </Inline>
-          <Text size="sm" tone="muted">开始编辑时：{{ row.start }}</Text>
-          <Text size="sm">对方改成：{{ row.theirs }}</Text>
-          <Text size="sm">你改成：{{ row.mine }}</Text>
+          <Text size="sm" tone="muted">{{ t('wiki.save.startValue', { value: row.start }) }}</Text>
+          <Text size="sm">{{ t('wiki.save.theirValue', { value: row.theirs }) }}</Text>
+          <Text size="sm">{{ t('wiki.save.myValue', { value: row.mine }) }}</Text>
           <SegmentedControl
             :model-value="choices[row.id] ?? 'mine'"
-            :options="OPTIONS"
+            :options="options"
             size="sm"
             class="self-start"
             @update:model-value="value => choose(row.id, value)"
@@ -118,8 +119,8 @@
       </Stack>
     </template>
     <template #footer>
-      <Button variant="ghost" tone="neutral" @click="open = false">取消</Button>
-      <Button :disabled="!fresh.size" @click="apply">继续保存</Button>
+      <Button variant="ghost" tone="neutral" @click="open = false">{{ t('common.cancel') }}</Button>
+      <Button :disabled="!fresh.size" @click="apply">{{ t('wiki.save.continue') }}</Button>
     </template>
   </Dialog>
 </template>

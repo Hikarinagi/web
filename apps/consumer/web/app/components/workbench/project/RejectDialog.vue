@@ -18,6 +18,7 @@
   })
   const visible = defineModel<boolean>('visible', { required: true })
   const emit = defineEmits<{ rejected: [] }>()
+  const { t } = useLocaleText()
 
   const form = useTemplateRef<InstanceType<typeof Form>>('form')
   const submitting = ref(false)
@@ -56,7 +57,7 @@
       } else {
         await hikariRequest('/api/v3/novel-projects/{project_id}/reject', request)
       }
-      toast.success('该投稿已被退回。其成员将收到通知。')
+      toast.success(t('workbench.project.reject.done'))
       visible.value = false
       emit('rejected')
     } catch (error) {
@@ -68,7 +69,12 @@
 </script>
 
 <template>
-  <Dialog v-model:open="visible" title="退回投稿" size="sm" :locked="submitting">
+  <Dialog
+    v-model:open="visible"
+    :title="t('workbench.project.reject.title')"
+    size="sm"
+    :locked="submitting"
+  >
     <template #content>
       <Form
         ref="form"
@@ -79,9 +85,11 @@
       >
         <Stack gap="md">
           <Stack v-if="notes.length" gap="sm">
-            <Text size="sm" weight="medium">本次审核的 {{ notes.length }} 条批注</Text>
+            <Text size="sm" weight="medium">
+              {{ t('workbench.project.reject.notes', { count: notes.length }) }}
+            </Text>
             <Text size="xs" tone="muted">
-              这些批注连同你的退回原因一起发送给投稿者，投稿者可以跳转到每一条批注。
+              {{ t('workbench.project.reject.notesHint') }}
             </Text>
             <ScrollArea class="max-h-48">
               <Stack gap="xs">
@@ -96,8 +104,12 @@
               </Stack>
             </ScrollArea>
           </Stack>
-          <FormField name="reason" label="退回原因" required>
-            <Textarea v-model="values.reason" :rows="4" placeholder="描述所需的改变" />
+          <FormField name="reason" :label="t('workbench.project.reject.reason')" required>
+            <Textarea
+              v-model="values.reason"
+              :rows="4"
+              :placeholder="t('workbench.project.reject.reasonPlaceholder')"
+            />
           </FormField>
         </Stack>
       </Form>
@@ -105,9 +117,11 @@
 
     <template #footer>
       <Button variant="ghost" tone="neutral" :disabled="submitting" @click="visible = false">
-        取消
+        {{ t('common.cancel') }}
       </Button>
-      <Button tone="danger" :loading="submitting" @click="form?.submit()">退回</Button>
+      <Button tone="danger" :loading="submitting" @click="form?.submit()">
+        {{ t('workbench.project.reject.submit') }}
+      </Button>
     </template>
   </Dialog>
 </template>

@@ -5,11 +5,19 @@
 
   const { shell } = useReader()
   const { rightDocked } = shell
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <LightNovelReaderDesktopColumn side="right" label="阅读设置" :open="rightDocked !== null">
-    <LightNovelReaderPanel title="阅读设置" @close="shell.togglePanel('settings')">
+  <LightNovelReaderDesktopColumn
+    side="right"
+    :label="t('common.reader.settings')"
+    :open="rightDocked !== null"
+  >
+    <LightNovelReaderPanel
+      :title="t('common.reader.settings')"
+      @close="shell.togglePanel('settings')"
+    >
       <LightNovelReaderSettingsPanel />
       <template #footer><LightNovelReaderSettingsFooter /></template>
     </LightNovelReaderPanel>

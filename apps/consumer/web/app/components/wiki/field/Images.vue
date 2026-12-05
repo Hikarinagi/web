@@ -18,6 +18,7 @@
   }>()
   const editor = inject(ENTRY_EDITOR)!
   const uploading = ref(false)
+  const { t } = useLocaleText()
   const single = computed(
     () => props.definition.cardinality === 'single' && !props.definition.qualifiers.length,
   )
@@ -80,7 +81,7 @@
 
 <template>
   <Stack ref="area" gap="md">
-    <Empty v-if="!view.values.length" :title="`暂无${label}`" />
+    <Empty v-if="!view.values.length" :title="t('wiki.field.emptyOf', { label })" />
     <SimpleGrid v-else ref="grid" :min="single ? '12rem' : '13rem'" gap="md">
       <Stack
         v-for="item in view.values"
@@ -114,7 +115,7 @@
       :list="false"
       @update:model-value="upload"
     >
-      拖拽或粘贴图片到此处，也可点击选择
+      {{ t('wiki.field.dropImages') }}
     </FileUpload>
   </Stack>
 </template>

@@ -5,6 +5,7 @@
   const props = defineProps<{ page: BackendMangaPage; kind: 'cleaned' | 'rendered' | null }>()
   const emit = defineEmits<{ close: []; changed: [] }>()
 
+  const { t } = useLocaleText()
   const file = ref<File | null>(null)
   const busy = ref(false)
   const visible = computed({
@@ -13,7 +14,11 @@
       if (!value) emit('close')
     },
   })
-  const title = computed(() => (props.kind === 'cleaned' ? '清理图' : '成品'))
+  const title = computed(() =>
+    props.kind === 'cleaned'
+      ? t('workbench.manga.layer.cleaned')
+      : t('workbench.manga.layer.rendered'),
+  )
   const current = computed(() =>
     props.kind === 'cleaned' ? props.page.cleaned_url : props.page.rendered_url,
   )
@@ -41,7 +46,11 @@
           body,
         })
       }
-      toast.success(clear ? `已移除${title.value}` : `已上传${title.value}`)
+      toast.success(
+        clear
+          ? t('workbench.manga.image.removed', { title: title.value })
+          : t('workbench.manga.image.uploaded', { title: title.value }),
+      )
       emit('changed')
       emit('close')
     } finally {
@@ -51,9 +60,18 @@
 </script>
 
 <template>
-  <Dialog v-model:open="visible" :title="`上传${title}`" size="sm" :locked="busy">
+  <Dialog
+    v-model:open="visible"
+    :title="t('workbench.manga.image.title', { title })"
+    size="sm"
+    :locked="busy"
+  >
     <template #content>
-      <FileUpload v-model="file" accept="image/*" :aria-label="`选择${title}`" />
+      <FileUpload
+        v-model="file"
+        accept="image/*"
+        :aria-label="t('workbench.manga.image.pick', { title })"
+      />
     </template>
 
     <template #footer>
@@ -65,10 +83,14 @@
         class="me-auto"
         @click="save(true)"
       >
-        移除现有{{ title }}
+        {{ t('workbench.manga.image.removeCurrent', { title }) }}
       </Button>
-      <Button variant="ghost" tone="neutral" :disabled="busy" @click="visible = false">取消</Button>
-      <Button :loading="busy" :disabled="!file" @click="save(false)">上传</Button>
+      <Button variant="ghost" tone="neutral" :disabled="busy" @click="visible = false">
+        {{ t('common.cancel') }}
+      </Button>
+      <Button :loading="busy" :disabled="!file" @click="save(false)">
+        {{ t('common.upload') }}
+      </Button>
     </template>
   </Dialog>
 </template>

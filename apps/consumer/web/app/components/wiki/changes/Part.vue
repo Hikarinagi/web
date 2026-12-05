@@ -12,8 +12,14 @@
     several: boolean
   }>()
 
+  const { t } = useLocaleText()
   const kind = computed(() => props.names[props.part.entry.type])
-  const title = computed(() => `${kind.value?.label ?? ''}：${props.part.entry.label || '未命名'}`)
+  const title = computed(() =>
+    t('wiki.revision.eyebrow', {
+      type: kind.value?.label ?? '',
+      label: props.part.entry.label || t('common.untitled'),
+    }),
+  )
 </script>
 
 <template>
@@ -27,16 +33,16 @@
           :to="`/entries/${part.entry.id}/history/${part.revision}`"
           class="text-sm"
         >
-          查看此版本
+          {{ t('wiki.history.view') }}
         </Link>
         <Link :as="NuxtLink" :to="`/entries/${part.entry.id}/edit`" class="text-sm">
-          编辑条目
+          {{ t('common.editEntry') }}
         </Link>
       </Inline>
     </Inline>
     <Text v-if="several && part.summary" size="sm" tone="muted">{{ part.summary }}</Text>
     <Text v-if="part.reverted_at" size="sm" tone="muted">
-      这一部分已于 {{ revisionTime(part.reverted_at) }} 撤销
+      {{ t('wiki.changes.partReverted', { time: revisionTime(part.reverted_at) }) }}
     </Text>
     <Card v-if="part.comparison" :padded="false" class="overflow-hidden">
       <WikiDiffTable

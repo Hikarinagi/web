@@ -41,7 +41,7 @@
     </Stack>
 
     <Text as="p" size="sm" weight="semibold" class="mt-0! mb-2!" :class="canEdit ? 'pr-8' : ''">
-      <Tag tone="neutral" size="md" class="mr-2">{{ t('poll.tag') }}</Tag>
+      <Tag tone="neutral" size="md" class="mr-2">{{ t('common.poll') }}</Tag>
       {{ question }}
     </Text>
 

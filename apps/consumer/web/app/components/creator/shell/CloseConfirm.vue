@@ -8,6 +8,7 @@
   const router = useRouter()
   const tabs = useCreatorTabsStore()
   const drafts = useWikiDraftsStore()
+  const { t } = useLocaleText()
 
   const tab = computed(() => tabs.tabs.find(item => item.id === tabs.confirm))
   const key = computed(() => (tab.value ? resourceKey(tab.value.path) : ''))
@@ -36,14 +37,20 @@
 </script>
 
 <template>
-  <Dialog v-model:open="open" :title="`关闭「${tab?.title ?? ''}」`" size="sm">
+  <Dialog
+    v-model:open="open"
+    :title="t('creator.tab.close', { title: tab?.title ?? '' })"
+    size="sm"
+  >
     <template #content>
-      <Text size="sm">这个标签页有 {{ key ? drafts.count(key) : 0 }} 处未保存的修改。</Text>
+      <Text size="sm">
+        {{ t('creator.tab.unsaved', { count: key ? drafts.count(key) : 0 }) }}
+      </Text>
     </template>
     <template #footer>
-      <Button variant="ghost" tone="neutral" @click="open = false">取消</Button>
-      <Button variant="outline" tone="danger" @click="drop">不保存</Button>
-      <Button @click="save">保存</Button>
+      <Button variant="ghost" tone="neutral" @click="open = false">{{ t('common.cancel') }}</Button>
+      <Button variant="outline" tone="danger" @click="drop">{{ t('creator.tab.discard') }}</Button>
+      <Button @click="save">{{ t('common.save') }}</Button>
     </template>
   </Dialog>
 </template>

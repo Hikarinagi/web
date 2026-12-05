@@ -18,16 +18,17 @@
   )
   const emit = defineEmits<{ select: [item: ContentsItem] }>()
 
+  const { t } = useLocaleText()
   const label = computed(() => mangaChapterLabel({ ...props.item, volume_set: null }))
   const aria = computed(() =>
     [
       mangaChapterHeading({ ...props.item, volume_set: null }),
-      props.read ? '已读' : '',
-      props.current ? `读到第 ${props.currentPage} 页` : '',
-      props.locked ? '需要登录' : '',
+      props.read ? t('manga.contents.read') : '',
+      props.current ? t('manga.contents.readTo', { page: props.currentPage }) : '',
+      props.locked ? t('manga.contents.loginRequired') : '',
     ]
       .filter(Boolean)
-      .join('，'),
+      .join(t('common.commaSeparator')),
   )
 </script>
 
@@ -40,7 +41,12 @@
     class="group hn-state-layer min-w-0 hn-interactive rounded-xl p-1.5 text-start hn-press-lg"
     @click="emit('select', item)"
   >
-    <Badge :content="read ? label : undefined" tone="accent" label="已读" class="block w-full">
+    <Badge
+      :content="read ? label : undefined"
+      tone="accent"
+      :label="t('manga.contents.read')"
+      class="block w-full"
+    >
       <AspectRatio :ratio="7 / 10" class="overflow-hidden rounded-lg ring-1 ring-line">
         <HikariImage
           :src="item.cover"
@@ -77,7 +83,11 @@
         :class="current ? 'text-accent-text' : 'group-hover:text-accent-text'"
       />
       <Text size="xs" tone="muted" class="tabular-nums">
-        {{ current ? `读到第 ${currentPage} 页` : `${item.page_count} 页` }}
+        {{
+          current
+            ? t('manga.contents.readTo', { page: currentPage })
+            : t('common.facts.pageCount', { count: item.page_count })
+        }}
       </Text>
     </Stack>
   </Stack>

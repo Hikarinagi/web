@@ -3,7 +3,6 @@
   import { timeFormat } from '#imports'
   import type { Component } from 'vue'
   import { langLabel } from '~/features/galgame/labels'
-  import { MANGA_MODE_LABEL } from '~/features/workbench/manga/labels'
   import type {
     BackendMangaProjectList,
     BackendMangaProjectListItem,
@@ -24,6 +23,7 @@
   type Row = BackendMangaProjectListItem
 
   const { confirm } = useHikariConfirm()
+  const { t } = useLocaleText()
   const busy = ref<number | null>(null)
   const correcting = ref<Row | null>(null)
   const correctOpen = ref(false)
@@ -43,10 +43,10 @@
 
   function approve(row: Row) {
     confirm({
-      title: '通过并发布',
-      description: '批准后，立即将页面发布到本章，读者可以在线阅读。',
-      confirmText: '通过',
-      cancelText: '取消',
+      title: t('workbench.manga.table.approveTitle'),
+      description: t('workbench.manga.table.approveNote'),
+      confirmText: t('workbench.manga.table.approve'),
+      cancelText: t('common.cancel'),
       onConfirm: async () => {
         busy.value = row.id
         try {
@@ -55,7 +55,7 @@
             path: { project_id: row.id },
             body: {},
           })
-          toast.success('已通过并发布')
+          toast.success(t('workbench.manga.table.approved'))
           emit('changed')
         } finally {
           busy.value = null
@@ -66,43 +66,52 @@
 
   const kindLabel = (row: Row) =>
     row.mode === 'TRANSLATION'
-      ? `${MANGA_MODE_LABEL.TRANSLATION}：${langLabel(row.source_lang)} → ${langLabel(row.target_lang)}`
-      : `${MANGA_MODE_LABEL.UPLOAD}：${langLabel(row.source_lang)}`
+      ? t('workbench.manga.kind.translation', {
+          source: langLabel(row.source_lang),
+          target: langLabel(row.target_lang),
+        })
+      : t('workbench.manga.kind.upload', { source: langLabel(row.source_lang) })
 
   const columns = computed<DataTableColumn<Row>[]>(() => [
-    { key: 'series', label: '作品' },
-    { key: 'episode', label: '话／卷' },
+    { key: 'series', label: t('common.works') },
+    { key: 'episode', label: t('workbench.manga.table.episode') },
     ...(props.purpose === 'mine'
       ? [
           {
             key: 'chapter_name',
-            label: '标题',
+            label: t('common.title'),
             accessor: (row: Row) => row.chapter_name ?? '',
             cellClass: 'text-muted',
           },
         ]
       : []),
-    { key: 'mode', label: '类型', accessor: kindLabel, cellClass: 'text-muted' },
+    {
+      key: 'mode',
+      label: t('common.type'),
+      accessor: kindLabel,
+      cellClass: 'text-muted',
+    },
     ...(props.purpose === 'mine'
       ? [
-          { key: 'progress', label: '进度' },
-          { key: 'status', label: '状态' },
+          { key: 'progress', label: t('workbench.manga.table.progress') },
+          { key: 'status', label: t('common.status') },
         ]
       : [
           {
             key: 'pages',
-            label: '页数',
+            label: t('common.facts.pages'),
             accessor: (row: Row) => String(row.progress.pages),
             cellClass: 'tabular-nums',
           },
           props.purpose === 'held'
-            ? { key: 'held_from', label: '暂停前状态' }
-            : { key: 'check', label: '检查' },
-          { key: 'owner', label: '发起人' },
+            ? { key: 'held_from', label: t('workbench.manga.table.heldFrom') }
+            : { key: 'check', label: t('workbench.manga.table.check') },
+          { key: 'owner', label: t('workbench.manga.table.owner') },
         ]),
     {
       key: 'last_activity_at',
-      label: props.purpose === 'review' ? '提交时间' : '最近更新',
+      label:
+        props.purpose === 'review' ? t('common.submittedAt') : t('workbench.manga.table.updatedAt'),
       field: 'last_activity_at',
       format: value => timeFormat(value as string),
       cellClass: 'text-muted',
@@ -143,7 +152,7 @@
       <Inline gap="xs" align="center" :wrap="false" class="py-2">
         <Text size="sm" class="tabular-nums">{{ projectEpisode(row) }}</Text>
         <Tag v-if="purpose === 'review' && row.replaces" size="sm" variant="soft" tone="info">
-          替换
+          {{ t('workbench.manga.table.replaces') }}
         </Tag>
       </Inline>
     </template>
@@ -159,10 +168,17 @@
           class="w-24"
         />
         <Text size="xs" tone="muted" class="tabular-nums">
-          {{ row.progress.rendered }} / {{ row.progress.pages }} 页
+          {{
+            t('workbench.manga.table.rendered', {
+              done: row.progress.rendered,
+              total: row.progress.pages,
+            })
+          }}
         </Text>
       </Inline>
-      <Text v-else size="sm" tone="muted">{{ row.progress.pages }} 页</Text>
+      <Text v-else size="sm" tone="muted">
+        {{ t('common.facts.pageCount', { count: row.progress.pages }) }}
+      </Text>
     </template>
     <template #cell-status="{ row }">
       <WorkbenchProjectStatusTag :status="row.status" />
@@ -175,19 +191,26 @@
     </template>
     <template #cell-actions="{ row }">
       <Inline v-if="purpose === 'held'" justify="end" class="py-1" @click.stop>
-        <Button size="sm" @click="correct(row)">处理</Button>
+        <Button size="sm" @click="correct(row)">{{ t('workbench.manga.table.handle') }}</Button>
       </Inline>
       <Inline v-else gap="xs" :wrap="false" justify="end" class="py-1" @click.stop>
-        <Button size="sm" variant="ghost" @click="correct(row)">修正</Button>
-        <Button size="sm" variant="ghost" tone="danger" @click="reject(row)">驳回</Button>
-        <Inline v-tooltip="row.placement_complete ? null : '还没有确定位置，请先修正'" as="span">
+        <Button size="sm" variant="ghost" @click="correct(row)">
+          {{ t('workbench.manga.table.correct') }}
+        </Button>
+        <Button size="sm" variant="ghost" tone="danger" @click="reject(row)">
+          {{ t('workbench.manga.table.reject') }}
+        </Button>
+        <Inline
+          v-tooltip="row.placement_complete ? null : t('workbench.manga.table.unplaced')"
+          as="span"
+        >
           <Button
             size="sm"
             :disabled="!row.placement_complete"
             :loading="busy === row.id"
             @click="approve(row)"
           >
-            通过
+            {{ t('workbench.manga.table.approve') }}
           </Button>
         </Inline>
       </Inline>

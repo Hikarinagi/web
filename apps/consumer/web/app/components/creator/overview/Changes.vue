@@ -11,6 +11,7 @@
     emptyText: string
     editor?: boolean
   }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -23,7 +24,7 @@
         tone="neutral"
         size="xs"
       >
-        查看全部
+        {{ t('common.viewAll') }}
       </Button>
     </template>
     <Stack v-if="list.items.length" gap="sm">

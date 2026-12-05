@@ -19,6 +19,7 @@
   const route = useRoute()
   const nav = usePageNav()
   const parts = composer(editor)
+  const { t } = useLocaleText()
   const base = computed(() => `/entries/${props.series.id}/edit/volumes/${props.volume.id}`)
   const books = computed(() =>
     parts
@@ -38,7 +39,7 @@
       date?.date ? dateText(date.date, date.date_precision) : '',
     ]
       .filter(Boolean)
-      .join('，')
+      .join(t('common.commaSeparator'))
     return line || parts.first(id, 'ISBN')?.text || ''
   }
 
@@ -63,7 +64,7 @@
   <Stack gap="lg">
     <Inline gap="md" align="center" justify="between" :wrap="false">
       <Heading :level="2" size="sm" lang="ja" class="min-w-0 truncate">
-        {{ titleOf(volume.id, '新的卷') }}
+        {{ titleOf(volume.id, t('wiki.volume.untitled')) }}
       </Heading>
       <Button
         v-if="volume.id < 0"
@@ -72,10 +73,10 @@
         tone="neutral"
         @click="drop(volume.id, `/entries/${series.id}/edit/volumes`)"
       >
-        取消新建
+        {{ t('wiki.release.discard') }}
       </Button>
       <Link v-else :as="NuxtLink" :to="`/entries/${volume.id}/history`" class="shrink-0 text-sm">
-        此卷的修改记录
+        {{ t('wiki.series.volumeHistory') }}
       </Link>
     </Inline>
     <WikiEditorForm
@@ -84,11 +85,11 @@
       :definition="definition('VOLUME')!"
       :columns="2"
     />
-    <Panel title="出版版本" :count="books.length">
+    <Panel :title="t('wiki.group.book')" :count="books.length">
       <template #actions>
         <Button size="sm" variant="ghost" @click="addBook">
           <template #icon><Plus /></template>
-          新建出版版本
+          {{ t('wiki.series.newBook') }}
         </Button>
       </template>
       <SimpleGrid min="14rem" gap="sm">
@@ -98,9 +99,9 @@
           :to="{ path: `${base}/${item.id}`, query: route.query }"
           :active="item.id === book"
           :state="stateOf(item.id)"
-          :title="titleOf(item.id, '新的出版版本')"
+          :title="titleOf(item.id, t('wiki.series.newBookTitle'))"
           :facts="factsOf(item.id)"
-          empty="暂无发售日"
+          :empty="t('wiki.series.noDate')"
           :cover="parts.first(item.id, 'COVER')?.media ?? null"
         />
       </SimpleGrid>
@@ -108,7 +109,7 @@
     <Stack v-if="chosen && definition('BOOK')" gap="lg">
       <Inline gap="md" align="center" justify="between" :wrap="false">
         <Heading :level="3" size="xs" lang="ja" class="min-w-0 truncate">
-          {{ titleOf(chosen.id, '新的出版版本') }}
+          {{ titleOf(chosen.id, t('wiki.series.newBookTitle')) }}
         </Heading>
         <Button
           v-if="chosen.id < 0"
@@ -117,10 +118,10 @@
           tone="neutral"
           @click="drop(chosen.id, base)"
         >
-          取消新建
+          {{ t('wiki.release.discard') }}
         </Button>
         <Link v-else :as="NuxtLink" :to="`/entries/${chosen.id}/history`" class="shrink-0 text-sm">
-          此出版版本的修改记录
+          {{ t('wiki.series.bookHistory') }}
         </Link>
       </Inline>
       <WikiEditorForm :entry="chosen" :definition="definition('BOOK')!" :columns="2" />

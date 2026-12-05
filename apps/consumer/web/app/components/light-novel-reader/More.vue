@@ -7,22 +7,23 @@
 
   const { shell } = useReader()
   const { phone, shortcuts, report } = shell
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <DropdownMenu label="更多" align="end">
-    <IconButton label="更多" variant="ghost">
+  <DropdownMenu :label="t('common.more')" align="end">
+    <IconButton :label="t('common.more')" variant="ghost">
       <Ellipsis aria-hidden="true" />
     </IconButton>
     <template #content>
       <DropdownMenuItem v-if="!phone" @select="shortcuts = true">
         <template #icon><Keyboard /></template>
-        快捷键
+        {{ t('common.shortcuts') }}
         <template #trailing><Kbd>?</Kbd></template>
       </DropdownMenuItem>
       <DropdownMenuItem @select="report = true">
         <template #icon><Flag /></template>
-        报告渲染问题
+        {{ t('lightNovelReader.report.title') }}
       </DropdownMenuItem>
     </template>
   </DropdownMenu>

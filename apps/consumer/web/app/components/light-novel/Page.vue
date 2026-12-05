@@ -22,7 +22,14 @@
   })
   usePageTone(hash, { paper: true })
 
-  const rating = computed(() => entryRating(props.data.rate_stats, ['想读', '在读', '读过']))
+  const { t } = useLocaleText()
+  const rating = computed(() =>
+    entryRating(props.data.rate_stats, [
+      t('lightNovel.rating.plan'),
+      t('lightNovel.rating.going'),
+      t('lightNovel.rating.completed'),
+    ]),
+  )
   const reviews = computed<EntryReview[]>(() =>
     props.data.top_rates.items.map(item => ({
       id: item.id,
@@ -136,8 +143,14 @@
           :cast="cast"
           cast-section="characters"
         />
-        <EntryRailWorks title="作者的其他作品" :works="works(data.author_works)" />
-        <EntryRailWorks title="插画的其他作品" :works="works(data.illustrator_works)" />
+        <EntryRailWorks
+          :title="t('lightNovel.page.authorWorks')"
+          :works="works(data.author_works)"
+        />
+        <EntryRailWorks
+          :title="t('lightNovel.page.illustratorWorks')"
+          :works="works(data.illustrator_works)"
+        />
         <EntryMeta
           :contributors="data.contributors"
           resource-type="light-novel"

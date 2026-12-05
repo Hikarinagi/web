@@ -15,6 +15,7 @@
     defaultValue?: number
   }>()
   const emit = defineEmits<{ change: [value: number] }>()
+  const { t } = useLocaleText()
 
   const draft = ref(props.value)
   const resting = computed(() =>
@@ -46,7 +47,7 @@
       <Inline align="center" gap="xs" :wrap="false">
         <IconButton
           v-if="resting !== undefined"
-          label="恢复默认"
+          :label="t('lightNovelReader.restoreDefaults')"
           variant="ghost"
           tone="neutral"
           size="xs"

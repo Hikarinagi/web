@@ -11,32 +11,51 @@
   const spoiler = defineModel<'only' | 'hide' | null>('spoiler', { required: true })
   defineProps<{ total: number }>()
 
+  const { t } = useLocaleText()
   const SORT_OPTIONS = [
-    { label: '推荐', value: 'hot' as const },
-    { label: '最新', value: 'new' as const },
+    { label: t('common.recommended'), value: 'hot' as const },
+    { label: t('common.latest'), value: 'new' as const },
   ]
   const STATUS_OPTIONS = [
-    { label: '全部', value: null },
+    { label: t('common.all'), value: null },
     ...REVIEW_STATUS_ORDER.map(s => ({ label: codeText('mangaRateStatus', s), value: s })),
   ]
   const SCORE_OPTIONS = [
-    { label: '全部', value: null },
-    ...Array.from({ length: 10 }, (_, i) => ({ label: `${10 - i} 分`, value: 10 - i })),
+    { label: t('common.all'), value: null },
+    ...Array.from({ length: 10 }, (_, i) => ({
+      label: t('common.rate.score', { score: 10 - i }),
+      value: 10 - i,
+    })),
   ]
   const SPOILER_OPTIONS = [
-    { label: '全部', value: null },
-    { label: '只看含剧透', value: 'only' as const },
-    { label: '隐藏剧透', value: 'hide' as const },
+    { label: t('common.all'), value: null },
+    { label: t('common.rate.spoilerOnly'), value: 'only' as const },
+    { label: t('common.rate.spoilerHide'), value: 'hide' as const },
   ]
 </script>
 
 <template>
   <Inline gap="sm" align="center">
-    <FilterSelect v-model="sort" :options="SORT_OPTIONS" placeholder="推荐" :icon="ArrowUpDown" />
+    <FilterSelect
+      v-model="sort"
+      :options="SORT_OPTIONS"
+      :placeholder="t('common.recommended')"
+      :icon="ArrowUpDown"
+    />
     <Divider orientation="vertical" class="h-5" />
-    <FilterSelect v-model="status" :options="STATUS_OPTIONS" placeholder="全部状态" />
-    <FilterSelect v-model="score" :options="SCORE_OPTIONS" placeholder="全部评分" />
-    <FilterSelect v-model="spoiler" :options="SPOILER_OPTIONS" placeholder="含剧透" />
-    <Text as="span" size="xs" tone="faint" class="ms-auto">共 {{ total }} 条短评</Text>
+    <FilterSelect
+      v-model="status"
+      :options="STATUS_OPTIONS"
+      :placeholder="t('common.rate.allStatus')"
+    />
+    <FilterSelect v-model="score" :options="SCORE_OPTIONS" :placeholder="t('common.rate.all')" />
+    <FilterSelect
+      v-model="spoiler"
+      :options="SPOILER_OPTIONS"
+      :placeholder="t('common.rate.spoiler')"
+    />
+    <Text as="span" size="xs" tone="faint" class="ms-auto">{{
+      t('common.rate.count', { total })
+    }}</Text>
   </Inline>
 </template>

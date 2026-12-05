@@ -1,3 +1,4 @@
+import type { MessageKey } from '~~/i18n/keys'
 import type { EntryEditor } from '~/features/wiki/composables/useEntryEditor'
 import { emptyValue } from './draft'
 
@@ -12,13 +13,13 @@ export interface CastFacts {
   before: number | null
 }
 
-const GROUPS: { key: CastGroup; game: string; series: string }[] = [
-  { key: 'capturable', game: '可攻略', series: '' },
-  { key: 'protagonist', game: '主人公', series: '' },
-  { key: 'main', game: '其他主角', series: '主角' },
-  { key: 'supporting', game: '配角', series: '配角' },
-  { key: 'cameo', game: '客串', series: '客串' },
-  { key: 'none', game: '定位未记录', series: '定位未记录' },
+const GROUPS: { key: CastGroup; game: MessageKey; series: MessageKey | null }[] = [
+  { key: 'capturable', game: 'common.capturable', series: null },
+  { key: 'protagonist', game: 'common.protagonist', series: null },
+  { key: 'main', game: 'wiki.cast.group.main', series: 'wiki.cast.group.seriesMain' },
+  { key: 'supporting', game: 'wiki.cast.group.supporting', series: 'wiki.cast.group.supporting' },
+  { key: 'cameo', game: 'wiki.cast.group.cameo', series: 'wiki.cast.group.cameo' },
+  { key: 'none', game: 'wiki.cast.group.none', series: 'wiki.cast.group.none' },
 ]
 
 const ROLE_GROUPS: Record<string, CastGroup> = {
@@ -78,6 +79,7 @@ export function castGroups(rows: CastFacts[], game: boolean, by: 'order' | 'befo
       .filter(row => castGroupOf(row, game) === group.key)
       .sort((a, b) => rank(a) - rank(b) || sequence.get(a.id)! - sequence.get(b.id)!)
       .map(row => row.id)
-    return ids.length ? [{ key: group.key, title: game ? group.game : group.series, ids }] : []
+    const title = game ? group.game : group.series
+    return ids.length ? [{ key: group.key, title: title ? translate(title) : '', ids }] : []
   })
 }

@@ -9,6 +9,7 @@
   const route = useRoute()
   const nav = usePageNav()
   const target = ref<number | null>(null)
+  const { t } = useLocaleText()
 
   const asked = computed(() => {
     const [entry, property, id] = String(route.query.move ?? '').split('|')
@@ -29,7 +30,7 @@
     const type = editor.members.value.find(member => member.id === owner)?.type
     return editor.members.value
       .filter(member => member.id !== owner && member.type === type)
-      .map(member => ({ value: member.id, label: member.entry?.label || '未命名' }))
+      .map(member => ({ value: member.id, label: member.entry?.label || t('common.untitled') }))
   })
   const active = usePageActive()
   const open = computed({
@@ -51,15 +52,15 @@
 </script>
 
 <template>
-  <Dialog v-model:open="open" title="移到另一个条目" size="sm">
+  <Dialog v-model:open="open" :title="t('wiki.field.relocate')" size="sm">
     <template #content>
-      <FormField label="移到">
-        <Select v-model="target" :options="options" placeholder="选择条目" />
+      <FormField :label="t('wiki.editor.moveTo')">
+        <Select v-model="target" :options="options" :placeholder="t('wiki.editor.pickEntry')" />
       </FormField>
     </template>
     <template #footer>
-      <Button variant="ghost" tone="neutral" @click="open = false">取消</Button>
-      <Button :disabled="target === null" @click="confirm">移动</Button>
+      <Button variant="ghost" tone="neutral" @click="open = false">{{ t('common.cancel') }}</Button>
+      <Button :disabled="target === null" @click="confirm">{{ t('wiki.editor.move') }}</Button>
     </template>
   </Dialog>
 </template>

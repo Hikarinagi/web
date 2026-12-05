@@ -12,9 +12,10 @@
   const route = useRoute()
   const { typeName } = useWikiDefinitions()
   const nav = usePageNav()
+  const { t } = useLocaleText()
   const editor = useEntryEditor({
     key: () => resourceKey(route.path),
-    title: () => '新建条目',
+    title: () => t('common.newEntry'),
     entries: () => [],
     definitions: () => props.definitions,
   })
@@ -52,10 +53,16 @@
   <Stack gap="none" class="h-full min-h-0">
     <ScrollArea class="min-h-0 flex-1">
       <Page :size="created && definition ? 'lg' : 'md'" class="max-md:py-4">
-        <WikiPageHead :title="created ? `新建${typeName(created.type)}` : '新建条目'">
+        <WikiPageHead
+          :title="
+            created
+              ? t('wiki.new.createType', { type: typeName(created.type) })
+              : t('common.newEntry')
+          "
+        >
           <template v-if="created" #actions>
             <Button variant="outline" tone="neutral" size="sm" @click="editor.discard()">
-              重新查找
+              {{ t('wiki.new.again') }}
             </Button>
           </template>
         </WikiPageHead>

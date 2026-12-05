@@ -21,13 +21,16 @@
   const visible = defineModel<boolean>('visible', { required: true })
   const emit = defineEmits<{ imported: [] }>()
 
+  const { t } = useLocaleText()
   const form = useTemplateRef<InstanceType<typeof Form>>('form')
   const submitting = ref(false)
   const values = reactive<ImportLabelPlusValues>({ file: null, target: 'source', replace: false })
 
   const targetOptions = computed(() => [
-    { value: 'source', label: '作为原文' },
-    ...(props.project.mode === 'TRANSLATION' ? [{ value: 'translation', label: '作为译文' }] : []),
+    { value: 'source', label: t('workbench.manga.labelplus.asSource') },
+    ...(props.project.mode === 'TRANSLATION'
+      ? [{ value: 'translation', label: t('workbench.manga.labelplus.asTranslation') }]
+      : []),
   ])
   const manage = computed(() => props.project.viewer_capabilities.includes('manage'))
 
@@ -54,8 +57,15 @@
       })
       toast.success(
         result.skipped_pages
-          ? `已导入 ${result.pages} 个页面和 ${result.regions} 个文本框。文件中的 ${result.skipped_pages} 个额外页面已被跳过。`
-          : `已导入 ${result.pages} 个页面和 ${result.regions} 个文本框`,
+          ? t('workbench.manga.labelplus.importedSkipped', {
+              pages: result.pages,
+              regions: result.regions,
+              skipped: result.skipped_pages,
+            })
+          : t('workbench.manga.labelplus.imported', {
+              pages: result.pages,
+              regions: result.regions,
+            }),
       )
       visible.value = false
       emit('imported')
@@ -68,7 +78,12 @@
 </script>
 
 <template>
-  <Dialog v-model:open="visible" title="导入 LabelPlus 翻译稿" size="md" :locked="submitting">
+  <Dialog
+    v-model:open="visible"
+    :title="t('workbench.manga.labelplus.title')"
+    size="md"
+    :locked="submitting"
+  >
     <template #content>
       <Form
         ref="form"
@@ -80,18 +95,24 @@
         <Stack gap="md">
           <FormField
             name="file"
-            label="翻译稿"
-            description="文件中的页面按顺序与本章的页面匹配。文件名不需要匹配。"
+            :label="t('workbench.manga.labelplus.file')"
+            :description="t('workbench.manga.labelplus.fileNote')"
             description-placement="control"
             required
           >
-            <FileUpload v-model="values.file" accept=".txt" aria-label="选择翻译稿" />
+            <FileUpload
+              v-model="values.file"
+              accept=".txt"
+              :aria-label="t('workbench.manga.labelplus.pick')"
+            />
           </FormField>
-          <FormField name="target" label="稿中的文字">
+          <FormField name="target" :label="t('workbench.manga.labelplus.target')">
             <SegmentedControl v-model="values.target" :options="targetOptions" />
           </FormField>
           <FormField v-if="manage" name="replace">
-            <Checkbox v-model="values.replace">首先清除匹配页面上的现有文本框</Checkbox>
+            <Checkbox v-model="values.replace">
+              {{ t('workbench.manga.labelplus.replace') }}
+            </Checkbox>
           </FormField>
         </Stack>
       </Form>
@@ -99,9 +120,11 @@
 
     <template #footer>
       <Button variant="ghost" tone="neutral" :disabled="submitting" @click="visible = false">
-        取消
+        {{ t('common.cancel') }}
       </Button>
-      <Button :loading="submitting" @click="form?.submit()">导入</Button>
+      <Button :loading="submitting" @click="form?.submit()">
+        {{ t('workbench.manga.labelplus.submit') }}
+      </Button>
     </template>
   </Dialog>
 </template>

@@ -69,7 +69,7 @@
     <template #content>
       <DropdownMenuItem @select="navigateTo(`/space/${user?.id}`)">
         <template #icon><UserRound /></template>
-        {{ t('layout.userMenu.space') }}
+        {{ t('common.personalSpace') }}
       </DropdownMenuItem>
       <DropdownMenuItem @select="navigateTo('/setting')">
         <template #icon><Settings /></template>
@@ -93,7 +93,7 @@
       </DropdownMenuItem>
       <DropdownMenuItem tone="danger" @select="openLogout">
         <template #icon><LogOut /></template>
-        {{ t('layout.userMenu.logout') }}
+        {{ t('common.logout') }}
       </DropdownMenuItem>
     </template>
   </DropdownMenu>

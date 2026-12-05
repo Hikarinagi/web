@@ -1,7 +1,7 @@
 import type { components } from '@hikarinagi/api-contract/v3'
 import { langLabel } from '~/features/galgame/labels'
 import { platformLabel } from '~/features/galgame/platforms'
-import { codeText } from '~/utils/i18n'
+import { codeText, translate } from '~/utils/i18n'
 import type { BackendFactValue } from './contract'
 
 type EntryProperty = components['schemas']['FactDto']['property']
@@ -24,7 +24,9 @@ export function sharedSongKind(credits: { song_kind?: string | null }[]): string
 
 export function creditGroupLabel(code: string, credits: { song_kind?: string | null }[]): string {
   const kind = sharedSongKind(credits)
-  return kind ? creditRoleLabel(code).replace('歌曲', kind) : creditRoleLabel(code)
+  return kind
+    ? creditRoleLabel(code).replace(translate('common.song'), kind)
+    : creditRoleLabel(code)
 }
 
 export function versionKindLabel(code: string | null): string | null {
@@ -40,8 +42,10 @@ export function ageRatingLabel(code: string | null): string | null {
 }
 
 export function importSourceText(codes: string[]): string {
-  const named = [...new Set(codes.map(code => IMPORT_SOURCE_LABELS[code] ?? '旧站资料'))]
-  return named.join('、')
+  const named = [
+    ...new Set(codes.map(code => IMPORT_SOURCE_LABELS[code] ?? translate('entry.source.legacy'))),
+  ]
+  return named.join(translate('common.listSeparator'))
 }
 
 export function channelLabel(code: string | null): string {
@@ -56,10 +60,13 @@ export function factText(property: EntryProperty, value: BackendFactValue): stri
   if (property === 'CHANNEL_CODE') return `${channelLabel(value.code)} ${value.text}`
   if (property === 'CREDIT' && value.code) return `${creditRoleLabel(value.code)} ${value.text}`
   if (value.target_id !== null && value.code)
-    return `${value.text}（${versionKindLabel(value.code)}）`
+    return translate('entry.fact.version', {
+      text: value.text,
+      kind: versionKindLabel(value.code),
+    })
   return value.text
 }
 
 export function titleText(title: string | null | undefined): string {
-  return title?.trim() ? title : '标题未详'
+  return title?.trim() ? title : translate('entry.untitled')
 }

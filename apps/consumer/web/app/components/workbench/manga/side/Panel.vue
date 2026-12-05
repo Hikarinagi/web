@@ -28,6 +28,7 @@
   const mode = defineModel<SideMode>('mode', { required: true })
   const emit = defineEmits<{ advance: [direction: 1 | -1] }>()
 
+  const { t } = useLocaleText()
   const { store } = useMangaEditor()
   const selected = store.selected
   const index = computed(() =>
@@ -39,9 +40,17 @@
     props.project.viewer_capabilities.includes(capability)
   const modes = computed(() =>
     [
-      { value: 'translate', label: '翻译', show: can('translate') },
-      { value: 'proofread', label: '校对', show: can('proofread') || can('finalize') },
-      { value: 'typeset', label: '嵌字', show: can('typeset') },
+      {
+        value: 'translate',
+        label: t('workbench.manga.side.mode.translate'),
+        show: can('translate'),
+      },
+      {
+        value: 'proofread',
+        label: t('workbench.manga.side.mode.proofread'),
+        show: can('proofread') || can('finalize'),
+      },
+      { value: 'typeset', label: t('workbench.manga.side.mode.typeset'), show: can('typeset') },
     ].filter(item => item.show),
   )
   const style = computed(() => {
@@ -61,13 +70,15 @@
       :wrap="false"
       class="h-11 shrink-0 border-b border-line px-4"
     >
-      <Text size="sm" weight="semibold" class="shrink-0">文本框({{ regions.length }})</Text>
+      <Text size="sm" weight="semibold" class="shrink-0">
+        {{ t('workbench.manga.side.count', { count: regions.length }) }}
+      </Text>
       <SegmentedControl
         v-if="modes.length > 1"
         :model-value="mode"
         :options="modes"
         size="sm"
-        aria-label="工作模式"
+        :aria-label="t('workbench.manga.side.modeLabel')"
         @update:model-value="value => (mode = value as SideMode)"
       />
     </Inline>
@@ -80,7 +91,7 @@
           :editing="editing"
         />
       </SplitterPanel>
-      <SplitterHandle label="调整文本框列表的高度" />
+      <SplitterHandle :label="t('workbench.manga.side.resize')" />
       <SplitterPanel :default-size="60" :min-size="30">
         <ScrollArea v-if="selected && index >= 0" class="h-full border-t border-line">
           <WorkbenchMangaSideStyle
@@ -111,8 +122,8 @@
         </ScrollArea>
         <Empty
           v-else
-          title="选择一个文本框"
-          description="单击图像上的文本框或上面列表中的项目。"
+          :title="t('workbench.manga.side.emptyTitle')"
+          :description="t('workbench.manga.side.emptyNote')"
           class="h-full border-t border-line"
         />
       </SplitterPanel>
@@ -124,10 +135,10 @@
       class="shrink-0 gap-x-4 border-t border-line bg-subtle px-4 py-1.5"
     >
       <Text size="xs" tone="muted">
-        <Kbd>Ctrl</Kbd> + <Kbd>Enter</Kbd> 保存并转到下一个文本框
+        <Kbd>Ctrl</Kbd> + <Kbd>Enter</Kbd> {{ t('workbench.manga.side.saveNext') }}
       </Text>
       <Text size="xs" tone="muted">
-        <Kbd>Ctrl</Kbd> + <Kbd>←</Kbd> / <Kbd>→</Kbd> 上一页或下一页
+        <Kbd>Ctrl</Kbd> + <Kbd>←</Kbd> / <Kbd>→</Kbd> {{ t('workbench.manga.side.turnPage') }}
       </Text>
     </Inline>
   </Stack>

@@ -28,29 +28,41 @@ export function volumeOptions(
     const label = getMangaVolumeLabel(volume) ?? getMangaVolumeTitle(volume)
     const range = volume.chapters
       ? volume.chapters.first === volume.chapters.last
-        ? `第 ${mangaChapterNumber(volume.chapters.first)} 话`
-        : `第 ${mangaChapterNumber(volume.chapters.first)} 至 ${mangaChapterNumber(volume.chapters.last)} 话`
+        ? translate('common.chapterNumber', {
+            number: mangaChapterNumber(volume.chapters.first),
+          })
+        : translate('common.chapterRange', {
+            first: mangaChapterNumber(volume.chapters.first),
+            last: mangaChapterNumber(volume.chapters.last),
+          })
       : null
-    const note = (state?: string) => [range, state].filter(Boolean).join('。') || undefined
+    const note = (state?: string) =>
+      [range, state].filter(Boolean).join(translate('contribute.mangaOptions.separator')) ||
+      undefined
     const claim = claimed.find(item => belongsTo(item, volume))
     if (claim) {
       return {
         value: volume.id,
         label,
-        description: note(`${ownerName(claim)} 正在上传`),
+        description: note(translate('contribute.mangaOptions.claimed', { name: ownerName(claim) })),
         disabled: true,
       }
     }
     const content = filled.find(chapter => belongsTo(chapter, volume))
     if (content && !context.upload) {
-      return { value: volume.id, label, description: note('已收录'), disabled: true }
+      return {
+        value: volume.id,
+        label,
+        description: note(translate('contribute.listed')),
+        disabled: true,
+      }
     }
     const upload = uploaded.find(project => belongsTo(project, volume))
     if (upload && upload.owner.id === context.viewerId) {
       return {
         value: volume.id,
         label,
-        description: note('由你上传，请在「我的投稿」中更新'),
+        description: note(translate('contribute.mangaOptions.mine')),
         disabled: true,
       }
     }
@@ -58,7 +70,9 @@ export function volumeOptions(
       return {
         value: volume.id,
         label,
-        description: note(`由 ${ownerName(upload)} 上传`),
+        description: note(
+          translate('contribute.mangaOptions.uploadedBy', { name: ownerName(upload) }),
+        ),
         disabled: true,
       }
     }
@@ -66,7 +80,7 @@ export function volumeOptions(
     return {
       value: volume.id,
       label,
-      description: note(`已收录 ${content.page_count} 页`),
+      description: note(translate('contribute.mangaOptions.pages', { count: content.page_count })),
       pages: content.page_count,
     }
   })

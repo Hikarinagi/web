@@ -69,7 +69,7 @@
           :scopes
         />
 
-        <Divider :label="t('developer.playground.token.or')" />
+        <Divider :label="t('common.or')" />
 
         <Stack gap="sm">
           <Text as="p" size="sm" tone="muted">

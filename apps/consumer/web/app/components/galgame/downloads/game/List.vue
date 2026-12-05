@@ -38,14 +38,14 @@
   const selects = computed(() => [
     {
       key: 'language',
-      label: t('galgame.facts.language'),
+      label: t('common.language'),
       options: sortLanguages([...new Set(rows.value.flatMap(row => row.resource.language))]).map(
         code => ({ value: code, label: languageLabel(code) }),
       ),
     },
     {
       key: 'platform',
-      label: t('galgame.facts.platform'),
+      label: t('common.platform'),
       options: sortPlatforms([...new Set(rows.value.flatMap(row => row.resource.platform))]).map(
         code => ({ value: code, label: platformLabel(code) }),
       ),
@@ -60,7 +60,7 @@
   const columns: DataTableColumn<FileRow>[] = [
     {
       key: 'file_name',
-      label: t('galgame.downloads.table.file'),
+      label: t('common.file'),
       filter: (row, query) =>
         [
           row.file_name,
@@ -70,7 +70,7 @@
     },
     {
       key: 'language',
-      label: t('galgame.facts.language'),
+      label: t('common.language'),
       accessor: row => resourceLanguages(row.resource),
       filterValue: (row, value) => row.resource.language.includes(String(value)),
       headerClass: 'max-md:hidden',
@@ -78,7 +78,7 @@
     },
     {
       key: 'platform',
-      label: t('galgame.facts.platform'),
+      label: t('common.platform'),
       accessor: row => resourcePlatform(row.resource),
       filterValue: (row, value) => row.resource.platform.includes(String(value)),
       headerClass: 'max-md:hidden',
@@ -86,7 +86,7 @@
     },
     {
       key: 'file_size',
-      label: t('galgame.downloads.table.size'),
+      label: t('common.size'),
       align: 'end',
       sortable: true,
       accessor: row => Number(row.file_size),
@@ -104,7 +104,7 @@
     },
     {
       key: 'updated',
-      label: t('galgame.downloads.table.updated'),
+      label: t('common.updatedAt'),
       sortable: true,
       accessor: row => new Date(row.resource.updated),
       headerClass: 'max-md:hidden whitespace-nowrap',
@@ -112,7 +112,7 @@
     },
     {
       key: 'actions',
-      label: t('galgame.downloads.table.actions'),
+      label: t('common.actions'),
       align: 'end',
       pin: 'end',
       filterable: false,

@@ -19,9 +19,14 @@
     visibility: null,
   })
 
+  const { t } = useLocaleText()
+  const visibilityOptions = computed(() =>
+    EMOJI_VISIBILITY_OPTIONS.map(option => ({ ...option, label: t(option.label) })),
+  )
+
   const nameStatus = ref<'idle' | 'checking' | 'available' | 'taken'>('idle')
   const nameStatusTooltip = computed(() =>
-    nameStatus.value === 'available' ? '名称可用' : '该名称已被占用或被软删保留',
+    nameStatus.value === 'available' ? t('emoji.create.available') : t('emoji.create.taken'),
   )
 
   const checkAvailable = useDebounceFn(async (name: string) => {
@@ -78,7 +83,7 @@
 </script>
 
 <template>
-  <Dialog v-model:open="open" size="lg" title="新建贴纸包" :locked="submitting">
+  <Dialog v-model:open="open" size="lg" :title="t('emoji.create.title')" :locked="submitting">
     <template #content>
       <Form
         ref="form"
@@ -89,15 +94,15 @@
       >
         <FormField
           name="name"
-          label="名称"
-          description="名称一经创建不可修改，删除后也无法被任何人重新使用"
+          :label="t('common.nameField')"
+          :description="t('emoji.create.nameHint')"
           required
         >
           <Input
             v-model="values.name"
             autocomplete="off"
             :loading="nameStatus === 'checking'"
-            placeholder="2-16 字符，字母/数字/下划线/连字符"
+            :placeholder="t('emoji.create.namePlaceholder')"
           >
             <template v-if="nameStatus === 'available' || nameStatus === 'taken'" #trailing>
               <Inline v-tooltip="nameStatusTooltip" as="span" gap="none">
@@ -108,11 +113,11 @@
           </Input>
         </FormField>
 
-        <FormField name="visibility" label="可见性" required>
+        <FormField name="visibility" :label="t('common.visibility.label')" required>
           <Select
             v-model="values.visibility"
-            :options="EMOJI_VISIBILITY_OPTIONS"
-            placeholder="请选择"
+            :options="visibilityOptions"
+            :placeholder="t('common.choose')"
           />
         </FormField>
       </Form>
@@ -120,14 +125,14 @@
 
     <template #footer>
       <Button variant="ghost" tone="neutral" :disabled="submitting" @click="open = false">
-        取消
+        {{ t('common.cancel') }}
       </Button>
       <Button
         :loading="submitting"
         :disabled="nameStatus === 'taken' || nameStatus === 'checking'"
         @click="form?.submit()"
       >
-        创建
+        {{ t('common.create') }}
       </Button>
     </template>
   </Dialog>

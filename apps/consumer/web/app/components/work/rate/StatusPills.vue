@@ -5,10 +5,11 @@
   defineProps<{ options: SelectOption[] }>()
 
   const model = defineModel<T>({ required: true })
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <FormField name="status" label="标记" required>
+  <FormField name="status" :label="t('work.rate.status')" required>
     <SegmentedControl
       :model-value="model"
       :options="options"

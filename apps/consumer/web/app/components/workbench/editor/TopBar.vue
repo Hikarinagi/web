@@ -10,6 +10,7 @@
     kind: string
     replaces?: boolean
   }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -20,7 +21,13 @@
     :wrap="false"
     class="h-12 shrink-0 border-b border-line bg-surface pr-3 pl-2 lg:gap-3"
   >
-    <IconButton :as="NuxtLink" :to="back" label="返回我的投稿" variant="ghost" tone="neutral">
+    <IconButton
+      :as="NuxtLink"
+      :to="back"
+      :label="t('workbench.editor.topBar.back')"
+      variant="ghost"
+      tone="neutral"
+    >
       <ChevronLeft />
     </IconButton>
     <Flex direction="col" class="min-w-0 flex-1 lg:flex-row lg:items-baseline lg:gap-2">
@@ -30,7 +37,7 @@
       </Text>
       <Tag size="sm" variant="soft" tone="neutral" class="shrink-0 max-lg:hidden">{{ kind }}</Tag>
       <Tag v-if="replaces" size="sm" variant="soft" tone="info" class="shrink-0 max-lg:hidden">
-        替换现有版本
+        {{ t('workbench.editor.topBar.replaces') }}
       </Tag>
     </Flex>
     <Inline gap="md" align="center" :wrap="false" class="shrink-0 max-md:gap-1">

@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import { Button, Inline, Tag, toast } from '@hina-ui/vue'
+  import type { MessageKey } from '~~/i18n/keys'
 
   const props = defineProps<{
     kind: 'novel' | 'manga'
@@ -17,32 +18,37 @@
     submitHint?: string
   }>()
   const emit = defineEmits<{ changed: [] }>()
+  const { t } = useLocaleText()
 
-  const COPY = {
+  const COPY: Record<'novel' | 'manga', Record<string, MessageKey>> = {
     novel: {
-      TRANSLATION:
-        '在提交之前，系统会检查每个段落是否都有通过质量检查的所选译文。批准后，译文将添加到分卷页面。',
-      ENTRY: '批准后，文本将转换为电子书并添加到分卷页面。',
-      approve: '审核通过后，立即生成电子书，并添加到分卷页面中，供读者在线阅读。',
+      TRANSLATION: 'workbench.submit.novel.TRANSLATION',
+      ENTRY: 'workbench.submit.novel.ENTRY',
+      approve: 'workbench.submit.novel.approve',
     },
     manga: {
-      TRANSLATION: '每个页面都需要上传或生成的成品图。一旦获得批准，该投稿将成为本章的首选来源。',
-      UPLOAD: '审核通过后，上传的图片将作为本章发布，读者可以在线阅读。',
-      approve: '批准后，立即将页面发布到本章，读者可以在线阅读。',
+      TRANSLATION: 'workbench.submit.manga.TRANSLATION',
+      UPLOAD: 'workbench.submit.manga.UPLOAD',
+      approve: 'workbench.submit.manga.approve',
     },
   }
 
   const { confirm } = useHikariConfirm()
   const busy = ref(false)
   const rejectOpen = ref(false)
-  const copy = computed(() => COPY[props.kind] as Record<string, string>)
+  const copy = (name: string) => {
+    const key = COPY[props.kind][name]
+    return key ? t(key) : undefined
+  }
   const manage = computed(() => props.project.viewer_capabilities.includes('manage'))
   const owner = computed(() => props.project.viewer_role === 'OWNER')
   const editable = computed(() => ['DRAFT', 'ACTIVE', 'PUBLISHED'].includes(props.project.status))
   const shelved = computed(() => ['STALE', 'ARCHIVED'].includes(props.project.status))
   const published = computed(() => props.project.status === 'PUBLISHED')
   const settled = computed(() => published.value && props.project.pending_changes === false)
-  const submitLabel = computed(() => (published.value ? '提交更新' : '提交审核'))
+  const submitLabel = computed(() =>
+    published.value ? t('workbench.submit.update') : t('workbench.guide.submit'),
+  )
   const withdrawn = computed(() => (props.project.withdrawn_count ?? 0) >= 1)
 
   async function run(action: 'submit' | 'withdraw' | 'approve' | 'restore', done: string) {
@@ -78,20 +84,20 @@
   function confirmSubmit() {
     confirm({
       title: submitLabel.value,
-      description: props.submitHint ?? copy.value[props.project.mode] ?? '',
-      confirmText: '提交',
-      cancelText: '取消',
-      onConfirm: () => run('submit', '已提交审核'),
+      description: props.submitHint ?? copy(props.project.mode) ?? '',
+      confirmText: t('common.submit'),
+      cancelText: t('common.cancel'),
+      onConfirm: () => run('submit', t('workbench.submit.submitted')),
     })
   }
 
   function confirmApprove() {
     confirm({
-      title: '通过并发布',
-      description: copy.value.approve ?? '',
-      confirmText: '通过',
-      cancelText: '取消',
-      onConfirm: () => run('approve', '已通过并发布'),
+      title: t('workbench.submit.approveTitle'),
+      description: copy('approve') ?? '',
+      confirmText: t('workbench.submit.approve'),
+      cancelText: t('common.cancel'),
+      onConfirm: () => run('approve', t('workbench.submit.approved')),
     })
   }
 </script>
@@ -101,19 +107,25 @@
     <template v-if="project.status === 'REVIEW'">
       <template v-if="project.viewer_reviewer">
         <Button size="sm" variant="soft" tone="danger" :disabled="busy" @click="rejectOpen = true">
-          退回
+          {{ t('workbench.project.reject.submit') }}
         </Button>
-        <Button size="sm" :loading="busy" @click="confirmApprove">通过</Button>
+        <Button size="sm" :loading="busy" @click="confirmApprove">
+          {{ t('workbench.submit.approve') }}
+        </Button>
       </template>
-      <Inline v-else-if="manage" v-tooltip="withdrawn ? '撤回只能做一次' : null" as="span">
+      <Inline
+        v-else-if="manage"
+        v-tooltip="withdrawn ? t('workbench.submit.withdrawOnce') : null"
+        as="span"
+      >
         <Button
           size="sm"
           variant="soft"
           :loading="busy"
           :disabled="withdrawn"
-          @click="run('withdraw', '已撤回审核')"
+          @click="run('withdraw', t('workbench.submit.withdrawn'))"
         >
-          撤回审核
+          {{ t('workbench.submit.withdraw') }}
         </Button>
       </Inline>
     </template>
@@ -121,18 +133,18 @@
       v-else-if="shelved && owner"
       size="sm"
       :loading="busy"
-      @click="run('restore', '已恢复')"
+      @click="run('restore', t('common.restored'))"
     >
-      恢复
+      {{ t('common.restore') }}
     </Button>
     <Tag
       v-else-if="settled"
-      v-tooltip="'自上次发布以来没有任何更改。'"
+      v-tooltip="t('workbench.submit.unchanged')"
       size="sm"
       tone="success"
       variant="soft"
     >
-      已发布
+      {{ t('workbench.projectStatus.PUBLISHED') }}
     </Tag>
     <Inline v-else-if="manage && editable" v-tooltip="blocker || null" as="span">
       <Button size="sm" :loading="busy" :disabled="!!blocker" @click="confirmSubmit">

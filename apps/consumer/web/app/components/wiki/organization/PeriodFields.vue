@@ -6,6 +6,7 @@
   defineOptions({ name: 'WikiOrganizationPeriodFields' })
 
   const model = defineModel<RelationRow['period']>({ required: true })
+  const { t } = useLocaleText()
 
   function date(side: 'from' | 'to', text: string) {
     const parsed = parseDate(text)
@@ -18,19 +19,19 @@
 
 <template>
   <Inline gap="sm" align="center" :wrap="false">
-    <Text size="sm" class="shrink-0">期间</Text>
+    <Text size="sm" class="shrink-0">{{ t('wiki.organization.period') }}</Text>
     <Input
       :model-value="dateInput(model.period_from, model.period_from_precision)"
-      aria-label="期间开始"
-      placeholder="开始"
+      :aria-label="t('wiki.organization.periodStart')"
+      :placeholder="t('wiki.organization.start')"
       class="w-32"
       @update:model-value="value => date('from', String(value))"
     />
-    <Text size="sm" tone="muted">至</Text>
+    <Text size="sm" tone="muted">{{ t('common.rangeTo') }}</Text>
     <Input
       :model-value="dateInput(model.period_to, model.period_to_precision)"
-      aria-label="期间结束"
-      placeholder="结束"
+      :aria-label="t('wiki.organization.periodEnd')"
+      :placeholder="t('wiki.organization.end')"
       class="w-32"
       @update:model-value="value => date('to', String(value))"
     />

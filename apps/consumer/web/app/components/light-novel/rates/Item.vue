@@ -17,16 +17,24 @@
   const permalink = computed(() => ratePath('LIGHT_NOVEL', props.lightNovelId, props.rate.id))
 
   const { vote, votingKind } = useRateVote(props.lightNovelId)
+  const { t } = useLocaleText()
 
   const readHours = computed(() =>
     props.rate.time_to_finish_minutes > 0 ? Math.round(props.rate.time_to_finish_minutes / 60) : 0,
   )
   const highlyRated = computed(() => props.rate.like_count >= RATE_HIGHLY_RATED_LIKES)
-  const dimensions = computed(() => pickRateDimensions(props.rate, LIGHT_NOVEL_RATE_DIMENSIONS))
+  const dimensions = computed(() =>
+    pickRateDimensions(
+      props.rate,
+      LIGHT_NOVEL_RATE_DIMENSIONS.map(dimension => ({ ...dimension, label: t(dimension.label) })),
+    ),
+  )
   const volumeLabel = computed(() => {
     const v = props.rate.volume
     if (!v) return ''
-    return v.volume_number != null ? `第 ${v.volume_number} 卷` : v.name_cn || v.name || '分卷'
+    return v.volume_number != null
+      ? t('common.volumeNumber', { number: v.volume_number })
+      : v.name_cn || v.name || t('common.bookVolume')
   })
 </script>
 
@@ -57,7 +65,7 @@
           </NuxtLink>
           <Tag v-if="highlyRated" tone="warning">
             <Star class="fill-warning text-warning" />
-            高赞
+            {{ t('common.rate.highlyRated') }}
           </Tag>
         </Inline>
 
@@ -76,7 +84,7 @@
           class="inline-flex shrink-0 items-center gap-1"
         >
           <Clock class="size-3" />
-          {{ readHours }} 小时
+          {{ t('common.hours', { hours: readHours }) }}
         </Text>
         <Text
           v-if="rate.status"
@@ -121,7 +129,7 @@
           size="sm"
           :loading="votingKind === 'like'"
           :disabled="!!votingKind"
-          aria-label="赞"
+          :aria-label="t('common.like')"
           @click="vote(rate, 'like')"
         >
           <template #icon><InteractionLikeIcon :active="rate.my_value === 1" /></template>

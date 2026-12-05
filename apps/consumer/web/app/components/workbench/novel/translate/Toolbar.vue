@@ -23,6 +23,7 @@
   }>()
   const filter = defineModel<SegmentFilter>('filter', { required: true })
   const emit = defineEmits<{ reference: [] }>()
+  const { t } = useLocaleText()
 
   const roomy = useMediaQuery('(min-width: 768px)', { ssrWidth: 1440 })
   const current = computed(() => props.filters.find(item => item.value === filter.value)?.label)
@@ -37,13 +38,18 @@
   >
     <Text weight="semibold" truncate class="min-w-32 flex-1">{{ title }}</Text>
     <Text size="xs" tone="muted" class="shrink-0 tabular-nums">
-      已翻译 {{ done }} / {{ total }} 段
+      {{ t('workbench.novel.translate.progress', { done, total }) }}
     </Text>
     <Inline gap="xs" align="center" :wrap="false" class="shrink-0">
-      <SegmentedControl v-model="filter" :options="filters" size="sm" aria-label="段落筛选" />
+      <SegmentedControl
+        v-model="filter"
+        :options="filters"
+        size="sm"
+        :aria-label="t('workbench.novel.translate.filter')"
+      />
       <IconButton
         v-if="reference"
-        label="参考资料"
+        :label="t('workbench.novel.translate.reference')"
         size="sm"
         variant="ghost"
         tone="neutral"
@@ -62,9 +68,11 @@
   >
     <Stack gap="none" class="min-w-0 flex-1">
       <Text size="sm" weight="semibold" truncate>{{ title }}</Text>
-      <Text size="xs" tone="muted" class="tabular-nums">已翻译 {{ done }} / {{ total }} 段</Text>
+      <Text size="xs" tone="muted" class="tabular-nums">
+        {{ t('workbench.novel.translate.progress', { done, total }) }}
+      </Text>
     </Stack>
-    <DropdownMenu label="段落筛选" align="end">
+    <DropdownMenu :label="t('workbench.novel.translate.filter')" align="end">
       <Button size="sm" variant="outline" tone="neutral" class="max-w-40 shrink-0">
         <Text as="span" size="sm" truncate>{{ current }}</Text>
         <template #trailing><ChevronDown /></template>
@@ -79,7 +87,7 @@
     </DropdownMenu>
     <IconButton
       v-if="reference"
-      label="参考资料"
+      :label="t('workbench.novel.translate.reference')"
       size="sm"
       variant="ghost"
       tone="neutral"

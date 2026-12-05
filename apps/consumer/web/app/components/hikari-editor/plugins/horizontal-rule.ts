@@ -16,7 +16,9 @@ export const horizontalRule: EditorPlugin = {
   extensions: () => [HorizontalRuleExt.extend({ name: 'horizontal_rule' })],
   toolbarItem: {
     icon: MinusIcon,
-    tooltip: '分隔线',
+    get tooltip() {
+      return translate('hikariEditor.block.horizontalRule')
+    },
     onClick: insertHorizontalRule,
   },
 }

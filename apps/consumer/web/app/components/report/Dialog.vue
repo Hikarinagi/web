@@ -77,7 +77,7 @@
 
         <FormField
           name="description"
-          :label="t('report.descriptionLabel')"
+          :label="t('common.supplementNote')"
           :required="requiresDescription"
         >
           <Textarea

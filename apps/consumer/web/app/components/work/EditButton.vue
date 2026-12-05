@@ -10,10 +10,11 @@
   }>()
 
   const to = computed(() => getRevisionEditPath(props.resourceType, props.resourceId))
+  const { t } = useLocaleText()
 </script>
 
 <template>
-  <IconButton :as="NuxtLink" :to="to" target="_blank" label="修订此条目" side="bottom">
+  <IconButton :as="NuxtLink" :to="to" target="_blank" :label="t('work.edit')" side="bottom">
     <SquarePen />
   </IconButton>
 </template>

@@ -1,4 +1,5 @@
 import type { ApiData, components } from '@hikarinagi/api-contract/v3'
+import type { MessageKey } from '~~/i18n/keys'
 
 export type WikiChange = ApiData<'/api/v3/wiki/changes', 'get'>['items'][number]
 export type RevisionComparison = components['schemas']['RevisionComparisonDto']
@@ -22,11 +23,11 @@ export function shownEntries<T extends { type: string }>(entries: T[]): T[] {
 export const CHANGE_FILTERS = ['all', 'unchecked', 'mine', 'watched'] as const
 export type ChangeFilter = (typeof CHANGE_FILTERS)[number]
 
-export const CHANGE_TITLES: Record<ChangeFilter, string> = {
-  all: '全部修改',
-  unchecked: '未检查的修改',
-  mine: '我的修改',
-  watched: '我关注的',
+export const CHANGE_TITLES: Record<ChangeFilter, MessageKey> = {
+  all: 'wiki.changes.filter.all',
+  unchecked: 'wiki.changes.filter.unchecked',
+  mine: 'wiki.changes.filter.mine',
+  watched: 'wiki.changes.filter.watched',
 }
 
 export const CHANGES_PAGE_SIZE = 30

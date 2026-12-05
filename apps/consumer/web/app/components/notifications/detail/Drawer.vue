@@ -37,7 +37,7 @@
   <Sheet
     v-if="narrow"
     v-model:open="visible"
-    :title="t('inbox.detailTitle')"
+    :title="t('notifications.detailTitle')"
     class="h-notification-sheet"
   >
     <template v-if="item" #title><NotificationsDetailTitle :item="item" /></template>
@@ -46,7 +46,13 @@
     </template>
   </Sheet>
 
-  <Drawer v-else v-model:open="visible" side="end" size="lg" :title="t('inbox.detailTitle')">
+  <Drawer
+    v-else
+    v-model:open="visible"
+    side="end"
+    size="lg"
+    :title="t('notifications.detailTitle')"
+  >
     <template v-if="item" #title><NotificationsDetailTitle :item="item" /></template>
     <template #content>
       <NotificationsDetailBody :item="item" :detail="detail" :loading="loading" @navigate="close" />

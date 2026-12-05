@@ -5,6 +5,7 @@
   defineOptions({ name: 'CreatorShellSidebarNav' })
 
   const { canAny } = useCreatorPermissions()
+  const { t } = useLocaleText()
 
   const groups = computed(() =>
     CREATOR_NAV.map(group => ({
@@ -16,7 +17,7 @@
 
 <template>
   <template v-for="(group, index) in groups" :key="index">
-    <SidebarGroup v-if="group.label" :label="group.label">
+    <SidebarGroup v-if="group.label" :label="t(group.label)">
       <CreatorShellNavItem v-for="item in group.items" :key="item.label" :item="item" />
     </SidebarGroup>
     <template v-else>

@@ -8,9 +8,10 @@
     layout: 'creator',
     middleware: 'auth',
     floatingToolbar: false,
-    title: '我的投稿',
+    title: 'common.contribution.mine',
   })
 
+  const { t } = useLocaleText()
   const route = useRoute()
   const page = ref(1)
   const kind = ref<'novel' | 'manga' | 'epub'>(
@@ -27,7 +28,7 @@
     void navigateTo({ query: { ...route.query, kind: value } }, { replace: true })
   })
 
-  const EMPTY = '你还没有提交任何内容。'
+  const EMPTY = t('create.projects.empty')
 </script>
 
 <template>
@@ -37,7 +38,7 @@
       v-if="kind === 'novel'"
       v-model:page="page"
       purpose="mine"
-      title="我的投稿"
+      :title="t('common.contribution.mine')"
       :icon="FolderKanban"
       :list="data.projects"
       :loading="pending"
@@ -47,7 +48,7 @@
       <template #actions>
         <Button :as="NuxtLink" to="/create/submit" size="sm">
           <template #icon><Plus /></template>
-          新投稿
+          {{ t('create.projects.new') }}
         </Button>
       </template>
     </WorkbenchProjectTable>
@@ -55,7 +56,7 @@
       v-else-if="kind === 'manga'"
       v-model:page="page"
       purpose="mine"
-      title="我的投稿"
+      :title="t('common.contribution.mine')"
       :icon="FolderKanban"
       :list="data.mangaProjects"
       :loading="pending"
@@ -65,14 +66,14 @@
       <template #actions>
         <Button :as="NuxtLink" to="/create/submit" size="sm">
           <template #icon><Plus /></template>
-          新投稿
+          {{ t('create.projects.new') }}
         </Button>
       </template>
     </WorkbenchMangaProjectTable>
     <CreatorSubmissionEpubTable
       v-else
       v-model:page="page"
-      title="我的投稿"
+      :title="t('common.contribution.mine')"
       :icon="FolderKanban"
       :list="data.epubs"
       :loading="pending"
@@ -82,7 +83,7 @@
       <template #actions>
         <Button :as="NuxtLink" to="/create/submit" size="sm">
           <template #icon><Plus /></template>
-          新投稿
+          {{ t('create.projects.new') }}
         </Button>
       </template>
     </CreatorSubmissionEpubTable>

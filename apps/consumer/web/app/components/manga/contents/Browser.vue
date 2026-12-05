@@ -31,6 +31,7 @@
   const unit = defineModel<MangaReadingUnit>('unit', { required: true })
   const range = defineModel<string | null>('range', { default: null })
 
+  const { t } = useLocaleText()
   const available = computed(() => MANGA_READING_UNITS.filter(key => props.units[key].length))
 </script>
 
@@ -41,7 +42,7 @@
     variant="underline"
     @update:model-value="unit = ($event as MangaReadingUnit) ?? unit"
   >
-    <TabsList label="阅读单位">
+    <TabsList :label="t('manga.contents.unit')">
       <TabsTrigger v-for="key in available" :key="key" :value="key">
         {{ MANGA_READING_UNIT_NAME[key] }}
         <Text as="span" size="sm" tone="faint" class="tabular-nums">

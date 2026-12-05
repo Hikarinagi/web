@@ -8,6 +8,7 @@
 
   const props = defineProps<{ definition: PropertyDefinition; label: string }>()
   const model = defineModel<ValueDraft>({ required: true })
+  const { t } = useLocaleText()
 
   const patch = (fields: Partial<ValueDraft>) => (model.value = { ...model.value, ...fields })
   const text = computed({
@@ -35,10 +36,10 @@
         })),
   )
   const currencies = codeOptions('currency')
-  const taxes = [
-    { value: 'yes', label: '含税' },
-    { value: 'no', label: '不含税' },
-  ]
+  const taxes = computed(() => [
+    { value: 'yes', label: t('common.tax.included') },
+    { value: 'no', label: t('common.tax.excluded') },
+  ])
   const lang = computed(() => (props.definition.shape === 'verbatim' ? 'ja' : undefined))
 </script>
 
@@ -49,13 +50,13 @@
     :options="codes"
     :aria-label="label"
     :clearable="definition.optional_code"
-    placeholder="选择"
+    :placeholder="t('common.select')"
   />
   <Input
     v-else-if="definition.shape === 'date'"
     v-model="date"
     :aria-label="label"
-    placeholder="2026-10-04、2026-10 或 2026"
+    :placeholder="t('wiki.field.datePlaceholder')"
   />
   <NumberInput
     v-else-if="definition.shape === 'integer'"
@@ -82,16 +83,16 @@
     <Select
       :model-value="model.currency"
       :options="currencies"
-      aria-label="币种"
-      placeholder="币种"
+      :aria-label="t('wiki.field.currency')"
+      :placeholder="t('wiki.field.currency')"
       class="w-28 shrink-0"
       @update:model-value="value => patch({ currency: value ? String(value) : null })"
     />
     <Select
       :model-value="model.tax_included === false ? 'no' : model.tax_included ? 'yes' : null"
       :options="taxes"
-      aria-label="是否含税"
-      placeholder="是否含税"
+      :aria-label="t('wiki.field.taxIncluded')"
+      :placeholder="t('wiki.field.taxIncluded')"
       class="w-28 shrink-0"
       @update:model-value="value => patch({ tax_included: value ? value === 'yes' : null })"
     />

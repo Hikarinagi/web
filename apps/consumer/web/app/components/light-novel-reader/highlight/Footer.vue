@@ -9,6 +9,7 @@
 
   const { title, highlights, engine, location, analytics } = useReader()
   const { copy } = useClipboard({ legacy: true })
+  const { t } = useLocaleText()
 
   async function exportNotes() {
     const reader = engine.stack.value?.reader
@@ -20,7 +21,7 @@
     )
     await copy(toMarkdown(title.value, groups))
     analytics.track('export', { from: 'highlights' })
-    toast.success('已复制为 Markdown')
+    toast.success(t('lightNovelReader.copiedMarkdown'))
   }
 </script>
 
@@ -28,7 +29,7 @@
   <Inline justify="end" align="center" :wrap="false" class="w-full">
     <Button variant="ghost" tone="neutral" size="sm" @click="exportNotes">
       <template #icon><Copy aria-hidden="true" /></template>
-      复制为 Markdown
+      {{ t('lightNovelReader.copyMarkdown') }}
     </Button>
   </Inline>
 </template>

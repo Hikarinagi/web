@@ -32,7 +32,7 @@
       ? t('common.released', {
           date: dateText(props.product.release.date, props.product.release.precision),
         })
-      : t('galgame.products.releaseUnknown'),
+      : t('common.releaseDateUnknown'),
   )
 </script>
 
@@ -65,11 +65,7 @@
             size="xs"
             tone="muted"
           >
-            {{
-              product.price.tax_included
-                ? t('galgame.products.taxIncluded')
-                : t('galgame.products.taxExcluded')
-            }}
+            {{ product.price.tax_included ? t('common.tax.included') : t('common.tax.excluded') }}
           </Text>
         </Text>
         <Text size="sm" tone="muted" class="tabular-nums">{{ released }}</Text>

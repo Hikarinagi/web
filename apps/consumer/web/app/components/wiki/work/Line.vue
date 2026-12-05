@@ -8,6 +8,7 @@
 
   const side = inject(EDITOR_SIDE, null)
   const open = (id: number) => (side ? side.push(id) : navigateTo(`/entries/${id}/edit`))
+  const { t } = useLocaleText()
   defineProps<{
     work: { id: number; label: string }
     card?: Pick<WikiSearchItem, 'cover' | 'year' | 'makers'> | null
@@ -37,16 +38,18 @@
         :class="cn('truncate text-sm', strike && 'line-through')"
         @click="open(work.id)"
       >
-        {{ work.label || '未命名' }}
+        {{ work.label || t('common.untitled') }}
       </Link>
       <Text v-else size="sm" lang="ja" truncate :class="cn(strike && 'line-through')">
-        {{ work.label || '未命名' }}
+        {{ work.label || t('common.untitled') }}
       </Text>
       <Inline v-if="card?.year || card?.makers.length" gap="sm" :wrap="false" class="min-w-0">
         <Text v-if="card.year" size="xs" tone="muted" class="shrink-0 tabular-nums">
-          {{ card.year }} 年
+          {{ t('time.year', { year: card.year }) }}
         </Text>
-        <Text size="xs" tone="muted" lang="ja" truncate>{{ card.makers.join('、') }}</Text>
+        <Text size="xs" tone="muted" lang="ja" truncate>
+          {{ card.makers.join(t('common.listSeparator')) }}
+        </Text>
       </Inline>
     </Stack>
   </Inline>

@@ -9,6 +9,7 @@
 
   const { shell } = useReader()
   const { chrome, sheet } = shell
+  const { t } = useLocaleText()
 
   const toc = computed({
     get: () => sheet.value === 'toc',
@@ -38,10 +39,14 @@
     <LightNovelReaderPhoneBottomBar v-if="chrome && data.reader" />
   </Transition>
   <template v-if="data.reader">
-    <Sheet v-model:open="toc" title="导航" class="h-(--reader-sheet-height)">
+    <Sheet
+      v-model:open="toc"
+      :title="t('lightNovelReader.navigation.label')"
+      class="h-(--reader-sheet-height)"
+    >
       <template #body><LightNovelReaderNavigationPanel /></template>
     </Sheet>
-    <Sheet v-model:open="settings" title="阅读设置">
+    <Sheet v-model:open="settings" :title="t('common.reader.settings')">
       <template #content><LightNovelReaderSettingsPanel /></template>
       <template #footer><LightNovelReaderSettingsFooter /></template>
     </Sheet>

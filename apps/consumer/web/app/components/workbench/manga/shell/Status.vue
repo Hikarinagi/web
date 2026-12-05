@@ -18,9 +18,10 @@
     returned: boolean
   }>()
 
+  const { t } = useLocaleText()
   const label = computed(() => projectStatusLabel(props.project, props.returned))
   const tone = computed(() =>
-    label.value === '已退回'
+    label.value === t('workbench.manga.projectStatus.returned')
       ? 'warning'
       : (PROJECT_STATUS_META[props.project.status]?.tone ?? 'neutral'),
   )
@@ -36,15 +37,20 @@
       v-if="translation && pages.length"
       :done="totals.done"
       :total="totals.total"
-      unit="个文本框"
-      noun="文本框"
+      :unit="t('workbench.manga.status.unit')"
+      :noun="t('workbench.manga.status.noun')"
       :machine="totals.machine"
       :assisted="totals.assisted"
       :threshold="project.machine_label_percent"
-      :extra="[{ label: '已嵌字', value: `${rendered} / ${pages.length} 页` }]"
+      :extra="[
+        {
+          label: t('workbench.manga.pageState.typeset'),
+          value: t('workbench.manga.table.rendered', { done: rendered, total: pages.length }),
+        },
+      ]"
     />
     <Text v-else-if="pages.length" size="xs" tone="muted" class="shrink-0 tabular-nums">
-      {{ pages.length }} 页
+      {{ t('common.facts.pageCount', { count: pages.length }) }}
     </Text>
     <WorkbenchPresence :users="online" class="max-lg:hidden" />
   </Inline>

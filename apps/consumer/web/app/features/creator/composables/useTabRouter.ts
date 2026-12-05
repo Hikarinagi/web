@@ -6,11 +6,7 @@ export function useTabRouter() {
   const router = useRouter()
   const visit = (location: RouteLocationNormalized, from: string) => {
     if (location.meta.layout !== 'creator') return
-    store.visit(
-      location.fullPath,
-      (location.meta.title as string | undefined) ?? '创作者中心',
-      from,
-    )
+    store.visit(location.fullPath, translate(location.meta.title ?? 'common.section.creator'), from)
   }
 
   const stopListen = router.options.history.listen(to => store.expect(to, 'restore'))

@@ -129,7 +129,7 @@
       <Inline v-if="mode === 'tags'" gap="xs" align="center" :wrap="false">
         <TagsInput
           :model-value="live.map(item => item.value.text ?? '')"
-          placeholder="输入后按回车"
+          :placeholder="t('wiki.field.typeEnter')"
           :aria-label="name"
           class="min-w-0 flex-1"
           @update:model-value="next => sync(next, 'text')"
@@ -140,7 +140,7 @@
         <MultiSelect
           :model-value="live.map(item => item.value.code ?? '')"
           :options="options"
-          placeholder="请选择"
+          :placeholder="t('common.choose')"
           :aria-label="name"
           class="min-w-0 flex-1"
           @update:model-value="next => sync(next.map(String), 'code')"
@@ -205,7 +205,11 @@
         </Stack>
         <Button v-if="addable" variant="link" size="sm" class="self-start" @click="add">
           <template #icon><Plus /></template>
-          {{ live.length || definition.cardinality === 'multiple' ? `添加${name}` : `填写${name}` }}
+          {{
+            live.length || definition.cardinality === 'multiple'
+              ? t('wiki.field.add', { name })
+              : t('wiki.field.fillIn', { name })
+          }}
         </Button>
       </template>
       <WikiFieldBefore v-if="mode !== 'rows' && dirty" :view="view" :definition="definition" />

@@ -42,7 +42,7 @@
   <Page size="lg" class="max-md:py-4">
     <WikiPageHead
       :eyebrow="t('wiki.history.of', { title: typeName(entry.type) })"
-      :title="data.title || t('wiki.check.untitled')"
+      :title="data.title || t('common.untitled')"
       lang="ja"
     >
       <template #actions>
@@ -54,7 +54,7 @@
           size="sm"
         >
           <template #icon><ArrowLeft /></template>
-          {{ t('wiki.history.edit') }}
+          {{ t('common.editEntry') }}
         </Button>
         <Button size="sm" :disabled="picked.length !== 2" @click="compare">
           {{ t('wiki.history.compare') }}

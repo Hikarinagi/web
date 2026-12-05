@@ -17,6 +17,7 @@
   const auth = useAuthStore()
   const { canAny } = useCreatorPermissions()
   const reloadList = inject(RELOAD_CHANGES, () => {})
+  const { t } = useLocaleText()
 
   const edit = computed(() => props.data.edit)
   const patrol = computed(() => canAny(WIKI_PERMISSIONS.PATROL))
@@ -95,14 +96,19 @@
           <Text v-if="lines.length === 1" size="sm" tone="muted">{{ lines[0]?.text }}</Text>
           <WikiBasis v-if="edit.basis" :basis="edit.basis" />
           <Text v-if="edit.patrolled_at" size="sm" tone="success">
-            已检查，{{ revisionTime(edit.patrolled_at) }}
+            {{ t('wiki.changes.patrolledAt', { time: revisionTime(edit.patrolled_at) }) }}
           </Text>
           <Text v-if="edit.reverted_at" size="sm" tone="muted">
-            已于 {{ revisionTime(edit.reverted_at) }} 撤销
+            {{ t('wiki.changes.revertedAt', { time: revisionTime(edit.reverted_at) }) }}
           </Text>
           <Text v-if="edit.reverts_id" size="sm" tone="muted">
-            撤销了
-            <Link :as="NuxtLink" :to="`/create/wiki/changes/${edit.reverts_id}`">另一次修改</Link>
+            <LocaleMessage keypath="wiki.changes.reverts">
+              <template #link>
+                <Link :as="NuxtLink" :to="`/create/wiki/changes/${edit.reverts_id}`">
+                  {{ t('wiki.changes.another') }}
+                </Link>
+              </template>
+            </LocaleMessage>
           </Text>
         </Stack>
         <Inline gap="sm" :wrap="false">
@@ -113,7 +119,7 @@
             size="sm"
             @click="nav.query({ panel: 'undo' })"
           >
-            撤销
+            {{ t('common.undo') }}
           </Button>
           <Button
             v-if="patrol && !edit.patrolled_at && !edit.batch.imported"
@@ -121,7 +127,7 @@
             :loading="marking"
             @click="mark"
           >
-            标记已检查
+            {{ t('wiki.changes.markOne') }}
           </Button>
         </Inline>
       </Inline>

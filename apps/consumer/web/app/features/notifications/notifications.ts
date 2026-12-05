@@ -15,8 +15,8 @@ export const MESSAGE_TABS: {
   label: MessageKey
   type?: 'INTERACTION' | 'NOTIFICATION' | 'SYSTEM'
 }[] = [
-  { key: 'all', label: 'inbox.tabs.all' },
-  { key: 'interaction', label: 'inbox.tabs.interaction', type: 'INTERACTION' },
+  { key: 'all', label: 'common.all' },
+  { key: 'interaction', label: 'notifications.tabs.interaction', type: 'INTERACTION' },
   { key: 'notification', label: 'common.section.notification', type: 'NOTIFICATION' },
-  { key: 'system', label: 'inbox.tabs.system', type: 'SYSTEM' },
+  { key: 'system', label: 'notifications.tabs.system', type: 'SYSTEM' },
 ]

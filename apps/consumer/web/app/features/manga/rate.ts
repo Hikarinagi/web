@@ -1,4 +1,5 @@
 import type { ApiData, ApiRequestBody } from '@hikarinagi/api-contract/v3'
+import type { MessageKey } from '~~/i18n/keys'
 
 export type MangaRate = ApiData<'/api/v3/mangas/{id}/rate', 'get'>
 export type MangaRateStats = ApiData<'/api/v3/mangas/{id}/rates/statistics', 'get'>
@@ -17,10 +18,10 @@ export const MANGA_STATUS_ORDER: readonly MangaRateStatus[] = [
   'DROPPED',
 ]
 
-export const MANGA_STATUS_SUB: Record<MangaRateStatus, string> = {
-  PLAN: '之后再看',
-  GOING: '正在看',
-  COMPLETED: '看完了',
-  ON_HOLD: '先放一下',
-  DROPPED: '不看了',
+export const MANGA_STATUS_SUB: Record<MangaRateStatus, MessageKey> = {
+  PLAN: 'manga.rate.sub.PLAN',
+  GOING: 'manga.rate.sub.GOING',
+  COMPLETED: 'manga.rate.sub.COMPLETED',
+  ON_HOLD: 'manga.rate.sub.ON_HOLD',
+  DROPPED: 'manga.rate.sub.DROPPED',
 }

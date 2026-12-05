@@ -65,24 +65,24 @@
     </AspectRatio>
     <Inline gap="xs" align="end" :wrap="false">
       <Stack gap="none" class="min-w-0 flex-1">
-        <Text size="xs" tone="muted">成人内容</Text>
+        <Text size="xs" tone="muted">{{ t('wiki.field.rating.sexual') }}</Text>
         <Select
           :model-value="rating.sexual"
           :options="sexualLevels"
           size="sm"
-          placeholder="未分级"
-          aria-label="成人内容"
+          :placeholder="t('wiki.field.rating.unrated')"
+          :aria-label="t('wiki.field.rating.sexual')"
           @update:model-value="value => rate('sexual', value)"
         />
       </Stack>
       <Stack gap="none" class="min-w-0 flex-1">
-        <Text size="xs" tone="muted">血腥暴力</Text>
+        <Text size="xs" tone="muted">{{ t('wiki.field.rating.violence') }}</Text>
         <Select
           :model-value="rating.violence"
           :options="violenceLevels"
           size="sm"
-          placeholder="未分级"
-          aria-label="血腥暴力"
+          :placeholder="t('wiki.field.rating.unrated')"
+          :aria-label="t('wiki.field.rating.violence')"
           @update:model-value="value => rate('violence', value)"
         />
       </Stack>
@@ -108,24 +108,24 @@
         :list="false"
         @update:model-value="upload"
       >
-        {{ model.media ? '换一张' : '上传图片' }}
+        {{ model.media ? t('wiki.field.replaceImage') : t('wiki.field.uploadImage') }}
       </FileUpload>
       <Inline v-if="model.media" gap="sm" align="center">
-        <Text as="span" size="sm" tone="muted">成人内容</Text>
+        <Text as="span" size="sm" tone="muted">{{ t('wiki.field.rating.sexual') }}</Text>
         <Select
           :model-value="rating.sexual"
           :options="sexualLevels"
-          aria-label="成人内容"
-          placeholder="未分级"
+          :aria-label="t('wiki.field.rating.sexual')"
+          :placeholder="t('wiki.field.rating.unrated')"
           class="w-28"
           @update:model-value="value => rate('sexual', value)"
         />
-        <Text as="span" size="sm" tone="muted">血腥暴力</Text>
+        <Text as="span" size="sm" tone="muted">{{ t('wiki.field.rating.violence') }}</Text>
         <Select
           :model-value="rating.violence"
           :options="violenceLevels"
-          aria-label="血腥暴力"
-          placeholder="未分级"
+          :aria-label="t('wiki.field.rating.violence')"
+          :placeholder="t('wiki.field.rating.unrated')"
           class="w-28"
           @update:model-value="value => rate('violence', value)"
         />

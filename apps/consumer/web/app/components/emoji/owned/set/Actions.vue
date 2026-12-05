@@ -14,16 +14,18 @@
     'edit-request': []
     'delete-request': []
   }>()
+
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <Inline align="center" gap="sm" :wrap="false" class="shrink-0">
-    <IconButton label="编辑贴纸包" tooltip side="top" @click="emit('edit-request')">
+    <IconButton :label="t('emoji.set.edit')" tooltip side="top" @click="emit('edit-request')">
       <Pencil />
     </IconButton>
 
-    <DropdownMenu label="贴纸包操作" align="end" class="w-44">
-      <IconButton label="更多操作" tooltip side="top" :disabled="deleting">
+    <DropdownMenu :label="t('emoji.set.actions')" align="end" class="w-44">
+      <IconButton :label="t('common.moreActions')" tooltip side="top" :disabled="deleting">
         <Ellipsis />
       </IconButton>
       <template #content>
@@ -34,11 +36,11 @@
           <template #icon>
             <component :is="visibilityPublic ? Lock : Unlock" />
           </template>
-          {{ visibilityPublic ? '改为私有' : '公开' }}
+          {{ visibilityPublic ? t('emoji.set.makePrivate') : t('emoji.set.makePublic') }}
         </DropdownMenuItem>
         <DropdownMenuItem tone="danger" :disabled="deleting" @select="emit('delete-request')">
           <template #icon><Trash2 /></template>
-          删除贴纸包
+          {{ t('emoji.set.delete') }}
         </DropdownMenuItem>
       </template>
     </DropdownMenu>

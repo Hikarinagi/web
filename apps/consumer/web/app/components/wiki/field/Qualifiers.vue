@@ -12,6 +12,7 @@
 
   const patch = (fields: Partial<ValueDraft>) => (model.value = { ...model.value, ...fields })
   const languages = codeOptions('language')
+  const { t } = useLocaleText()
   const versionOptions = computed(() =>
     props.versions.map(item => ({ value: item.id, label: item.label })),
   )
@@ -47,27 +48,29 @@
 <template>
   <Stack v-if="shown.length" gap="xs">
     <Inline v-if="shown.includes('period')" gap="sm" align="center" :wrap="false">
-      <Text as="span" size="sm" tone="muted" class="w-16 shrink-0">期间</Text>
+      <Text as="span" size="sm" tone="muted" class="w-16 shrink-0">
+        {{ t('wiki.field.qualifier.period') }}
+      </Text>
       <Inline gap="xs" align="center" :wrap="false" class="min-w-0 flex-1">
         <Inline gap="sm" align="center" :wrap="false" class="min-w-0 flex-1">
           <Input
             :model-value="dateInput(model.period_from, model.period_from_precision)"
-            aria-label="期间开始"
-            placeholder="开始"
+            :aria-label="t('wiki.field.qualifier.periodFrom')"
+            :placeholder="t('wiki.field.qualifier.from')"
             class="min-w-0 flex-1"
             @update:model-value="value => date('from', String(value))"
           />
-          <Text as="span" size="sm" tone="muted">至</Text>
+          <Text as="span" size="sm" tone="muted">{{ t('common.rangeTo') }}</Text>
           <Input
             :model-value="dateInput(model.period_to, model.period_to_precision)"
-            aria-label="期间结束"
-            placeholder="结束"
+            :aria-label="t('wiki.field.qualifier.periodTo')"
+            :placeholder="t('wiki.field.qualifier.until')"
             class="min-w-0 flex-1"
             @update:model-value="value => date('to', String(value))"
           />
         </Inline>
         <IconButton
-          label="去掉期间"
+          :label="t('wiki.field.qualifier.dropPeriod')"
           variant="ghost"
           tone="neutral"
           size="sm"
@@ -78,18 +81,20 @@
       </Inline>
     </Inline>
     <Inline v-if="shown.includes('version')" gap="sm" align="center" :wrap="false">
-      <Text as="span" size="sm" tone="muted" class="w-16 shrink-0">适用版本</Text>
+      <Text as="span" size="sm" tone="muted" class="w-16 shrink-0">
+        {{ t('wiki.field.qualifier.version') }}
+      </Text>
       <Inline gap="xs" align="center" :wrap="false" class="min-w-0 flex-1">
         <MultiSelect
           :model-value="model.versions.map(item => item.id)"
           :options="versionOptions"
-          aria-label="适用版本"
-          placeholder="选择版本"
+          :aria-label="t('wiki.field.qualifier.version')"
+          :placeholder="t('wiki.field.qualifier.pickVersion')"
           class="min-w-0 flex-1"
           @update:model-value="pickVersions"
         />
         <IconButton
-          label="去掉适用版本"
+          :label="t('wiki.field.qualifier.dropVersion')"
           variant="ghost"
           tone="neutral"
           size="sm"
@@ -100,16 +105,18 @@
       </Inline>
     </Inline>
     <Inline v-if="shown.includes('part')" gap="sm" align="center" :wrap="false">
-      <Text as="span" size="sm" tone="muted" class="w-16 shrink-0">适用部分</Text>
+      <Text as="span" size="sm" tone="muted" class="w-16 shrink-0">
+        {{ t('wiki.field.qualifier.part') }}
+      </Text>
       <Inline gap="xs" align="center" :wrap="false" class="min-w-0 flex-1">
         <Input
           :model-value="model.part ?? ''"
-          aria-label="适用部分"
+          :aria-label="t('wiki.field.qualifier.part')"
           class="min-w-0 flex-1"
           @update:model-value="value => patch({ part: String(value) || null })"
         />
         <IconButton
-          label="去掉适用部分"
+          :label="t('wiki.field.qualifier.dropPart')"
           variant="ghost"
           tone="neutral"
           size="sm"
@@ -120,17 +127,19 @@
       </Inline>
     </Inline>
     <Inline v-if="shown.includes('language')" gap="sm" align="center" :wrap="false">
-      <Text as="span" size="sm" tone="muted" class="w-16 shrink-0">语言</Text>
+      <Text as="span" size="sm" tone="muted" class="w-16 shrink-0">
+        {{ t('common.language') }}
+      </Text>
       <Inline gap="xs" align="center" :wrap="false" class="min-w-0 flex-1">
         <Select
           :model-value="model.language"
           :options="languages"
-          aria-label="语言"
+          :aria-label="t('common.language')"
           class="min-w-0 flex-1"
           @update:model-value="value => patch({ language: value ? String(value) : null })"
         />
         <IconButton
-          label="去掉语言"
+          :label="t('wiki.field.qualifier.dropLanguage')"
           variant="ghost"
           tone="neutral"
           size="sm"

@@ -21,6 +21,7 @@
   defineProps<{ data: ContributePageData; dragging: boolean }>()
   const emit = defineEmits<{ selected: [value: boolean]; active: [value: boolean] }>()
 
+  const { t } = useLocaleText()
   const kind = useContributeKind()
   const intake = useNovelIntake()
   const help = ref(false)
@@ -45,18 +46,24 @@
     @update:model-value="value => (kind = value === 'manga' ? 'manga' : 'novel')"
   >
     <Inline align="stretch" gap="none" :wrap="false">
-      <TabsList label="投稿类型" class="min-w-0 flex-1">
-        <TabsTrigger value="novel" class="text-base [&_svg]:size-5"><BookOpen />小说</TabsTrigger>
-        <TabsTrigger value="manga" class="text-base [&_svg]:size-5"><BookImage />漫画</TabsTrigger>
+      <TabsList :label="t('common.contribution.kind')" class="min-w-0 flex-1">
+        <TabsTrigger value="novel" class="text-base [&_svg]:size-5">
+          <BookOpen />{{ t('common.novel') }}
+        </TabsTrigger>
+        <TabsTrigger value="manga" class="text-base [&_svg]:size-5">
+          <BookImage />{{ t('common.kind.manga') }}
+        </TabsTrigger>
       </TabsList>
       <Inline align="center" gap="xs" :wrap="false" class="border-b border-line">
         <Button :as="NuxtLink" to="/create/projects" variant="ghost" tone="neutral" size="sm">
           <History />
-          <Text as="span" size="sm" class="max-sm:sr-only">我的投稿</Text>
+          <Text as="span" size="sm" class="max-sm:sr-only">
+            {{ t('common.contribution.mine') }}
+          </Text>
         </Button>
         <Button variant="ghost" tone="neutral" size="sm" @click="help = true">
           <CircleHelp />
-          <Text as="span" size="sm" class="max-sm:sr-only">投稿指南</Text>
+          <Text as="span" size="sm" class="max-sm:sr-only">{{ t('contribute.guide') }}</Text>
         </Button>
       </Inline>
     </Inline>
@@ -67,7 +74,7 @@
           <NovelSlip ref="novel" :intake="intake" :dragging="dragging" />
         </ContributeUploadDesk>
         <Stack gap="xl" class="min-w-0 flex-1">
-          <Section title="正在征集">
+          <Section :title="t('common.contribution.wanted')">
             <ContributeNovelList :volumes="data.volumes" :target="data.target" />
           </Section>
           <ContributeContributors :contributors="data.contributors.novel" />
@@ -81,7 +88,7 @@
           <ContributeMangaSlip :series="data.manga" />
         </ContributeUploadDesk>
         <Stack gap="xl" class="min-w-0 flex-1">
-          <Section title="正在征集">
+          <Section :title="t('common.contribution.wanted')">
             <ContributeMangaList :chapters="data.chapters" :volumes="data.manga_volumes" />
           </Section>
           <ContributeContributors :contributors="data.contributors.manga" />
@@ -90,7 +97,13 @@
     </TabsContent>
   </Tabs>
 
-  <Dialog v-model:open="help" :title="kind === 'manga' ? '漫画投稿指南' : '小说投稿指南'" size="lg">
+  <Dialog
+    v-model:open="help"
+    :title="
+      kind === 'manga' ? t('contribute.counter.mangaGuide') : t('contribute.counter.novelGuide')
+    "
+    size="lg"
+  >
     <template #content>
       <ContributeGuide :kind="kind" />
     </template>

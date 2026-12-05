@@ -12,6 +12,7 @@
   }>()
 
   const { confirm } = useHikariConfirm()
+  const { t } = useLocaleText()
   const visibilityPublic = ref(props.set.visibility === 'PUBLIC')
   const togglingVisibility = ref(false)
   const deleting = ref(false)
@@ -62,10 +63,10 @@
 
   function confirmDelete() {
     confirm({
-      title: '删除贴纸包',
-      description: `确认删除「${props.set.name}」？此名字永远无法重复使用，订阅了该贴纸包的用户会失去访问。`,
-      confirmText: '删除',
-      cancelText: '取消',
+      title: t('emoji.set.delete'),
+      description: t('emoji.set.deleteConfirm', { name: props.set.name }),
+      confirmText: t('common.delete'),
+      cancelText: t('common.cancel'),
       tone: 'danger',
       confirmDelay: 3,
       onConfirm: () => performDelete(),

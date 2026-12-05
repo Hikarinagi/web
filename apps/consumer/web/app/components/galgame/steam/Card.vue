@@ -12,7 +12,7 @@
     const released = props.app.coming_soon ? t('galgame.steam.comingSoon') : props.app.release_date
     return [released, formatList(props.app.developers), formatList(publishers)]
       .filter(Boolean)
-      .join(t('galgame.steam.creditSeparator'))
+      .join(t('common.spaceSeparator'))
   })
 
   const reviewTone = computed(() => {
@@ -72,7 +72,7 @@
                 {{ app.price.original }}
               </Text>
               <Text as="span" size="sm" weight="semibold">
-                {{ app.price ? app.price.final : t('galgame.steam.free') }}
+                {{ app.price ? app.price.final : t('common.free') }}
               </Text>
             </template>
           </Inline>

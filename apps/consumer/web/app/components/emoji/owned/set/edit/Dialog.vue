@@ -25,6 +25,7 @@
   }>()
 
   const { confirm } = useHikariConfirm()
+  const { t } = useLocaleText()
   const uploadDialogOpen = ref(false)
   const uploadDialogTarget = ref<Emoji | null>(null)
   const deletingEmojiId = ref<number | null>(null)
@@ -77,10 +78,10 @@
 
   function confirmDeleteEmoji(emoji: Emoji) {
     confirm({
-      title: '删除贴纸',
-      description: `确认删除「${emoji.name}」？此名字永远无法在该贴纸包中重复使用，历史文章中仍会保留此贴纸渲染。`,
-      confirmText: '删除',
-      cancelText: '取消',
+      title: t('emoji.edit.delete'),
+      description: t('emoji.edit.deleteConfirm', { name: emoji.name }),
+      confirmText: t('common.delete'),
+      cancelText: t('common.cancel'),
       tone: 'danger',
       onConfirm: () => performDeleteEmoji(emoji.id),
     })
@@ -107,18 +108,20 @@
 </script>
 
 <template>
-  <Dialog v-model:open="open" size="lg" :title="`编辑 ${set.name}`">
+  <Dialog v-model:open="open" size="lg" :title="t('emoji.edit.title', { name: set.name })">
     <template #content>
       <Stack gap="sm">
         <Inline align="center" justify="between" :wrap="false">
-          <Text size="xs" tone="muted">{{ set.emojis.length }} 个贴纸（上限 200）</Text>
+          <Text size="xs" tone="muted">
+            {{ t('emoji.edit.count', { count: set.emojis.length }) }}
+          </Text>
           <Button variant="outline" tone="neutral" size="sm" @click="openCreate">
             <template #icon><Upload /></template>
-            上传贴纸
+            {{ t('emoji.edit.upload') }}
           </Button>
         </Inline>
 
-        <Empty v-if="set.emojis.length === 0" description="还没有贴纸，点击上方按钮上传第一个" />
+        <Empty v-if="set.emojis.length === 0" :description="t('emoji.edit.empty')" />
         <ScrollArea v-else class="max-h-[60vh]">
           <Stack gap="none">
             <EmojiOwnedSetEditItem
@@ -137,14 +140,14 @@
   <DropdownMenu
     v-model:open="menuOpen"
     :anchor="menuAnchor"
-    label="贴纸操作"
+    :label="t('emoji.edit.actions')"
     align="end"
     class="w-36"
   >
     <template #content>
       <DropdownMenuItem :disabled="menuBusy" @select="activeEmoji && openReplace(activeEmoji)">
         <template #icon><ImageUp /></template>
-        替换图片
+        {{ t('emoji.edit.replace') }}
       </DropdownMenuItem>
       <DropdownMenuItem
         tone="danger"
@@ -152,7 +155,7 @@
         @select="activeEmoji && confirmDeleteEmoji(activeEmoji)"
       >
         <template #icon><Trash2 /></template>
-        删除
+        {{ t('common.delete') }}
       </DropdownMenuItem>
     </template>
   </DropdownMenu>

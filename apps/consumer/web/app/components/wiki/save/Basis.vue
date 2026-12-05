@@ -9,6 +9,7 @@
   const editor = inject(ENTRY_EDITOR)!
   const basis = computed(() => editor.draft.value.basis)
   const uploading = ref(false)
+  const { t } = useLocaleText()
 
   async function upload(files: File | File[] | null) {
     const list = Array.isArray(files) ? files : files ? [files] : []
@@ -43,12 +44,12 @@
         :model-value="basis.url"
         type="url"
         inputmode="url"
-        placeholder="依据的网址"
-        aria-label="依据的网址"
+        :placeholder="t('wiki.basis.url')"
+        :aria-label="t('wiki.basis.url')"
         class="min-w-0 flex-1"
         @update:model-value="value => editor.basis({ ...basis, url: String(value) })"
       />
-      <WikiFieldRule label="依据" :clauses="['A.13.8', 'A.2.1.6']" />
+      <WikiFieldRule :label="t('common.basis')" :clauses="['A.13.8', 'A.2.1.6']" />
     </Inline>
     <Inline gap="sm" align="center">
       <Inline
@@ -60,7 +61,7 @@
       >
         <HikariImage
           :src="media"
-          :alt="`截图 ${index + 1}`"
+          :alt="t('wiki.basis.screenshot', { number: index + 1 })"
           preset="small"
           preview
           class="size-16 overflow-hidden rounded-md"
@@ -68,7 +69,7 @@
         />
         <CloseButton
           size="xs"
-          :label="`去掉截图 ${index + 1}`"
+          :label="t('wiki.basis.removeScreenshot', { number: index + 1 })"
           @click="
             editor.basis({ ...basis, media: basis.media.filter(item => item.id !== media.id) })
           "
@@ -85,7 +86,7 @@
         @update:model-value="upload"
       >
         <template #icon><ImagePlus /></template>
-        添加截图
+        {{ t('wiki.basis.addScreenshot') }}
       </FileUpload>
     </Inline>
   </Stack>

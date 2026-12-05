@@ -8,6 +8,7 @@
   const props = defineProps<{ side: 'left' | 'right'; open: boolean; label: string }>()
 
   const { shell } = useReader()
+  const { t } = useLocaleText()
   const width = computed(() =>
     props.side === 'left' ? shell.stored.value.leftWidth : shell.stored.value.rightWidth,
   )
@@ -63,7 +64,7 @@
       role="separator"
       aria-orientation="vertical"
       tabindex="0"
-      :aria-label="`调整${label}宽度`"
+      :aria-label="t('lightNovelReader.column.resize', { label })"
       :aria-valuenow="width"
       aria-valuemin="240"
       aria-valuemax="400"

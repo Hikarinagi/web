@@ -14,6 +14,10 @@
     focus: []
   }>()
 
+  const { t } = useLocaleText()
+  const positionOptions = computed(() =>
+    MANGA_POSITION_OPTIONS.map(option => ({ ...option, label: t(option.label) })),
+  )
   const positionLabel = useId()
   const draft = ref(props.region.source_text)
   watch(
@@ -35,31 +39,37 @@
 <template>
   <Stack gap="sm">
     <Inline v-if="region.machine || locked" gap="xs" align="center">
-      <Tag v-if="region.machine" size="sm" tone="warning" variant="outline">自动识别</Tag>
-      <Tag v-if="locked" size="sm" tone="warning" variant="soft">正在被其他成员编辑</Tag>
+      <Tag v-if="region.machine" size="sm" tone="warning" variant="outline">
+        {{ t('workbench.manga.source.machine') }}
+      </Tag>
+      <Tag v-if="locked" size="sm" tone="warning" variant="soft">
+        {{ t('workbench.manga.regions.locked') }}
+      </Tag>
     </Inline>
     <Textarea
       v-model="draft"
       :rows="3"
       autosize
       :readonly="!editable || locked"
-      placeholder="框里的原文"
-      aria-label="原文"
+      :placeholder="t('workbench.manga.source.placeholder')"
+      :aria-label="t('common.originalText')"
       @focus="emit('focus')"
       @blur="commit"
     />
     <Inline v-if="labelplus" gap="sm" align="center" justify="between" :wrap="false">
       <Inline gap="xs" align="center" :wrap="false">
-        <Text :id="positionLabel" as="span" size="sm" tone="muted">文字位置</Text>
+        <Text :id="positionLabel" as="span" size="sm" tone="muted">
+          {{ t('workbench.manga.source.position') }}
+        </Text>
         <Question
           :show-dialog="false"
-          tooltip="对话气泡或旁白框里的文字选「框内」，直接画在画面上的文字（例如拟声词）选「框外」。导出的 LabelPlus 翻译稿按此设置对文字进行分组。"
-          aria-label="文字位置说明"
+          :tooltip="t('workbench.manga.source.positionHint')"
+          :aria-label="t('workbench.manga.source.positionHelp')"
         />
       </Inline>
       <SegmentedControl
         :model-value="region.position"
-        :options="MANGA_POSITION_OPTIONS"
+        :options="positionOptions"
         size="sm"
         :disabled="!editable || locked"
         :aria-labelledby="positionLabel"

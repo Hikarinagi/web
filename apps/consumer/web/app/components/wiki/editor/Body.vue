@@ -17,12 +17,30 @@
   const credit = computed(() =>
     props.definition.properties.find(item => item.property === 'CREDIT'),
   )
-  const others = 'after:图片'
-  const basic = 'after:基本资料'
+  const others = 'after:wiki.part.images'
+  const basic = 'after:wiki.group.basic'
   const LINKS = [
-    { title: '从属', noun: '组织', property: 'PARENT', side: 'held', panel: 'parent' },
-    { title: '下属组织', noun: '组织', property: 'PARENT', side: 'given', panel: 'child' },
-    { title: '成员', noun: '人物', property: 'MEMBER', side: 'held', panel: 'member' },
+    {
+      title: 'wiki.editor.link.parent',
+      noun: 'wiki.editor.noun.organization',
+      property: 'PARENT',
+      side: 'held',
+      panel: 'parent',
+    },
+    {
+      title: 'wiki.editor.link.child',
+      noun: 'wiki.editor.noun.organization',
+      property: 'PARENT',
+      side: 'given',
+      panel: 'child',
+    },
+    {
+      title: 'common.members',
+      noun: 'wiki.editor.noun.person',
+      property: 'MEMBER',
+      side: 'held',
+      panel: 'member',
+    },
   ] as const
 </script>
 
@@ -73,8 +91,8 @@
         v-for="link in LINKS"
         :key="link.panel"
         :entry="entry"
-        :title="link.title"
-        :noun="link.noun"
+        :title="t(link.title)"
+        :noun="t(link.noun)"
         :property="link.property"
         :side="link.side"
         :panel="link.panel"

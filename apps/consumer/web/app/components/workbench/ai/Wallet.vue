@@ -4,23 +4,26 @@
 
   defineProps<{ credits: BackendAiCredits }>()
   defineEmits<{ purchase: [] }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <Inline gap="md" align="end" justify="between">
     <Stack gap="xs">
-      <Text size="sm" tone="muted">AI 积分</Text>
+      <Text size="sm" tone="muted">{{ t('common.aiCredits') }}</Text>
       <AiCreditAmount
         :balance="credits.balance"
         :free="credits.free_left"
         class="text-2xl font-semibold tracking-tight"
       />
       <Text v-if="credits.held" size="xs" tone="muted">
-        进行中的任务预扣 <AiCreditAmount :balance="credits.held" />
+        <LocaleMessage keypath="workbench.ai.held">
+          <template #amount><AiCreditAmount :balance="credits.held" /></template>
+        </LocaleMessage>
       </Text>
     </Stack>
     <Button size="sm" variant="outline" tone="neutral" @click="$emit('purchase')">
-      购买
+      {{ t('common.buy') }}
       <HikariPoint class="size-3.5" aria-hidden="true" />
       {{ credits.pack_price }}
     </Button>

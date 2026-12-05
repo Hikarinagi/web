@@ -13,6 +13,7 @@
     myRate: LightNovelVolumeRate | null
   }>()
 
+  const { t } = useLocaleText()
   const resume = computed(() => (props.progress?.percentage ?? 0) > 0)
   const unreleased = computed(() => {
     const date = props.volume.publication_date
@@ -40,14 +41,16 @@
       <template #icon>
         <BookOpen aria-hidden="true" />
       </template>
-      {{ resume ? '继续阅读' : '阅读本卷' }}
+      {{ resume ? t('common.continueReading') : t('common.readVolume') }}
     </Button>
-    <Button v-else-if="unreleased" class="w-full sm:w-auto" disabled>尚未发售</Button>
+    <Button v-else-if="unreleased" class="w-full sm:w-auto" disabled>
+      {{ t('common.volume.notYetReleased') }}
+    </Button>
     <Button v-else login-required class="w-full sm:w-auto" @click="contributeOpen = true">
       <template #icon>
         <BookUp aria-hidden="true" />
       </template>
-      投稿
+      {{ t('common.contribute') }}
     </Button>
 
     <Button
@@ -65,11 +68,11 @@
       </template>
     </Button>
     <Button v-else login-required variant="soft" tone="neutral" @click="dialogOpen = true">
-      写个评分
+      {{ t('common.rate.write') }}
       <template #trailing><ArrowRight /></template>
     </Button>
 
-    <ShareButton :to="`/light-novel-volumes/${volume.id}`" tooltip="分享" size="md" />
+    <ShareButton :to="`/light-novel-volumes/${volume.id}`" :tooltip="t('common.share')" size="md" />
     <LightNovelVolumeDownloadAction
       v-if="volume.online_reading_available"
       :series-id="volume.series_id"

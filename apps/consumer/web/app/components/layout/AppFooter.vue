@@ -61,7 +61,7 @@
               :underline="false"
               class="w-fit text-sm text-muted"
             >
-              {{ t('layout.footer.downloadApp') }}
+              {{ t('common.downloadApp') }}
             </Link>
             <Link
               :as="NuxtLink"

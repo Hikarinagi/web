@@ -22,8 +22,8 @@
   const seo = computed(() => (data.value ? lightNovelSeo(data.value, t) : null))
 
   useHikariSeoMeta({
-    title: () => seo.value?.title ?? '轻小说',
-    headerTitle: () => seo.value?.headerTitle ?? '轻小说',
+    title: () => seo.value?.title ?? t('code.workType.LIGHT_NOVEL'),
+    headerTitle: () => seo.value?.headerTitle ?? t('code.workType.LIGHT_NOVEL'),
     description: () => seo.value?.description,
     card: { type: 'light-novel', id: lightNovelId },
     schemaOrg: seo.value?.schema,

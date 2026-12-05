@@ -79,8 +79,8 @@
     <Table v-else>
       <TableHeader>
         <TableRow>
-          <TableHead>{{ t('wiki.compose.work') }}</TableHead>
-          <TableHead class="max-sm:hidden">{{ t('wiki.compose.name') }}</TableHead>
+          <TableHead>{{ t('common.works') }}</TableHead>
+          <TableHead class="max-sm:hidden">{{ t('common.name') }}</TableHead>
           <TableHead class="max-sm:hidden">{{ t('wiki.compose.voice') }}</TableHead>
           <TableHead class="w-12" />
         </TableRow>
@@ -105,9 +105,7 @@
                   {{ row.name }}
                 </Link>
                 <Text size="sm" lang="ja" truncate :tone="row.voices.length ? undefined : 'muted'">
-                  {{
-                    row.voices.join(t('wiki.qualifier.listSeparator')) || t('wiki.compose.noVoice')
-                  }}
+                  {{ row.voices.join(t('common.listSeparator')) || t('wiki.compose.noVoice') }}
                 </Text>
               </Inline>
               <Text v-if="row.detached" size="xs" tone="danger">
@@ -122,9 +120,7 @@
           </TableCell>
           <TableCell class="py-2.5 whitespace-nowrap max-sm:hidden">
             <Text size="sm" lang="ja" :tone="row.voices.length ? undefined : 'muted'">
-              {{
-                row.voices.join(t('wiki.qualifier.listSeparator')) || t('wiki.compose.unrecorded')
-              }}
+              {{ row.voices.join(t('common.listSeparator')) || t('wiki.compose.unrecorded') }}
             </Text>
           </TableCell>
           <TableCell class="py-2.5">

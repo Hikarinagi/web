@@ -11,7 +11,7 @@ export function useArticleOwnerActions() {
     confirm({
       title: translate('article.ownerEdit.title'),
       description: translate('article.ownerEdit.description'),
-      confirmText: translate('article.ownerEdit.confirm'),
+      confirmText: translate('common.continueEditing'),
       cancelText: translate('common.cancel'),
       onConfirm: () => router.push(to),
     })

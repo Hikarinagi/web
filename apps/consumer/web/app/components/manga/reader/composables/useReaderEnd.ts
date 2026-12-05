@@ -15,7 +15,7 @@ export function useReaderEnd(
   async function mark() {
     try {
       await rate.setStatus('GOING', false)
-      toast.success('已标记在看')
+      toast.success(translate('manga.reader.marked'))
     } catch {
       return
     }

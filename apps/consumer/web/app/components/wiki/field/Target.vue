@@ -13,6 +13,7 @@
   const props = defineProps<{ types: EntryType[]; label: string; placeholder?: string }>()
   const target = defineModel<Target | null>({ required: true })
   const { typeName } = useWikiDefinitions()
+  const { t } = useLocaleText()
 
   const text = ref(target.value?.label ?? '')
   watch(target, next => {
@@ -69,7 +70,7 @@
     :options="options"
     :loading="loading"
     :aria-label="label"
-    :placeholder="placeholder ?? '输入名称查找条目'"
+    :placeholder="placeholder ?? t('wiki.field.findEntry')"
     :invalid="Boolean(text.trim()) && !target"
     @update:model-value="input"
     @select="selection => pick(selection.option.value)"
@@ -79,7 +80,7 @@
       <IconButton
         :as="NuxtLink"
         :to="`/entries/${target.id}/edit`"
-        :label="`打开「${target.label}」`"
+        :label="t('wiki.field.open', { name: target.label })"
         variant="ghost"
         tone="neutral"
         size="xs"

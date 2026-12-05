@@ -12,6 +12,7 @@
   }>()
 
   const editPath = computed(() => getRevisionEditPath(props.resource, props.workId))
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -22,7 +23,7 @@
   >
     <Button :as="NuxtLink" :to="editPath" target="_blank" variant="link" tone="neutral" size="sm">
       <template #icon><ImagePlus /></template>
-      添加封面
+      {{ t('common.addCover') }}
     </Button>
   </Inline>
 </template>

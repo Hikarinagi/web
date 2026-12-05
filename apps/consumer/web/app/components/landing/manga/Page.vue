@@ -28,7 +28,7 @@
         })),
       },
       {
-        title: t('landing.continueReading'),
+        title: t('common.continueReading'),
         items: props.data.reading.map(item => ({
           work: {
             id: item.manga_id,

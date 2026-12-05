@@ -9,6 +9,8 @@
     emojiCount: number
     subscriberCount: number
   }>()
+
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -18,12 +20,14 @@
         {{ name }}
       </Text>
       <Tag size="sm" :tone="visibilityPublic ? 'success' : 'neutral'" class="shrink-0">
-        {{ visibilityPublic ? '公开' : '私有' }}
+        {{ visibilityPublic ? t('common.visibility.PUBLIC') : t('emoji.set.private') }}
       </Tag>
     </Inline>
     <Inline gap="sm">
-      <Text size="xs" tone="muted">{{ emojiCount }} 个贴纸</Text>
-      <Text size="xs" tone="muted">{{ subscriberCount }} 人订阅</Text>
+      <Text size="xs" tone="muted">{{ t('emoji.count', { count: emojiCount }) }}</Text>
+      <Text size="xs" tone="muted">
+        {{ t('emoji.set.subscribers', { count: subscriberCount }) }}
+      </Text>
     </Inline>
   </Stack>
 </template>

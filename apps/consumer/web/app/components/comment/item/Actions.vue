@@ -30,6 +30,7 @@
   const { confirm } = useHikariConfirm()
   const { requireLogin } = useAuthGate()
   const reportVisible = ref(false)
+  const { t } = useLocaleText()
 
   const isMine = computed(() => auth.user?.id != null && props.comment.author?.id === auth.user.id)
   const canPin = computed(() => {
@@ -45,7 +46,7 @@
     const items: ActionMenuItem[] = []
     if (canPin.value) {
       items.push({
-        label: props.comment.is_pinned ? '取消置顶' : '置顶',
+        label: props.comment.is_pinned ? t('comment.unpin') : t('comment.pin'),
         icon: Pin,
         action: confirmTogglePin,
       })
@@ -53,14 +54,14 @@
     if (isMine.value) {
       if (props.comment.can_edit) {
         items.push({
-          label: '编辑',
+          label: t('common.edit'),
           icon: Pencil,
           action: () => thread.setEditing(props.comment.id),
         })
       }
-      items.push({ label: '删除', icon: Trash2, danger: true, action: confirmDelete })
+      items.push({ label: t('common.delete'), icon: Trash2, danger: true, action: confirmDelete })
     } else {
-      items.push({ label: '举报', icon: Flag, loginRequired: true, action: openReport })
+      items.push({ label: t('common.report'), icon: Flag, loginRequired: true, action: openReport })
     }
     return items
   })
@@ -68,12 +69,10 @@
   function confirmTogglePin() {
     const pinned = props.comment.is_pinned
     confirm({
-      title: pinned ? '取消置顶' : '置顶评论',
-      description: pinned
-        ? '确定取消置顶这条评论吗？'
-        : '确定置顶这条评论吗？置顶后会显示在评论区顶部。',
-      confirmText: pinned ? '取消置顶' : '置顶',
-      cancelText: '取消',
+      title: pinned ? t('comment.unpin') : t('comment.pinTitle'),
+      description: pinned ? t('comment.unpinConfirm') : t('comment.pinConfirm'),
+      confirmText: pinned ? t('comment.unpin') : t('comment.pin'),
+      cancelText: t('common.cancel'),
       onConfirm: () => {
         thread.togglePin(props.comment)
       },
@@ -82,10 +81,10 @@
 
   function confirmDelete() {
     confirm({
-      title: '删除评论',
-      description: '删除后无法恢复，确定删除这条评论吗？',
-      confirmText: '删除',
-      cancelText: '取消',
+      title: t('comment.deleteTitle'),
+      description: t('comment.deleteConfirm'),
+      confirmText: t('common.delete'),
+      cancelText: t('common.cancel'),
       tone: 'danger',
       onConfirm: () => {
         thread.remove(props.comment)
@@ -115,7 +114,7 @@
       size="sm"
       :loading="votingKind === 'like'"
       :disabled="isVoting"
-      aria-label="赞"
+      :aria-label="t('common.like')"
       @click="thread.vote(comment, 'like')"
     >
       <template #icon><InteractionLikeIcon :active="myVote === 1" /></template>
@@ -128,7 +127,7 @@
       size="sm"
       :loading="votingKind === 'dislike'"
       :disabled="isVoting"
-      aria-label="踩"
+      :aria-label="t('common.dislike')"
       @click="thread.vote(comment, 'dislike')"
     >
       <template #icon><InteractionDislikeIcon :active="myVote === -1" /></template>
@@ -141,11 +140,17 @@
       @click="thread.setReplyTarget(comment)"
     >
       <template #icon><CornerUpLeft /></template>
-      回复
+      {{ t('comment.reply') }}
     </Button>
 
-    <DropdownMenu v-if="!isReply" label="评论操作" align="end">
-      <IconButton label="更多" :tooltip="false" size="sm" aria-haspopup="menu" class="ms-auto">
+    <DropdownMenu v-if="!isReply" :label="t('comment.actions')" align="end">
+      <IconButton
+        :label="t('common.more')"
+        :tooltip="false"
+        size="sm"
+        aria-haspopup="menu"
+        class="ms-auto"
+      >
         <Ellipsis />
       </IconButton>
 
@@ -163,6 +168,10 @@
         </DropdownMenuItem>
       </template>
     </DropdownMenu>
-    <ReportDialog v-model:visible="reportVisible" title="举报评论" :submit="submitReport" />
+    <ReportDialog
+      v-model:visible="reportVisible"
+      :title="t('comment.reportTitle')"
+      :submit="submitReport"
+    />
   </Inline>
 </template>

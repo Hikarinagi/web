@@ -7,12 +7,13 @@
   defineProps<{ articles: BackendWorkArticleList }>()
 
   const fmt = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : `${n}`)
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <WorkSection
-    title="长评"
-    :meta="`${articles.meta.total_items} 篇`"
+    :title="t('work.longReviews.title')"
+    :meta="t('work.longReviews.count', { count: articles.meta.total_items })"
     :empty="!articles.items.length"
     hide-when-empty
   >

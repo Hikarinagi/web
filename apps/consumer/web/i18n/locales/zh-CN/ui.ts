@@ -5,8 +5,6 @@ export default {
     split: '图与源码',
     code: '源码',
     mode: '视图模式',
-    zoomIn: '放大',
-    zoomOut: '缩小',
     fit: '适应画布',
   },
   decoration: {
@@ -17,9 +15,7 @@ export default {
     ariaLabel: '查看说明',
   },
   share: {
-    copy: '复制链接',
     failed: '复制失败',
-    copied: '链接已复制',
   },
   scroll: {
     left: '向左滚动',
@@ -27,7 +23,6 @@ export default {
   },
   purchase: {
     price: '单价',
-    quantity: '数量',
     total: '合计',
     remaining: '剩余',
   },

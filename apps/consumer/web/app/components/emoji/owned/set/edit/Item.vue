@@ -9,6 +9,7 @@
 
   defineProps<{ emoji: Emoji; deleting: boolean }>()
   const emit = defineEmits<{ 'more-click': [event: MouseEvent, id: number] }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -26,7 +27,7 @@
     </HikariImage>
     <Text as="span" size="sm" truncate class="min-w-0 flex-1 font-mono">{{ emoji.name }}</Text>
     <IconButton
-      label="更多操作"
+      :label="t('common.moreActions')"
       size="sm"
       pill
       :loading="deleting"

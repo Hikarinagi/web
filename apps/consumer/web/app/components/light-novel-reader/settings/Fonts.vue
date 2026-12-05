@@ -8,6 +8,7 @@
 
   const { engine, fonts, settings } = useReader()
   const { catalogue, ready, pending, failed } = fonts
+  const { t } = useLocaleText()
 
   onMounted(() => void fonts.refresh())
 
@@ -33,7 +34,7 @@
   const sizes = computed(() =>
     missing.value
       .map(font => `${font.name} ${(font.bytes / 1024 / 1024).toFixed(1)} MB`)
-      .join('，'),
+      .join(t('common.commaSeparator')),
   )
 
   const reserve = ref(false)
@@ -49,27 +50,33 @@
       v-model="selected"
       :options="options"
       block
-      aria-label="字体"
+      :aria-label="t('common.font')"
     >
       <template #option="{ option }">
         <span :style="{ fontFamily: option.family }">{{ option.label }}</span>
       </template>
     </SegmentedControl>
     <Inline v-if="reserve || failed" :wrap="false" align="center" gap="sm" class="min-h-lh">
-      <Text v-if="failed" size="xs" tone="danger">字体下载失败，请重新选择。</Text>
+      <Text v-if="failed" size="xs" tone="danger">
+        {{ t('lightNovelReader.settings.fontFailed') }}
+      </Text>
       <template v-else-if="downloading">
-        <Text size="xs" tone="muted" class="shrink-0">正在下载{{ downloading.name }}</Text>
+        <Text size="xs" tone="muted" class="shrink-0">
+          {{ t('lightNovelReader.settings.fontDownloading', { name: downloading.name }) }}
+        </Text>
         <Progress
           :value="downloading.percent"
           size="sm"
-          :aria-label="`${downloading.name}下载进度`"
+          :aria-label="t('lightNovelReader.settings.fontProgress', { name: downloading.name })"
           class="flex-1"
         />
         <Text size="xs" tone="muted" class="shrink-0 tabular-nums">
           {{ downloading.percent }}%
         </Text>
       </template>
-      <Text v-else-if="missing.length" size="xs" tone="muted">首次使用需下载：{{ sizes }}</Text>
+      <Text v-else-if="missing.length" size="xs" tone="muted">
+        {{ t('lightNovelReader.settings.fontMissing', { sizes }) }}
+      </Text>
     </Inline>
   </Stack>
 </template>

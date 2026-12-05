@@ -4,90 +4,78 @@ export interface GuideSection {
   keys?: { combos: string[][]; text: string }[]
 }
 
-export const MAC_KEY_NOTE = '在 Mac 上，用 ⌘ 代替 Ctrl。'
-
-const PREVIEW = '在导入预览中，你可以重命名章节、将章节合并到上一章，或从某个段落开始拆分章节。'
-const INVITE = '在「更多」›「协作者」中邀请协作者并分配角色。'
-const CREDITS = '在「更多」›「制作信息」中添加其他贡献者，例如图源。发布时，这些信息会写入电子书。'
-
-export const NOVEL_GUIDE: Record<'ENTRY' | 'TRANSLATION', GuideSection[]> = {
-  ENTRY: [
-    {
-      title: '导入正文',
-      lines: [
-        '项目还没有章节时，工作页面会显示导入区域。你可以导入 EPUB 或 TXT 文件、导入网站上已有的电子书，或点击「手动输入」逐章输入正文。',
-        PREVIEW,
-      ],
-    },
-    {
-      title: '编辑正文',
-      lines: [
-        '在左侧选择章节，在右侧输入正文。停止输入后，修改会自动保存。',
-        '点击「新增章节」添加章节。章节菜单可以修改、上移、下移或删除章节。',
-        '如果两位成员同时修改同一章，后保存的一方需要重新载入。',
-      ],
-    },
-    {
-      title: '协作',
-      lines: [
-        `${INVITE}译者可以录入正文。管理还可以导入正文、编辑章节、邀请协作者并提交审核。`,
-        CREDITS,
-      ],
-    },
-    {
-      title: '提交审核',
-      lines: ['点击顶部的「提交审核」。审核通过后，正文会转换为电子书，添加到分卷页。'],
-    },
-  ],
-  TRANSLATION: [
-    {
-      title: '导入原文',
-      lines: [
-        '项目还没有章节时，工作页面会显示导入区域。导入原版 EPUB 或 TXT 文件后，原文会被分成章节和段落。',
-        '当原文是 EPUB 时，发布将译文写回原书并保留其所有格式。',
-        PREVIEW,
-      ],
-    },
-    {
-      title: '翻译',
-      lines: [
-        '在左侧选择章节，在每个段落旁边撰写译文。停止输入后，译文会自动保存。',
-        '原文中的 {1}、{/1} 和 {2/} 等标记代表原书的格式。译文必须包含相同的标记，并且每对标记必须围绕相应的文本。要将文本放入标记中，请选择译文中的文本，然后单击段落下方的标记按钮。',
-        '右侧的「参考资料」面板列出术语、翻译记忆、其他成员的译文和批注。',
-        '每位成员撰写自己的译文，不会覆盖他人的译文。校对可以修改译文，并选定其中一条。',
-        '使用筛选可以只显示未翻译的段落、未经修改的 AI 翻译或需修改的段落。',
-      ],
-    },
-    {
-      title: '快捷键',
-      lines: [MAC_KEY_NOTE],
-      keys: [
-        { combos: [['Ctrl', 'Enter']], text: '保存并转到下一段' },
-        { combos: [['Ctrl', 'Shift', 'Enter']], text: '转到下一个未翻译的段落' },
-        { combos: [['Alt', '↑']], text: '上一段' },
-        { combos: [['Alt', '↓']], text: '下一段' },
-        { combos: [['Esc']], text: '离开输入框' },
-      ],
-    },
-    {
-      title: '术语表与 AI 翻译',
-      lines: [
-        '术语表仅适用于此项目。创建翻译项目时，它会复制具有相同译文语言的同一系列中最接近项目的术语。它还添加了该系列中角色的中文名称。包含禁用译法的译文无法定稿。',
-        '「AI 翻译」可以为全卷或本章中未翻译的段落起草译文。AI 译文在你修改之前会标记为机翻。AI 翻译会消耗 AI 积分：每天都有免费积分，不够时可以用光点兑换；更大的模型译得更好，消耗的积分也更多。',
-      ],
-    },
-    {
-      title: '协作',
-      lines: [
-        `${INVITE}译者撰写译文。校对还可以校对和选定译文。管理还可以重新导入原文、邀请协作者并提交审核。`,
-        CREDITS,
-      ],
-    },
-    {
-      title: '提交审核',
-      lines: [
-        '每个段落都有译文后，点击顶部的「提交审核」。审核通过后，译文会添加到分卷页，并根据其中未经修改的 AI 翻译所占的比例，标注为人工翻译、机翻润色或机翻。',
-      ],
-    },
-  ],
+export function novelGuide(): Record<'ENTRY' | 'TRANSLATION', GuideSection[]> {
+  const preview = translate('workbench.guide.preview')
+  const invite = translate('workbench.guide.invite')
+  const credits = translate('workbench.guide.credits')
+  return {
+    ENTRY: [
+      {
+        title: translate('workbench.novel.importText'),
+        lines: [translate('workbench.guide.novel.importTextIntro'), preview],
+      },
+      {
+        title: translate('workbench.guide.novel.editText'),
+        lines: [
+          translate('workbench.guide.novel.editSelect'),
+          translate('workbench.guide.novel.editChapters'),
+          translate('workbench.guide.novel.editConflict'),
+        ],
+      },
+      {
+        title: translate('workbench.guide.collab'),
+        lines: [`${invite}${translate('workbench.guide.novel.entryRoles')}`, credits],
+      },
+      {
+        title: translate('workbench.guide.submit'),
+        lines: [translate('workbench.guide.novel.entrySubmit')],
+      },
+    ],
+    TRANSLATION: [
+      {
+        title: translate('workbench.novel.importSource'),
+        lines: [
+          translate('workbench.guide.novel.importSourceIntro'),
+          translate('workbench.guide.novel.importEpub'),
+          preview,
+        ],
+      },
+      {
+        title: translate('workbench.guide.novel.translate'),
+        lines: [
+          translate('workbench.guide.novel.translateSelect'),
+          translate('workbench.guide.novel.translateMarks'),
+          translate('workbench.guide.novel.translateReference'),
+          translate('workbench.guide.novel.translateOwn'),
+          translate('workbench.guide.novel.translateFilter'),
+        ],
+      },
+      {
+        title: translate('common.shortcuts'),
+        lines: [translate('workbench.guide.macKeyNote')],
+        keys: [
+          { combos: [['Ctrl', 'Enter']], text: translate('workbench.guide.novel.keySaveNext') },
+          {
+            combos: [['Ctrl', 'Shift', 'Enter']],
+            text: translate('workbench.guide.novel.keyNextUntranslated'),
+          },
+          { combos: [['Alt', '↑']], text: translate('workbench.guide.novel.keyPrevious') },
+          { combos: [['Alt', '↓']], text: translate('workbench.guide.novel.keyNext') },
+          { combos: [['Esc']], text: translate('workbench.guide.novel.keyLeave') },
+        ],
+      },
+      {
+        title: translate('workbench.guide.novel.glossaryAi'),
+        lines: [translate('workbench.guide.novel.glossary'), translate('workbench.guide.novel.ai')],
+      },
+      {
+        title: translate('workbench.guide.collab'),
+        lines: [`${invite}${translate('workbench.guide.novel.translationRoles')}`, credits],
+      },
+      {
+        title: translate('workbench.guide.submit'),
+        lines: [translate('workbench.guide.novel.translationSubmit')],
+      },
+    ],
+  }
 }

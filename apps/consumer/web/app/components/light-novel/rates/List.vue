@@ -12,13 +12,15 @@
     filtered: boolean
   }>()
   defineEmits<{ loadMore: [] }>()
+
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <Stack gap="lg">
     <Card v-if="!items.length">
       <Text as="p" size="sm" tone="muted">
-        {{ filtered ? '没有符合筛选条件的短评' : '还没有人写短评' }}
+        {{ filtered ? t('common.rate.emptyFiltered') : t('common.noShortReviews') }}
       </Text>
     </Card>
 
@@ -33,9 +35,9 @@
 
     <Center v-if="hasMore">
       <Button variant="outline" tone="neutral" :loading="pending" @click="$emit('loadMore')">
-        加载更多
+        {{ t('common.loadMore') }}
       </Button>
     </Center>
-    <Divider v-else-if="items.length">已显示全部 {{ total }} 条</Divider>
+    <Divider v-else-if="items.length">{{ t('common.rate.shownAll', { total }) }}</Divider>
   </Stack>
 </template>

@@ -10,11 +10,18 @@
 
   const { data } = await useHikariApiData(`/api/pages/light-novels/author/${id}`, { fatal: true })
 
+  const { t } = useLocaleText()
   useHikariSeoMeta({
-    title: () => (data.value ? `${data.value.masthead.name} 的轻小说作品一览` : '作者'),
+    title: () =>
+      data.value
+        ? t('lightNovels.author.title', { name: data.value.masthead.name })
+        : t('common.author'),
     description: () =>
       data.value
-        ? `${data.value.masthead.name} 创作的全部轻小说，共 ${data.value.works.meta.total_items} 部，可在 Hikarinagi 免费在线阅读。`
+        ? t('lightNovels.author.description', {
+            name: data.value.masthead.name,
+            count: data.value.works.meta.total_items,
+          })
         : undefined,
   })
 

@@ -6,11 +6,12 @@
   definePageMeta({
     layout: 'creator',
     floatingToolbar: false,
-    title: '小说投稿审核',
+    title: 'common.contribution.novelReview',
     middleware: ['auth', 'creator-permission'],
     requiredPermission: WORKBENCH_PERMISSIONS.REVIEW_NOVEL,
   })
 
+  const { t } = useLocaleText()
   const page = ref(1)
   const requestUrl = computed<`/api/pages/${string}`>(
     () => `/api/pages/create/project-review?page=${page.value}`,
@@ -25,10 +26,10 @@
     v-else-if="data"
     v-model:page="page"
     purpose="review"
-    title="待审核的小说投稿"
+    :title="t('create.review.novel')"
     :icon="BookCheck"
     :list="data.projects"
     :loading="pending"
-    empty-text="没有待审核的投稿"
+    :empty-text="t('create.review.empty')"
   />
 </template>

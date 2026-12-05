@@ -61,7 +61,7 @@
       </DescriptionDetails>
     </template>
     <template v-if="producer.members.length">
-      <DescriptionTerm>{{ t('entity.org.members') }}</DescriptionTerm>
+      <DescriptionTerm>{{ t('common.members') }}</DescriptionTerm>
       <DescriptionDetails>
         <Stack gap="none">
           <Link
@@ -79,23 +79,23 @@
       </DescriptionDetails>
     </template>
     <template v-if="established">
-      <DescriptionTerm>{{ t('entity.org.established') }}</DescriptionTerm>
+      <DescriptionTerm>{{ t('org.facts.established') }}</DescriptionTerm>
       <DescriptionDetails class="tabular-nums">{{ established }}</DescriptionDetails>
     </template>
     <template v-if="ended">
-      <DescriptionTerm>{{ t('entity.org.ended') }}</DescriptionTerm>
+      <DescriptionTerm>{{ t('org.facts.ended') }}</DescriptionTerm>
       <DescriptionDetails class="tabular-nums">{{ ended }}</DescriptionDetails>
     </template>
     <template v-if="producer.location">
-      <DescriptionTerm>{{ t('entity.org.location') }}</DescriptionTerm>
+      <DescriptionTerm>{{ t('org.facts.location') }}</DescriptionTerm>
       <DescriptionDetails>{{ producer.location }}</DescriptionDetails>
     </template>
     <template v-if="years">
-      <DescriptionTerm>{{ t('entity.org.years') }}</DescriptionTerm>
+      <DescriptionTerm>{{ t('common.facts.years') }}</DescriptionTerm>
       <DescriptionDetails class="tabular-nums">{{ years }}</DescriptionDetails>
     </template>
     <template v-if="producer.website">
-      <DescriptionTerm>{{ t('entity.org.website') }}</DescriptionTerm>
+      <DescriptionTerm>{{ t('common.facts.website') }}</DescriptionTerm>
       <DescriptionDetails>
         <Link
           as="a"
@@ -110,7 +110,7 @@
       </DescriptionDetails>
     </template>
     <template v-if="producer.aliases.length">
-      <DescriptionTerm>{{ t('entity.org.aliases') }}</DescriptionTerm>
+      <DescriptionTerm>{{ t('common.facts.aliases') }}</DescriptionTerm>
       <DescriptionDetails>
         <Stack gap="none">
           <Text v-for="alias in producer.aliases" :key="alias" as="span" size="sm" lang="ja">

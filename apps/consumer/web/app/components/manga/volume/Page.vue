@@ -7,6 +7,7 @@
   defineOptions({ name: 'MangaVolumePage' })
   const props = defineProps<{ data: MangaVolumePageData; volumeId: number }>()
 
+  const { t } = useLocaleText()
   const index = computed(() =>
     props.data.volumes.findIndex(volume => volume.id === props.data.volume.id),
   )
@@ -69,8 +70,13 @@
     >
       <Stack gap="none" class="min-w-0 gap-12">
         <Stack gap="md">
-          <EntrySectionHead id="intro" title="简介" />
-          <LineClamp v-if="summary" :lines="6" expand-label="展开" collapse-label="收起">
+          <EntrySectionHead id="intro" :title="t('common.intro')" />
+          <LineClamp
+            v-if="summary"
+            :lines="6"
+            :expand-label="t('common.expand')"
+            :collapse-label="t('common.collapse')"
+          >
             <Text
               :lang="original ? 'ja' : undefined"
               class="leading-relaxed wrap-anywhere whitespace-pre-line"

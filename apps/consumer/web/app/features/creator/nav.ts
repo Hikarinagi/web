@@ -16,9 +16,11 @@ import {
   UserPen,
 } from '@lucide/vue'
 import type { Component } from 'vue'
+import type { MessageKey } from '~~/i18n/keys'
+import { CHANGE_TITLES } from '~/features/wiki/changes'
 
 export interface CreatorNavItem {
-  label: string
+  label: MessageKey
   icon: Component
   to?: string
   filter?: string
@@ -29,40 +31,45 @@ export interface CreatorNavItem {
 }
 
 export interface CreatorNavGroup {
-  label?: string
+  label?: MessageKey
   items: CreatorNavItem[]
 }
 
 export const CREATOR_NAV: CreatorNavGroup[] = [
   {
-    items: [{ label: '概览', to: '/create', icon: LayoutDashboard }],
+    items: [{ label: 'common.overview', to: '/create', icon: LayoutDashboard }],
   },
   {
-    label: '维基',
+    label: 'creator.nav.wiki',
     items: [
-      { label: '查找条目', icon: Search, find: true },
-      { label: '工作台', to: '/create/wiki', icon: NotebookPen },
-      { label: '新建条目', to: '/create/wiki/new', icon: FilePlus },
-      { label: '全部修改', to: '/create/wiki/changes', icon: History },
+      { label: 'creator.nav.findEntry', icon: Search, find: true },
+      { label: 'creator.nav.workbench', to: '/create/wiki', icon: NotebookPen },
+      { label: 'common.newEntry', to: '/create/wiki/new', icon: FilePlus },
+      { label: CHANGE_TITLES.all, to: '/create/wiki/changes', icon: History },
       {
-        label: '未检查的修改',
+        label: CHANGE_TITLES.unchecked,
         to: '/create/wiki/changes',
         filter: 'unchecked',
         icon: ShieldCheck,
         permission: WIKI_PERMISSIONS.PATROL,
         unchecked: true,
       },
-      { label: '我的修改', to: '/create/wiki/changes', filter: 'mine', icon: UserPen },
-      { label: '我关注的', to: '/create/wiki/changes', filter: 'watched', icon: Eye },
-      { label: '编辑规范', to: '/create/wiki/rules', icon: BookOpenText },
+      { label: CHANGE_TITLES.mine, to: '/create/wiki/changes', filter: 'mine', icon: UserPen },
+      {
+        label: CHANGE_TITLES.watched,
+        to: '/create/wiki/changes',
+        filter: 'watched',
+        icon: Eye,
+      },
+      { label: 'common.editRules', to: '/create/wiki/rules', icon: BookOpenText },
     ],
   },
   {
-    label: '投稿',
+    label: 'common.contribute',
     items: [
-      { label: '发起投稿', to: '/create/submit', icon: Upload },
+      { label: 'common.contribution.start', to: '/create/submit', icon: Upload },
       {
-        label: '我的投稿',
+        label: 'common.contribution.mine',
         to: '/create/projects',
         also: ['/create/manga'],
         icon: FolderKanban,
@@ -70,22 +77,22 @@ export const CREATOR_NAV: CreatorNavGroup[] = [
     ],
   },
   {
-    label: '审核',
+    label: 'creator.nav.review',
     items: [
       {
-        label: '小说投稿审核',
+        label: 'common.contribution.novelReview',
         to: '/create/project-review',
         icon: BookCheck,
         permission: WORKBENCH_PERMISSIONS.REVIEW_NOVEL,
       },
       {
-        label: '漫画投稿审核',
+        label: 'common.contribution.mangaReview',
         to: '/create/manga-review',
         icon: BookImage,
         permission: WORKBENCH_PERMISSIONS.REVIEW_MANGA,
       },
       {
-        label: '已暂停的漫画投稿',
+        label: 'common.contribution.mangaHeld',
         to: '/create/manga-held',
         icon: BookAlert,
         permission: WORKBENCH_PERMISSIONS.REVIEW_MANGA,

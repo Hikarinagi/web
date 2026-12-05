@@ -5,16 +5,17 @@
     layout: 'creator',
     middleware: ['auth', 'wiki-editor-content-limit'],
     floatingToolbar: false,
-    title: '新建条目',
+    title: 'common.newEntry',
     fill: true,
   })
 
+  const { t } = useLocaleText()
   const { data, error, status, refresh } = useHikariApiData<NewEntryPageData>(
     '/api/pages/create/wiki/new',
   )
   useCreatorPage({
-    title: '新建条目',
-    crumbs: [{ label: '新建条目' }],
+    title: t('common.newEntry'),
+    crumbs: [{ label: t('common.newEntry') }],
     loading: () => status.value === 'pending',
   })
 </script>

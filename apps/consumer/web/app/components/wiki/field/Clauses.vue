@@ -7,6 +7,7 @@
   defineOptions({ name: 'WikiFieldClauses' })
 
   const props = defineProps<{ clauses: string[] }>()
+  const { t } = useLocaleText()
   const { data } = useHikariApiData<RulesPageData>('/api/pages/create/wiki/rules', {
     key: 'wiki-rules',
     lazy: true,
@@ -27,7 +28,7 @@
       <div v-html="clause.html" />
     </Prose>
     <Link v-if="clauses[0]" :as="NuxtLink" :to="rulePath(clauses[0])" class="self-start text-sm">
-      在编辑规范中查看
+      {{ t('wiki.field.viewRule') }}
     </Link>
   </Stack>
 </template>

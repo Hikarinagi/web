@@ -5,10 +5,8 @@ export default {
   },
   nav: {
     community: '社区',
-    galgame: 'Galgame',
     lightNovel: '轻小说',
     manga: '漫画',
-    contribute: '投稿',
     app: 'App',
     beta: 'Beta',
     desktop: '主导航',
@@ -17,25 +15,19 @@ export default {
   header: {
     menu: '菜单',
     mobileMenu: '移动端菜单',
-    login: '登录',
-    register: '注册',
     userMenu: '用户菜单',
     openUserMenu: '打开 {name} 的用户菜单',
     notifications: '消息通知',
     notificationsUnread: '消息通知，{count} 条未读',
   },
   search: {
-    label: '搜索',
     shortcut: '搜索（{key}）',
     placeholder: '搜索作品 / 角色 / 人物…',
   },
   publish: {
-    label: '发布',
-    article: '写文章',
     post: '图文',
   },
   footer: {
-    downloadApp: '下载 App',
     copyright: '© {year} {name}',
     rights: 'Some Rights Reserved',
     built: 'Built {time}',
@@ -46,7 +38,6 @@ export default {
     top: '回到顶部',
   },
   theme: {
-    system: '跟随系统',
     light: '浅色模式',
     dark: '深色模式',
   },
@@ -54,7 +45,6 @@ export default {
     points: '光点',
     checkin: '签到',
     checkinCalendar: '签到日历',
-    space: '个人空间',
     account: '账号设置',
     decoration: '我的装扮',
     items: '我的道具',
@@ -62,7 +52,6 @@ export default {
     downloading: '正在保存 {percent}%',
     preference: '偏好设置',
     theme: '外观',
-    logout: '退出登录',
   },
   role: {
     USER: '用户',

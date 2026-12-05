@@ -12,6 +12,7 @@
     tagged?: boolean
   }>()
   const emit = defineEmits<{ split: [asTitle: boolean] }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -30,7 +31,13 @@
       <ImageIcon v-if="block.kind === 'IMAGE'" class="size-4 shrink-0" aria-hidden="true" />
       <Minus v-else class="size-4 shrink-0" aria-hidden="true" />
       <Text size="sm" tone="muted" truncate>
-        {{ block.kind === 'IMAGE' ? `插图${block.caption ? `：${block.caption}` : ''}` : '分隔' }}
+        {{
+          block.kind === 'IMAGE'
+            ? block.caption
+              ? t('workbench.novel.import.imageCaption', { caption: block.caption })
+              : t('workbench.novel.import.image')
+            : t('workbench.novel.import.divider')
+        }}
       </Text>
     </Inline>
     <Inline
@@ -40,7 +47,7 @@
     >
       <IconButton
         v-if="titleable"
-        label="设置为章节标题"
+        :label="t('workbench.novel.import.setTitle')"
         size="sm"
         variant="ghost"
         tone="neutral"
@@ -50,7 +57,7 @@
       </IconButton>
       <IconButton
         v-if="splittable"
-        label="在这里拆分章节"
+        :label="t('workbench.novel.import.splitHere')"
         size="sm"
         variant="ghost"
         tone="neutral"

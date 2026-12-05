@@ -94,9 +94,7 @@
     item.works.map(work =>
       t('wiki.pick.workRoles', {
         work: work.label,
-        roles: work.codes
-          .map(code => roleLabel(code, work.type))
-          .join(t('wiki.qualifier.listSeparator')),
+        roles: work.codes.map(code => roleLabel(code, work.type)).join(t('common.listSeparator')),
       }),
     )
 

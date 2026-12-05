@@ -7,11 +7,12 @@
     control: WorkTagsControl
     items: { id: number; name: string; works: number }[]
   }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <Stack gap="sm">
-    <Heading :level="3" size="sm">同类作品常用</Heading>
+    <Heading :level="3" size="sm">{{ t('entry.tags.similar') }}</Heading>
     <Inline gap="xs">
       <Chip
         v-for="item in items"

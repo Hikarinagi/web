@@ -39,7 +39,7 @@
     return { year: Number(year), month0: Number(month) - 1 }
   })
   const monthLabel = computed(() =>
-    t('checkin.calendar.month', { year: view.value.year, month: view.value.month0 + 1 }),
+    t('time.yearMonth', { year: view.value.year, month: view.value.month0 + 1 }),
   )
   const inCurrentMonth = computed(() => props.month === currentMonth)
   const atCurrentMonth = computed(() => props.month >= currentMonth)
@@ -73,14 +73,14 @@
         <Text as="span" size="sm" weight="semibold">{{ monthLabel }}</Text>
         <Button
           v-if="!inCurrentMonth"
-          v-tooltip="t('checkin.calendar.current')"
+          v-tooltip="t('common.calendar.thisMonth')"
           variant="ghost"
           tone="neutral"
           size="sm"
           icon-only
           class="size-6"
           :disabled="loading"
-          :aria-label="t('checkin.calendar.current')"
+          :aria-label="t('common.calendar.thisMonth')"
           @click="backToCurrentMonth"
         >
           <CalendarDays />
@@ -93,7 +93,7 @@
           size="sm"
           icon-only
           :disabled="loading"
-          :aria-label="t('checkin.calendar.prev')"
+          :aria-label="t('common.calendar.prevMonth')"
           @click="shift(-1)"
         >
           <ChevronLeft />
@@ -104,7 +104,7 @@
           size="sm"
           icon-only
           :disabled="loading || atCurrentMonth"
-          :aria-label="t('checkin.calendar.next')"
+          :aria-label="t('common.calendar.nextMonth')"
           @click="shift(1)"
         >
           <ChevronRight />

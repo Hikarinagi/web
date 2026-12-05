@@ -34,6 +34,7 @@
     const chapterId = continuing.value ? props.progress!.chapter.id : start.value.id
     return `/mangas/${props.volume.series_id}/read/${chapterId}`
   })
+  const { t } = useLocaleText()
   const today = new Date().toISOString().slice(0, 10)
   const upcoming = computed(() => (props.volume.publication_date?.slice(0, 10) ?? '') > today)
 </script>
@@ -42,11 +43,11 @@
   <Inline gap="sm" align="center">
     <Button v-if="readPath" :as="NuxtLink" :to="readPath" class="w-full sm:w-auto">
       <template #icon><BookOpen /></template>
-      {{ continuing ? '继续阅读' : '阅读本卷' }}
+      {{ continuing ? t('common.continueReading') : t('common.readVolume') }}
     </Button>
     <Button v-else-if="upcoming" disabled class="w-full sm:w-auto">
       <template #icon><BookOpen /></template>
-      尚未发售
+      {{ t('common.volume.notYetReleased') }}
     </Button>
     <MangaVolumeContribute v-else :volume="volume" class="w-full sm:w-auto" />
     <MangaDownloadAction
@@ -59,7 +60,7 @@
     />
     <ShareButton
       :to="`/manga-volumes/${volume.id}`"
-      tooltip="分享"
+      :tooltip="t('common.share')"
       size="md"
       variant="soft"
       tone="neutral"

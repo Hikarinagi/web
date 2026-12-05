@@ -7,6 +7,7 @@
 
   const { engine } = useReader()
   const { phase, received } = engine
+  const { t } = useLocaleText()
 
   const ORDER = ['prepare', 'download', 'layout'] as const
 
@@ -14,14 +15,15 @@
     const at = ORDER.indexOf(phase.value as (typeof ORDER)[number])
     return ORDER.map((key, index) => ({
       key,
-      label:
+      label: t(
         key === 'prepare'
-          ? '准备阅读环境'
+          ? 'lightNovelReader.stage.opening.prepare'
           : key === 'download'
             ? received.value.font
-              ? '下载字体与正文'
-              : '下载正文'
-            : '排版首页',
+              ? 'lightNovelReader.stage.opening.downloadFont'
+              : 'lightNovelReader.stage.opening.download'
+            : 'lightNovelReader.stage.opening.layout',
+      ),
       state: index < at ? 'done' : index === at ? 'now' : 'wait',
     }))
   })
@@ -33,7 +35,7 @@
   <Center class="absolute inset-0 bg-canvas p-4">
     <Card class="w-full max-w-xs">
       <Stack gap="md">
-        <Heading :level="2" size="sm">正在打开</Heading>
+        <Heading :level="2" size="sm">{{ t('lightNovelReader.stage.opening.title') }}</Heading>
         <Stack as="ol" gap="sm">
           <Inline
             v-for="step in steps"

@@ -69,10 +69,12 @@
   const status = computed(() =>
     [
       publicationStatusLabel(props.lightNovel.publication_status),
-      props.volumes.length && !several.value ? `全 ${props.volumes.length} 卷` : '',
+      props.volumes.length && !several.value
+        ? t('common.volume.total', { count: props.volumes.length })
+        : '',
     ]
       .filter(Boolean)
-      .join('，'),
+      .join(t('common.commaSeparator')),
   )
 </script>
 
@@ -122,33 +124,35 @@
       </DescriptionDetails>
     </template>
     <template v-if="status">
-      <DescriptionTerm>{{ t('book.facts.status') }}</DescriptionTerm>
+      <DescriptionTerm>{{ t('common.status') }}</DescriptionTerm>
       <DescriptionDetails>{{ status }}</DescriptionDetails>
     </template>
     <template v-if="several">
-      <DescriptionTerm>单行本</DescriptionTerm>
+      <DescriptionTerm>{{ t('common.facts.volumes') }}</DescriptionTerm>
       <DescriptionDetails>
         <LightNovelFactsVolumes :sets="sets" />
       </DescriptionDetails>
     </template>
     <template v-if="!several && lightNovel.publication_date">
-      <DescriptionTerm>首卷</DescriptionTerm>
+      <DescriptionTerm>{{ t('lightNovel.facts.firstVolume') }}</DescriptionTerm>
       <DescriptionDetails class="tabular-nums">
         {{ dateText(lightNovel.publication_date, lightNovel.publication_date_precision) }}
       </DescriptionDetails>
     </template>
     <template v-if="last">
-      <DescriptionTerm>最新卷</DescriptionTerm>
+      <DescriptionTerm>{{ t('lightNovel.facts.latestVolume') }}</DescriptionTerm>
       <DescriptionDetails class="tabular-nums">
         {{ dateText(last.publication_date, last.publication_date_precision) }}
       </DescriptionDetails>
     </template>
     <template v-if="lightNovel.read_times">
-      <DescriptionTerm>阅读</DescriptionTerm>
-      <DescriptionDetails class="tabular-nums">{{ lightNovel.read_times }} 次</DescriptionDetails>
+      <DescriptionTerm>{{ t('common.read') }}</DescriptionTerm>
+      <DescriptionDetails class="tabular-nums">
+        {{ t('common.facts.readCount', { count: lightNovel.read_times }) }}
+      </DescriptionDetails>
     </template>
     <template v-if="lightNovel.other_names.length">
-      <DescriptionTerm>别名</DescriptionTerm>
+      <DescriptionTerm>{{ t('common.facts.aliases') }}</DescriptionTerm>
       <DescriptionDetails class="wrap-anywhere">
         <Stack gap="none">
           <Text v-for="alias in aliases" :key="alias" as="span" size="sm">{{ alias }}</Text>
@@ -159,7 +163,13 @@
             class="self-start"
             @click="allAliases = !allAliases"
           >
-            {{ allAliases ? '收起' : `另有 ${lightNovel.other_names.length - COLLAPSED} 个` }}
+            {{
+              allAliases
+                ? t('common.collapse')
+                : t('common.facts.moreAliases', {
+                    count: lightNovel.other_names.length - COLLAPSED,
+                  })
+            }}
           </HnButton>
         </Stack>
       </DescriptionDetails>

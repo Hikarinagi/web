@@ -12,6 +12,7 @@
   const items = shallowRef<ToolbarDropdownItem[]>([])
   const anchor = shallowRef<HTMLElement | null>(null)
   const open = ref(false)
+  const { t } = useLocaleText()
 
   function isDisabled(item: ToolbarDropdownItem) {
     const editor = props.editor
@@ -34,7 +35,12 @@
 </script>
 
 <template>
-  <DropdownMenu v-model:open="open" :anchor="anchor" label="插入" align="start">
+  <DropdownMenu
+    v-model:open="open"
+    :anchor="anchor"
+    :label="t('hikariEditor.insert')"
+    align="start"
+  >
     <template #content>
       <DropdownMenuItem
         v-for="item in items"

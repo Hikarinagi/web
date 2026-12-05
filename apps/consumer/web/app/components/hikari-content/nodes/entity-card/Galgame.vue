@@ -10,6 +10,7 @@
 
   const props = defineProps<{ node: EditorNode }>()
   const summaries = useContentSummaries()
+  const { t } = useLocaleText()
 
   const id = computed(() => {
     const v = props.node.attrs?.galgame_id
@@ -20,7 +21,7 @@
   )
   const href = computed(() => (summary.value ? entityHref('galgame', summary.value.id) : null))
   const title = computed(
-    () => summary.value?.trans_title || summary.value?.origin_title || '未命名作品',
+    () => summary.value?.trans_title || summary.value?.origin_title || t('common.untitledWork'),
   )
   const subtitle = computed(() => {
     const origin = summary.value?.origin_title

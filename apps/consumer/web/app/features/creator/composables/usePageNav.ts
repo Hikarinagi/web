@@ -54,7 +54,8 @@ export function usePageNav() {
     if (!origin) return
     const target = router.resolve(to)
     if (!current()) {
-      store.retarget(origin, target.fullPath, (target.meta.title as string | undefined) ?? '')
+      const title = target.meta.title
+      store.retarget(origin, target.fullPath, title ? translate(title) : '')
       return
     }
     const failure = await router.replace(target.fullPath)

@@ -15,7 +15,7 @@
   useHikariSeoMeta({
     title: () => {
       const q = readSearchQuery(route.query).q
-      return q ? [t('search.resultsOf', { q }), t('layout.search.label')] : t('layout.search.label')
+      return q ? [t('search.resultsOf', { q }), t('common.search')] : t('common.search')
     },
     description: () => t('search.description'),
   })

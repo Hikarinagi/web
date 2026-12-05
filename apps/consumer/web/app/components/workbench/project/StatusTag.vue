@@ -3,10 +3,14 @@
   import { PROJECT_STATUS_META } from '~/features/workbench/labels'
 
   const props = defineProps<{ status: string }>()
+  const { t } = useLocaleText()
 
-  const meta = computed(
-    () => PROJECT_STATUS_META[props.status] ?? { label: props.status, tone: 'neutral' as const },
-  )
+  const meta = computed(() => {
+    const known = PROJECT_STATUS_META[props.status]
+    return known
+      ? { label: t(known.label), tone: known.tone }
+      : { label: props.status, tone: 'neutral' as const }
+  })
 </script>
 
 <template>

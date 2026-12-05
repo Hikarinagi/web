@@ -76,7 +76,7 @@
     </Stack>
     <Empty
       v-else-if="searched && !options.length"
-      :title="t('feed.composer.noMatch')"
+      :title="t('common.noMatchingWorks')"
       :class="fill ? 'grow' : undefined"
     />
     <ScrollArea v-else-if="options.length" :class="fill ? 'min-h-0 grow' : 'max-h-72'">

@@ -25,7 +25,7 @@
 <template>
   <Dialog
     v-model:open="visible"
-    :title="t('setting.username.title')"
+    :title="t('user.username.title')"
     size="md"
     :locked="!dismissableMask || submitting"
   >
@@ -39,21 +39,21 @@
       >
         <Text v-if="intro" size="sm" tone="muted">{{ intro }}</Text>
 
-        <Alert tone="warning">{{ t('setting.username.warning') }}</Alert>
+        <Alert tone="warning">{{ t('user.username.warning') }}</Alert>
 
-        <FormField :label="t('setting.username.current')">
+        <FormField :label="t('user.username.current')">
           <Input :model-value="current" disabled />
         </FormField>
 
-        <FormField name="username" :label="t('setting.username.next')" required>
+        <FormField name="username" :label="t('user.username.next')" required>
           <Input
             v-model="values.username"
             autocomplete="off"
-            :placeholder="t('setting.username.placeholder')"
+            :placeholder="t('user.username.placeholder')"
           />
         </FormField>
 
-        <Checkbox v-model="confirmed">{{ t('setting.username.confirm') }}</Checkbox>
+        <Checkbox v-model="confirmed">{{ t('user.username.confirm') }}</Checkbox>
       </Form>
     </template>
 
@@ -62,7 +62,7 @@
         {{ t('common.cancel') }}
       </Button>
       <Button :loading="submitting" :disabled="!confirmed" @click="form?.submit()">
-        {{ t('setting.username.submit') }}
+        {{ t('user.username.submit') }}
       </Button>
     </template>
   </Dialog>

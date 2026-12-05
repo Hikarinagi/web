@@ -29,6 +29,8 @@
     cancel: []
   }>()
 
+  const { t } = useLocaleText()
+
   const countColor = computed(() => {
     if (props.overLimit) return 'text-danger-text'
     if (props.charLimit && (props.charCount ?? 0) > props.charLimit * 0.9)
@@ -42,7 +44,7 @@
     <ScrollArea direction="horizontal" :scrollbar="false" class="min-w-0 flex-1">
       <Inline gap="xs" class="min-w-max">
         <IconButton
-          label="插入贴纸"
+          :label="t('common.insertSticker')"
           size="sm"
           :disabled="submitting"
           class="shrink-0"
@@ -51,7 +53,7 @@
           <Smile />
         </IconButton>
         <IconButton
-          :label="imageFull ? '最多 9 张图片' : '添加图片'"
+          :label="imageFull ? t('common.editor.imagesFull') : t('common.editor.addImage')"
           size="sm"
           :disabled="submitting || imageFull"
           class="shrink-0"
@@ -60,7 +62,7 @@
           <Image />
         </IconButton>
         <IconButton
-          label="插入作品"
+          :label="t('comment.editor.work')"
           size="sm"
           :disabled="submitting"
           class="shrink-0"
@@ -69,7 +71,7 @@
           <Boxes />
         </IconButton>
         <IconButton
-          label="提及用户"
+          :label="t('common.editor.mention')"
           size="sm"
           :disabled="submitting"
           class="shrink-0"
@@ -79,7 +81,7 @@
           <AtSign />
         </IconButton>
         <IconButton
-          :label="selectionEmpty ? '选中文字后设为剧透' : '设为剧透'"
+          :label="selectionEmpty ? t('common.editor.spoilerHint') : t('common.editor.spoiler')"
           size="sm"
           :tone="spoilerActive ? 'accent' : 'neutral'"
           :disabled="submitting || selectionEmpty"

@@ -13,6 +13,7 @@
 
   type Item = ContributePageData['volumes'][number] | NonNullable<ContributePageData['target']>
 
+  const { t } = useLocaleText()
   const { requireLogin } = useAuthGate()
   const { search, results, loading } = useVolumeSearch()
   const board = useTemplateRef<{ $el: HTMLElement }>('board')
@@ -49,8 +50,8 @@
     :items="items"
     :item-key="item => item.id"
     :title="title"
-    placeholder="搜索分卷"
-    :empty-text="searching ? '未找到分卷' : '没有内容'"
+    :placeholder="t('contribute.novel.search')"
+    :empty-text="searching ? t('contribute.novel.notFound') : t('common.noContent')"
     :loading="loading"
   >
     <template #item="{ item }">
@@ -62,7 +63,9 @@
         :pinned="!searching && item.id === target?.id"
         @click="pick(item)"
       >
-        <Text v-if="listed(item)" as="span" size="xs" tone="muted">已收录</Text>
+        <Text v-if="listed(item)" as="span" size="xs" tone="muted">{{
+          t('contribute.listed')
+        }}</Text>
         <Text v-else-if="'readers' in item" as="span" size="xs" tone="muted" truncate>
           {{ volumeNote(item) }}
         </Text>
@@ -75,7 +78,7 @@
           truncate
         >
           <UserName :user="project.owner" :handle="false" class="inline-flex" />
-          {{ PROJECT_COPY[project.mode] }}
+          {{ t(PROJECT_COPY[project.mode]) }}
         </Text>
       </ContributeWantedItem>
     </template>

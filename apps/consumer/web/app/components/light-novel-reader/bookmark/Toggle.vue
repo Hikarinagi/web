@@ -7,11 +7,12 @@
 
   const { bookmarks, engine } = useReader()
   const { marked } = bookmarks
+  const { t } = useLocaleText()
 </script>
 
 <template>
   <IconButton
-    :label="marked ? '移除书签' : '添加书签'"
+    :label="t(marked ? 'lightNovelReader.bookmark.remove' : 'lightNovelReader.bookmark.add')"
     variant="ghost"
     data-tour="bookmark"
     :aria-pressed="marked"

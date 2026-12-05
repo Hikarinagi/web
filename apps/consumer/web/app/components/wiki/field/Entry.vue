@@ -36,7 +36,7 @@
       .filter(item => parts.first(item.id, path[1]!)?.target?.id === anchor)
       .map(item => ({
         value: item.id,
-        label: parts.first(item.id, 'TITLE')?.text || t('wiki.check.untitled'),
+        label: parts.first(item.id, 'TITLE')?.text || t('common.untitled'),
         target: { id: item.id, type, label: parts.first(item.id, 'TITLE')?.text ?? '' },
       }))
   })

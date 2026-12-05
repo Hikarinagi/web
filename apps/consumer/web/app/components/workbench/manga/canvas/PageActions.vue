@@ -24,6 +24,7 @@
     typeset: TypesetRegion[]
   }>()
   const emit = defineEmits<{ changed: [] }>()
+  const { t } = useLocaleText()
 
   const exporting = ref(false)
   const imageKind = ref<'cleaned' | 'rendered' | null>(null)
@@ -37,16 +38,24 @@
     }
     return [...seen.values()].filter(task => task.status !== 'DONE' && task.status !== 'CANCELLED')
   })
+  const taskTag = (task: BackendMangaTask) => {
+    const kind = MANGA_TASK_LABEL[task.kind]
+    const status = MANGA_TASK_STATUS_META[task.status]
+    return t('workbench.manga.taskTag', {
+      task: kind ? t(kind) : '',
+      status: status ? t(status.label) : '',
+    })
+  }
 
   async function exportRendered() {
     if (exporting.value) return
     exporting.value = true
     try {
       await uploadRendered(props.page, props.typeset)
-      toast.success('该页面的成品图已生成')
+      toast.success(t('workbench.manga.render.done'))
       emit('changed')
     } catch (error) {
-      if (error instanceof DOMException) toast.danger('无法读取页面图片。成品图未生成。')
+      if (error instanceof DOMException) toast.danger(t('workbench.manga.render.unreadable'))
       else throw error
     } finally {
       exporting.value = false
@@ -63,25 +72,29 @@
       :tone="MANGA_TASK_STATUS_META[task.status]?.tone ?? 'neutral'"
       variant="soft"
     >
-      {{ MANGA_TASK_LABEL[task.kind] }}：{{ MANGA_TASK_STATUS_META[task.status]?.label }}
+      {{ taskTag(task) }}
     </Tag>
     <WorkbenchMangaPageTaskMenu
       :project="project"
       :page-ids="[page.id]"
       @queued="emit('changed')"
     />
-    <DropdownMenu v-if="editable && (can('redraw') || can('typeset'))" label="图片" align="end">
+    <DropdownMenu
+      v-if="editable && (can('redraw') || can('typeset'))"
+      :label="t('common.image.label')"
+      align="end"
+    >
       <Button size="sm" variant="outline" tone="neutral">
         <template #icon><ImageUp /></template>
-        图片
+        {{ t('common.image.label') }}
         <template #trailing><DisclosureIcon /></template>
       </Button>
       <template #content>
         <DropdownMenuItem v-if="can('redraw')" @select="imageKind = 'cleaned'">
-          上传清理图
+          {{ t('workbench.manga.image.uploadCleaned') }}
         </DropdownMenuItem>
         <DropdownMenuItem v-if="can('typeset')" @select="imageKind = 'rendered'">
-          上传成品
+          {{ t('workbench.manga.image.uploadRendered') }}
         </DropdownMenuItem>
       </template>
     </DropdownMenu>
@@ -93,7 +106,7 @@
       @click="exportRendered"
     >
       <template #icon><Stamp /></template>
-      生成嵌字成品
+      {{ t('workbench.manga.render.generate') }}
     </Button>
   </Inline>
 

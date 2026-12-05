@@ -10,7 +10,7 @@
 <template>
   <IconButton
     login-required
-    :label="t('download.dialog.title')"
+    :label="t('common.download')"
     side="bottom"
     size="lg"
     :loading="loading"

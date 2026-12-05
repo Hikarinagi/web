@@ -3,7 +3,7 @@
     layout: 'creator',
     middleware: 'auth',
     floatingToolbar: false,
-    title: '内容显示确认',
+    title: 'create.contentLimit.title',
   })
 
   const route = useRoute()

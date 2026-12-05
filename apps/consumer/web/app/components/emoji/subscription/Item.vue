@@ -12,6 +12,7 @@
 
   const preview = computed(() => props.sub.emojis.slice(0, PREVIEW_LIMIT))
   const extraCount = computed(() => Math.max(0, props.sub.emojis.length - PREVIEW_LIMIT))
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -23,9 +24,13 @@
             <Text as="span" size="sm" weight="semibold" truncate class="font-mono">
               {{ sub.name }}
             </Text>
-            <Tag v-if="!sub.subscribable" tone="warning" size="sm">已下架</Tag>
+            <Tag v-if="!sub.subscribable" tone="warning" size="sm">
+              {{ t('emoji.subscription.unavailable') }}
+            </Tag>
           </Inline>
-          <Text as="p" size="xs" tone="muted">{{ sub.emojis.length }} 个贴纸</Text>
+          <Text as="p" size="xs" tone="muted">
+            {{ t('emoji.count', { count: sub.emojis.length }) }}
+          </Text>
         </Stack>
         <Button
           variant="ghost"
@@ -36,7 +41,7 @@
           @click="emit('unsubscribe-request', sub.id, sub.name)"
         >
           <template #icon><BookmarkX /></template>
-          取消订阅
+          {{ t('emoji.subscription.unsubscribe') }}
         </Button>
       </Inline>
 

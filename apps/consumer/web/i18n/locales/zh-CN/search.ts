@@ -1,10 +1,6 @@
 export default {
   description: '搜索 Hikarinagi 数据库中的作品、角色、人物与厂商。',
   resultsOf: '「{q}」的搜索结果',
-  type: {
-    galgame: 'Galgame',
-    lightNovelVolume: '分卷',
-  },
   results: {
     emptyTitle: '没有找到与「{q}」匹配的内容',
     emptyDescription: '换一个关键词，或者切换搜索范围',

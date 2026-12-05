@@ -176,7 +176,7 @@ export function useReaderBookmarks(options: {
 
   async function annotate(entry: BookmarkEntry, note: string) {
     if (entry.note === note) return
-    if (entry.serverId == null) throw new Error('书签尚未保存，请稍后再试')
+    if (entry.serverId == null) throw new Error(translate('lightNovelReader.bookmark.unsaved'))
     await hikariRequest('/api/v3/reader/bookmarks/{id}', {
       method: 'patch',
       path: { id: entry.serverId },

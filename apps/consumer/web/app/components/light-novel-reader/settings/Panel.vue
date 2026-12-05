@@ -20,6 +20,7 @@
   const wakeLock = useWakeLock()
   const { width: windowWidth } = useWindowSize()
   const pageMax = computed(() => widestPage(windowWidth.value))
+  const { t } = useLocaleText()
 
   const flow = computed({
     get: () => device.value.flow,
@@ -39,40 +40,45 @@
 <template>
   <Stack gap="lg">
     <Stack gap="sm" data-tour="settings-theme">
-      <Text size="sm" tone="muted">主题</Text>
+      <Text size="sm" tone="muted">{{ t('lightNovelReader.settings.theme') }}</Text>
       <LightNovelReaderSettingsThemes />
     </Stack>
     <Stack gap="sm">
-      <Text size="sm" tone="muted">字体</Text>
+      <Text size="sm" tone="muted">{{ t('common.font') }}</Text>
       <LightNovelReaderSettingsFonts />
     </Stack>
     <LightNovelReaderSettingsRange
       data-tour="settings-size"
-      label="字号"
+      :label="t('common.fontSize')"
       :value="device.fontSize"
       v-bind="READER_RANGES.fontSize"
       @change="settings.update('fontSize', $event)"
     />
     <LightNovelReaderSettingsRange
-      label="行距"
+      :label="t('lightNovelReader.settings.lineHeight')"
       :value="device.lineHeight"
       v-bind="READER_RANGES.lineHeight"
       :digits="1"
       @change="settings.update('lineHeight', $event)"
     />
     <LightNovelReaderSettingsRange
-      label="页边距"
+      :label="t('lightNovelReader.settings.margin')"
       :value="device.margin"
       v-bind="READER_RANGES.margin"
       @change="settings.update('margin', $event)"
     />
     <Stack gap="sm">
-      <Text size="sm" tone="muted">阅读方式</Text>
-      <SegmentedControl v-model="flow" :options="[...READER_FLOWS]" block aria-label="阅读方式" />
+      <Text size="sm" tone="muted">{{ t('common.reader.mode') }}</Text>
+      <SegmentedControl
+        v-model="flow"
+        :options="READER_FLOWS.map(option => ({ ...option, label: t(option.label) }))"
+        block
+        :aria-label="t('common.reader.mode')"
+      />
     </Stack>
     <LightNovelReaderSettingsRange
       v-if="!paged && windowWidth > READER_RANGES.pageWidth.min"
-      label="页面宽度"
+      :label="t('lightNovelReader.settings.pageWidth')"
       :value="Math.min(device.pageWidth, pageMax)"
       :min="READER_RANGES.pageWidth.min"
       :max="pageMax"
@@ -81,16 +87,21 @@
       @change="settings.update('pageWidth', $event)"
     />
     <Stack v-if="!phone && paged" gap="sm">
-      <Text size="sm" tone="muted">排列</Text>
-      <SegmentedControl v-model="spread" :options="[...READER_SPREADS]" block aria-label="排列" />
+      <Text size="sm" tone="muted">{{ t('lightNovelReader.settings.spread') }}</Text>
+      <SegmentedControl
+        v-model="spread"
+        :options="READER_SPREADS.map(option => ({ ...option, label: t(option.label) }))"
+        block
+        :aria-label="t('lightNovelReader.settings.spread')"
+      />
     </Stack>
     <Stack v-if="paged" gap="sm">
-      <Text size="sm" tone="muted">翻页效果</Text>
+      <Text size="sm" tone="muted">{{ t('lightNovelReader.settings.effect') }}</Text>
       <SegmentedControl
         v-model="effect"
-        :options="[...READER_EFFECTS]"
+        :options="READER_EFFECTS.map(option => ({ ...option, label: t(option.label) }))"
         block
-        aria-label="翻页效果"
+        :aria-label="t('lightNovelReader.settings.effect')"
       />
     </Stack>
     <Divider />
@@ -101,29 +112,31 @@
         :model-value="device.tapTurn"
         @update:model-value="settings.update('tapTurn', Boolean($event))"
       >
-        点击两侧翻页
+        {{ t('common.reader.tapTurn') }}
       </Switch>
       <Switch
         v-if="!phone"
         :model-value="device.showTime"
         @update:model-value="settings.update('showTime', Boolean($event))"
       >
-        显示时间
+        {{ t('lightNovelReader.settings.showTime') }}
       </Switch>
       <Switch
         v-else
         :model-value="wakeLock.isSupported.value && device.keepAwake"
         :disabled="!wakeLock.isSupported.value"
-        :description="wakeLock.isSupported.value ? undefined : '当前浏览器不支持此功能'"
+        :description="
+          wakeLock.isSupported.value ? undefined : t('lightNovelReader.settings.unsupported')
+        "
         @update:model-value="settings.update('keepAwake', Boolean($event))"
       >
-        保持屏幕常亮
+        {{ t('lightNovelReader.settings.keepAwake') }}
       </Switch>
       <Switch
         :model-value="device.showGuide"
         @update:model-value="settings.update('showGuide', Boolean($event))"
       >
-        显示操作指引
+        {{ t('lightNovelReader.settings.showGuide') }}
       </Switch>
     </Stack>
   </Stack>

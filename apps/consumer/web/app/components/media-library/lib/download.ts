@@ -31,12 +31,13 @@ export async function downloadMedia(items: MediaValue[], resolve: (media: MediaV
     }
   }
   if (failed === items.length) {
-    toast.danger('下载失败')
+    toast.danger(translate('mediaLibrary.download.failed'))
     return
   }
   if (failed) {
-    toast.warning(`${failed} 张下载失败`)
+    toast.warning(translate('mediaLibrary.download.partFailed', { count: failed }))
     return
   }
-  if (items.length > 1) toast.success(`已下载 ${items.length} 张`)
+  if (items.length > 1)
+    toast.success(translate('mediaLibrary.download.done', { count: items.length }))
 }

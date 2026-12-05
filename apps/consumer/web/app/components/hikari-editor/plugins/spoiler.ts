@@ -10,7 +10,9 @@ export const spoiler: EditorPlugin = {
   extensions: () => [SpoilerMark],
   toolbarItem: {
     icon: EyeOff,
-    tooltip: '剧透',
+    get tooltip() {
+      return translate('common.spoiler')
+    },
     isActive: editor => editor.isActive('spoiler'),
     onClick: editor => {
       editor.chain().focus().toggleMark('spoiler').run()

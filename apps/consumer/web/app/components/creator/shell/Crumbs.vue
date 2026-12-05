@@ -8,6 +8,7 @@
   const { currentRoute } = useRouter()
   const published = useCreatorCrumbs()
   const mounted = useMounted()
+  const { t } = useLocaleText()
 
   const items = computed<CreatorCrumb[]>(() => {
     const route = currentRoute.value
@@ -15,12 +16,12 @@
     const wiki =
       path === '/create/wiki' || path.startsWith('/create/wiki/') || path.startsWith('/entries/')
     const base: CreatorCrumb[] = [
-      { label: '创作者中心', to: '/create' },
-      ...(wiki ? [{ label: '维基工作台', to: '/create/wiki' }] : []),
+      { label: t('common.section.creator'), to: '/create' },
+      ...(wiki ? [{ label: t('common.wikiWorkbench'), to: '/create/wiki' }] : []),
     ]
     const own = mounted.value && published.value?.path === path ? published.value.items : []
-    const title = route.meta.title as string | undefined
-    const tail = own.length ? own : title ? [{ label: title }] : []
+    const title = route.meta.title
+    const tail = own.length ? own : title ? [{ label: t(title) }] : []
     return [...base, ...tail].filter(
       (item, index, all) => !(index > 0 && item.to && item.to === all[index - 1]?.to),
     )
@@ -30,7 +31,7 @@
 </script>
 
 <template>
-  <Breadcrumb label="页面位置" class="min-w-0">
+  <Breadcrumb :label="t('creator.crumbs.label')" class="min-w-0">
     <template v-for="(item, index) in items" :key="`${index}:${item.label}`">
       <BreadcrumbSeparator v-if="index > 0" :class="lead(index) ? 'max-md:hidden' : undefined" />
       <BreadcrumbItem

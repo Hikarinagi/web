@@ -74,10 +74,10 @@
       :eyebrow="
         t('wiki.merge.eyebrow', {
           type: typeName(data.kept.type),
-          label: data.kept.label || t('wiki.check.untitled'),
+          label: data.kept.label || t('common.untitled'),
         })
       "
-      :title="t('wiki.merge.title', { label: data.merged.label || t('wiki.check.untitled') })"
+      :title="t('wiki.merge.title', { label: data.merged.label || t('common.untitled') })"
       lang="ja"
     >
       <template #actions>
@@ -150,7 +150,7 @@
           :disabled="!flow.ready.value"
           @click="flow.merge(note)"
         >
-          {{ t('wiki.merge.submit') }}
+          {{ t('common.merge') }}
         </Button>
       </Inline>
     </PageBody>

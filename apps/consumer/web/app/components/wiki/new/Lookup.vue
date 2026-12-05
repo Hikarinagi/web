@@ -23,16 +23,11 @@
   const route = useRoute()
   const nav = usePageNav()
   const { typeName } = useWikiDefinitions()
-  const KINDS: { value: Kind; label: string }[] = [
-    { value: 'GAME', label: '游戏' },
-    { value: 'SERIES', label: '轻小说或漫画' },
-    { value: 'PERSON', label: '人物' },
-    { value: 'ORGANIZATION', label: '组织' },
-  ]
+  const { t } = useLocaleText()
+  const KINDS: Kind[] = ['GAME', 'SERIES', 'PERSON', 'ORGANIZATION']
+  const kinds = computed(() => KINDS.map(value => ({ value, label: t(`wiki.new.kind.${value}`) })))
 
-  const type = computed<Kind>(
-    () => KINDS.find(item => item.value === route.query.type)?.value ?? 'GAME',
-  )
+  const type = computed<Kind>(() => KINDS.find(item => item === route.query.type) ?? 'GAME')
   const name = ref(typeof route.query.q === 'string' ? route.query.q : '')
   const found = shallowRef<WikiSearchItem[]>([])
   const searched = ref(false)
@@ -43,7 +38,7 @@
   }
 
   function pick(value: unknown) {
-    const kind = KINDS.find(item => item.value === value)?.value
+    const kind = KINDS.find(item => item === value)
     if (kind) setQuery({ type: kind })
   }
 
@@ -71,18 +66,21 @@
 </script>
 
 <template>
-  <Panel title="查找已有的条目">
+  <Panel :title="t('wiki.new.lookup')">
     <Stack gap="md">
       <SegmentedControl
         :model-value="type"
-        :options="KINDS"
+        :options="kinds"
         size="sm"
-        aria-label="条目类型"
+        :aria-label="t('wiki.new.type')"
         class="self-start"
         @update:model-value="pick"
       />
-      <SearchInput v-model="name" placeholder="名字或标题" />
-      <Empty v-if="searched && !found.length" :title="`未找到「${name.trim()}」`" />
+      <SearchInput v-model="name" :placeholder="t('wiki.new.name')" />
+      <Empty
+        v-if="searched && !found.length"
+        :title="t('wiki.new.notFound', { name: name.trim() })"
+      />
       <Stack v-else-if="found.length" gap="none">
         <template v-for="(item, index) in found" :key="item.id">
           <Divider v-if="index" />
@@ -110,7 +108,7 @@
         @click="emit('create', type, name.trim())"
       >
         <template #icon><Plus /></template>
-        新建「{{ name.trim() }}」
+        {{ t('wiki.editor.createNamed', { name: name.trim() }) }}
       </Button>
     </Stack>
   </Panel>

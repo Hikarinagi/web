@@ -1,6 +1,8 @@
+import type { MessageKey } from '~~/i18n/keys'
+
 export interface ReaderTheme {
   index: number
-  label: string
+  label: MessageKey
   background: string
   text: string
   dark: boolean
@@ -9,13 +11,55 @@ export interface ReaderTheme {
 export const READER_SYSTEM_THEME = 100
 
 export const READER_THEMES: readonly ReaderTheme[] = [
-  { index: 0, label: '默认', background: '#ffffff', text: '#1f2937', dark: false },
-  { index: 1, label: '柔白', background: '#fdf6e3', text: '#3a3a3a', dark: false },
-  { index: 2, label: '暖米', background: '#f4ead4', text: '#2d2a22', dark: false },
-  { index: 3, label: '淡绿', background: '#e4efe4', text: '#1f2d1f', dark: false },
-  { index: 4, label: '浅灰', background: '#ebebeb', text: '#1f1f1f', dark: false },
-  { index: 5, label: '夜间', background: '#1f2227', text: '#e6e6e6', dark: true },
-  { index: 6, label: '深黑', background: '#111111', text: '#dadada', dark: true },
+  {
+    index: 0,
+    label: 'common.default',
+    background: '#ffffff',
+    text: '#1f2937',
+    dark: false,
+  },
+  {
+    index: 1,
+    label: 'lightNovelReader.theme.soft',
+    background: '#fdf6e3',
+    text: '#3a3a3a',
+    dark: false,
+  },
+  {
+    index: 2,
+    label: 'lightNovelReader.theme.beige',
+    background: '#f4ead4',
+    text: '#2d2a22',
+    dark: false,
+  },
+  {
+    index: 3,
+    label: 'lightNovelReader.theme.green',
+    background: '#e4efe4',
+    text: '#1f2d1f',
+    dark: false,
+  },
+  {
+    index: 4,
+    label: 'lightNovelReader.theme.gray',
+    background: '#ebebeb',
+    text: '#1f1f1f',
+    dark: false,
+  },
+  {
+    index: 5,
+    label: 'lightNovelReader.theme.night',
+    background: '#1f2227',
+    text: '#e6e6e6',
+    dark: true,
+  },
+  {
+    index: 6,
+    label: 'lightNovelReader.theme.black',
+    background: '#111111',
+    text: '#dadada',
+    dark: true,
+  },
 ]
 
 export function readerTheme(index: number, systemDark: boolean): ReaderTheme {

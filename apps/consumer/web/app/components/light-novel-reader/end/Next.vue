@@ -11,6 +11,7 @@
   const props = defineProps<{ data: LightNovelVolumeReaderPageData }>()
 
   const { analytics } = useReader()
+  const { t } = useLocaleText()
   const next = computed(() => {
     const index = props.data.volumes.findIndex(volume => volume.id === props.data.volume.id)
     return index >= 0 ? props.data.volumes[index + 1] : undefined
@@ -48,7 +49,7 @@
         <template #error><VisuallyHidden /></template>
       </HikariImage>
       <Stack gap="none" class="min-w-0 flex-1">
-        <Text size="xs" tone="faint">下一卷</Text>
+        <Text size="xs" tone="faint">{{ t('common.volume.next') }}</Text>
         <Text weight="medium" class="line-clamp-2">{{ name }}</Text>
       </Stack>
       <Button
@@ -58,10 +59,10 @@
         class="shrink-0"
         @click="analytics.track('next', { to: next.id, resume })"
       >
-        继续阅读
+        {{ t('common.continueReading') }}
         <template #trailing><ChevronRight aria-hidden="true" /></template>
       </Button>
-      <Tag v-else class="shrink-0">暂无 EPUB</Tag>
+      <Tag v-else class="shrink-0">{{ t('lightNovelReader.noEpub') }}</Tag>
     </Inline>
   </Card>
 </template>

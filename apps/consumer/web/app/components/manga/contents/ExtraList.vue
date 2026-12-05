@@ -21,6 +21,7 @@
   )
   const emit = defineEmits<{ select: [item: ContentsItem] }>()
 
+  const { t } = useLocaleText()
   const shown = computed(() => (props.desc ? [...props.extras].reverse() : props.extras))
 </script>
 
@@ -54,16 +55,20 @@
         v-if="!signedIn && !item.guest_readable"
         class="size-3 shrink-0 text-muted"
         :stroke-width="2.4"
-        aria-label="需要登录"
+        :aria-label="t('manga.contents.loginRequired')"
       />
       <Indicator
         v-else-if="item.id !== currentId && isNewItem(item, readIds)"
         tone="accent"
         size="sm"
-        label="新"
+        :label="t('manga.contents.fresh')"
       />
       <Text as="span" size="xs" tone="muted" class="shrink-0 tabular-nums">
-        {{ item.id === currentId ? `读到第 ${currentPage} 页` : `${item.page_count} 页` }}
+        {{
+          item.id === currentId
+            ? t('manga.contents.readTo', { page: currentPage })
+            : t('common.facts.pageCount', { count: item.page_count })
+        }}
       </Text>
     </Inline>
   </Grid>

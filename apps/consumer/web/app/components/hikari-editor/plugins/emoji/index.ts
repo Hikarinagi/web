@@ -18,7 +18,9 @@ export const emoji: EditorPlugin = {
   extensions: () => [EmojiInline],
   toolbarItem: {
     icon: Smile,
-    tooltip: '插入贴纸',
+    get tooltip() {
+      return translate('common.insertSticker')
+    },
     onClick: (editor, ctx, trigger) => {
       ctx.openOverlay('emoji-picker', trigger, { editor })
     },

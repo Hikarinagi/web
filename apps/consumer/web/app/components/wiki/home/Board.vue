@@ -7,6 +7,7 @@
 
   defineProps<{ data: WorkbenchPageData }>()
   const { canAny } = useCreatorPermissions()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -16,23 +17,23 @@
       <WikiHomeRecent />
       <WikiHomeChanges
         v-if="canAny(WIKI_PERMISSIONS.PATROL)"
-        title="未检查的修改"
+        :title="t('wiki.changes.filter.unchecked')"
         :items="data.unchecked.items"
         :total="data.unchecked.meta.total_items"
         filter="unchecked"
-        empty="修改都已检查"
+        :empty="t('wiki.home.uncheckedEmpty')"
       />
       <WikiHomeChanges
-        title="我关注的条目最近的修改"
+        :title="t('wiki.home.watched')"
         :items="data.watched.items"
         filter="watched"
-        empty="关注的条目暂无新修改"
+        :empty="t('wiki.home.watchedEmpty')"
       />
       <WikiHomeChanges
-        title="全站最近的修改"
+        :title="t('wiki.home.recent')"
         :items="data.recent.items"
         filter="all"
-        empty="暂无修改"
+        :empty="t('wiki.home.recentEmpty')"
       />
     </Stack>
   </Container>

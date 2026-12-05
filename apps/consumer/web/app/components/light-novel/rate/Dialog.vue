@@ -29,6 +29,11 @@
     label: codeText('lightNovelRateStatus', value),
   }))
 
+  const { t } = useLocaleText()
+  const dimensions = computed(() =>
+    LIGHT_NOVEL_RATE_DIMENSIONS.map(dimension => ({ ...dimension, label: t(dimension.label) })),
+  )
+
   const props = defineProps<{
     lightNovelId: number
     rate: LightNovelRate | null
@@ -89,7 +94,7 @@
           <WorkRateStatusPills v-model="values.status" :options="statusOptions" />
           <WorkRateScore v-model="values.rate" />
 
-          <FormField name="time_to_finish_hours" label="读了多久">
+          <FormField name="time_to_finish_hours" :label="t('lightNovel.rate.duration')">
             <Inline align="center" gap="sm" :wrap="false">
               <NumberInput
                 :model-value="values.time_to_finish_hours"
@@ -100,28 +105,30 @@
                 class="w-40"
                 @update:model-value="value => (values.time_to_finish_hours = value ?? null)"
               />
-              <Text size="sm" tone="muted">小时</Text>
+              <Text size="sm" tone="muted">{{ t('common.hourUnit') }}</Text>
             </Inline>
           </FormField>
 
-          <FormField name="rate_content" label="短评">
+          <FormField name="rate_content" :label="t('common.rate.content')">
             <Textarea
               v-model="values.rate_content"
               :rows="3"
               autosize
-              placeholder="聊聊剧情、文笔、最戳你的桥段…一句话也行"
+              :placeholder="t('lightNovel.rate.placeholder')"
               class="w-full"
             />
           </FormField>
 
           <Stack gap="sm">
-            <Checkbox v-model="values.is_spoiler">包含剧透</Checkbox>
-            <Checkbox v-model="values.status_private">状态仅自己可见</Checkbox>
+            <Checkbox v-model="values.is_spoiler">{{ t('common.rate.isSpoiler') }}</Checkbox>
+            <Checkbox v-model="values.status_private">{{
+              t('common.rate.statusPrivate')
+            }}</Checkbox>
           </Stack>
 
           <WorkRateDimensions
             v-model:open="detailOpen"
-            :dimensions="LIGHT_NOVEL_RATE_DIMENSIONS"
+            :dimensions="dimensions"
             :values="values"
             :update="setDimension"
             label-width="w-14"
@@ -146,10 +153,10 @@
         @click="save(true)"
       >
         <template #icon><PenLine /></template>
-        写长评
+        {{ t('common.writeReview') }}
       </Button>
       <Button :loading="submitting && !reviewing" :disabled="submitting" @click="save()">
-        更新状态
+        {{ t('common.rate.updateStatus') }}
       </Button>
     </template>
   </Dialog>

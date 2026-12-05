@@ -28,7 +28,7 @@
 <template>
   <Dialog
     v-model:open="open"
-    :title="t('download.dialog.title')"
+    :title="t('common.download')"
     :description="title"
     :size="slots.default ? 'lg' : 'sm'"
     :locked="busy"

@@ -35,6 +35,7 @@
   defineOptions({ name: 'WorkStatusMenu' })
 
   const { confirm } = useHikariConfirm()
+  const { t } = useLocaleText()
   const current = computed(() => props.options.find(o => o.value === props.status) ?? null)
 
   const intendedPrivate = ref(false)
@@ -51,10 +52,10 @@
   }
   function onClear() {
     confirm({
-      title: '移除状态',
-      description: '移除后，你对这部作品的标记、评分与短评都会删除。确定吗？',
-      confirmText: '移除',
-      cancelText: '再想想',
+      title: t('work.status.remove'),
+      description: t('work.status.removeAsk'),
+      confirmText: t('common.remove'),
+      cancelText: t('common.thinkAgain'),
       tone: 'danger',
       onConfirm: () => {
         intendedPrivate.value = false
@@ -65,7 +66,7 @@
 </script>
 
 <template>
-  <DropdownMenu label="标记我的状态" align="start" class="w-56">
+  <DropdownMenu :label="t('work.status.mark')" align="start" class="w-56">
     <Button
       login-required
       :loading="busy"
@@ -76,7 +77,7 @@
       <template #icon>
         <component :is="current ? current.icon : Plus" />
       </template>
-      {{ current?.label ?? '标记我的状态' }}
+      {{ current?.label ?? t('work.status.mark') }}
       <template #trailing>
         <DisclosureIcon class="opacity-70" />
       </template>
@@ -99,14 +100,14 @@
       <DropdownMenuSeparator />
 
       <DropdownMenuCheckboxItem :checked="isPrivate" :disabled="busy" @update:checked="setPrivate">
-        仅自己可见
+        {{ t('work.status.private') }}
       </DropdownMenuCheckboxItem>
 
       <DropdownMenuItem v-if="status" @select="onClear">
         <template #icon>
           <RotateCcw />
         </template>
-        移除状态
+        {{ t('work.status.remove') }}
       </DropdownMenuItem>
     </template>
   </DropdownMenu>

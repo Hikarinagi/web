@@ -23,6 +23,7 @@
     latestChapterAt: string | null
   }>()
   const emit = defineEmits<{ refresh: [] }>()
+  const { t } = useLocaleText()
 
   const contents = useContents(() => props)
   const { units, readIds, currentId, currentPage, signedIn, unit, range, desc } = contents
@@ -30,7 +31,10 @@
   const status = computed(() => {
     const text = contentsStatus(units.value, props.finished)
     if (!text || props.finished || !props.latestChapterAt) return text
-    return `${text}，${timeFromNow(props.latestChapterAt)}`
+    return t('manga.contents.statusTime', {
+      status: text,
+      time: timeFromNow(props.latestChapterAt),
+    })
   })
   const collecting = computed(() => collectingNumbers(props.chapters))
   const editable = computed(() => props.chapters.some(item => item.editable))
@@ -51,19 +55,20 @@
   const empty = computed(() => MANGA_READING_UNITS.every(key => !units.value[key].length))
   const recent = computed(() => recentChapters(units.value.chapter))
   const latestId = computed(() => units.value.chapter.at(-1)?.id)
-  const shortDay = (iso: string) => `${Number(iso.slice(5, 7))} 月 ${Number(iso.slice(8, 10))} 日`
+  const shortDay = (iso: string) =>
+    t('time.monthDay', { month: Number(iso.slice(5, 7)), day: Number(iso.slice(8, 10)) })
 </script>
 
 <template>
   <Stack v-if="!empty" gap="md">
-    <EntrySectionHead id="chapters" title="目录">
+    <EntrySectionHead id="chapters" :title="t('common.toc')">
       <template #actions>
         <Inline gap="sm" :wrap="false" class="min-w-0">
           <Text v-if="status" size="sm" tone="muted" truncate class="min-w-0 tabular-nums">
             {{ status }}
           </Text>
           <IconButton
-            :label="desc ? '正序' : '倒序'"
+            :label="desc ? t('manga.contents.asc') : t('manga.contents.desc')"
             size="sm"
             :class="desc ? 'text-accent-text' : undefined"
             @click="desc = !desc"
@@ -77,7 +82,7 @@
             :tone="editing ? 'accent' : 'neutral'"
             @click="editing = !editing"
           >
-            {{ editing ? '完成' : '编辑' }}
+            {{ editing ? t('common.done') : t('common.edit') }}
           </Button>
         </Inline>
       </template>
@@ -98,14 +103,14 @@
             <Text weight="semibold" truncate class="tabular-nums">
               {{ mangaChapterLabel(chapter) }}
             </Text>
-            <Tag v-if="chapter.id === latestId" tone="accent">最新</Tag>
+            <Tag v-if="chapter.id === latestId" tone="accent">{{ t('common.latest') }}</Tag>
           </Inline>
           <Inline gap="none" class="gap-x-3 gap-y-0">
             <Text as="span" size="xs" tone="muted" class="tabular-nums">
-              {{ shortDay(chapter.created_at) }}更新
+              {{ t('manga.contents.updatedOn', { date: shortDay(chapter.created_at) }) }}
             </Text>
             <Text as="span" size="xs" tone="muted" class="tabular-nums">
-              {{ chapter.page_count }} 页
+              {{ t('common.facts.pageCount', { count: chapter.page_count }) }}
             </Text>
           </Inline>
         </Stack>

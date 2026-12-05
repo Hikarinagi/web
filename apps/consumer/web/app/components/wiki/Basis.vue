@@ -5,6 +5,7 @@
   defineOptions({ name: 'WikiBasis' })
 
   defineProps<{ basis: EditBasis }>()
+  const { t } = useLocaleText()
 </script>
 
 <template>
@@ -23,7 +24,7 @@
         v-for="(media, index) in basis.media"
         :key="media.id"
         :src="media"
-        :alt="`截图 ${index + 1}`"
+        :alt="t('wiki.basis.screenshot', { number: index + 1 })"
         preset="small"
         preview
         class="size-16 overflow-hidden rounded-md"

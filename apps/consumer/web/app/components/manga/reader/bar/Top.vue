@@ -33,6 +33,7 @@
     copyLink: []
   }>()
 
+  const { t } = useLocaleText()
   const titleElement = useTemplateRef<InstanceType<typeof Heading>>('titleElement')
   const titleClipped = useOverflowing(titleElement)
   const bar = useTemplateRef<InstanceType<typeof Flex>>('bar')
@@ -53,7 +54,12 @@
     :wrap="false"
     class="min-h-14 border-b border-line bg-veil px-3 pt-[env(safe-area-inset-top)] backdrop-blur-(--hn-blur-scrim)"
   >
-    <IconButton label="返回作品页" variant="ghost" tone="neutral" @click="emit('back')">
+    <IconButton
+      :label="t('manga.reader.back')"
+      variant="ghost"
+      tone="neutral"
+      @click="emit('back')"
+    >
       <ArrowLeft />
     </IconButton>
     <Stack gap="none" class="min-w-0 flex-1">
@@ -69,24 +75,40 @@
       </Heading>
       <TruncatedText :text="heading" size="sm" tone="muted" />
     </Stack>
-    <DropdownMenu v-if="narrow" label="更多" align="end" :class="dark ? 'dark' : undefined">
-      <IconButton label="更多" :tooltip="false" variant="ghost" tone="neutral" aria-haspopup="menu">
+    <DropdownMenu
+      v-if="narrow"
+      :label="t('common.more')"
+      align="end"
+      :class="dark ? 'dark' : undefined"
+    >
+      <IconButton
+        :label="t('common.more')"
+        :tooltip="false"
+        variant="ghost"
+        tone="neutral"
+        aria-haspopup="menu"
+      >
         <Ellipsis />
       </IconButton>
       <template #content>
         <DropdownMenuItem @select="emit('copyLink')">
           <template #icon><Link2 /></template>
-          复制作品链接
+          {{ t('manga.reader.copyLink') }}
         </DropdownMenuItem>
       </template>
     </DropdownMenu>
     <template v-else>
-      <IconButton label="目录" variant="ghost" tone="neutral" @click="emit('directory')">
+      <IconButton
+        :label="t('common.toc')"
+        variant="ghost"
+        tone="neutral"
+        @click="emit('directory')"
+      >
         <List />
       </IconButton>
       <IconButton
         v-if="paged && double"
-        label="调整配对"
+        :label="t('manga.reader.adjust')"
         variant="ghost"
         tone="neutral"
         @click="emit('adjust')"
@@ -95,7 +117,7 @@
       </IconButton>
       <IconButton
         v-if="paged"
-        :label="double ? '单页显示' : '双页显示'"
+        :label="double ? t('manga.reader.singleView') : t('manga.reader.doubleView')"
         variant="ghost"
         tone="neutral"
         :aria-pressed="double"
@@ -105,7 +127,7 @@
         <Columns2 />
       </IconButton>
       <IconButton
-        label="阅读设置"
+        :label="t('common.reader.settings')"
         data-tour="settings"
         variant="ghost"
         tone="neutral"
@@ -114,7 +136,7 @@
         <Settings2 />
       </IconButton>
       <IconButton
-        :label="fullscreen ? '退出全屏' : '全屏'"
+        :label="fullscreen ? t('common.reader.exitFullscreen') : t('common.reader.fullscreen')"
         variant="ghost"
         tone="neutral"
         @click="emit('fullscreen')"

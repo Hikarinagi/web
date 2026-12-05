@@ -12,7 +12,7 @@
   const { t } = useLocaleText()
   const { definitions } = useWikiDefinitions()
   const effects = computed(() => effectsOf(props.preview))
-  const labelOf = (label: string | null) => label || t('wiki.check.untitled')
+  const labelOf = (label: string | null) => label || t('common.untitled')
   const propertyOf = (type: string | null, property: string) =>
     definitions.value
       ?.find(item => item.type === type)

@@ -59,8 +59,8 @@
       if ('entries' in result) bus.emit(result.entries)
       toast.success(
         result.kept.length
-          ? `已撤销，${result.kept.length} 处此后已有新的修改，保持不变`
-          : '已撤销',
+          ? t('wiki.changes.undoneKept', { count: result.kept.length })
+          : t('wiki.history.reverted'),
       )
       emit('done')
     } finally {
@@ -70,7 +70,7 @@
 </script>
 
 <template>
-  <Dialog v-model:open="open" title="撤销本次修改" size="md" :locked="submitting">
+  <Dialog v-model:open="open" :title="t('wiki.revision.undo')" size="md" :locked="submitting">
     <template #content>
       <Stack v-if="!plan" gap="sm">
         <Skeleton class="h-6 w-1/3" />
@@ -79,10 +79,15 @@
       <Stack v-else gap="lg">
         <Stack v-for="part in parts" :key="part.entry.id" gap="sm">
           <Heading :level="3" size="xs">
-            {{ names[part.entry.type]?.label }}：{{ part.entry.label || '未命名' }}
+            {{
+              t('wiki.revision.eyebrow', {
+                type: names[part.entry.type]?.label,
+                label: part.entry.label || t('common.untitled'),
+              })
+            }}
           </Heading>
           <Text v-if="changedSince(part.entry.id)" size="sm" tone="danger">
-            此后已有新的修改，条目本身保持不变
+            {{ t('wiki.changes.changedSince') }}
           </Text>
           <Card :padded="false" class="overflow-hidden">
             <WikiDiffTable
@@ -94,7 +99,9 @@
             />
           </Card>
         </Stack>
-        <Text v-if="rest" size="sm" tone="muted">另有 {{ rest }} 个条目上的修改一并撤销</Text>
+        <Text v-if="rest" size="sm" tone="muted">
+          {{ t('wiki.changes.rest', { count: rest }) }}
+        </Text>
         <Text v-if="!plan.preview" size="sm" tone="muted">{{ t('wiki.check.nothingToUndo') }}</Text>
         <Text
           v-for="(violation, index) in plan.preview?.violations ?? []"
@@ -108,7 +115,7 @@
     </template>
     <template #footer>
       <Button variant="ghost" tone="neutral" :disabled="submitting" @click="open = false">
-        取消
+        {{ t('common.cancel') }}
       </Button>
       <Button
         tone="danger"
@@ -116,7 +123,7 @@
         :disabled="!plan?.preview || plan.preview.violations.length > 0"
         @click="confirm"
       >
-        撤销
+        {{ t('common.undo') }}
       </Button>
     </template>
   </Dialog>

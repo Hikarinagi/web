@@ -35,13 +35,13 @@ export const GALGAME_SORT_OPTIONS: {
   value: string
 }[] = [
   {
-    label: 'galgame.browse.sort.releaseDesc',
+    label: 'common.sort.releaseDesc',
     sort_field: 'release_date',
     sort_order: 'desc',
     value: 'release_date:desc',
   },
   {
-    label: 'galgame.browse.sort.releaseAsc',
+    label: 'common.sort.releaseAsc',
     sort_field: 'release_date',
     sort_order: 'asc',
     value: 'release_date:asc',
@@ -53,13 +53,13 @@ export const GALGAME_SORT_OPTIONS: {
     value: 'views:desc',
   },
   {
-    label: 'galgame.browse.sort.title',
+    label: 'common.title',
     sort_field: 'title',
     sort_order: 'asc',
     value: 'title:asc',
   },
   {
-    label: 'galgame.browse.sort.revised',
+    label: 'common.recentlyUpdated',
     sort_field: 'revised_at',
     sort_order: 'desc',
     value: 'revised_at:desc',

@@ -10,6 +10,7 @@
     liked: boolean
   }>()
 
+  const { t } = useLocaleText()
   const { toggle, busy } = useLike(props.kind)
   const view = useLikeView(props.kind, props.rateId, () => ({
     like_count: props.likes,
@@ -26,7 +27,7 @@
     class="-ml-2 self-start"
     :loading="busy"
     :disabled="busy"
-    aria-label="赞"
+    :aria-label="t('common.like')"
     @click="toggle(rateId, { parentId: workId, liked: view.liked })"
   >
     <template #icon><InteractionLikeIcon :active="view.liked" /></template>

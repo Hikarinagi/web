@@ -68,7 +68,7 @@
       >
         <FormField
           name="nickname"
-          :label="t('auth.nickname.label')"
+          :label="t('common.nickname')"
           :description="t('auth.nickname.description')"
           description-placement="control"
         >

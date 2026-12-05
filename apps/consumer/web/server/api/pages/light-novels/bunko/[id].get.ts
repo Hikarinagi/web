@@ -15,14 +15,13 @@ async function handler(event: H3Event) {
   ])
 
   const masthead = {
-    eyebrow: '文库',
+    eyebrow: 'common.lnProducerRelation.bunko' as const,
     name: producer.name,
     sub: producer.aliases.length ? producer.aliases.join(' / ') : null,
     image: producer.logo,
     shape: 'square' as const,
-    meta: [producer.country, producer.established ? `成立于 ${producer.established}` : null].filter(
-      (v): v is string => Boolean(v),
-    ),
+    meta: [producer.country].filter((v): v is string => Boolean(v)),
+    established: producer.established || null,
     website: producer.website,
   }
 

@@ -20,7 +20,7 @@ export interface VolumeGroup<T> {
 }
 
 export function volumeSetLabel(set: VolumeSetNameSource & { volume_count: number }) {
-  return translate('volumeSet.label', { name: volumeSetName(set), count: set.volume_count })
+  return translate('common.volume.setCount', { name: volumeSetName(set), count: set.volume_count })
 }
 
 export function volumeDrawerMeta(volume: { publication_date: string | null; isbn: string | null }) {

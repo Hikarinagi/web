@@ -21,6 +21,7 @@
   const props = defineProps<{ project: WorkbenchProjectPageData['project'] }>()
   const open = defineModel<boolean>('open', { required: true })
   const emit = defineEmits<{ saved: [] }>()
+  const { t } = useLocaleText()
 
   const form = useTemplateRef<InstanceType<typeof Form>>('form')
   const submitting = ref(false)
@@ -59,7 +60,7 @@
           credits: values.lines.map(line => ({ role: line.role.trim(), names: line.names.trim() })),
         },
       })
-      toast.success('已保存')
+      toast.success(t('common.saved'))
       open.value = false
       emit('saved')
     } catch (error) {
@@ -73,8 +74,8 @@
 <template>
   <Dialog
     v-model:open="open"
-    title="制作信息"
-    description="发布时，此信息将写入电子书的制作信息页面。翻译、校对和录入的署名是从记录中自动生成的。"
+    :title="t('common.credits')"
+    :description="t('workbench.novel.credits.description')"
     size="md"
     :locked="submitting"
   >
@@ -85,11 +86,14 @@
         </Stack>
         <Stack v-else gap="xs">
           <Text v-for="line in preview" :key="line.role" size="sm">
-            <Text as="span" size="sm" tone="muted">{{ line.role }}：</Text>{{ line.names }}
+            <Text as="span" size="sm" tone="muted">{{
+              t('workbench.novel.credits.role', { role: line.role })
+            }}</Text
+            >{{ line.names }}
           </Text>
         </Stack>
         <Stack gap="sm">
-          <Heading :level="3" size="sm">其他贡献者</Heading>
+          <Heading :level="3" size="sm">{{ t('workbench.novel.credits.others') }}</Heading>
           <Form
             ref="form"
             :values="values"
@@ -106,18 +110,22 @@
                 :wrap="false"
               >
                 <FormField :name="`lines.${index}.role`" class="w-32 shrink-0">
-                  <Input v-model="line.role" placeholder="例如：图源" aria-label="职责" />
+                  <Input
+                    v-model="line.role"
+                    :placeholder="t('workbench.novel.credits.rolePlaceholder')"
+                    :aria-label="t('common.staffRole')"
+                  />
                 </FormField>
                 <FormField :name="`lines.${index}.names`" class="min-w-0 flex-1">
                   <Input
                     v-model="line.names"
-                    placeholder="多个名字之间用、分隔"
-                    aria-label="名字"
+                    :placeholder="t('workbench.novel.credits.namesPlaceholder')"
+                    :aria-label="t('common.name')"
                   />
                 </FormField>
                 <IconButton
                   v-if="manage"
-                  label="删除这一行"
+                  :label="t('workbench.novel.credits.removeLine')"
                   variant="ghost"
                   tone="neutral"
                   @click="values.lines.splice(index, 1)"
@@ -133,7 +141,7 @@
                 @click="values.lines.push({ role: '', names: '' })"
               >
                 <template #icon><Plus /></template>
-                添加一行
+                {{ t('workbench.novel.credits.addLine') }}
               </Button>
             </Stack>
           </Form>
@@ -142,9 +150,9 @@
     </template>
     <template v-if="manage" #footer>
       <Button variant="ghost" tone="neutral" :disabled="submitting" @click="open = false">
-        取消
+        {{ t('common.cancel') }}
       </Button>
-      <Button :loading="submitting" @click="form?.submit()">保存</Button>
+      <Button :loading="submitting" @click="form?.submit()">{{ t('common.save') }}</Button>
     </template>
   </Dialog>
 </template>

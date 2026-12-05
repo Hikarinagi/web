@@ -4,6 +4,7 @@
   defineOptions({ name: 'LightNovelVolumeEpubActions' })
   defineProps<{ volumeId: number; available: boolean; size?: 'sm' | 'md' | 'lg' }>()
 
+  const { t } = useLocaleText()
   const open = ref(false)
 </script>
 
@@ -11,7 +12,7 @@
   <template v-if="available">
     <IconButton
       login-required
-      label="报告 EPUB 问题"
+      :label="t('lightNovelVolume.epub.report')"
       side="bottom"
       :size="size"
       @click="open = true"

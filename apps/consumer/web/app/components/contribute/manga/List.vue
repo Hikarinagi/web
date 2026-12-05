@@ -19,6 +19,7 @@
   type Item =
     WantedChapter | WantedVolume | ReturnType<typeof useMangaSearch>['results']['value'][number]
 
+  const { t } = useLocaleText()
   const { requireLogin } = useAuthGate()
   const { search, results, loading } = useMangaSearch()
   const searching = computed(() => !!search.value.trim())
@@ -74,8 +75,8 @@
     :items="items"
     :item-key="key"
     :title="title"
-    placeholder="搜索漫画"
-    :empty-text="searching ? '没有找到漫画' : '没有内容'"
+    :placeholder="t('contribute.manga.search')"
+    :empty-text="searching ? t('contribute.manga.notFound') : t('common.noContent')"
     :loading="loading"
   >
     <template #item="{ item }">
@@ -98,7 +99,7 @@
           truncate
         >
           <UserName :user="project.owner" :handle="false" class="inline-flex" />
-          {{ PROJECT_COPY[project.mode] }}
+          {{ t(PROJECT_COPY[project.mode]) }}
         </Text>
       </ContributeWantedItem>
     </template>

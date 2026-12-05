@@ -15,6 +15,7 @@
 
   defineProps<{ projectId: number; terms: BackendNovelTerm[]; editable: boolean }>()
   const emit = defineEmits<{ changed: [] }>()
+  const { t } = useLocaleText()
 
   const { confirm } = useHikariConfirm()
   const filter = ref('')
@@ -23,10 +24,10 @@
   const editing = ref<BackendNovelTerm | null>(null)
 
   const columns: DataTableColumn<BackendNovelTerm>[] = [
-    { key: 'source', label: '原文', field: 'source', sortable: true },
-    { key: 'target', label: '译法', field: 'target' },
-    { key: 'kind', label: '类型', filterable: false },
-    { key: 'creator', label: '创建人', filterable: false },
+    { key: 'source', label: t('common.originalText'), field: 'source', sortable: true },
+    { key: 'target', label: t('workbench.glossary.table.target'), field: 'target' },
+    { key: 'kind', label: t('common.type'), filterable: false },
+    { key: 'creator', label: t('workbench.glossary.table.creator'), filterable: false },
     { key: 'actions', label: '', filterable: false, pin: 'end' },
   ]
 
@@ -37,10 +38,10 @@
 
   function confirmRemove(term: BackendNovelTerm) {
     confirm({
-      title: '删除术语',
-      description: `删除「${term.source}」？`,
-      confirmText: '删除',
-      cancelText: '取消',
+      title: t('workbench.glossary.table.remove'),
+      description: t('workbench.glossary.table.removeConfirm', { source: term.source }),
+      confirmText: t('common.delete'),
+      cancelText: t('common.cancel'),
       tone: 'danger',
       onConfirm: async () => {
         await hikariRequest('/api/v3/novel-terms/{term_id}', {
@@ -59,7 +60,7 @@
     :rows="terms"
     :columns="columns"
     row-key="id"
-    label="术语表"
+    :label="t('workbench.glossary.title')"
     variant="secondary"
     table-class="whitespace-nowrap"
   >
@@ -67,17 +68,17 @@
       <Inline gap="sm" align="center" justify="between" class="w-full">
         <SearchInput
           v-model="filter"
-          placeholder="搜索原文或译法"
+          :placeholder="t('workbench.glossary.table.search')"
           class="min-w-48 flex-1 sm:max-w-xs"
         />
         <Inline v-if="editable" gap="sm" :wrap="false">
           <Button size="sm" variant="ghost" tone="neutral" @click="importOpen = true">
             <template #icon><Import /></template>
-            从另一个项目导入
+            {{ t('workbench.glossary.table.import') }}
           </Button>
           <Button size="sm" variant="soft" @click="openForm(null)">
             <template #icon><Plus /></template>
-            新增术语
+            {{ t('workbench.glossary.form.create') }}
           </Button>
         </Inline>
       </Inline>
@@ -85,8 +86,8 @@
     <template v-if="!terms.length" #empty>
       <Empty
         size="sm"
-        title="术语表为空"
-        :description="editable ? '添加术语，或从本系列中的另一个项目导入它们。' : undefined"
+        :title="t('workbench.glossary.table.empty')"
+        :description="editable ? t('workbench.glossary.table.emptyHint') : undefined"
       />
     </template>
     <template #cell-source="{ row }">
@@ -99,20 +100,29 @@
       </Text>
     </template>
     <template #cell-kind="{ row }">
-      <Tag v-if="row.forbidden" size="sm" tone="danger">禁用</Tag>
-      <Tag v-else-if="row.character_id" size="sm" tone="info">角色</Tag>
-      <Tag v-else size="sm" tone="neutral">通用</Tag>
+      <Tag v-if="row.forbidden" size="sm" tone="danger">
+        {{ t('workbench.glossary.table.forbidden') }}
+      </Tag>
+      <Tag v-else-if="row.character_id" size="sm" tone="info">
+        {{ t('common.kind.character') }}
+      </Tag>
+      <Tag v-else size="sm" tone="neutral">{{ t('workbench.glossary.table.general') }}</Tag>
     </template>
     <template #cell-creator="{ row }">
       <UserName :user="row.creator" :handle="false" class="text-sm" />
     </template>
     <template #cell-actions="{ row }">
       <Inline v-if="editable" gap="none" justify="end" :wrap="false">
-        <IconButton label="修改术语" variant="ghost" size="sm" @click="openForm(row)">
+        <IconButton
+          :label="t('workbench.glossary.form.edit')"
+          variant="ghost"
+          size="sm"
+          @click="openForm(row)"
+        >
           <Pencil />
         </IconButton>
         <IconButton
-          label="删除术语"
+          :label="t('workbench.glossary.table.remove')"
           variant="ghost"
           tone="danger"
           size="sm"

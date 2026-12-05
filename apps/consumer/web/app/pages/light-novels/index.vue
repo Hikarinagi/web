@@ -13,10 +13,10 @@
     () => refresh(),
   )
 
+  const { t } = useLocaleText()
   useHikariSeoMeta({
-    title: '轻小说在线阅读',
-    description: () =>
-      '免费在线阅读轻小说，收录轻小说系列、文库、作者与各卷发售信息，支持章节在线阅读。',
+    title: t('lightNovels.index.title'),
+    description: () => t('lightNovels.index.description'),
   })
 </script>
 

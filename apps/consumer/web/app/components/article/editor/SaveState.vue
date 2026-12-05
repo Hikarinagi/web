@@ -19,7 +19,7 @@
 
   const { t } = useLocaleText()
   const detail = computed(() => {
-    if (props.state === 'saving') return t('article.saveState.saving')
+    if (props.state === 'saving') return t('common.saving')
     if (props.state === 'error') return t('article.saveState.error')
     if (props.state === 'saved' && props.savedAt)
       return t('article.saveState.saved', { time: clock(props.savedAt) })

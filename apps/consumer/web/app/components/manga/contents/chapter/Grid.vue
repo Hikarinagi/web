@@ -24,6 +24,7 @@
   )
   const emit = defineEmits<{ select: [item: ContentsItem] }>()
   const range = defineModel<string | null>('range', { default: null })
+  const { t } = useLocaleText()
 
   const ranges = computed(() => {
     const list = chapterRanges(props.chapters)
@@ -47,7 +48,7 @@
     size="sm"
     @update:model-value="range = $event ?? null"
   >
-    <TabsList label="区间">
+    <TabsList :label="t('manga.contents.range')">
       <TabsTrigger v-for="entry in ranges" :key="entry.key" :value="entry.key" class="tabular-nums">
         {{ entry.label }}
       </TabsTrigger>

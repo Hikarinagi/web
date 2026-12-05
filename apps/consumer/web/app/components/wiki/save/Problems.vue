@@ -41,10 +41,10 @@
       const text = editor.property(id, property).values[0]?.value.text
       if (text) return text
     }
-    return t('wiki.check.untitled')
+    return t('common.untitled')
   }
   const where = (row: Row) => {
-    if (row.entry === null) return t('wiki.save.basis')
+    if (row.entry === null) return t('common.basis')
     const type = typeOf(row.entry)
     const label = row.property
       ? editor.definitions.value
@@ -53,7 +53,7 @@
       : null
     const place = row.entry === editor.root ? null : nameOf(row.entry)
     if (place && label) return t('wiki.check.place', { entry: place, property: label })
-    return place || label || t('wiki.save.basis')
+    return place || label || t('common.basis')
   }
 
   function go(row: Row) {

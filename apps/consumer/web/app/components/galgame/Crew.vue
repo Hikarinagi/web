@@ -21,7 +21,7 @@
 
 <template>
   <template v-if="hasContent">
-    <EntrySectionHead id="credits" :title="t('galgame.section.credits')">
+    <EntrySectionHead id="credits" :title="t('common.credits')">
       <template v-if="credits.product" #actions>
         <Text size="sm" tone="muted">
           <LocaleMessage keypath="galgame.crew.source">

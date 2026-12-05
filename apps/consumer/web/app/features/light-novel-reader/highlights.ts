@@ -8,11 +8,36 @@ export type ReaderAnnotation = ApiData<
 >[number]
 
 export const HIGHLIGHT_COLORS = [
-  { value: 'rgba(250, 204, 21, 0.35)', swatch: '#facc15', label: '黄色', legacy: '#ffe58f' },
-  { value: 'rgba(74, 222, 128, 0.35)', swatch: '#4ade80', label: '绿色', legacy: '#b7eb8f' },
-  { value: 'rgba(96, 165, 250, 0.35)', swatch: '#60a5fa', label: '蓝色', legacy: '#91d5ff' },
-  { value: 'rgba(244, 114, 182, 0.35)', swatch: '#f472b6', label: '粉色', legacy: '#ffa39e' },
-  { value: 'rgba(167, 139, 250, 0.35)', swatch: '#a78bfa', label: '紫色', legacy: '#d3adf7' },
+  {
+    value: 'rgba(250, 204, 21, 0.35)',
+    swatch: '#facc15',
+    label: 'lightNovelReader.highlight.color.yellow',
+    legacy: '#ffe58f',
+  },
+  {
+    value: 'rgba(74, 222, 128, 0.35)',
+    swatch: '#4ade80',
+    label: 'lightNovelReader.highlight.color.green',
+    legacy: '#b7eb8f',
+  },
+  {
+    value: 'rgba(96, 165, 250, 0.35)',
+    swatch: '#60a5fa',
+    label: 'lightNovelReader.highlight.color.blue',
+    legacy: '#91d5ff',
+  },
+  {
+    value: 'rgba(244, 114, 182, 0.35)',
+    swatch: '#f472b6',
+    label: 'lightNovelReader.highlight.color.pink',
+    legacy: '#ffa39e',
+  },
+  {
+    value: 'rgba(167, 139, 250, 0.35)',
+    swatch: '#a78bfa',
+    label: 'lightNovelReader.highlight.color.purple',
+    legacy: '#d3adf7',
+  },
 ] as const
 
 const compact = (value: string) => value.replace(/\s+/g, '').toLowerCase()
@@ -96,7 +121,9 @@ export function toMarkdown(
         .join('\n')
       return item.note ? `${quote}\n\n${item.note}` : quote
     })
-    return [`## ${group.label || '未命名章节'}`, ...items].join('\n\n')
+    return [`## ${group.label || translate('lightNovelReader.untitledChapter')}`, ...items].join(
+      '\n\n',
+    )
   })
   return [`# ${title}`, ...sections].join('\n\n') + '\n'
 }

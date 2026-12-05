@@ -16,6 +16,7 @@
     selectable?: boolean
   }>()
   const selected = defineModel<boolean>('selected', { default: false })
+  const { t } = useLocaleText()
 
   const title = computed(() => changeTitle(props.change))
   const withdrawn = computed(() => ('withdrawn' in props.change ? props.change.withdrawn : 0))
@@ -23,8 +24,10 @@
     () =>
       props.change.note ??
       changeLines(props.change)
-        .map(line => (line.entry ? `${line.entry}：${line.text}` : line.text))
-        .join('；'),
+        .map(line =>
+          line.entry ? t('wiki.history.line', { entry: line.entry, text: line.text }) : line.text,
+        )
+        .join(t('common.clauseSeparator')),
   )
 </script>
 
@@ -48,15 +51,19 @@
           <UserName :user="change.editor" class="text-xs" />
         </Inline>
         <Inline gap="sm" align="center" :wrap="false" class="shrink-0">
-          <Text v-if="change.patrolled_at" as="span" size="xs" tone="success">已检查</Text>
-          <Text v-if="change.reverted_at" as="span" size="xs" tone="muted">已撤销</Text>
+          <Text v-if="change.patrolled_at" as="span" size="xs" tone="success">
+            {{ t('wiki.history.patrolled') }}
+          </Text>
+          <Text v-if="change.reverted_at" as="span" size="xs" tone="muted">
+            {{ t('wiki.history.reverted') }}
+          </Text>
           <Text as="span" size="xs" tone="muted">{{ revisionTime(change.created_at) }}</Text>
         </Inline>
       </Inline>
       <Text size="sm" lang="ja" truncate>{{ title }}</Text>
       <Text size="xs" tone="muted" class="line-clamp-2">{{ summary }}</Text>
       <Tag v-if="withdrawn" tone="warning" class="self-start">
-        其中 {{ withdrawn }} 个值已被作废
+        {{ t('wiki.changes.withdrawn', { count: withdrawn }) }}
       </Tag>
     </Stack>
   </Inline>

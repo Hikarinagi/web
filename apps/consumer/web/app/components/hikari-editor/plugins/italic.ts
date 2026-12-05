@@ -10,7 +10,9 @@ export const italic: EditorPlugin = {
   extensions: () => [ItalicExt],
   toolbarItem: {
     icon: ItalicIcon,
-    tooltip: '斜体',
+    get tooltip() {
+      return translate('hikariEditor.toolbar.italic')
+    },
     isActive: editor => editor.isActive('italic'),
     onClick: editor => {
       editor.chain().focus().toggleItalic().run()

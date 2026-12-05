@@ -21,7 +21,10 @@
   const attrs = useAttrs()
   const { open } = useMediaLibrary()
 
-  const defaultLabel = computed(() => (props.mode === 'single' ? '从媒体库选择' : '添加图片'))
+  const { t } = useLocaleText()
+  const defaultLabel = computed(() =>
+    props.mode === 'single' ? t('mediaLibrary.pick') : t('common.editor.addImage'),
+  )
 
   async function onClick() {
     if (props.disabled) return

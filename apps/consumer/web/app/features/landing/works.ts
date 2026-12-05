@@ -31,7 +31,7 @@ export function novelWork(item: Omit<NovelItem, 'volume_count'>): LandingWork {
   return {
     id: item.id,
     to: `/light-novels/${item.id}`,
-    title: item.name_cn || item.name || translate('landing.untitled.lightNovel', { id: item.id }),
+    title: item.name_cn || item.name || translate('common.untitledLightNovel', { id: item.id }),
     original: item.name_cn ? item.name : undefined,
     sub: item.maker ?? '',
     cover: topVotedMedia(item.covers),

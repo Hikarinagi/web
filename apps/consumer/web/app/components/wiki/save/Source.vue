@@ -6,6 +6,7 @@
 
   const props = defineProps<{ id?: number; entry?: number }>()
   const editor = inject(ENTRY_EDITOR)!
+  const { t } = useLocaleText()
   const key = computed(() => (props.entry === undefined ? `${props.id}` : `entry-${props.entry}`))
   const source = computed(
     () =>
@@ -26,8 +27,8 @@
         :model-value="source.url"
         type="url"
         inputmode="url"
-        placeholder="来源网址"
-        aria-label="来源网址"
+        :placeholder="t('wiki.save.sourceUrl')"
+        :aria-label="t('wiki.save.sourceUrl')"
         @update:model-value="value => update({ ...source, url: String(value) })"
       />
     </FormField>
@@ -36,8 +37,8 @@
         :model-value="source.excerpt"
         :rows="2"
         autosize
-        placeholder="摘录"
-        aria-label="来源摘录"
+        :placeholder="t('wiki.save.excerpt')"
+        :aria-label="t('wiki.save.sourceExcerpt')"
         @update:model-value="value => update({ ...source, excerpt: value ?? '' })"
       />
     </FormField>

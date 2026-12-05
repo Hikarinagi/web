@@ -12,6 +12,7 @@
   const { rows, current, chapter } = location
   const { phase } = engine
   const nav = useTemplateRef<ComponentPublicInstance>('nav')
+  const { t } = useLocaleText()
 
   function pagesOf(row: TocRow) {
     if (row === current.value && chapter.value)
@@ -34,7 +35,7 @@
 </script>
 
 <template>
-  <Stack v-if="rows.length" ref="nav" as="nav" aria-label="目录" gap="none" class="p-2">
+  <Stack v-if="rows.length" ref="nav" as="nav" :aria-label="t('common.toc')" gap="none" class="p-2">
     <NavLink
       v-for="row in rows"
       :key="row.key"
@@ -50,5 +51,10 @@
       </template>
     </NavLink>
   </Stack>
-  <Empty v-else-if="phase === 'ready'" size="sm" title="本书没有目录" class="py-10" />
+  <Empty
+    v-else-if="phase === 'ready'"
+    size="sm"
+    :title="t('lightNovelReader.tocEmpty')"
+    class="py-10"
+  />
 </template>

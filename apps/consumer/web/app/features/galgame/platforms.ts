@@ -23,7 +23,7 @@ export const PLATFORM_GROUPS: PlatformGroup[] = [
   },
   { key: 'mobile', label: 'galgame.platformGroup.mobile', codes: ['ios', 'and'] },
   { key: 'web', label: 'galgame.platformGroup.web', codes: ['web'] },
-  { key: 'other', label: 'galgame.platformGroup.other', codes: ['dvd', 'bdp', 'oth'] },
+  { key: 'other', label: 'common.other', codes: ['dvd', 'bdp', 'oth'] },
 ]
 
 export function platformLabel(code: string): string {

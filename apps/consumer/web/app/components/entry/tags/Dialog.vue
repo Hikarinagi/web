@@ -14,6 +14,7 @@
     castSection: string
   }>()
   const open = defineModel<boolean>('open', { required: true })
+  const { t } = useLocaleText()
 
   const similar = ref<{ id: number; name: string; works: number }[]>([])
   const { y } = useWindowScroll({ behavior: 'smooth' })
@@ -38,12 +39,12 @@
 </script>
 
 <template>
-  <Dialog v-model:open="open" title="标签" size="md">
+  <Dialog v-model:open="open" :title="t('common.tags')" size="md">
     <template #content>
       <Stack gap="lg">
         <Stack gap="xs">
           <Inline gap="sm" align="baseline">
-            <Heading :level="3" size="sm">此作品的标签</Heading>
+            <Heading :level="3" size="sm">{{ t('entry.tags.work') }}</Heading>
             <Text size="sm" tone="muted" class="tabular-nums">{{ control.all.value.length }}</Text>
           </Inline>
           <EntryTagsRows :control="control" />
@@ -53,7 +54,7 @@
       </Stack>
     </template>
     <template #footer>
-      <HnButton @click="open = false">完成</HnButton>
+      <HnButton @click="open = false">{{ t('common.done') }}</HnButton>
     </template>
   </Dialog>
 </template>

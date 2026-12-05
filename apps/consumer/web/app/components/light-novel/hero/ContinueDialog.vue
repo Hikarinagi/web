@@ -13,6 +13,7 @@
   }>()
   const visible = defineModel<boolean>('visible', { required: true })
 
+  const { t } = useLocaleText()
   const pct = computed(() => Math.min(100, Math.max(0, props.percentage)))
 
   function confirm() {
@@ -22,7 +23,7 @@
 </script>
 
 <template>
-  <Dialog v-model:open="visible" title="继续阅读" size="md">
+  <Dialog v-model:open="visible" :title="t('common.continueReading')" size="md">
     <template #content>
       <Stack gap="md">
         <Stack gap="none" class="min-w-0">
@@ -31,7 +32,11 @@
         </Stack>
 
         <Text v-if="chapterTitle" size="sm" tone="muted">
-          上次读到：<Text as="span" size="sm" weight="medium">{{ chapterTitle }}</Text>
+          <LocaleMessage keypath="lightNovel.continue.lastRead">
+            <template #chapter>
+              <Text as="span" size="sm" weight="medium">{{ chapterTitle }}</Text>
+            </template>
+          </LocaleMessage>
         </Text>
 
         <Progress :value="pct" show-value size="sm" />
@@ -39,12 +44,12 @@
     </template>
 
     <template #footer="{ close }">
-      <Button variant="ghost" tone="neutral" @click="close">取消</Button>
+      <Button variant="ghost" tone="neutral" @click="close">{{ t('common.cancel') }}</Button>
       <Button @click="confirm">
         <template #icon>
           <Play />
         </template>
-        继续阅读
+        {{ t('common.continueReading') }}
       </Button>
     </template>
   </Dialog>

@@ -9,6 +9,7 @@
   defineOptions({ name: 'LightNovelBrowseRow' })
   const props = defineProps<{ item: LightNovelSummary }>()
 
+  const { t } = useLocaleText()
   const latest = computed(() =>
     props.item.latest_volume_date
       ? dateText(String(props.item.latest_volume_date).slice(0, 10), 'DAY')
@@ -46,14 +47,19 @@
         class="shrink-0 text-accent-text"
       >
         <BookOpen class="size-3.5" />
-        <Text as="span" size="xs" tone="accent" class="max-sm:sr-only">可在站内阅读</Text>
+        <Text as="span" size="xs" tone="accent" class="max-sm:sr-only">
+          {{ t('lightNovel.browse.readable') }}
+        </Text>
       </Inline>
       <LandingScore v-if="rated" :score="rated.average" :rated="rated.count" class="shrink-0" />
       <Text v-if="item.volume_count" size="xs" tone="muted" class="shrink-0 tabular-nums">
-        {{ item.volume_count }} 卷
+        {{ t('common.browse.volumeCount', { count: item.volume_count }) }}
       </Text>
       <Text v-if="latest" size="xs" tone="muted" class="shrink-0 tabular-nums">
-        <Text as="span" size="xs" tone="muted" class="max-sm:hidden">最新一卷 </Text>{{ latest }}
+        <Text as="span" size="xs" tone="muted" class="max-sm:hidden">{{
+          t('common.browse.latestVolume')
+        }}</Text
+        >{{ latest }}
       </Text>
       <Text v-if="status" size="xs" tone="muted" truncate class="min-w-0">{{ status }}</Text>
     </template>

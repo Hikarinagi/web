@@ -9,13 +9,14 @@
 
   const props = defineProps<{ rows: ReviewRow[]; game: boolean }>()
   const editor = inject(ENTRY_EDITOR)!
+  const { t } = useLocaleText()
 
   const nameOf = (id: number) =>
     editor
       .property(id, 'NAME')
       .values.find(item => item.state !== 'removed' && item.state !== 'moved_out')?.value.text ||
     editor.entries.value.get(id)?.label ||
-    '未命名'
+    t('common.untitled')
   const changed = computed(() => {
     const facts = editor.members.value
       .filter(member => member.type === 'APPEARANCE' && !(member.id in editor.draft.value.deleted))
@@ -36,15 +37,19 @@
 <template>
   <Stack gap="sm">
     <Inline gap="sm" align="baseline" justify="between">
-      <Heading :level="3" size="xs">出场角色的顺序</Heading>
-      <Button size="xs" variant="ghost" tone="neutral" @click="revert">撤回</Button>
+      <Heading :level="3" size="xs">{{ t('wiki.save.castOrder') }}</Heading>
+      <Button size="xs" variant="ghost" tone="neutral" @click="revert">
+        {{ t('wiki.relation.undo') }}
+      </Button>
     </Inline>
     <Stack gap="md" class="rounded-md border border-line px-4 py-3">
       <Stack v-for="group in changed" :key="group.key" gap="xs">
         <Text size="xs" weight="medium" tone="muted">{{ group.title }}</Text>
         <Grid :cols="2" gap="md">
           <Stack v-for="(ids, side) in [group.old, group.ids]" :key="side" gap="xs">
-            <Text size="xs" tone="faint">{{ side ? '调整后' : '调整前' }}</Text>
+            <Text size="xs" tone="faint">
+              {{ side ? t('wiki.save.orderAfter') : t('wiki.save.orderBefore') }}
+            </Text>
             <List ordered class="text-sm">
               <ListItem
                 v-for="(id, at) in ids"

@@ -7,11 +7,15 @@
   defineOptions({ name: 'LightNovelCatalogMasthead' })
   const props = defineProps<{ masthead: CatalogMasthead; total: number }>()
 
+  const { t } = useLocaleText()
   const loaded = ref<HikariImageSize | null>(null)
   const ratio = computed(() => logoRatio(props.masthead.image, loaded.value))
   const metaItems = computed(() => [
-    `${props.total.toLocaleString()} 部作品`,
+    t('common.catalog.worksCount', { count: props.total.toLocaleString() }),
     ...props.masthead.meta,
+    ...(props.masthead.established
+      ? [t('lightNovel.catalog.established', { date: props.masthead.established })]
+      : []),
   ])
 </script>
 
@@ -45,7 +49,7 @@
 
         <Stack gap="none" class="min-w-0 gap-1">
           <Text as="p" size="xs" weight="semibold" tone="accent" class="tracking-wide">
-            {{ masthead.eyebrow }}
+            {{ t(masthead.eyebrow) }}
           </Text>
 
           <Inline gap="none" align="baseline" wrap class="min-w-0 gap-x-2.5 gap-y-0.5">
@@ -67,7 +71,7 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              官网 ↗
+              {{ t('common.websiteLink') }}
             </Link>
           </Inline>
         </Stack>

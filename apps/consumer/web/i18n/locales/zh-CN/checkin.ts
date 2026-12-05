@@ -1,11 +1,5 @@
 export default {
   checking: '签到中…',
-  calendar: {
-    month: '{year} 年 {month} 月',
-    current: '回到本月',
-    prev: '上个月',
-    next: '下个月',
-  },
   legend: {
     signed: '已签到',
     missed: '漏签',

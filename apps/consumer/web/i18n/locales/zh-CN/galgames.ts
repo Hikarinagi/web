@@ -11,11 +11,6 @@ export default {
     description: '按月查看 Galgame 的发售日程，新作与即将发售的作品一目了然！',
   },
   rates: {
-    title: '全部评分',
     titleOf: '{name}的全部评分',
-  },
-  rate: {
-    title: '{name} 对《{title}》的评分',
-    fallback: '评分',
   },
 }

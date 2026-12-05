@@ -25,7 +25,15 @@
 
   const shareTo = volumeRatePath(volumeId, rateId)
   const dimensions = computed(() =>
-    data.value ? pickRateDimensions(data.value.rate, LIGHT_NOVEL_RATE_DIMENSIONS) : [],
+    data.value
+      ? pickRateDimensions(
+          data.value.rate,
+          LIGHT_NOVEL_RATE_DIMENSIONS.map(dimension => ({
+            ...dimension,
+            label: translate(dimension.label),
+          })),
+        )
+      : [],
   )
 
   const { t } = useLocaleText()
@@ -36,7 +44,7 @@
             name: displayName(data.value.rate.rater),
             title: data.value.rate.work_ref.title,
           })
-        : t('lightNovelVolumes.rate.fallback'),
+        : t('common.rate.volume'),
     description: () => data.value?.rate.rate_content || undefined,
   })
 

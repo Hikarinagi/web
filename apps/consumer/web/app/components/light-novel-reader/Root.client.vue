@@ -31,6 +31,7 @@
   const route = useRoute()
   const router = useRouter()
   const composer = usePostComposerDialog()
+  const { t } = useLocaleText()
   let fresh = false
   const settings = useReaderSettings(props.data.reader?.settings ?? null)
   const shell = useReaderShell()
@@ -214,7 +215,7 @@
       <LightNovelReaderDesktopColumn
         v-if="medium && data.reader"
         side="left"
-        label="导航"
+        :label="t('lightNovelReader.navigation.label')"
         :open="leftDocked"
       >
         <LightNovelReaderNavigationPanel standalone @close="shell.toggleLeft()" />

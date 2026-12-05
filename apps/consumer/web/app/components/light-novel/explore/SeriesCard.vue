@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { AspectRatio, Stack, Tag, Text } from '@hina-ui/vue'
-  import { titleOf, yearOf, type SeriesCardItem } from '~/features/light-novel/explore'
+  import { yearOf, type SeriesCardItem } from '~/features/light-novel/explore'
+  import { titleOf } from '~/features/light-novel/labels'
   import { topVotedMedia } from '~/utils/media/image'
 
   defineOptions({ name: 'LightNovelExploreSeriesCard' })

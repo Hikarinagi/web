@@ -1,6 +1,6 @@
 import { PROPERTY_CODE_FAMILY } from '@hikarinagi/shared'
 import type { components } from '@hikarinagi/api-contract/v3'
-import { codeText } from '~/utils/i18n'
+import { codeText, translate } from '~/utils/i18n'
 
 export type WikiProperty = components['schemas']['PropertyDefinitionDto']['property']
 type DeprecationReason = components['schemas']['WithdrawOperationDto']['reason']
@@ -39,8 +39,10 @@ export function codeLabel(property: WikiProperty, code: string): string {
 }
 
 export function relationLead(code: string | null, side: 'held' | 'given'): string {
-  if (code === 'SAME_SERIES') return '它与本作'
-  return side === 'given' ? '它是本作的' : '本作是它的'
+  if (code === 'SAME_SERIES') return translate('wiki.relation.phrase.leadSame')
+  return side === 'given'
+    ? translate('wiki.relation.phrase.leadGiven')
+    : translate('wiki.relation.phrase.leadHeld')
 }
 
 export function relationPhrase(
@@ -49,8 +51,13 @@ export function relationPhrase(
   side: 'other' | 'self',
 ): string {
   const label = codeLabel(property, code)
-  if (code === 'SAME_SERIES') return side === 'other' ? '它与本作同系列' : '本作与它同系列'
-  return side === 'other' ? `它是本作的${label}` : `本作是它的${label}`
+  if (code === 'SAME_SERIES')
+    return side === 'other'
+      ? translate('wiki.relation.phrase.sameOther')
+      : translate('wiki.relation.phrase.sameSelf')
+  return side === 'other'
+    ? translate('wiki.relation.phrase.other', { label })
+    : translate('wiki.relation.phrase.self', { label })
 }
 
 export function sourceText(statement: Pick<ComparedStatement, 'citations'>): string {
@@ -61,7 +68,9 @@ export function sourceText(statement: Pick<ComparedStatement, 'citations'>): str
     )
     .map(
       citation =>
-        citation.source ?? citation.url ?? (citation.method === 'SCREENSHOT' ? '作品截图' : ''),
+        citation.source ??
+        citation.url ??
+        (citation.method === 'SCREENSHOT' ? translate('wiki.source.screenshot') : ''),
     )
-  return [...new Set(names.filter(Boolean))].join('、')
+  return [...new Set(names.filter(Boolean))].join(translate('common.listSeparator'))
 }

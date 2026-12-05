@@ -68,7 +68,7 @@
         tone="neutral"
         @click="$emit('rate')"
       >
-        {{ t('galgame.stage.ratePrompt') }}
+        {{ t('common.rate.write') }}
       </Button>
       <GalgameStageDlsite v-if="dlsite" :dlsite="dlsite" />
       <HnButton
@@ -109,7 +109,7 @@
         class="hidden sm:inline-flex"
       >
         <template #icon><ExternalLink /></template>
-        {{ t('galgame.facts.website') }}
+        {{ t('common.facts.website') }}
       </HnButton>
     </template>
   </Inline>

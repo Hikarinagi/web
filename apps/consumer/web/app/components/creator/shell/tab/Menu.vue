@@ -22,6 +22,7 @@
   const actions = useCreatorTabActions()
   const open = ref(false)
   const query = ref('')
+  const { t } = useLocaleText()
 
   const matches = (tab: CreatorTab) =>
     tab.title.toLowerCase().includes(query.value.trim().toLowerCase())
@@ -49,14 +50,19 @@
       variant="ghost"
       tone="neutral"
       size="sm"
-      label="全部标签页"
+      :label="t('creator.tab.all')"
       class="shrink-0 self-center"
     >
       <ChevronDown />
     </IconButton>
     <template #content>
       <Stack gap="sm" class="w-80">
-        <SearchInput v-model="query" size="sm" aria-label="筛选标签页" placeholder="筛选标签页" />
+        <SearchInput
+          v-model="query"
+          size="sm"
+          :aria-label="t('creator.tab.filter')"
+          :placeholder="t('creator.tab.filter')"
+        />
         <ScrollArea class="max-h-96">
           <Stack gap="none">
             <Button
@@ -72,13 +78,23 @@
               <Text as="span" size="sm" truncate class="min-w-0 flex-1 text-start">
                 {{ tab.title }}
               </Text>
-              <Indicator v-if="actions.dirty(tab)" tone="accent" size="sm" label="有未保存的修改" />
-              <Pin v-if="tab.pinned" class="size-3.5 text-faint" aria-label="已固定" role="img" />
+              <Indicator
+                v-if="actions.dirty(tab)"
+                tone="accent"
+                size="sm"
+                :label="t('common.unsavedChanges')"
+              />
+              <Pin
+                v-if="tab.pinned"
+                class="size-3.5 text-faint"
+                :aria-label="t('creator.tab.pinned')"
+                role="img"
+              />
             </Button>
-            <Empty v-if="!shown.length" size="sm" title="没有符合的标签页" />
+            <Empty v-if="!shown.length" size="sm" :title="t('creator.tab.none')" />
             <template v-if="recent.length">
               <Divider class="my-2" />
-              <Text size="xs" tone="muted" class="px-2 pb-1">最近关闭</Text>
+              <Text size="xs" tone="muted" class="px-2 pb-1">{{ t('creator.tab.recent') }}</Text>
               <Button
                 v-for="tab in recent"
                 :key="`closed-${tab.id}`"
