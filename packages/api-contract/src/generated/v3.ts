@@ -6021,6 +6021,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/wiki/agent/memory/quotes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminAgentMemoryController_quote"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/wiki/agent/memory/{id}": {
         parameters: {
             query?: never;
@@ -18309,11 +18325,21 @@ export interface components {
             path: string;
             /** @description The session that wrote it last, when the bot did */
             run: components["schemas"]["AgentMemoryRunDto"] | null;
+            /** @description The person whose words or decision it records; the bot changes such a memory only after a person confirms */
+            said_by: components["schemas"]["RunUserDto"] | null;
+            /** @description One sentence shown in the index; the first sentence of the text when none was given */
+            summary: string;
             text: string;
             /** Format: date-time */
             updated_at: string;
             /** @description Who wrote it last, when a person did */
             user: components["schemas"]["RunUserDto"] | null;
+        };
+        AgentMemoryQuotedDto: {
+            /** @description Whether these words were already kept as a memory */
+            existing: boolean;
+            id: number;
+            path: string;
         };
         AgentMemoryRunDto: {
             id: number;
@@ -20630,6 +20656,8 @@ export interface components {
         CreateAgentMemoryDto: {
             /** @description entry/<id>, site/<host> or general/<name>, each optionally followed by /<name> */
             path: string;
+            /** @description One sentence for the index; the first sentence of the text when left out */
+            summary?: string;
             text: string;
         };
         CreateAgentRuleDto: {
@@ -20904,6 +20932,21 @@ export interface components {
             team_id?: number | null;
             /** @description 单行本条目；按卷投稿必选，按话可选填所属单行本 */
             volume_id?: number | null;
+        };
+        CreateMemoryQuoteDto: {
+            /** @description The entry, when it belongs to one */
+            entry_id?: number;
+            /** @description The site, when it belongs to one */
+            host?: string;
+            /**
+             * @description Whom the memory belongs to
+             * @enum {string}
+             */
+            owner: "general" | "site" | "entry";
+            /** @description The position of the message in the session */
+            position: number;
+            /** @description The session the words were said in */
+            run_id: number;
         };
         CreateNovelChapterDto: {
             /** @description 排序键，缺省时排在最后 */
@@ -30004,6 +30047,8 @@ export interface components {
             path: string;
             /** @description The session that wrote it last */
             run_id: number | null;
+            /** @description One sentence shown in the index */
+            summary: string | null;
             text: string;
             /** Format: date-time */
             updated_at: string;
@@ -30875,6 +30920,8 @@ export interface components {
             /** @enum {string} */
             kind: "memory";
             path: string;
+            /** @description The one-sentence summary the item has after the write */
+            summary?: string | null;
         };
         RunMessageDto: {
             /** @description The message waiting in the inbox of the session */
@@ -30932,6 +30979,8 @@ export interface components {
             operation: number;
             /** @description Set when the operation lies outside the scope of the task: the entry type and the property it writes, the property null for creating, merging or an image whose value is unknown */
             outside?: components["schemas"]["RunPermissionOutsideDto"];
+            /** @description The rule of a person the operation goes against; set when a session a person started hands such an operation to the person instead of refusing it */
+            rule?: components["schemas"]["RunDecidedRuleDto"];
         };
         RunPermissionContentDto: {
             asks: components["schemas"]["RunPermissionAskDto"][];
@@ -30989,7 +31038,19 @@ export interface components {
             shortened: number;
         };
         RunQuestionContentDto: {
+            /** @description Set when the question asks a person whether a memory that records a decision of a person may change */
+            memory?: components["schemas"]["RunQuestionMemoryDto"];
             questions: components["schemas"]["RunQuestionPromptDto"][];
+        };
+        RunQuestionMemoryDto: {
+            /** @description The memory as the bot would write it; null to remove it */
+            after: string | null;
+            /** @description The memory as it is */
+            before: string | null;
+            /** @description The memory the bot wants to change */
+            path: string;
+            /** @description The summary the bot would give it */
+            summary: string | null;
         };
         RunQuestionOptionDto: {
             description: string;
@@ -32622,6 +32683,7 @@ export interface components {
         };
         UpdateAgentMemoryDto: {
             path?: string;
+            summary?: string;
             text?: string;
         };
         UpdateAgentRuleDto: {
@@ -44559,6 +44621,29 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AgentMemoryCreatedDto"];
+                };
+            };
+        };
+    };
+    AdminAgentMemoryController_quote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateMemoryQuoteDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMemoryQuotedDto"];
                 };
             };
         };

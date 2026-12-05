@@ -114,6 +114,7 @@ export const bizCode = {
   [HIKARI_BIZ_CODE.WIKI_PERMISSION_NOT_FOUND]: '此权限规则不存在',
   [HIKARI_BIZ_CODE.WIKI_MEMORY_NOT_FOUND]: '记忆区里没有这一项',
   [HIKARI_BIZ_CODE.WIKI_MEMORY_EXISTS]: '记忆区里已有路径相同的一项',
+  [HIKARI_BIZ_CODE.WIKI_MEMORY_QUOTE_NOT_FOUND]: '此会话里没有这条成员发出的消息',
   [HIKARI_BIZ_CODE.WIKI_PERMISSION_INVALID]:
     '规则的对象与操作不符：打开网页的规则只能对网站，修改类规则只能对条目，一对条目须先填第一个',
   [HIKARI_BIZ_CODE.WIKI_RUN_RUNNING]: '此次运行尚未结束，无法撤销其写入的内容',

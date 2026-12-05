@@ -6282,6 +6282,20 @@
             "nullable": true,
             "type": "object"
           },
+          "said_by": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunUserDto"
+              }
+            ],
+            "description": "The person whose words or decision it records; the bot changes such a memory only after a person confirms",
+            "nullable": true,
+            "type": "object"
+          },
+          "summary": {
+            "description": "One sentence shown in the index; the first sentence of the text when none was given",
+            "type": "string"
+          },
           "text": {
             "type": "string"
           },
@@ -6303,11 +6317,33 @@
         "required": [
           "id",
           "path",
+          "summary",
           "text",
           "run",
           "user",
+          "said_by",
           "created_at",
           "updated_at"
+        ],
+        "type": "object"
+      },
+      "AgentMemoryQuotedDto": {
+        "properties": {
+          "existing": {
+            "description": "Whether these words were already kept as a memory",
+            "type": "boolean"
+          },
+          "id": {
+            "type": "number"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "path",
+          "existing"
         ],
         "type": "object"
       },
@@ -15759,6 +15795,11 @@
             "minLength": 1,
             "type": "string"
           },
+          "summary": {
+            "description": "One sentence for the index; the first sentence of the text when left out",
+            "maxLength": 80,
+            "type": "string"
+          },
           "text": {
             "maxLength": 20000,
             "minLength": 1,
@@ -16707,6 +16748,45 @@
           "series_id",
           "mode",
           "source_lang"
+        ],
+        "type": "object"
+      },
+      "CreateMemoryQuoteDto": {
+        "properties": {
+          "entry_id": {
+            "description": "The entry, when it belongs to one",
+            "minimum": 1,
+            "type": "number"
+          },
+          "host": {
+            "description": "The site, when it belongs to one",
+            "maxLength": 200,
+            "type": "string"
+          },
+          "owner": {
+            "description": "Whom the memory belongs to",
+            "enum": [
+              "general",
+              "site",
+              "entry"
+            ],
+            "type": "string"
+          },
+          "position": {
+            "description": "The position of the message in the session",
+            "minimum": 0,
+            "type": "number"
+          },
+          "run_id": {
+            "description": "The session the words were said in",
+            "minimum": 1,
+            "type": "number"
+          }
+        },
+        "required": [
+          "run_id",
+          "position",
+          "owner"
         ],
         "type": "object"
       },
@@ -52119,6 +52199,11 @@
             "nullable": true,
             "type": "number"
           },
+          "summary": {
+            "description": "One sentence shown in the index",
+            "nullable": true,
+            "type": "string"
+          },
           "text": {
             "type": "string"
           },
@@ -52140,6 +52225,7 @@
         "required": [
           "id",
           "path",
+          "summary",
           "text",
           "run_id",
           "user",
@@ -55453,6 +55539,11 @@
           },
           "path": {
             "type": "string"
+          },
+          "summary": {
+            "description": "The one-sentence summary the item has after the write",
+            "nullable": true,
+            "type": "string"
           }
         },
         "required": [
@@ -55646,6 +55737,14 @@
               }
             ],
             "description": "Set when the operation lies outside the scope of the task: the entry type and the property it writes, the property null for creating, merging or an image whose value is unknown"
+          },
+          "rule": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunDecidedRuleDto"
+              }
+            ],
+            "description": "The rule of a person the operation goes against; set when a session a person started hands such an operation to the person instead of refusing it"
           }
         },
         "required": [
@@ -55851,6 +55950,14 @@
       },
       "RunQuestionContentDto": {
         "properties": {
+          "memory": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunQuestionMemoryDto"
+              }
+            ],
+            "description": "Set when the question asks a person whether a memory that records a decision of a person may change"
+          },
           "questions": {
             "items": {
               "$ref": "#/components/schemas/RunQuestionPromptDto"
@@ -55860,6 +55967,36 @@
         },
         "required": [
           "questions"
+        ],
+        "type": "object"
+      },
+      "RunQuestionMemoryDto": {
+        "properties": {
+          "after": {
+            "description": "The memory as the bot would write it; null to remove it",
+            "nullable": true,
+            "type": "string"
+          },
+          "before": {
+            "description": "The memory as it is",
+            "nullable": true,
+            "type": "string"
+          },
+          "path": {
+            "description": "The memory the bot wants to change",
+            "type": "string"
+          },
+          "summary": {
+            "description": "The summary the bot would give it",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "before",
+          "after",
+          "summary"
         ],
         "type": "object"
       },
@@ -62749,6 +62886,10 @@
           "path": {
             "maxLength": 200,
             "minLength": 1,
+            "type": "string"
+          },
+          "summary": {
+            "maxLength": 80,
             "type": "string"
           },
           "text": {
@@ -85789,6 +85930,37 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/AgentMemoryCreatedDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/agent/memory/quotes": {
+      "post": {
+        "operationId": "AdminAgentMemoryController_quote",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMemoryQuoteDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentMemoryQuotedDto"
                 }
               }
             },

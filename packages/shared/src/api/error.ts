@@ -138,6 +138,8 @@ export const HIKARI_BIZ_CODE = {
   WIKI_MEMORY_NOT_FOUND: 'WIKI_MEMORY_NOT_FOUND',
   /** Another item of the memory of the wiki bot has the same path. */
   WIKI_MEMORY_EXISTS: 'WIKI_MEMORY_EXISTS',
+  /** The session has no message a person sent at that position, so there are no words to remember. */
+  WIKI_MEMORY_QUOTE_NOT_FOUND: 'WIKI_MEMORY_QUOTE_NOT_FOUND',
   /** A permission rule names an object its action cannot have: a site for a write, entries for opening pages, or a second entry without a first. */
   WIKI_PERMISSION_INVALID: 'WIKI_PERMISSION_INVALID',
   /** The bot run is still running: what it wrote cannot be reverted as a whole yet. */

@@ -5,6 +5,7 @@ import { date } from '../locales/zh-CN/date'
 import { editSummary } from '../locales/zh-CN/edit-summary'
 import { notification } from '../locales/zh-CN/notification'
 import { review } from '../locales/zh-CN/review'
+import { wikiAgent } from '../locales/zh-CN/wiki-agent'
 
 export const NOTIFICATION_MESSAGES = { 'zh-CN': notification } satisfies Record<
   SharedLocale,
@@ -19,6 +20,11 @@ export const EDIT_SUMMARY_MESSAGES = { 'zh-CN': editSummary } satisfies Record<
 export const REVIEW_MESSAGES = { 'zh-CN': review } satisfies Record<
   SharedLocale,
   MessagesOf<typeof review>
+>
+
+export const WIKI_AGENT_MESSAGES = { 'zh-CN': wikiAgent } satisfies Record<
+  SharedLocale,
+  MessagesOf<typeof wikiAgent>
 >
 
 const DATE_PATTERNS = { 'zh-CN': date } satisfies Record<SharedLocale, MessagesOf<typeof date>>
