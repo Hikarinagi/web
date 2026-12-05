@@ -6757,6 +6757,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/wiki/runs/{id}/browser": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRunController_getBrowser"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/wiki/runs/{id}/changes": {
         parameters: {
             query?: never;
@@ -19781,19 +19797,17 @@ export interface components {
             bot_id: number | null;
             /** @description BUDGET: the daily cap in USD */
             cap_usd: number | null;
-            /** @description What failed, as the system saw it */
+            /** @description What failed, as the system saw it; for operators, not shown as it is */
             detail: string | null;
             error_kind: components["schemas"]["AiErrorKind"] | null;
-            /** @description SITE: failed attempts in the last day */
-            failed: number | null;
             /**
-             * @description BUDGET: today the bots spent the daily cap, so no new session or turn starts until tomorrow (Beijing time), changed with PUT admin/wiki/settings/sessions; MODEL: the model route of a bot cannot be used or its last call failed, fixed on the model routes of its AI scene; ACCOUNT: a site refused the account of the bot, fixed by updating it (PUT admin/wiki/settings/erogamescape); SITE: the bot has failed to open a site again and again, nothing to set but a FETCH deny rule for the host if it should stop trying; BROWSER: the page rendering service is down and every session waits for it, fixed by operations
+             * @description Only what a person must and can fix, most blocking first; a site the bot cannot open for a while is not one, the bot retries or goes another way. BUDGET: today the bots spent the daily cap, so no new session or turn starts until tomorrow (Beijing time), changed with PUT admin/wiki/settings/sessions; TOOLS: a service the bots work through is down and has to be brought back on its host: the browser or the code sandbox of the bot tools host failed two health checks in a row, or the page rendering service fails and every session waits for it; MODEL: the model route of a bot cannot be used or its last call failed, fixed on the model routes of its AI scene; ACCOUNT: a site refused the account of the bot, fixed by updating it (PUT admin/wiki/settings/erogamescape)
              * @enum {string}
              */
-            kind: "BUDGET" | "MODEL" | "ACCOUNT" | "SITE" | "BROWSER";
+            kind: "BUDGET" | "TOOLS" | "MODEL" | "ACCOUNT";
             /** @description BUDGET: USD spent today */
             spent_usd: number | null;
-            /** @description MODEL: the AI scene; ACCOUNT: the site, erogamescape; SITE: the host */
+            /** @description MODEL: the AI scene; ACCOUNT: the site, erogamescape; TOOLS: the service, browser, sandbox or render */
             target: string | null;
         };
         BotItemDto: {
@@ -30473,6 +30487,31 @@ export interface components {
             question: string | null;
             /** @description The first request still waiting */
             request_id: number;
+        };
+        RunBrowserDto: {
+            /**
+             * Format: date-time
+             * @description When the screenshot was taken
+             */
+            at: string | null;
+            /** @description Whether the bots have a browser on the tools host at all */
+            available: boolean;
+            /** @description Whether the bot is acting in the window right now */
+            busy: boolean;
+            /** @description Height of the page area the screenshot shows, in CSS pixels */
+            height: number | null;
+            /** @description Whether the browser window of the session is open */
+            open: boolean;
+            /** @description Whether the browser of the tools host answered this read */
+            reachable: boolean;
+            /** @description The latest screenshot of the window as a data URL; it stays after the window closes, until the session is purged or the service restarts */
+            shot: string | null;
+            /** @description The title of the page shown */
+            title: string | null;
+            /** @description The address of the page shown */
+            url: string | null;
+            /** @description Width of the page area the screenshot shows, in CSS pixels */
+            width: number | null;
         };
         RunChangeCountDto: {
             /** @description Entries holding values the session saved that are not reverted */
@@ -45822,6 +45861,28 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    AdminRunController_getBrowser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The page the session has open in its browser window on the tools host: the latest screenshot, taken anew when the window is open, the bot is not acting in it and the last one is older than about 1.5 seconds; reading it never opens the window or waits for the bot */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunBrowserDto"];
+                };
             };
         };
     };

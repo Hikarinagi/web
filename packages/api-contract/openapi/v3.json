@@ -12068,7 +12068,7 @@
             "type": "number"
           },
           "detail": {
-            "description": "What failed, as the system saw it",
+            "description": "What failed, as the system saw it; for operators, not shown as it is",
             "nullable": true,
             "type": "string"
           },
@@ -12080,19 +12080,13 @@
             ],
             "nullable": true
           },
-          "failed": {
-            "description": "SITE: failed attempts in the last day",
-            "nullable": true,
-            "type": "number"
-          },
           "kind": {
-            "description": "BUDGET: today the bots spent the daily cap, so no new session or turn starts until tomorrow (Beijing time), changed with PUT admin/wiki/settings/sessions; MODEL: the model route of a bot cannot be used or its last call failed, fixed on the model routes of its AI scene; ACCOUNT: a site refused the account of the bot, fixed by updating it (PUT admin/wiki/settings/erogamescape); SITE: the bot has failed to open a site again and again, nothing to set but a FETCH deny rule for the host if it should stop trying; BROWSER: the page rendering service is down and every session waits for it, fixed by operations",
+            "description": "Only what a person must and can fix, most blocking first; a site the bot cannot open for a while is not one, the bot retries or goes another way. BUDGET: today the bots spent the daily cap, so no new session or turn starts until tomorrow (Beijing time), changed with PUT admin/wiki/settings/sessions; TOOLS: a service the bots work through is down and has to be brought back on its host: the browser or the code sandbox of the bot tools host failed two health checks in a row, or the page rendering service fails and every session waits for it; MODEL: the model route of a bot cannot be used or its last call failed, fixed on the model routes of its AI scene; ACCOUNT: a site refused the account of the bot, fixed by updating it (PUT admin/wiki/settings/erogamescape)",
             "enum": [
               "BUDGET",
+              "TOOLS",
               "MODEL",
-              "ACCOUNT",
-              "SITE",
-              "BROWSER"
+              "ACCOUNT"
             ],
             "type": "string"
           },
@@ -12102,7 +12096,7 @@
             "type": "number"
           },
           "target": {
-            "description": "MODEL: the AI scene; ACCOUNT: the site, erogamescape; SITE: the host",
+            "description": "MODEL: the AI scene; ACCOUNT: the site, erogamescape; TOOLS: the service, browser, sandbox or render",
             "nullable": true,
             "type": "string"
           }
@@ -12113,7 +12107,6 @@
           "target",
           "error_kind",
           "detail",
-          "failed",
           "spent_usd",
           "cap_usd",
           "at"
@@ -54069,6 +54062,70 @@
         ],
         "type": "object"
       },
+      "RunBrowserDto": {
+        "properties": {
+          "at": {
+            "description": "When the screenshot was taken",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "available": {
+            "description": "Whether the bots have a browser on the tools host at all",
+            "type": "boolean"
+          },
+          "busy": {
+            "description": "Whether the bot is acting in the window right now",
+            "type": "boolean"
+          },
+          "height": {
+            "description": "Height of the page area the screenshot shows, in CSS pixels",
+            "nullable": true,
+            "type": "number"
+          },
+          "open": {
+            "description": "Whether the browser window of the session is open",
+            "type": "boolean"
+          },
+          "reachable": {
+            "description": "Whether the browser of the tools host answered this read",
+            "type": "boolean"
+          },
+          "shot": {
+            "description": "The latest screenshot of the window as a data URL; it stays after the window closes, until the session is purged or the service restarts",
+            "nullable": true,
+            "type": "string"
+          },
+          "title": {
+            "description": "The title of the page shown",
+            "nullable": true,
+            "type": "string"
+          },
+          "url": {
+            "description": "The address of the page shown",
+            "nullable": true,
+            "type": "string"
+          },
+          "width": {
+            "description": "Width of the page area the screenshot shows, in CSS pixels",
+            "nullable": true,
+            "type": "number"
+          }
+        },
+        "required": [
+          "available",
+          "reachable",
+          "open",
+          "busy",
+          "url",
+          "title",
+          "shot",
+          "width",
+          "height",
+          "at"
+        ],
+        "type": "object"
+      },
       "RunChangeCountDto": {
         "properties": {
           "entries": {
@@ -87983,6 +88040,36 @@
         "responses": {
           "204": {
             "description": "Lets the bot take once, in this session, an action a rule refuses on these entries; the rule itself stays"
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/runs/{id}/browser": {
+      "get": {
+        "operationId": "AdminRunController_getBrowser",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunBrowserDto"
+                }
+              }
+            },
+            "description": "The page the session has open in its browser window on the tools host: the latest screenshot, taken anew when the window is open, the bot is not acting in it and the last one is older than about 1.5 seconds; reading it never opens the window or waits for the bot"
           }
         },
         "tags": [
