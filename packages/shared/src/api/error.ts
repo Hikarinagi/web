@@ -133,6 +133,8 @@ export const HIKARI_BIZ_CODE = {
   WIKI_RUN_MESSAGE_DELIVERED: 'WIKI_RUN_MESSAGE_DELIVERED',
   /** An attachment given with a message is not an unsent upload of the sender: it was sent, removed or never theirs. */
   WIKI_RUN_ATTACHMENT_GONE: 'WIKI_RUN_ATTACHMENT_GONE',
+  /** Only a session a person started takes a title of its own; an automation's session is named by its automation and object. */
+  WIKI_RUN_TITLE_FIXED: 'WIKI_RUN_TITLE_FIXED',
   WIKI_RUN_REQUEST_NOT_FOUND: 'WIKI_RUN_REQUEST_NOT_FOUND',
   /** The question or permission request has already been answered, dismissed or withdrawn. */
   WIKI_RUN_REQUEST_SETTLED: 'WIKI_RUN_REQUEST_SETTLED',

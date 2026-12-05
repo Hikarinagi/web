@@ -6802,7 +6802,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch?: never;
+        patch: operations["AdminRunController_rename"];
         trace?: never;
     };
     "/api/v3/admin/wiki/runs/{id}/allowances": {
@@ -7054,6 +7054,22 @@ export interface paths {
         };
         get: operations["AdminRunController_stream"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/runs/{id}/visit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["AdminRunController_visit"];
         post?: never;
         delete?: never;
         options?: never;
@@ -30240,6 +30256,10 @@ export interface components {
             /** @description Positions, from 0, of the current citations of the value to take off */
             remove: number[];
         };
+        RenameRunDto: {
+            /** @description The new title; null or an empty title gives the session back the title made from its first message */
+            title: string | null;
+        };
         ReorderMangaPagesDto: {
             /** @description 按新顺序排列的全部页面 ID */
             page_ids: number[];
@@ -30706,6 +30726,11 @@ export interface components {
             page: components["schemas"]["RunCurrentPageDto"] | null;
             /** @description Edits saved so far */
             saved: number;
+            /**
+             * Format: date-time
+             * @description When the turn going on began: the message of a person that started it, or the start of the session
+             */
+            since: string;
             /** @description What the latest call works on: the address, the search words, the pattern or the path */
             target: string | null;
             /** @description The title of the page the latest call is still opening, when known from an earlier opening of the same address or from the search results of the session */
@@ -30768,6 +30793,8 @@ export interface components {
             output_tokens: number;
             /** @description What the person asked when starting the session, given in the list of sessions for a session a person started */
             prompt?: string | null;
+            /** @description Whether a person gave the session its title, given in the list of sessions */
+            renamed?: boolean;
             reports: components["schemas"]["RunReportDto"][];
             /** @description Questions and permission requests the session waits on, oldest first */
             requests: components["schemas"]["RunRequestDto"][];
@@ -30782,8 +30809,14 @@ export interface components {
             status: components["schemas"]["WikiRunStatus"];
             /** @description The automation the session belongs to; null for a session a person started */
             task: components["schemas"]["RunTaskDto"] | null;
+            /** @description The title of a session a person started: the name a person gave it, or else the first sentence of its first message, at most 20 characters, with entry and session references and addresses shortened; given in the list of sessions */
+            title?: string | null;
+            /** @description A session that finished with changes still in place that the person asking has not opened since, given in the list of sessions */
+            unread?: boolean;
         };
         RunEntryDto: {
+            /** @description The cover of the entry, or of the work an appearance belongs to, given in the list of sessions */
+            cover?: components["schemas"]["ScoredMediaAssetDto"] | null;
             id: number;
             label: string;
             type: components["schemas"]["EntryType"];
@@ -30833,14 +30866,16 @@ export interface components {
             title: string;
         };
         RunGroupCountsDto: {
-            /** @description Other sessions last active before today */
+            /** @description Sessions that need a person: waiting on an answer or an approval, or a session a person started that failed and they have not opened since */
+            attention: number;
+            /** @description Other sessions last active before this week */
             earlier: number;
-            /** @description Sessions running a turn */
-            running: number;
-            /** @description Other sessions last active today, Beijing time */
+            /** @description Other sessions running now or last active today, Beijing time */
             today: number;
-            /** @description Sessions waiting on a person */
-            waiting: number;
+            /** @description Other sessions last active earlier this week, which starts on Monday */
+            week: number;
+            /** @description Other sessions last active yesterday */
+            yesterday: number;
         };
         RunHeldOperationDto: {
             /** @description For a draft operation dropped with a new entry: the draft operation creating it */
@@ -30950,7 +30985,7 @@ export interface components {
         RunListDto: {
             /** @description Sessions in each group under the same filters, whichever group is asked for */
             groups: components["schemas"]["RunGroupCountsDto"];
-            /** @description Sessions waiting on a person first, then running ones, both the latest first, then the others by when they were last active */
+            /** @description Sessions that need a person first, the latest first; then the others group by group, today, yesterday, earlier this week and before, running ones first within today, the rest by when they were last active */
             items: components["schemas"]["RunListItemDto"][];
             meta: components["schemas"]["PageMetaDto"];
         };
@@ -30983,6 +31018,8 @@ export interface components {
             output_tokens: number;
             /** @description What the person asked when starting the session, given in the list of sessions for a session a person started */
             prompt?: string | null;
+            /** @description Whether a person gave the session its title, given in the list of sessions */
+            renamed?: boolean;
             /** @description Sources the run kept */
             sources: number;
             /** Format: date-time */
@@ -30994,6 +31031,10 @@ export interface components {
             status: components["schemas"]["WikiRunStatus"];
             /** @description The automation the session belongs to; null for a session a person started */
             task: components["schemas"]["RunTaskDto"] | null;
+            /** @description The title of a session a person started: the name a person gave it, or else the first sentence of its first message, at most 20 characters, with entry and session references and addresses shortened; given in the list of sessions */
+            title?: string | null;
+            /** @description A session that finished with changes still in place that the person asking has not opened since, given in the list of sessions */
+            unread?: boolean;
         };
         RunListPartDto: {
             /** @description The line above the items, empty when there is none */
@@ -34174,7 +34215,11 @@ export interface components {
             main: string;
         };
         /** @enum {string} */
-        WikiRunGroup: "WAITING" | "RUNNING" | "TODAY" | "EARLIER";
+        WikiRunGroup: "ATTENTION" | "TODAY" | "YESTERDAY" | "WEEK" | "EARLIER";
+        /** @enum {string} */
+        WikiRunShow: "RUNNING" | "ATTENTION" | "CHANGED" | "ERROR";
+        /** @enum {string} */
+        WikiRunSource: "MINE" | "AUTOMATION";
         /** @enum {string} */
         WikiRunStatus: "RUNNING" | "WAITING" | "IDLE" | "ERROR";
         /** @enum {string} */
@@ -45888,9 +45933,13 @@ export interface operations {
                 state?: components["schemas"]["WikiAgentState"];
                 /** @description Only sessions in this status */
                 status?: components["schemas"]["WikiRunStatus"];
-                /** @description Only one group of the list: waiting on a person, running, last active today, or earlier (Beijing time) */
+                /** @description Only one group of the list: needing a person, today, yesterday, earlier this week, or before (Beijing time) */
                 group?: components["schemas"]["WikiRunGroup"];
-                /** @description Words in the entry name or lead title, or a session number */
+                /** @description Only sessions the person asking started, or only sessions an automation started */
+                source?: components["schemas"]["WikiRunSource"];
+                /** @description Only sessions running now, needing a person, with changes saved, or failed */
+                show?: components["schemas"]["WikiRunShow"];
+                /** @description Words in the entry name, lead title, automation name, session title or first message, or a session or entry number */
                 q?: string;
                 entry_id?: number;
                 task_id?: number;
@@ -46111,6 +46160,30 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["RunDetailDto"];
                 };
+            };
+        };
+    };
+    AdminRunController_rename: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RenameRunDto"];
+            };
+        };
+        responses: {
+            /** @description Gives a session a person started a title of its own */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -46497,6 +46570,26 @@ export interface operations {
         responses: {
             /** @description Server-sent events: `events` carries the events after the given position as RunEventsDto, `session` the session as RunDetailDto whenever it changes, and `ping` keeps the stream open */
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminRunController_visit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Records that the person asking has the session open now, so its changes no longer read as unread to them */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };

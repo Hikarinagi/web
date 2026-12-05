@@ -52740,6 +52740,20 @@
         ],
         "type": "object"
       },
+      "RenameRunDto": {
+        "properties": {
+          "title": {
+            "description": "The new title; null or an empty title gives the session back the title made from its first message",
+            "maxLength": 40,
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "type": "object"
+      },
       "ReorderMangaPagesDto": {
         "properties": {
           "page_ids": {
@@ -54469,6 +54483,11 @@
             "description": "Edits saved so far",
             "type": "number"
           },
+          "since": {
+            "description": "When the turn going on began: the message of a person that started it, or the start of the session",
+            "format": "date-time",
+            "type": "string"
+          },
           "target": {
             "description": "What the latest call works on: the address, the search words, the pattern or the path",
             "nullable": true,
@@ -54491,7 +54510,8 @@
           "title",
           "busy",
           "saved",
-          "page"
+          "page",
+          "since"
         ],
         "type": "object"
       },
@@ -54732,6 +54752,10 @@
             "nullable": true,
             "type": "string"
           },
+          "renamed": {
+            "description": "Whether a person gave the session its title, given in the list of sessions",
+            "type": "boolean"
+          },
           "reports": {
             "items": {
               "$ref": "#/components/schemas/RunReportDto"
@@ -54787,6 +54811,15 @@
             "description": "The automation the session belongs to; null for a session a person started",
             "nullable": true,
             "type": "object"
+          },
+          "title": {
+            "description": "The title of a session a person started: the name a person gave it, or else the first sentence of its first message, at most 20 characters, with entry and session references and addresses shortened; given in the list of sessions",
+            "nullable": true,
+            "type": "string"
+          },
+          "unread": {
+            "description": "A session that finished with changes still in place that the person asking has not opened since, given in the list of sessions",
+            "type": "boolean"
           }
         },
         "required": [
@@ -54821,6 +54854,16 @@
       },
       "RunEntryDto": {
         "properties": {
+          "cover": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ScoredMediaAssetDto"
+              }
+            ],
+            "description": "The cover of the entry, or of the work an appearance belongs to, given in the list of sessions",
+            "nullable": true,
+            "type": "object"
+          },
           "id": {
             "type": "number"
           },
@@ -55000,27 +55043,32 @@
       },
       "RunGroupCountsDto": {
         "properties": {
-          "earlier": {
-            "description": "Other sessions last active before today",
+          "attention": {
+            "description": "Sessions that need a person: waiting on an answer or an approval, or a session a person started that failed and they have not opened since",
             "type": "number"
           },
-          "running": {
-            "description": "Sessions running a turn",
+          "earlier": {
+            "description": "Other sessions last active before this week",
             "type": "number"
           },
           "today": {
-            "description": "Other sessions last active today, Beijing time",
+            "description": "Other sessions running now or last active today, Beijing time",
             "type": "number"
           },
-          "waiting": {
-            "description": "Sessions waiting on a person",
+          "week": {
+            "description": "Other sessions last active earlier this week, which starts on Monday",
+            "type": "number"
+          },
+          "yesterday": {
+            "description": "Other sessions last active yesterday",
             "type": "number"
           }
         },
         "required": [
-          "waiting",
-          "running",
+          "attention",
           "today",
+          "yesterday",
+          "week",
           "earlier"
         ],
         "type": "object"
@@ -55366,7 +55414,7 @@
             "description": "Sessions in each group under the same filters, whichever group is asked for"
           },
           "items": {
-            "description": "Sessions waiting on a person first, then running ones, both the latest first, then the others by when they were last active",
+            "description": "Sessions that need a person first, the latest first; then the others group by group, today, yesterday, earlier this week and before, running ones first within today, the rest by when they were last active",
             "items": {
               "$ref": "#/components/schemas/RunListItemDto"
             },
@@ -55503,6 +55551,10 @@
             "nullable": true,
             "type": "string"
           },
+          "renamed": {
+            "description": "Whether a person gave the session its title, given in the list of sessions",
+            "type": "boolean"
+          },
           "sources": {
             "description": "Sources the run kept",
             "type": "number"
@@ -55545,6 +55597,15 @@
             "description": "The automation the session belongs to; null for a session a person started",
             "nullable": true,
             "type": "object"
+          },
+          "title": {
+            "description": "The title of a session a person started: the name a person gave it, or else the first sentence of its first message, at most 20 characters, with entry and session references and addresses shortened; given in the list of sessions",
+            "nullable": true,
+            "type": "string"
+          },
+          "unread": {
+            "description": "A session that finished with changes still in place that the person asking has not opened since, given in the list of sessions",
+            "type": "boolean"
           }
         },
         "required": [
@@ -68291,10 +68352,27 @@
       },
       "WikiRunGroup": {
         "enum": [
-          "WAITING",
-          "RUNNING",
+          "ATTENTION",
           "TODAY",
+          "YESTERDAY",
+          "WEEK",
           "EARLIER"
+        ],
+        "type": "string"
+      },
+      "WikiRunShow": {
+        "enum": [
+          "RUNNING",
+          "ATTENTION",
+          "CHANGED",
+          "ERROR"
+        ],
+        "type": "string"
+      },
+      "WikiRunSource": {
+        "enum": [
+          "MINE",
+          "AUTOMATION"
         ],
         "type": "string"
       },
@@ -88051,7 +88129,7 @@
             }
           },
           {
-            "description": "Only one group of the list: waiting on a person, running, last active today, or earlier (Beijing time)",
+            "description": "Only one group of the list: needing a person, today, yesterday, earlier this week, or before (Beijing time)",
             "in": "query",
             "name": "group",
             "required": false,
@@ -88060,7 +88138,25 @@
             }
           },
           {
-            "description": "Words in the entry name or lead title, or a session number",
+            "description": "Only sessions the person asking started, or only sessions an automation started",
+            "in": "query",
+            "name": "source",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/WikiRunSource"
+            }
+          },
+          {
+            "description": "Only sessions running now, needing a person, with changes saved, or failed",
+            "in": "query",
+            "name": "show",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/WikiRunShow"
+            }
+          },
+          {
+            "description": "Words in the entry name, lead title, automation name, session title or first message, or a session or entry number",
             "in": "query",
             "name": "q",
             "required": false,
@@ -88446,6 +88542,37 @@
               }
             },
             "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      },
+      "patch": {
+        "operationId": "AdminRunController_rename",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameRunDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Gives a session a person started a title of its own"
           }
         },
         "tags": [
@@ -89055,6 +89182,29 @@
         "responses": {
           "200": {
             "description": "Server-sent events: `events` carries the events after the given position as RunEventsDto, `session` the session as RunDetailDto whenever it changes, and `ping` keeps the stream open"
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/runs/{id}/visit": {
+      "put": {
+        "operationId": "AdminRunController_visit",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Records that the person asking has the session open now, so its changes no longer read as unread to them"
           }
         },
         "tags": [
