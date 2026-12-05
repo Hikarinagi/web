@@ -26262,7 +26262,8 @@ export interface components {
             name_cn: string | null;
             nsfw: boolean;
             reading_mode: components["schemas"]["MangaReadingMode"];
-            serial_status: components["schemas"]["MangaSerialStatus"] | null;
+            /** @description Empty string when the series has no publication status */
+            serial_status: components["schemas"]["MangaSerialStatus"];
         };
         /**
          * @description 阅读方向
@@ -26434,7 +26435,8 @@ export interface components {
             /** Format: date-time */
             last_read: string;
             manga_id: number;
-            serial_status: components["schemas"]["MangaSerialStatus"] | null;
+            /** @description Empty string when the series has no publication status */
+            serial_status: components["schemas"]["MangaSerialStatus"];
             title: string;
             /** @description 当前项所在单位的项数 */
             total_chapters: number;

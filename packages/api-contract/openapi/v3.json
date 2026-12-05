@@ -37801,7 +37801,7 @@
                 "$ref": "#/components/schemas/MangaSerialStatus"
               }
             ],
-            "nullable": true,
+            "description": "Empty string when the series has no publication status",
             "x-enum-descriptions": {
               "ABANDONED": "中止连载",
               "FINISHED": "已完结",
@@ -38453,7 +38453,7 @@
                 "$ref": "#/components/schemas/MangaSerialStatus"
               }
             ],
-            "nullable": true,
+            "description": "Empty string when the series has no publication status",
             "x-enum-descriptions": {
               "ABANDONED": "中止连载",
               "FINISHED": "已完结",
