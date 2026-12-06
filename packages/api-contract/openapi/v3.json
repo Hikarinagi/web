@@ -11466,15 +11466,6 @@
             "nullable": true,
             "type": "object"
           },
-          "limit": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/SessionLimitViewDto"
-              }
-            ],
-            "nullable": true,
-            "type": "object"
-          },
           "problems": {
             "description": "Over the last seven days",
             "items": {
@@ -11520,7 +11511,6 @@
           "writable",
           "bot",
           "route",
-          "limit",
           "queue",
           "leads",
           "cases",
@@ -12415,6 +12405,10 @@
       },
       "BotRunRefDto": {
         "properties": {
+          "adoptions": {
+            "description": "Times another process took the session over after its own process was lost",
+            "type": "number"
+          },
           "ended_at": {
             "format": "date-time",
             "nullable": true,
@@ -12507,7 +12501,8 @@
           "started_by",
           "started_at",
           "ended_at",
-          "values"
+          "values",
+          "adoptions"
         ],
         "type": "object"
       },
@@ -12549,9 +12544,6 @@
           "concurrency": {
             "type": "number"
           },
-          "context_budget": {
-            "type": "number"
-          },
           "context_tail": {
             "type": "number"
           },
@@ -12567,9 +12559,6 @@
           "output_lines": {
             "type": "number"
           },
-          "review_calls": {
-            "type": "number"
-          },
           "scene": {
             "type": "string"
           },
@@ -12583,11 +12572,9 @@
         "required": [
           "id",
           "scene",
-          "context_budget",
           "context_tail",
           "output_lines",
           "output_chars",
-          "review_calls",
           "concurrency",
           "image_distance",
           "scenes"
@@ -29517,10 +29504,6 @@
           "reported": {
             "description": "Leads reported since the given time",
             "type": "number"
-          },
-          "stalled": {
-            "description": "Open leads that used up their checks without being settled",
-            "type": "number"
           }
         },
         "required": [
@@ -29528,17 +29511,12 @@
           "created",
           "existing",
           "rejected",
-          "open",
-          "stalled"
+          "open"
         ],
         "type": "object"
       },
       "LeadDetailDto": {
         "properties": {
-          "attempts": {
-            "description": "Times it has been checked",
-            "type": "number"
-          },
           "brand": {
             "nullable": true,
             "type": "string"
@@ -29560,10 +29538,6 @@
           "excerpt": {
             "description": "Lines of that page that carry the title",
             "type": "string"
-          },
-          "exhausted": {
-            "description": "Whether it is open and has been checked as many times as a lead may be",
-            "type": "boolean"
           },
           "id": {
             "type": "number"
@@ -29654,8 +29628,6 @@
           "entry",
           "scout_run_id",
           "user",
-          "attempts",
-          "exhausted",
           "running",
           "run_id",
           "created_at",
@@ -29666,10 +29638,6 @@
       },
       "LeadDto": {
         "properties": {
-          "attempts": {
-            "description": "Times it has been checked",
-            "type": "number"
-          },
           "brand": {
             "nullable": true,
             "type": "string"
@@ -29691,10 +29659,6 @@
           "excerpt": {
             "description": "Lines of that page that carry the title",
             "type": "string"
-          },
-          "exhausted": {
-            "description": "Whether it is open and has been checked as many times as a lead may be",
-            "type": "boolean"
           },
           "id": {
             "type": "number"
@@ -29778,8 +29742,6 @@
           "entry",
           "scout_run_id",
           "user",
-          "attempts",
-          "exhausted",
           "running",
           "run_id",
           "created_at",
@@ -57940,83 +57902,12 @@
         ],
         "type": "object"
       },
-      "SessionLimitDto": {
-        "properties": {
-          "calls": {
-            "description": "Tool calls a turn may make",
-            "maximum": 2000,
-            "minimum": 1,
-            "type": "number"
-          },
-          "kind": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/WikiAgentKind"
-              }
-            ]
-          },
-          "minutes": {
-            "description": "Minutes a turn may take",
-            "maximum": 720,
-            "minimum": 1,
-            "type": "number"
-          }
-        },
-        "required": [
-          "kind",
-          "calls",
-          "minutes"
-        ],
-        "type": "object"
-      },
-      "SessionLimitViewDto": {
-        "properties": {
-          "calls": {
-            "description": "Tool calls a turn may make before it is ended with the CALLS reason",
-            "type": "number"
-          },
-          "default_calls": {
-            "description": "The calls a turn of this kind has when none is set",
-            "type": "number"
-          },
-          "default_minutes": {
-            "description": "The minutes a turn of this kind has when none is set",
-            "type": "number"
-          },
-          "kind": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/WikiAgentKind"
-              }
-            ]
-          },
-          "minutes": {
-            "description": "Minutes a turn may take before it is ended with the TIME reason",
-            "type": "number"
-          }
-        },
-        "required": [
-          "kind",
-          "calls",
-          "minutes",
-          "default_calls",
-          "default_minutes"
-        ],
-        "type": "object"
-      },
       "SessionSettingsDto": {
         "properties": {
           "daily_usd": {
             "description": "USD the wiki bots may spend a day (Beijing time) before no new session starts; null for no cap",
             "nullable": true,
             "type": "number"
-          },
-          "limits": {
-            "description": "One per kind of session",
-            "items": {
-              "$ref": "#/components/schemas/SessionLimitViewDto"
-            },
-            "type": "array"
           },
           "spent_today": {
             "description": "USD the wiki bots have spent on model calls today, Beijing time",
@@ -58025,8 +57916,7 @@
         },
         "required": [
           "daily_usd",
-          "spent_today",
-          "limits"
+          "spent_today"
         ],
         "type": "object"
       },
@@ -60646,13 +60536,13 @@
       "TaskProblemDto": {
         "properties": {
           "problem": {
-            "description": "website: the official site of the work was reported not found; unreachable: a page could not be opened; refused: an edit could not be saved or its citation failed the check; unsure: some fact was reported unsure; limit: a turn ran out of time or calls; failed: the model or the program failed",
+            "description": "website: the official site of the work was reported not found; unreachable: a page could not be opened; refused: an edit could not be saved or its citation failed the check; unsure: some fact was reported unsure; adopted: its process was lost and another took the session over three times or more; failed: the model or the program failed",
             "enum": [
               "website",
               "unreachable",
               "refused",
               "unsure",
-              "limit",
+              "adopted",
               "failed"
             ],
             "type": "string"
@@ -64086,12 +63976,6 @@
             "minimum": 1,
             "type": "number"
           },
-          "context_budget": {
-            "description": "Tokens of context before the run is condensed",
-            "maximum": 2000000,
-            "minimum": 20000,
-            "type": "number"
-          },
           "context_tail": {
             "description": "Tokens of the latest steps kept as they are when condensing",
             "maximum": 200000,
@@ -64114,12 +63998,6 @@
             "description": "Lines a tool result shows at most",
             "maximum": 20000,
             "minimum": 50,
-            "type": "number"
-          },
-          "review_calls": {
-            "description": "Tool calls the bot may make while reviewing a saved edit, for each entry it touched",
-            "maximum": 200,
-            "minimum": 0,
             "type": "number"
           },
           "scene": {
@@ -64149,11 +64027,9 @@
         },
         "required": [
           "scene",
-          "context_budget",
           "context_tail",
           "output_lines",
           "output_chars",
-          "review_calls",
           "concurrency",
           "image_distance"
         ],
@@ -66646,14 +66522,6 @@
             "minimum": 0,
             "nullable": true,
             "type": "number"
-          },
-          "limits": {
-            "description": "Limits of a turn by kind of session; kinds left out keep theirs",
-            "items": {
-              "$ref": "#/components/schemas/SessionLimitDto"
-            },
-            "maxItems": 20,
-            "type": "array"
           }
         },
         "type": "object"
@@ -87624,29 +87492,6 @@
         ]
       }
     },
-    "/api/v3/admin/wiki/leads/{id}/retry": {
-      "post": {
-        "operationId": "AdminLeadController_retry",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
     "/api/v3/admin/wiki/logos": {
       "get": {
         "operationId": "AdminTitleLogoController_getList",
@@ -90860,7 +90705,7 @@
                 "unreachable",
                 "refused",
                 "unsure",
-                "limit",
+                "adopted",
                 "failed"
               ],
               "type": "string"

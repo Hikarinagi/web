@@ -6341,22 +6341,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v3/admin/wiki/leads/{id}/retry": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminLeadController_retry"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v3/admin/wiki/logos": {
         parameters: {
             query?: never;
@@ -19749,7 +19733,6 @@ export interface components {
             kind: components["schemas"]["TaskKindDto"];
             /** @description Lead checking and scouting only */
             leads: components["schemas"]["AutomationLeadsDto"] | null;
-            limit: components["schemas"]["SessionLimitViewDto"] | null;
             /** @description Over the last seven days */
             problems: components["schemas"]["TaskProblemDto"][];
             /** @description Entry upkeep only */
@@ -20017,6 +20000,8 @@ export interface components {
             message: string | null;
         };
         BotRunRefDto: {
+            /** @description Times another process took the session over after its own process was lost */
+            adoptions: number;
             /** Format: date-time */
             ended_at: string | null;
             entry: components["schemas"]["LookupEntryCardDto"] | null;
@@ -20048,13 +20033,11 @@ export interface components {
         };
         BotSettingsDto: {
             concurrency: number;
-            context_budget: number;
             context_tail: number;
             id: number;
             image_distance: number;
             output_chars: number;
             output_lines: number;
-            review_calls: number;
             scene: string;
             scenes: components["schemas"]["BotSceneDto"][];
         };
@@ -24291,12 +24274,8 @@ export interface components {
             rejected: number;
             /** @description Leads reported since the given time */
             reported: number;
-            /** @description Open leads that used up their checks without being settled */
-            stalled: number;
         };
         LeadDetailDto: {
-            /** @description Times it has been checked */
-            attempts: number;
             brand: string | null;
             /** Format: date-time */
             created_at: string;
@@ -24304,8 +24283,6 @@ export interface components {
             entry: components["schemas"]["LookupEntryDto"] | null;
             /** @description Lines of that page that carry the title */
             excerpt: string;
-            /** @description Whether it is open and has been checked as many times as a lead may be */
-            exhausted: boolean;
             id: number;
             note: string;
             /** @description Why it was settled this way */
@@ -24332,8 +24309,6 @@ export interface components {
             user: components["schemas"]["UserRefDto"] | null;
         };
         LeadDto: {
-            /** @description Times it has been checked */
-            attempts: number;
             brand: string | null;
             /** Format: date-time */
             created_at: string;
@@ -24341,8 +24316,6 @@ export interface components {
             entry: components["schemas"]["LookupEntryDto"] | null;
             /** @description Lines of that page that carry the title */
             excerpt: string;
-            /** @description Whether it is open and has been checked as many times as a lead may be */
-            exhausted: boolean;
             id: number;
             note: string;
             /** @description Why it was settled this way */
@@ -31700,29 +31673,9 @@ export interface components {
             /** @description May be empty when attachments go with it */
             text: string;
         };
-        SessionLimitDto: {
-            /** @description Tool calls a turn may make */
-            calls: number;
-            kind: components["schemas"]["WikiAgentKind"];
-            /** @description Minutes a turn may take */
-            minutes: number;
-        };
-        SessionLimitViewDto: {
-            /** @description Tool calls a turn may make before it is ended with the CALLS reason */
-            calls: number;
-            /** @description The calls a turn of this kind has when none is set */
-            default_calls: number;
-            /** @description The minutes a turn of this kind has when none is set */
-            default_minutes: number;
-            kind: components["schemas"]["WikiAgentKind"];
-            /** @description Minutes a turn may take before it is ended with the TIME reason */
-            minutes: number;
-        };
         SessionSettingsDto: {
             /** @description USD the wiki bots may spend a day (Beijing time) before no new session starts; null for no cap */
             daily_usd: number | null;
-            /** @description One per kind of session */
-            limits: components["schemas"]["SessionLimitViewDto"][];
             /** @description USD the wiki bots have spent on model calls today, Beijing time */
             spent_today: number;
         };
@@ -32311,10 +32264,10 @@ export interface components {
         };
         TaskProblemDto: {
             /**
-             * @description website: the official site of the work was reported not found; unreachable: a page could not be opened; refused: an edit could not be saved or its citation failed the check; unsure: some fact was reported unsure; limit: a turn ran out of time or calls; failed: the model or the program failed
+             * @description website: the official site of the work was reported not found; unreachable: a page could not be opened; refused: an edit could not be saved or its citation failed the check; unsure: some fact was reported unsure; adopted: its process was lost and another took the session over three times or more; failed: the model or the program failed
              * @enum {string}
              */
-            problem: "website" | "unreachable" | "refused" | "unsure" | "limit" | "failed";
+            problem: "website" | "unreachable" | "refused" | "unsure" | "adopted" | "failed";
             /** @description Sessions of the task in the window that met it */
             runs: number;
         };
@@ -33158,8 +33111,6 @@ export interface components {
         UpdateBotSettingsDto: {
             /** @description Runs at the same time across all tasks of the bot */
             concurrency: number;
-            /** @description Tokens of context before the run is condensed */
-            context_budget: number;
             /** @description Tokens of the latest steps kept as they are when condensing */
             context_tail: number;
             /** @description Largest perceptual hash distance at which two images count as near */
@@ -33168,8 +33119,6 @@ export interface components {
             output_chars: number;
             /** @description Lines a tool result shows at most */
             output_lines: number;
-            /** @description Tool calls the bot may make while reviewing a saved edit, for each entry it touched */
-            review_calls: number;
             /** @enum {string} */
             scene: "novel_translate" | "manga_translate" | "manga_vision" | "moderation" | "image_moderation" | "epub_judge" | "wiki_intro_extract" | "wiki_intro_split" | "wiki_translate" | "telegram_chat" | "telegram_private" | "novel_volume_align" | "novel_content_gate" | "manga_credit_check" | "manga_chapter_plan" | "manga_place" | "wiki_image_check" | "entry_check" | "wiki_agent";
         };
@@ -33842,8 +33791,6 @@ export interface components {
         UpdateSessionSettingsDto: {
             /** @description USD the wiki bots may spend a day (Beijing time) before no new session starts; null for no cap */
             daily_usd?: number | null;
-            /** @description Limits of a turn by kind of session; kinds left out keep theirs */
-            limits?: components["schemas"]["SessionLimitDto"][];
         };
         UpdateSourceLinkGroupsDto: {
             groups: string[];
@@ -45577,25 +45524,6 @@ export interface operations {
             };
         };
     };
-    AdminLeadController_retry: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
     AdminTitleLogoController_getList: {
         parameters: {
             query: {
@@ -47534,7 +47462,7 @@ export interface operations {
             header?: never;
             path: {
                 id: number;
-                problem: "website" | "unreachable" | "refused" | "unsure" | "limit" | "failed";
+                problem: "website" | "unreachable" | "refused" | "unsure" | "adopted" | "failed";
             };
             cookie?: never;
         };
