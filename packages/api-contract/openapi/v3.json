@@ -4505,10 +4505,6 @@
             "nullable": true,
             "type": "string"
           },
-          "primary_source_key": {
-            "nullable": true,
-            "type": "string"
-          },
           "sets": {
             "description": "Volume sets of the work, the original first",
             "items": {
@@ -4529,7 +4525,6 @@
           "name_cn",
           "author",
           "cover",
-          "primary_source_key",
           "located_at",
           "available_sources",
           "sets",
@@ -19353,10 +19348,6 @@
             "description": "Date changes followed in the last 7 days",
             "type": "number"
           },
-          "in_review": {
-            "description": "Requests the wiki bot submitted that are still under review",
-            "type": "number"
-          },
           "section": {
             "allOf": [
               {
@@ -19373,8 +19364,7 @@
           "section",
           "added_7d",
           "upcoming_30d",
-          "date_changes_7d",
-          "in_review"
+          "date_changes_7d"
         ],
         "type": "object"
       },
@@ -40935,14 +40925,7 @@
           "value_type": {
             "enum": [
               "string",
-              "string[]",
-              "int",
-              "float",
-              "boolean",
-              "date",
-              "media",
-              "object",
-              "object[]"
+              "string[]"
             ],
             "type": "string"
           }
@@ -54020,102 +54003,6 @@
         ],
         "type": "object"
       },
-      "RevisionDetailDto": {
-        "properties": {
-          "change_request_id": {
-            "nullable": true,
-            "type": "number"
-          },
-          "created_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "editor": {
-            "$ref": "#/components/schemas/UserRefDto"
-          },
-          "id": {
-            "type": "number"
-          },
-          "resource_id": {
-            "type": "number"
-          },
-          "resource_type": {
-            "enum": [
-              "GALGAME",
-              "LIGHT_NOVEL",
-              "LIGHT_NOVEL_VOLUME",
-              "MANGA",
-              "MANGA_VOLUME",
-              "MANGA_CHAPTER",
-              "PERSON",
-              "PRODUCER",
-              "CHARACTER",
-              "TAG"
-            ],
-            "type": "string"
-          },
-          "snapshot": {
-            "additionalProperties": true,
-            "type": "object"
-          },
-          "source": {
-            "enum": [
-              "NATIVE",
-              "LEGACY",
-              "IMPORT"
-            ],
-            "type": "string"
-          },
-          "summary": {
-            "type": "string"
-          },
-          "version": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "id",
-          "resource_type",
-          "resource_id",
-          "version",
-          "summary",
-          "source",
-          "change_request_id",
-          "editor",
-          "created_at",
-          "snapshot"
-        ],
-        "type": "object"
-      },
-      "RevisionDiffDto": {
-        "properties": {
-          "change_request_id": {
-            "nullable": true,
-            "type": "number"
-          },
-          "changeset": {
-            "items": {
-              "additionalProperties": true,
-              "type": "object"
-            },
-            "type": "array"
-          },
-          "source": {
-            "enum": [
-              "NATIVE",
-              "LEGACY",
-              "IMPORT"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "source",
-          "change_request_id",
-          "changeset"
-        ],
-        "type": "object"
-      },
       "RevisionEditDto": {
         "properties": {
           "basis": {
@@ -54248,94 +54135,6 @@
           "editor",
           "latest",
           "content"
-        ],
-        "type": "object"
-      },
-      "RevisionSummaryDto": {
-        "properties": {
-          "change_request_id": {
-            "nullable": true,
-            "type": "number"
-          },
-          "created_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "editor": {
-            "$ref": "#/components/schemas/UserRefDto"
-          },
-          "id": {
-            "type": "number"
-          },
-          "resource_id": {
-            "type": "number"
-          },
-          "resource_type": {
-            "enum": [
-              "GALGAME",
-              "LIGHT_NOVEL",
-              "LIGHT_NOVEL_VOLUME",
-              "MANGA",
-              "MANGA_VOLUME",
-              "MANGA_CHAPTER",
-              "PERSON",
-              "PRODUCER",
-              "CHARACTER",
-              "TAG"
-            ],
-            "type": "string"
-          },
-          "source": {
-            "enum": [
-              "NATIVE",
-              "LEGACY",
-              "IMPORT"
-            ],
-            "type": "string"
-          },
-          "summary": {
-            "type": "string"
-          },
-          "version": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "id",
-          "resource_type",
-          "resource_id",
-          "version",
-          "summary",
-          "source",
-          "change_request_id",
-          "editor",
-          "created_at"
-        ],
-        "type": "object"
-      },
-      "RevisionSwitchResultDto": {
-        "properties": {
-          "resource_id": {
-            "type": "number"
-          },
-          "resource_type": {
-            "description": "Contribution resource type of the switched resource.",
-            "type": "string"
-          },
-          "revision_id": {
-            "description": "The newly created revision id capturing the post-switch state.",
-            "type": "number"
-          },
-          "version": {
-            "description": "The new monotonic version number of the resource.",
-            "type": "number"
-          }
-        },
-        "required": [
-          "revision_id",
-          "version",
-          "resource_type",
-          "resource_id"
         ],
         "type": "object"
       },
@@ -58121,6 +57920,46 @@
         "required": [
           "id",
           "lastmod"
+        ],
+        "type": "object"
+      },
+      "SnapshotResultDto": {
+        "properties": {
+          "fields": {
+            "description": "Fields the edit changed",
+            "items": {
+              "enum": [
+                "name",
+                "aliases",
+                "description"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "resource_id": {
+            "type": "number"
+          },
+          "resource_type": {
+            "enum": [
+              "GALGAME",
+              "LIGHT_NOVEL",
+              "LIGHT_NOVEL_VOLUME",
+              "MANGA",
+              "MANGA_VOLUME",
+              "MANGA_CHAPTER",
+              "PERSON",
+              "PRODUCER",
+              "CHARACTER",
+              "TAG"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "resource_type",
+          "resource_id",
+          "fields"
         ],
         "type": "object"
       },
@@ -67418,6 +67257,7 @@
       "UserContributionItemDto": {
         "properties": {
           "change_request_id": {
+            "description": "Change request of the old site behind an imported old revision",
             "nullable": true,
             "type": "number"
           },
@@ -67426,6 +67266,7 @@
             "type": "string"
           },
           "id": {
+            "description": "The edit",
             "type": "number"
           },
           "resource": {
@@ -67456,6 +67297,7 @@
             "type": "string"
           },
           "source": {
+            "description": "Where an imported old revision came from; NATIVE for every edit since",
             "enum": [
               "NATIVE",
               "LEGACY",
@@ -67467,6 +67309,7 @@
             "type": "string"
           },
           "version": {
+            "description": "Revision of the entry the edit made, or the version number of an imported old revision",
             "type": "number"
           }
         },
@@ -88373,36 +88216,6 @@
         ]
       }
     },
-    "/api/v3/admin/wiki/revisions/{id}/switch": {
-      "post": {
-        "operationId": "AdminRevisionController_switchTo",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RevisionSwitchResultDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "admin/wiki"
-        ]
-      }
-    },
     "/api/v3/admin/wiki/runs": {
       "get": {
         "operationId": "AdminRunController_getList",
@@ -89829,7 +89642,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/RevisionSwitchResultDto"
+                  "$ref": "#/components/schemas/SnapshotResultDto"
                 }
               }
             },
@@ -112238,153 +112051,6 @@
         },
         "tags": [
           "ReviewGroupApplicationReview"
-        ]
-      }
-    },
-    "/api/v3/revisions": {
-      "get": {
-        "operationId": "RevisionController_list",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "resource_type",
-            "required": true,
-            "schema": {
-              "enum": [
-                "GALGAME",
-                "LIGHT_NOVEL",
-                "LIGHT_NOVEL_VOLUME",
-                "MANGA",
-                "MANGA_VOLUME",
-                "MANGA_CHAPTER",
-                "PERSON",
-                "PRODUCER",
-                "CHARACTER",
-                "TAG"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "resource_id",
-            "required": true,
-            "schema": {
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page",
-            "required": true,
-            "schema": {
-              "default": 1,
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page_size",
-            "required": true,
-            "schema": {
-              "default": 10,
-              "maximum": 100,
-              "minimum": 1,
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "properties": {
-                    "items": {
-                      "items": {
-                        "$ref": "#/components/schemas/RevisionSummaryDto"
-                      },
-                      "type": "array"
-                    },
-                    "meta": {
-                      "$ref": "#/components/schemas/PageMetaDto"
-                    }
-                  },
-                  "required": [
-                    "items",
-                    "meta"
-                  ],
-                  "type": "object"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Revision"
-        ]
-      }
-    },
-    "/api/v3/revisions/{id}": {
-      "get": {
-        "operationId": "RevisionController_getById",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RevisionDetailDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Revision"
-        ]
-      }
-    },
-    "/api/v3/revisions/{id}/diff": {
-      "get": {
-        "operationId": "RevisionController_diff",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RevisionDiffDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Revision"
         ]
       }
     },

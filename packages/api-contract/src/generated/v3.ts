@@ -6645,22 +6645,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v3/admin/wiki/revisions/{id}/switch": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminRevisionController_switchTo"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v3/admin/wiki/runs": {
         parameters: {
             query?: never;
@@ -14438,54 +14422,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v3/revisions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["RevisionController_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/revisions/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["RevisionController_getById"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/revisions/{id}/diff": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["RevisionController_diff"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v3/search": {
         parameters: {
             query?: never;
@@ -17978,7 +17914,6 @@ export interface components {
             located_at: string | null;
             name: string;
             name_cn: string | null;
-            primary_source_key: string | null;
             /** @description Volume sets of the work, the original first */
             sets: components["schemas"]["VolumeSetRefDto"][];
             volumes: components["schemas"]["AdminNovelWorkVolumeDto"][];
@@ -21740,8 +21675,6 @@ export interface components {
             added_7d: number;
             /** @description Date changes followed in the last 7 days */
             date_changes_7d: number;
-            /** @description Requests the wiki bot submitted that are still under review */
-            in_review: number;
             section: components["schemas"]["DiscoverySection"];
             /** @description Entries on the site released within the next 30 days */
             upcoming_30d: number;
@@ -27212,7 +27145,7 @@ export interface components {
                 [key: string]: unknown;
             } | null;
             /** @enum {string} */
-            value_type: "string" | "string[]" | "int" | "float" | "boolean" | "date" | "media" | "object" | "object[]";
+            value_type: "string" | "string[]";
         };
         MergeMangaChapterDto: {
             into: number;
@@ -30602,31 +30535,6 @@ export interface components {
              */
             to_at: string | null;
         };
-        RevisionDetailDto: {
-            change_request_id: number | null;
-            /** Format: date-time */
-            created_at: string;
-            editor: components["schemas"]["UserRefDto"];
-            id: number;
-            resource_id: number;
-            /** @enum {string} */
-            resource_type: "GALGAME" | "LIGHT_NOVEL" | "LIGHT_NOVEL_VOLUME" | "MANGA" | "MANGA_VOLUME" | "MANGA_CHAPTER" | "PERSON" | "PRODUCER" | "CHARACTER" | "TAG";
-            snapshot: {
-                [key: string]: unknown;
-            };
-            /** @enum {string} */
-            source: "NATIVE" | "LEGACY" | "IMPORT";
-            summary: string;
-            version: number;
-        };
-        RevisionDiffDto: {
-            change_request_id: number | null;
-            changeset: {
-                [key: string]: unknown;
-            }[];
-            /** @enum {string} */
-            source: "NATIVE" | "LEGACY" | "IMPORT";
-        };
         RevisionEditDto: {
             basis: components["schemas"]["EditBasisDto"] | null;
             batch: components["schemas"]["EditBatchRefDto"];
@@ -30663,29 +30571,6 @@ export interface components {
             latest: number;
             note: string | null;
             number: number;
-        };
-        RevisionSummaryDto: {
-            change_request_id: number | null;
-            /** Format: date-time */
-            created_at: string;
-            editor: components["schemas"]["UserRefDto"];
-            id: number;
-            resource_id: number;
-            /** @enum {string} */
-            resource_type: "GALGAME" | "LIGHT_NOVEL" | "LIGHT_NOVEL_VOLUME" | "MANGA" | "MANGA_VOLUME" | "MANGA_CHAPTER" | "PERSON" | "PRODUCER" | "CHARACTER" | "TAG";
-            /** @enum {string} */
-            source: "NATIVE" | "LEGACY" | "IMPORT";
-            summary: string;
-            version: number;
-        };
-        RevisionSwitchResultDto: {
-            resource_id: number;
-            /** @description Contribution resource type of the switched resource. */
-            resource_type: string;
-            /** @description The newly created revision id capturing the post-switch state. */
-            revision_id: number;
-            /** @description The new monotonic version number of the resource. */
-            version: number;
         };
         RevokeLotteryWinnerDto: {
             note: string;
@@ -31736,6 +31621,13 @@ export interface components {
         SitemapEntryDto: {
             id: number;
             lastmod: string;
+        };
+        SnapshotResultDto: {
+            /** @description Fields the edit changed */
+            fields: ("name" | "aliases" | "description")[];
+            resource_id: number;
+            /** @enum {string} */
+            resource_type: "GALGAME" | "LIGHT_NOVEL" | "LIGHT_NOVEL_VOLUME" | "MANGA" | "MANGA_VOLUME" | "MANGA_CHAPTER" | "PERSON" | "PRODUCER" | "CHARACTER" | "TAG";
         };
         SourceDto: {
             existing: components["schemas"]["EntryRefDto"][];
@@ -34029,17 +33921,23 @@ export interface components {
             view_count: number;
         };
         UserContributionItemDto: {
+            /** @description Change request of the old site behind an imported old revision */
             change_request_id: number | null;
             /** Format: date-time */
             created_at: string;
+            /** @description The edit */
             id: number;
             resource: components["schemas"]["ResourceHeadDto"] | null;
             resource_id: number;
             /** @enum {string} */
             resource_type: "GALGAME" | "LIGHT_NOVEL" | "LIGHT_NOVEL_VOLUME" | "MANGA" | "MANGA_VOLUME" | "MANGA_CHAPTER" | "PERSON" | "PRODUCER" | "CHARACTER" | "TAG";
-            /** @enum {string} */
+            /**
+             * @description Where an imported old revision came from; NATIVE for every edit since
+             * @enum {string}
+             */
             source: "NATIVE" | "LEGACY" | "IMPORT";
             summary: string;
+            /** @description Revision of the entry the edit made, or the version number of an imported old revision */
             version: number;
         };
         UserMediaItemDto: {
@@ -46010,27 +45908,6 @@ export interface operations {
             };
         };
     };
-    AdminRevisionController_switchTo: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RevisionSwitchResultDto"];
-                };
-            };
-        };
-    };
     AdminRunController_getList: {
         parameters: {
             query: {
@@ -46952,7 +46829,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["RevisionSwitchResultDto"];
+                    "application/json": components["schemas"]["SnapshotResultDto"];
                 };
             };
         };
@@ -59568,75 +59445,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ReviewGroupApplicationDto"];
-                };
-            };
-        };
-    };
-    RevisionController_list: {
-        parameters: {
-            query: {
-                resource_type: "GALGAME" | "LIGHT_NOVEL" | "LIGHT_NOVEL_VOLUME" | "MANGA" | "MANGA_VOLUME" | "MANGA_CHAPTER" | "PERSON" | "PRODUCER" | "CHARACTER" | "TAG";
-                resource_id: number;
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["RevisionSummaryDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
-                };
-            };
-        };
-    };
-    RevisionController_getById: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RevisionDetailDto"];
-                };
-            };
-        };
-    };
-    RevisionController_diff: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RevisionDiffDto"];
                 };
             };
         };
