@@ -46,11 +46,6 @@
       description: 'lightNovelReader.failure.missing.description',
       back: 'lightNovelReader.failure.addEpub',
     },
-    withdrawn: {
-      title: 'lightNovelReader.failure.withdrawn.title',
-      description: 'lightNovelReader.failure.withdrawn.description',
-      back: 'lightNovelReader.backToVolume',
-    },
     unavailable: {
       title: 'lightNovelReader.failure.unavailable.title',
       description: 'lightNovelReader.failure.unavailable.description',
@@ -81,7 +76,6 @@
     quota: Timer,
     changed: RefreshCw,
     missing: FileX,
-    withdrawn: FileX,
     unavailable: AlertCircle,
     network: WifiOff,
     engine: AlertCircle,

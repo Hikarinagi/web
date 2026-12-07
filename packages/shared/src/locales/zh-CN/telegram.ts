@@ -19,7 +19,6 @@ export const telegram = {
     not_readable: '不可在站内阅读',
     volumes: '站内收录 {0} 卷',
     chapters: '站内收录 {0} 话',
-    zh_licensed: '中文版授权',
     open_site: '在 Hikarinagi 上打开',
     continue: '继续阅读',
   },

@@ -189,10 +189,6 @@ export default {
       title: '本卷暂无 EPUB',
       description: '本卷尚无可供阅读的 EPUB 文件，可在分卷详情页补充。',
     },
-    withdrawn: {
-      title: '已引进正式中文版',
-      description: '本作品已引进正式中文版，本站不再提供翻译版阅读。',
-    },
     unavailable: {
       title: '文件暂时无法获取',
       description: '本卷文件暂时无法读取，请稍后重试。',

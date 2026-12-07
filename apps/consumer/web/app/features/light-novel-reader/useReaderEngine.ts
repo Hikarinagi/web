@@ -16,22 +16,13 @@ import type { ReaderSettings } from './useReaderSettings'
 
 export type ReaderPhase = 'prepare' | 'download' | 'layout' | 'ready' | 'failed'
 export type ReaderFailure =
-  | 'sessions'
-  | 'quota'
-  | 'changed'
-  | 'missing'
-  | 'withdrawn'
-  | 'unavailable'
-  | 'network'
-  | 'engine'
-  | 'webgl'
+  'sessions' | 'quota' | 'changed' | 'missing' | 'unavailable' | 'network' | 'engine' | 'webgl'
 
 const FAILURES: Partial<Record<string, ReaderFailure>> = {
   [HIKARI_BIZ_CODE.READER_SESSION_LIMITED]: 'sessions',
   [HIKARI_BIZ_CODE.READER_TRANSFER_LIMITED]: 'quota',
   [HIKARI_BIZ_CODE.READER_FILE_CHANGED]: 'changed',
   [HIKARI_BIZ_CODE.READER_EPUB_NOT_AVAILABLE]: 'missing',
-  [HIKARI_BIZ_CODE.READER_TRANSLATION_WITHDRAWN]: 'withdrawn',
   [HIKARI_BIZ_CODE.READER_FILE_UNAVAILABLE]: 'unavailable',
 }
 
