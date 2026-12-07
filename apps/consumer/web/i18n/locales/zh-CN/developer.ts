@@ -34,7 +34,7 @@ export default {
     'catalog:sync': {
       label: '同步条目数据',
       description:
-        '读取条目变更事件流，并在 Galgame、厂商、角色详情中返回 VNDB 与 Bangumi ID；不含 catalog:read',
+        '下载条目全量快照、读取条目变更事件流，并在 Galgame、厂商、角色详情中返回 VNDB 与 Bangumi ID；不含 catalog:read',
     },
     'user:read': {
       label: '读取用户公开资料',

@@ -37,6 +37,9 @@ class FakeSpan {
   setAttributes(values: Record<string, unknown>) {
     Object.assign(this.attributes, values)
   }
+  isRecording() {
+    return true
+  }
   spanContext() {
     return {
       traceId: '4bf92f3577b34da6a3ce929d0e0e4736',

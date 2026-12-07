@@ -232,6 +232,18 @@ export const notification = {
         status: '状态码 {status}：{count} 次',
         route: '{name}：{count} 次',
       },
+      query_budget: {
+        title: '每请求查询次数超限（{environment}）',
+        body: '最近 5 分钟以下路由有请求执行的数据库操作超过了每请求 {budget} 次的上限。',
+        route: '{service} 的 {name}：{over} 次请求超限，单次最多 {peak} 次',
+      },
+      event_loop: {
+        title: '事件循环占用过高（{environment}）',
+        body: '最近 5 分钟以下进程的事件循环占用每分钟都高于 {threshold, number, ::percent}。',
+        instance: '{service} 的实例 {instance}：平均占用 {utilization, number, ::percent .0}',
+        instance_role:
+          '{service} 的 {role} 角色实例 {instance}：平均占用 {utilization, number, ::percent .0}',
+      },
       link: '查看：{url}',
     },
     issue_assigned: {

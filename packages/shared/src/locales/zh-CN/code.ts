@@ -723,7 +723,6 @@ export const code = {
     voteComment: '点评评论',
     followUser: '关注',
     favoriteCollection: '建收藏夹',
-    donation: '捐赠',
     epubSubmit: '上传 epub',
     decorationAcquire: '获得装扮',
     translationAccept: '译文定稿',

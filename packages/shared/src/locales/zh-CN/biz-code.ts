@@ -274,4 +274,6 @@ export const bizCode = {
   [HIKARI_BIZ_CODE.AI_POINTS_INSUFFICIENT]: '光点不足，无法购买 AI 积分',
   [HIKARI_BIZ_CODE.AI_MODEL_UNAVAILABLE]: '所选模型当前不可用',
   [HIKARI_BIZ_CODE.AI_DEFAULT_MODEL_DELETE]: '在删除此模型之前，将另一个模型设置为默认值。',
+
+  [HIKARI_BIZ_CODE.CATALOG_CURSOR_EXPIRED]: '变更游标早于已保留的事件，请先拉取最新快照',
 } as const satisfies Record<HikariBizCode, string>

@@ -32,7 +32,9 @@ import {
   SCOPE,
   type SampleRates,
 } from './entry'
-import { ChildSampleProcessor } from './sample'
+import { localRoot, ownerOf, writableSpan } from './root'
+import { watchRuntime } from './runtime'
+import { HeadSampler, RootContextManager, RootProcessor, sampleWeight } from './sample'
 
 export {
   ATTR_CALLER,
@@ -49,10 +51,27 @@ export {
 } from './entry'
 export { captureError, errorParts, failSpan, log, nameRoute, track, type LogLevel } from './api'
 export { tick } from './schedule'
-export { ATTR_SAMPLE_WEIGHT } from './sample'
+export {
+  ATTR_LOOP_DELAY_MAX,
+  ATTR_LOOP_DELAY_P50,
+  ATTR_LOOP_DELAY_P99,
+  ATTR_LOOP_UTILIZATION,
+  EVENT_RUNTIME,
+} from './runtime'
+export {
+  ATTR_CHILD_FAILURE,
+  ATTR_CHILD_FAILURES,
+  ATTR_PRISMA_DURATION,
+  ATTR_PRISMA_OPERATIONS,
+  ATTR_SAMPLE_FORCE,
+  ATTR_SAMPLE_WEIGHT,
+} from './sample'
 
 export const ATTR_REQUEST_ID = 'hikari.request_id'
 export const ATTR_OUTCOME = 'hikari.outcome'
+export const ATTR_BIZ_CODE = 'hikari.biz_code'
+export const ATTR_REQUEST_BIZ_CODE = 'hikari.request.biz_code'
+export const ATTR_ROLE = 'hikari.role'
 
 export interface NodeTelemetryOptions {
   service: string
@@ -63,7 +82,7 @@ export interface NodeTelemetryOptions {
   sampleRate?: number
   sampleRates?: SampleRates
   childSampleRate?: number
-  keepSlowMs?: number
+  runtimeIntervalMs?: number
   instrumentations?: Instrumentation[]
   resourceAttributes?: Attributes
   ignoreIncomingPaths?: string[]
@@ -97,7 +116,10 @@ const abortedSpanIds = new Set<string>()
 
 function markIfParentAborted(span: Span): void {
   const parent = (span as { parentSpanContext?: { spanId: string } }).parentSpanContext?.spanId
-  if (parent && abortedSpanIds.has(parent)) span.setAttribute(ATTR_OUTCOME, 'aborted')
+  const root = ownerOf(span)?.span.spanContext().spanId
+  if ((parent && abortedSpanIds.has(parent)) || (root && abortedSpanIds.has(root))) {
+    span.setAttribute(ATTR_OUTCOME, 'aborted')
+  }
 }
 
 export function startNodeTelemetry(options: NodeTelemetryOptions): NodeTelemetry {
@@ -109,13 +131,10 @@ export function startNodeTelemetry(options: NodeTelemetryOptions): NodeTelemetry
     return ignored.some(prefix => path === prefix || path.startsWith(`${prefix}/`))
   }
   const delay = options.flushIntervalMs ?? 2000
-  const queueSize = 8192
-  const spanProcessor = new ChildSampleProcessor(
-    new BatchSpanProcessor(new OTLPTraceExporter({ url: `${endpoint}/v1/traces`, headers }), {
-      scheduledDelayMillis: delay,
-      maxQueueSize: queueSize,
-    }),
-    { rate: options.childSampleRate, keepSlowMs: options.keepSlowMs, maxBuffered: queueSize },
+  const weight = sampleWeight(options.childSampleRate)
+  const spanProcessor = new BatchSpanProcessor(
+    new OTLPTraceExporter({ url: `${endpoint}/v1/traces`, headers }),
+    { scheduledDelayMillis: delay, maxQueueSize: 8192 },
   )
   const logProcessor = new BatchLogRecordProcessor({
     exporter: new OTLPLogExporter({ url: `${endpoint}/v1/logs`, headers }),
@@ -128,9 +147,10 @@ export function startNodeTelemetry(options: NodeTelemetryOptions): NodeTelemetry
       'deployment.environment': options.environment,
       ...(options.resourceAttributes ?? {}),
     }),
-    sampler: entrySampler(options.sampleRate ?? 1, options.sampleRates),
+    contextManager: new RootContextManager(),
+    sampler: new HeadSampler(entrySampler(options.sampleRate ?? 1, options.sampleRates), weight),
     textMapPropagator: new EntryPropagator(options.service),
-    spanProcessors: [new EntryProcessor(), spanProcessor],
+    spanProcessors: [new RootProcessor(weight), new EntryProcessor(), spanProcessor],
     logRecordProcessors: [new EntryLogProcessor(), logProcessor],
     instrumentations: [
       new HttpInstrumentation({
@@ -169,7 +189,9 @@ export function startNodeTelemetry(options: NodeTelemetryOptions): NodeTelemetry
     ],
   })
   sdk.start()
+  const unwatch = watchRuntime(options.runtimeIntervalMs)
   const stop = () => {
+    unwatch()
     void sdk.shutdown().catch(() => undefined)
   }
   process.once('SIGTERM', stop)
@@ -182,7 +204,10 @@ export function startNodeTelemetry(options: NodeTelemetryOptions): NodeTelemetry
     failSpan,
     flush: () =>
       Promise.all([spanProcessor.forceFlush(), logProcessor.forceFlush()]).then(() => undefined),
-    shutdown: () => sdk.shutdown(),
+    shutdown: () => {
+      unwatch()
+      return sdk.shutdown()
+    },
   }
   active = telemetry
   return telemetry
@@ -216,7 +241,7 @@ export function telemetry(): NodeTelemetry {
 export function identify(userId: string | number, request?: IncomingMessage): void {
   const id = String(userId)
   if (!id) return
-  trace.getActiveSpan()?.setAttribute(ATTR_USER_ID, id)
+  writableSpan()?.setAttribute(ATTR_USER_ID, id)
   if (request) serverSpans.get(request)?.setAttribute(ATTR_USER_ID, id)
 }
 
@@ -227,19 +252,27 @@ export function currentTraceparent(): string | undefined {
 }
 
 export function setSpanAttributes(attributes: Attributes): void {
-  trace.getActiveSpan()?.setAttributes(attributes)
+  const span = trace.getActiveSpan()
+  if (span?.isRecording()) span.setAttributes(attributes)
+  const root = localRoot()?.span
+  if (!root || root === span) return
+  const { [ATTR_BIZ_CODE]: code, ...rest } = attributes
+  root.setAttributes(code === undefined ? rest : { ...rest, [ATTR_REQUEST_BIZ_CODE]: code })
 }
 
 export function currentSpan(): Span | undefined {
-  return trace.getActiveSpan()
+  return writableSpan()
 }
 
-export function markAborted(span: Span | undefined = trace.getActiveSpan()): void {
+export function markAborted(span: Span | undefined = writableSpan()): void {
   if (!span) return
-  span.setAttribute(ATTR_OUTCOME, 'aborted')
-  const id = span.spanContext().spanId
-  abortedSpanIds.add(id)
-  setTimeout(() => abortedSpanIds.delete(id), 30_000).unref()
+  const root = ownerOf(span)?.span ?? localRoot()?.span
+  for (const target of root && root !== span ? [span, root] : [span]) {
+    target.setAttribute(ATTR_OUTCOME, 'aborted')
+    const id = target.spanContext().spanId
+    abortedSpanIds.add(id)
+    setTimeout(() => abortedSpanIds.delete(id), 30_000).unref()
+  }
 }
 
 export function spanOfRequest(request: IncomingMessage): Span | undefined {

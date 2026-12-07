@@ -41,19 +41,30 @@ describe('optionsFromEnv', () => {
 
   const base = { APM_ENDPOINT: 'x', APM_INGEST_KEY: 'k', APM_SERVICE_NAME: 's' }
 
-  it('reads child sampling and the slow threshold', () => {
+  it('reads child sampling and ignores the retired slow threshold', () => {
     const warn = vi.fn()
-    expect(
-      optionsFromEnv({ ...base, APM_CHILD_SAMPLE_RATE: '0.1', APM_KEEP_SLOW_MS: '2500' }, warn),
-    ).toMatchObject({ childSampleRate: 0.1, keepSlowMs: 2500 })
+    const options = optionsFromEnv(
+      { ...base, APM_CHILD_SAMPLE_RATE: '0.1', APM_KEEP_SLOW_MS: '2500' },
+      warn,
+    )
+    expect(options).toMatchObject({ childSampleRate: 0.1 })
+    expect(options).not.toHaveProperty('keepSlowMs')
     expect(optionsFromEnv({ ...base, APM_CHILD_SAMPLE_RATE: '1' }, warn)?.childSampleRate).toBe(1)
     expect(optionsFromEnv({ ...base, APM_CHILD_SAMPLE_RATE: '0.05' }, warn)?.childSampleRate).toBe(
       0.05,
     )
-    const unset = optionsFromEnv({ ...base, APM_CHILD_SAMPLE_RATE: ' ' }, warn)
-    expect(unset?.childSampleRate).toBeUndefined()
-    expect(unset?.keepSlowMs).toBeUndefined()
+    expect(
+      optionsFromEnv({ ...base, APM_CHILD_SAMPLE_RATE: ' ' }, warn)?.childSampleRate,
+    ).toBeUndefined()
     expect(warn).not.toHaveBeenCalled()
+  })
+
+  it('names the role of the process from APP_ROLE', () => {
+    expect(optionsFromEnv({ ...base, APP_ROLE: ' projection ' })?.resourceAttributes).toEqual({
+      'hikari.role': 'projection',
+    })
+    expect(optionsFromEnv({ ...base, APP_ROLE: ' ' })).not.toHaveProperty('resourceAttributes')
+    expect(optionsFromEnv(base)).not.toHaveProperty('resourceAttributes')
   })
 
   it('reads the incoming paths to ignore', () => {
@@ -89,7 +100,7 @@ describe('optionsFromEnv', () => {
     expect(warn.mock.calls[1]![0]).toContain('1/1')
   })
 
-  it('ignores invalid child rates and slow thresholds with a warning', () => {
+  it('ignores invalid child rates with a warning', () => {
     for (const raw of ['0', '-0.1', '1.5', 'abc', 'Infinity']) {
       const warn = vi.fn()
       expect(
@@ -97,12 +108,6 @@ describe('optionsFromEnv', () => {
       ).toBeUndefined()
       expect(warn).toHaveBeenCalledTimes(1)
       expect(warn.mock.calls[0]![0]).toContain('APM_CHILD_SAMPLE_RATE')
-    }
-    for (const raw of ['-1', 'slow']) {
-      const warn = vi.fn()
-      expect(optionsFromEnv({ ...base, APM_KEEP_SLOW_MS: raw }, warn)?.keepSlowMs).toBeUndefined()
-      expect(warn).toHaveBeenCalledTimes(1)
-      expect(warn.mock.calls[0]![0]).toContain('APM_KEEP_SLOW_MS')
     }
   })
 })

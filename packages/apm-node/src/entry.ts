@@ -19,7 +19,6 @@ import {
 } from '@opentelemetry/core'
 import type { LogRecordProcessor, SdkLogRecord } from '@opentelemetry/sdk-logs'
 import {
-  ParentBasedSampler,
   SamplingDecision,
   TraceIdRatioBasedSampler,
   type Sampler,
@@ -28,6 +27,7 @@ import {
 } from '@opentelemetry/sdk-trace-base'
 
 import { ATTR_ENTRY_NAME, ATTR_ORIGIN_NAME, SCOPE } from './api'
+import { writableSpan } from './root'
 
 export { ATTR_ENTRY_NAME, ATTR_ORIGIN_NAME, SCOPE }
 export const ATTR_ENTRY = 'hikari.entry'
@@ -126,7 +126,7 @@ export class EntryProcessor implements SpanProcessor {
       fillOrigin(span, parentContext)
       return
     }
-    const parent = attributesOf(trace.getSpan(parentContext))
+    const parent = attributesOf(writableSpan(parentContext))
     if (parent && text(parent[ATTR_ENTRY])) {
       const inherited: Attributes = {}
       for (const key of INHERITED) {
@@ -193,10 +193,12 @@ export class EntryPropagator implements TextMapPropagator {
   constructor(private readonly service: string) {}
 
   inject(context: Context, carrier: unknown, setter: TextMapSetter): void {
-    const attributes = attributesOf(trace.getSpan(context))
+    const span = writableSpan(context)
+    const source = span && span !== trace.getSpan(context) ? trace.setSpan(context, span) : context
+    const attributes = attributesOf(span)
     const entry = attributes && text(attributes[ATTR_ENTRY])
     if (!attributes || !entry) {
-      this.inner.inject(context, carrier, setter)
+      this.inner.inject(source, carrier, setter)
       return
     }
     const entryName = text(attributes[ATTR_ENTRY_NAME]) ?? ''
@@ -206,11 +208,11 @@ export class EntryPropagator implements TextMapPropagator {
       [ATTR_CALLER, this.service],
       [ATTR_CALLER_NAME, entryName],
     ]
-    let baggage = propagation.getBaggage(context) ?? propagation.createBaggage()
+    let baggage = propagation.getBaggage(source) ?? propagation.createBaggage()
     for (const [key, value] of entries) {
       if (value) baggage = baggage.setEntry(key, { value })
     }
-    this.inner.inject(propagation.setBaggage(context, baggage), carrier, setter)
+    this.inner.inject(propagation.setBaggage(source, baggage), carrier, setter)
   }
 
   extract(context: Context, carrier: unknown, getter: TextMapGetter): Context {
@@ -224,7 +226,7 @@ export class EntryPropagator implements TextMapPropagator {
 
 export class EntryLogProcessor implements LogRecordProcessor {
   onEmit(logRecord: SdkLogRecord, context?: Context): void {
-    const attributes = attributesOf(trace.getSpan(context ?? apiContext.active()))
+    const attributes = attributesOf(writableSpan(context ?? apiContext.active()))
     if (!attributes || !text(attributes[ATTR_ENTRY])) return
     for (const key of [...INHERITED, ATTR_USER_ID]) {
       const value = text(attributes[key])
@@ -259,7 +261,7 @@ export function entrySampler(defaultRate: number, rates: SampleRates = {}): Samp
     }
     return sampler
   }
-  const root: Sampler = {
+  return {
     shouldSample(context, traceId, spanName, spanKind, attributes) {
       if (isHousekeeping(spanName, spanKind)) return { decision: SamplingDecision.NOT_RECORD }
       const entry = (text(attributes[ATTR_ENTRY]) as Entry | undefined) ?? classifyRoot(spanKind)
@@ -274,7 +276,6 @@ export function entrySampler(defaultRate: number, rates: SampleRates = {}): Samp
     },
     toString: () => 'EntrySampler',
   }
-  return new ParentBasedSampler({ root })
 }
 
 const HOUSEKEEPING = [

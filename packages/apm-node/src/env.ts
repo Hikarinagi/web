@@ -1,7 +1,8 @@
 import type { Instrumentation } from '@opentelemetry/instrumentation'
 
 import { ATTR_ENTRY_NAME, ENTRIES, type Entry, type SampleRates } from './entry'
-import { ATTR_REQUEST_ID, spanOfRequest, type NodeTelemetryOptions } from './index'
+import { ATTR_REQUEST_ID, ATTR_ROLE, spanOfRequest, type NodeTelemetryOptions } from './index'
+import { countPrisma } from './prisma'
 import { NestScheduleInstrumentation } from './schedule'
 
 export const DEFAULT_REQUEST_ID_HEADER = 'hikari-request-id'
@@ -18,6 +19,7 @@ export function optionsFromEnv(
   const key = env.APM_INGEST_KEY?.trim()
   const service = env.APM_SERVICE_NAME?.trim()
   if (!endpoint || !key || !service) return null
+  const role = env.APP_ROLE?.trim()
   return {
     service,
     version: env.APM_SERVICE_VERSION?.trim() || env.APP_VERSION?.trim() || 'dev',
@@ -27,9 +29,9 @@ export function optionsFromEnv(
     sampleRate: rateOf(env.APM_SAMPLE_RATE) ?? 1,
     sampleRates: sampleRatesFromEnv(env),
     childSampleRate: childRateOf(env.APM_CHILD_SAMPLE_RATE, warn),
-    keepSlowMs: slowMsOf(env.APM_KEEP_SLOW_MS, warn),
     requestIdHeader: env.APM_REQUEST_ID_HEADER?.trim() || DEFAULT_REQUEST_ID_HEADER,
     ignoreIncomingPaths: pathsOf(env.APM_IGNORE_INCOMING_PATHS, warn),
+    ...(role ? { resourceAttributes: { [ATTR_ROLE]: role } } : {}),
   }
 }
 
@@ -75,14 +77,6 @@ function childRateOf(raw: string | undefined, warn: (message: string) => void): 
     warn(`APM_CHILD_SAMPLE_RATE "${raw}" is not of the form 1/N; using 1/${weight}`)
   }
   return 1 / weight
-}
-
-function slowMsOf(raw: string | undefined, warn: (message: string) => void): number | undefined {
-  if (raw === undefined || raw.trim() === '') return undefined
-  const ms = Number(raw)
-  if (Number.isFinite(ms) && ms >= 0) return ms
-  warn(`APM_KEEP_SLOW_MS "${raw}" is not a non-negative number; ignoring it`)
-  return undefined
 }
 
 export function presetsFromEnv(env: NodeJS.ProcessEnv): string[] {
@@ -149,7 +143,13 @@ const factories: Record<Preset, (load: Loader) => Instrumentation> = {
     const { PrismaInstrumentation } = load('@prisma/instrumentation') as {
       PrismaInstrumentation: new (config: { ignoreSpanTypes: string[] }) => Instrumentation
     }
-    return new PrismaInstrumentation({ ignoreSpanTypes: ['prisma:client:serialize'] })
+    const Counted = class extends PrismaInstrumentation {
+      override enable(): void {
+        super.enable()
+        countPrisma()
+      }
+    }
+    return new Counted({ ignoreSpanTypes: ['prisma:client:serialize'] })
   },
   ioredis: load => {
     const { IORedisInstrumentation } = load('@opentelemetry/instrumentation-ioredis') as {

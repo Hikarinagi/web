@@ -12662,6 +12662,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/open/catalog/snapshot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Latest full snapshot of the catalog and the change cursor it reflects */
+        get: operations["catalog.snapshot"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/open/characters/{id}": {
         parameters: {
             query?: never;
@@ -19373,11 +19390,13 @@ export interface components {
         };
         ApmAlertDto: {
             edge_failure?: components["schemas"]["ApmEdgeFailureDto"];
+            event_loop?: components["schemas"]["ApmEventLoopDto"];
             fault_rate?: components["schemas"]["ApmFaultRateDto"];
             new_fault?: components["schemas"]["ApmNewFaultDto"];
+            query_budget?: components["schemas"]["ApmQueryBudgetDto"];
             recipient_ids: number[];
             /** @enum {string} */
-            rule: "fault_rate" | "new_fault" | "edge_failure";
+            rule: "fault_rate" | "new_fault" | "edge_failure" | "query_budget" | "event_loop";
             /** Format: uri */
             url?: string;
         };
@@ -19391,12 +19410,23 @@ export interface components {
         ApmAssigneesDto: {
             items: components["schemas"]["ApmAssigneeDto"][];
         };
+        ApmBudgetRouteDto: {
+            name: string;
+            over: number;
+            peak: number;
+            service: string;
+        };
         ApmEdgeFailureDto: {
             environment: string;
             requests: number;
             routes: components["schemas"]["ApmRouteCountDto"][];
             statuses: components["schemas"]["ApmStatusCountDto"][];
             users: number;
+        };
+        ApmEventLoopDto: {
+            environment: string;
+            instances: components["schemas"]["ApmLoopInstanceDto"][];
+            threshold: number;
         };
         ApmFaultDto: {
             environment: string;
@@ -19422,12 +19452,23 @@ export interface components {
             /** Format: uri */
             url: string;
         };
+        ApmLoopInstanceDto: {
+            instance: string;
+            role: string;
+            service: string;
+            utilization: number;
+        };
         ApmNewFaultDto: {
             count: number;
             faults: components["schemas"]["ApmFaultDto"][];
         };
         ApmNotifyQueuedDto: {
             queued: boolean;
+        };
+        ApmQueryBudgetDto: {
+            budget: number;
+            environment: string;
+            routes: components["schemas"]["ApmBudgetRouteDto"][];
         };
         ApmRouteCountDto: {
             count: number;
@@ -20027,7 +20068,7 @@ export interface components {
             type: string;
         };
         /**
-         * @description After upsert, read the resource detail again; delete means the resource is no longer visible; merge means it was merged into merged_to_id
+         * @description After upsert, read the resource again; delete means the resource is no longer visible; merge means it was merged into merged_to_id. A tag event needs no read: every work whose tags it changed gets an upsert of its own
          * @enum {string}
          */
         CatalogEventKind: "UPSERT" | "DELETE" | "MERGE";
@@ -27986,12 +28027,12 @@ export interface components {
             following: number;
         };
         OpenCatalogChangesDto: {
+            /** @description Position after the last event of this page; pass it as cursor on the next request. It stays the same when the page is empty */
+            cursor: string;
             /** @description Whether more events follow this page */
             has_more: boolean;
-            /** @description Change events in ascending sequence order */
+            /** @description Change events in commit order */
             items: components["schemas"]["OpenCatalogEventDto"][];
-            /** @description Latest event sequence number now; on the first sync, record it before taking a full copy */
-            latest_id: number;
         };
         OpenCatalogEventDto: {
             /**
@@ -27999,16 +28040,52 @@ export interface components {
              * @description When the event happened
              */
             created_at: string;
-            /** @description Event sequence number; increases monotonically and can serve as an incremental cursor */
+            /** @description Event number; unique, but events are delivered in commit order, so do not page by it */
             id: number;
-            /** @description After upsert, read the resource detail again; delete means the resource is no longer visible; merge means it was merged into merged_to_id */
+            /** @description After upsert, read the resource again; delete means the resource is no longer visible; merge means it was merged into merged_to_id. A tag event needs no read: every work whose tags it changed gets an upsert of its own */
             kind: components["schemas"]["CatalogEventKind"];
             /** @description Target resource ID of a merge event */
             merged_to_id: number | null;
+            /** @description Series of a light novel or manga volume; a volume is read again through the volume list of this series. Null for every other resource type */
+            parent_id: number | null;
             /** @description ID of the changed resource */
             resource_id: number;
             /** @description Type of the changed resource */
             resource_type: components["schemas"]["ContributionResourceType"];
+        };
+        OpenCatalogSnapshotDto: {
+            /**
+             * Format: date-time
+             * @description When the snapshot was taken
+             */
+            created_at: string;
+            /** @description Position of the change stream the snapshot reflects; read changes from this cursor after loading the files */
+            cursor: string;
+            /** @description One file per resource type */
+            files: components["schemas"]["OpenCatalogSnapshotFileDto"][];
+        };
+        OpenCatalogSnapshotFileDto: {
+            /** @description Compressed size in bytes */
+            bytes: number;
+            /** @description Number of lines in the file */
+            count: number;
+            /**
+             * @description Resource type the file lists
+             * @enum {string}
+             */
+            type: "galgame" | "light_novel" | "manga" | "character" | "person" | "producer";
+            /** @description Signed download address of a gzip compressed NDJSON file whose every line is an OpenCatalogSnapshotItemDto, the schema the operation names in x-snapshot-line; it expires after an hour */
+            url: string;
+        };
+        OpenCatalogSnapshotItemDto: {
+            /** @description Other names */
+            aliases: string[];
+            /** @description Resource ID; read the resource detail with it */
+            id: number;
+            /** @description Original name */
+            title: string;
+            /** @description Chinese name */
+            trans_title: string | null;
         };
         OpenCharacterAppearanceDto: {
             /** @description An appearance whose label is an unpublished record; the name may be a spoiler, and the caller decides whether to show it */
@@ -29020,6 +29097,8 @@ export interface components {
             works: number;
         };
         PlatformSettingsDto: {
+            /** @description Days of catalog change events kept after the latest snapshot */
+            catalog_event_retention_days: number;
             emoji_max_file_bytes: number;
             epub_bundle_image_threshold: number;
             epub_bundle_spine_threshold: number;
@@ -29028,6 +29107,8 @@ export interface components {
             image_allowed_source_formats: ("jpeg" | "png" | "webp" | "gif" | "avif")[];
             image_max_dimension: number;
             image_quality: number;
+            /** @description Open API requests per minute for a client without its own limit */
+            open_throttle_limit: number;
             upload_max_epub_bytes: number;
             upload_max_image_bytes: number;
         };
@@ -33492,6 +33573,7 @@ export interface components {
             permissions?: string[];
         };
         UpdatePlatformSettingsDto: {
+            catalog_event_retention_days?: number;
             emoji_max_file_bytes?: number;
             epub_bundle_image_threshold?: number;
             epub_bundle_spine_threshold?: number;
@@ -33500,6 +33582,7 @@ export interface components {
             image_allowed_source_formats?: ("jpeg" | "png" | "webp" | "gif" | "avif")[];
             image_max_dimension?: number;
             image_quality?: number;
+            open_throttle_limit?: number;
             upload_max_epub_bytes?: number;
             upload_max_image_bytes?: number;
         };
@@ -33775,7 +33858,7 @@ export interface components {
         };
         UpdateWikiStatusDto: {
             /** @enum {string} */
-            status: "REJECTED" | "PENDING" | "PUBLISHED" | "DRAFT";
+            status: "REJECTED" | "PUBLISHED" | "PENDING" | "DRAFT";
         };
         UpdateWorkbenchPolicyDto: {
             ai: components["schemas"]["WorkbenchAiPolicyInputDto"];
@@ -56320,8 +56403,8 @@ export interface operations {
     "catalog.changes": {
         parameters: {
             query?: {
-                /** @description Event cursor; returns events whose id is greater than it; 0 by default */
-                since?: number;
+                /** @description Opaque position returned as cursor by the previous page or by the snapshot manifest; omit it to read from the oldest kept event */
+                cursor?: string;
                 /** @description Maximum events per response, 1 to 500 */
                 limit?: number;
             };
@@ -56337,6 +56420,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["OpenCatalogChangesDto"];
+                };
+            };
+        };
+    };
+    "catalog.snapshot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpenCatalogSnapshotDto"];
                 };
             };
         };

@@ -364,7 +364,7 @@
         "type": "object"
       },
       "CatalogEventKind": {
-        "description": "After upsert, read the resource detail again; delete means the resource is no longer visible; merge means it was merged into merged_to_id",
+        "description": "After upsert, read the resource again; delete means the resource is no longer visible; merge means it was merged into merged_to_id. A tag event needs no read: every work whose tags it changed gets an upsert of its own",
         "enum": [
           "UPSERT",
           "DELETE",
@@ -1828,25 +1828,25 @@
       },
       "OpenCatalogChangesDto": {
         "properties": {
+          "cursor": {
+            "description": "Position after the last event of this page; pass it as cursor on the next request. It stays the same when the page is empty",
+            "type": "string"
+          },
           "has_more": {
             "description": "Whether more events follow this page",
             "type": "boolean"
           },
           "items": {
-            "description": "Change events in ascending sequence order",
+            "description": "Change events in commit order",
             "items": {
               "$ref": "#/components/schemas/OpenCatalogEventDto"
             },
             "type": "array"
-          },
-          "latest_id": {
-            "description": "Latest event sequence number now; on the first sync, record it before taking a full copy",
-            "type": "number"
           }
         },
         "required": [
           "items",
-          "latest_id",
+          "cursor",
           "has_more"
         ],
         "type": "object"
@@ -1859,7 +1859,7 @@
             "type": "string"
           },
           "id": {
-            "description": "Event sequence number; increases monotonically and can serve as an incremental cursor",
+            "description": "Event number; unique, but events are delivered in commit order, so do not page by it",
             "type": "number"
           },
           "kind": {
@@ -1868,10 +1868,15 @@
                 "$ref": "#/components/schemas/CatalogEventKind"
               }
             ],
-            "description": "After upsert, read the resource detail again; delete means the resource is no longer visible; merge means it was merged into merged_to_id"
+            "description": "After upsert, read the resource again; delete means the resource is no longer visible; merge means it was merged into merged_to_id. A tag event needs no read: every work whose tags it changed gets an upsert of its own"
           },
           "merged_to_id": {
             "description": "Target resource ID of a merge event",
+            "nullable": true,
+            "type": "number"
+          },
+          "parent_id": {
+            "description": "Series of a light novel or manga volume; a volume is read again through the volume list of this series. Null for every other resource type",
             "nullable": true,
             "type": "number"
           },
@@ -1894,7 +1899,100 @@
           "resource_id",
           "kind",
           "merged_to_id",
+          "parent_id",
           "created_at"
+        ],
+        "type": "object"
+      },
+      "OpenCatalogSnapshotDto": {
+        "properties": {
+          "created_at": {
+            "description": "When the snapshot was taken",
+            "format": "date-time",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "Position of the change stream the snapshot reflects; read changes from this cursor after loading the files",
+            "type": "string"
+          },
+          "files": {
+            "description": "One file per resource type",
+            "items": {
+              "$ref": "#/components/schemas/OpenCatalogSnapshotFileDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "cursor",
+          "created_at",
+          "files"
+        ],
+        "type": "object"
+      },
+      "OpenCatalogSnapshotFileDto": {
+        "properties": {
+          "bytes": {
+            "description": "Compressed size in bytes",
+            "type": "number"
+          },
+          "count": {
+            "description": "Number of lines in the file",
+            "type": "number"
+          },
+          "type": {
+            "description": "Resource type the file lists",
+            "enum": [
+              "galgame",
+              "light_novel",
+              "manga",
+              "character",
+              "person",
+              "producer"
+            ],
+            "type": "string"
+          },
+          "url": {
+            "description": "Signed download address of a gzip compressed NDJSON file whose every line is an OpenCatalogSnapshotItemDto, the schema the operation names in x-snapshot-line; it expires after an hour",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "url",
+          "count",
+          "bytes"
+        ],
+        "type": "object"
+      },
+      "OpenCatalogSnapshotItemDto": {
+        "properties": {
+          "aliases": {
+            "description": "Other names",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "Resource ID; read the resource detail with it",
+            "type": "number"
+          },
+          "title": {
+            "description": "Original name",
+            "type": "string"
+          },
+          "trans_title": {
+            "description": "Chinese name",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "trans_title",
+          "aliases"
         ],
         "type": "object"
       },
@@ -5198,14 +5296,14 @@
         "operationId": "catalog.changes",
         "parameters": [
           {
-            "description": "Event cursor; returns events whose id is greater than it; 0 by default",
+            "description": "Opaque position returned as cursor by the previous page or by the snapshot manifest; omit it to read from the oldest kept event",
             "in": "query",
-            "name": "since",
+            "name": "cursor",
             "required": false,
             "schema": {
-              "default": 0,
-              "minimum": 0,
-              "type": "number"
+              "example": "734120-14026721",
+              "pattern": "^\\d{1,20}-\\d{1,19}$",
+              "type": "string"
             }
           },
           {
@@ -5240,6 +5338,34 @@
         "x-hikari-scopes": [
           "catalog:sync"
         ]
+      }
+    },
+    "/v3/catalog/snapshot": {
+      "get": {
+        "operationId": "catalog.snapshot",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenCatalogSnapshotDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "Latest full snapshot of the catalog and the change cursor it reflects",
+        "tags": [
+          "open"
+        ],
+        "x-hikari-scopes": [
+          "catalog:sync"
+        ],
+        "x-snapshot-line": {
+          "$ref": "#/components/schemas/OpenCatalogSnapshotItemDto"
+        }
       }
     },
     "/v3/characters/{id}": {

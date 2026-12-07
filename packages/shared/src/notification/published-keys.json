@@ -204,6 +204,27 @@
   "apm.alert.edge_failure.body": { "requests": "argument", "users": "argument" },
   "apm.alert.edge_failure.status": { "count": "argument", "status": "argument" },
   "apm.alert.edge_failure.route": { "count": "argument", "name": "argument" },
+  "apm.alert.query_budget.title": { "environment": "argument" },
+  "apm.alert.query_budget.body": { "budget": "argument" },
+  "apm.alert.query_budget.route": {
+    "name": "argument",
+    "over": "argument",
+    "peak": "argument",
+    "service": "argument"
+  },
+  "apm.alert.event_loop.title": { "environment": "argument" },
+  "apm.alert.event_loop.body": { "threshold": "number" },
+  "apm.alert.event_loop.instance": {
+    "instance": "argument",
+    "service": "argument",
+    "utilization": "number"
+  },
+  "apm.alert.event_loop.instance_role": {
+    "instance": "argument",
+    "role": "argument",
+    "service": "argument",
+    "utilization": "number"
+  },
   "apm.alert.link": { "url": "argument" },
   "apm.issue_assigned.title": {},
   "apm.issue_assigned.error": { "error_name": "argument" },

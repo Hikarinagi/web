@@ -10263,11 +10263,17 @@
           "edge_failure": {
             "$ref": "#/components/schemas/ApmEdgeFailureDto"
           },
+          "event_loop": {
+            "$ref": "#/components/schemas/ApmEventLoopDto"
+          },
           "fault_rate": {
             "$ref": "#/components/schemas/ApmFaultRateDto"
           },
           "new_fault": {
             "$ref": "#/components/schemas/ApmNewFaultDto"
+          },
+          "query_budget": {
+            "$ref": "#/components/schemas/ApmQueryBudgetDto"
           },
           "recipient_ids": {
             "items": {
@@ -10282,7 +10288,9 @@
             "enum": [
               "fault_rate",
               "new_fault",
-              "edge_failure"
+              "edge_failure",
+              "query_budget",
+              "event_loop"
             ],
             "type": "string"
           },
@@ -10338,6 +10346,35 @@
         ],
         "type": "object"
       },
+      "ApmBudgetRouteDto": {
+        "properties": {
+          "name": {
+            "maxLength": 512,
+            "type": "string"
+          },
+          "over": {
+            "maximum": 1000000000,
+            "minimum": 1,
+            "type": "number"
+          },
+          "peak": {
+            "maximum": 1000000000,
+            "minimum": 1,
+            "type": "number"
+          },
+          "service": {
+            "maxLength": 200,
+            "type": "string"
+          }
+        },
+        "required": [
+          "service",
+          "name",
+          "over",
+          "peak"
+        ],
+        "type": "object"
+      },
       "ApmEdgeFailureDto": {
         "properties": {
           "environment": {
@@ -10373,6 +10410,32 @@
           "users",
           "statuses",
           "routes"
+        ],
+        "type": "object"
+      },
+      "ApmEventLoopDto": {
+        "properties": {
+          "environment": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "instances": {
+            "items": {
+              "$ref": "#/components/schemas/ApmLoopInstanceDto"
+            },
+            "maxItems": 10,
+            "type": "array"
+          },
+          "threshold": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "environment",
+          "threshold",
+          "instances"
         ],
         "type": "object"
       },
@@ -10481,6 +10544,34 @@
         ],
         "type": "object"
       },
+      "ApmLoopInstanceDto": {
+        "properties": {
+          "instance": {
+            "maxLength": 128,
+            "type": "string"
+          },
+          "role": {
+            "maxLength": 32,
+            "type": "string"
+          },
+          "service": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "utilization": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "service",
+          "role",
+          "instance",
+          "utilization"
+        ],
+        "type": "object"
+      },
       "ApmNewFaultDto": {
         "properties": {
           "count": {
@@ -10509,6 +10600,32 @@
         },
         "required": [
           "queued"
+        ],
+        "type": "object"
+      },
+      "ApmQueryBudgetDto": {
+        "properties": {
+          "budget": {
+            "maximum": 1000000,
+            "minimum": 1,
+            "type": "number"
+          },
+          "environment": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "routes": {
+            "items": {
+              "$ref": "#/components/schemas/ApmBudgetRouteDto"
+            },
+            "maxItems": 10,
+            "type": "array"
+          }
+        },
+        "required": [
+          "environment",
+          "budget",
+          "routes"
         ],
         "type": "object"
       },
@@ -12779,7 +12896,7 @@
         "type": "object"
       },
       "CatalogEventKind": {
-        "description": "After upsert, read the resource detail again; delete means the resource is no longer visible; merge means it was merged into merged_to_id",
+        "description": "After upsert, read the resource again; delete means the resource is no longer visible; merge means it was merged into merged_to_id. A tag event needs no read: every work whose tags it changed gets an upsert of its own",
         "enum": [
           "UPSERT",
           "DELETE",
@@ -44185,25 +44302,25 @@
       },
       "OpenCatalogChangesDto": {
         "properties": {
+          "cursor": {
+            "description": "Position after the last event of this page; pass it as cursor on the next request. It stays the same when the page is empty",
+            "type": "string"
+          },
           "has_more": {
             "description": "Whether more events follow this page",
             "type": "boolean"
           },
           "items": {
-            "description": "Change events in ascending sequence order",
+            "description": "Change events in commit order",
             "items": {
               "$ref": "#/components/schemas/OpenCatalogEventDto"
             },
             "type": "array"
-          },
-          "latest_id": {
-            "description": "Latest event sequence number now; on the first sync, record it before taking a full copy",
-            "type": "number"
           }
         },
         "required": [
           "items",
-          "latest_id",
+          "cursor",
           "has_more"
         ],
         "type": "object"
@@ -44216,7 +44333,7 @@
             "type": "string"
           },
           "id": {
-            "description": "Event sequence number; increases monotonically and can serve as an incremental cursor",
+            "description": "Event number; unique, but events are delivered in commit order, so do not page by it",
             "type": "number"
           },
           "kind": {
@@ -44225,10 +44342,15 @@
                 "$ref": "#/components/schemas/CatalogEventKind"
               }
             ],
-            "description": "After upsert, read the resource detail again; delete means the resource is no longer visible; merge means it was merged into merged_to_id"
+            "description": "After upsert, read the resource again; delete means the resource is no longer visible; merge means it was merged into merged_to_id. A tag event needs no read: every work whose tags it changed gets an upsert of its own"
           },
           "merged_to_id": {
             "description": "Target resource ID of a merge event",
+            "nullable": true,
+            "type": "number"
+          },
+          "parent_id": {
+            "description": "Series of a light novel or manga volume; a volume is read again through the volume list of this series. Null for every other resource type",
             "nullable": true,
             "type": "number"
           },
@@ -44251,7 +44373,100 @@
           "resource_id",
           "kind",
           "merged_to_id",
+          "parent_id",
           "created_at"
+        ],
+        "type": "object"
+      },
+      "OpenCatalogSnapshotDto": {
+        "properties": {
+          "created_at": {
+            "description": "When the snapshot was taken",
+            "format": "date-time",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "Position of the change stream the snapshot reflects; read changes from this cursor after loading the files",
+            "type": "string"
+          },
+          "files": {
+            "description": "One file per resource type",
+            "items": {
+              "$ref": "#/components/schemas/OpenCatalogSnapshotFileDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "cursor",
+          "created_at",
+          "files"
+        ],
+        "type": "object"
+      },
+      "OpenCatalogSnapshotFileDto": {
+        "properties": {
+          "bytes": {
+            "description": "Compressed size in bytes",
+            "type": "number"
+          },
+          "count": {
+            "description": "Number of lines in the file",
+            "type": "number"
+          },
+          "type": {
+            "description": "Resource type the file lists",
+            "enum": [
+              "galgame",
+              "light_novel",
+              "manga",
+              "character",
+              "person",
+              "producer"
+            ],
+            "type": "string"
+          },
+          "url": {
+            "description": "Signed download address of a gzip compressed NDJSON file whose every line is an OpenCatalogSnapshotItemDto, the schema the operation names in x-snapshot-line; it expires after an hour",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "url",
+          "count",
+          "bytes"
+        ],
+        "type": "object"
+      },
+      "OpenCatalogSnapshotItemDto": {
+        "properties": {
+          "aliases": {
+            "description": "Other names",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "Resource ID; read the resource detail with it",
+            "type": "number"
+          },
+          "title": {
+            "description": "Original name",
+            "type": "string"
+          },
+          "trans_title": {
+            "description": "Chinese name",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "trans_title",
+          "aliases"
         ],
         "type": "object"
       },
@@ -47581,6 +47796,10 @@
       },
       "PlatformSettingsDto": {
         "properties": {
+          "catalog_event_retention_days": {
+            "description": "Days of catalog change events kept after the latest snapshot",
+            "type": "number"
+          },
           "emoji_max_file_bytes": {
             "type": "number"
           },
@@ -47615,6 +47834,10 @@
           "image_quality": {
             "type": "number"
           },
+          "open_throttle_limit": {
+            "description": "Open API requests per minute for a client without its own limit",
+            "type": "number"
+          },
           "upload_max_epub_bytes": {
             "type": "number"
           },
@@ -47632,6 +47855,8 @@
           "epub_bundle_image_threshold",
           "epub_bundle_spine_threshold",
           "image_allowed_source_formats",
+          "open_throttle_limit",
+          "catalog_event_retention_days",
           "feature_flags"
         ],
         "type": "object"
@@ -65578,6 +65803,11 @@
       },
       "UpdatePlatformSettingsDto": {
         "properties": {
+          "catalog_event_retention_days": {
+            "maximum": 3650,
+            "minimum": 1,
+            "type": "number"
+          },
           "emoji_max_file_bytes": {
             "maximum": 10485760,
             "minimum": 1024,
@@ -65620,6 +65850,11 @@
           },
           "image_quality": {
             "maximum": 100,
+            "minimum": 1,
+            "type": "number"
+          },
+          "open_throttle_limit": {
+            "maximum": 100000,
             "minimum": 1,
             "type": "number"
           },
@@ -66747,8 +66982,8 @@
           "status": {
             "enum": [
               "REJECTED",
-              "PENDING",
               "PUBLISHED",
+              "PENDING",
               "DRAFT"
             ],
             "type": "string"
@@ -106305,14 +106540,14 @@
         "operationId": "catalog.changes",
         "parameters": [
           {
-            "description": "Event cursor; returns events whose id is greater than it; 0 by default",
+            "description": "Opaque position returned as cursor by the previous page or by the snapshot manifest; omit it to read from the oldest kept event",
             "in": "query",
-            "name": "since",
+            "name": "cursor",
             "required": false,
             "schema": {
-              "default": 0,
-              "minimum": 0,
-              "type": "number"
+              "example": "734120-14026721",
+              "pattern": "^\\d{1,20}-\\d{1,19}$",
+              "type": "string"
             }
           },
           {
@@ -106347,6 +106582,34 @@
         "x-hikari-scopes": [
           "catalog:sync"
         ]
+      }
+    },
+    "/api/v3/open/catalog/snapshot": {
+      "get": {
+        "operationId": "catalog.snapshot",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenCatalogSnapshotDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "Latest full snapshot of the catalog and the change cursor it reflects",
+        "tags": [
+          "open"
+        ],
+        "x-hikari-scopes": [
+          "catalog:sync"
+        ],
+        "x-snapshot-line": {
+          "$ref": "#/components/schemas/OpenCatalogSnapshotItemDto"
+        }
       }
     },
     "/api/v3/open/characters/{id}": {

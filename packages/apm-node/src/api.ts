@@ -1,6 +1,8 @@
 import { SpanStatusCode, trace, type Attributes } from '@opentelemetry/api'
 import { logs, SeverityNumber } from '@opentelemetry/api-logs'
 
+import { localRoot, writableSpan } from './root'
+
 export const SCOPE = '@hikarinagi/apm-node'
 export const ATTR_ENTRY_NAME = 'hikari.entry_name'
 export const ATTR_ORIGIN_NAME = 'hikari.origin_name'
@@ -64,13 +66,20 @@ export function failSpan(error: unknown, attributes: Attributes = {}): void {
   const span = trace.getActiveSpan()
   if (!span) return
   const parts = errorParts(error)
-  span.recordException(error instanceof Error ? error : parts.message)
-  span.setStatus({ code: SpanStatusCode.ERROR, message: parts.message.slice(0, 1024) })
-  span.setAttributes(attributes)
+  const message = parts.message.slice(0, 1024)
+  if (span.isRecording()) {
+    span.recordException(error instanceof Error ? error : parts.message)
+    span.setStatus({ code: SpanStatusCode.ERROR, message })
+    span.setAttributes(attributes)
+  }
+  const root = localRoot()
+  if (!root || root.span === span) return
+  root.failures += 1
+  root.failure ??= message || parts.type
 }
 
 export function nameRoute(method: string, route: string, options: { origin?: boolean } = {}): void {
-  const span = trace.getActiveSpan()
+  const span = writableSpan()
   if (!span || !route) return
   const name = `${method.toUpperCase()} ${route}`
   span.setAttributes({
