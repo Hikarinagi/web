@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { fileURLToPath } from 'node:url'
 import { ESLint } from 'eslint'
-import { describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it } from 'vitest'
 
 const eslint = new ESLint({ cwd: fileURLToPath(new URL('../..', import.meta.url)) })
 
@@ -18,6 +18,11 @@ const component = (template: string, script = '') =>
   `<script setup lang="ts">\n${script}\n</script>\n\n<template>\n${template}\n</template>\n`
 
 describe('hikari-i18n/no-middle-dot', () => {
+  beforeAll(async () => {
+    await eslint.lintText(component(''), { filePath: 'app/components/Example.vue' })
+    await eslint.lintText('export {}\n', { filePath: 'app/utils/example.ts' })
+  }, 30_000)
+
   it('fails on a middle dot in a language pack string', async () => {
     expect(
       await reports(
