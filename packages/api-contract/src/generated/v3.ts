@@ -30814,7 +30814,7 @@ export interface components {
         RunChangeValueDto: {
             property: components["schemas"]["EntryProperty"];
             /**
-             * @description kept: the value is still as the session left it; reverted: it is back to what it was before; changed: it has been changed since in some other way
+             * @description kept: the value is still as this edit left it; reverted: a later edit put it back to what it was just before this edit; changed: it has been changed since in some other way
              * @enum {string}
              */
             state: "kept" | "reverted" | "changed";
@@ -30827,7 +30827,7 @@ export interface components {
             entries: number;
             /** @description One per edit and entry, in the order saved */
             items: components["schemas"]["RunChangeDto"][];
-            /** @description Values the session added, changed or withdrew that are not reverted, each counted once however many of its edits touched it: reverted means back to what it was before the session first touched it */
+            /** @description Values the session added, changed or withdrew where at least one of its changes still stands, each counted once however many of its edits touched it: a change is reverted when a later edit puts the value back to what it was just before that change, or withdraws a value it added */
             values: number;
         };
         RunComparePartDto: {
