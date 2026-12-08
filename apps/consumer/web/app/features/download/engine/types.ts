@@ -36,7 +36,7 @@ export interface RunSnapshot {
 export interface DownloadFailure {
   code: string
   message: string
-  fallback?: 'network' | 'challenge' | 'status' | 'integrity' | 'outlet' | 'unexpected'
+  fallback?: 'network' | 'challenge' | 'status' | 'integrity' | 'outlet' | 'stream' | 'unexpected'
   status?: number
   file: number | null
 }
@@ -72,6 +72,7 @@ export type WorkerCommand =
   | { type: 'cancel'; taskId: number }
   | { type: 'opened'; taskId: number; file: number }
   | { type: 'ack'; taskId: number; file: number; seq: number }
+  | { type: 'closed'; taskId: number; file: number }
 
 export type WorkerEvent =
   | { type: 'progress'; taskId: number; files: FileProgress[]; written: number; speed: number }

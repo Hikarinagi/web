@@ -133,9 +133,15 @@ function io(events: WorkerEvent[]): RunnerIo {
     post: event => void events.push(event),
     openPort: async () => {},
     sendChunk: async () => {},
-    closePort: () => {},
+    closePort: async () => {},
     abortPort: () => {},
   }
+}
+
+function untilAborted(signal: AbortSignal) {
+  return new Promise<void>((_, reject) =>
+    signal.addEventListener('abort', () => reject(signal.reason), { once: true }),
+  )
 }
 
 describe('TaskRunner', () => {
@@ -246,6 +252,29 @@ describe('TaskRunner', () => {
     await running
     expect(store.has('漫画 第 1 话.cbz')).toBe(false)
     expect(records.has(42)).toBe(false)
+  })
+
+  it('ends a streamed download that waits for an acknowledgement once it is cancelled', async () => {
+    const events: WorkerEvent[] = []
+    const aborted: number[] = []
+    let sent = 0
+    const runner = new TaskRunner(
+      { ...command(fakeDirectory(new Map())), sink: 'stream', directory: null },
+      {
+        ...io(events),
+        sendChunk: (_file, _seq, _data, signal) => {
+          sent++
+          return untilAborted(signal)
+        },
+        abortPort: file => void aborted.push(file),
+      },
+    )
+    const running = runner.run()
+    while (!sent) await new Promise(resolve => setTimeout(resolve, 0))
+    runner.cancel()
+    await running
+    expect(aborted).toEqual([0])
+    expect(events.some(event => event.type === 'done' || event.type === 'error')).toBe(false)
   })
 
   it('does not record entries as done while they only exist in the unsaved file', async () => {

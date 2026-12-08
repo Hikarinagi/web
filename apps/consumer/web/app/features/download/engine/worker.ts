@@ -9,8 +9,19 @@ const scope = self as unknown as {
 const waits = new Map<string, () => void>()
 let current: TaskRunner | null = null
 
-function wait(key: string) {
-  return new Promise<void>(resolve => waits.set(key, resolve))
+function wait(key: string, signal: AbortSignal) {
+  return new Promise<void>((resolve, reject) => {
+    const abort = () => {
+      waits.delete(key)
+      reject(signal.reason)
+    }
+    if (signal.aborted) return abort()
+    signal.addEventListener('abort', abort, { once: true })
+    waits.set(key, () => {
+      signal.removeEventListener('abort', abort)
+      resolve()
+    })
+  })
 }
 
 function release(key: string) {
@@ -26,8 +37,8 @@ function io(taskId: number): RunnerIo {
     post(event: WorkerEvent, transfer?: Transferable[]) {
       scope.postMessage(event, transfer ?? [])
     },
-    async openPort(file: ManifestFile) {
-      const ready = wait(`open:${taskId}:${file.index}`)
+    async openPort(file: ManifestFile, signal: AbortSignal) {
+      const ready = wait(`open:${taskId}:${file.index}`, signal)
       scope.postMessage({
         type: 'file-open',
         taskId,
@@ -37,21 +48,20 @@ function io(taskId: number): RunnerIo {
       } satisfies WorkerEvent)
       await ready
     },
-    async sendChunk(file: number, seq: number, data: ArrayBuffer) {
-      const acked = wait(`ack:${taskId}:${file}:${seq}`)
+    async sendChunk(file: number, seq: number, data: ArrayBuffer, signal: AbortSignal) {
+      const acked = wait(`ack:${taskId}:${file}:${seq}`, signal)
       inflight.push(seq)
       scope.postMessage({ type: 'file-chunk', taskId, file, seq, data } satisfies WorkerEvent, [
         data,
       ])
-      if (inflight.length >= ACK_WINDOW) {
-        await acked
-        inflight.splice(inflight.indexOf(seq), 1)
-      } else {
-        void acked.then(() => inflight.splice(inflight.indexOf(seq), 1))
-      }
+      const settle = () => void inflight.splice(inflight.indexOf(seq), 1)
+      if (inflight.length >= ACK_WINDOW) await acked.finally(settle)
+      else void acked.then(settle, settle)
     },
-    closePort(file: number) {
+    async closePort(file: number, signal: AbortSignal) {
+      const closed = wait(`close:${taskId}:${file}`, signal)
       scope.postMessage({ type: 'file-close', taskId, file } satisfies WorkerEvent)
+      await closed
     },
     abortPort(file: number) {
       scope.postMessage({ type: 'file-abort', taskId, file } satisfies WorkerEvent)
@@ -82,5 +92,8 @@ scope.onmessage = (event: MessageEvent<WorkerCommand>) => {
       return
     case 'ack':
       release(`ack:${command.taskId}:${command.file}:${command.seq}`)
+      return
+    case 'closed':
+      release(`close:${command.taskId}:${command.file}`)
   }
 }

@@ -53,63 +53,64 @@ function fail(run: RunSnapshot, failure: DownloadFailure) {
 async function handle(event: WorkerEvent) {
   const run = runs.get(event.taskId)
   if (!run) return
-  switch (event.type) {
-    case 'progress':
-      run.files = event.files
-      run.written = event.written
-      run.speed = event.speed
-      if (run.state === 'preparing') run.state = 'saving'
-      return
-    case 'file-open': {
-      try {
+  try {
+    switch (event.type) {
+      case 'progress':
+        run.files = event.files
+        run.written = event.written
+        run.speed = event.speed
+        if (run.state === 'preparing') run.state = 'saving'
+        return
+      case 'file-open': {
         const outlet =
           run.sink === 'stream'
             ? await openStreamOutlet(event.name, event.bytes)
             : memoryOutlet(event.name, run.mime)
         outlets.set(key(event.taskId, event.file), outlet)
         post({ type: 'opened', taskId: event.taskId, file: event.file })
-      } catch {
-        post({ type: 'cancel', taskId: event.taskId })
-        fail(run, {
-          code: 'OUTLET_FAILED',
-          message: '',
-          fallback: 'outlet',
-          file: event.file,
-        })
+        return
       }
-      return
+      case 'file-chunk':
+        await outlets.get(key(event.taskId, event.file))?.write(event.data)
+        post({ type: 'ack', taskId: event.taskId, file: event.file, seq: event.seq })
+        return
+      case 'file-close': {
+        const id = key(event.taskId, event.file)
+        const outlet = outlets.get(id)
+        outlets.delete(id)
+        await outlet?.close()
+        post({ type: 'closed', taskId: event.taskId, file: event.file })
+        return
+      }
+      case 'file-abort': {
+        const id = key(event.taskId, event.file)
+        await outlets.get(id)?.abort()
+        outlets.delete(id)
+        return
+      }
+      case 'done':
+        run.state = 'done'
+        run.speed = 0
+        interrupted.delete(event.taskId)
+        return
+      case 'paused':
+        run.state = 'paused'
+        run.speed = 0
+        if (run.sink === 'fs') interrupted.add(event.taskId)
+        return
+      case 'error':
+        fail(run, event.failure)
+        if (run.sink === 'fs') interrupted.add(event.taskId)
     }
-    case 'file-chunk': {
-      const outlet = outlets.get(key(event.taskId, event.file))
-      if (outlet) await outlet.write(event.data)
-      post({ type: 'ack', taskId: event.taskId, file: event.file, seq: event.seq })
-      return
-    }
-    case 'file-close': {
-      const id = key(event.taskId, event.file)
-      await outlets.get(id)?.close()
-      outlets.delete(id)
-      return
-    }
-    case 'file-abort': {
-      const id = key(event.taskId, event.file)
-      await outlets.get(id)?.abort()
-      outlets.delete(id)
-      return
-    }
-    case 'done':
-      run.state = 'done'
-      run.speed = 0
-      interrupted.delete(event.taskId)
-      return
-    case 'paused':
-      run.state = 'paused'
-      run.speed = 0
-      if (run.sink === 'fs') interrupted.add(event.taskId)
-      return
-    case 'error':
-      fail(run, event.failure)
-      if (run.sink === 'fs') interrupted.add(event.taskId)
+  } catch {
+    if (run.state !== 'preparing' && run.state !== 'saving') return
+    post({ type: 'cancel', taskId: event.taskId })
+    fail(run, {
+      code: 'OUTLET_FAILED',
+      message: '',
+      fallback: event.type === 'file-open' ? 'outlet' : 'stream',
+      file: 'file' in event ? event.file : null,
+    })
   }
 }
 

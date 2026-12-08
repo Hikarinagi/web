@@ -1,3 +1,4 @@
+const OWNER_CHECK_MS = 5000
 const streams = new Map()
 
 self.addEventListener('install', () => self.skipWaiting())
@@ -7,17 +8,33 @@ self.addEventListener('message', event => {
   const data = event.data
   if (!data || data.type !== 'open' || !event.ports[0]) return
   const port = event.ports[0]
+  const owner = event.source?.id ?? null
   let controller = null
+  let watch = null
+  const finish = () => {
+    clearInterval(watch)
+    streams.delete(data.id)
+    port.close()
+  }
   const stream = new ReadableStream({
     start(c) {
       controller = c
     },
     cancel() {
-      streams.delete(data.id)
       port.postMessage({ type: 'cancelled' })
+      finish()
     },
   })
   streams.set(data.id, { name: data.name, size: data.size, stream })
+  if (owner) {
+    watch = setInterval(async () => {
+      if (await self.clients.get(owner)) return
+      try {
+        controller.error(new Error('the page that started the download is gone'))
+      } catch {}
+      finish()
+    }, OWNER_CHECK_MS)
+  }
   port.onmessage = message => {
     const payload = message.data
     if (!payload || !controller) return
@@ -30,13 +47,12 @@ self.addEventListener('message', event => {
       try {
         controller.close()
       } catch {}
-      port.close()
+      finish()
     } else if (payload.type === 'abort') {
       try {
         controller.error(new Error('aborted'))
       } catch {}
-      streams.delete(data.id)
-      port.close()
+      finish()
     }
   }
   port.postMessage({ type: 'ready' })

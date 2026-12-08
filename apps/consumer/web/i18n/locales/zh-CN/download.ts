@@ -24,6 +24,7 @@ export default {
     status: '请求失败（HTTP {status}）。',
     integrity: '文件校验失败，请重新加载。',
     outlet: '无法开始保存文件。',
+    stream: '浏览器的下载已停止，继续后将从头重新保存。',
     unexpected: '保存失败，请稍后继续。',
     permission: '需要重新授权文件夹访问权限才能继续。',
   },

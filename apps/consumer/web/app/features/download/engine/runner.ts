@@ -15,9 +15,9 @@ import { entryBlock, zipLayout, zipTail, type ZipLayout } from './zip'
 
 export interface RunnerIo {
   post(event: WorkerEvent, transfer?: Transferable[]): void
-  openPort(file: ManifestFile): Promise<void>
-  sendChunk(file: number, seq: number, data: ArrayBuffer): Promise<void>
-  closePort(file: number): void
+  openPort(file: ManifestFile, signal: AbortSignal): Promise<void>
+  sendChunk(file: number, seq: number, data: ArrayBuffer, signal: AbortSignal): Promise<void>
+  closePort(file: number, signal: AbortSignal): Promise<void>
   abortPort(file: number): void
 }
 
@@ -157,11 +157,12 @@ export class TaskRunner {
       if (!resuming) await this.persist()
     } else {
       state = { handle: null, done: [], crcs: {}, complete: false }
-      await this.io.openPort(file)
+      const signal = this.abort.signal
+      await this.io.openPort(file, signal)
       let seq = 0
       sink = portSink({
-        send: data => this.io.sendChunk(file.index, seq++, data),
-        close: async () => this.io.closePort(file.index),
+        send: data => this.io.sendChunk(file.index, seq++, data, signal),
+        close: () => this.io.closePort(file.index, signal),
         abort: async () => this.io.abortPort(file.index),
       })
     }
