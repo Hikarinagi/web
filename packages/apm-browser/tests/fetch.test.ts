@@ -142,6 +142,30 @@ describe('instrumentFetch', () => {
     const span = spansOf(sent)[0]
     expect(span.status).toEqual({ code: 2, message: 'COMMON_INTERNAL' })
     expect(attr(span, 'hikari.outcome')).toEqual({ stringValue: 'fault' })
+    expect(attr(span, 'http.response.header.cf-ray')).toBeUndefined()
+  })
+
+  it('records which layer answered a first-party 5xx', async () => {
+    responder = async () =>
+      new Response('<html>maintenance</html>', {
+        status: 503,
+        headers: {
+          'content-type': 'text/html',
+          server: 'cloudflare',
+          'cf-ray': '8f00000000000000-NRT',
+          'hikari-origin-status': 'unreachable',
+        },
+      })
+    await fetch('/_i18n/4c675eda/zh-CN/messages.json')
+    await apm.flush()
+    const span = spansOf(sent)[0]
+    expect(attr(span, 'http.response.header.server')).toEqual({ stringValue: 'cloudflare' })
+    expect(attr(span, 'http.response.header.cf-ray')).toEqual({
+      stringValue: '8f00000000000000-NRT',
+    })
+    expect(attr(span, 'http.response.header.hikari-origin-status')).toEqual({
+      stringValue: 'unreachable',
+    })
   })
 
   it('treats SITE_MAINTENANCE 503 responses as non-fault across REST and GraphQL', async () => {

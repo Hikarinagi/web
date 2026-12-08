@@ -111,6 +111,10 @@ async function outcomeOf(
   attributes[ATTR_OUTCOME] = outcome
   if (outcome === 'ok') return { status: 'ok', attributes }
   if (outcome === 'fault') {
+    for (const name of ['server', 'cf-ray', 'hikari-origin-status']) {
+      const value = response.headers.get(name)
+      if (value) attributes[`http.response.header.${name}`] = value
+    }
     return { status: 'error', message: code ?? `HTTP ${response.status}`, attributes }
   }
   return { status: 'unset', attributes }

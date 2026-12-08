@@ -182,6 +182,7 @@ export default defineNuxtConfig({
     },
     public: {
       apiBase: '/api/v3',
+      siteUrl: '',
       openApiBase: 'https://api.hikarinagi.org',
       wsBase: '',
       cdnHost: '',

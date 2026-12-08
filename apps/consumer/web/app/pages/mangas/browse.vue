@@ -18,6 +18,8 @@
     fatal: true,
     watch: [request],
   })
+  await redirectIfMerged(data)
+  watch(data, () => redirectIfMerged(data))
 
   function update(next: Partial<MangaBrowseState>) {
     void router.push(browseRoute({ ...state.value, ...next, page: next.page ?? 1 }))
@@ -32,5 +34,11 @@
 </script>
 
 <template>
-  <MangaBrowseShell v-if="data" :data="data" :pending="pending" :state="state" @update="update" />
+  <MangaBrowseShell
+    v-if="data?.list"
+    :data="data"
+    :pending="pending"
+    :state="state"
+    @update="update"
+  />
 </template>

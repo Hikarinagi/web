@@ -18,6 +18,16 @@ const PAGE_BFF_CACHE_HEADERS = {
   'private-no-store': 'private, no-store',
 } as const
 
+class PageRedirect extends Error {
+  constructor(readonly to: string) {
+    super(to)
+  }
+}
+
+export function redirectTo(to: string): never {
+  throw new PageRedirect(to)
+}
+
 export function definePageBffHandler<TData>(
   handler: PageBffHandler<TData>,
   options: PageBffOptions = {},
@@ -29,6 +39,7 @@ export function definePageBffHandler<TData>(
     try {
       return await handler(event)
     } catch (error) {
+      if (error instanceof PageRedirect) return { redirect_to: error.to } as never
       if (isBackendApiError(error)) {
         const redirect = options.mergedRedirect
         const mergedInto = redirect ? mergedIntoOf(error) : null
@@ -49,7 +60,7 @@ export function definePageBffHandler<TData>(
   })
 }
 
-function mergedIntoOf(error: { body: unknown }): number | null {
+export function mergedIntoOf(error: { body: unknown }): number | null {
   if (!isRecord(error.body)) return null
   const detail = isRecord(error.body.error) ? error.body.error : null
   if (!detail || detail.code !== 'WIKI_RESOURCE_MERGED') return null

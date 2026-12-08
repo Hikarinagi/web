@@ -9,6 +9,7 @@
   const id = Number(Array.isArray(route.params.id) ? route.params.id[0] : route.params.id)
 
   const { data } = await useHikariApiData(`/api/pages/light-novels/author/${id}`, { fatal: true })
+  await redirectIfMerged(data)
 
   const { t } = useLocaleText()
   useHikariSeoMeta({

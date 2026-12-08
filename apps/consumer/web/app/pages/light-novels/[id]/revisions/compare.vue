@@ -21,6 +21,7 @@
       data.value
         ? [data.value.title, t('wiki.history.compareTitle')]
         : t('wiki.history.compareTitle'),
+    noindex: true,
   })
 </script>
 

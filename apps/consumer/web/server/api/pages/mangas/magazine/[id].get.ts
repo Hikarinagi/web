@@ -29,4 +29,6 @@ async function handler(event: H3Event) {
 }
 
 export type MangaMagazinePageData = Awaited<ReturnType<typeof handler>>
-export default definePageBffHandler(handler)
+export default definePageBffHandler(handler, {
+  mergedRedirect: id => `/mangas/magazine/${id}`,
+})

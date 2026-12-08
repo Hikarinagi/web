@@ -29,4 +29,6 @@ async function handler(event: H3Event) {
 }
 
 export type BunkoPageData = Awaited<ReturnType<typeof handler>>
-export default definePageBffHandler(handler)
+export default definePageBffHandler(handler, {
+  mergedRedirect: id => `/light-novels/bunko/${id}`,
+})

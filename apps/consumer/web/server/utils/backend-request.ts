@@ -78,6 +78,7 @@ const AUTH_PATH_PREFIX = 'auth/'
 const UNAUTHENTICATED_STATUS = 401
 const EVENT_AUTH_CONTEXT_KEY = 'hikariBackendAuth'
 const REFRESH_RESULT_TTL = 10_000
+const ACCESS_TOKEN_EXPIRY_MARGIN = 60_000
 const REFRESH_REGISTRY_KEY = '__hikari_backend_refresh_registry__'
 
 function refreshRegistry(): Map<string, Promise<RefreshResult>> {
@@ -127,6 +128,13 @@ export async function requestBackendWithAuthRefresh<TData = unknown>(
   options: BackendRequestOptions,
 ): Promise<BackendFetchResponse<TData>> {
   const auth = getAuthContext(event)
+  const refreshFirst = shouldRefreshFirst(options.apiPath, auth.headers)
+  if (refreshFirst) {
+    await refreshBackendAuth(event, auth).catch((error: unknown) => {
+      console.warn(`[auth-refresh] refresh before request failed: ${String(error)}`)
+    })
+  }
+
   let response = await requestBackend<TData>(
     options.targetUrl,
     options.method,
@@ -137,7 +145,7 @@ export async function requestBackendWithAuthRefresh<TData = unknown>(
     options.signal,
   )
 
-  if (shouldRefresh(response, options.apiPath, auth.headers)) {
+  if (!refreshFirst && shouldRefresh(response, options.apiPath, auth.headers)) {
     const refreshed = await refreshBackendAuth(event, auth)
     if (refreshed) {
       if (response._data instanceof ReadableStream) await response._data.cancel()
@@ -305,6 +313,23 @@ function shouldRefresh(response: BackendFetchResponse, apiPath: string, headers:
     (response.status === UNAUTHENTICATED_STATUS ||
       response.headers.get(HIKARI_AUTH_STALE_HEADER) === '1')
   )
+}
+
+function shouldRefreshFirst(apiPath: string, headers: Headers) {
+  if (apiPath.startsWith(AUTH_PATH_PREFIX)) return false
+  const cookies = parseCookieHeader(headers.get(COOKIE_HEADER) ?? '')
+  if (!cookies.has(AUTH_REFRESH_TOKEN_COOKIE)) return false
+  const token = cookies.get(AUTH_ACCESS_TOKEN_COOKIE)
+  if (!token) return true
+  try {
+    const payload: unknown = JSON.parse(
+      Buffer.from(token.split('.')[1] ?? '', 'base64url').toString(),
+    )
+    const exp = payload && typeof payload === 'object' && 'exp' in payload ? payload.exp : null
+    return typeof exp === 'number' && exp * 1000 - Date.now() < ACCESS_TOKEN_EXPIRY_MARGIN
+  } catch {
+    return false
+  }
 }
 
 function getProxyHeaders(requestHeaders: Record<string, string | undefined>) {

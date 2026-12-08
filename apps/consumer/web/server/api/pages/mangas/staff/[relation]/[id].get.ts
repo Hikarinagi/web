@@ -36,4 +36,6 @@ async function handler(event: H3Event) {
 }
 
 export type MangaStaffCatalogPageData = Awaited<ReturnType<typeof handler>>
-export default definePageBffHandler(handler)
+export default definePageBffHandler(handler, {
+  mergedRedirect: (id, event) => `/mangas/${getRouterParam(event, 'relation')}/${id}`,
+})

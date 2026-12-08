@@ -27,6 +27,7 @@
   useHikariSeoMeta({
     title: () =>
       data.value ? [title.value, t('wiki.history.compareTitle')] : t('wiki.history.compareTitle'),
+    noindex: true,
   })
 </script>
 

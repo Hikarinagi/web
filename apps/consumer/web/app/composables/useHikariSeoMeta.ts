@@ -3,6 +3,7 @@ import { SITE_CONFIG } from '~/config/site'
 import {
   SEO_DESCRIPTION_MAX_LENGTH,
   buildSeoTitle,
+  canonicalPath,
   resolveSeoUrl,
   toSeoText,
   type SeoSource,
@@ -57,7 +58,15 @@ export function useHikariSeoMeta(input: HikariSeoMetaInput) {
   const description = computed(() =>
     toSeoText(toValue(input.description), { maxLength: SEO_DESCRIPTION_MAX_LENGTH }),
   )
-  const canonical = computed(() => resolveSeoUrl(toValue(input.path) ?? route.path, siteUrl.value))
+  const noindex = computed(() => Boolean(toValue(input.noindex)))
+  const address = computed(() =>
+    noindex.value
+      ? route.fullPath
+      : (toValue(input.path) ?? canonicalPath(route.path, route.query)),
+  )
+  const canonical = computed(() =>
+    noindex.value ? undefined : resolveSeoUrl(address.value, siteUrl.value),
+  )
   const ogServiceUrl = computed(() => String(config.public.ogServiceUrl || ''))
   const shareImage = computed(() => {
     const card = toValue(input.card)
@@ -66,7 +75,6 @@ export function useHikariSeoMeta(input: HikariSeoMetaInput) {
     if (card) return `${base}/og/${card.type}/${card.id}`
     return `${base}/og/default`
   })
-  const noindex = computed(() => Boolean(toValue(input.noindex)))
   const type = computed(() => toValue(input.type) ?? 'website')
 
   useSeoMeta({
@@ -75,7 +83,7 @@ export function useHikariSeoMeta(input: HikariSeoMetaInput) {
     ogTitle: () => title.value,
     ogDescription: () => description.value,
     ogImage: () => shareImage.value,
-    ogUrl: () => canonical.value,
+    ogUrl: () => resolveSeoUrl(address.value, siteUrl.value),
     ogType: () => type.value,
     twitterCard: () => (shareImage.value ? 'summary_large_image' : 'summary'),
     twitterTitle: () => title.value,
@@ -86,6 +94,7 @@ export function useHikariSeoMeta(input: HikariSeoMetaInput) {
 
   useHead(() => ({
     link: canonical.value ? [{ rel: 'canonical', href: canonical.value }] : [],
+    templateParams: { schemaOrg: { path: address.value } },
   }))
 
   const schema = toValue(input.schemaOrg)

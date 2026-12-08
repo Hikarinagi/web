@@ -1,17 +1,15 @@
-import { getQuery, getRouterParam, type H3Event } from 'h3'
+import { getRouterParam, type H3Event } from 'h3'
 import { fetchBackendData } from '../../../../../utils/backend-api'
 import { definePageBffHandler } from '../../../../../utils/page-bff'
+import { readRevisions } from '../../../../../utils/page-query'
 
 async function handler(event: H3Event) {
   const id = Number(getRouterParam(event, 'id'))
-  const query = getQuery(event)
+  const query = readRevisions(event)
 
   const [lightNovel, comparison] = await Promise.all([
     fetchBackendData(event, '/api/v3/light-novels/{id}', { path: { id } }),
-    fetchBackendData(event, '/api/v3/light-novels/{id}/comparison', {
-      path: { id },
-      query: { from: Number(query.from), to: Number(query.to) },
-    }),
+    fetchBackendData(event, '/api/v3/light-novels/{id}/comparison', { path: { id }, query }),
   ])
 
   return { title: lightNovel.name_cn || lightNovel.name, comparison }

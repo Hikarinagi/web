@@ -11,6 +11,7 @@
   const { data } = await useHikariApiData(`/api/pages/light-novels/illustrator/${id}`, {
     fatal: true,
   })
+  await redirectIfMerged(data)
 
   const { t } = useLocaleText()
   useHikariSeoMeta({

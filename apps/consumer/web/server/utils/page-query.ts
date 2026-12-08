@@ -10,3 +10,12 @@ export function readId(event: H3Event, key = 'id'): number {
   if (id === null) throw createError({ statusCode: 404, statusMessage: 'Not Found' })
   return id
 }
+
+export function readRevisions(event: H3Event): { from: number; to: number } {
+  const query = getQuery(event)
+  const from = readIdParam(query.from)
+  const to = readIdParam(query.to)
+  if (from === null || to === null)
+    throw createError({ statusCode: 404, statusMessage: 'Not Found' })
+  return { from, to }
+}

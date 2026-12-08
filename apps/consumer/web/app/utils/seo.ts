@@ -1,3 +1,5 @@
+import { readPageQuery } from '#shared/utils/query'
+
 export const SEO_TITLE_MAX_LENGTH = 90
 export const SEO_DESCRIPTION_MAX_LENGTH = 160
 export type SeoSource = string | null | undefined | readonly (string | null | undefined)[]
@@ -40,6 +42,12 @@ export function buildSeoTitle(source: SeoSource, siteName: string, options: SeoT
   if (!appendSiteName || title === siteName || title.endsWith(` - ${siteName}`)) return title
 
   return `${title} - ${siteName}`
+}
+
+export function canonicalPath(path: string, query: Record<string, unknown>) {
+  const page = readPageQuery(query)
+  const keys = Object.keys(query)
+  return page > 1 && keys.length === 1 && keys[0] === 'page' ? `${path}?page=${page}` : path
 }
 
 export function resolveSeoUrl(path: string | null | undefined, siteUrl: string) {

@@ -1,7 +1,7 @@
-import { createError, getQuery, getRouterParam, type H3Event } from 'h3'
-import { readPage } from '~/features/wiki/history'
+import { createError, getRouterParam, type H3Event } from 'h3'
 import { fetchBackendData } from '~~/server/utils/backend-api'
 import { definePageBffHandler } from '~~/server/utils/page-bff'
+import { readRevisions } from '~~/server/utils/page-query'
 import { wikiNames } from '~~/server/utils/wiki-names'
 
 async function handler(event: H3Event) {
@@ -9,11 +9,8 @@ async function handler(event: H3Event) {
   if (!Number.isInteger(id) || id < 1) {
     throw createError({ statusCode: 400, statusMessage: 'Bad Request' })
   }
-  const query = getQuery(event)
-  const [from, to] = [readPage(query.from), readPage(query.to)].sort((a, b) => a - b) as [
-    number,
-    number,
-  ]
+  const revisions = readRevisions(event)
+  const [from, to] = [revisions.from, revisions.to].sort((a, b) => a - b) as [number, number]
   const [comparison, entry, definitions] = await Promise.all([
     fetchBackendData(event, '/api/v3/wiki/entries/{id}/comparison', {
       path: { id },

@@ -15,6 +15,7 @@
     title: () =>
       data.value?.title ? [data.value.title, t('wiki.history.title')] : t('wiki.history.title'),
     type: 'profile',
+    noindex: true,
   })
 </script>
 

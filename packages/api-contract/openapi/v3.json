@@ -111871,6 +111871,29 @@
         ]
       }
     },
+    "/api/v3/reader/sessions/{id}": {
+      "delete": {
+        "operationId": "ReaderSessionController_release",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "ReaderSession"
+        ]
+      }
+    },
     "/api/v3/reader/settings": {
       "get": {
         "operationId": "ReaderController_getSettings",

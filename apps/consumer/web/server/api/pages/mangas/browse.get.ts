@@ -1,13 +1,12 @@
 import { getQuery, type H3Event } from 'h3'
-import { encodeTagGroup, readBrowseQuery, tagIdsOf } from '~/features/manga/explore'
+import { browseRoute, encodeTagGroup, readBrowseQuery, tagIdsOf } from '~/features/manga/explore'
 import { fetchBackendData } from '../../../utils/backend-api'
-import { definePageBffHandler } from '../../../utils/page-bff'
-
-type SelectedFilterLabel = { id: number; name: string }
+import { followIds, followTags, readFilterLabels } from '../../../utils/browse-filters'
+import { definePageBffHandler, redirectTo } from '../../../utils/page-bff'
 
 async function handler(event: H3Event) {
   const state = readBrowseQuery(getQuery(event))
-  const [list, histogram, genres, selected_filter_labels] = await Promise.all([
+  const [list, histogram, genres, tags, magazine] = await Promise.all([
     fetchBackendData(event, '/api/v3/mangas', {
       query: {
         page: state.page,
@@ -26,55 +25,32 @@ async function handler(event: H3Event) {
     }),
     fetchBackendData(event, '/api/v3/mangas/histogram', {}),
     fetchBackendData(event, '/api/v3/mangas/genres').catch(() => []),
-    readSelectedFilterLabels(event, state),
+    readFilterLabels(tagIdsOf(state.tag_groups), id =>
+      fetchBackendData(event, '/api/v3/tags/{id}', { path: { id } }),
+    ),
+    readFilterLabels(state.magazine_id ? [state.magazine_id] : [], id =>
+      fetchBackendData(event, '/api/v3/producers/{id}', { path: { id } }),
+    ),
   ])
+  if (tags.moved.size || magazine.moved.size) {
+    redirectTo(
+      browseRoute({
+        ...state,
+        tag_groups: followTags(state.tag_groups, tags.moved),
+        magazine_id: state.magazine_id
+          ? followIds([state.magazine_id], magazine.moved)[0]
+          : undefined,
+      }),
+    )
+  }
 
   return {
     list,
     histogram,
     genres: genres.map(genre => ({ key: genre.key, name: genre.name })),
-    selected_filter_labels,
+    selected_filter_labels: { tags: tags.labels, magazine: magazine.labels[0] ?? null },
     state,
   }
-}
-
-async function readSelectedFilterLabels(
-  event: H3Event,
-  state: ReturnType<typeof readBrowseQuery>,
-): Promise<{
-  tags: SelectedFilterLabel[]
-  magazine: SelectedFilterLabel | null
-}> {
-  const [tags, magazine] = await Promise.all([
-    readEntityLabels(tagIdsOf(state.tag_groups), id =>
-      fetchBackendData(event, '/api/v3/tags/{id}', { path: { id } }),
-    ),
-    state.magazine_id
-      ? fetchBackendData(event, '/api/v3/producers/{id}', { path: { id: state.magazine_id } })
-          .then(producer => ({ id: producer.id, name: producer.name }))
-          .catch(() => null)
-      : Promise.resolve<SelectedFilterLabel | null>(null),
-  ])
-
-  return { tags, magazine }
-}
-
-async function readEntityLabels(
-  ids: number[],
-  fetcher: (id: number) => Promise<{ id: number; name: string }>,
-): Promise<SelectedFilterLabel[]> {
-  const rows = await Promise.all(
-    [...new Set(ids)]
-      .filter(id => Number.isInteger(id) && id > 0)
-      .slice(0, 50)
-      .map(id =>
-        fetcher(id)
-          .then(entity => ({ id: entity.id, name: entity.name }))
-          .catch(() => null),
-      ),
-  )
-
-  return rows.filter((row): row is SelectedFilterLabel => !!row)
 }
 
 export type MangasBrowsePageData = Awaited<ReturnType<typeof handler>>

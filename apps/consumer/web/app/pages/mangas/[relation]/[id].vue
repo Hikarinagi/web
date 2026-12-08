@@ -22,6 +22,7 @@
   const { data } = await useHikariApiData(`/api/pages/mangas/staff/${relation}/${id}`, {
     fatal: true,
   })
+  await redirectIfMerged(data)
 
   useHikariSeoMeta({
     title: () =>

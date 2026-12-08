@@ -1,13 +1,12 @@
 import { getQuery, type H3Event } from 'h3'
-import { encodeTagGroup, readBrowseQuery, tagIdsOf } from '~/features/galgame/explore'
+import { browseRoute, encodeTagGroup, readBrowseQuery, tagIdsOf } from '~/features/galgame/explore'
 import { fetchBackendData } from '../../../utils/backend-api'
-import { definePageBffHandler } from '../../../utils/page-bff'
-
-type SelectedFilterLabel = { id: number; name: string }
+import { followIds, followTags, readFilterLabels } from '../../../utils/browse-filters'
+import { definePageBffHandler, redirectTo } from '../../../utils/page-bff'
 
 async function handler(event: H3Event) {
   const state = readBrowseQuery(getQuery(event))
-  const [list, histogram, selected_filter_labels] = await Promise.all([
+  const [list, histogram, producers, tags, staff] = await Promise.all([
     fetchBackendData(event, '/api/v3/galgames', {
       query: {
         page: state.page,
@@ -25,51 +24,37 @@ async function handler(event: H3Event) {
       },
     }),
     fetchBackendData(event, '/api/v3/galgames/histogram', {}),
-    readSelectedFilterLabels(event, state),
-  ])
-
-  return { list, histogram, selected_filter_labels, state }
-}
-
-async function readSelectedFilterLabels(
-  event: H3Event,
-  state: ReturnType<typeof readBrowseQuery>,
-): Promise<{
-  producers: SelectedFilterLabel[]
-  tags: SelectedFilterLabel[]
-  staff: SelectedFilterLabel[]
-}> {
-  const [producers, tags, staff] = await Promise.all([
-    readEntityLabels(state.producer_ids, id =>
+    readFilterLabels(state.producer_ids, id =>
       fetchBackendData(event, '/api/v3/producers/{id}', { path: { id } }),
     ),
-    readEntityLabels(tagIdsOf(state.tag_groups), id =>
+    readFilterLabels(tagIdsOf(state.tag_groups), id =>
       fetchBackendData(event, '/api/v3/tags/{id}', { path: { id } }),
     ),
-    readEntityLabels(state.staff_person_ids, id =>
+    readFilterLabels(state.staff_person_ids, id =>
       fetchBackendData(event, '/api/v3/people/{id}', { path: { id } }),
     ),
   ])
+  if (producers.moved.size || tags.moved.size || staff.moved.size) {
+    redirectTo(
+      browseRoute({
+        ...state,
+        producer_ids: followIds(state.producer_ids, producers.moved),
+        tag_groups: followTags(state.tag_groups, tags.moved),
+        staff_person_ids: followIds(state.staff_person_ids, staff.moved),
+      }),
+    )
+  }
 
-  return { producers, tags, staff }
-}
-
-async function readEntityLabels(
-  ids: number[],
-  fetcher: (id: number) => Promise<{ id: number; name: string }>,
-): Promise<SelectedFilterLabel[]> {
-  const rows = await Promise.all(
-    [...new Set(ids)]
-      .filter(id => Number.isInteger(id) && id > 0)
-      .slice(0, 50)
-      .map(id =>
-        fetcher(id)
-          .then(entity => ({ id: entity.id, name: entity.name }))
-          .catch(() => null),
-      ),
-  )
-
-  return rows.filter((row): row is SelectedFilterLabel => !!row)
+  return {
+    list,
+    histogram,
+    selected_filter_labels: {
+      producers: producers.labels,
+      tags: tags.labels,
+      staff: staff.labels,
+    },
+    state,
+  }
 }
 
 export type GalgamesBrowsePageData = Awaited<ReturnType<typeof handler>>

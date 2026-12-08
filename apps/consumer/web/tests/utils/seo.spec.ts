@@ -1,5 +1,39 @@
 import { describe, expect, it } from 'vitest'
-import { zhText } from '../../app/utils/seo'
+import { canonicalPath, resolveSeoUrl, zhText } from '../../app/utils/seo'
+
+describe('canonicalPath', () => {
+  it('keeps the page number of a plain paged list', () => {
+    expect(canonicalPath('/people/5/galgames', { page: '3' })).toBe('/people/5/galgames?page=3')
+  })
+
+  it('drops the first page and a page number that is not one', () => {
+    expect(canonicalPath('/people/5/galgames', { page: '1' })).toBe('/people/5/galgames')
+    expect(canonicalPath('/people/5/galgames', { page: 'x' })).toBe('/people/5/galgames')
+    expect(canonicalPath('/people/5/galgames', {})).toBe('/people/5/galgames')
+  })
+
+  it('collapses filtered, sorted and selected views onto the bare path', () => {
+    expect(canonicalPath('/galgames/browse', { page: '2', tag_groups: 'include.and.7' })).toBe(
+      '/galgames/browse',
+    )
+    expect(canonicalPath('/characters/7', { work: 'g1', spoiler: 'MINOR' })).toBe('/characters/7')
+  })
+})
+
+describe('resolveSeoUrl', () => {
+  it('joins a path to the site address', () => {
+    expect(resolveSeoUrl('/characters/7', 'https://www.hikarinagi.org')).toBe(
+      'https://www.hikarinagi.org/characters/7',
+    )
+    expect(resolveSeoUrl('/people/5/galgames?page=3', 'https://www.hikarinagi.org/')).toBe(
+      'https://www.hikarinagi.org/people/5/galgames?page=3',
+    )
+  })
+
+  it('gives nothing without a site address', () => {
+    expect(resolveSeoUrl('/characters/7', '')).toBe(undefined)
+  })
+})
 
 describe('zhText', () => {
   it('keeps Chinese text', () => {

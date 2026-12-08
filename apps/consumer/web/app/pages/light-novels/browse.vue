@@ -18,6 +18,8 @@
     fatal: true,
     watch: [request],
   })
+  await redirectIfMerged(data)
+  watch(data, () => redirectIfMerged(data))
 
   function update(next: Partial<LightNovelBrowseState>) {
     void router.push(browseRoute({ ...state.value, ...next, page: next.page ?? 1 }))
@@ -33,7 +35,7 @@
 
 <template>
   <LightNovelBrowseShell
-    v-if="data"
+    v-if="data?.list"
     :data="data"
     :pending="pending"
     :state="state"

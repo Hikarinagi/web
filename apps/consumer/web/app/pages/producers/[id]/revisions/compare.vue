@@ -20,6 +20,7 @@
         ? [data.value.title, t('wiki.history.compareTitle')]
         : t('wiki.history.compareTitle'),
     type: 'profile',
+    noindex: true,
   })
 </script>
 

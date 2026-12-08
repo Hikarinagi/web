@@ -10,6 +10,7 @@
   const mangaId = Number(Array.isArray(route.params.id) ? route.params.id[0] : route.params.id)
 
   const { data } = await useHikariApiData(`/api/pages/mangas/${mangaId}/rates`, { fatal: true })
+  await redirectIfMerged(data)
   useNsfwDetailGate(() => data.value?.manga.nsfw)
   const { items, total, pending, hasMore, filtered, loadMore, sort, status, score, spoiler } =
     useMangaRates(mangaId, data.value!.rates)

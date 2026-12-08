@@ -22,6 +22,7 @@
       data.value
         ? [data.value.display.title, t('wiki.history.snapshotTitle')]
         : t('wiki.history.snapshotTitle'),
+    noindex: true,
   })
 </script>
 
