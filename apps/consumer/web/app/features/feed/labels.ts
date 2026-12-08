@@ -1,4 +1,4 @@
-import type { BackendFeedItem, FeedGroup } from './feed'
+import type { BackendFeedItem, FeedStatusItem } from './feed'
 
 export function feedTypeLabel(item: BackendFeedItem): string {
   switch (item.type) {
@@ -32,14 +32,12 @@ export function finishHours(minutes: number): string | null {
   return translate('common.hours', { hours: Math.round(minutes / 60) })
 }
 
-export function feedGroupSummary(group: FeedGroup): string {
-  const n = group.items.length
-  const first = group.items[0]!
-  const allSame = group.items.every(item => item.status === first.status)
-  if (allSame)
+export function feedGroupSummary(group: FeedStatusItem): string {
+  const [status] = group.statuses
+  if (group.statuses.length === 1 && status)
     return translate('feed.groupSummary.same', {
-      verb: statusVerb(group.type, first.status),
-      count: n,
+      verb: statusVerb(group.type, status),
+      count: group.count,
     })
-  return translate('feed.groupSummary.mixed', { count: n })
+  return translate('feed.groupSummary.mixed', { count: group.count })
 }

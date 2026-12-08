@@ -4,16 +4,21 @@
   import { Eye, Heart, MessageSquare } from '@lucide/vue'
   import { timeFromNow } from '#imports'
   import { workPath } from '#shared/utils/work'
-  import type { BackendFeedItem } from '~/features/feed/feed'
-  import { feedTypeLabel, statusVerb } from '~/features/feed/labels'
+  import { isFeedStatusItem, type BackendFeedItem } from '~/features/feed/feed'
+  import { feedGroupSummary, feedTypeLabel, statusVerb } from '~/features/feed/labels'
 
   defineOptions({ name: 'SpaceFeedItem' })
 
   const props = defineProps<{ item: BackendFeedItem }>()
   const { t } = useLocaleText()
 
+  const batch = computed(() =>
+    isFeedStatusItem(props.item) && props.item.count > 1 ? props.item : null,
+  )
+
   const to = computed(() => {
     const item = props.item
+    if (batch.value) return null
     switch (item.type) {
       case 'post':
         return `/posts/${item.id}`
@@ -28,6 +33,7 @@
 
   const verb = computed(() => {
     const item = props.item
+    if (batch.value) return feedGroupSummary(batch.value)
     switch (item.type) {
       case 'post':
         return t('space.feed.published', { type: feedTypeLabel(item) })
@@ -49,6 +55,7 @@
 
   const work = computed(() => {
     const item = props.item
+    if (batch.value) return null
     if (item.type === 'light_novel_volume_rate') {
       return {
         cover: item.volume_ref.cover,
@@ -98,7 +105,7 @@
 
 <template>
   <Stack as="article" gap="sm" class="group relative border-b border-line py-4 last:border-b-0">
-    <NuxtLink :to="to" class="absolute inset-0" :aria-label="verb" />
+    <NuxtLink v-if="to" :to="to" class="absolute inset-0" :aria-label="verb" />
 
     <Inline gap="sm">
       <Text size="sm" tone="muted">{{ verb }}</Text>
@@ -126,6 +133,8 @@
         </Inline>
       </Stack>
     </Inline>
+
+    <SpaceFeedBatch v-else-if="batch" :item="batch" />
 
     <FeedItemPost v-else-if="item.type === 'post'" :item="item" />
 

@@ -1,7 +1,7 @@
 import { ChevronUp, RefreshCw } from '@lucide/vue'
 import { toast } from '@hina-ui/vue'
 import type { ComponentPublicInstance, Ref } from 'vue'
-import { clusterFeed, feedItemBlocksNsfw, foldFeed } from './feed'
+import { clusterFeed, feedRows, visibleFeedItems } from './feed'
 import { feedKey } from './height'
 import type { FeedSource } from './sources'
 import { useFeedRefreshSignal, useFeedStream } from './useFeedStream'
@@ -25,10 +25,8 @@ export function useFeedList(source: FeedSource, active: Ref<boolean>) {
   const pullOffset = ref(0)
   const topRefreshY = computed(() => (topRefreshOpen.value ? TOP_REFRESH_OFFSET : pullOffset.value))
   const showFooterLoading = computed(() => loading.value && !topRefreshOpen.value)
-  const visibleItems = computed(() =>
-    items.value.filter(item => !shouldBlockNsfw(feedItemBlocksNsfw(item))),
-  )
-  const displayRows = computed(() => clusterFeed(foldFeed(visibleItems.value)))
+  const visibleItems = computed(() => visibleFeedItems(items.value, shouldBlockNsfw))
+  const displayRows = computed(() => clusterFeed(feedRows(visibleItems.value)))
   const emptyText = computed(() => source.emptyText)
   const sentinel = ref<ComponentPublicInstance | null>(null)
   const cacheKey = `${source.storeId}:${source.key}`

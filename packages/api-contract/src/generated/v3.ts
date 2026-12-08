@@ -23001,15 +23001,26 @@ export interface components {
         };
         FeedGalgameStatusItemDto: {
             author: components["schemas"]["UserRefDto"] | null;
+            /** @description Works the member marked in this batch */
+            count: number;
             id: number;
             /** Format: date-time */
             sort_time: string;
-            /** @enum {string} */
+            /**
+             * @description Status of the latest work in the batch
+             * @enum {string}
+             */
             status: "GOING" | "COMPLETED" | "ON_HOLD" | "DROPPED" | "PLAN";
+            /** @description Distinct statuses in the batch */
+            statuses: ("GOING" | "COMPLETED" | "ON_HOLD" | "DROPPED" | "PLAN")[];
+            /** @description Play time of the latest work in the batch */
             time_to_finish_minutes: number;
             /** @enum {string} */
             type: "galgame_status";
+            /** @description Latest work in the batch */
             work_ref: components["schemas"]["FeedWorkRefDto"];
+            /** @description Latest works of the batch, newest first, at most 12 */
+            works: components["schemas"]["FeedStatusWorkDto"][];
         };
         FeedHotCommentDto: {
             author: components["schemas"]["UserRefDto"];
@@ -23040,15 +23051,26 @@ export interface components {
         };
         FeedLightNovelStatusItemDto: {
             author: components["schemas"]["UserRefDto"] | null;
+            /** @description Works the member marked in this batch */
+            count: number;
             id: number;
             /** Format: date-time */
             sort_time: string;
-            /** @enum {string} */
+            /**
+             * @description Status of the latest work in the batch
+             * @enum {string}
+             */
             status: "GOING" | "COMPLETED" | "ON_HOLD" | "DROPPED" | "PLAN";
+            /** @description Distinct statuses in the batch */
+            statuses: ("GOING" | "COMPLETED" | "ON_HOLD" | "DROPPED" | "PLAN")[];
+            /** @description Reading time of the latest work in the batch */
             time_to_finish_minutes: number;
             /** @enum {string} */
             type: "light_novel_status";
+            /** @description Latest work in the batch */
             work_ref: components["schemas"]["FeedWorkRefDto"];
+            /** @description Latest works of the batch, newest first, at most 12 */
+            works: components["schemas"]["FeedStatusWorkDto"][];
         };
         FeedLightNovelVolumeRateItemDto: {
             author: components["schemas"]["UserRefDto"] | null;
@@ -23088,14 +23110,24 @@ export interface components {
         };
         FeedMangaStatusItemDto: {
             author: components["schemas"]["UserRefDto"] | null;
+            /** @description Works the member marked in this batch */
+            count: number;
             id: number;
             /** Format: date-time */
             sort_time: string;
-            /** @enum {string} */
+            /**
+             * @description Status of the latest work in the batch
+             * @enum {string}
+             */
             status: "GOING" | "COMPLETED" | "ON_HOLD" | "DROPPED" | "PLAN";
+            /** @description Distinct statuses in the batch */
+            statuses: ("GOING" | "COMPLETED" | "ON_HOLD" | "DROPPED" | "PLAN")[];
             /** @enum {string} */
             type: "manga_status";
+            /** @description Latest work in the batch */
             work_ref: components["schemas"]["FeedWorkRefDto"];
+            /** @description Latest works of the batch, newest first, at most 12 */
+            works: components["schemas"]["FeedStatusWorkDto"][];
         };
         FeedPostItemDto: {
             author: components["schemas"]["UserRefDto"] | null;
@@ -23118,6 +23150,13 @@ export interface components {
             type: "post";
             view_count: number;
             work_refs: components["schemas"]["FeedWorkRefDto"][];
+        };
+        FeedStatusWorkDto: {
+            /** @enum {string} */
+            status: "GOING" | "COMPLETED" | "ON_HOLD" | "DROPPED" | "PLAN";
+            /** @description Null for manga */
+            time_to_finish_minutes: number | null;
+            work_ref: components["schemas"]["FeedWorkRefDto"];
         };
         FeedVolumeRefDto: {
             /** @description Cover of this volume itself; empty when the volume has none */

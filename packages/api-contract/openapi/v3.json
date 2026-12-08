@@ -24737,6 +24737,10 @@
             "nullable": true,
             "type": "object"
           },
+          "count": {
+            "description": "Works the member marked in this batch",
+            "type": "number"
+          },
           "id": {
             "type": "number"
           },
@@ -24745,6 +24749,7 @@
             "type": "string"
           },
           "status": {
+            "description": "Status of the latest work in the batch",
             "enum": [
               "GOING",
               "COMPLETED",
@@ -24754,7 +24759,22 @@
             ],
             "type": "string"
           },
+          "statuses": {
+            "description": "Distinct statuses in the batch",
+            "items": {
+              "enum": [
+                "GOING",
+                "COMPLETED",
+                "ON_HOLD",
+                "DROPPED",
+                "PLAN"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
           "time_to_finish_minutes": {
+            "description": "Play time of the latest work in the batch",
             "type": "number"
           },
           "type": {
@@ -24764,7 +24784,19 @@
             "type": "string"
           },
           "work_ref": {
-            "$ref": "#/components/schemas/FeedWorkRefDto"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FeedWorkRefDto"
+              }
+            ],
+            "description": "Latest work in the batch"
+          },
+          "works": {
+            "description": "Latest works of the batch, newest first, at most 12",
+            "items": {
+              "$ref": "#/components/schemas/FeedStatusWorkDto"
+            },
+            "type": "array"
           }
         },
         "required": [
@@ -24774,7 +24806,10 @@
           "type",
           "status",
           "time_to_finish_minutes",
-          "work_ref"
+          "work_ref",
+          "count",
+          "statuses",
+          "works"
         ],
         "type": "object"
       },
@@ -24892,6 +24927,10 @@
             "nullable": true,
             "type": "object"
           },
+          "count": {
+            "description": "Works the member marked in this batch",
+            "type": "number"
+          },
           "id": {
             "type": "number"
           },
@@ -24900,6 +24939,7 @@
             "type": "string"
           },
           "status": {
+            "description": "Status of the latest work in the batch",
             "enum": [
               "GOING",
               "COMPLETED",
@@ -24909,7 +24949,22 @@
             ],
             "type": "string"
           },
+          "statuses": {
+            "description": "Distinct statuses in the batch",
+            "items": {
+              "enum": [
+                "GOING",
+                "COMPLETED",
+                "ON_HOLD",
+                "DROPPED",
+                "PLAN"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
           "time_to_finish_minutes": {
+            "description": "Reading time of the latest work in the batch",
             "type": "number"
           },
           "type": {
@@ -24919,7 +24974,19 @@
             "type": "string"
           },
           "work_ref": {
-            "$ref": "#/components/schemas/FeedWorkRefDto"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FeedWorkRefDto"
+              }
+            ],
+            "description": "Latest work in the batch"
+          },
+          "works": {
+            "description": "Latest works of the batch, newest first, at most 12",
+            "items": {
+              "$ref": "#/components/schemas/FeedStatusWorkDto"
+            },
+            "type": "array"
           }
         },
         "required": [
@@ -24929,7 +24996,10 @@
           "type",
           "status",
           "time_to_finish_minutes",
-          "work_ref"
+          "work_ref",
+          "count",
+          "statuses",
+          "works"
         ],
         "type": "object"
       },
@@ -25086,6 +25156,10 @@
             "nullable": true,
             "type": "object"
           },
+          "count": {
+            "description": "Works the member marked in this batch",
+            "type": "number"
+          },
           "id": {
             "type": "number"
           },
@@ -25094,6 +25168,7 @@
             "type": "string"
           },
           "status": {
+            "description": "Status of the latest work in the batch",
             "enum": [
               "GOING",
               "COMPLETED",
@@ -25103,6 +25178,20 @@
             ],
             "type": "string"
           },
+          "statuses": {
+            "description": "Distinct statuses in the batch",
+            "items": {
+              "enum": [
+                "GOING",
+                "COMPLETED",
+                "ON_HOLD",
+                "DROPPED",
+                "PLAN"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
           "type": {
             "enum": [
               "manga_status"
@@ -25110,7 +25199,19 @@
             "type": "string"
           },
           "work_ref": {
-            "$ref": "#/components/schemas/FeedWorkRefDto"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FeedWorkRefDto"
+              }
+            ],
+            "description": "Latest work in the batch"
+          },
+          "works": {
+            "description": "Latest works of the batch, newest first, at most 12",
+            "items": {
+              "$ref": "#/components/schemas/FeedStatusWorkDto"
+            },
+            "type": "array"
           }
         },
         "required": [
@@ -25119,7 +25220,10 @@
           "author",
           "type",
           "status",
-          "work_ref"
+          "work_ref",
+          "count",
+          "statuses",
+          "works"
         ],
         "type": "object"
       },
@@ -25234,6 +25338,34 @@
           "work_refs",
           "poll",
           "lottery"
+        ],
+        "type": "object"
+      },
+      "FeedStatusWorkDto": {
+        "properties": {
+          "status": {
+            "enum": [
+              "GOING",
+              "COMPLETED",
+              "ON_HOLD",
+              "DROPPED",
+              "PLAN"
+            ],
+            "type": "string"
+          },
+          "time_to_finish_minutes": {
+            "description": "Null for manga",
+            "nullable": true,
+            "type": "number"
+          },
+          "work_ref": {
+            "$ref": "#/components/schemas/FeedWorkRefDto"
+          }
+        },
+        "required": [
+          "status",
+          "time_to_finish_minutes",
+          "work_ref"
         ],
         "type": "object"
       },
