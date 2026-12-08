@@ -28074,18 +28074,8 @@ export interface components {
              * @enum {string}
              */
             type: "galgame" | "light_novel" | "manga" | "character" | "person" | "producer";
-            /** @description Signed download address of a gzip compressed NDJSON file whose every line is an OpenCatalogSnapshotItemDto, the schema the operation names in x-snapshot-line; it expires after an hour */
+            /** @description Signed download address of a gzip compressed NDJSON file, one resource per line in ascending ID order. Each line is the same object the detail endpoint of its type returns, the schema x-snapshot-line names under that type. A client without the full tier gets no NSFW or otome works. The address expires after an hour */
             url: string;
-        };
-        OpenCatalogSnapshotItemDto: {
-            /** @description Other names */
-            aliases: string[];
-            /** @description Resource ID; read the resource detail with it */
-            id: number;
-            /** @description Original name */
-            title: string;
-            /** @description Chinese name */
-            trans_title: string | null;
         };
         OpenCharacterAppearanceDto: {
             /** @description An appearance whose label is an unpublished record; the name may be a spoiler, and the caller decides whether to show it */

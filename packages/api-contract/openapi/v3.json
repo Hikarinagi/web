@@ -44427,7 +44427,7 @@
             "type": "string"
           },
           "url": {
-            "description": "Signed download address of a gzip compressed NDJSON file whose every line is an OpenCatalogSnapshotItemDto, the schema the operation names in x-snapshot-line; it expires after an hour",
+            "description": "Signed download address of a gzip compressed NDJSON file, one resource per line in ascending ID order. Each line is the same object the detail endpoint of its type returns, the schema x-snapshot-line names under that type. A client without the full tier gets no NSFW or otome works. The address expires after an hour",
             "type": "string"
           }
         },
@@ -44436,37 +44436,6 @@
           "url",
           "count",
           "bytes"
-        ],
-        "type": "object"
-      },
-      "OpenCatalogSnapshotItemDto": {
-        "properties": {
-          "aliases": {
-            "description": "Other names",
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "id": {
-            "description": "Resource ID; read the resource detail with it",
-            "type": "number"
-          },
-          "title": {
-            "description": "Original name",
-            "type": "string"
-          },
-          "trans_title": {
-            "description": "Chinese name",
-            "nullable": true,
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "title",
-          "trans_title",
-          "aliases"
         ],
         "type": "object"
       },
@@ -106608,7 +106577,24 @@
           "catalog:sync"
         ],
         "x-snapshot-line": {
-          "$ref": "#/components/schemas/OpenCatalogSnapshotItemDto"
+          "character": {
+            "$ref": "#/components/schemas/OpenCharacterDetailDto"
+          },
+          "galgame": {
+            "$ref": "#/components/schemas/OpenGalgameDetailDto"
+          },
+          "light_novel": {
+            "$ref": "#/components/schemas/OpenLightNovelDetailDto"
+          },
+          "manga": {
+            "$ref": "#/components/schemas/OpenMangaDetailDto"
+          },
+          "person": {
+            "$ref": "#/components/schemas/OpenPersonDetailDto"
+          },
+          "producer": {
+            "$ref": "#/components/schemas/OpenProducerDetailDto"
+          }
         }
       }
     },
