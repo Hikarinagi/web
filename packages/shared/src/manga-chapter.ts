@@ -1,4 +1,4 @@
-import { volumeSetKey, type VolumeSetRef } from './volume-set'
+import type { VolumeSetRef } from './volume-set'
 
 export type MangaChapterKind = 'SERIALIZATION' | 'EXTRA' | 'ONESHOT' | 'VOLUME'
 
@@ -11,15 +11,6 @@ export interface MangaChapterLabelSource {
   title: string | null
   ordinal?: number | null
   volume_set?: VolumeSetRef | null
-}
-
-export interface MangaChapterOrderSource {
-  id: number
-  chapter_type: MangaChapterKind
-  chapter_number: string | null
-  volume_number: number | null
-  sort_key: number
-  volume_set?: Pick<VolumeSetRef, 'id' | 'original'> | null
 }
 
 export const MANGA_READING_UNITS: readonly MangaReadingUnit[] = ['chapter', 'volume', 'extra']
@@ -73,62 +64,6 @@ export function mangaChapterHeading(item: MangaChapterLabelSource): string {
   if (!title || mangaReadingUnit(item.chapter_type) === 'extra') return label
   if (mangaChapterLabel({ ...item, volume_set: null }).startsWith(title)) return label
   return `${label}　${title}`
-}
-
-function numeric(value: string | null): number {
-  const parsed = value === null ? Number.NaN : Number.parseFloat(value)
-  return Number.isFinite(parsed) ? parsed : Number.POSITIVE_INFINITY
-}
-
-function within(a: number, b: number): number {
-  if (a === b) return 0
-  return a < b ? -1 : 1
-}
-
-export function mangaChapterCompare(
-  a: MangaChapterOrderSource,
-  b: MangaChapterOrderSource,
-): number {
-  const unitA = mangaReadingUnit(a.chapter_type)
-  const unitB = mangaReadingUnit(b.chapter_type)
-  if (unitA !== unitB) {
-    return MANGA_READING_UNITS.indexOf(unitA) - MANGA_READING_UNITS.indexOf(unitB)
-  }
-  const primary =
-    unitA === 'chapter'
-      ? within(numeric(a.chapter_number), numeric(b.chapter_number))
-      : unitA === 'volume'
-        ? within(volumeSetKey(a), volumeSetKey(b)) ||
-          within(
-            a.volume_number ?? Number.POSITIVE_INFINITY,
-            b.volume_number ?? Number.POSITIVE_INFINITY,
-          )
-        : 0
-  return primary || within(a.sort_key, b.sort_key) || a.id - b.id
-}
-
-function ordinalKey(item: MangaChapterOrderSource & { title: string | null }): string {
-  const unit = mangaReadingUnit(item.chapter_type)
-  if (unit === 'chapter' && item.chapter_number) {
-    return `chapter:${mangaChapterNumber(item.chapter_number)}`
-  }
-  if (unit === 'volume' && item.volume_number != null)
-    return `volume:${volumeSetKey(item)}:${item.volume_number}`
-  return `${unit}:title:${item.title?.trim() ?? ''}`
-}
-
-export function mangaChapterOrdinals(
-  items: (MangaChapterOrderSource & { title: string | null })[],
-): Map<number, number> {
-  const counts = new Map<string, number>()
-  const ordinals = new Map<number, number>()
-  for (const item of [...items].sort(mangaChapterCompare)) {
-    const key = ordinalKey(item)
-    const ordinal = (counts.get(key) ?? 0) + 1
-    counts.set(key, ordinal)
-    ordinals.set(item.id, ordinal)
-  }
-  return ordinals
 }
 
 function escaped(text: string): string {

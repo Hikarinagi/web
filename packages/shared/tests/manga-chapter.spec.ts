@@ -1,9 +1,7 @@
 import {
-  mangaChapterCompare,
   mangaChapterHeading,
   mangaChapterLabel,
   mangaChapterNumber,
-  mangaChapterOrdinals,
   mangaChapterTitle,
   mangaReadingUnit,
   type MangaChapterKind,
@@ -116,66 +114,6 @@ describe('mangaChapterHeading', () => {
         volume_set: { id: 70, name: '完全版', original: false },
       }),
     ).toBe('完全版 総集編')
-  })
-})
-
-describe('mangaChapterCompare', () => {
-  it('orders units, then chapters by number, volumes by volume and extras by position', () => {
-    const list = [
-      item(1, 'EXTRA', { title: 'b', sort_key: 9 }),
-      item(2, 'VOLUME', { volume_number: 2, sort_key: 1 }),
-      item(3, 'SERIALIZATION', { chapter_number: '10', sort_key: 1 }),
-      item(4, 'SERIALIZATION', { chapter_number: '9.5', sort_key: 50 }),
-      item(5, 'VOLUME', { volume_number: 1, sort_key: 7 }),
-      item(6, 'EXTRA', { title: 'a', sort_key: 2 }),
-      item(7, 'SERIALIZATION', { chapter_number: '02', sort_key: 3 }),
-    ]
-    expect([...list].sort(mangaChapterCompare).map(entry => entry.id)).toEqual([
-      7, 4, 3, 5, 2, 6, 1,
-    ])
-  })
-
-  it('keeps the volumes of the original set ahead and the volumes of each other set together', () => {
-    const original = { id: 69, original: true }
-    const reissue = { id: 70, original: false }
-    const list = [
-      { ...item(1, 'VOLUME', { volume_number: 1 }), volume_set: reissue },
-      { ...item(2, 'VOLUME', { volume_number: 2 }), volume_set: original },
-      { ...item(3, 'VOLUME', { volume_number: 1 }), volume_set: original },
-      { ...item(4, 'VOLUME', { volume_number: 2 }), volume_set: reissue },
-      item(5, 'VOLUME', { volume_number: 3 }),
-    ]
-    expect([...list].sort(mangaChapterCompare).map(entry => entry.id)).toEqual([3, 2, 5, 1, 4])
-  })
-})
-
-describe('mangaChapterOrdinals', () => {
-  it('numbers repeats in unit order', () => {
-    const ordinals = mangaChapterOrdinals([
-      item(1, 'SERIALIZATION', { chapter_number: '8', sort_key: 20 }),
-      item(2, 'SERIALIZATION', { chapter_number: '08', sort_key: 10 }),
-      item(3, 'EXTRA', { title: '动画宣传', sort_key: 5 }),
-      item(4, 'EXTRA', { title: '动画宣传', sort_key: 9 }),
-      item(5, 'SERIALIZATION', { chapter_number: '6.1' }),
-      item(6, 'SERIALIZATION', { chapter_number: '6.10' }),
-    ])
-    expect(ordinals.get(2)).toBe(1)
-    expect(ordinals.get(1)).toBe(2)
-    expect(ordinals.get(3)).toBe(1)
-    expect(ordinals.get(4)).toBe(2)
-    expect(ordinals.get(5)).toBe(1)
-    expect(ordinals.get(6)).toBe(1)
-  })
-
-  it('counts a volume number once in each set', () => {
-    const ordinals = mangaChapterOrdinals([
-      { ...item(1, 'VOLUME', { volume_number: 1 }), volume_set: { id: 69, original: true } },
-      { ...item(2, 'VOLUME', { volume_number: 1 }), volume_set: { id: 70, original: false } },
-      { ...item(3, 'VOLUME', { volume_number: 1, sort_key: 9 }), volume_set: null },
-    ])
-    expect(ordinals.get(1)).toBe(1)
-    expect(ordinals.get(2)).toBe(1)
-    expect(ordinals.get(3)).toBe(2)
   })
 })
 
