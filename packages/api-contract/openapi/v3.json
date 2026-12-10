@@ -13107,130 +13107,6 @@
         ],
         "type": "object"
       },
-      "ChangeRequestSourceDto": {
-        "properties": {
-          "excluded": {
-            "type": "boolean"
-          },
-          "outcome": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/DiscoveryOutcome"
-              }
-            ],
-            "nullable": true
-          },
-          "reasons": {
-            "items": {
-              "$ref": "#/components/schemas/DiscoveryReasonDto"
-            },
-            "type": "array"
-          },
-          "records": {
-            "items": {
-              "$ref": "#/components/schemas/ChangeRequestSourceRecordDto"
-            },
-            "type": "array"
-          },
-          "section": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/DiscoverySection"
-              }
-            ]
-          },
-          "work_id": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "work_id",
-          "section",
-          "outcome",
-          "excluded",
-          "reasons",
-          "records"
-        ],
-        "type": "object"
-      },
-      "ChangeRequestSourceFieldDto": {
-        "properties": {
-          "field": {
-            "enum": [
-              "title",
-              "volume",
-              "label",
-              "author",
-              "staff",
-              "publisher",
-              "brand",
-              "date",
-              "isbn",
-              "jan",
-              "ndc",
-              "platforms",
-              "price",
-              "cover",
-              "homepage"
-            ],
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "field",
-          "value"
-        ],
-        "type": "object"
-      },
-      "ChangeRequestSourceRecordDto": {
-        "properties": {
-          "fields": {
-            "description": "Fields this record provides, with their values",
-            "items": {
-              "$ref": "#/components/schemas/ChangeRequestSourceFieldDto"
-            },
-            "type": "array"
-          },
-          "first_hand": {
-            "type": "boolean"
-          },
-          "first_seen_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "last_seen_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "source": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/DiscoverySourceKey"
-              }
-            ]
-          },
-          "title": {
-            "type": "string"
-          },
-          "url": {
-            "nullable": true,
-            "type": "string"
-          }
-        },
-        "required": [
-          "source",
-          "first_hand",
-          "title",
-          "url",
-          "fields",
-          "first_seen_at",
-          "last_seen_at"
-        ],
-        "type": "object"
-      },
       "ChangeUsernameDto": {
         "properties": {
           "username": {
@@ -67083,8 +66959,8 @@
           "status": {
             "enum": [
               "REJECTED",
-              "PUBLISHED",
               "PENDING",
+              "PUBLISHED",
               "DRAFT"
             ],
             "type": "string"
@@ -91587,39 +91463,6 @@
         },
         "tags": [
           "articles"
-        ]
-      }
-    },
-    "/api/v3/change-requests/{id}/sources": {
-      "get": {
-        "operationId": "ChangeRequestSourceController_sources",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/ChangeRequestSourceDto"
-                  },
-                  "type": "array"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "change-requests"
         ]
       }
     },

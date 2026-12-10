@@ -716,7 +716,6 @@ export const code = {
     postWrite: '发帖',
     articleWrite: '发表文章',
     commentWrite: '评论',
-    changeRequestWrite: 'wiki 贡献',
     checkIn: '签到',
     likeArticle: '点赞文章',
     likePost: '点赞帖子',

@@ -7717,22 +7717,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v3/change-requests/{id}/sources": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["ChangeRequestSourceController_sources"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v3/characters": {
         parameters: {
             query?: never;
@@ -20137,31 +20121,6 @@ export interface components {
             statement: number;
             /** @description Only the fields given change: a field left out keeps its value, target and media_id included, and a field given as null is cleared */
             value?: components["schemas"]["ValueInputDto"];
-        };
-        ChangeRequestSourceDto: {
-            excluded: boolean;
-            outcome: components["schemas"]["DiscoveryOutcome"] | null;
-            reasons: components["schemas"]["DiscoveryReasonDto"][];
-            records: components["schemas"]["ChangeRequestSourceRecordDto"][];
-            section: components["schemas"]["DiscoverySection"];
-            work_id: number;
-        };
-        ChangeRequestSourceFieldDto: {
-            /** @enum {string} */
-            field: "title" | "volume" | "label" | "author" | "staff" | "publisher" | "brand" | "date" | "isbn" | "jan" | "ndc" | "platforms" | "price" | "cover" | "homepage";
-            value: string;
-        };
-        ChangeRequestSourceRecordDto: {
-            /** @description Fields this record provides, with their values */
-            fields: components["schemas"]["ChangeRequestSourceFieldDto"][];
-            first_hand: boolean;
-            /** Format: date-time */
-            first_seen_at: string;
-            /** Format: date-time */
-            last_seen_at: string;
-            source: components["schemas"]["DiscoverySourceKey"];
-            title: string;
-            url: string | null;
         };
         ChangeUsernameDto: {
             username: string;
@@ -33903,7 +33862,7 @@ export interface components {
         };
         UpdateWikiStatusDto: {
             /** @enum {string} */
-            status: "REJECTED" | "PUBLISHED" | "PENDING" | "DRAFT";
+            status: "REJECTED" | "PENDING" | "PUBLISHED" | "DRAFT";
         };
         UpdateWorkbenchPolicyDto: {
             ai: components["schemas"]["WorkbenchAiPolicyInputDto"];
@@ -47903,27 +47862,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ArticleWorkRatesDto"][];
-                };
-            };
-        };
-    };
-    ChangeRequestSourceController_sources: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ChangeRequestSourceDto"][];
                 };
             };
         };
