@@ -12,7 +12,8 @@
     },
     "./eslint/service-files": "./eslint/service-files.mjs",
     "./eslint/i18n": "./eslint/i18n.mjs",
-    "./eslint/ui": "./eslint/ui.mjs"
+    "./eslint/ui": "./eslint/ui.mjs",
+    "./eslint/wiki-boundary": "./eslint/wiki-boundary.mjs"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

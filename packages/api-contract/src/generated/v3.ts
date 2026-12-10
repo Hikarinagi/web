@@ -21516,7 +21516,7 @@ export interface components {
         DirectEditDto: {
             resource_id: number;
             /** @enum {string} */
-            resource_type: "PERSON" | "CHARACTER" | "LIGHT_NOVEL" | "MANGA" | "PRODUCER" | "GALGAME" | "LIGHT_NOVEL_VOLUME" | "MANGA_VOLUME" | "MANGA_CHAPTER" | "TAG";
+            resource_type: "PERSON" | "CHARACTER" | "LIGHT_NOVEL" | "MANGA" | "GALGAME" | "LIGHT_NOVEL_VOLUME" | "MANGA_VOLUME" | "MANGA_CHAPTER" | "PRODUCER" | "TAG";
             snapshot: {
                 [key: string]: unknown;
             };
@@ -36405,7 +36405,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                key: "STEAM" | "DLSITE" | "PUBLISHER" | "VNDB" | "BANGUMI" | "MOEPEDIA" | "OFFICIAL_PAGE" | "BRAND_LIST" | "JPRO" | "OPENBD" | "NDL" | "EROGAMESCAPE" | "SEIYA";
+                key: "VNDB" | "PUBLISHER" | "STEAM" | "DLSITE" | "MOEPEDIA" | "OFFICIAL_PAGE" | "BRAND_LIST" | "JPRO" | "BANGUMI" | "OPENBD" | "NDL" | "EROGAMESCAPE" | "SEIYA";
             };
             cookie?: never;
         };
@@ -36430,7 +36430,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                key: "STEAM" | "DLSITE" | "PUBLISHER" | "VNDB" | "BANGUMI" | "MOEPEDIA" | "OFFICIAL_PAGE" | "BRAND_LIST" | "JPRO" | "OPENBD" | "NDL" | "EROGAMESCAPE" | "SEIYA";
+                key: "VNDB" | "PUBLISHER" | "STEAM" | "DLSITE" | "MOEPEDIA" | "OFFICIAL_PAGE" | "BRAND_LIST" | "JPRO" | "BANGUMI" | "OPENBD" | "NDL" | "EROGAMESCAPE" | "SEIYA";
             };
             cookie?: never;
         };
