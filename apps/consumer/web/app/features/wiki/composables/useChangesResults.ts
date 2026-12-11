@@ -14,7 +14,7 @@ export function useChangesResults<TData extends { state: ChangesState }>(initial
   const pendingState = shallowRef<ChangesState>(readChangesQuery(route.query))
   const request = computed(() => changesBff(pendingState.value))
   const { data, error, execute } = useHikariApiData<TData>(request, {
-    key: 'wiki-changes-results',
+    key: `wiki-changes-results:${useId()}`,
     immediate: false,
     watch: false,
   })
