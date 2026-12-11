@@ -95,7 +95,7 @@
     </WikiPageHead>
     <PageBody>
       <Panel :title="t('wiki.merge.compare')" :padded="false">
-        <Table class="hikari-panel-table">
+        <Table>
           <TableHeader>
             <TableRow>
               <TableHead>{{ t('wiki.merge.property') }}</TableHead>
