@@ -1,42 +1,6 @@
 [
   {
-    "file": "app/components/developer/landing/Hero.vue",
-    "gap": "Text 的 tone、weight 没有 inherit 档：标题打字效果的两个 span 要沿用 Heading 的等宽字体、特粗字重与颜色。"
-  },
-  {
-    "file": "app/components/galgame/downloads/game/Note.vue",
-    "gap": "Text 的 tone、weight 没有 inherit 档：加粗的 strong 要沿用外层的弱化色调并按浏览器的 bolder 加粗，Text 的字重最高只到 semibold。"
-  },
-  {
     "file": "app/components/light-novel-reader/desktop/Column.vue",
-    "gap": "Splitter 的面板尺寸只接受百分比：侧栏的调宽把手要按像素把侧栏调到 240 至 400 像素。"
-  },
-  {
-    "file": "app/components/light-novel-reader/settings/Fonts.vue",
-    "gap": "Text 的 tone、weight 没有 inherit 档：字体选项的 span 只设字体族，颜色与字重要随 SegmentedControl 选项的选中状态变化。"
-  },
-  {
-    "file": "app/components/light-novel-reader/stage/Footnote.vue",
-    "gap": "Prose 没有 html 属性，文档也未说明 as-child 写法：注释 HTML 写成 <Prose v-html> 时服务端渲染会丢掉内容，只能放在 as-child 下的 div 上。"
-  },
-  {
-    "file": "app/components/lottery/Card.vue",
-    "gap": "没有整卡点击层：抽奖卡片整张可点，卡内又有参加、领取按钮，Card as=\"button\" 里不能再放按钮，Button 又总会绘制状态层与波纹。"
-  },
-  {
-    "file": "app/components/user/Name.vue",
-    "gap": "Text 的 tone、weight 没有 inherit 档：名字、@用户名与占位要沿用调用方写在 UserName 上的颜色与字重。"
-  },
-  {
-    "file": "app/components/wiki/field/Clauses.vue",
-    "gap": "Prose 没有 html 属性，文档也未说明 as-child 写法：条文 HTML 写成 <Prose v-html> 时服务端渲染会丢掉内容，只能放在 as-child 下的 div 上。"
-  },
-  {
-    "file": "app/components/wiki/rules/Book.vue",
-    "gap": "Prose 没有 html 属性，文档也未说明 as-child 写法：章节导语 HTML 写成 <Prose v-html> 时服务端渲染会丢掉内容，只能放在 as-child 下的 div 上。"
-  },
-  {
-    "file": "app/components/wiki/rules/Clause.vue",
-    "gap": "Prose 没有 html 属性，文档也未说明 as-child 写法：条文 HTML 写成 <Prose v-html> 时服务端渲染会丢掉内容（实测编辑规范页的条文变空），只能放在 as-child 下的 div 上。"
+    "gap": "Splitter 表达不了可开合的停靠侧栏：SplitterHandle 不能停用，侧栏关闭后把手仍在原处可拖；面板收起与展开没有宽度过渡；分隔线按出现顺序对应面板，面板又不接受 order，侧栏和把手不能按条件渲染。"
   }
 ]

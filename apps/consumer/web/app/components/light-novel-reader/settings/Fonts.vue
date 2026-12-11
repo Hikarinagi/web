@@ -53,7 +53,15 @@
       :aria-label="t('common.font')"
     >
       <template #option="{ option }">
-        <span :style="{ fontFamily: option.family }">{{ option.label }}</span>
+        <Text
+          as="span"
+          size="inherit"
+          tone="inherit"
+          weight="inherit"
+          :style="{ fontFamily: option.family }"
+        >
+          {{ option.label }}
+        </Text>
       </template>
     </SegmentedControl>
     <Inline v-if="reserve || failed" :wrap="false" align="center" gap="sm" class="min-h-lh">

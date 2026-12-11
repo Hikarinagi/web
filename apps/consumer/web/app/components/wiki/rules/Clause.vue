@@ -22,10 +22,9 @@
 
 <template>
   <Prose
+    :id="`clause-${clause.id}`"
     ref="root"
-    as-child
+    :html="clause.html"
     :class="cn('scroll-mt-4 rounded-md px-3 py-1', active && 'bg-accent-soft')"
-  >
-    <div :id="`clause-${clause.id}`" v-html="clause.html" />
-  </Prose>
+  />
 </template>

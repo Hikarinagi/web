@@ -24,9 +24,7 @@
 <template>
   <Stack gap="md">
     <Skeleton v-if="!data" class="h-20" />
-    <Prose v-for="clause in quoted" :key="clause.id" as-child>
-      <div v-html="clause.html" />
-    </Prose>
+    <Prose v-for="clause in quoted" :key="clause.id" :html="clause.html" />
     <Link v-if="clauses[0]" :as="NuxtLink" :to="rulePath(clauses[0])" class="self-start text-sm">
       {{ t('wiki.field.viewRule') }}
     </Link>

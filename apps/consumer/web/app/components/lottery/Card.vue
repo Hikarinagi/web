@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { Card, Divider, Inline, Spinner, Stack, Text } from '@hina-ui/vue'
+  import { Card, CardLink, Divider, Inline, Spinner, Stack, Text } from '@hina-ui/vue'
   import { Check, ChevronRight } from '@lucide/vue'
   import { prizeSummary } from '~/features/lottery/labels'
   import type { BackendLottery } from '~/features/lottery/lottery'
@@ -36,23 +36,23 @@
 </script>
 
 <template>
-  <Card
-    :padded="false"
-    class="hn-state-layer relative hn-interactive rounded-xl [text-spacing-trim:trim-start] hn-press-none"
-  >
-    <button
-      type="button"
-      class="absolute inset-0 rounded-xl"
-      :aria-label="t('lottery.view', { title: lottery.title })"
-      :aria-busy="opening"
-      :disabled="opening"
-      @click="show"
-    />
-
+  <Card :padded="false" class="rounded-xl [text-spacing-trim:trim-start]">
     <Inline gap="none" align="center" :wrap="false" class="gap-3 p-3">
       <LotteryPrizeImage v-if="lead" :prize="lead" class="size-14" />
       <Stack gap="none" class="min-w-0 flex-1 gap-1">
-        <Text as="p" weight="semibold" truncate class="m-0!">{{ lottery.title }}</Text>
+        <Text as="p" weight="semibold" class="m-0!">
+          <CardLink
+            as="button"
+            type="button"
+            class="block w-full truncate text-start"
+            :aria-label="t('lottery.view', { title: lottery.title })"
+            :aria-busy="opening"
+            :disabled="opening"
+            @click="show"
+          >
+            {{ lottery.title }}
+          </CardLink>
+        </Text>
         <Text v-if="summary" as="p" size="sm" tone="muted" truncate class="m-0!">
           {{ summary }}
         </Text>
@@ -71,7 +71,7 @@
       <Stack gap="none" class="min-w-0">
         <LotteryCardStatus :lottery="lottery" :prize="prize" :ineligible="ineligible" />
       </Stack>
-      <Inline gap="none" align="center" :wrap="false" class="relative z-1 shrink-0">
+      <Inline gap="none" align="center" :wrap="false" class="shrink-0">
         <Spinner v-if="opening" size="sm" class="mx-2" />
         <Button
           v-else-if="action"

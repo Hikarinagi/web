@@ -132,7 +132,7 @@
               >
                 {{ sectionName(section) }}
               </Heading>
-              <Prose v-if="section.intro" as-child><div v-html="section.intro" /></Prose>
+              <Prose v-if="section.intro" :html="section.intro" />
               <WikiRulesClause
                 v-for="id in section.clauses"
                 :key="id"

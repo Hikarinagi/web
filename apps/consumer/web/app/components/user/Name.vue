@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { Inline } from '@hina-ui/vue'
+  import { Inline, Text } from '@hina-ui/vue'
   import { cn } from '~/utils/cn'
   import { displayName, isAutoUsername, type NamedUser } from '~/utils/user'
 
@@ -22,22 +22,23 @@
 
 <template>
   <Inline
-    v-if="user"
     as="span"
     gap="xs"
     align="baseline"
     :wrap="false"
     :class="cn('min-w-0', attrs.class as string)"
   >
-    <span class="min-w-0 truncate">{{ displayName(user) }}</span>
-    <span
-      v-if="handle && !isAutoUsername(user.name) && displayName(user) !== user.name"
-      :class="cn('shrink-0 font-normal text-muted', !full && 'hidden sm:inline', handleClass)"
+    <Text as="span" size="inherit" tone="inherit" weight="inherit" truncate class="min-w-0">
+      {{ user ? displayName(user) : (fallback ?? t('common.anonymous')) }}
+    </Text>
+    <Text
+      v-if="user && handle && !isAutoUsername(user.name) && displayName(user) !== user.name"
+      as="span"
+      size="inherit"
+      tone="muted"
+      :class="cn('shrink-0', !full && 'hidden sm:inline', handleClass)"
     >
       @{{ user.name }}
-    </span>
+    </Text>
   </Inline>
-  <span v-else :class="cn('truncate', attrs.class as string)">{{
-    fallback ?? t('common.anonymous')
-  }}</span>
 </template>

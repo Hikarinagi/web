@@ -59,9 +59,7 @@
 <template>
   <Sheet v-if="phone" v-model:open="footnote.open" :title="kind">
     <template #content>
-      <Prose v-if="html" as-child>
-        <div class="px-4 pb-4 text-sm" v-html="html" />
-      </Prose>
+      <Prose v-if="html" :html="html" class="px-4 pb-4 text-sm" />
       <Stack v-else gap="sm" class="px-4 pb-4">
         <Text v-for="(line, index) in paragraphs" :key="index" size="sm">{{ line }}</Text>
       </Stack>
@@ -80,9 +78,7 @@
     <template #content>
       <Text size="xs" tone="muted" weight="medium" class="block px-4 pt-4 pb-2">{{ kind }}</Text>
       <ScrollArea class="max-h-72">
-        <Prose v-if="html" as-child>
-          <div class="px-4 pb-4 text-sm" v-html="html" />
-        </Prose>
+        <Prose v-if="html" :html="html" class="px-4 pb-4 text-sm" />
         <Stack v-else gap="sm" class="px-4 pb-4">
           <Text v-for="(line, index) in paragraphs" :key="index" size="sm">{{ line }}</Text>
         </Stack>

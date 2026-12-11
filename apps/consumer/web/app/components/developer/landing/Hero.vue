@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { Flex, Heading, Inline, Stack, Text } from '@hina-ui/vue'
   import { NuxtLink } from '#components'
+  import { cn } from '~/utils/cn'
 
   defineOptions({ name: 'DeveloperLandingHero' })
 
@@ -56,13 +57,19 @@
             :aria-label="TITLE"
             class="font-mono text-5xl font-extrabold tracking-tight lg:text-6xl"
           >
-            <span aria-hidden="true" v-text="typed" />
-            <span
+            <Text as="span" size="inherit" tone="inherit" weight="inherit" aria-hidden="true">
+              {{ typed }}
+            </Text>
+            <Text
+              as="span"
+              size="inherit"
+              tone="inherit"
+              weight="inherit"
               aria-hidden="true"
-              class="text-accent"
-              :class="{ 'hero-caret': !typing }"
-              v-text="'_'"
-            />
+              :class="cn('text-accent', !typing && 'hero-caret')"
+            >
+              {{ '_' }}
+            </Text>
           </Heading>
 
           <Text as="p" size="lg" tone="muted">{{ t('developer.landing.subtitle') }}</Text>

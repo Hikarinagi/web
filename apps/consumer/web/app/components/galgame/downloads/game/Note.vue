@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import type { components } from '@hikarinagi/api-contract/v3'
-  import { Link, Spoiler } from '@hina-ui/vue'
+  import { Link, Spoiler, Text } from '@hina-ui/vue'
 
   defineOptions({ name: 'GalgameDownloadsGameNote' })
   defineProps<{ nodes: components['schemas']['EditorNodeDto'][] }>()
@@ -33,9 +33,15 @@
     <Spoiler v-else-if="node.marks?.[0]?.type === 'spoiler'">
       <GalgameDownloadsGameNote :nodes="inner(node)" />
     </Spoiler>
-    <strong v-else-if="node.marks?.[0]?.type === 'bold'"
-      ><GalgameDownloadsGameNote :nodes="inner(node)"
-    /></strong>
+    <Text
+      v-else-if="node.marks?.[0]?.type === 'bold'"
+      as="strong"
+      size="inherit"
+      tone="inherit"
+      weight="bold"
+    >
+      <GalgameDownloadsGameNote :nodes="inner(node)" />
+    </Text>
     <GalgameDownloadsGameNote v-else-if="node.marks?.length" :nodes="inner(node)" />
     <template v-else>{{ node.text }}</template>
   </template>
