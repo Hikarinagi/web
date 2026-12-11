@@ -46,7 +46,7 @@
         class="min-w-0 flex-1"
         @update:model-value="emit('rename', $event)"
       />
-      <Inline gap="sm" :wrap="false" class="shrink-0 max-md:hidden">
+      <Inline gap="sm" :wrap="false" class="shrink-0 @max-3xl:hidden">
         <Text size="xs" tone="muted" class="tabular-nums">
           {{ t('workbench.novel.segments', { count: stats.texts }) }}
         </Text>
@@ -105,11 +105,11 @@
         <Heading class="size-3.5 shrink-0" aria-hidden="true" />
         <Text size="xs" tone="muted" truncate>{{ t('workbench.novel.import.hintTitle') }}</Text>
       </Inline>
-      <Inline gap="xs" align="center" :wrap="false" class="text-muted max-md:hidden">
+      <Inline gap="xs" align="center" :wrap="false" class="text-muted @max-3xl:hidden">
         <Scissors class="size-3.5 shrink-0" aria-hidden="true" />
         <Text size="xs" tone="muted" truncate>{{ t('workbench.novel.import.hintSplit') }}</Text>
       </Inline>
-      <Text size="xs" tone="muted" class="ml-auto shrink-0 max-lg:hidden">
+      <Text size="xs" tone="muted" class="ml-auto shrink-0 @max-5xl:hidden">
         {{ t('workbench.novel.import.hintRename') }}
       </Text>
     </Inline>

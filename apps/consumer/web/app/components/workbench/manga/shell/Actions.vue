@@ -50,7 +50,7 @@
       v-if="translation && pages.length"
       :project="project"
       :pages="pages"
-      class="max-md:hidden"
+      class="@max-3xl:hidden"
       @queued="emit('changed')"
     />
     <WorkbenchSubmitActions

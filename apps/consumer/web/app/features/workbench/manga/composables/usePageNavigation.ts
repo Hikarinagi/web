@@ -8,6 +8,7 @@ export function usePageNavigation(
 ) {
   const route = useRoute()
   const router = useRouter()
+  const active = usePageActive()
   const requested = Number(route.query.page)
   const pageId = ref(
     (
@@ -43,6 +44,7 @@ export function usePageNavigation(
   }
 
   useEventListener('keydown', (event: KeyboardEvent) => {
+    if (!active.value) return
     if ((event.target as HTMLElement | null)?.closest('input, textarea, [contenteditable]')) return
     const modifier = event.ctrlKey || event.metaKey
     const step =

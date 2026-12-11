@@ -446,6 +446,8 @@ export default {
     hintPlaceholder: '例如：第 3 卷、第 17 至 20 话',
     wanted: '正在征集',
     mine: '我的投稿',
+    novel: '小说投稿',
+    manga: '漫画投稿',
     start: '发起投稿',
     novelReview: '小说投稿审核',
     mangaReview: '漫画投稿审核',

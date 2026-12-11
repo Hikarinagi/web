@@ -14,7 +14,6 @@
     type VirtualListExpose,
   } from '@hina-ui/vue'
   import { Check } from '@lucide/vue'
-  import { useMediaQuery } from '@vueuse/core'
   import type { components } from '@hikarinagi/api-contract/v3'
   import { useFilterPosition } from '~/features/workbench/composables/useFilterPosition'
   import {
@@ -44,7 +43,7 @@
   watch(activeId, id => emit('position', id))
   onBeforeUnmount(() => emit('position', null))
   const list = useTemplateRef<VirtualListExpose>('list')
-  const wide = useMediaQuery('(min-width: 1024px)', { ssrWidth: 1440 })
+  const wide = useEditorWide(1024)
   const contextOpen = ref(false)
 
   const readonly = computed(
@@ -144,7 +143,7 @@
         <Inline
           gap="lg"
           :wrap="false"
-          class="shrink-0 border-b border-line bg-subtle px-5 py-2 max-lg:hidden"
+          class="shrink-0 border-b border-line bg-subtle px-5 py-2 @max-5xl:hidden"
         >
           <Inline class="w-6 shrink-0" aria-hidden="true" />
           <Text size="xs" tone="muted" class="flex-1">
@@ -191,10 +190,10 @@
           class="h-8 shrink-0 border-t border-line bg-subtle px-5 text-xs text-muted"
         >
           <template v-if="!readonly">
-            <Text size="xs" tone="muted" class="max-md:hidden">
+            <Text size="xs" tone="muted" class="@max-3xl:hidden">
               <Kbd>Ctrl</Kbd> + <Kbd>Enter</Kbd> {{ t('workbench.guide.novel.keySaveNext') }}
             </Text>
-            <Text size="xs" tone="muted" class="max-lg:hidden">
+            <Text size="xs" tone="muted" class="@max-5xl:hidden">
               <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>Enter</Kbd>
               {{ t('workbench.novel.translate.nextUntranslated') }}
             </Text>

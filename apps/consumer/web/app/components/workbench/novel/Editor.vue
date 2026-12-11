@@ -10,7 +10,6 @@
     Stack,
   } from '@hina-ui/vue'
   import { ListTree } from '@lucide/vue'
-  import { useMediaQuery } from '@vueuse/core'
   import { langLabel } from '~/features/galgame/labels'
   import { PROJECT_MODE_LABEL } from '~/features/workbench/labels'
   import type { NovelImportDraft, NovelSegmentChange } from '~/features/workbench/workbench'
@@ -23,7 +22,7 @@
   const { t } = useLocaleText()
 
   const route = useRoute()
-  const wide = useMediaQuery('(min-width: 1024px)', { ssrWidth: 1440 })
+  const wide = useEditorWide(1024)
   const chaptersOpen = ref(false)
   watch(
     () => props.data.chapter?.id,
@@ -56,20 +55,6 @@
     typeof route.query.segment === 'string' ? route.query.segment : null,
   )
 
-  const series = computed(
-    () => project.value.volume.series.name_cn || project.value.volume.series.name,
-  )
-  const volumeLabel = computed(() => {
-    const volume = project.value.volume
-    return (
-      volume.volume_label ||
-      (volume.volume_number != null
-        ? t('common.volumeNumber', { number: volume.volume_number })
-        : '') ||
-      volume.name_cn ||
-      volume.name
-    )
-  })
   const kind = computed(() =>
     translation.value
       ? t('workbench.projectMode.withLangs', {
@@ -82,7 +67,6 @@
           source: langLabel(project.value.source_lang),
         }),
   )
-  useHead({ title: () => `${series.value} ${volumeLabel.value ?? ''}` })
 
   const editor = useTemplateRef<{
     applyChange: (change: NovelSegmentChange) => void
@@ -127,12 +111,7 @@
 </script>
 
 <template>
-  <WorkbenchEditorTopBar
-    back="/create/projects"
-    :title="series"
-    :subtitle="volumeLabel"
-    :kind="kind"
-  >
+  <WorkbenchEditorTopBar :kind="kind">
     <template #status>
       <WorkbenchNovelStatus :project="project" :chapters="chapters" :online="online" />
     </template>

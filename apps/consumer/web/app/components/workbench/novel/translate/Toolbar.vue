@@ -11,7 +11,6 @@
     Text,
   } from '@hina-ui/vue'
   import { BookOpenText, ChevronDown } from '@lucide/vue'
-  import { useMediaQuery } from '@vueuse/core'
   import type { SegmentFilter } from '~/features/workbench/composables/useTranslationEditor'
 
   const props = defineProps<{
@@ -25,7 +24,7 @@
   const emit = defineEmits<{ reference: [] }>()
   const { t } = useLocaleText()
 
-  const roomy = useMediaQuery('(min-width: 768px)', { ssrWidth: 1440 })
+  const roomy = useEditorWide(768)
   const current = computed(() => props.filters.find(item => item.value === filter.value)?.label)
 </script>
 

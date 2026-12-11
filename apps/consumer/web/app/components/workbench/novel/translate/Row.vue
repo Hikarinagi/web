@@ -144,7 +144,7 @@
       gap="lg"
       align="start"
       :wrap="false"
-      class="min-w-0 flex-1 max-lg:flex-col max-lg:gap-2"
+      class="min-w-0 flex-1 @max-5xl:flex-col @max-5xl:gap-2"
     >
       <WorkbenchMarkupText
         :text="segment.text ?? ''"
@@ -152,9 +152,9 @@
         :tags="segment.tags"
         tagged
         lang="ja"
-        class="min-w-0 flex-1 max-lg:w-full max-lg:text-muted"
+        class="min-w-0 flex-1 @max-5xl:w-full @max-5xl:text-muted"
       />
-      <Stack gap="xs" class="min-w-0 flex-1 max-lg:w-full">
+      <Stack gap="xs" class="min-w-0 flex-1 @max-5xl:w-full">
         <WorkbenchMarkupText v-if="readonly && text" :text="text" :tags="segment.tags" tagged />
         <Text v-else-if="readonly" tone="faint" class="leading-loose">
           {{ t('workbench.novel.translate.empty') }}

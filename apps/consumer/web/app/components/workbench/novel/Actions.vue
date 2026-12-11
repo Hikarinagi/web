@@ -1,7 +1,6 @@
 <script setup lang="ts">
   import { Button, Inline } from '@hina-ui/vue'
   import { NotebookPen, Sparkles } from '@lucide/vue'
-  import { useMediaQuery } from '@vueuse/core'
   import { novelGuide } from '~/features/workbench/guide'
   import type { WorkbenchProjectPageData } from '~~/server/api/pages/create/projects/[id].get'
 
@@ -12,7 +11,7 @@
   const emit = defineEmits<{ changed: []; glossary: []; ai: []; manage: [action: string] }>()
   const { t } = useLocaleText()
 
-  const roomy = useMediaQuery('(min-width: 768px)', { ssrWidth: 1440 })
+  const roomy = useEditorWide(768)
   const translation = computed(() => props.project.mode === 'TRANSLATION')
   const aiReady = computed(
     () =>

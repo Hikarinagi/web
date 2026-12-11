@@ -9,7 +9,6 @@
     Stack,
   } from '@hina-ui/vue'
   import { GalleryVerticalEnd } from '@lucide/vue'
-  import { useMediaQuery } from '@vueuse/core'
   import { MANGA_EDITOR } from '~/features/workbench/manga/composables/editor-context'
   import { useMangaRegions } from '~/features/workbench/manga/composables/useMangaRegions'
   import { useMangaTranslations } from '~/features/workbench/manga/composables/useMangaTranslations'
@@ -23,7 +22,6 @@
   } from '~/features/workbench/manga/manga'
   import { tally } from '~/features/workbench/manga/progress'
   import { typesetRegions } from '~/features/workbench/manga/render'
-  import { projectEpisode, seriesTitle } from '~/features/workbench/manga/series'
   import type { WorkbenchMangaProjectPageData } from '~~/server/api/pages/create/manga/[id].get'
 
   const props = defineProps<{ data: WorkbenchMangaProjectPageData }>()
@@ -77,12 +75,9 @@
     () => !!project.value.viewer_role && (project.value.status === 'REVIEW' || returned.value),
   )
 
-  const series = computed(() => seriesTitle(project.value.series))
-  const episode = computed(() => projectEpisode(project.value))
   const kind = computed(() => projectKind(project.value))
-  useHead({ title: () => `${series.value} ${episode.value}` })
 
-  const wide = useMediaQuery('(min-width: 1024px)', { ssrWidth: 1440 })
+  const wide = useEditorWide(1024)
   const manage = useTemplateRef<{ open: (action: string) => void }>('manage')
   const refresh = useDebounceFn(() => emit('refresh'), 800)
   const { online, editing, focus } = useProjectRoom<MangaRegionChange>(
@@ -104,13 +99,7 @@
 </script>
 
 <template>
-  <WorkbenchEditorTopBar
-    back="/create/projects"
-    :title="series"
-    :subtitle="episode"
-    :kind="kind"
-    :replaces="!!project.replaces"
-  >
+  <WorkbenchEditorTopBar :kind="kind" :replaces="!!project.replaces">
     <template #status>
       <WorkbenchMangaShellStatus
         :project="project"

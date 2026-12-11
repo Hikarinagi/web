@@ -10,7 +10,6 @@
     Text,
     toast,
   } from '@hina-ui/vue'
-  import { useMediaQuery } from '@vueuse/core'
   import { useImportOutline } from '~/features/workbench/composables/useImportOutline'
   import type { BackendNovelProject, NovelImportDraft } from '~/features/workbench/workbench'
 
@@ -31,7 +30,7 @@
   const { chapters, current, stats, total, payload } = outline
   const chapter = computed(() => chapters.value[current.value])
   const replace = ref(false)
-  const wide = useMediaQuery('(min-width: 1024px)', { ssrWidth: 1440 })
+  const wide = useEditorWide(1024)
   const submitting = ref(false)
 
   async function run() {
@@ -135,7 +134,7 @@
           variant="ghost"
           tone="neutral"
           :disabled="submitting"
-          class="max-md:hidden"
+          class="@max-3xl:hidden"
           @click="outline.reset()"
         >
           {{ t('workbench.novel.import.reset') }}

@@ -102,7 +102,6 @@ export default {
       note: '当未经修改的 AI 翻译占翻译内容的 {threshold}% 或更多时，发布标签为“{machine}”。如果使用了 AI 翻译但经过编辑，则发布标签为“{edited}”。否则发布标签为“{human}”。',
     },
     topBar: {
-      back: '返回我的投稿',
       replaces: '替换现有版本',
     },
   },
