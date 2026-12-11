@@ -22,6 +22,14 @@ export const TAG_REJECT_LABELS: Record<string, MessageKey> = {
   year: 'entry.tags.reject.year',
   platform: 'entry.tags.reject.platform',
   field: 'entry.tags.reject.field',
+  genre: 'entry.tags.reject.genre',
+  status: 'entry.tags.reject.status',
+  edition: 'entry.tags.reject.edition',
+  relation: 'entry.tags.reject.relation',
+  language: 'entry.tags.reject.language',
+  audience: 'entry.tags.reject.audience',
+  type: 'entry.tags.reject.type',
+  format: 'entry.tags.reject.format',
 }
 
 export const TAG_REJECT_ACTIONS: Record<string, { label: MessageKey; target: string }> = {

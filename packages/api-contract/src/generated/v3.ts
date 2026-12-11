@@ -34932,7 +34932,7 @@ export interface components {
         };
         WorkTagProposalCheckDto: {
             allowed: boolean;
-            /** @description Why it cannot be a tag: year, platform, brand, person, character, field, personal, opinion, comment, rating */
+            /** @description Why it cannot be a tag: year, platform, brand, person, character, personal, opinion, comment, rating; a value of the work data names its field (genre, status, edition, relation, language, audience, type, format), and field covers the rest */
             reason: string | null;
         };
         WorkTagProposalDto: {
