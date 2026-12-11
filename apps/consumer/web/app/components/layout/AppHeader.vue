@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { Button, IconButton, Inline, Space, Stack } from '@hina-ui/vue'
-  import { useScroll } from '@vueuse/core'
+  import { breakpointsTailwind, useScroll } from '@vueuse/core'
   import { ArrowLeft, LogIn, Menu } from '@lucide/vue'
   import { AnimatePresence, motion } from 'motion-v'
   import { NuxtLink } from '#components'
@@ -22,7 +22,14 @@
   const mounted = useMounted()
   const transparent = computed(() => !props.flush && y.value <= 8)
   const menuOpen = ref(false)
-  const { fills: promoFills } = useHeaderPromoNav()
+  const { fills: promoFills, previewed: promoPreviewed } = useHeaderPromoNav()
+  const narrow = useBreakpoints(breakpointsTailwind).smaller('lg')
+  whenever(
+    () => promoPreviewed.value && narrow.value,
+    () => {
+      menuOpen.value = true
+    },
+  )
 
   const headerTitle = useState<string>('hikari:header-title', () => '')
   const isTopLevel = computed(() => HEADER_NAV_ITEMS.some(item => item.to === route.path))

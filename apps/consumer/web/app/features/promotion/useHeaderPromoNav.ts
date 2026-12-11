@@ -15,5 +15,7 @@ export function useHeaderPromoNav() {
     toast: false,
   })
   const fills = computed(() => data.value?.[0]?.fills ?? [])
-  return { fills }
+  const route = useRoute()
+  const previewed = computed(() => Boolean(preview.value) && route.query.promo_slot === 'NAV')
+  return { fills, previewed }
 }
