@@ -34,9 +34,11 @@
   const hint = computed(() =>
     props.definition.volumeless
       ? t('wiki.field.volumeless')
-      : props.definition.tiered
-        ? t('wiki.field.tiered')
-        : undefined,
+      : props.definition.original_on_series
+        ? t('wiki.field.originalOnSeries')
+        : props.definition.tiered
+          ? t('wiki.field.tiered')
+          : undefined,
   )
   const view = computed(() => editor.property(props.entry, props.definition.property))
   const live = computed(() =>

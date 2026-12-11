@@ -16,6 +16,8 @@ export default {
   field: {
     overridesCharacter: '与所属角色相同的资料记录在角色条目中，此处只记录本作中与角色不同的资料。',
     volumeless: '已有卷的系列不单独记录封面，系列封面取自第一卷；尚无单行本的系列才在此记录封面。',
+    originalOnSeries:
+      '原版版本套的出版状态即系列的出版状态，记录在系列条目中；其他版本套才在此记录出版状态。',
     tiered:
       '读者页依次按可攻略、主人公、定位排列出场角色，排列序号只决定同一档内的先后，可沿用导入数据或来源所列的序号。',
     overridesCharacterImage:

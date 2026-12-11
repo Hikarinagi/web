@@ -30144,6 +30144,8 @@ export interface components {
             note: boolean;
             optional_code: boolean;
             original: boolean;
+            /** @description Not recorded on the original version set of a series: its status is the status of the series and is recorded there (A.5.4) */
+            original_on_series: boolean;
             /** @description Recorded here only where it differs from the same property of the character this belongs to; a value the same as the character’s goes on the character. For an image, differs means a different design drawn, not a different file */
             overrides_character: boolean;
             /** @enum {string} */
