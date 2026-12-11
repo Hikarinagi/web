@@ -39,6 +39,7 @@ export const editSummary = {
   mergeFields: '合并 #{id} 的字段',
   orphans: '依收录规则 A.3.2 删除没有任何作品引用的人物与组织',
   redirectPointers: '把指向已合并条目的所属指向改到合并后的条目',
+  reviewed: '人工逐项核对后更正',
   taxIncluded: '含税',
   taxExcluded: '不含税',
   withNote: '{main}（{note}）',
