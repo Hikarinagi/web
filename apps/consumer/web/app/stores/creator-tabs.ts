@@ -17,7 +17,7 @@ export const useCreatorTabsStore = defineStore('creator-tabs', () => {
   const router = useRouter()
   const confirm = shallowRef<string | null>(null)
   const generations = new Map<string, number>()
-  const stale = new Set<string>()
+  const closes = shallowReactive(new Map<string, number>())
   let expected: { resource: string; placing: Placing } | null = null
 
   const find = (path: string) => {
@@ -57,7 +57,7 @@ export const useCreatorTabsStore = defineStore('creator-tabs', () => {
 
   function create(path: string, title: string, opener: string, placing: Placing) {
     const resource = resourceKey(path)
-    if (stale.delete(resource)) generations.set(resource, (generations.get(resource) ?? 0) + 1)
+    generations.set(resource, closes.get(resource) ?? 0)
     if (placing === 'restore' && revive(path)) return
     closed.value = closed.value.filter(tab => resourceKey(tab.path) !== resource)
     const tab = { id: crypto.randomUUID(), path, title, opener }
@@ -118,7 +118,7 @@ export const useCreatorTabsStore = defineStore('creator-tabs', () => {
       .map((tab, position) => ({ ...tab, position }))
       .filter(tab => ids.includes(tab.id))
     const resources = new Set(gone.map(tab => resourceKey(tab.path)))
-    for (const resource of resources) stale.add(resource)
+    for (const resource of resources) closes.set(resource, (closes.get(resource) ?? 0) + 1)
     closed.value = [
       ...gone.reverse(),
       ...closed.value.filter(tab => !resources.has(resourceKey(tab.path))),
@@ -149,6 +149,10 @@ export const useCreatorTabsStore = defineStore('creator-tabs', () => {
     return `${resource}#${generations.get(resource) ?? 0}`
   }
 
+  function closeCount(path: string) {
+    return closes.get(resourceKey(path)) ?? 0
+  }
+
   return {
     tabs: skipHydrate(tabs),
     closed: skipHydrate(closed),
@@ -166,5 +170,6 @@ export const useCreatorTabsStore = defineStore('creator-tabs', () => {
     pin,
     move,
     pageKey,
+    closeCount,
   }
 })

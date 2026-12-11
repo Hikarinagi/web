@@ -41,7 +41,16 @@
       <NuxtErrorBoundary>
         <ErrorRecoverableGuard>
           <NuxtLayout>
-            <NuxtPage :keepalive="keepalive" :page-key="creator ? creatorKey : undefined" />
+            <NuxtPage
+              v-slot="{ Component, route: page }"
+              :keepalive="keepalive"
+              :page-key="creator ? creatorKey : undefined"
+            >
+              <CreatorShellTabPage v-if="page.meta.layout === 'creator'">
+                <component :is="Component" />
+              </CreatorShellTabPage>
+              <component :is="Component" v-else />
+            </NuxtPage>
           </NuxtLayout>
         </ErrorRecoverableGuard>
         <template #error="{ error, clearError: reset }">

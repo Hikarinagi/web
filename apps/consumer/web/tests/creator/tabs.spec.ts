@@ -152,6 +152,21 @@ describe('creator tabs store', () => {
     expect(store.pageKey('/entries/1/edit')).not.toBe(page)
   })
 
+  it('counts a close of a content at once and gives it a new page only when it opens again', () => {
+    const store = useCreatorTabsStore()
+    go(store, '/create/wiki', '维基工作台')
+    go(store, '/create/wiki/changes?f=mine', '我的修改')
+    const page = store.pageKey('/create/wiki/changes')
+    expect(store.closeCount('/create/wiki/changes/5')).toBe(0)
+    store.close([store.activeId])
+    expect(store.closeCount('/create/wiki/changes')).toBe(1)
+    expect(store.closeCount('/create/wiki')).toBe(0)
+    expect(store.pageKey('/create/wiki/changes')).toBe(page)
+    go(store, '/create/wiki/changes', '全部修改')
+    expect(store.pageKey('/create/wiki/changes')).not.toBe(page)
+    expect(store.closeCount('/create/wiki/changes')).toBe(1)
+  })
+
   it('opens a closed content as a new tab beside the current one when it is not reopened', () => {
     const store = useCreatorTabsStore()
     go(store, '/create/wiki', '维基工作台')
