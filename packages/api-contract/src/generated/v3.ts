@@ -21969,10 +21969,14 @@ export interface components {
             id: number;
             kind: components["schemas"]["DiscoveryLabelKind"];
             name: string;
+            /** @description Why the imprint is on this list, as the wiki bot found it */
+            reason: string | null;
+            /** @description The wiki bot session that put the imprint on this list */
+            run_id: number | null;
             translated_webtoon: boolean;
         };
         /** @enum {string} */
-        DiscoveryLabelKind: "LIGHT_NOVEL" | "COMICS";
+        DiscoveryLabelKind: "LIGHT_NOVEL" | "COMICS" | "EXCLUDED";
         DiscoveryLabelPreviewDto: {
             /** @description Records the last JPRO run would have added under the changed list */
             admitted: number;
@@ -22022,6 +22026,8 @@ export interface components {
         };
         DiscoveryRulesDto: {
             comics_labels: components["schemas"]["DiscoveryLabelDto"][];
+            /** @description Imprints whose novels the publisher does not class as light novels */
+            excluded_labels: components["schemas"]["DiscoveryLabelDto"][];
             light_novel_labels: components["schemas"]["DiscoveryLabelDto"][];
             policy: components["schemas"]["DiscoveryPolicyDto"];
             /** @description Imprints JPRO rejected in the last 30 days and how often */

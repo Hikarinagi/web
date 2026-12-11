@@ -19491,6 +19491,16 @@
           "name": {
             "type": "string"
           },
+          "reason": {
+            "description": "Why the imprint is on this list, as the wiki bot found it",
+            "nullable": true,
+            "type": "string"
+          },
+          "run_id": {
+            "description": "The wiki bot session that put the imprint on this list",
+            "nullable": true,
+            "type": "number"
+          },
           "translated_webtoon": {
             "type": "boolean"
           }
@@ -19500,6 +19510,8 @@
           "kind",
           "name",
           "translated_webtoon",
+          "reason",
+          "run_id",
           "created_at"
         ],
         "type": "object"
@@ -19507,7 +19519,8 @@
       "DiscoveryLabelKind": {
         "enum": [
           "LIGHT_NOVEL",
-          "COMICS"
+          "COMICS",
+          "EXCLUDED"
         ],
         "type": "string"
       },
@@ -19715,6 +19728,13 @@
             },
             "type": "array"
           },
+          "excluded_labels": {
+            "description": "Imprints whose novels the publisher does not class as light novels",
+            "items": {
+              "$ref": "#/components/schemas/DiscoveryLabelDto"
+            },
+            "type": "array"
+          },
           "light_novel_labels": {
             "items": {
               "$ref": "#/components/schemas/DiscoveryLabelDto"
@@ -19736,6 +19756,7 @@
           "policy",
           "light_novel_labels",
           "comics_labels",
+          "excluded_labels",
           "turned_away"
         ],
         "type": "object"
