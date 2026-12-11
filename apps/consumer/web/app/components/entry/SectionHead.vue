@@ -14,9 +14,11 @@
     :wrap="false"
     class="scroll-mt-(--sticky-top)"
   >
-    <Inline gap="sm" align="baseline" :wrap="false" class="shrink-0">
-      <Heading :level="2" size="xl" class="whitespace-nowrap">{{ title }}</Heading>
-      <Text v-if="count !== undefined" tone="muted" class="tabular-nums">{{ count }}</Text>
+    <Inline gap="sm" align="baseline" :wrap="false" class="min-w-0">
+      <Heading :level="2" size="xl" class="min-w-0 text-balance">{{ title }}</Heading>
+      <Text v-if="count !== undefined" tone="muted" class="shrink-0 tabular-nums">
+        {{ count }}
+      </Text>
     </Inline>
     <slot name="actions" />
   </Inline>
