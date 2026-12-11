@@ -10,7 +10,6 @@
     workId: number
     tags: { likes: number; tag: { id: number; name: string; spoiler: boolean } }[]
     tagRoute: (id: number) => string
-    cast: { name: string; names: string[] }[]
     castSection: string
   }>()
 
@@ -91,7 +90,6 @@
       :control="control"
       :resource="resource"
       :work-id="workId"
-      :cast="cast"
       :cast-section="castSection"
     />
   </Stack>

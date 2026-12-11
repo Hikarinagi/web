@@ -60909,7 +60909,7 @@
                 "$ref": "#/components/schemas/TagRefusalReason"
               }
             ],
-            "description": "Null when the name is not on the excluded-name list",
+            "description": "Reason the November curation gave the old tag; null when it gave none",
             "nullable": true
           },
           "tags": {
@@ -61025,8 +61025,52 @@
         ],
         "type": "object"
       },
+      "TagRefusalAdminDto": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "decider": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserRefDto"
+              }
+            ],
+            "description": "Administrator who refused the name; null when the model decided",
+            "nullable": true,
+            "type": "object"
+          },
+          "explanation": {
+            "description": "One sentence from the model on why the name is refused",
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TagRefusalReason"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "reason",
+          "explanation",
+          "decider",
+          "created_at"
+        ],
+        "type": "object"
+      },
       "TagRefusalReason": {
-        "description": "Null when the name is not on the excluded-name list",
         "enum": [
           "FIELD",
           "PERSONAL",
@@ -65146,6 +65190,7 @@
               "telegram_private",
               "novel_volume_align",
               "novel_content_gate",
+              "tag_judge",
               "manga_credit_check",
               "manga_chapter_plan",
               "manga_place",
@@ -70329,15 +70374,21 @@
           "allowed": {
             "type": "boolean"
           },
+          "character": {
+            "description": "Display name of the character of this work the text names, for reason character",
+            "nullable": true,
+            "type": "string"
+          },
           "reason": {
-            "description": "Why it cannot be a tag: year, platform, brand, person, character, personal, opinion, comment, rating; a value of the work data names its field (genre, status, edition, relation, language, audience, type, format), and field covers the rest",
+            "description": "Why it cannot be a tag. From this work's own data: title, brand (developer), publisher (game publisher), label, press (book publisher), author, staff, character. From fixed values: date, platform, or the field a value of the work data belongs to (genre, status, edition, relation, language, audience, type, format, rating). From a stored refusal: opinion, comment, personal, rating, field",
             "nullable": true,
             "type": "string"
           }
         },
         "required": [
           "allowed",
-          "reason"
+          "reason",
+          "character"
         ],
         "type": "object"
       },
@@ -91758,7 +91809,7 @@
         "operationId": "AdminTagController_listLegacy",
         "parameters": [
           {
-            "description": "When omitted, list old tags whose names are not on the excluded-name list",
+            "description": "When omitted, list old tags the November curation gave no reason",
             "in": "query",
             "name": "reason",
             "required": false,
@@ -91964,6 +92015,87 @@
                 }
               }
             },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/tags/refusals": {
+      "get": {
+        "operationId": "AdminTagController_listRefusals",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "$ref": "#/components/schemas/TagRefusalAdminDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageMetaDto"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "meta"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/tags/refusals/{id}": {
+      "delete": {
+        "operationId": "AdminTagController_withdrawRefusal",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
             "description": ""
           }
         },
@@ -92642,6 +92774,7 @@
                 "telegram_private",
                 "novel_volume_align",
                 "novel_content_gate",
+                "tag_judge",
                 "manga_credit_check",
                 "manga_chapter_plan",
                 "manga_place",

@@ -7477,6 +7477,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/wiki/tags/refusals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminTagController_listRefusals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/tags/refusals/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["AdminTagController_withdrawRefusal"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/wiki/tags/{id}": {
         parameters: {
             query?: never;
@@ -32532,7 +32564,7 @@ export interface components {
         TagHiddenGroupDto: {
             examples: string[];
             links: number;
-            /** @description Null when the name is not on the excluded-name list */
+            /** @description Reason the November curation gave the old tag; null when it gave none */
             reason: components["schemas"]["TagRefusalReason"] | null;
             tags: number;
         };
@@ -32566,10 +32598,18 @@ export interface components {
             name_key: string;
             works: number;
         };
-        /**
-         * @description Null when the name is not on the excluded-name list
-         * @enum {string}
-         */
+        TagRefusalAdminDto: {
+            /** Format: date-time */
+            created_at: string;
+            /** @description Administrator who refused the name; null when the model decided */
+            decider: components["schemas"]["UserRefDto"] | null;
+            /** @description One sentence from the model on why the name is refused */
+            explanation: string | null;
+            id: number;
+            name: string;
+            reason: components["schemas"]["TagRefusalReason"];
+        };
+        /** @enum {string} */
         TagRefusalReason: "FIELD" | "PERSONAL" | "OPINION" | "COMMENT" | "RATING";
         TaskBatchDto: {
             /** Format: date-time */
@@ -33584,7 +33624,7 @@ export interface components {
             /** @description Lines a tool result shows at most */
             output_lines: number;
             /** @enum {string} */
-            scene: "novel_translate" | "manga_translate" | "manga_vision" | "moderation" | "image_moderation" | "epub_judge" | "wiki_intro_extract" | "wiki_intro_split" | "wiki_translate" | "telegram_chat" | "telegram_private" | "novel_volume_align" | "novel_content_gate" | "manga_credit_check" | "manga_chapter_plan" | "manga_place" | "wiki_image_check" | "entry_check" | "wiki_agent";
+            scene: "novel_translate" | "manga_translate" | "manga_vision" | "moderation" | "image_moderation" | "epub_judge" | "wiki_intro_extract" | "wiki_intro_split" | "wiki_translate" | "telegram_chat" | "telegram_private" | "novel_volume_align" | "novel_content_gate" | "tag_judge" | "manga_credit_check" | "manga_chapter_plan" | "manga_place" | "wiki_image_check" | "entry_check" | "wiki_agent";
         };
         UpdateCheckInSettingsDto: {
             check_in_daily_point_max?: number;
@@ -34932,7 +34972,9 @@ export interface components {
         };
         WorkTagProposalCheckDto: {
             allowed: boolean;
-            /** @description Why it cannot be a tag: year, platform, brand, person, character, personal, opinion, comment, rating; a value of the work data names its field (genre, status, edition, relation, language, audience, type, format), and field covers the rest */
+            /** @description Display name of the character of this work the text names, for reason character */
+            character: string | null;
+            /** @description Why it cannot be a tag. From this work's own data: title, brand (developer), publisher (game publisher), label, press (book publisher), author, staff, character. From fixed values: date, platform, or the field a value of the work data belongs to (genre, status, edition, relation, language, audience, type, format, rating). From a stored refusal: opinion, comment, personal, rating, field */
             reason: string | null;
         };
         WorkTagProposalDto: {
@@ -47864,7 +47906,7 @@ export interface operations {
     AdminTagController_listLegacy: {
         parameters: {
             query: {
-                /** @description When omitted, list old tags whose names are not on the excluded-name list */
+                /** @description When omitted, list old tags the November curation gave no reason */
                 reason?: components["schemas"]["TagRefusalReason"];
                 page: number;
                 page_size: number;
@@ -47974,6 +48016,50 @@ export interface operations {
                         meta: components["schemas"]["PageMetaDto"];
                     };
                 };
+            };
+        };
+    };
+    AdminTagController_listRefusals: {
+        parameters: {
+            query: {
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["TagRefusalAdminDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    AdminTagController_withdrawRefusal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -48399,7 +48485,7 @@ export interface operations {
         parameters: {
             query: {
                 /** @description AI scene */
-                scene: "novel_translate" | "manga_translate" | "manga_vision" | "moderation" | "image_moderation" | "epub_judge" | "wiki_intro_extract" | "wiki_intro_split" | "wiki_translate" | "telegram_chat" | "telegram_private" | "novel_volume_align" | "novel_content_gate" | "manga_credit_check" | "manga_chapter_plan" | "manga_place" | "wiki_image_check" | "entry_check" | "wiki_agent";
+                scene: "novel_translate" | "manga_translate" | "manga_vision" | "moderation" | "image_moderation" | "epub_judge" | "wiki_intro_extract" | "wiki_intro_split" | "wiki_translate" | "telegram_chat" | "telegram_private" | "novel_volume_align" | "novel_content_gate" | "tag_judge" | "manga_credit_check" | "manga_chapter_plan" | "manga_place" | "wiki_image_check" | "entry_check" | "wiki_agent";
                 /** @description List only models that can read images */
                 vision?: boolean;
             };

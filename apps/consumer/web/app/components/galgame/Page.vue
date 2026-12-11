@@ -56,12 +56,6 @@
           : [],
     ),
   )
-  const cast = computed(() =>
-    props.data.characters.map(item => ({
-      name: item.appearance?.label || item.character.trans_name || item.character.name,
-      names: [item.character.name, item.character.trans_name ?? ''],
-    })),
-  )
 
   const rating = computed(() => gameRating(props.data.rate_stats))
   const reviews = computed<EntryReview[]>(() =>
@@ -159,7 +153,6 @@
             :work-id="galgameId"
             :tags="data.tags"
             :tag-route="tagRoute"
-            :cast="cast"
             cast-section="cast"
           />
           <GalgameBrandWorks

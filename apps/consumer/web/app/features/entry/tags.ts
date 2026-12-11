@@ -16,10 +16,14 @@ export const TAG_REJECT_LABELS: Record<string, MessageKey> = {
   comment: 'entry.tags.reject.comment',
   personal: 'entry.tags.reject.personal',
   rating: 'entry.tags.reject.rating',
-  character: 'entry.tags.reject.character',
+  title: 'entry.tags.reject.title',
   brand: 'entry.tags.reject.brand',
-  person: 'entry.tags.reject.person',
-  year: 'entry.tags.reject.year',
+  publisher: 'entry.tags.reject.publisher',
+  label: 'entry.tags.reject.label',
+  press: 'entry.tags.reject.press',
+  author: 'entry.tags.reject.author',
+  staff: 'entry.tags.reject.staff',
+  date: 'entry.tags.reject.date',
   platform: 'entry.tags.reject.platform',
   field: 'entry.tags.reject.field',
   genre: 'entry.tags.reject.genre',
@@ -36,7 +40,7 @@ export const TAG_REJECT_ACTIONS: Record<string, { label: MessageKey; target: str
   opinion: { label: 'entry.tags.action.opinion', target: 'reviews' },
   comment: { label: 'entry.reviews.write', target: 'reviews' },
   personal: { label: 'entry.tags.action.personal', target: 'top' },
-  cast: { label: 'entry.tags.action.cast', target: 'cast' },
+  character: { label: 'entry.tags.action.character', target: 'cast' },
 }
 
 export const tagKey = (text: string) => text.normalize('NFKC').toLowerCase().replace(/\s+/g, '')

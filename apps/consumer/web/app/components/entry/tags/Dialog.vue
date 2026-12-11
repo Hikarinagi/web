@@ -10,7 +10,6 @@
     control: WorkTagsControl
     resource: WorkTagResource
     workId: number
-    cast: { name: string; names: string[] }[]
     castSection: string
   }>()
   const open = defineModel<boolean>('open', { required: true })
@@ -49,7 +48,7 @@
           </Inline>
           <EntryTagsRows :control="control" />
         </Stack>
-        <EntryTagsSearch :control="control" :cast="cast" @go="jump" />
+        <EntryTagsSearch :control="control" @go="jump" />
         <EntryTagsSimilar v-if="similar.length" :control="control" :items="similar" />
       </Stack>
     </template>

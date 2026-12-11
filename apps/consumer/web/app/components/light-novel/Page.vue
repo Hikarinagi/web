@@ -50,12 +50,6 @@
       image: item.character.image,
     })),
   )
-  const cast = computed(() =>
-    props.data.characters.map(item => ({
-      name: item.character.trans_name || item.character.name,
-      names: [item.character.name, item.character.trans_name ?? ''],
-    })),
-  )
   const works = (list: LightNovelPageData['author_works']) =>
     (list?.items ?? [])
       .filter(item => item.light_novel.id !== props.lightNovelId)
@@ -140,7 +134,6 @@
           :work-id="lightNovelId"
           :tags="data.tags"
           :tag-route="tagRoute"
-          :cast="cast"
           cast-section="characters"
         />
         <EntryRailWorks

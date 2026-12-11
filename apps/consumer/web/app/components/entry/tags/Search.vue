@@ -21,20 +21,18 @@
   }
 
   defineOptions({ name: 'EntryTagsSearch' })
-  const props = defineProps<{
-    control: WorkTagsControl
-    cast: { name: string; names: string[] }[]
-  }>()
+  const props = defineProps<{ control: WorkTagsControl }>()
   defineEmits<{ go: [target: string] }>()
   const { t } = useLocaleText()
 
   const text = ref('')
   const listOpen = ref(false)
-  const empty = { items: [], allowed: true, reject: null }
+  const empty = { items: [], allowed: true, reject: null, character: null }
   const result = ref<{
     items: ApiData<'/api/v3/tags', 'get'>['items']
     allowed: boolean
     reject: string | null
+    character: string | null
   }>(empty)
   let sequence = 0
 
@@ -55,29 +53,23 @@
         props.control.check(query),
       ])
       if (current === sequence)
-        result.value = { items: found.items, allowed: verdict.allowed, reject: verdict.reason }
+        result.value = {
+          items: found.items,
+          allowed: verdict.allowed,
+          reject: verdict.reason,
+          character: verdict.character,
+        }
     },
     { debounce: 200 },
   )
 
-  const castMember = computed(() => {
-    const key = tagKey(text.value)
-    if (!key) return null
-    return (
-      props.cast.find(
-        member => tagKey(member.name) === key || member.names.some(name => tagKey(name) === key),
-      ) ?? null
-    )
-  })
   const exact = computed(() => {
     const key = tagKey(text.value)
     return result.value.items.find(
       item => tagKey(item.name) === key || (item.alias && tagKey(item.alias) === key),
     )
   })
-  const reject = computed(() =>
-    exact.value ? null : castMember.value ? 'cast' : (result.value.reject ?? null),
-  )
+  const reject = computed(() => (exact.value ? null : result.value.reject))
   const options = computed<Option[]>(() => {
     if (!tagKey(text.value) || reject.value) return []
     const found = result.value.items.map(item => ({
@@ -95,8 +87,8 @@
     if (!reject.value) return null
     const label = TAG_REJECT_LABELS[reject.value]
     const body =
-      reject.value === 'cast'
-        ? t('entry.tags.reject.cast', { name: castMember.value?.name })
+      reject.value === 'character'
+        ? t('entry.tags.reject.character', { name: result.value.character })
         : label
           ? t(label)
           : ''
