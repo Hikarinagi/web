@@ -12,7 +12,7 @@ let queue: PromoEvent[] = []
 let timer: ReturnType<typeof setTimeout> | undefined
 let watching = false
 
-function flush() {
+export function flushPromo() {
   clearTimeout(timer)
   timer = undefined
   while (queue.length) {
@@ -35,12 +35,12 @@ export function reportPromo(token: string, type: PromoEvent['type'], now = false
     watching = true
     effectScope(true).run(() =>
       useEventListener(document, 'visibilitychange', () => {
-        if (document.visibilityState === 'hidden') flush()
+        if (document.visibilityState === 'hidden') flushPromo()
       }),
     )
   }
-  if (now) flush()
-  else timer ??= setTimeout(flush, DELAY_MS)
+  if (now) flushPromo()
+  else timer ??= setTimeout(flushPromo, DELAY_MS)
 }
 
 export function closePromo(token: string, creative: number) {

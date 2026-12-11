@@ -1,4 +1,4 @@
-import { reportPromo } from '~/features/promotion/report'
+import { flushPromo, reportPromo } from '~/features/promotion/report'
 
 export function promoLink(
   token: string,
@@ -13,6 +13,10 @@ export function promoLink(
       external: true,
       target,
       rel,
+      onClick: flushPromo,
+      onAuxclick: (event: MouseEvent) => {
+        if (event.button === 1) flushPromo()
+      },
     }
   }
   const report = () => reportPromo(token, 'CLICK', true)

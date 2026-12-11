@@ -96,12 +96,27 @@ describe('promoLink', () => {
       open_in_new: true,
     })
 
-    expect(link).toEqual({
+    expect(link).toMatchObject({
       to: `/promotions/click?token=${'f'.repeat(22)}&creative=12`,
       external: true,
       target: '_blank',
       rel: 'sponsored noopener',
     })
+  })
+
+  it('sends the waiting impression before following the click redirect, so the redirect finds it', () => {
+    reportPromo('g'.repeat(22), 'IMPRESSION')
+    const link = promoLink('g'.repeat(22), {
+      id: 13,
+      link: 'https://example.com/',
+      direct_link: false,
+      open_in_new: false,
+    })
+    expect(request).not.toHaveBeenCalled()
+
+    link.onClick?.()
+
+    expect(sent()[0]?.events).toEqual([{ token: 'g'.repeat(22), type: 'IMPRESSION' }])
   })
 
   it('keeps an outside link as it is when the creative asks for the original address', () => {
