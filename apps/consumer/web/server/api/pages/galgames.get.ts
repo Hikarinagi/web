@@ -1,19 +1,22 @@
 import { getCookie, type H3Event } from 'h3'
 import { VISITOR_COOKIE, VISITOR_PATTERN } from '#shared/utils/visitor'
+import { loadPlacements, promoPreview } from '../../features/promotion/placements'
 import { fetchBackendData } from '../../utils/backend-api'
 import { definePageBffHandler } from '../../utils/page-bff'
 
 async function handler(event: H3Event) {
   const visitor = getCookie(event, VISITOR_COOKIE)
-  const [landing, banners] = await Promise.all([
+  const preview = promoPreview(event)
+  const [landing, placements] = await Promise.all([
     fetchBackendData(event, '/api/v3/landing/galgames', {
-      query: visitor && VISITOR_PATTERN.test(visitor) ? { visitor } : {},
+      query: {
+        ...(visitor && VISITOR_PATTERN.test(visitor) ? { visitor } : {}),
+        ...(preview ? { preview } : {}),
+      },
     }),
-    fetchBackendData(event, '/api/v3/promotions/banners', {
-      query: { surface: 'GALGAME_FEED' },
-    }).catch(() => []),
+    loadPlacements(event, ['GALGAME_LANDING_FEED']),
   ])
-  return { ...landing, banners }
+  return { ...landing, banners: placements.GALGAME_LANDING_FEED }
 }
 
 export type GalgamesPageData = Awaited<ReturnType<typeof handler>>

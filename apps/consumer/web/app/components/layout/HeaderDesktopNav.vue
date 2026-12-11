@@ -10,10 +10,10 @@
     Smartphone,
   } from '@lucide/vue'
   import type { HeaderNavIcon, HeaderNavItem } from '~/config/site'
-  import type { PromoNavItem } from '~/features/promotion/placement'
+  import type { PromoFill } from '~/features/promotion/placement'
   import { cn } from '~/utils/cn'
 
-  defineProps<{ promoItems: PromoNavItem[] }>()
+  defineProps<{ fills: PromoFill[] }>()
 
   const route = useRoute()
   const navItems = useHeaderNav()
@@ -69,30 +69,15 @@
         </NavLink>
       </LayoutHeaderNavBadge>
 
-      <NavLink
-        v-for="item in promoItems"
-        :key="`promo-${item.id}`"
-        :as="NuxtLink"
-        :to="item.link"
-        :target="item.open_in_new ? '_blank' : undefined"
+      <PromotionNavItem
+        v-for="fill in fills"
+        :key="`promo-${fill.creative.id}`"
+        :fill="fill"
+        data-promo-slot="NAV"
         :class="
-          cn('rounded-full font-medium', item.icon_only && item.icon ? 'ps-0 pe-0' : 'ps-3 pe-3')
+          cn('rounded-full font-medium', fill.creative.assets.capsule ? 'ps-0 pe-0' : 'ps-3 pe-3')
         "
-      >
-        <template v-if="item.icon" #icon>
-          <HikariImage
-            :src="item.icon"
-            :alt="item.label"
-            :class="item.icon_only ? 'h-8 w-auto' : 'size-4'"
-            :image-class="
-              item.icon_only ? 'h-8 w-auto max-w-44 object-contain' : 'size-4 object-contain'
-            "
-            :skeleton="false"
-            :lazy="false"
-          />
-        </template>
-        <template v-if="!(item.icon_only && item.icon)">{{ item.label }}</template>
-      </NavLink>
+      />
     </Inline>
   </Inline>
 </template>

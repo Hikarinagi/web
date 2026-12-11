@@ -68,7 +68,7 @@ export default defineNuxtConfig({
   },
 
   robots: {
-    disallow: ['/auth', '/health', '/login', '/register'],
+    disallow: ['/auth', '/health', '/login', '/register', '/promotions'],
   },
 
   routeRules: {

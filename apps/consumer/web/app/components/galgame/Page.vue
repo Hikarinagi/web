@@ -123,28 +123,7 @@
     :data-page-tone="scope ? 'stage' : undefined"
     :style="scope"
   >
-    <Stack
-      gap="none"
-      class="pointer-events-none absolute inset-x-0 top-0 -z-10 hidden h-(--ambient-height) mask-(--ambient-fade) opacity-(--tone-glow) transition-opacity duration-700 dark:flex"
-    >
-      <Transition
-        enter-active-class="transition-opacity duration-700"
-        enter-from-class="opacity-0"
-        leave-active-class="transition-opacity duration-700"
-        leave-to-class="opacity-0"
-      >
-        <Stack
-          :key="glow"
-          gap="none"
-          class="absolute inset-0 bg-cover bg-center"
-          :style="{ backgroundImage: glow ? `url(${glow})` : undefined }"
-        />
-      </Transition>
-    </Stack>
-    <Stack
-      gap="none"
-      class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-(--ambient-height) bg-(--tone-soft) mask-(--ambient-fade) dark:hidden"
-    />
+    <GalgameAmbient :glow="glow" />
     <Stack ref="stage" gap="none">
       <GalgameStage
         v-model:index="index"
@@ -226,10 +205,12 @@
           <Stack gap="md"><GalgameCrew :credits="data.credits" /></Stack>
           <Stack gap="md"><GalgameRelations :relations="data.relations" /></Stack>
         </Stack>
-        <Stack gap="lg" class="hidden lg:sticky lg:top-(--sticky-top) lg:flex">
-          <EntryRatingCard :rating="rating" plain />
-          <GalgameResources :galgame-id="galgameId" :count="data.galgame.download_resource_count" />
-        </Stack>
+        <GalgameRail
+          :galgame-id="galgameId"
+          :rating="rating"
+          :downloads="data.galgame.download_resource_count"
+          :fills="data.rail"
+        />
       </Stack>
     </Stack>
 

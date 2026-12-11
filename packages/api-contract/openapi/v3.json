@@ -1114,6 +1114,343 @@
         ],
         "type": "object"
       },
+      "AdminLandingSlideCandidateDto": {
+        "properties": {
+          "added": {
+            "description": "Already a slide",
+            "type": "boolean"
+          },
+          "covers": {
+            "description": "Covers, most voted first",
+            "items": {
+              "$ref": "#/components/schemas/GalgameCoverRelationDto"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "Galgame ID",
+            "type": "number"
+          },
+          "maker": {
+            "nullable": true,
+            "type": "string"
+          },
+          "missing": {
+            "description": "What is missing to make a slide from the work's own data",
+            "items": {
+              "enum": [
+                "LOGO",
+                "IMAGE",
+                "INTRO"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "nsfw": {
+            "description": "Whether it is NSFW content",
+            "type": "boolean"
+          },
+          "origin_title": {
+            "description": "Original title",
+            "type": "string"
+          },
+          "platforms": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "producers": {
+            "description": "Related producers",
+            "items": {
+              "$ref": "#/components/schemas/GalgameSummaryProducerRelationDto"
+            },
+            "type": "array"
+          },
+          "release_date": {
+            "description": "Release date",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "release_date_precision": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DatePrecision"
+              }
+            ],
+            "description": "Precision of the release date",
+            "nullable": true
+          },
+          "trans_title": {
+            "description": "Translated title",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "origin_title",
+          "trans_title",
+          "covers",
+          "nsfw",
+          "release_date",
+          "release_date_precision",
+          "producers",
+          "maker",
+          "platforms",
+          "added",
+          "missing"
+        ],
+        "type": "object"
+      },
+      "AdminLandingSlideDto": {
+        "properties": {
+          "action_label": {
+            "nullable": true,
+            "type": "string"
+          },
+          "banner": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssetDto"
+              }
+            ],
+            "description": "Banner image chosen by the operators",
+            "nullable": true,
+            "type": "object"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "created_by": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserRefDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "description": {
+            "nullable": true,
+            "type": "string"
+          },
+          "duration_seconds": {
+            "description": "Seconds to stay; the default duration when null",
+            "nullable": true,
+            "type": "number"
+          },
+          "end_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "galgame": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AdminLandingSlideWorkDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "id": {
+            "type": "number"
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LandingSlideKind"
+              }
+            ]
+          },
+          "link": {
+            "nullable": true,
+            "type": "string"
+          },
+          "logo": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssetDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "missing": {
+            "description": "What a work slide is missing: title logo, banner image, copy; with any missing it is not shown on the home page",
+            "items": {
+              "enum": [
+                "LOGO",
+                "IMAGE",
+                "INTRO"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "open_in_new": {
+            "type": "boolean"
+          },
+          "partner": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LandingSlidePartner"
+              }
+            ],
+            "nullable": true
+          },
+          "position": {
+            "type": "number"
+          },
+          "start_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "title": {
+            "nullable": true,
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "galgame",
+          "banner",
+          "logo",
+          "title",
+          "description",
+          "action_label",
+          "link",
+          "open_in_new",
+          "partner",
+          "duration_seconds",
+          "position",
+          "is_active",
+          "start_at",
+          "end_at",
+          "missing",
+          "created_by",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "AdminLandingSlideWorkDto": {
+        "properties": {
+          "covers": {
+            "description": "Covers, most voted first",
+            "items": {
+              "$ref": "#/components/schemas/GalgameCoverRelationDto"
+            },
+            "type": "array"
+          },
+          "entry_id": {
+            "description": "Game entry ID",
+            "type": "number"
+          },
+          "genre": {
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Galgame ID",
+            "type": "number"
+          },
+          "images": {
+            "description": "Sample CGs that can be shown publicly",
+            "items": {
+              "$ref": "#/components/schemas/RatedMediaAssetDto"
+            },
+            "type": "array"
+          },
+          "intro": {
+            "description": "Opening of the introduction, the Chinese one first",
+            "nullable": true,
+            "type": "string"
+          },
+          "logos": {
+            "items": {
+              "$ref": "#/components/schemas/GalgameLogoDto"
+            },
+            "type": "array"
+          },
+          "maker": {
+            "nullable": true,
+            "type": "string"
+          },
+          "nsfw": {
+            "description": "Whether it is NSFW content",
+            "type": "boolean"
+          },
+          "origin_title": {
+            "description": "Original title",
+            "type": "string"
+          },
+          "platforms": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "producers": {
+            "description": "Related producers",
+            "items": {
+              "$ref": "#/components/schemas/GalgameSummaryProducerRelationDto"
+            },
+            "type": "array"
+          },
+          "release_date": {
+            "description": "Release date",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "release_date_precision": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DatePrecision"
+              }
+            ],
+            "description": "Precision of the release date",
+            "nullable": true
+          },
+          "trans_title": {
+            "description": "Translated title",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "origin_title",
+          "trans_title",
+          "covers",
+          "nsfw",
+          "release_date",
+          "release_date_precision",
+          "producers",
+          "maker",
+          "platforms",
+          "entry_id",
+          "logos",
+          "images",
+          "intro",
+          "genre"
+        ],
+        "type": "object"
+      },
       "AdminLotteryCheckDto": {
         "properties": {
           "key": {
@@ -5108,60 +5445,27 @@
         ],
         "type": "object"
       },
-      "AdminPromoBannerDto": {
+      "AdminPromoAdvertiserDto": {
         "properties": {
-          "created_at": {
-            "format": "date-time",
+          "campaign_count": {
+            "description": "Campaigns booked with the advertiser",
+            "type": "number"
+          },
+          "contact": {
+            "nullable": true,
             "type": "string"
           },
-          "created_by": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UserRefDto"
-              }
-            ],
-            "nullable": true,
-            "type": "object"
-          },
-          "end_at": {
+          "created_at": {
             "format": "date-time",
-            "nullable": true,
             "type": "string"
           },
           "id": {
             "type": "number"
           },
-          "image": {
-            "$ref": "#/components/schemas/MediaAssetDto"
-          },
-          "is_active": {
-            "type": "boolean"
-          },
-          "link": {
+          "name": {
             "type": "string"
           },
-          "open_in_new": {
-            "type": "boolean"
-          },
-          "order": {
-            "type": "number"
-          },
-          "start_at": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "surface": {
-            "enum": [
-              "LIGHT_NOVEL_FEED",
-              "HOME_FEED",
-              "MANGA_FEED",
-              "GALGAME_FEED",
-              "GALGAME_DOWNLOAD"
-            ],
-            "type": "string"
-          },
-          "title": {
+          "note": {
             "nullable": true,
             "type": "string"
           },
@@ -5172,300 +5476,362 @@
         },
         "required": [
           "id",
-          "surface",
-          "title",
-          "image",
-          "link",
-          "open_in_new",
-          "order",
-          "is_active",
-          "start_at",
-          "end_at",
-          "created_by",
+          "name",
+          "contact",
+          "note",
+          "campaign_count",
           "created_at",
           "updated_at"
         ],
         "type": "object"
       },
-      "AdminPromoNavItemDto": {
+      "AdminPromoCampaignAdvertiserDto": {
         "properties": {
-          "created_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "created_by": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UserRefDto"
-              }
-            ],
-            "nullable": true,
-            "type": "object"
-          },
-          "end_at": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "icon": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssetDto"
-              }
-            ],
-            "nullable": true,
-            "type": "object"
-          },
-          "icon_only": {
-            "type": "boolean"
-          },
           "id": {
             "type": "number"
           },
-          "is_active": {
-            "type": "boolean"
-          },
-          "label": {
-            "type": "string"
-          },
-          "link": {
-            "type": "string"
-          },
-          "open_in_new": {
-            "type": "boolean"
-          },
-          "order": {
-            "type": "number"
-          },
-          "start_at": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "updated_at": {
-            "format": "date-time",
+          "name": {
             "type": "string"
           }
         },
         "required": [
           "id",
-          "label",
-          "link",
-          "open_in_new",
-          "icon",
-          "icon_only",
-          "order",
-          "is_active",
-          "start_at",
-          "end_at",
-          "created_by",
-          "created_at",
-          "updated_at"
+          "name"
         ],
         "type": "object"
       },
-      "AdminPromoSlideCandidateDto": {
+      "AdminPromoCampaignDetailDto": {
         "properties": {
-          "added": {
-            "description": "Already a slide",
-            "type": "boolean"
+          "advertiser": {
+            "$ref": "#/components/schemas/AdminPromoCampaignAdvertiserDto"
           },
-          "covers": {
-            "description": "Covers, most voted first",
-            "items": {
-              "$ref": "#/components/schemas/GalgameCoverRelationDto"
-            },
-            "type": "array"
-          },
-          "id": {
-            "description": "Galgame ID",
-            "type": "number"
-          },
-          "maker": {
+          "amount": {
+            "description": "Contract amount as a decimal string",
             "nullable": true,
             "type": "string"
           },
-          "missing": {
-            "description": "What is missing to make a slide from the work's own data",
-            "items": {
-              "enum": [
-                "LOGO",
-                "IMAGE",
-                "INTRO"
-              ],
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "nsfw": {
-            "description": "Whether it is NSFW content",
-            "type": "boolean"
-          },
-          "origin_title": {
-            "description": "Original title",
-            "type": "string"
-          },
-          "platforms": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "producers": {
-            "description": "Related producers",
-            "items": {
-              "$ref": "#/components/schemas/GalgameSummaryProducerRelationDto"
-            },
-            "type": "array"
-          },
-          "release_date": {
-            "description": "Release date",
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "release_date_precision": {
+          "billing": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/DatePrecision"
+                "$ref": "#/components/schemas/PromoBilling"
+              }
+            ]
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "currency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PromoCurrency"
               }
             ],
-            "description": "Precision of the release date",
             "nullable": true
           },
-          "trans_title": {
-            "description": "Translated title",
+          "end_at": {
+            "description": "Latest end of its flights; null while one has no end",
+            "format": "date-time",
             "nullable": true,
+            "type": "string"
+          },
+          "flight_count": {
+            "type": "number"
+          },
+          "flights": {
+            "items": {
+              "$ref": "#/components/schemas/AdminPromoFlightDto"
+            },
+            "type": "array"
+          },
+          "id": {
+            "type": "number"
+          },
+          "note": {
+            "nullable": true,
+            "type": "string"
+          },
+          "slots": {
+            "description": "Slots its flights take",
+            "items": {
+              "$ref": "#/components/schemas/PromoSlotKey"
+            },
+            "type": "array"
+          },
+          "start_at": {
+            "description": "Earliest start of its flights",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PromoCampaignStatus"
+              }
+            ]
+          },
+          "updated_at": {
+            "format": "date-time",
             "type": "string"
           }
         },
         "required": [
           "id",
-          "origin_title",
-          "trans_title",
-          "covers",
-          "nsfw",
-          "release_date",
-          "release_date_precision",
-          "producers",
-          "maker",
-          "platforms",
-          "added",
-          "missing"
+          "advertiser",
+          "billing",
+          "amount",
+          "currency",
+          "status",
+          "note",
+          "start_at",
+          "end_at",
+          "flight_count",
+          "slots",
+          "created_at",
+          "updated_at",
+          "flights"
         ],
         "type": "object"
       },
-      "AdminPromoSlideDto": {
+      "AdminPromoCampaignDto": {
+        "properties": {
+          "advertiser": {
+            "$ref": "#/components/schemas/AdminPromoCampaignAdvertiserDto"
+          },
+          "amount": {
+            "description": "Contract amount as a decimal string",
+            "nullable": true,
+            "type": "string"
+          },
+          "billing": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PromoBilling"
+              }
+            ]
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "currency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PromoCurrency"
+              }
+            ],
+            "nullable": true
+          },
+          "end_at": {
+            "description": "Latest end of its flights; null while one has no end",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "flight_count": {
+            "type": "number"
+          },
+          "id": {
+            "type": "number"
+          },
+          "note": {
+            "nullable": true,
+            "type": "string"
+          },
+          "slots": {
+            "description": "Slots its flights take",
+            "items": {
+              "$ref": "#/components/schemas/PromoSlotKey"
+            },
+            "type": "array"
+          },
+          "start_at": {
+            "description": "Earliest start of its flights",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PromoCampaignStatus"
+              }
+            ]
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "advertiser",
+          "billing",
+          "amount",
+          "currency",
+          "status",
+          "note",
+          "start_at",
+          "end_at",
+          "flight_count",
+          "slots",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "AdminPromoCampaignItemDto": {
+        "properties": {
+          "advertiser": {
+            "$ref": "#/components/schemas/AdminPromoCampaignAdvertiserDto"
+          },
+          "amount": {
+            "description": "Contract amount as a decimal string",
+            "nullable": true,
+            "type": "string"
+          },
+          "billing": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PromoBilling"
+              }
+            ]
+          },
+          "click_rate": {
+            "description": "Clicks per impression of all its flights, first visits left out; null without impressions",
+            "nullable": true,
+            "type": "number"
+          },
+          "clicks": {
+            "description": "Clicks of all its flights, redirected and reported, first visits left out",
+            "type": "number"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "currency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PromoCurrency"
+              }
+            ],
+            "nullable": true
+          },
+          "end_at": {
+            "description": "Latest end of its flights; null while one has no end",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "flight_count": {
+            "type": "number"
+          },
+          "id": {
+            "type": "number"
+          },
+          "note": {
+            "nullable": true,
+            "type": "string"
+          },
+          "slots": {
+            "description": "Slots its flights take",
+            "items": {
+              "$ref": "#/components/schemas/PromoSlotKey"
+            },
+            "type": "array"
+          },
+          "start_at": {
+            "description": "Earliest start of its flights",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PromoCampaignStatus"
+              }
+            ]
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "viewables": {
+            "description": "Viewable impressions of all its flights, first visits left out",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "advertiser",
+          "billing",
+          "amount",
+          "currency",
+          "status",
+          "note",
+          "start_at",
+          "end_at",
+          "flight_count",
+          "slots",
+          "created_at",
+          "updated_at",
+          "viewables",
+          "clicks",
+          "click_rate"
+        ],
+        "type": "object"
+      },
+      "AdminPromoCreativeDto": {
         "properties": {
           "action_label": {
             "nullable": true,
             "type": "string"
           },
-          "banner": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssetDto"
-              }
-            ],
-            "description": "Banner image chosen by the operators",
-            "nullable": true,
-            "type": "object"
+          "advertiser_id": {
+            "type": "number"
+          },
+          "assets": {
+            "$ref": "#/components/schemas/PromoAssetsDto"
           },
           "created_at": {
             "format": "date-time",
             "type": "string"
           },
-          "created_by": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UserRefDto"
-              }
-            ],
-            "nullable": true,
-            "type": "object"
-          },
           "description": {
             "nullable": true,
             "type": "string"
           },
+          "direct_link": {
+            "description": "Whether pages link to the address itself instead of the click redirect",
+            "type": "boolean"
+          },
           "duration_seconds": {
-            "description": "Seconds to stay; the default duration when null",
             "nullable": true,
             "type": "number"
           },
-          "end_at": {
-            "format": "date-time",
+          "galgame_id": {
             "nullable": true,
-            "type": "string"
-          },
-          "galgame": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AdminPromoSlideWorkDto"
-              }
-            ],
-            "nullable": true,
-            "type": "object"
+            "type": "number"
           },
           "id": {
             "type": "number"
-          },
-          "is_active": {
-            "type": "boolean"
-          },
-          "is_ad": {
-            "type": "boolean"
-          },
-          "kind": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PromoSlideKind"
-              }
-            ]
           },
           "link": {
             "nullable": true,
             "type": "string"
           },
-          "logo": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssetDto"
-              }
-            ],
-            "nullable": true,
-            "type": "object"
-          },
-          "missing": {
-            "description": "What a work slide is missing: title logo, banner image, copy; with any missing it is not shown on the home page",
-            "items": {
-              "enum": [
-                "LOGO",
-                "IMAGE",
-                "INTRO"
-              ],
-              "type": "string"
-            },
-            "type": "array"
-          },
           "open_in_new": {
             "type": "boolean"
           },
-          "partner": {
+          "rating": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/PromoPartner"
+                "$ref": "#/components/schemas/PromoRating"
               }
-            ],
-            "nullable": true
-          },
-          "position": {
-            "type": "number"
-          },
-          "start_at": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
+            ]
           },
           "title": {
             "nullable": true,
@@ -5478,130 +5844,358 @@
         },
         "required": [
           "id",
-          "kind",
-          "galgame",
-          "banner",
-          "logo",
+          "advertiser_id",
           "title",
           "description",
           "action_label",
           "link",
+          "direct_link",
           "open_in_new",
-          "is_ad",
-          "partner",
+          "rating",
+          "galgame_id",
           "duration_seconds",
-          "position",
-          "is_active",
-          "start_at",
-          "end_at",
-          "missing",
-          "created_by",
+          "assets",
           "created_at",
           "updated_at"
         ],
         "type": "object"
       },
-      "AdminPromoSlideWorkDto": {
+      "AdminPromoFlightDto": {
         "properties": {
-          "covers": {
-            "description": "Covers, most voted first",
-            "items": {
-              "$ref": "#/components/schemas/GalgameCoverRelationDto"
-            },
-            "type": "array"
-          },
-          "entry_id": {
-            "description": "Game entry ID",
+          "campaign_id": {
             "type": "number"
           },
-          "genre": {
-            "nullable": true,
+          "created_at": {
+            "format": "date-time",
             "type": "string"
           },
-          "id": {
-            "description": "Galgame ID",
-            "type": "number"
-          },
-          "images": {
-            "description": "Sample CGs that can be shown publicly",
+          "creatives": {
+            "description": "Creatives it rotates, in id order",
             "items": {
-              "$ref": "#/components/schemas/RatedMediaAssetDto"
+              "$ref": "#/components/schemas/AdminPromoCreativeDto"
             },
             "type": "array"
           },
-          "intro": {
-            "description": "Opening of the introduction, the Chinese one first",
-            "nullable": true,
-            "type": "string"
-          },
-          "logos": {
-            "items": {
-              "$ref": "#/components/schemas/GalgameLogoDto"
-            },
-            "type": "array"
-          },
-          "maker": {
-            "nullable": true,
-            "type": "string"
-          },
-          "nsfw": {
-            "description": "Whether it is NSFW content",
-            "type": "boolean"
-          },
-          "origin_title": {
-            "description": "Original title",
-            "type": "string"
-          },
-          "platforms": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "producers": {
-            "description": "Related producers",
-            "items": {
-              "$ref": "#/components/schemas/GalgameSummaryProducerRelationDto"
-            },
-            "type": "array"
-          },
-          "release_date": {
-            "description": "Release date",
+          "end_at": {
             "format": "date-time",
             "nullable": true,
             "type": "string"
           },
-          "release_date_precision": {
+          "frequency_cap": {
+            "nullable": true,
+            "type": "number"
+          },
+          "id": {
+            "type": "number"
+          },
+          "share": {
+            "type": "number"
+          },
+          "slots": {
+            "items": {
+              "$ref": "#/components/schemas/PromoSlotKey"
+            },
+            "type": "array"
+          },
+          "start_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "tier": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/DatePrecision"
+                "$ref": "#/components/schemas/PromoFlightTier"
               }
-            ],
-            "description": "Precision of the release date",
-            "nullable": true
+            ]
           },
-          "trans_title": {
-            "description": "Translated title",
-            "nullable": true,
+          "updated_at": {
+            "format": "date-time",
             "type": "string"
           }
         },
         "required": [
           "id",
-          "origin_title",
-          "trans_title",
-          "covers",
-          "nsfw",
-          "release_date",
-          "release_date_precision",
-          "producers",
-          "maker",
+          "campaign_id",
+          "tier",
+          "share",
+          "start_at",
+          "end_at",
+          "frequency_cap",
+          "slots",
+          "creatives",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "AdminPromoPreviewDto": {
+        "properties": {
+          "expires_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "pages": {
+            "items": {
+              "$ref": "#/components/schemas/AdminPromoPreviewPageDto"
+            },
+            "type": "array"
+          },
+          "token": {
+            "description": "Token to open the pages with",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token",
+          "expires_at",
+          "pages"
+        ],
+        "type": "object"
+      },
+      "AdminPromoPreviewPageDto": {
+        "properties": {
+          "gaps": {
+            "description": "What the creative lacks for this slot: asset:WIDE, title or link, or work:LOGO, work:IMAGE or work:INTRO when its work cannot fill the stage",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "slot": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PromoSlotKey"
+              }
+            ]
+          },
+          "url": {
+            "description": "Address of a page that carries the slot, with the token on it; null when no sample work is available",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "slot",
+          "url",
+          "gaps"
+        ],
+        "type": "object"
+      },
+      "AdminPromoReportRowDto": {
+        "properties": {
+          "clicks": {
+            "description": "Clicks counted by the click redirect and by page reports together",
+            "type": "number"
+          },
+          "decisions": {
+            "type": "number"
+          },
+          "dismissals": {
+            "type": "number"
+          },
+          "first_clicks": {
+            "type": "number"
+          },
+          "first_impressions": {
+            "description": "Impressions on the first page of a visit, kept out of billing",
+            "type": "number"
+          },
+          "first_viewables": {
+            "type": "number"
+          },
+          "impressions": {
+            "type": "number"
+          },
+          "key": {
+            "description": "The day, flight id, creative id, slot or platform of the row",
+            "type": "string"
+          },
+          "label": {
+            "description": "Slot keys of the flight joined by commas, or the title of the creative and #id without one",
+            "nullable": true,
+            "type": "string"
+          },
+          "reported_clicks": {
+            "description": "The part of the clicks that pages reported, for creatives linked directly",
+            "type": "number"
+          },
+          "viewables": {
+            "type": "number"
+          },
+          "viewers": {
+            "description": "Distinct viewers of the day; only when grouped by day",
+            "nullable": true,
+            "type": "number"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "decisions",
+          "impressions",
+          "viewables",
+          "clicks",
+          "reported_clicks",
+          "dismissals",
+          "first_impressions",
+          "first_viewables",
+          "first_clicks",
+          "viewers"
+        ],
+        "type": "object"
+      },
+      "AdminPromoSlotAssetDto": {
+        "properties": {
+          "height": {
+            "description": "Recommended height; null when free",
+            "nullable": true,
+            "type": "number"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PromoAssetKind"
+              }
+            ]
+          },
+          "required": {
+            "description": "Whether a creative needs it to fill the slot",
+            "type": "boolean"
+          },
+          "width": {
+            "description": "Recommended width; null when free",
+            "nullable": true,
+            "type": "number"
+          }
+        },
+        "required": [
+          "kind",
+          "required",
+          "width",
+          "height"
+        ],
+        "type": "object"
+      },
+      "AdminPromoSlotDto": {
+        "properties": {
+          "assets": {
+            "items": {
+              "$ref": "#/components/schemas/AdminPromoSlotAssetDto"
+            },
+            "type": "array"
+          },
+          "click_rate": {
+            "description": "Clicks per impression over the last 28 days; null without impressions",
+            "nullable": true,
+            "type": "number"
+          },
+          "daily_viewables": {
+            "description": "Viewable impressions a day over the last 28 days, averaged over the days with data; null without data",
+            "nullable": true,
+            "type": "number"
+          },
+          "format": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PromoFormat"
+              }
+            ]
+          },
+          "key": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PromoSlotKey"
+              }
+            ]
+          },
+          "lines": {
+            "$ref": "#/components/schemas/AdminPromoSlotLinesDto"
+          },
+          "occupants": {
+            "description": "Active flights of running or paused campaigns that cover the slot right now",
+            "items": {
+              "$ref": "#/components/schemas/AdminPromoSlotOccupantDto"
+            },
+            "type": "array"
+          },
+          "page": {
+            "description": "Path of the page that carries it, with {id} for a work page",
+            "type": "string"
+          },
+          "platforms": {
+            "items": {
+              "$ref": "#/components/schemas/PromoPlatform"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "key",
+          "format",
           "platforms",
-          "entry_id",
-          "logos",
-          "images",
-          "intro",
-          "genre"
+          "page",
+          "assets",
+          "lines",
+          "daily_viewables",
+          "click_rate",
+          "occupants"
+        ],
+        "type": "object"
+      },
+      "AdminPromoSlotLinesDto": {
+        "properties": {
+          "action_label": {
+            "nullable": true,
+            "type": "number"
+          },
+          "description": {
+            "nullable": true,
+            "type": "number"
+          },
+          "title": {
+            "description": "Lines the title may take",
+            "nullable": true,
+            "type": "number"
+          }
+        },
+        "required": [
+          "title",
+          "description",
+          "action_label"
+        ],
+        "type": "object"
+      },
+      "AdminPromoSlotOccupantDto": {
+        "properties": {
+          "advertiser": {
+            "$ref": "#/components/schemas/AdminPromoCampaignAdvertiserDto"
+          },
+          "campaign_id": {
+            "type": "number"
+          },
+          "end_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "share": {
+            "type": "number"
+          },
+          "tier": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PromoFlightTier"
+              }
+            ]
+          }
+        },
+        "required": [
+          "advertiser",
+          "campaign_id",
+          "tier",
+          "share",
+          "end_at"
         ],
         "type": "object"
       },
@@ -16718,6 +17312,90 @@
         ],
         "type": "object"
       },
+      "CreateLandingSlideDto": {
+        "properties": {
+          "action_label": {
+            "maxLength": 20,
+            "nullable": true,
+            "type": "string"
+          },
+          "banner_id": {
+            "description": "Banner image",
+            "minimum": 1,
+            "nullable": true,
+            "type": "number"
+          },
+          "description": {
+            "maxLength": 300,
+            "nullable": true,
+            "type": "string"
+          },
+          "duration_seconds": {
+            "description": "Seconds to stay, 3 to 120; the default duration when null",
+            "maximum": 120,
+            "minimum": 3,
+            "nullable": true,
+            "type": "number"
+          },
+          "end_at": {
+            "nullable": true,
+            "type": "string"
+          },
+          "galgame_id": {
+            "description": "Game of a work slide",
+            "minimum": 1,
+            "nullable": true,
+            "type": "number"
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LandingSlideKind"
+              }
+            ]
+          },
+          "link": {
+            "description": "Site path or http(s) URL",
+            "maxLength": 500,
+            "nullable": true,
+            "pattern": "^(\\/(?!\\/)|https?:\\/\\/)",
+            "type": "string"
+          },
+          "logo_id": {
+            "description": "Title image of a custom slide",
+            "minimum": 1,
+            "nullable": true,
+            "type": "number"
+          },
+          "open_in_new": {
+            "type": "boolean"
+          },
+          "partner": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LandingSlidePartner"
+              }
+            ],
+            "nullable": true
+          },
+          "start_at": {
+            "nullable": true,
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 100,
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "type": "object"
+      },
       "CreateLeadDto": {
         "properties": {
           "brand": {
@@ -17432,176 +18110,123 @@
         ],
         "type": "object"
       },
-      "CreatePromoBannerDto": {
+      "CreatePromoAdvertiserDto": {
         "properties": {
-          "end_at": {
+          "contact": {
+            "maxLength": 200,
             "nullable": true,
             "type": "string"
           },
-          "image_id": {
-            "type": "number"
-          },
-          "is_active": {
-            "type": "boolean"
-          },
-          "link": {
-            "maxLength": 500,
-            "minLength": 1,
-            "type": "string"
-          },
-          "open_in_new": {
-            "type": "boolean"
-          },
-          "order": {
-            "minimum": 0,
-            "type": "number"
-          },
-          "start_at": {
-            "nullable": true,
-            "type": "string"
-          },
-          "surface": {
-            "enum": [
-              "LIGHT_NOVEL_FEED",
-              "HOME_FEED",
-              "MANGA_FEED",
-              "GALGAME_FEED",
-              "GALGAME_DOWNLOAD"
-            ],
-            "type": "string"
-          },
-          "title": {
+          "name": {
             "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "note": {
+            "maxLength": 2000,
             "nullable": true,
             "type": "string"
           }
         },
         "required": [
-          "surface",
-          "image_id",
-          "link"
+          "name"
         ],
         "type": "object"
       },
-      "CreatePromoNavItemDto": {
+      "CreatePromoCampaignDto": {
         "properties": {
-          "end_at": {
-            "nullable": true,
-            "type": "string"
-          },
-          "icon_id": {
-            "nullable": true,
+          "advertiser_id": {
             "type": "number"
           },
-          "icon_only": {
-            "type": "boolean"
-          },
-          "is_active": {
-            "type": "boolean"
-          },
-          "label": {
-            "maxLength": 20,
-            "minLength": 1,
-            "type": "string"
-          },
-          "link": {
-            "maxLength": 500,
-            "minLength": 1,
-            "type": "string"
-          },
-          "open_in_new": {
-            "type": "boolean"
-          },
-          "order": {
+          "amount": {
+            "description": "Contract amount",
             "minimum": 0,
+            "nullable": true,
             "type": "number"
           },
-          "start_at": {
+          "billing": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PromoBilling"
+              }
+            ]
+          },
+          "currency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PromoCurrency"
+              }
+            ],
+            "description": "Currency of the amount",
+            "nullable": true
+          },
+          "note": {
+            "maxLength": 2000,
             "nullable": true,
             "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PromoCampaignStatus"
+              }
+            ]
           }
         },
         "required": [
-          "label",
-          "link"
+          "advertiser_id",
+          "billing"
         ],
         "type": "object"
       },
-      "CreatePromoSlideDto": {
+      "CreatePromoCreativeDto": {
         "properties": {
           "action_label": {
             "maxLength": 20,
             "nullable": true,
             "type": "string"
           },
-          "banner_id": {
-            "description": "Banner image",
-            "minimum": 1,
-            "nullable": true,
+          "advertiser_id": {
             "type": "number"
+          },
+          "assets": {
+            "$ref": "#/components/schemas/PromoAssetIdsDto"
           },
           "description": {
             "maxLength": 300,
             "nullable": true,
             "type": "string"
           },
+          "direct_link": {
+            "description": "Link pages to the address itself and count clicks from page reports; by default an outside address goes through the click redirect",
+            "type": "boolean"
+          },
           "duration_seconds": {
-            "description": "Seconds to stay, 3 to 120; the default duration when null",
             "maximum": 120,
             "minimum": 3,
             "nullable": true,
             "type": "number"
           },
-          "end_at": {
-            "nullable": true,
-            "type": "string"
-          },
           "galgame_id": {
-            "description": "Game of a work slide",
-            "minimum": 1,
             "nullable": true,
             "type": "number"
-          },
-          "is_active": {
-            "type": "boolean"
-          },
-          "is_ad": {
-            "type": "boolean"
-          },
-          "kind": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PromoSlideKind"
-              }
-            ]
           },
           "link": {
-            "description": "Site path or http(s) URL",
+            "description": "A path on this site or an http(s) address",
             "maxLength": 500,
             "nullable": true,
-            "pattern": "^(\\/(?!\\/)|https?:\\/\\/)",
+            "pattern": "^(https?:\\/\\/|\\/(?!\\/))",
             "type": "string"
-          },
-          "logo_id": {
-            "description": "Title image of a custom slide",
-            "minimum": 1,
-            "nullable": true,
-            "type": "number"
           },
           "open_in_new": {
             "type": "boolean"
           },
-          "partner": {
+          "rating": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/PromoPartner"
+                "$ref": "#/components/schemas/PromoRating"
               }
-            ],
-            "nullable": true
-          },
-          "start_at": {
-            "nullable": true,
-            "type": "string"
+            ]
           },
           "title": {
             "maxLength": 100,
@@ -17610,7 +18235,106 @@
           }
         },
         "required": [
-          "kind"
+          "advertiser_id"
+        ],
+        "type": "object"
+      },
+      "CreatePromoFlightDto": {
+        "properties": {
+          "campaign_id": {
+            "type": "number"
+          },
+          "creative_ids": {
+            "description": "Creatives it rotates with equal chance, in id order where a slot shows several",
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 20,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "end_at": {
+            "nullable": true,
+            "type": "string"
+          },
+          "frequency_cap": {
+            "description": "Impressions a viewer gets per day",
+            "minimum": 1,
+            "nullable": true,
+            "type": "number"
+          },
+          "share": {
+            "description": "Share of the slot in percent, 1 to 100",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "number"
+          },
+          "slots": {
+            "items": {
+              "$ref": "#/components/schemas/PromoSlotKey"
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "start_at": {
+            "nullable": true,
+            "type": "string"
+          },
+          "tier": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PromoFlightTier"
+              }
+            ]
+          }
+        },
+        "required": [
+          "campaign_id",
+          "tier",
+          "slots",
+          "creative_ids"
+        ],
+        "type": "object"
+      },
+      "CreatePromoPreviewDto": {
+        "properties": {
+          "creative_id": {
+            "description": "Creative to show",
+            "type": "number"
+          },
+          "hours": {
+            "description": "Hours until the token expires",
+            "maximum": 720,
+            "minimum": 1,
+            "type": "number"
+          },
+          "slots": {
+            "description": "Slots that show it",
+            "items": {
+              "enum": [
+                "NAV",
+                "GALGAME_LANDING_STAGE",
+                "GALGAME_LANDING_FEED",
+                "LIGHT_NOVEL_LANDING_FEED",
+                "MANGA_LANDING_FEED",
+                "GALGAME_DOWNLOADS",
+                "GALGAME_DETAIL_RAIL",
+                "GALGAME_DETAIL_FEED",
+                "MANGA_DETAIL_FEED",
+                "LIGHT_NOVEL_DETAIL_FEED"
+              ],
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "creative_id",
+          "slots",
+          "hours"
         ],
         "type": "object"
       },
@@ -28283,11 +29007,8 @@
             "type": "number"
           },
           "id": {
+            "description": "Slide ID, or the creative ID on an ad frame",
             "type": "number"
-          },
-          "is_ad": {
-            "description": "Whether it is marked as an ad",
-            "type": "boolean"
           },
           "link": {
             "description": "Link of a custom slide",
@@ -28310,10 +29031,20 @@
           "partner": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/PromoPartner"
+                "$ref": "#/components/schemas/LandingSlidePartner"
               }
             ],
             "nullable": true
+          },
+          "promotion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PromoFillDto"
+              }
+            ],
+            "description": "Placement of an ad frame, to report its impression and click with; null on a frame set by staff",
+            "nullable": true,
+            "type": "object"
           },
           "title": {
             "description": "Title of a custom slide",
@@ -28339,7 +29070,6 @@
         },
         "required": [
           "id",
-          "is_ad",
           "duration_seconds",
           "banner",
           "wall",
@@ -28350,7 +29080,8 @@
           "action_label",
           "link",
           "open_in_new",
-          "partner"
+          "partner",
+          "promotion"
         ],
         "type": "object"
       },
@@ -29597,6 +30328,19 @@
           "title"
         ],
         "type": "object"
+      },
+      "LandingSlideKind": {
+        "enum": [
+          "GALGAME",
+          "CUSTOM"
+        ],
+        "type": "string"
+      },
+      "LandingSlidePartner": {
+        "enum": [
+          "DLSITE"
+        ],
+        "type": "string"
       },
       "LeadCountsDto": {
         "properties": {
@@ -49962,15 +50706,197 @@
         ],
         "type": "object"
       },
-      "PromoBannerDto": {
+      "PromoAssetIdsDto": {
         "properties": {
+          "banner": {
+            "nullable": true,
+            "type": "number"
+          },
+          "banner_mobile": {
+            "nullable": true,
+            "type": "number"
+          },
+          "capsule": {
+            "nullable": true,
+            "type": "number"
+          },
+          "cover": {
+            "nullable": true,
+            "type": "number"
+          },
+          "logo": {
+            "nullable": true,
+            "type": "number"
+          },
+          "stage_mobile": {
+            "nullable": true,
+            "type": "number"
+          },
+          "wide": {
+            "nullable": true,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "PromoAssetKind": {
+        "enum": [
+          "WIDE",
+          "STAGE_MOBILE",
+          "BANNER",
+          "BANNER_MOBILE",
+          "COVER",
+          "CAPSULE",
+          "LOGO"
+        ],
+        "type": "string"
+      },
+      "PromoAssetsDto": {
+        "properties": {
+          "banner": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssetDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "banner_mobile": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssetDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "capsule": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssetDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "cover": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssetDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "logo": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssetDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "stage_mobile": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssetDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "wide": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssetDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "wide",
+          "stage_mobile",
+          "banner",
+          "banner_mobile",
+          "cover",
+          "capsule",
+          "logo"
+        ],
+        "type": "object"
+      },
+      "PromoBilling": {
+        "enum": [
+          "FLAT",
+          "CPM",
+          "CPC",
+          "REVENUE_SHARE",
+          "NONE"
+        ],
+        "type": "string"
+      },
+      "PromoCampaignState": {
+        "enum": [
+          "running",
+          "upcoming",
+          "ended"
+        ],
+        "type": "string"
+      },
+      "PromoCampaignStatus": {
+        "enum": [
+          "DRAFT",
+          "ACTIVE",
+          "PAUSED"
+        ],
+        "type": "string"
+      },
+      "PromoClickDto": {
+        "properties": {
+          "link": {
+            "description": "Address to send the visitor to; null when the creative has none",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "link"
+        ],
+        "type": "object"
+      },
+      "PromoCreativeDto": {
+        "properties": {
+          "action_label": {
+            "nullable": true,
+            "type": "string"
+          },
+          "assets": {
+            "$ref": "#/components/schemas/PromoAssetsDto"
+          },
+          "description": {
+            "nullable": true,
+            "type": "string"
+          },
+          "direct_link": {
+            "description": "Whether the page links to the address itself and reports the click, instead of going through the click redirect",
+            "type": "boolean"
+          },
+          "duration_seconds": {
+            "nullable": true,
+            "type": "number"
+          },
+          "galgame_id": {
+            "nullable": true,
+            "type": "number"
+          },
           "id": {
             "type": "number"
           },
-          "image": {
-            "$ref": "#/components/schemas/MediaAssetDto"
-          },
           "link": {
+            "nullable": true,
             "type": "string"
           },
           "open_in_new": {
@@ -49984,61 +50910,199 @@
         "required": [
           "id",
           "title",
+          "description",
+          "action_label",
           "link",
+          "direct_link",
           "open_in_new",
-          "image"
+          "galgame_id",
+          "duration_seconds",
+          "assets"
         ],
         "type": "object"
       },
-      "PromoNavItemDto": {
+      "PromoCurrency": {
+        "enum": [
+          "CNY",
+          "USDT"
+        ],
+        "type": "string"
+      },
+      "PromoEventDto": {
         "properties": {
-          "icon": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssetDto"
-              }
+          "token": {
+            "description": "Token returned with the placement",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "IMPRESSION",
+              "VIEWABLE",
+              "CLICK",
+              "DISMISS"
             ],
-            "nullable": true,
-            "type": "object"
-          },
-          "icon_only": {
-            "type": "boolean"
-          },
-          "id": {
-            "type": "number"
-          },
-          "label": {
             "type": "string"
-          },
-          "link": {
-            "type": "string"
-          },
-          "open_in_new": {
-            "type": "boolean"
           }
         },
         "required": [
-          "id",
-          "label",
-          "link",
-          "open_in_new",
-          "icon",
-          "icon_only"
+          "token",
+          "type"
         ],
         "type": "object"
       },
-      "PromoPartner": {
+      "PromoEventsDto": {
+        "properties": {
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/PromoEventDto"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "type": "array"
+          },
+          "visitor": {
+            "description": "Visitor ID of a guest, to remember a dismissal made on a first visit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "events"
+        ],
+        "type": "object"
+      },
+      "PromoFillDto": {
+        "properties": {
+          "creative": {
+            "$ref": "#/components/schemas/PromoCreativeDto"
+          },
+          "dismissible": {
+            "description": "Whether the viewer may close it",
+            "type": "boolean"
+          },
+          "labeled": {
+            "description": "Whether the creative is marked as an ad",
+            "type": "boolean"
+          },
+          "token": {
+            "description": "Token to report the impression, the click and the dismissal with",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token",
+          "labeled",
+          "dismissible",
+          "creative"
+        ],
+        "type": "object"
+      },
+      "PromoFlightTier": {
         "enum": [
-          "DLSITE"
+          "EXCLUSIVE",
+          "STANDARD",
+          "REMNANT"
         ],
         "type": "string"
       },
-      "PromoSlideKind": {
+      "PromoFormat": {
         "enum": [
-          "GALGAME",
-          "CUSTOM"
+          "STAGE",
+          "BANNER",
+          "RAIL",
+          "NAV"
         ],
         "type": "string"
+      },
+      "PromoPlacementDto": {
+        "properties": {
+          "fills": {
+            "items": {
+              "$ref": "#/components/schemas/PromoFillDto"
+            },
+            "type": "array"
+          },
+          "slot": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PromoSlotKey"
+              }
+            ]
+          }
+        },
+        "required": [
+          "slot",
+          "fills"
+        ],
+        "type": "object"
+      },
+      "PromoPlatform": {
+        "enum": [
+          "WEB_DESKTOP",
+          "WEB_MOBILE",
+          "APP"
+        ],
+        "type": "string"
+      },
+      "PromoRating": {
+        "enum": [
+          "ALL_AGES",
+          "R18"
+        ],
+        "type": "string"
+      },
+      "PromoReportGroup": {
+        "enum": [
+          "DAY",
+          "FLIGHT",
+          "CREATIVE",
+          "SLOT",
+          "PLATFORM"
+        ],
+        "type": "string"
+      },
+      "PromoSlotKey": {
+        "enum": [
+          "NAV",
+          "GALGAME_LANDING_STAGE",
+          "GALGAME_LANDING_FEED",
+          "LIGHT_NOVEL_LANDING_FEED",
+          "MANGA_LANDING_FEED",
+          "GALGAME_DOWNLOADS",
+          "GALGAME_DETAIL_RAIL",
+          "GALGAME_DETAIL_FEED",
+          "MANGA_DETAIL_FEED",
+          "LIGHT_NOVEL_DETAIL_FEED"
+        ],
+        "type": "string"
+      },
+      "PromoSlotsDto": {
+        "properties": {
+          "slots": {
+            "description": "Slots to cover",
+            "items": {
+              "enum": [
+                "NAV",
+                "GALGAME_LANDING_STAGE",
+                "GALGAME_LANDING_FEED",
+                "LIGHT_NOVEL_LANDING_FEED",
+                "MANGA_LANDING_FEED",
+                "GALGAME_DOWNLOADS",
+                "GALGAME_DETAIL_RAIL",
+                "GALGAME_DETAIL_FEED",
+                "MANGA_DETAIL_FEED",
+                "LIGHT_NOVEL_DETAIL_FEED"
+              ],
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "slots"
+        ],
+        "type": "object"
       },
       "ProofreadMangaTranslationDto": {
         "properties": {
@@ -53302,6 +54366,22 @@
         ],
         "type": "object"
       },
+      "ReorderLandingSlidesDto": {
+        "properties": {
+          "ids": {
+            "description": "Slide IDs in playing order",
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 500,
+            "type": "array"
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "type": "object"
+      },
       "ReorderMangaPagesDto": {
         "properties": {
           "page_ids": {
@@ -53315,22 +54395,6 @@
         },
         "required": [
           "page_ids"
-        ],
-        "type": "object"
-      },
-      "ReorderPromoSlidesDto": {
-        "properties": {
-          "ids": {
-            "description": "Slide IDs in playing order",
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 500,
-            "type": "array"
-          }
-        },
-        "required": [
-          "ids"
         ],
         "type": "object"
       },
@@ -64824,6 +65888,74 @@
         },
         "type": "object"
       },
+      "UpdateLandingSlideDto": {
+        "properties": {
+          "action_label": {
+            "maxLength": 20,
+            "nullable": true,
+            "type": "string"
+          },
+          "banner_id": {
+            "description": "Banner image",
+            "minimum": 1,
+            "nullable": true,
+            "type": "number"
+          },
+          "description": {
+            "maxLength": 300,
+            "nullable": true,
+            "type": "string"
+          },
+          "duration_seconds": {
+            "description": "Seconds to stay, 3 to 120; the default duration when null",
+            "maximum": 120,
+            "minimum": 3,
+            "nullable": true,
+            "type": "number"
+          },
+          "end_at": {
+            "nullable": true,
+            "type": "string"
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "link": {
+            "description": "Site path or http(s) URL",
+            "maxLength": 500,
+            "nullable": true,
+            "pattern": "^(\\/(?!\\/)|https?:\\/\\/)",
+            "type": "string"
+          },
+          "logo_id": {
+            "description": "Title image of a custom slide",
+            "minimum": 1,
+            "nullable": true,
+            "type": "number"
+          },
+          "open_in_new": {
+            "type": "boolean"
+          },
+          "partner": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LandingSlidePartner"
+              }
+            ],
+            "nullable": true
+          },
+          "start_at": {
+            "nullable": true,
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 100,
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "UpdateListingPolicyDto": {
         "properties": {
           "origins": {
@@ -66113,159 +67245,164 @@
         },
         "type": "object"
       },
-      "UpdatePromoBannerDto": {
+      "UpdatePromoAdvertiserDto": {
         "properties": {
-          "end_at": {
+          "contact": {
+            "maxLength": 200,
             "nullable": true,
             "type": "string"
           },
-          "image_id": {
-            "type": "number"
-          },
-          "is_active": {
-            "type": "boolean"
-          },
-          "link": {
-            "maxLength": 500,
-            "minLength": 1,
-            "type": "string"
-          },
-          "open_in_new": {
-            "type": "boolean"
-          },
-          "order": {
-            "minimum": 0,
-            "type": "number"
-          },
-          "start_at": {
-            "nullable": true,
-            "type": "string"
-          },
-          "surface": {
-            "enum": [
-              "LIGHT_NOVEL_FEED",
-              "HOME_FEED",
-              "MANGA_FEED",
-              "GALGAME_FEED",
-              "GALGAME_DOWNLOAD"
-            ],
-            "type": "string"
-          },
-          "title": {
+          "name": {
             "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "note": {
+            "maxLength": 2000,
             "nullable": true,
             "type": "string"
           }
         },
         "type": "object"
       },
-      "UpdatePromoNavItemDto": {
+      "UpdatePromoCampaignDto": {
         "properties": {
-          "end_at": {
-            "nullable": true,
-            "type": "string"
-          },
-          "icon_id": {
-            "nullable": true,
-            "type": "number"
-          },
-          "icon_only": {
-            "type": "boolean"
-          },
-          "is_active": {
-            "type": "boolean"
-          },
-          "label": {
-            "maxLength": 20,
-            "minLength": 1,
-            "type": "string"
-          },
-          "link": {
-            "maxLength": 500,
-            "minLength": 1,
-            "type": "string"
-          },
-          "open_in_new": {
-            "type": "boolean"
-          },
-          "order": {
+          "amount": {
+            "description": "Contract amount",
             "minimum": 0,
+            "nullable": true,
             "type": "number"
           },
-          "start_at": {
+          "billing": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PromoBilling"
+              }
+            ]
+          },
+          "currency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PromoCurrency"
+              }
+            ],
+            "description": "Currency of the amount",
+            "nullable": true
+          },
+          "note": {
+            "maxLength": 2000,
             "nullable": true,
             "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PromoCampaignStatus"
+              }
+            ]
           }
         },
         "type": "object"
       },
-      "UpdatePromoSlideDto": {
+      "UpdatePromoCreativeDto": {
         "properties": {
           "action_label": {
             "maxLength": 20,
             "nullable": true,
             "type": "string"
           },
-          "banner_id": {
-            "description": "Banner image",
-            "minimum": 1,
-            "nullable": true,
-            "type": "number"
+          "assets": {
+            "$ref": "#/components/schemas/PromoAssetIdsDto"
           },
           "description": {
             "maxLength": 300,
             "nullable": true,
             "type": "string"
           },
+          "direct_link": {
+            "description": "Link pages to the address itself and count clicks from page reports; by default an outside address goes through the click redirect",
+            "type": "boolean"
+          },
           "duration_seconds": {
-            "description": "Seconds to stay, 3 to 120; the default duration when null",
             "maximum": 120,
             "minimum": 3,
             "nullable": true,
             "type": "number"
           },
-          "end_at": {
-            "nullable": true,
-            "type": "string"
-          },
-          "is_active": {
-            "type": "boolean"
-          },
-          "is_ad": {
-            "type": "boolean"
-          },
-          "link": {
-            "description": "Site path or http(s) URL",
-            "maxLength": 500,
-            "nullable": true,
-            "pattern": "^(\\/(?!\\/)|https?:\\/\\/)",
-            "type": "string"
-          },
-          "logo_id": {
-            "description": "Title image of a custom slide",
-            "minimum": 1,
+          "galgame_id": {
             "nullable": true,
             "type": "number"
+          },
+          "link": {
+            "description": "A path on this site or an http(s) address",
+            "maxLength": 500,
+            "nullable": true,
+            "pattern": "^(https?:\\/\\/|\\/(?!\\/))",
+            "type": "string"
           },
           "open_in_new": {
             "type": "boolean"
           },
-          "partner": {
+          "rating": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/PromoPartner"
+                "$ref": "#/components/schemas/PromoRating"
               }
-            ],
-            "nullable": true
-          },
-          "start_at": {
-            "nullable": true,
-            "type": "string"
+            ]
           },
           "title": {
             "maxLength": 100,
             "nullable": true,
             "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "UpdatePromoFlightDto": {
+        "properties": {
+          "creative_ids": {
+            "description": "Creatives it rotates with equal chance, in id order where a slot shows several",
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 20,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "end_at": {
+            "nullable": true,
+            "type": "string"
+          },
+          "frequency_cap": {
+            "description": "Impressions a viewer gets per day",
+            "minimum": 1,
+            "nullable": true,
+            "type": "number"
+          },
+          "share": {
+            "description": "Share of the slot in percent, 1 to 100",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "number"
+          },
+          "slots": {
+            "items": {
+              "$ref": "#/components/schemas/PromoSlotKey"
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "start_at": {
+            "nullable": true,
+            "type": "string"
+          },
+          "tier": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PromoFlightTier"
+              }
+            ]
           }
         },
         "type": "object"
@@ -74508,6 +75645,205 @@
         ]
       }
     },
+    "/api/v3/admin/landing/slides": {
+      "get": {
+        "operationId": "AdminLandingSlideController_getList",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AdminLandingSlideDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/landing"
+        ]
+      },
+      "post": {
+        "operationId": "AdminLandingSlideController_create",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLandingSlideDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AdminLandingSlideDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/landing"
+        ]
+      }
+    },
+    "/api/v3/admin/landing/slides/candidates": {
+      "get": {
+        "operationId": "AdminLandingSlideController_getCandidates",
+        "parameters": [
+          {
+            "description": "Title or game ID; recent releases when omitted",
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "maxLength": 100,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AdminLandingSlideCandidateDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/landing"
+        ]
+      }
+    },
+    "/api/v3/admin/landing/slides/order": {
+      "put": {
+        "operationId": "AdminLandingSlideController_reorder",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReorderLandingSlidesDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AdminLandingSlideDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/landing"
+        ]
+      }
+    },
+    "/api/v3/admin/landing/slides/{id}": {
+      "delete": {
+        "operationId": "AdminLandingSlideController_remove",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AdminLandingSlideDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/landing"
+        ]
+      },
+      "patch": {
+        "operationId": "AdminLandingSlideController_update",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLandingSlideDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AdminLandingSlideDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/landing"
+        ]
+      }
+    },
     "/api/v3/admin/lotteries": {
       "get": {
         "operationId": "AdminLotteryController_getList",
@@ -79481,23 +80817,209 @@
         ]
       }
     },
-    "/api/v3/admin/promotions/banners": {
+    "/api/v3/admin/promotions/advertisers": {
       "get": {
-        "operationId": "AdminPromoBannerController_list",
+        "operationId": "AdminPromoAdvertiserController_list",
         "parameters": [
           {
             "in": "query",
-            "name": "surface",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "$ref": "#/components/schemas/AdminPromoAdvertiserDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageMetaDto"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "meta"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/promotions"
+        ]
+      },
+      "post": {
+        "operationId": "AdminPromoAdvertiserController_create",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePromoAdvertiserDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminPromoAdvertiserDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/promotions"
+        ]
+      }
+    },
+    "/api/v3/admin/promotions/advertisers/{id}": {
+      "delete": {
+        "operationId": "AdminPromoAdvertiserController_remove",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/promotions"
+        ]
+      },
+      "get": {
+        "operationId": "AdminPromoAdvertiserController_detail",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminPromoAdvertiserDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/promotions"
+        ]
+      },
+      "patch": {
+        "operationId": "AdminPromoAdvertiserController_update",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePromoAdvertiserDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminPromoAdvertiserDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/promotions"
+        ]
+      }
+    },
+    "/api/v3/admin/promotions/campaigns": {
+      "get": {
+        "operationId": "AdminPromoCampaignController_list",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "advertiser_id",
             "required": false,
             "schema": {
-              "enum": [
-                "LIGHT_NOVEL_FEED",
-                "HOME_FEED",
-                "MANGA_FEED",
-                "GALGAME_FEED",
-                "GALGAME_DOWNLOAD"
-              ],
-              "type": "string"
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/PromoCampaignStatus"
+            }
+          },
+          {
+            "description": "ended: every flight has ended; running: not ended, active or paused, and a flight has started; upcoming: the rest",
+            "in": "query",
+            "name": "state",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/PromoCampaignState"
             }
           },
           {
@@ -79530,7 +81052,7 @@
                   "properties": {
                     "items": {
                       "items": {
-                        "$ref": "#/components/schemas/AdminPromoBannerDto"
+                        "$ref": "#/components/schemas/AdminPromoCampaignItemDto"
                       },
                       "type": "array"
                     },
@@ -79554,13 +81076,13 @@
         ]
       },
       "post": {
-        "operationId": "AdminPromoBannerController_create",
+        "operationId": "AdminPromoCampaignController_create",
         "parameters": [],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreatePromoBannerDto"
+                "$ref": "#/components/schemas/CreatePromoCampaignDto"
               }
             }
           },
@@ -79571,7 +81093,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AdminPromoBannerDto"
+                  "$ref": "#/components/schemas/AdminPromoCampaignDto"
                 }
               }
             },
@@ -79583,9 +81105,9 @@
         ]
       }
     },
-    "/api/v3/admin/promotions/banners/{id}": {
+    "/api/v3/admin/promotions/campaigns/{id}": {
       "delete": {
-        "operationId": "AdminPromoBannerController_remove",
+        "operationId": "AdminPromoCampaignController_remove",
         "parameters": [
           {
             "in": "path",
@@ -79606,7 +81128,7 @@
         ]
       },
       "get": {
-        "operationId": "AdminPromoBannerController_detail",
+        "operationId": "AdminPromoCampaignController_detail",
         "parameters": [
           {
             "in": "path",
@@ -79622,7 +81144,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AdminPromoBannerDto"
+                  "$ref": "#/components/schemas/AdminPromoCampaignDetailDto"
                 }
               }
             },
@@ -79634,7 +81156,7 @@
         ]
       },
       "patch": {
-        "operationId": "AdminPromoBannerController_update",
+        "operationId": "AdminPromoCampaignController_update",
         "parameters": [
           {
             "in": "path",
@@ -79649,7 +81171,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpdatePromoBannerDto"
+                "$ref": "#/components/schemas/UpdatePromoCampaignDto"
               }
             }
           },
@@ -79660,11 +81182,296 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AdminPromoBannerDto"
+                  "$ref": "#/components/schemas/AdminPromoCampaignDto"
                 }
               }
             },
             "description": ""
+          }
+        },
+        "tags": [
+          "admin/promotions"
+        ]
+      }
+    },
+    "/api/v3/admin/promotions/campaigns/{id}/copy": {
+      "post": {
+        "operationId": "AdminPromoCampaignController_copy",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminPromoCampaignDto"
+                }
+              }
+            },
+            "description": "Draft copy of the campaign, its flights without dates"
+          }
+        },
+        "tags": [
+          "admin/promotions"
+        ]
+      }
+    },
+    "/api/v3/admin/promotions/campaigns/{id}/end": {
+      "post": {
+        "operationId": "AdminPromoCampaignController_end",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminPromoCampaignDetailDto"
+                }
+              }
+            },
+            "description": "The campaign after every flight that had not ended was ended now"
+          }
+        },
+        "tags": [
+          "admin/promotions"
+        ]
+      }
+    },
+    "/api/v3/admin/promotions/creatives": {
+      "get": {
+        "operationId": "AdminPromoCreativeController_list",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "advertiser_id",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "$ref": "#/components/schemas/AdminPromoCreativeDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageMetaDto"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "meta"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/promotions"
+        ]
+      },
+      "post": {
+        "operationId": "AdminPromoCreativeController_create",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePromoCreativeDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminPromoCreativeDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/promotions"
+        ]
+      }
+    },
+    "/api/v3/admin/promotions/creatives/{id}": {
+      "delete": {
+        "operationId": "AdminPromoCreativeController_remove",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/promotions"
+        ]
+      },
+      "get": {
+        "operationId": "AdminPromoCreativeController_detail",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminPromoCreativeDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/promotions"
+        ]
+      },
+      "patch": {
+        "operationId": "AdminPromoCreativeController_update",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePromoCreativeDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminPromoCreativeDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/promotions"
+        ]
+      }
+    },
+    "/api/v3/admin/promotions/creatives/{id}/proofs": {
+      "post": {
+        "operationId": "AdminPromoSpecController_proofs",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PromoSlotsDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Archive with a screenshot of the creative in each slot, per device"
           }
         },
         "tags": [
@@ -79722,71 +81529,15 @@
         ]
       }
     },
-    "/api/v3/admin/promotions/nav-items": {
-      "get": {
-        "operationId": "AdminPromoNavItemController_list",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "page",
-            "required": true,
-            "schema": {
-              "default": 1,
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page_size",
-            "required": true,
-            "schema": {
-              "default": 10,
-              "maximum": 100,
-              "minimum": 1,
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "properties": {
-                    "items": {
-                      "items": {
-                        "$ref": "#/components/schemas/AdminPromoNavItemDto"
-                      },
-                      "type": "array"
-                    },
-                    "meta": {
-                      "$ref": "#/components/schemas/PageMetaDto"
-                    }
-                  },
-                  "required": [
-                    "items",
-                    "meta"
-                  ],
-                  "type": "object"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "admin/promotions"
-        ]
-      },
+    "/api/v3/admin/promotions/flights": {
       "post": {
-        "operationId": "AdminPromoNavItemController_create",
+        "operationId": "AdminPromoFlightController_create",
         "parameters": [],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreatePromoNavItemDto"
+                "$ref": "#/components/schemas/CreatePromoFlightDto"
               }
             }
           },
@@ -79797,7 +81548,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AdminPromoNavItemDto"
+                  "$ref": "#/components/schemas/AdminPromoFlightDto"
                 }
               }
             },
@@ -79809,9 +81560,9 @@
         ]
       }
     },
-    "/api/v3/admin/promotions/nav-items/{id}": {
+    "/api/v3/admin/promotions/flights/{id}": {
       "delete": {
-        "operationId": "AdminPromoNavItemController_remove",
+        "operationId": "AdminPromoFlightController_remove",
         "parameters": [
           {
             "in": "path",
@@ -79832,7 +81583,7 @@
         ]
       },
       "get": {
-        "operationId": "AdminPromoNavItemController_detail",
+        "operationId": "AdminPromoFlightController_detail",
         "parameters": [
           {
             "in": "path",
@@ -79848,7 +81599,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AdminPromoNavItemDto"
+                  "$ref": "#/components/schemas/AdminPromoFlightDto"
                 }
               }
             },
@@ -79860,7 +81611,7 @@
         ]
       },
       "patch": {
-        "operationId": "AdminPromoNavItemController_update",
+        "operationId": "AdminPromoFlightController_update",
         "parameters": [
           {
             "in": "path",
@@ -79875,7 +81626,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpdatePromoNavItemDto"
+                "$ref": "#/components/schemas/UpdatePromoFlightDto"
               }
             }
           },
@@ -79886,7 +81637,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AdminPromoNavItemDto"
+                  "$ref": "#/components/schemas/AdminPromoFlightDto"
                 }
               }
             },
@@ -79898,37 +81649,15 @@
         ]
       }
     },
-    "/api/v3/admin/promotions/slides": {
-      "get": {
-        "operationId": "AdminPromoSlideController_getList",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/AdminPromoSlideDto"
-                  },
-                  "type": "array"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "admin/promotions"
-        ]
-      },
+    "/api/v3/admin/promotions/previews": {
       "post": {
-        "operationId": "AdminPromoSlideController_create",
+        "operationId": "AdminPromoPreviewController_create",
         "parameters": [],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreatePromoSlideDto"
+                "$ref": "#/components/schemas/CreatePromoPreviewDto"
               }
             }
           },
@@ -79939,10 +81668,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/AdminPromoSlideDto"
-                  },
-                  "type": "array"
+                  "$ref": "#/components/schemas/AdminPromoPreviewDto"
                 }
               }
             },
@@ -79954,28 +81680,85 @@
         ]
       }
     },
-    "/api/v3/admin/promotions/slides/candidates": {
-      "get": {
-        "operationId": "AdminPromoSlideController_getCandidates",
+    "/api/v3/admin/promotions/previews/{token}": {
+      "delete": {
+        "operationId": "AdminPromoPreviewController_revoke",
         "parameters": [
           {
-            "description": "Title or game ID; recent releases when omitted",
-            "in": "query",
-            "name": "q",
-            "required": false,
+            "in": "path",
+            "name": "token",
+            "required": true,
             "schema": {
-              "maxLength": 100,
               "type": "string"
             }
           }
         ],
         "responses": {
           "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/promotions"
+        ]
+      }
+    },
+    "/api/v3/admin/promotions/reports": {
+      "get": {
+        "operationId": "AdminPromoReportController_rows",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "campaign_id",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "flight_id",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "description": "First day, YYYY-MM-DD in Beijing time",
+            "in": "query",
+            "name": "from",
+            "required": true,
+            "schema": {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Last day, YYYY-MM-DD in Beijing time",
+            "in": "query",
+            "name": "to",
+            "required": true,
+            "schema": {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "group_by",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PromoReportGroup"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
             "content": {
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/AdminPromoSlideCandidateDto"
+                    "$ref": "#/components/schemas/AdminPromoReportRowDto"
                   },
                   "type": "array"
                 }
@@ -79989,15 +81772,39 @@
         ]
       }
     },
-    "/api/v3/admin/promotions/slides/order": {
-      "put": {
-        "operationId": "AdminPromoSlideController_reorder",
+    "/api/v3/admin/promotions/slots": {
+      "get": {
+        "operationId": "AdminPromoSlotController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AdminPromoSlotDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/promotions"
+        ]
+      }
+    },
+    "/api/v3/admin/promotions/specs": {
+      "post": {
+        "operationId": "AdminPromoSpecController_specs",
         "parameters": [],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ReorderPromoSlidesDto"
+                "$ref": "#/components/schemas/PromoSlotsDto"
               }
             }
           },
@@ -80006,90 +81813,14 @@
         "responses": {
           "200": {
             "content": {
-              "application/json": {
+              "application/zip": {
                 "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/AdminPromoSlideDto"
-                  },
-                  "type": "array"
+                  "format": "binary",
+                  "type": "string"
                 }
               }
             },
-            "description": ""
-          }
-        },
-        "tags": [
-          "admin/promotions"
-        ]
-      }
-    },
-    "/api/v3/admin/promotions/slides/{id}": {
-      "delete": {
-        "operationId": "AdminPromoSlideController_remove",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/AdminPromoSlideDto"
-                  },
-                  "type": "array"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "admin/promotions"
-        ]
-      },
-      "patch": {
-        "operationId": "AdminPromoSlideController_update",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdatePromoSlideDto"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/AdminPromoSlideDto"
-                  },
-                  "type": "array"
-                }
-              }
-            },
-            "description": ""
+            "description": "Archive with the spec sheet as a PDF and one template image per asset"
           }
         },
         "tags": [
@@ -97724,6 +99455,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "Promotion preview token: the stage shows its creative and nothing is counted",
+            "in": "query",
+            "name": "preview",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -110932,23 +112672,26 @@
         ]
       }
     },
-    "/api/v3/promotions/banners": {
+    "/api/v3/promotions/click": {
       "get": {
-        "operationId": "PromotionController_banners",
+        "operationId": "PromotionPlacementController_click",
         "parameters": [
           {
+            "description": "Token returned with the placement",
             "in": "query",
-            "name": "surface",
+            "name": "token",
             "required": true,
             "schema": {
-              "enum": [
-                "LIGHT_NOVEL_FEED",
-                "HOME_FEED",
-                "MANGA_FEED",
-                "GALGAME_FEED",
-                "GALGAME_DOWNLOAD"
-              ],
               "type": "string"
+            }
+          },
+          {
+            "description": "Creative the link belongs to",
+            "in": "query",
+            "name": "creative",
+            "required": true,
+            "schema": {
+              "type": "number"
             }
           }
         ],
@@ -110957,10 +112700,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/PromoBannerDto"
-                  },
-                  "type": "array"
+                  "$ref": "#/components/schemas/PromoClickDto"
                 }
               }
             },
@@ -110972,17 +112712,85 @@
         ]
       }
     },
-    "/api/v3/promotions/nav-items": {
-      "get": {
-        "operationId": "PromotionController_navItems",
+    "/api/v3/promotions/events": {
+      "post": {
+        "operationId": "PromotionPlacementController_report",
         "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PromoEventsDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "promotions"
+        ]
+      }
+    },
+    "/api/v3/promotions/placements": {
+      "get": {
+        "operationId": "PromotionPlacementController_placements",
+        "parameters": [
+          {
+            "description": "Slots on the page",
+            "in": "query",
+            "name": "slots",
+            "required": true,
+            "schema": {
+              "items": {
+                "enum": [
+                  "NAV",
+                  "GALGAME_LANDING_STAGE",
+                  "GALGAME_LANDING_FEED",
+                  "LIGHT_NOVEL_LANDING_FEED",
+                  "MANGA_LANDING_FEED",
+                  "GALGAME_DOWNLOADS",
+                  "GALGAME_DETAIL_RAIL",
+                  "GALGAME_DETAIL_FEED",
+                  "MANGA_DETAIL_FEED",
+                  "LIGHT_NOVEL_DETAIL_FEED"
+                ],
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            }
+          },
+          {
+            "description": "Visitor ID of a guest",
+            "in": "query",
+            "name": "visitor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Preview token: its slots show its creative and nothing is counted",
+            "in": "query",
+            "name": "preview",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/PromoNavItemDto"
+                    "$ref": "#/components/schemas/PromoPlacementDto"
                   },
                   "type": "array"
                 }

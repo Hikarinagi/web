@@ -1,5 +1,7 @@
 <script setup lang="ts" generic="T extends { id: number }">
   import { Grid, Stack } from '@hina-ui/vue'
+  import { PROMO_SLOTS } from '@hikarinagi/shared'
+  import { fillAt, type PromoFill } from '~/features/promotion/placement'
   import { markRecommended, recentWorks, visitorId } from '~/features/recommend/session'
   import type { RecommendKind } from '~/features/recommend/session'
   import type { HikariImageSource } from '~/utils/media/image'
@@ -25,6 +27,31 @@
   const cursor = useState<number | null>(`${key}:cursor`, () => 0)
   const loading = useState(`${key}:loading`, () => false)
   const failed = useState(`${key}:failed`, () => false)
+  const slot = `${props.kind.toUpperCase() as Uppercase<RecommendKind>}_DETAIL_FEED` as const
+  const fills = useState<PromoFill[]>(`${key}:fills`, () => [])
+  const ends = useState<number[]>(`${key}:ends`, () => [])
+  const preview = usePromoPreview()
+  const every = preview.value ? 1 : PROMO_SLOTS[slot].every
+  const entries = computed(() => {
+    const batches = new Map(ends.value.map((end, index) => [end, index + 1]))
+    return items.value.flatMap((item, index) => {
+      const fill = fillAt(batches.get(index + 1) ?? 0, fills.value, every)
+      const card = { key: `work-${item.id}`, item }
+      return fill ? [card, { key: `fill-${index}`, fill }] : [card]
+    })
+  })
+
+  async function place() {
+    const placements = await hikariRequest('/api/v3/promotions/placements', {
+      query: {
+        slots: [slot],
+        visitor: visitorId(),
+        ...(preview.value ? { preview: preview.value } : {}),
+      },
+      toast: false,
+    }).catch(() => [])
+    fills.value = placements[0]?.fills ?? []
+  }
 
   async function load() {
     if (loading.value || cursor.value === null) return
@@ -45,7 +72,9 @@
           toast: false,
         },
       )) as unknown as { items: T[]; next_cursor: number | null }
+      if (!items.value.length && page.items.length) void place()
       items.value = [...items.value, ...page.items]
+      ends.value = [...ends.value, items.value.length]
       cursor.value = page.next_cursor
       shown.value = items.value.length > 0
     } catch {
@@ -69,17 +98,21 @@
   >
     <EntrySectionHead id="recommend" :title="t('entry.recommend.title')" />
     <Grid :cols="3" class="gap-x-4 gap-y-7 sm:grid-cols-4 lg:grid-cols-6">
-      <BrowseWorkCard
-        v-for="item in items"
-        :key="item.id"
-        :to="`/${resource}/${item.id}`"
-        :title="titleOf(item)"
-        :sub="subOf(item)"
-        :cover="coverOf(item)"
-        :ratio="ratio"
-        plain-sub
-        @click="markRecommended(kind, item.id)"
-      />
+      <template v-for="entry in entries" :key="entry.key">
+        <Stack v-if="'fill' in entry" gap="none" class="col-span-full" :data-promo-slot="slot">
+          <PromotionBanner :fill="entry.fill" />
+        </Stack>
+        <BrowseWorkCard
+          v-else
+          :to="`/${resource}/${entry.item.id}`"
+          :title="titleOf(entry.item)"
+          :sub="subOf(entry.item)"
+          :cover="coverOf(entry.item)"
+          :ratio="ratio"
+          plain-sub
+          @click="markRecommended(kind, entry.item.id)"
+        />
+      </template>
     </Grid>
     <StreamTail
       :loading="loading"

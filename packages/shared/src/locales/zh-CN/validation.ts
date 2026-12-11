@@ -363,7 +363,7 @@ export const validation = {
       setWork: '版本套不属于这部作品',
       setSource: '此版本套已关联同一源站',
     },
-    promotions: {
+    landing: {
       galgame: '请选择作品',
       banner: '请上传横幅图',
       title: '请填写标题或上传标题图',

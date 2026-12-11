@@ -1637,6 +1637,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/landing/slides": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminLandingSlideController_getList"];
+        put?: never;
+        post: operations["AdminLandingSlideController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/landing/slides/candidates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminLandingSlideController_getCandidates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/landing/slides/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["AdminLandingSlideController_reorder"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/landing/slides/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["AdminLandingSlideController_remove"];
+        options?: never;
+        head?: never;
+        patch: operations["AdminLandingSlideController_update"];
+        trace?: never;
+    };
     "/api/v3/admin/lotteries": {
         parameters: {
             query?: never;
@@ -3381,36 +3445,148 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v3/admin/promotions/banners": {
+    "/api/v3/admin/promotions/advertisers": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["AdminPromoBannerController_list"];
+        get: operations["AdminPromoAdvertiserController_list"];
         put?: never;
-        post: operations["AdminPromoBannerController_create"];
+        post: operations["AdminPromoAdvertiserController_create"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v3/admin/promotions/banners/{id}": {
+    "/api/v3/admin/promotions/advertisers/{id}": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["AdminPromoBannerController_detail"];
+        get: operations["AdminPromoAdvertiserController_detail"];
         put?: never;
         post?: never;
-        delete: operations["AdminPromoBannerController_remove"];
+        delete: operations["AdminPromoAdvertiserController_remove"];
         options?: never;
         head?: never;
-        patch: operations["AdminPromoBannerController_update"];
+        patch: operations["AdminPromoAdvertiserController_update"];
+        trace?: never;
+    };
+    "/api/v3/admin/promotions/campaigns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminPromoCampaignController_list"];
+        put?: never;
+        post: operations["AdminPromoCampaignController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/promotions/campaigns/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminPromoCampaignController_detail"];
+        put?: never;
+        post?: never;
+        delete: operations["AdminPromoCampaignController_remove"];
+        options?: never;
+        head?: never;
+        patch: operations["AdminPromoCampaignController_update"];
+        trace?: never;
+    };
+    "/api/v3/admin/promotions/campaigns/{id}/copy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminPromoCampaignController_copy"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/promotions/campaigns/{id}/end": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminPromoCampaignController_end"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/promotions/creatives": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminPromoCreativeController_list"];
+        put?: never;
+        post: operations["AdminPromoCreativeController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/promotions/creatives/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminPromoCreativeController_detail"];
+        put?: never;
+        post?: never;
+        delete: operations["AdminPromoCreativeController_remove"];
+        options?: never;
+        head?: never;
+        patch: operations["AdminPromoCreativeController_update"];
+        trace?: never;
+    };
+    "/api/v3/admin/promotions/creatives/{id}/proofs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminPromoSpecController_proofs"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v3/admin/promotions/dlsite": {
@@ -3429,71 +3605,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v3/admin/promotions/nav-items": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminPromoNavItemController_list"];
-        put?: never;
-        post: operations["AdminPromoNavItemController_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/promotions/nav-items/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminPromoNavItemController_detail"];
-        put?: never;
-        post?: never;
-        delete: operations["AdminPromoNavItemController_remove"];
-        options?: never;
-        head?: never;
-        patch: operations["AdminPromoNavItemController_update"];
-        trace?: never;
-    };
-    "/api/v3/admin/promotions/slides": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminPromoSlideController_getList"];
-        put?: never;
-        post: operations["AdminPromoSlideController_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/promotions/slides/candidates": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminPromoSlideController_getCandidates"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/promotions/slides/order": {
+    "/api/v3/admin/promotions/flights": {
         parameters: {
             query?: never;
             header?: never;
@@ -3501,15 +3613,47 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["AdminPromoSlideController_reorder"];
-        post?: never;
+        put?: never;
+        post: operations["AdminPromoFlightController_create"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v3/admin/promotions/slides/{id}": {
+    "/api/v3/admin/promotions/flights/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminPromoFlightController_detail"];
+        put?: never;
+        post?: never;
+        delete: operations["AdminPromoFlightController_remove"];
+        options?: never;
+        head?: never;
+        patch: operations["AdminPromoFlightController_update"];
+        trace?: never;
+    };
+    "/api/v3/admin/promotions/previews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminPromoPreviewController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/promotions/previews/{token}": {
         parameters: {
             query?: never;
             header?: never;
@@ -3519,10 +3663,58 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["AdminPromoSlideController_remove"];
+        delete: operations["AdminPromoPreviewController_revoke"];
         options?: never;
         head?: never;
-        patch: operations["AdminPromoSlideController_update"];
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/promotions/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminPromoReportController_rows"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/promotions/slots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminPromoSlotController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/promotions/specs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminPromoSpecController_specs"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v3/admin/reader/download/policy": {
@@ -13943,14 +14135,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v3/promotions/banners": {
+    "/api/v3/promotions/click": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["PromotionController_banners"];
+        get: operations["PromotionPlacementController_click"];
         put?: never;
         post?: never;
         delete?: never;
@@ -13959,14 +14151,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v3/promotions/nav-items": {
+    "/api/v3/promotions/events": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["PromotionController_navItems"];
+        get?: never;
+        put?: never;
+        post: operations["PromotionPlacementController_report"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/promotions/placements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PromotionPlacementController_placements"];
         put?: never;
         post?: never;
         delete?: never;
@@ -17158,6 +17366,93 @@ export interface components {
             verification_code_ttl_seconds: number;
             verification_ticket_ttl_seconds: number;
         };
+        AdminLandingSlideCandidateDto: {
+            /** @description Already a slide */
+            added: boolean;
+            /** @description Covers, most voted first */
+            covers: components["schemas"]["GalgameCoverRelationDto"][];
+            /** @description Galgame ID */
+            id: number;
+            maker: string | null;
+            /** @description What is missing to make a slide from the work's own data */
+            missing: ("LOGO" | "IMAGE" | "INTRO")[];
+            /** @description Whether it is NSFW content */
+            nsfw: boolean;
+            /** @description Original title */
+            origin_title: string;
+            platforms: string[];
+            /** @description Related producers */
+            producers: components["schemas"]["GalgameSummaryProducerRelationDto"][];
+            /**
+             * Format: date-time
+             * @description Release date
+             */
+            release_date: string | null;
+            /** @description Precision of the release date */
+            release_date_precision: components["schemas"]["DatePrecision"] | null;
+            /** @description Translated title */
+            trans_title: string | null;
+        };
+        AdminLandingSlideDto: {
+            action_label: string | null;
+            /** @description Banner image chosen by the operators */
+            banner: components["schemas"]["MediaAssetDto"] | null;
+            /** Format: date-time */
+            created_at: string;
+            created_by: components["schemas"]["UserRefDto"] | null;
+            description: string | null;
+            /** @description Seconds to stay; the default duration when null */
+            duration_seconds: number | null;
+            /** Format: date-time */
+            end_at: string | null;
+            galgame: components["schemas"]["AdminLandingSlideWorkDto"] | null;
+            id: number;
+            is_active: boolean;
+            kind: components["schemas"]["LandingSlideKind"];
+            link: string | null;
+            logo: components["schemas"]["MediaAssetDto"] | null;
+            /** @description What a work slide is missing: title logo, banner image, copy; with any missing it is not shown on the home page */
+            missing: ("LOGO" | "IMAGE" | "INTRO")[];
+            open_in_new: boolean;
+            partner: components["schemas"]["LandingSlidePartner"] | null;
+            position: number;
+            /** Format: date-time */
+            start_at: string | null;
+            title: string | null;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        AdminLandingSlideWorkDto: {
+            /** @description Covers, most voted first */
+            covers: components["schemas"]["GalgameCoverRelationDto"][];
+            /** @description Game entry ID */
+            entry_id: number;
+            genre: string | null;
+            /** @description Galgame ID */
+            id: number;
+            /** @description Sample CGs that can be shown publicly */
+            images: components["schemas"]["RatedMediaAssetDto"][];
+            /** @description Opening of the introduction, the Chinese one first */
+            intro: string | null;
+            logos: components["schemas"]["GalgameLogoDto"][];
+            maker: string | null;
+            /** @description Whether it is NSFW content */
+            nsfw: boolean;
+            /** @description Original title */
+            origin_title: string;
+            platforms: string[];
+            /** @description Related producers */
+            producers: components["schemas"]["GalgameSummaryProducerRelationDto"][];
+            /**
+             * Format: date-time
+             * @description Release date
+             */
+            release_date: string | null;
+            /** @description Precision of the release date */
+            release_date_precision: components["schemas"]["DatePrecision"] | null;
+            /** @description Translated title */
+            trans_title: string | null;
+        };
         AdminLotteryCheckDto: {
             key: components["schemas"]["LotteryCheckKey"];
             passed: boolean;
@@ -18068,132 +18363,218 @@ export interface components {
             reason: "CHECK_IN_ADD" | "CHECK_IN_MILESTONE_ADD" | "CHECK_IN_MAKE_UP_SUBTRACT" | "DECORATION_PURCHASE_SUBTRACT" | "MAKE_UP_CARD_PURCHASE_SUBTRACT" | "DOWNLOAD_CARD_PURCHASE_SUBTRACT" | "SYSTEM_ADD" | "SYSTEM_SUBTRACT" | "RATE_ADD" | "REVIEW_ADD" | "CONTRIBUTION_ADD" | "READING_ADD" | "POST_ADD" | "ARTICLE_ADD" | "COMMENT_ADD" | "FIRST_TIME_ADD" | "TRANSLATION_ADD" | "EPUB_ADD" | "AI_QUOTA_PURCHASE_SUBTRACT" | "LOTTERY_ADD";
             user: components["schemas"]["PointRecordUserDto"];
         };
-        AdminPromoBannerDto: {
+        AdminPromoAdvertiserDto: {
+            /** @description Campaigns booked with the advertiser */
+            campaign_count: number;
+            contact: string | null;
             /** Format: date-time */
             created_at: string;
-            created_by: components["schemas"]["UserRefDto"] | null;
-            /** Format: date-time */
-            end_at: string | null;
             id: number;
-            image: components["schemas"]["MediaAssetDto"];
-            is_active: boolean;
-            link: string;
-            open_in_new: boolean;
-            order: number;
-            /** Format: date-time */
-            start_at: string | null;
-            /** @enum {string} */
-            surface: "LIGHT_NOVEL_FEED" | "HOME_FEED" | "MANGA_FEED" | "GALGAME_FEED" | "GALGAME_DOWNLOAD";
-            title: string | null;
+            name: string;
+            note: string | null;
             /** Format: date-time */
             updated_at: string;
         };
-        AdminPromoNavItemDto: {
+        AdminPromoCampaignAdvertiserDto: {
+            id: number;
+            name: string;
+        };
+        AdminPromoCampaignDetailDto: {
+            advertiser: components["schemas"]["AdminPromoCampaignAdvertiserDto"];
+            /** @description Contract amount as a decimal string */
+            amount: string | null;
+            billing: components["schemas"]["PromoBilling"];
             /** Format: date-time */
             created_at: string;
-            created_by: components["schemas"]["UserRefDto"] | null;
-            /** Format: date-time */
-            end_at: string | null;
-            icon: components["schemas"]["MediaAssetDto"] | null;
-            icon_only: boolean;
-            id: number;
-            is_active: boolean;
-            label: string;
-            link: string;
-            open_in_new: boolean;
-            order: number;
-            /** Format: date-time */
-            start_at: string | null;
-            /** Format: date-time */
-            updated_at: string;
-        };
-        AdminPromoSlideCandidateDto: {
-            /** @description Already a slide */
-            added: boolean;
-            /** @description Covers, most voted first */
-            covers: components["schemas"]["GalgameCoverRelationDto"][];
-            /** @description Galgame ID */
-            id: number;
-            maker: string | null;
-            /** @description What is missing to make a slide from the work's own data */
-            missing: ("LOGO" | "IMAGE" | "INTRO")[];
-            /** @description Whether it is NSFW content */
-            nsfw: boolean;
-            /** @description Original title */
-            origin_title: string;
-            platforms: string[];
-            /** @description Related producers */
-            producers: components["schemas"]["GalgameSummaryProducerRelationDto"][];
+            currency: components["schemas"]["PromoCurrency"] | null;
             /**
              * Format: date-time
-             * @description Release date
+             * @description Latest end of its flights; null while one has no end
              */
-            release_date: string | null;
-            /** @description Precision of the release date */
-            release_date_precision: components["schemas"]["DatePrecision"] | null;
-            /** @description Translated title */
-            trans_title: string | null;
+            end_at: string | null;
+            flight_count: number;
+            flights: components["schemas"]["AdminPromoFlightDto"][];
+            id: number;
+            note: string | null;
+            /** @description Slots its flights take */
+            slots: components["schemas"]["PromoSlotKey"][];
+            /**
+             * Format: date-time
+             * @description Earliest start of its flights
+             */
+            start_at: string | null;
+            status: components["schemas"]["PromoCampaignStatus"];
+            /** Format: date-time */
+            updated_at: string;
         };
-        AdminPromoSlideDto: {
+        AdminPromoCampaignDto: {
+            advertiser: components["schemas"]["AdminPromoCampaignAdvertiserDto"];
+            /** @description Contract amount as a decimal string */
+            amount: string | null;
+            billing: components["schemas"]["PromoBilling"];
+            /** Format: date-time */
+            created_at: string;
+            currency: components["schemas"]["PromoCurrency"] | null;
+            /**
+             * Format: date-time
+             * @description Latest end of its flights; null while one has no end
+             */
+            end_at: string | null;
+            flight_count: number;
+            id: number;
+            note: string | null;
+            /** @description Slots its flights take */
+            slots: components["schemas"]["PromoSlotKey"][];
+            /**
+             * Format: date-time
+             * @description Earliest start of its flights
+             */
+            start_at: string | null;
+            status: components["schemas"]["PromoCampaignStatus"];
+            /** Format: date-time */
+            updated_at: string;
+        };
+        AdminPromoCampaignItemDto: {
+            advertiser: components["schemas"]["AdminPromoCampaignAdvertiserDto"];
+            /** @description Contract amount as a decimal string */
+            amount: string | null;
+            billing: components["schemas"]["PromoBilling"];
+            /** @description Clicks per impression of all its flights, first visits left out; null without impressions */
+            click_rate: number | null;
+            /** @description Clicks of all its flights, redirected and reported, first visits left out */
+            clicks: number;
+            /** Format: date-time */
+            created_at: string;
+            currency: components["schemas"]["PromoCurrency"] | null;
+            /**
+             * Format: date-time
+             * @description Latest end of its flights; null while one has no end
+             */
+            end_at: string | null;
+            flight_count: number;
+            id: number;
+            note: string | null;
+            /** @description Slots its flights take */
+            slots: components["schemas"]["PromoSlotKey"][];
+            /**
+             * Format: date-time
+             * @description Earliest start of its flights
+             */
+            start_at: string | null;
+            status: components["schemas"]["PromoCampaignStatus"];
+            /** Format: date-time */
+            updated_at: string;
+            /** @description Viewable impressions of all its flights, first visits left out */
+            viewables: number;
+        };
+        AdminPromoCreativeDto: {
             action_label: string | null;
-            /** @description Banner image chosen by the operators */
-            banner: components["schemas"]["MediaAssetDto"] | null;
+            advertiser_id: number;
+            assets: components["schemas"]["PromoAssetsDto"];
             /** Format: date-time */
             created_at: string;
-            created_by: components["schemas"]["UserRefDto"] | null;
             description: string | null;
-            /** @description Seconds to stay; the default duration when null */
+            /** @description Whether pages link to the address itself instead of the click redirect */
+            direct_link: boolean;
             duration_seconds: number | null;
-            /** Format: date-time */
-            end_at: string | null;
-            galgame: components["schemas"]["AdminPromoSlideWorkDto"] | null;
+            galgame_id: number | null;
             id: number;
-            is_active: boolean;
-            is_ad: boolean;
-            kind: components["schemas"]["PromoSlideKind"];
             link: string | null;
-            logo: components["schemas"]["MediaAssetDto"] | null;
-            /** @description What a work slide is missing: title logo, banner image, copy; with any missing it is not shown on the home page */
-            missing: ("LOGO" | "IMAGE" | "INTRO")[];
             open_in_new: boolean;
-            partner: components["schemas"]["PromoPartner"] | null;
-            position: number;
-            /** Format: date-time */
-            start_at: string | null;
+            rating: components["schemas"]["PromoRating"];
             title: string | null;
             /** Format: date-time */
             updated_at: string;
         };
-        AdminPromoSlideWorkDto: {
-            /** @description Covers, most voted first */
-            covers: components["schemas"]["GalgameCoverRelationDto"][];
-            /** @description Game entry ID */
-            entry_id: number;
-            genre: string | null;
-            /** @description Galgame ID */
+        AdminPromoFlightDto: {
+            campaign_id: number;
+            /** Format: date-time */
+            created_at: string;
+            /** @description Creatives it rotates, in id order */
+            creatives: components["schemas"]["AdminPromoCreativeDto"][];
+            /** Format: date-time */
+            end_at: string | null;
+            frequency_cap: number | null;
             id: number;
-            /** @description Sample CGs that can be shown publicly */
-            images: components["schemas"]["RatedMediaAssetDto"][];
-            /** @description Opening of the introduction, the Chinese one first */
-            intro: string | null;
-            logos: components["schemas"]["GalgameLogoDto"][];
-            maker: string | null;
-            /** @description Whether it is NSFW content */
-            nsfw: boolean;
-            /** @description Original title */
-            origin_title: string;
-            platforms: string[];
-            /** @description Related producers */
-            producers: components["schemas"]["GalgameSummaryProducerRelationDto"][];
-            /**
-             * Format: date-time
-             * @description Release date
-             */
-            release_date: string | null;
-            /** @description Precision of the release date */
-            release_date_precision: components["schemas"]["DatePrecision"] | null;
-            /** @description Translated title */
-            trans_title: string | null;
+            share: number;
+            slots: components["schemas"]["PromoSlotKey"][];
+            /** Format: date-time */
+            start_at: string | null;
+            tier: components["schemas"]["PromoFlightTier"];
+            /** Format: date-time */
+            updated_at: string;
+        };
+        AdminPromoPreviewDto: {
+            /** Format: date-time */
+            expires_at: string;
+            pages: components["schemas"]["AdminPromoPreviewPageDto"][];
+            /** @description Token to open the pages with */
+            token: string;
+        };
+        AdminPromoPreviewPageDto: {
+            /** @description What the creative lacks for this slot: asset:WIDE, title or link, or work:LOGO, work:IMAGE or work:INTRO when its work cannot fill the stage */
+            gaps: string[];
+            slot: components["schemas"]["PromoSlotKey"];
+            /** @description Address of a page that carries the slot, with the token on it; null when no sample work is available */
+            url: string | null;
+        };
+        AdminPromoReportRowDto: {
+            /** @description Clicks counted by the click redirect and by page reports together */
+            clicks: number;
+            decisions: number;
+            dismissals: number;
+            first_clicks: number;
+            /** @description Impressions on the first page of a visit, kept out of billing */
+            first_impressions: number;
+            first_viewables: number;
+            impressions: number;
+            /** @description The day, flight id, creative id, slot or platform of the row */
+            key: string;
+            /** @description Slot keys of the flight joined by commas, or the title of the creative and #id without one */
+            label: string | null;
+            /** @description The part of the clicks that pages reported, for creatives linked directly */
+            reported_clicks: number;
+            viewables: number;
+            /** @description Distinct viewers of the day; only when grouped by day */
+            viewers: number | null;
+        };
+        AdminPromoSlotAssetDto: {
+            /** @description Recommended height; null when free */
+            height: number | null;
+            kind: components["schemas"]["PromoAssetKind"];
+            /** @description Whether a creative needs it to fill the slot */
+            required: boolean;
+            /** @description Recommended width; null when free */
+            width: number | null;
+        };
+        AdminPromoSlotDto: {
+            assets: components["schemas"]["AdminPromoSlotAssetDto"][];
+            /** @description Clicks per impression over the last 28 days; null without impressions */
+            click_rate: number | null;
+            /** @description Viewable impressions a day over the last 28 days, averaged over the days with data; null without data */
+            daily_viewables: number | null;
+            format: components["schemas"]["PromoFormat"];
+            key: components["schemas"]["PromoSlotKey"];
+            lines: components["schemas"]["AdminPromoSlotLinesDto"];
+            /** @description Active flights of running or paused campaigns that cover the slot right now */
+            occupants: components["schemas"]["AdminPromoSlotOccupantDto"][];
+            /** @description Path of the page that carries it, with {id} for a work page */
+            page: string;
+            platforms: components["schemas"]["PromoPlatform"][];
+        };
+        AdminPromoSlotLinesDto: {
+            action_label: number | null;
+            description: number | null;
+            /** @description Lines the title may take */
+            title: number | null;
+        };
+        AdminPromoSlotOccupantDto: {
+            advertiser: components["schemas"]["AdminPromoCampaignAdvertiserDto"];
+            campaign_id: number;
+            /** Format: date-time */
+            end_at: string | null;
+            share: number;
+            tier: components["schemas"]["PromoFlightTier"];
         };
         AdminReleaseNoteDto: {
             id: number;
@@ -20959,6 +21340,27 @@ export interface components {
             start_at?: string | null;
             title: string;
         };
+        CreateLandingSlideDto: {
+            action_label?: string | null;
+            /** @description Banner image */
+            banner_id?: number | null;
+            description?: string | null;
+            /** @description Seconds to stay, 3 to 120; the default duration when null */
+            duration_seconds?: number | null;
+            end_at?: string | null;
+            /** @description Game of a work slide */
+            galgame_id?: number | null;
+            is_active?: boolean;
+            kind: components["schemas"]["LandingSlideKind"];
+            /** @description Site path or http(s) URL */
+            link?: string | null;
+            /** @description Title image of a custom slide */
+            logo_id?: number | null;
+            open_in_new?: boolean;
+            partner?: components["schemas"]["LandingSlidePartner"] | null;
+            start_at?: string | null;
+            title?: string | null;
+        };
         CreateLeadDto: {
             brand?: string;
             note?: string;
@@ -21176,50 +21578,56 @@ export interface components {
             /** @enum {string} */
             visible?: "PUBLIC" | "PRIVATE";
         };
-        CreatePromoBannerDto: {
-            end_at?: string | null;
-            image_id: number;
-            is_active?: boolean;
-            link: string;
-            open_in_new?: boolean;
-            order?: number;
-            start_at?: string | null;
-            /** @enum {string} */
-            surface: "LIGHT_NOVEL_FEED" | "HOME_FEED" | "MANGA_FEED" | "GALGAME_FEED" | "GALGAME_DOWNLOAD";
-            title?: string | null;
+        CreatePromoAdvertiserDto: {
+            contact?: string | null;
+            name: string;
+            note?: string | null;
         };
-        CreatePromoNavItemDto: {
-            end_at?: string | null;
-            icon_id?: number | null;
-            icon_only?: boolean;
-            is_active?: boolean;
-            label: string;
-            link: string;
-            open_in_new?: boolean;
-            order?: number;
-            start_at?: string | null;
+        CreatePromoCampaignDto: {
+            advertiser_id: number;
+            /** @description Contract amount */
+            amount?: number | null;
+            billing: components["schemas"]["PromoBilling"];
+            /** @description Currency of the amount */
+            currency?: components["schemas"]["PromoCurrency"] | null;
+            note?: string | null;
+            status?: components["schemas"]["PromoCampaignStatus"];
         };
-        CreatePromoSlideDto: {
+        CreatePromoCreativeDto: {
             action_label?: string | null;
-            /** @description Banner image */
-            banner_id?: number | null;
+            advertiser_id: number;
+            assets?: components["schemas"]["PromoAssetIdsDto"];
             description?: string | null;
-            /** @description Seconds to stay, 3 to 120; the default duration when null */
+            /** @description Link pages to the address itself and count clicks from page reports; by default an outside address goes through the click redirect */
+            direct_link?: boolean;
             duration_seconds?: number | null;
-            end_at?: string | null;
-            /** @description Game of a work slide */
             galgame_id?: number | null;
-            is_active?: boolean;
-            is_ad?: boolean;
-            kind: components["schemas"]["PromoSlideKind"];
-            /** @description Site path or http(s) URL */
+            /** @description A path on this site or an http(s) address */
             link?: string | null;
-            /** @description Title image of a custom slide */
-            logo_id?: number | null;
             open_in_new?: boolean;
-            partner?: components["schemas"]["PromoPartner"] | null;
-            start_at?: string | null;
+            rating?: components["schemas"]["PromoRating"];
             title?: string | null;
+        };
+        CreatePromoFlightDto: {
+            campaign_id: number;
+            /** @description Creatives it rotates with equal chance, in id order where a slot shows several */
+            creative_ids: number[];
+            end_at?: string | null;
+            /** @description Impressions a viewer gets per day */
+            frequency_cap?: number | null;
+            /** @description Share of the slot in percent, 1 to 100 */
+            share?: number;
+            slots: components["schemas"]["PromoSlotKey"][];
+            start_at?: string | null;
+            tier: components["schemas"]["PromoFlightTier"];
+        };
+        CreatePromoPreviewDto: {
+            /** @description Creative to show */
+            creative_id: number;
+            /** @description Hours until the token expires */
+            hours: number;
+            /** @description Slots that show it */
+            slots: ("NAV" | "GALGAME_LANDING_STAGE" | "GALGAME_LANDING_FEED" | "LIGHT_NOVEL_LANDING_FEED" | "MANGA_LANDING_FEED" | "GALGAME_DOWNLOADS" | "GALGAME_DETAIL_RAIL" | "GALGAME_DETAIL_FEED" | "MANGA_DETAIL_FEED" | "LIGHT_NOVEL_DETAIL_FEED")[];
         };
         CreateReaderSessionDto: {
             volume_id: number;
@@ -23918,15 +24326,16 @@ export interface components {
             description: string | null;
             /** @description Seconds this slide stays; null uses the default of the stage */
             duration_seconds: number | null;
+            /** @description Slide ID, or the creative ID on an ad frame */
             id: number;
-            /** @description Whether it is marked as an ad */
-            is_ad: boolean;
             /** @description Link of a custom slide */
             link: string | null;
             /** @description Title image of a custom slide */
             logo: components["schemas"]["MediaAssetDto"] | null;
             open_in_new: boolean;
-            partner: components["schemas"]["PromoPartner"] | null;
+            partner: components["schemas"]["LandingSlidePartner"] | null;
+            /** @description Placement of an ad frame, to report its impression and click with; null on a frame set by staff */
+            promotion: components["schemas"]["PromoFillDto"] | null;
             /** @description Title of a custom slide */
             title: string | null;
             wall: components["schemas"]["MediaAssetDto"][];
@@ -24251,6 +24660,10 @@ export interface components {
             id: number;
             title: string;
         };
+        /** @enum {string} */
+        LandingSlideKind: "GALGAME" | "CUSTOM";
+        /** @enum {string} */
+        LandingSlidePartner: "DLSITE";
         LeadCountsDto: {
             /** @description Leads an entry was made from since the given time */
             created: number;
@@ -29607,25 +30020,91 @@ export interface components {
             id: number;
             title: string;
         };
-        PromoBannerDto: {
+        PromoAssetIdsDto: {
+            banner?: number | null;
+            banner_mobile?: number | null;
+            capsule?: number | null;
+            cover?: number | null;
+            logo?: number | null;
+            stage_mobile?: number | null;
+            wide?: number | null;
+        };
+        /** @enum {string} */
+        PromoAssetKind: "WIDE" | "STAGE_MOBILE" | "BANNER" | "BANNER_MOBILE" | "COVER" | "CAPSULE" | "LOGO";
+        PromoAssetsDto: {
+            banner: components["schemas"]["MediaAssetDto"] | null;
+            banner_mobile: components["schemas"]["MediaAssetDto"] | null;
+            capsule: components["schemas"]["MediaAssetDto"] | null;
+            cover: components["schemas"]["MediaAssetDto"] | null;
+            logo: components["schemas"]["MediaAssetDto"] | null;
+            stage_mobile: components["schemas"]["MediaAssetDto"] | null;
+            wide: components["schemas"]["MediaAssetDto"] | null;
+        };
+        /** @enum {string} */
+        PromoBilling: "FLAT" | "CPM" | "CPC" | "REVENUE_SHARE" | "NONE";
+        /** @enum {string} */
+        PromoCampaignState: "running" | "upcoming" | "ended";
+        /** @enum {string} */
+        PromoCampaignStatus: "DRAFT" | "ACTIVE" | "PAUSED";
+        PromoClickDto: {
+            /** @description Address to send the visitor to; null when the creative has none */
+            link: string | null;
+        };
+        PromoCreativeDto: {
+            action_label: string | null;
+            assets: components["schemas"]["PromoAssetsDto"];
+            description: string | null;
+            /** @description Whether the page links to the address itself and reports the click, instead of going through the click redirect */
+            direct_link: boolean;
+            duration_seconds: number | null;
+            galgame_id: number | null;
             id: number;
-            image: components["schemas"]["MediaAssetDto"];
-            link: string;
+            link: string | null;
             open_in_new: boolean;
             title: string | null;
         };
-        PromoNavItemDto: {
-            icon: components["schemas"]["MediaAssetDto"] | null;
-            icon_only: boolean;
-            id: number;
-            label: string;
-            link: string;
-            open_in_new: boolean;
+        /** @enum {string} */
+        PromoCurrency: "CNY" | "USDT";
+        PromoEventDto: {
+            /** @description Token returned with the placement */
+            token: string;
+            /** @enum {string} */
+            type: "IMPRESSION" | "VIEWABLE" | "CLICK" | "DISMISS";
+        };
+        PromoEventsDto: {
+            events: components["schemas"]["PromoEventDto"][];
+            /** @description Visitor ID of a guest, to remember a dismissal made on a first visit */
+            visitor?: string;
+        };
+        PromoFillDto: {
+            creative: components["schemas"]["PromoCreativeDto"];
+            /** @description Whether the viewer may close it */
+            dismissible: boolean;
+            /** @description Whether the creative is marked as an ad */
+            labeled: boolean;
+            /** @description Token to report the impression, the click and the dismissal with */
+            token: string;
         };
         /** @enum {string} */
-        PromoPartner: "DLSITE";
+        PromoFlightTier: "EXCLUSIVE" | "STANDARD" | "REMNANT";
         /** @enum {string} */
-        PromoSlideKind: "GALGAME" | "CUSTOM";
+        PromoFormat: "STAGE" | "BANNER" | "RAIL" | "NAV";
+        PromoPlacementDto: {
+            fills: components["schemas"]["PromoFillDto"][];
+            slot: components["schemas"]["PromoSlotKey"];
+        };
+        /** @enum {string} */
+        PromoPlatform: "WEB_DESKTOP" | "WEB_MOBILE" | "APP";
+        /** @enum {string} */
+        PromoRating: "ALL_AGES" | "R18";
+        /** @enum {string} */
+        PromoReportGroup: "DAY" | "FLIGHT" | "CREATIVE" | "SLOT" | "PLATFORM";
+        /** @enum {string} */
+        PromoSlotKey: "NAV" | "GALGAME_LANDING_STAGE" | "GALGAME_LANDING_FEED" | "LIGHT_NOVEL_LANDING_FEED" | "MANGA_LANDING_FEED" | "GALGAME_DOWNLOADS" | "GALGAME_DETAIL_RAIL" | "GALGAME_DETAIL_FEED" | "MANGA_DETAIL_FEED" | "LIGHT_NOVEL_DETAIL_FEED";
+        PromoSlotsDto: {
+            /** @description Slots to cover */
+            slots: ("NAV" | "GALGAME_LANDING_STAGE" | "GALGAME_LANDING_FEED" | "LIGHT_NOVEL_LANDING_FEED" | "MANGA_LANDING_FEED" | "GALGAME_DOWNLOADS" | "GALGAME_DETAIL_RAIL" | "GALGAME_DETAIL_FEED" | "MANGA_DETAIL_FEED" | "LIGHT_NOVEL_DETAIL_FEED")[];
+        };
         ProofreadMangaTranslationDto: {
             /** @description null clears the proofread text */
             text: string | null;
@@ -30394,13 +30873,13 @@ export interface components {
             /** @description The new title; null or an empty title gives the session back the title made from its first message */
             title: string | null;
         };
+        ReorderLandingSlidesDto: {
+            /** @description Slide IDs in playing order */
+            ids: number[];
+        };
         ReorderMangaPagesDto: {
             /** @description All page IDs in the new order */
             page_ids: number[];
-        };
-        ReorderPromoSlidesDto: {
-            /** @description Slide IDs in playing order */
-            ids: number[];
         };
         ReplyRunPermissionDto: {
             /**
@@ -33315,6 +33794,24 @@ export interface components {
             verification_code_ttl_seconds?: number;
             verification_ticket_ttl_seconds?: number;
         };
+        UpdateLandingSlideDto: {
+            action_label?: string | null;
+            /** @description Banner image */
+            banner_id?: number | null;
+            description?: string | null;
+            /** @description Seconds to stay, 3 to 120; the default duration when null */
+            duration_seconds?: number | null;
+            end_at?: string | null;
+            is_active?: boolean;
+            /** @description Site path or http(s) URL */
+            link?: string | null;
+            /** @description Title image of a custom slide */
+            logo_id?: number | null;
+            open_in_new?: boolean;
+            partner?: components["schemas"]["LandingSlidePartner"] | null;
+            start_at?: string | null;
+            title?: string | null;
+        };
         UpdateListingPolicyDto: {
             /** @description Origins to list */
             origins: string[];
@@ -33652,47 +34149,45 @@ export interface components {
             /** @enum {string} */
             visible?: "PUBLIC" | "PRIVATE";
         };
-        UpdatePromoBannerDto: {
-            end_at?: string | null;
-            image_id?: number;
-            is_active?: boolean;
-            link?: string;
-            open_in_new?: boolean;
-            order?: number;
-            start_at?: string | null;
-            /** @enum {string} */
-            surface?: "LIGHT_NOVEL_FEED" | "HOME_FEED" | "MANGA_FEED" | "GALGAME_FEED" | "GALGAME_DOWNLOAD";
-            title?: string | null;
+        UpdatePromoAdvertiserDto: {
+            contact?: string | null;
+            name?: string;
+            note?: string | null;
         };
-        UpdatePromoNavItemDto: {
-            end_at?: string | null;
-            icon_id?: number | null;
-            icon_only?: boolean;
-            is_active?: boolean;
-            label?: string;
-            link?: string;
-            open_in_new?: boolean;
-            order?: number;
-            start_at?: string | null;
+        UpdatePromoCampaignDto: {
+            /** @description Contract amount */
+            amount?: number | null;
+            billing?: components["schemas"]["PromoBilling"];
+            /** @description Currency of the amount */
+            currency?: components["schemas"]["PromoCurrency"] | null;
+            note?: string | null;
+            status?: components["schemas"]["PromoCampaignStatus"];
         };
-        UpdatePromoSlideDto: {
+        UpdatePromoCreativeDto: {
             action_label?: string | null;
-            /** @description Banner image */
-            banner_id?: number | null;
+            assets?: components["schemas"]["PromoAssetIdsDto"];
             description?: string | null;
-            /** @description Seconds to stay, 3 to 120; the default duration when null */
+            /** @description Link pages to the address itself and count clicks from page reports; by default an outside address goes through the click redirect */
+            direct_link?: boolean;
             duration_seconds?: number | null;
-            end_at?: string | null;
-            is_active?: boolean;
-            is_ad?: boolean;
-            /** @description Site path or http(s) URL */
+            galgame_id?: number | null;
+            /** @description A path on this site or an http(s) address */
             link?: string | null;
-            /** @description Title image of a custom slide */
-            logo_id?: number | null;
             open_in_new?: boolean;
-            partner?: components["schemas"]["PromoPartner"] | null;
-            start_at?: string | null;
+            rating?: components["schemas"]["PromoRating"];
             title?: string | null;
+        };
+        UpdatePromoFlightDto: {
+            /** @description Creatives it rotates with equal chance, in id order where a slot shows several */
+            creative_ids?: number[];
+            end_at?: string | null;
+            /** @description Impressions a viewer gets per day */
+            frequency_cap?: number | null;
+            /** @description Share of the slot in percent, 1 to 100 */
+            share?: number;
+            slots?: components["schemas"]["PromoSlotKey"][];
+            start_at?: string | null;
+            tier?: components["schemas"]["PromoFlightTier"];
         };
         UpdateReaderSettingsDto: {
             background_color?: string;
@@ -37603,6 +38098,139 @@ export interface operations {
             };
         };
     };
+    AdminLandingSlideController_getList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminLandingSlideDto"][];
+                };
+            };
+        };
+    };
+    AdminLandingSlideController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateLandingSlideDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminLandingSlideDto"][];
+                };
+            };
+        };
+    };
+    AdminLandingSlideController_getCandidates: {
+        parameters: {
+            query?: {
+                /** @description Title or game ID; recent releases when omitted */
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminLandingSlideCandidateDto"][];
+                };
+            };
+        };
+    };
+    AdminLandingSlideController_reorder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderLandingSlidesDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminLandingSlideDto"][];
+                };
+            };
+        };
+    };
+    AdminLandingSlideController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminLandingSlideDto"][];
+                };
+            };
+        };
+    };
+    AdminLandingSlideController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateLandingSlideDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminLandingSlideDto"][];
+                };
+            };
+        };
+    };
     AdminLotteryController_getList: {
         parameters: {
             query: {
@@ -40558,10 +41186,9 @@ export interface operations {
             };
         };
     };
-    AdminPromoBannerController_list: {
+    AdminPromoAdvertiserController_list: {
         parameters: {
             query: {
-                surface?: "LIGHT_NOVEL_FEED" | "HOME_FEED" | "MANGA_FEED" | "GALGAME_FEED" | "GALGAME_DOWNLOAD";
                 page: number;
                 page_size: number;
             };
@@ -40577,14 +41204,14 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
-                        items: components["schemas"]["AdminPromoBannerDto"][];
+                        items: components["schemas"]["AdminPromoAdvertiserDto"][];
                         meta: components["schemas"]["PageMetaDto"];
                     };
                 };
             };
         };
     };
-    AdminPromoBannerController_create: {
+    AdminPromoAdvertiserController_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -40593,7 +41220,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["CreatePromoBannerDto"];
+                "application/json": components["schemas"]["CreatePromoAdvertiserDto"];
             };
         };
         responses: {
@@ -40602,12 +41229,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AdminPromoBannerDto"];
+                    "application/json": components["schemas"]["AdminPromoAdvertiserDto"];
                 };
             };
         };
     };
-    AdminPromoBannerController_detail: {
+    AdminPromoAdvertiserController_detail: {
         parameters: {
             query?: never;
             header?: never;
@@ -40623,12 +41250,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AdminPromoBannerDto"];
+                    "application/json": components["schemas"]["AdminPromoAdvertiserDto"];
                 };
             };
         };
     };
-    AdminPromoBannerController_remove: {
+    AdminPromoAdvertiserController_remove: {
         parameters: {
             query?: never;
             header?: never;
@@ -40647,7 +41274,7 @@ export interface operations {
             };
         };
     };
-    AdminPromoBannerController_update: {
+    AdminPromoAdvertiserController_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -40658,7 +41285,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["UpdatePromoBannerDto"];
+                "application/json": components["schemas"]["UpdatePromoAdvertiserDto"];
             };
         };
         responses: {
@@ -40667,7 +41294,308 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AdminPromoBannerDto"];
+                    "application/json": components["schemas"]["AdminPromoAdvertiserDto"];
+                };
+            };
+        };
+    };
+    AdminPromoCampaignController_list: {
+        parameters: {
+            query: {
+                advertiser_id?: number;
+                status?: components["schemas"]["PromoCampaignStatus"];
+                /** @description ended: every flight has ended; running: not ended, active or paused, and a flight has started; upcoming: the rest */
+                state?: components["schemas"]["PromoCampaignState"];
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["AdminPromoCampaignItemDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    AdminPromoCampaignController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePromoCampaignDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPromoCampaignDto"];
+                };
+            };
+        };
+    };
+    AdminPromoCampaignController_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPromoCampaignDetailDto"];
+                };
+            };
+        };
+    };
+    AdminPromoCampaignController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminPromoCampaignController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePromoCampaignDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPromoCampaignDto"];
+                };
+            };
+        };
+    };
+    AdminPromoCampaignController_copy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Draft copy of the campaign, its flights without dates */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPromoCampaignDto"];
+                };
+            };
+        };
+    };
+    AdminPromoCampaignController_end: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The campaign after every flight that had not ended was ended now */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPromoCampaignDetailDto"];
+                };
+            };
+        };
+    };
+    AdminPromoCreativeController_list: {
+        parameters: {
+            query: {
+                advertiser_id?: number;
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["AdminPromoCreativeDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    AdminPromoCreativeController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePromoCreativeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPromoCreativeDto"];
+                };
+            };
+        };
+    };
+    AdminPromoCreativeController_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPromoCreativeDto"];
+                };
+            };
+        };
+    };
+    AdminPromoCreativeController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminPromoCreativeController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePromoCreativeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPromoCreativeDto"];
+                };
+            };
+        };
+    };
+    AdminPromoSpecController_proofs: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PromoSlotsDto"];
+            };
+        };
+        responses: {
+            /** @description Archive with a screenshot of the creative in each slot, per device */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/zip": string;
                 };
             };
         };
@@ -40714,32 +41642,7 @@ export interface operations {
             };
         };
     };
-    AdminPromoNavItemController_list: {
-        parameters: {
-            query: {
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["AdminPromoNavItemDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
-                };
-            };
-        };
-    };
-    AdminPromoNavItemController_create: {
+    AdminPromoFlightController_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -40748,7 +41651,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["CreatePromoNavItemDto"];
+                "application/json": components["schemas"]["CreatePromoFlightDto"];
             };
         };
         responses: {
@@ -40757,12 +41660,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AdminPromoNavItemDto"];
+                    "application/json": components["schemas"]["AdminPromoFlightDto"];
                 };
             };
         };
     };
-    AdminPromoNavItemController_detail: {
+    AdminPromoFlightController_detail: {
         parameters: {
             query?: never;
             header?: never;
@@ -40778,12 +41681,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AdminPromoNavItemDto"];
+                    "application/json": components["schemas"]["AdminPromoFlightDto"];
                 };
             };
         };
     };
-    AdminPromoNavItemController_remove: {
+    AdminPromoFlightController_remove: {
         parameters: {
             query?: never;
             header?: never;
@@ -40802,7 +41705,7 @@ export interface operations {
             };
         };
     };
-    AdminPromoNavItemController_update: {
+    AdminPromoFlightController_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -40813,7 +41716,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["UpdatePromoNavItemDto"];
+                "application/json": components["schemas"]["UpdatePromoFlightDto"];
             };
         };
         responses: {
@@ -40822,12 +41725,81 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AdminPromoNavItemDto"];
+                    "application/json": components["schemas"]["AdminPromoFlightDto"];
                 };
             };
         };
     };
-    AdminPromoSlideController_getList: {
+    AdminPromoPreviewController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePromoPreviewDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPromoPreviewDto"];
+                };
+            };
+        };
+    };
+    AdminPromoPreviewController_revoke: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminPromoReportController_rows: {
+        parameters: {
+            query: {
+                campaign_id?: number;
+                flight_id?: number;
+                /** @description First day, YYYY-MM-DD in Beijing time */
+                from: string;
+                /** @description Last day, YYYY-MM-DD in Beijing time */
+                to: string;
+                group_by: components["schemas"]["PromoReportGroup"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPromoReportRowDto"][];
+                };
+            };
+        };
+    };
+    AdminPromoSlotController_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -40841,12 +41813,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AdminPromoSlideDto"][];
+                    "application/json": components["schemas"]["AdminPromoSlotDto"][];
                 };
             };
         };
     };
-    AdminPromoSlideController_create: {
+    AdminPromoSpecController_specs: {
         parameters: {
             query?: never;
             header?: never;
@@ -40855,107 +41827,17 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["CreatePromoSlideDto"];
+                "application/json": components["schemas"]["PromoSlotsDto"];
             };
         };
         responses: {
+            /** @description Archive with the spec sheet as a PDF and one template image per asset */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AdminPromoSlideDto"][];
-                };
-            };
-        };
-    };
-    AdminPromoSlideController_getCandidates: {
-        parameters: {
-            query?: {
-                /** @description Title or game ID; recent releases when omitted */
-                q?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminPromoSlideCandidateDto"][];
-                };
-            };
-        };
-    };
-    AdminPromoSlideController_reorder: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReorderPromoSlidesDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminPromoSlideDto"][];
-                };
-            };
-        };
-    };
-    AdminPromoSlideController_remove: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminPromoSlideDto"][];
-                };
-            };
-        };
-    };
-    AdminPromoSlideController_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdatePromoSlideDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminPromoSlideDto"][];
+                    "application/zip": string;
                 };
             };
         };
@@ -51410,6 +52292,8 @@ export interface operations {
             query?: {
                 /** @description Visitor ID of a guest */
                 visitor?: string;
+                /** @description Promotion preview token: the stage shows its creative and nothing is counted */
+                preview?: string;
             };
             header?: never;
             path?: never;
@@ -58671,10 +59555,13 @@ export interface operations {
             };
         };
     };
-    PromotionController_banners: {
+    PromotionPlacementController_click: {
         parameters: {
             query: {
-                surface: "LIGHT_NOVEL_FEED" | "HOME_FEED" | "MANGA_FEED" | "GALGAME_FEED" | "GALGAME_DOWNLOAD";
+                /** @description Token returned with the placement */
+                token: string;
+                /** @description Creative the link belongs to */
+                creative: number;
             };
             header?: never;
             path?: never;
@@ -58687,18 +59574,46 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PromoBannerDto"][];
+                    "application/json": components["schemas"]["PromoClickDto"];
                 };
             };
         };
     };
-    PromotionController_navItems: {
+    PromotionPlacementController_report: {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PromoEventsDto"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PromotionPlacementController_placements: {
+        parameters: {
+            query: {
+                /** @description Slots on the page */
+                slots: ("NAV" | "GALGAME_LANDING_STAGE" | "GALGAME_LANDING_FEED" | "LIGHT_NOVEL_LANDING_FEED" | "MANGA_LANDING_FEED" | "GALGAME_DOWNLOADS" | "GALGAME_DETAIL_RAIL" | "GALGAME_DETAIL_FEED" | "MANGA_DETAIL_FEED" | "LIGHT_NOVEL_DETAIL_FEED")[];
+                /** @description Visitor ID of a guest */
+                visitor?: string;
+                /** @description Preview token: its slots show its creative and nothing is counted */
+                preview?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
         requestBody?: never;
         responses: {
             200: {
@@ -58706,7 +59621,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PromoNavItemDto"][];
+                    "application/json": components["schemas"]["PromoPlacementDto"][];
                 };
             };
         };

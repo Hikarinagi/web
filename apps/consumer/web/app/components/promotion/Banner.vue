@@ -3,25 +3,29 @@
   import { X } from '@lucide/vue'
   import { AnimatePresence, motion } from 'motion-v'
   import type { ComponentPublicInstance } from 'vue'
-  import type { PromoBanner } from '~/features/promotion/placement'
-  import { useBannerDismiss } from '~/features/promotion/composables/useBannerDismiss'
+  import { usePromoView } from '~/features/promotion/composables/usePromoView'
+  import { promoLink } from '~/features/promotion/link'
+  import type { PromoFill } from '~/features/promotion/placement'
+  import { closePromo, isPromoClosed } from '~/features/promotion/report'
   import { TRANSITION } from '~/lib/motion'
 
   defineOptions({ name: 'PromotionBanner' })
 
-  const props = defineProps<{ banner: PromoBanner }>()
+  const props = defineProps<{ fill: PromoFill }>()
 
   const { t } = useLocaleText()
-  const { isDismissed, dismiss } = useBannerDismiss()
-  const visible = computed(() => !isDismissed(props.banner.id))
+  const image = computed(() => props.fill.creative.assets.banner)
+  const visible = computed(() => Boolean(image.value) && !isPromoClosed(props.fill.creative.id))
+  const link = computed(() => promoLink(props.fill.token, props.fill.creative))
 
   const aspectStyle = computed(() => {
-    const { width, height } = props.banner.image
+    const { width, height } = image.value ?? {}
     return width && height ? { aspectRatio: `${width} / ${height}` } : undefined
   })
 
   const inner = useTemplateRef<ComponentPublicInstance>('inner')
   const exitSpacing = ref<Record<string, string>>({})
+  usePromoView(inner, () => (visible.value ? props.fill.token : null))
 
   function gapCollapse(): Record<string, string> {
     const item = unrefElement(inner)?.parentElement
@@ -39,7 +43,7 @@
   async function close() {
     exitSpacing.value = gapCollapse()
     await nextTick()
-    dismiss(props.banner.id)
+    closePromo(props.fill.token, props.fill.creative.id)
   }
 </script>
 
@@ -54,24 +58,26 @@
     >
       <Stack ref="inner" gap="none" class="relative">
         <NuxtLink
-          :to="banner.link"
-          :target="banner.open_in_new ? '_blank' : undefined"
+          v-bind="link"
           class="block overflow-hidden rounded-2xl border border-line"
           :style="aspectStyle"
         >
           <HikariImage
-            :src="banner.image"
-            :alt="banner.title ?? ''"
+            :src="image"
+            :alt="fill.creative.title ?? ''"
             :class="aspectStyle ? 'size-full' : 'w-full'"
             :image-class="aspectStyle ? 'size-full object-cover' : 'h-auto w-full'"
             :skeleton="false"
           />
         </NuxtLink>
 
-        <Tag class="pointer-events-none absolute bottom-2 left-2 z-1">{{ t('common.ad') }}</Tag>
+        <Tag v-if="fill.labeled" class="pointer-events-none absolute bottom-2 left-2 z-1">
+          {{ t('common.ad') }}
+        </Tag>
 
         <IconButton
-          :label="t('promotion.close')"
+          v-if="fill.dismissible"
+          :label="fill.labeled ? t('promotion.close') : t('common.close')"
           variant="solid"
           tone="neutral"
           size="sm"

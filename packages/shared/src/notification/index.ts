@@ -8,6 +8,7 @@ import { email } from '../locales/zh-CN/email'
 import { notification } from '../locales/zh-CN/notification'
 import { og } from '../locales/zh-CN/og'
 import { openPlatform } from '../locales/zh-CN/open-platform'
+import { promotion } from '../locales/zh-CN/promotion'
 import { review } from '../locales/zh-CN/review'
 import { telegram } from '../locales/zh-CN/telegram'
 import { wikiAgent } from '../locales/zh-CN/wiki-agent'
@@ -53,6 +54,11 @@ export const BOOK_MESSAGES = { 'zh-CN': book } satisfies Record<
 >
 
 export const OG_MESSAGES = { 'zh-CN': og } satisfies Record<SharedLocale, MessagesOf<typeof og>>
+
+export const PROMOTION_MESSAGES = { 'zh-CN': promotion } satisfies Record<
+  SharedLocale,
+  MessagesOf<typeof promotion>
+>
 
 export const DATE_PATTERNS = { 'zh-CN': date } satisfies Record<
   SharedLocale,

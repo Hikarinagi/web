@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { Button, Heading, Inline, Stack, Text } from '@hina-ui/vue'
   import type { ApiData } from '@hikarinagi/api-contract/v3'
+  import type { NuxtLinkProps } from '#app'
   import { NuxtLink } from '#components'
   import wordmarkUrl from '~/assets/images/wordmark.svg'
   import { cn } from '~/utils/cn'
@@ -8,7 +9,7 @@
   type Slide = ApiData<'/api/v3/landing/galgames', 'get'>['slides'][number]
 
   defineOptions({ name: 'LandingGalgameHeroSlideCustom' })
-  const props = defineProps<{ item: Slide }>()
+  const props = defineProps<{ item: Slide; link: NuxtLinkProps | null }>()
 
   const logoRatio = computed(() => {
     const { width, height } = props.item.logo ?? {}
@@ -70,13 +71,8 @@
   >
     {{ item.description }}
   </Text>
-  <Stack v-if="item.link" gap="none" data-actions class="pointer-events-auto self-start">
-    <Button
-      :as="NuxtLink"
-      :to="item.link"
-      :target="item.open_in_new ? '_blank' : undefined"
-      :rel="item.open_in_new ? 'noopener' : undefined"
-    >
+  <Stack v-if="link" gap="none" data-actions class="pointer-events-auto self-start">
+    <Button :as="NuxtLink" v-bind="link">
       {{ item.action_label || t('landing.hero.learnMore') }}
     </Button>
   </Stack>

@@ -1,4 +1,4 @@
-const PUBLIC_CACHED_PATHS = new Set(['site/config', 'site/analytics', 'promotions/nav-items'])
+const PUBLIC_CACHED_PATHS = new Set(['site/config', 'site/analytics'])
 
 export const PUBLIC_CACHE_MAX_AGE_SECONDS = 60
 

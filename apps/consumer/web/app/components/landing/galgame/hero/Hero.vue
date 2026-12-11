@@ -61,6 +61,7 @@
   <Section
     ref="hero"
     aria-roledescription="carousel"
+    data-promo-slot="GALGAME_LANDING_STAGE"
     class="group/hero relative pt-(--landing-stage-top) pb-10"
   >
     <VisuallyHidden as="h2">{{ t('landing.hero.title') }}</VisuallyHidden>
@@ -74,7 +75,7 @@
         >
           <Stack
             v-for="(item, index) in slides"
-            :key="item.id"
+            :key="item.promotion?.token ?? item.id"
             gap="none"
             :aria-hidden="toPick(index) !== selected || undefined"
             class="min-w-0 shrink-0 grow-0 basis-(--landing-banner-basis) px-[calc(var(--landing-banner-gap)/2)]"

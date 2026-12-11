@@ -37,7 +37,7 @@
     <Inline gap="sm" justify="center" :wrap="false" class="mx-auto w-max px-1 py-2 sm:gap-3">
       <Card
         v-for="({ item, title, shot }, index) in tabs"
-        :key="item.id"
+        :key="item.promotion?.token ?? item.id"
         v-tooltip="title"
         :data-stage-item="index"
         as="button"

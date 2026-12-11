@@ -31,6 +31,7 @@ import {
   throwPageError,
   toNuxtError,
 } from '../utils/api/error'
+import { PROMO_PREVIEW_HEADER } from '#shared/utils/promo-preview'
 import { type ApiPathParamValue, normalizeApiPath, resolveApiPath } from '../utils/api/path'
 import { unwrapApiResponse } from '../utils/api/response'
 
@@ -157,8 +158,10 @@ function useResolvedApiData<TData>(
     return String(config.public.apiBase)
   }
 
+  const preview = usePromoPreview()
   const useFetchOptions: HikariUseFetchOptions<TData> = {
     retry: false,
+    ...(preview.value ? { headers: { [PROMO_PREVIEW_HEADER]: preview.value } } : {}),
     ...fetchOptions,
     baseURL: requestBaseUrl(),
     body: body as HikariUseFetchOptions<TData>['body'],

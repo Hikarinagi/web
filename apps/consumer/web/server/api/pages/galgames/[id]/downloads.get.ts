@@ -1,5 +1,6 @@
 import { getRouterParam, type H3Event } from 'h3'
 import MarkdownIt from 'markdown-it'
+import { loadPlacements } from '../../../../features/promotion/placements'
 import { fetchBackendData } from '../../../../utils/backend-api'
 import { definePageBffHandler } from '../../../../utils/page-bff'
 
@@ -20,7 +21,7 @@ function plainNotes<T extends { note: string }>(items: T[]) {
 async function handler(event: H3Event) {
   const id = Number(getRouterParam(event, 'id'))
 
-  const [galgame, display, my_rate, favorite, downloads, patches, banners, dlsite] =
+  const [galgame, display, my_rate, favorite, downloads, patches, placements, dlsite] =
     await Promise.all([
       fetchBackendData(event, '/api/v3/galgames/{id}', { path: { id } }),
       fetchBackendData(event, '/api/v3/galgames/{id}/display', { path: { id } }),
@@ -32,9 +33,7 @@ async function handler(event: H3Event) {
         () => null,
       ),
       fetchBackendData(event, '/api/v3/galgames/{id}/patches', { path: { id } }).catch(() => null),
-      fetchBackendData(event, '/api/v3/promotions/banners', {
-        query: { surface: 'GALGAME_DOWNLOAD' },
-      }).catch(() => []),
+      loadPlacements(event, ['GALGAME_DOWNLOADS']),
       fetchBackendData(event, '/api/v3/galgames/{id}/dlsite', { path: { id } }).catch(() => null),
     ])
 
@@ -49,7 +48,7 @@ async function handler(event: H3Event) {
       translation: plainNotes(patches.translation),
       other: plainNotes(patches.other),
     },
-    banners,
+    banners: placements.GALGAME_DOWNLOADS,
     dlsite,
   }
 }

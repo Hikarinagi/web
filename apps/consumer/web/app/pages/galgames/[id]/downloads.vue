@@ -43,7 +43,9 @@
 
       <GalgameDownloadsTabs :downloads="data.downloads" :patches="data.patches" />
 
-      <PromotionBanner v-for="banner in data.banners" :key="banner.id" :banner="banner" />
+      <Stack v-if="data.banners.length" gap="lg" data-promo-slot="GALGAME_DOWNLOADS">
+        <PromotionBanner v-for="fill in data.banners" :key="fill.token" :fill="fill" />
+      </Stack>
     </Stack>
   </Stack>
 </template>

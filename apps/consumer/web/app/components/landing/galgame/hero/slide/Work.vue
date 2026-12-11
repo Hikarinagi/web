@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { Button, Divider, Heading, Inline, Stack, Text } from '@hina-ui/vue'
   import type { ApiData } from '@hikarinagi/api-contract/v3'
+  import type { NuxtLinkProps } from '#app'
   import { NuxtLink } from '#components'
   import { logoClass, stageLogo } from '~/features/galgame/logo'
   import { platformLabel, sortPlatforms } from '~/features/galgame/platforms'
@@ -15,6 +16,7 @@
     item: NonNullable<Slide['work']>
     description: string | null
     today: string
+    link: NuxtLinkProps
   }>()
 
   const { t } = useLocaleText()
@@ -113,7 +115,7 @@
     {{ description }}
   </Text>
   <Inline gap="sm" :wrap="false" data-actions class="pointer-events-auto self-start">
-    <Button :as="NuxtLink" :to="work.to">{{ t('landing.hero.viewDetail') }}</Button>
+    <Button :as="NuxtLink" v-bind="link">{{ t('landing.hero.viewDetail') }}</Button>
     <LandingGalgameHeroMark :galgame-id="item.id" />
   </Inline>
 </template>

@@ -976,10 +976,9 @@ export const code = {
     review_group_application_images: '审核组申请图片',
     comment_attachments: '评论附件',
     private_message_attachments: '私信附件',
-    promo_nav_item_icons: '导航位图标',
-    promo_banners: 'Feed 横幅',
-    promo_slide_banners: '首屏轮播横幅',
-    promo_slide_logos: '首屏轮播标题图',
+    promo_creative_assets: '广告素材',
+    landing_slide_banners: '首屏轮播横幅',
+    landing_slide_logos: '首屏轮播标题图',
     feed_carousel_items: 'Feed 侧栏轮播',
   },
   aiUnavailable: {

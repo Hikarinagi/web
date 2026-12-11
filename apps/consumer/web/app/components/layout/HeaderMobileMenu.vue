@@ -10,9 +10,9 @@
     Smartphone,
   } from '@lucide/vue'
   import type { HeaderNavIcon, HeaderNavItem } from '~/config/site'
-  import type { PromoNavItem } from '~/features/promotion/placement'
+  import type { PromoFill } from '~/features/promotion/placement'
 
-  defineProps<{ promoItems: PromoNavItem[] }>()
+  defineProps<{ fills: PromoFill[] }>()
   const open = defineModel<boolean>('open', { default: false })
 
   const route = useRoute()
@@ -68,27 +68,12 @@
           </Tag>
         </NavLink>
 
-        <NavLink
-          v-for="item in promoItems"
-          :key="`promo-${item.id}`"
-          :as="NuxtLink"
-          :to="item.link"
-          :target="item.open_in_new ? '_blank' : undefined"
-        >
-          <template v-if="item.icon" #icon>
-            <HikariImage
-              :src="item.icon"
-              :alt="item.label"
-              :class="item.icon_only ? 'h-8 w-auto' : 'size-4'"
-              :image-class="
-                item.icon_only ? 'h-8 w-auto max-w-44 object-contain' : 'size-4 object-contain'
-              "
-              :skeleton="false"
-              :lazy="false"
-            />
-          </template>
-          <template v-if="!(item.icon_only && item.icon)">{{ item.label }}</template>
-        </NavLink>
+        <PromotionNavItem
+          v-for="fill in fills"
+          :key="`promo-${fill.creative.id}`"
+          :fill="fill"
+          data-promo-slot="NAV"
+        />
       </Stack>
     </template>
     <template #footer>

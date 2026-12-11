@@ -2,7 +2,8 @@
   import { Grid, Stack } from '@hina-ui/vue'
   import type { ApiData } from '@hikarinagi/api-contract/v3'
   import { reasonLabel, type LandingKind } from '~/features/landing/labels'
-  import { bannerForPosition, type PromoBanner } from '~/features/promotion/placement'
+  import { PROMO_SLOTS } from '@hikarinagi/shared'
+  import { fillAt, type PromoFill } from '~/features/promotion/placement'
   import {
     useLandingFeed,
     type LandingFeedItem,
@@ -19,11 +20,13 @@
     path: LandingFeedPath
     initial: { items: LandingFeedItem[]; cursor: string | null }
     kind: LandingKind
-    banners: PromoBanner[]
+    banners: PromoFill[]
   }>()
 
   const { items, loading, failed, done, load } = useLandingFeed(props.path, props.initial)
   const batch = 24
+  const slot = `${props.kind.toUpperCase() as Uppercase<LandingKind>}_LANDING_FEED` as const
+  const every = usePromoPreview().value ? 1 : PROMO_SLOTS[slot].every
   const entries = computed(() =>
     items.value.flatMap((item, index) => {
       const work =
@@ -34,8 +37,8 @@
             : mangaWork(item as MangaFeedItem)
       const card = { key: `work-${work.id}`, work, reason: reasonLabel(item.reason, props.kind) }
       const ended = (index + 1) % batch === 0 ? (index + 1) / batch : 0
-      const banner = bannerForPosition(ended, props.banners, 2)
-      return banner ? [card, { key: `banner-${ended}`, banner }] : [card]
+      const fill = fillAt(ended, props.banners, every)
+      return fill ? [card, { key: `banner-${ended}`, fill }] : [card]
     }),
   )
 </script>
@@ -47,8 +50,8 @@
       class="grid-flow-row-dense gap-x-4 gap-y-6 sm:grid-cols-4 lg:grid-cols-6 lg:gap-x-6 lg:gap-y-8"
     >
       <template v-for="entry in entries" :key="entry.key">
-        <Stack v-if="'banner' in entry" gap="none" class="col-span-full">
-          <PromotionBanner :banner="entry.banner" />
+        <Stack v-if="'fill' in entry" gap="none" class="col-span-full" :data-promo-slot="slot">
+          <PromotionBanner :fill="entry.fill" />
         </Stack>
         <BrowseWorkCard
           v-else

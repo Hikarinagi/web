@@ -1,4 +1,5 @@
 import { getRouterParam, type H3Event } from 'h3'
+import { loadPlacements } from '../../../features/promotion/placements'
 import { fetchBackendData } from '../../../utils/backend-api'
 import { definePageBffHandler } from '../../../utils/page-bff'
 
@@ -22,6 +23,7 @@ export async function handler(event: H3Event) {
     favorite,
     my_cover_vote,
     dlsite,
+    placements,
   ] = await Promise.all([
     fetchBackendData(event, '/api/v3/galgames/{id}', { path: { id } }),
     fetchBackendData(event, '/api/v3/galgames/{id}/display', { path: { id } }),
@@ -49,6 +51,7 @@ export async function handler(event: H3Event) {
       () => null,
     ),
     fetchBackendData(event, '/api/v3/galgames/{id}/dlsite', { path: { id } }).catch(() => null),
+    loadPlacements(event, ['GALGAME_DETAIL_RAIL']),
   ])
 
   const brandId = display.brands.find(brand => brand.producer_id)?.producer_id
@@ -76,6 +79,7 @@ export async function handler(event: H3Event) {
     favorite,
     my_cover_vote,
     dlsite,
+    rail: placements.GALGAME_DETAIL_RAIL,
     brand_works: brandId && brandWorks ? { id: brandId, list: brandWorks } : null,
   }
 }
