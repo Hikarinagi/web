@@ -31,7 +31,12 @@
 <template>
   <Stack gap="none" class="-mt-(--app-header-height) pb-16">
     <VisuallyHidden as="h1">Galgame</VisuallyHidden>
-    <LandingGalgameHero v-if="data.slides.length" :items="data.slides" :today="data.today" />
+    <LandingGalgameHero
+      v-if="data.slides.length"
+      :items="data.slides"
+      :today="data.today"
+      :token="data.stage_token"
+    />
     <Stack
       gap="none"
       :class="

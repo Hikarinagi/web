@@ -14,7 +14,7 @@ export function promoPreview(event: H3Event): string | undefined {
 export async function loadPlacements<TSlot extends Placement['slot']>(
   event: H3Event,
   slots: TSlot[],
-): Promise<Record<TSlot, Placement['fills']>> {
+): Promise<Record<TSlot, Placement>> {
   const visitor = getCookie(event, VISITOR_COOKIE)
   const preview = promoPreview(event)
   const placements = await fetchBackendData(event, '/api/v3/promotions/placements', {
@@ -24,9 +24,8 @@ export async function loadPlacements<TSlot extends Placement['slot']>(
       ...(preview ? { preview } : {}),
     },
   }).catch((): Placement[] => [])
-  const fills = new Map(placements.map(placement => [placement.slot, placement.fills]))
-  return Object.fromEntries(slots.map(slot => [slot, fills.get(slot) ?? []])) as Record<
-    TSlot,
-    Placement['fills']
-  >
+  const found = new Map(placements.map(placement => [placement.slot, placement]))
+  return Object.fromEntries(
+    slots.map(slot => [slot, found.get(slot) ?? { slot, token: null, fills: [] }]),
+  ) as Record<TSlot, Placement>
 }

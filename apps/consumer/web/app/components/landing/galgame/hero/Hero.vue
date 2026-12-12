@@ -5,12 +5,13 @@
   import emblaCarouselVue from 'embla-carousel-vue'
   import type { ComponentPublicInstance } from 'vue'
   import { useAutoplay } from '~/features/landing/stage'
+  import { usePromoView } from '~/features/promotion/composables/usePromoView'
   import { cn } from '~/utils/cn'
 
   type Slide = ApiData<'/api/v3/landing/galgames', 'get'>['slides'][number]
 
   defineOptions({ name: 'LandingGalgameHero' })
-  const props = defineProps<{ items: Slide[]; today: string }>()
+  const props = defineProps<{ items: Slide[]; today: string; token: string | null }>()
 
   const count = props.items.length
   const multi = count > 1
@@ -39,6 +40,11 @@
 
   const hero = useTemplateRef<{ $el: HTMLElement }>('hero')
   const { running, paused } = useAutoplay(() => hero.value?.$el)
+  usePromoView(
+    () => hero.value?.$el,
+    () => props.token,
+    { large: true },
+  )
 
   function show(pick: number) {
     emblaApi.value?.scrollTo(toSlide(pick))

@@ -8,7 +8,7 @@
   import { closePromo, isPromoClosed } from '~/features/promotion/report'
 
   defineOptions({ name: 'PromotionRailCard' })
-  const props = defineProps<{ fill: PromoFill }>()
+  const props = defineProps<{ fill: PromoFill; spot?: string | null }>()
 
   const { t } = useLocaleText()
   const creative = computed(() => props.fill.creative)
@@ -17,7 +17,7 @@
   const link = computed(() => promoLink(props.fill.token, creative.value))
   const imageProcessing = { width: 720, quality: 85 } as const
   const root = useTemplateRef<ComponentPublicInstance>('root')
-  usePromoView(root, () => (visible.value ? props.fill.token : null))
+  usePromoView(root, () => (visible.value ? [props.fill.token, props.spot] : null))
 </script>
 
 <template>

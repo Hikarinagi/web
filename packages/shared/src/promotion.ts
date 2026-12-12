@@ -53,6 +53,7 @@ const DESKTOP: readonly PromoPlatform[] = ['WEB_DESKTOP']
 
 export const PROMO_SLOTS = {
   NAV: { format: 'NAV', platforms: WEB, max: 2, page: '/' },
+  FEED_CAROUSEL: { format: 'RAIL', platforms: DESKTOP, max: 1, frames: [1], page: '/' },
   GALGAME_LANDING_STAGE: {
     format: 'STAGE',
     platforms: WEB,

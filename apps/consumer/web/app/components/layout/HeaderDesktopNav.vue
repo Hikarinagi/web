@@ -9,11 +9,16 @@
     MessagesSquare,
     Smartphone,
   } from '@lucide/vue'
+  import type { ComponentPublicInstance } from 'vue'
   import type { HeaderNavIcon, HeaderNavItem } from '~/config/site'
+  import { usePromoView } from '~/features/promotion/composables/usePromoView'
   import type { PromoFill } from '~/features/promotion/placement'
   import { cn } from '~/utils/cn'
 
-  defineProps<{ fills: PromoFill[] }>()
+  const props = defineProps<{ fills: PromoFill[]; token: string | null }>()
+
+  const pill = useTemplateRef<ComponentPublicInstance>('pill')
+  usePromoView(pill, () => (props.fills.length ? null : props.token), { edge: 'top' })
 
   const route = useRoute()
   const navItems = useHeaderNav()
@@ -45,6 +50,7 @@
     :aria-label="t('layout.nav.desktop')"
   >
     <Inline
+      ref="pill"
       gap="xs"
       align="center"
       :wrap="false"
@@ -70,9 +76,10 @@
       </LayoutHeaderNavBadge>
 
       <PromotionNavItem
-        v-for="fill in fills"
+        v-for="(fill, index) in fills"
         :key="`promo-${fill.creative.id}`"
         :fill="fill"
+        :spot="index ? null : token"
         data-promo-slot="NAV"
         :class="
           cn('rounded-full font-medium', fill.creative.assets.capsule ? 'ps-0 pe-0' : 'ps-3 pe-3')

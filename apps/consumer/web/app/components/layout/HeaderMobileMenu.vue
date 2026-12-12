@@ -9,11 +9,19 @@
     MessagesSquare,
     Smartphone,
   } from '@lucide/vue'
+  import type { ComponentPublicInstance } from 'vue'
   import type { HeaderNavIcon, HeaderNavItem } from '~/config/site'
+  import { usePromoView } from '~/features/promotion/composables/usePromoView'
   import type { PromoFill } from '~/features/promotion/placement'
 
-  defineProps<{ fills: PromoFill[] }>()
+  const props = defineProps<{ fills: PromoFill[]; token: string | null }>()
   const open = defineModel<boolean>('open', { default: false })
+
+  const nav = useTemplateRef<ComponentPublicInstance>('nav')
+  usePromoView(nav, () => (props.fills.length ? null : props.token), {
+    edge: 'bottom',
+    active: open,
+  })
 
   const route = useRoute()
   const navItems = useHeaderNav()
@@ -50,7 +58,7 @@
     :header="false"
   >
     <template #content>
-      <Stack as="nav" gap="xs" :aria-label="t('layout.header.mobileMenu')">
+      <Stack ref="nav" as="nav" gap="xs" :aria-label="t('layout.header.mobileMenu')">
         <NavLink
           v-for="item in navItems"
           :key="item.to"
@@ -69,9 +77,10 @@
         </NavLink>
 
         <PromotionNavItem
-          v-for="fill in fills"
+          v-for="(fill, index) in fills"
           :key="`promo-${fill.creative.id}`"
           :fill="fill"
+          :spot="index ? null : token"
           data-promo-slot="NAV"
         />
       </Stack>

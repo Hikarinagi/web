@@ -23,7 +23,7 @@
   const mounted = useMounted()
   const transparent = computed(() => !props.flush && y.value <= 8)
   const menuOpen = ref(false)
-  const { fills: promoFills } = useHeaderPromoNav()
+  const { fills: promoFills, token: promoToken } = useHeaderPromoNav()
   usePromoNavReveal(menuOpen)
 
   const headerTitle = useState<string>('hikari:header-title', () => '')
@@ -77,7 +77,7 @@
         >
           <Menu aria-hidden="true" />
         </IconButton>
-        <LayoutHeaderMobileMenu v-model:open="menuOpen" :fills="promoFills" />
+        <LayoutHeaderMobileMenu v-model:open="menuOpen" :fills="promoFills" :token="promoToken" />
 
         <Inline
           v-if="showMobileTitle"
@@ -124,7 +124,7 @@
             :preload="{ fetchPriority: 'high' }"
           />
         </NuxtLink>
-        <LayoutHeaderDesktopNav :fills="promoFills" />
+        <LayoutHeaderDesktopNav :fills="promoFills" :token="promoToken" />
       </Inline>
 
       <Inline as="nav" gap="sm" align="center" :wrap="false" class="shrink-0">

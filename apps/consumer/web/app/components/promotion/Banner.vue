@@ -11,7 +11,7 @@
 
   defineOptions({ name: 'PromotionBanner' })
 
-  const props = defineProps<{ fill: PromoFill }>()
+  const props = defineProps<{ fill: PromoFill; spot?: string | null }>()
 
   const { t } = useLocaleText()
   const image = computed(() => props.fill.creative.assets.banner)
@@ -25,7 +25,7 @@
 
   const inner = useTemplateRef<ComponentPublicInstance>('inner')
   const exitSpacing = ref<Record<string, string>>({})
-  usePromoView(inner, () => (visible.value ? props.fill.token : null))
+  usePromoView(inner, () => (visible.value ? [props.fill.token, props.spot] : null))
 
   function gapCollapse(): Record<string, string> {
     const item = unrefElement(inner)?.parentElement

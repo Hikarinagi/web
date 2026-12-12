@@ -43,9 +43,15 @@
 
       <GalgameDownloadsTabs :downloads="data.downloads" :patches="data.patches" />
 
-      <Stack v-if="data.banners.length" gap="lg" data-promo-slot="GALGAME_DOWNLOADS">
-        <PromotionBanner v-for="fill in data.banners" :key="fill.token" :fill="fill" />
+      <Stack v-if="data.banners.fills.length" gap="lg" data-promo-slot="GALGAME_DOWNLOADS">
+        <PromotionBanner
+          v-for="(fill, index) in data.banners.fills"
+          :key="fill.token"
+          :fill="fill"
+          :spot="index ? null : data.banners.token"
+        />
       </Stack>
     </Stack>
+    <PromotionSpot v-if="!data.banners.fills.length" :token="data.banners.token" />
   </Stack>
 </template>

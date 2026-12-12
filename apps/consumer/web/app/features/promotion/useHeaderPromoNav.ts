@@ -15,5 +15,6 @@ export function useHeaderPromoNav() {
     toast: false,
   })
   const fills = computed(() => data.value?.[0]?.fills ?? [])
-  return { fills }
+  const token = computed(() => data.value?.[0]?.token ?? null)
+  return { fills, token }
 }

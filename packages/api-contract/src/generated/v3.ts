@@ -3701,6 +3701,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/promotions/slots/{key}/shots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminPromoSlotController_shots"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/promotions/specs": {
         parameters: {
             query?: never;
@@ -18583,7 +18599,7 @@ export interface components {
             assets: components["schemas"]["AdminPromoSlotAssetDto"][];
             /** @description Clicks per impression over the last 28 days; null without impressions */
             click_rate: number | null;
-            /** @description Viewable impressions a day over the last 28 days, averaged over the days with data; null without data */
+            /** @description Times a day over the last 28 days that the place of the first ad of the slot was seen by a returning visitor, whether an ad was there or not, averaged over the days with data; null without data */
             daily_viewables: number | null;
             format: components["schemas"]["PromoFormat"];
             key: components["schemas"]["PromoSlotKey"];
@@ -18593,6 +18609,8 @@ export interface components {
             /** @description Path of the page that carries it, with {id} for a work page */
             page: string;
             platforms: components["schemas"]["PromoPlatform"][];
+            /** @description Days of the last 28 that have data behind daily_viewables; null without data */
+            stat_days: number | null;
         };
         AdminPromoSlotLinesDto: {
             action_label: number | null;
@@ -18607,6 +18625,23 @@ export interface components {
             end_at: string | null;
             share: number;
             tier: components["schemas"]["PromoFlightTier"];
+        };
+        AdminPromoSlotShotDto: {
+            /** @description Object key of a close view of the slot and its surroundings at twice the density; null for a slot that takes most of the screen */
+            close: string | null;
+            /**
+             * Format: date-time
+             * @description When the screenshots were taken
+             */
+            generated_at: string;
+            /** @description Object key of a screenshot of the whole screen with the placeholder in the slot, the rest dimmed and the slot outlined and labeled */
+            page: string;
+        };
+        AdminPromoSlotShotsDto: {
+            /** @description null when the slot is not on desktop, or could not be shot this time */
+            desktop: components["schemas"]["AdminPromoSlotShotDto"] | null;
+            /** @description null when the slot is not on mobile, or could not be shot this time */
+            mobile: components["schemas"]["AdminPromoSlotShotDto"] | null;
         };
         AdminReleaseNoteDto: {
             id: number;
@@ -21659,7 +21694,7 @@ export interface components {
             /** @description Hours until the token expires */
             hours: number;
             /** @description Slots that show it */
-            slots: ("NAV" | "GALGAME_LANDING_STAGE" | "GALGAME_LANDING_FEED" | "LIGHT_NOVEL_LANDING_FEED" | "MANGA_LANDING_FEED" | "GALGAME_DOWNLOADS" | "GALGAME_DETAIL_RAIL" | "GALGAME_DETAIL_FEED" | "MANGA_DETAIL_FEED" | "LIGHT_NOVEL_DETAIL_FEED")[];
+            slots: ("NAV" | "FEED_CAROUSEL" | "GALGAME_LANDING_STAGE" | "GALGAME_LANDING_FEED" | "LIGHT_NOVEL_LANDING_FEED" | "MANGA_LANDING_FEED" | "GALGAME_DOWNLOADS" | "GALGAME_DETAIL_RAIL" | "GALGAME_DETAIL_FEED" | "MANGA_DETAIL_FEED" | "LIGHT_NOVEL_DETAIL_FEED")[];
         };
         CreateReaderSessionDto: {
             volume_id: number;
@@ -23895,6 +23930,8 @@ export interface components {
             similar: components["schemas"]["GalgameSimilarRowDto"][];
             /** @description Stage slides, in the order staff set */
             slides: components["schemas"]["GalgameSlideDto"][];
+            /** @description Token to report that the stage was rendered and seen, whether an ad frame is on it or not; null for a preview or a viewer who is not counted */
+            stage_token: string | null;
             /** @description Today's date in UTC+8 */
             today: string;
         };
@@ -30130,6 +30167,8 @@ export interface components {
         PromoPlacementDto: {
             fills: components["schemas"]["PromoFillDto"][];
             slot: components["schemas"]["PromoSlotKey"];
+            /** @description Token to report that the place of the first ad of the slot was rendered and seen, whether an ad is there or not; null for a preview, a viewer who is not counted, or a slot the platform does not have */
+            token: string | null;
         };
         /** @enum {string} */
         PromoPlatform: "WEB_DESKTOP" | "WEB_MOBILE" | "APP";
@@ -30138,10 +30177,10 @@ export interface components {
         /** @enum {string} */
         PromoReportGroup: "DAY" | "FLIGHT" | "CREATIVE" | "SLOT" | "PLATFORM";
         /** @enum {string} */
-        PromoSlotKey: "NAV" | "GALGAME_LANDING_STAGE" | "GALGAME_LANDING_FEED" | "LIGHT_NOVEL_LANDING_FEED" | "MANGA_LANDING_FEED" | "GALGAME_DOWNLOADS" | "GALGAME_DETAIL_RAIL" | "GALGAME_DETAIL_FEED" | "MANGA_DETAIL_FEED" | "LIGHT_NOVEL_DETAIL_FEED";
+        PromoSlotKey: "NAV" | "FEED_CAROUSEL" | "GALGAME_LANDING_STAGE" | "GALGAME_LANDING_FEED" | "LIGHT_NOVEL_LANDING_FEED" | "MANGA_LANDING_FEED" | "GALGAME_DOWNLOADS" | "GALGAME_DETAIL_RAIL" | "GALGAME_DETAIL_FEED" | "MANGA_DETAIL_FEED" | "LIGHT_NOVEL_DETAIL_FEED";
         PromoSlotsDto: {
             /** @description Slots to cover */
-            slots: ("NAV" | "GALGAME_LANDING_STAGE" | "GALGAME_LANDING_FEED" | "LIGHT_NOVEL_LANDING_FEED" | "MANGA_LANDING_FEED" | "GALGAME_DOWNLOADS" | "GALGAME_DETAIL_RAIL" | "GALGAME_DETAIL_FEED" | "MANGA_DETAIL_FEED" | "LIGHT_NOVEL_DETAIL_FEED")[];
+            slots: ("NAV" | "FEED_CAROUSEL" | "GALGAME_LANDING_STAGE" | "GALGAME_LANDING_FEED" | "LIGHT_NOVEL_LANDING_FEED" | "MANGA_LANDING_FEED" | "GALGAME_DOWNLOADS" | "GALGAME_DETAIL_RAIL" | "GALGAME_DETAIL_FEED" | "MANGA_DETAIL_FEED" | "LIGHT_NOVEL_DETAIL_FEED")[];
         };
         ProofreadMangaTranslationDto: {
             /** @description null clears the proofread text */
@@ -41864,6 +41903,28 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AdminPromoSlotDto"][];
+                };
+            };
+        };
+    };
+    AdminPromoSlotController_shots: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: components["schemas"]["PromoSlotKey"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Screenshots of the slot with the placeholder creative, per device; taken anew when missing or older than seven days */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPromoSlotShotsDto"];
                 };
             };
         };
@@ -59698,7 +59759,7 @@ export interface operations {
         parameters: {
             query: {
                 /** @description Slots on the page */
-                slots: ("NAV" | "GALGAME_LANDING_STAGE" | "GALGAME_LANDING_FEED" | "LIGHT_NOVEL_LANDING_FEED" | "MANGA_LANDING_FEED" | "GALGAME_DOWNLOADS" | "GALGAME_DETAIL_RAIL" | "GALGAME_DETAIL_FEED" | "MANGA_DETAIL_FEED" | "LIGHT_NOVEL_DETAIL_FEED")[];
+                slots: ("NAV" | "FEED_CAROUSEL" | "GALGAME_LANDING_STAGE" | "GALGAME_LANDING_FEED" | "LIGHT_NOVEL_LANDING_FEED" | "MANGA_LANDING_FEED" | "GALGAME_DOWNLOADS" | "GALGAME_DETAIL_RAIL" | "GALGAME_DETAIL_FEED" | "MANGA_DETAIL_FEED" | "LIGHT_NOVEL_DETAIL_FEED")[];
                 /** @description Visitor ID of a guest */
                 visitor?: string;
                 /** @description Preview token: its slots show its creative and nothing is counted */

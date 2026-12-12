@@ -7,13 +7,13 @@
   import type { PromoFill } from '~/features/promotion/placement'
 
   defineOptions({ name: 'PromotionNavItem' })
-  const props = defineProps<{ fill: PromoFill }>()
+  const props = defineProps<{ fill: PromoFill; spot?: string | null }>()
 
   const creative = computed(() => props.fill.creative)
   const capsule = computed(() => creative.value.assets.capsule)
   const link = computed(() => promoLink(props.fill.token, creative.value))
   const root = useTemplateRef<ComponentPublicInstance>('root')
-  usePromoView(root, () => props.fill.token)
+  usePromoView(root, () => [props.fill.token, props.spot])
 </script>
 
 <template>

@@ -6091,7 +6091,7 @@
             "type": "number"
           },
           "daily_viewables": {
-            "description": "Viewable impressions a day over the last 28 days, averaged over the days with data; null without data",
+            "description": "Times a day over the last 28 days that the place of the first ad of the slot was seen by a returning visitor, whether an ad was there or not, averaged over the days with data; null without data",
             "nullable": true,
             "type": "number"
           },
@@ -6128,6 +6128,11 @@
               "$ref": "#/components/schemas/PromoPlatform"
             },
             "type": "array"
+          },
+          "stat_days": {
+            "description": "Days of the last 28 that have data behind daily_viewables; null without data",
+            "nullable": true,
+            "type": "number"
           }
         },
         "required": [
@@ -6138,6 +6143,7 @@
           "assets",
           "lines",
           "daily_viewables",
+          "stat_days",
           "click_rate",
           "occupants"
         ],
@@ -6196,6 +6202,59 @@
           "tier",
           "share",
           "end_at"
+        ],
+        "type": "object"
+      },
+      "AdminPromoSlotShotDto": {
+        "properties": {
+          "close": {
+            "description": "Object key of a close view of the slot and its surroundings at twice the density; null for a slot that takes most of the screen",
+            "nullable": true,
+            "type": "string"
+          },
+          "generated_at": {
+            "description": "When the screenshots were taken",
+            "format": "date-time",
+            "type": "string"
+          },
+          "page": {
+            "description": "Object key of a screenshot of the whole screen with the placeholder in the slot, the rest dimmed and the slot outlined and labeled",
+            "type": "string"
+          }
+        },
+        "required": [
+          "page",
+          "close",
+          "generated_at"
+        ],
+        "type": "object"
+      },
+      "AdminPromoSlotShotsDto": {
+        "properties": {
+          "desktop": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AdminPromoSlotShotDto"
+              }
+            ],
+            "description": "null when the slot is not on desktop, or could not be shot this time",
+            "nullable": true,
+            "type": "object"
+          },
+          "mobile": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AdminPromoSlotShotDto"
+              }
+            ],
+            "description": "null when the slot is not on mobile, or could not be shot this time",
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "desktop",
+          "mobile"
         ],
         "type": "object"
       },
@@ -18314,6 +18373,7 @@
             "items": {
               "enum": [
                 "NAV",
+                "FEED_CAROUSEL",
                 "GALGAME_LANDING_STAGE",
                 "GALGAME_LANDING_FEED",
                 "LIGHT_NOVEL_LANDING_FEED",
@@ -27236,6 +27296,11 @@
             },
             "type": "array"
           },
+          "stage_token": {
+            "description": "Token to report that the stage was rendered and seen, whether an ad frame is on it or not; null for a preview or a viewer who is not counted",
+            "nullable": true,
+            "type": "string"
+          },
           "today": {
             "description": "Today's date in UTC+8",
             "type": "string"
@@ -27243,6 +27308,7 @@
         },
         "required": [
           "today",
+          "stage_token",
           "slides",
           "schedule",
           "hot",
@@ -51048,10 +51114,16 @@
                 "$ref": "#/components/schemas/PromoSlotKey"
               }
             ]
+          },
+          "token": {
+            "description": "Token to report that the place of the first ad of the slot was rendered and seen, whether an ad is there or not; null for a preview, a viewer who is not counted, or a slot the platform does not have",
+            "nullable": true,
+            "type": "string"
           }
         },
         "required": [
           "slot",
+          "token",
           "fills"
         ],
         "type": "object"
@@ -51084,6 +51156,7 @@
       "PromoSlotKey": {
         "enum": [
           "NAV",
+          "FEED_CAROUSEL",
           "GALGAME_LANDING_STAGE",
           "GALGAME_LANDING_FEED",
           "LIGHT_NOVEL_LANDING_FEED",
@@ -51103,6 +51176,7 @@
             "items": {
               "enum": [
                 "NAV",
+                "FEED_CAROUSEL",
                 "GALGAME_LANDING_STAGE",
                 "GALGAME_LANDING_FEED",
                 "LIGHT_NOVEL_LANDING_FEED",
@@ -81866,6 +81940,36 @@
               }
             },
             "description": ""
+          }
+        },
+        "tags": [
+          "admin/promotions"
+        ]
+      }
+    },
+    "/api/v3/admin/promotions/slots/{key}/shots": {
+      "post": {
+        "operationId": "AdminPromoSlotController_shots",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PromoSlotKey"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminPromoSlotShotsDto"
+                }
+              }
+            },
+            "description": "Screenshots of the slot with the placeholder creative, per device; taken anew when missing or older than seven days"
           }
         },
         "tags": [
@@ -112908,6 +113012,7 @@
               "items": {
                 "enum": [
                   "NAV",
+                  "FEED_CAROUSEL",
                   "GALGAME_LANDING_STAGE",
                   "GALGAME_LANDING_FEED",
                   "LIGHT_NOVEL_LANDING_FEED",

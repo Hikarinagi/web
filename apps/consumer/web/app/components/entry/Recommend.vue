@@ -1,6 +1,8 @@
 <script setup lang="ts" generic="T extends { id: number }">
   import { Grid, Stack } from '@hina-ui/vue'
   import { PROMO_SLOTS } from '@hikarinagi/shared'
+  import type { ComponentPublicInstance } from 'vue'
+  import { usePromoView } from '~/features/promotion/composables/usePromoView'
   import { fillAt, type PromoFill } from '~/features/promotion/placement'
   import { markRecommended, recentWorks, visitorId } from '~/features/recommend/session'
   import type { RecommendKind } from '~/features/recommend/session'
@@ -29,17 +31,29 @@
   const failed = useState(`${key}:failed`, () => false)
   const slot = `${props.kind.toUpperCase() as Uppercase<RecommendKind>}_DETAIL_FEED` as const
   const fills = useState<PromoFill[]>(`${key}:fills`, () => [])
+  const token = useState<string | null>(`${key}:token`, () => null)
   const ends = useState<number[]>(`${key}:ends`, () => [])
   const preview = usePromoPreview()
   const every = preview.value ? 1 : PROMO_SLOTS[slot].every
   const entries = computed(() => {
     const batches = new Map(ends.value.map((end, index) => [end, index + 1]))
     return items.value.flatMap((item, index) => {
-      const fill = fillAt(batches.get(index + 1) ?? 0, fills.value, every)
-      const card = { key: `work-${item.id}`, item }
-      return fill ? [card, { key: `fill-${index}`, fill }] : [card]
+      const batch = batches.get(index + 1) ?? 0
+      const fill = fillAt(batch, fills.value, every)
+      const card = {
+        key: `work-${item.id}`,
+        item,
+        spot: index + 1 === ends.value[every - 1] && !fills.value.length,
+      }
+      return fill ? [card, { key: `fill-${index}`, fill, spot: batch === every }] : [card]
     })
   })
+  const spot = useTemplateRef<ComponentPublicInstance[]>('spot')
+  usePromoView(
+    () => spot.value?.[0],
+    () => (fills.value.length ? null : token.value),
+    { edge: 'bottom' },
+  )
 
   async function place() {
     const placements = await hikariRequest('/api/v3/promotions/placements', {
@@ -51,6 +65,7 @@
       toast: false,
     }).catch(() => [])
     fills.value = placements[0]?.fills ?? []
+    token.value = placements[0]?.token ?? null
   }
 
   async function load() {
@@ -100,10 +115,11 @@
     <Grid :cols="3" class="gap-x-4 gap-y-7 sm:grid-cols-4 lg:grid-cols-6">
       <template v-for="entry in entries" :key="entry.key">
         <Stack v-if="'fill' in entry" gap="none" class="col-span-full" :data-promo-slot="slot">
-          <PromotionBanner :fill="entry.fill" />
+          <PromotionBanner :fill="entry.fill" :spot="entry.spot ? token : null" />
         </Stack>
         <BrowseWorkCard
           v-else
+          :ref="entry.spot ? 'spot' : undefined"
           :to="`/${resource}/${entry.item.id}`"
           :title="titleOf(entry.item)"
           :sub="subOf(entry.item)"

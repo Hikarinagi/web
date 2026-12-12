@@ -62,9 +62,14 @@ function fill(token: string, creative: number, wide = true) {
   } as unknown as PromoFill
 }
 
-function mountRail(fills: PromoFill[]) {
+function mountRail(fills: PromoFill[], token: string | null = null) {
   return mount(Rail, {
-    props: { galgameId: 1, rating: {} as never, downloads: 0, fills },
+    props: {
+      galgameId: 1,
+      rating: {} as never,
+      downloads: 0,
+      placement: { slot: 'GALGAME_DETAIL_RAIL', token, fills },
+    },
     global: {
       stubs: {
         NuxtLink: { props: ['to'], template: '<a :href="to"><slot /></a>' },
@@ -124,6 +129,26 @@ describe('GalgameRail', () => {
     await flushPromises()
     vi.advanceTimersByTime(1000)
     expect(request).not.toHaveBeenCalled()
+  })
+
+  it('reports the place of the slot through the card when an ad takes it', async () => {
+    mountRail([fill('e'.repeat(22), 5)], 's'.repeat(22))
+
+    await flushPromises()
+    vi.advanceTimersByTime(1000)
+    expect(reported()).toEqual([
+      { token: 'e'.repeat(22), type: 'IMPRESSION' },
+      { token: 's'.repeat(22), type: 'IMPRESSION' },
+    ])
+  })
+
+  it('reports the place of the slot through the rail when no ad takes it', async () => {
+    const wrapper = mountRail([], 't'.repeat(22))
+
+    expect(wrapper.find('[data-promo-slot]').exists()).toBe(false)
+    await flushPromises()
+    vi.advanceTimersByTime(1000)
+    expect(reported()).toEqual([{ token: 't'.repeat(22), type: 'IMPRESSION' }])
   })
 
   it('takes the card away once the viewer closes it and reports the dismissal', async () => {

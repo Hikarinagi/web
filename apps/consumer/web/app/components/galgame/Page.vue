@@ -202,7 +202,7 @@
           :galgame-id="galgameId"
           :rating="rating"
           :downloads="data.galgame.download_resource_count"
-          :fills="data.rail"
+          :placement="data.rail"
         />
       </Stack>
     </Stack>

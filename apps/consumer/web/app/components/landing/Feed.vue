@@ -1,9 +1,11 @@
 <script setup lang="ts">
   import { Grid, Stack } from '@hina-ui/vue'
   import type { ApiData } from '@hikarinagi/api-contract/v3'
+  import type { ComponentPublicInstance } from 'vue'
   import { reasonLabel, type LandingKind } from '~/features/landing/labels'
   import { PROMO_SLOTS } from '@hikarinagi/shared'
-  import { fillAt, type PromoFill } from '~/features/promotion/placement'
+  import { usePromoView } from '~/features/promotion/composables/usePromoView'
+  import { fillAt, type PromoPlacement } from '~/features/promotion/placement'
   import {
     useLandingFeed,
     type LandingFeedItem,
@@ -20,7 +22,7 @@
     path: LandingFeedPath
     initial: { items: LandingFeedItem[]; cursor: string | null }
     kind: LandingKind
-    banners: PromoFill[]
+    banners: PromoPlacement
   }>()
 
   const { items, loading, failed, done, load } = useLandingFeed(props.path, props.initial)
@@ -35,11 +37,22 @@
           : props.kind === 'light_novel'
             ? novelWork(item as NovelFeedItem)
             : mangaWork(item as MangaFeedItem)
-      const card = { key: `work-${work.id}`, work, reason: reasonLabel(item.reason, props.kind) }
+      const card = {
+        key: `work-${work.id}`,
+        work,
+        reason: reasonLabel(item.reason, props.kind),
+        spot: index === every * batch - 1 && !props.banners.fills.length,
+      }
       const ended = (index + 1) % batch === 0 ? (index + 1) / batch : 0
-      const fill = fillAt(ended, props.banners, every)
-      return fill ? [card, { key: `banner-${ended}`, fill }] : [card]
+      const fill = fillAt(ended, props.banners.fills, every)
+      return fill ? [card, { key: `banner-${ended}`, fill, spot: ended === every }] : [card]
     }),
+  )
+  const spot = useTemplateRef<ComponentPublicInstance[]>('spot')
+  usePromoView(
+    () => spot.value?.[0],
+    () => props.banners.token,
+    { edge: 'bottom' },
   )
 </script>
 
@@ -51,10 +64,11 @@
     >
       <template v-for="entry in entries" :key="entry.key">
         <Stack v-if="'fill' in entry" gap="none" class="col-span-full" :data-promo-slot="slot">
-          <PromotionBanner :fill="entry.fill" />
+          <PromotionBanner :fill="entry.fill" :spot="entry.spot ? banners.token : null" />
         </Stack>
         <BrowseWorkCard
           v-else
+          :ref="entry.spot ? 'spot' : undefined"
           :to="entry.work.to"
           :title="entry.work.title"
           :sub="entry.reason"

@@ -1,15 +1,22 @@
 <script setup lang="ts">
-  import { Button, Card, Center, Flex, IconButton, Inline, Stack, Text } from '@hina-ui/vue'
+  import { Button, Card, Center, Flex, IconButton, Inline, Stack } from '@hina-ui/vue'
+  import { PROMO_SLOTS } from '@hikarinagi/shared'
   import { ChevronLeft, ChevronRight } from '@lucide/vue'
   import emblaCarouselVue from 'embla-carousel-vue'
   import type { ComponentPublicInstance } from 'vue'
+  import { mergeFrames } from '~/features/promotion/placement'
+  import { cn } from '~/utils/cn'
   import type { FeedSidebarData } from '~~/server/features/feed/sidebar'
 
+  defineOptions({ name: 'FeedSidebarCarousel' })
   const props = defineProps<{ carousel: NonNullable<FeedSidebarData['carousel']> }>()
 
   const { t } = useLocaleText()
-  const items = computed(() => props.carousel.items)
-  const multi = computed(() => items.value.length > 1)
+  const ads = computed(() => props.carousel.fills.filter(fill => fill.creative.assets.wide))
+  const frames = computed(() =>
+    mergeFrames(props.carousel.items, ads.value, PROMO_SLOTS.FEED_CAROUSEL.frames),
+  )
+  const multi = computed(() => frames.value.length > 1)
   const dotsShown = computed(() => props.carousel.show_dots && multi.value)
 
   const [emblaRef, emblaApi] = emblaCarouselVue({ loop: true, align: 'center' })
@@ -50,41 +57,22 @@
 </script>
 
 <template>
-  <Stack ref="root" gap="none" class="relative">
+  <Stack
+    ref="root"
+    gap="none"
+    class="relative"
+    :data-promo-slot="ads.length ? 'FEED_CAROUSEL' : undefined"
+  >
     <Card :ref="setViewport" :padded="false" class="aspect-video rounded-2xl">
       <Flex class="h-full">
-        <NuxtLink
-          v-for="item in items"
-          :key="item.id"
-          :to="item.link"
-          :target="item.open_in_new ? '_blank' : undefined"
-          class="relative block h-full min-w-0 shrink-0 grow-0 basis-full"
-        >
-          <HikariImage
-            :src="item.image"
-            :alt="item.title"
-            class="size-full"
-            image-class="size-full object-cover"
-            :processing="{ w: 720, q: 85 }"
-            :skeleton="false"
-          />
-          <Stack
-            gap="none"
-            :class="
-              cn(
-                'absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent pt-10 pb-2.5 pl-3',
-                dotsShown ? 'pr-12' : 'pr-3',
-              )
-            "
-          >
-            <Text size="sm" weight="semibold" class="line-clamp-1 text-white">
-              {{ item.title }}
-            </Text>
-            <Text v-if="item.description" size="xs" class="line-clamp-1 text-white/85">
-              {{ item.description }}
-            </Text>
-          </Stack>
-        </NuxtLink>
+        <FeedSidebarCarouselFrame
+          v-for="(frame, i) in frames"
+          :key="'token' in frame ? frame.token : frame.id"
+          :frame="frame"
+          :spot="i === 0 ? carousel.token : null"
+          :active="selected === i"
+          :dots="dotsShown"
+        />
       </Flex>
     </Card>
 
@@ -121,8 +109,8 @@
       class="pointer-events-none absolute right-3 bottom-3 gap-1.5"
     >
       <Button
-        v-for="(item, i) in items"
-        :key="item.id"
+        v-for="(frame, i) in frames"
+        :key="'token' in frame ? frame.token : frame.id"
         variant="ghost"
         tone="neutral"
         :aria-label="t('common.image.index', { index: i + 1 })"
