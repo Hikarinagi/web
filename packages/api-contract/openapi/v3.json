@@ -42,6 +42,10 @@
             ],
             "type": "string"
           },
+          "device": {
+            "nullable": true,
+            "type": "string"
+          },
           "ip": {
             "nullable": true,
             "type": "string"
@@ -6652,6 +6656,44 @@
           "added_at",
           "replies_today",
           "spend_today"
+        ],
+        "type": "object"
+      },
+      "AdminUnreadableVolumeDto": {
+        "properties": {
+          "epub_unreadable_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "epub_unreadable_reason": {
+            "nullable": true,
+            "type": "string"
+          },
+          "epub_unreadable_sha": {
+            "type": "string"
+          },
+          "id": {
+            "type": "number"
+          },
+          "light_novel_id": {
+            "type": "number"
+          },
+          "light_novel_title": {
+            "nullable": true,
+            "type": "string"
+          },
+          "volume_label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "volume_label",
+          "light_novel_id",
+          "light_novel_title",
+          "epub_unreadable_sha",
+          "epub_unreadable_reason",
+          "epub_unreadable_at"
         ],
         "type": "object"
       },
@@ -34298,6 +34340,60 @@
         ],
         "type": "object"
       },
+      "LoginCheckDto": {
+        "properties": {
+          "account_id": {
+            "minimum": 1,
+            "nullable": true,
+            "type": "number"
+          },
+          "challenge_token": {
+            "nullable": true,
+            "type": "string"
+          },
+          "device": {
+            "nullable": true,
+            "type": "string"
+          },
+          "ip": {
+            "nullable": true,
+            "type": "string"
+          },
+          "user_agent": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "LoginVerdictDto": {
+        "properties": {
+          "challenge": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskChallengeDto"
+              }
+            ],
+            "description": "Where the client solves the challenge; set only when the decision is challenge",
+            "nullable": true,
+            "type": "object"
+          },
+          "decision": {
+            "description": "Whether the identity service may go on to verify the password",
+            "enum": [
+              "allow",
+              "challenge",
+              "deny"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "decision",
+          "challenge"
+        ],
+        "type": "object"
+      },
       "LogoDisplay": {
         "description": "How it shows on the light theme: original, inverted or hidden; hidden when unset",
         "enum": [
@@ -34775,7 +34871,8 @@
           "NEW_ACCOUNT",
           "NOT_FOLLOWING",
           "NO_COMMENT",
-          "PRESET_UNMET"
+          "PRESET_UNMET",
+          "ACCOUNT_CHECK"
         ],
         "type": "string"
       },
@@ -39188,6 +39285,61 @@
           "width",
           "height",
           "mime_type"
+        ],
+        "type": "object"
+      },
+      "MangaReaderPolicyDto": {
+        "properties": {
+          "daily_chapter_limit": {
+            "type": "number"
+          },
+          "daily_page_limit": {
+            "type": "number"
+          },
+          "guest_hourly_page_limit": {
+            "type": "number"
+          },
+          "high_daily_page_limit": {
+            "type": "number"
+          },
+          "hourly_page_limit": {
+            "type": "number"
+          },
+          "new_account_daily_chapter_limit": {
+            "type": "number"
+          },
+          "new_account_daily_page_limit": {
+            "type": "number"
+          },
+          "new_account_days": {
+            "type": "number"
+          },
+          "offline_daily_chapter_limit": {
+            "type": "number"
+          },
+          "offline_daily_page_limit": {
+            "type": "number"
+          },
+          "offline_hourly_page_limit": {
+            "type": "number"
+          },
+          "suspicious_factor": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "hourly_page_limit",
+          "daily_page_limit",
+          "daily_chapter_limit",
+          "new_account_days",
+          "new_account_daily_page_limit",
+          "new_account_daily_chapter_limit",
+          "suspicious_factor",
+          "high_daily_page_limit",
+          "guest_hourly_page_limit",
+          "offline_hourly_page_limit",
+          "offline_daily_page_limit",
+          "offline_daily_chapter_limit"
         ],
         "type": "object"
       },
@@ -43652,6 +43804,9 @@
           "daily_volume_limit": {
             "type": "number"
           },
+          "high_daily_volume_limit": {
+            "type": "number"
+          },
           "hourly_transfer_limit": {
             "type": "number"
           },
@@ -43664,10 +43819,19 @@
           "max_concurrent_transfers": {
             "type": "number"
           },
+          "new_account_daily_volume_limit": {
+            "type": "number"
+          },
+          "new_account_days": {
+            "type": "number"
+          },
           "publication_grace_hours": {
             "type": "number"
           },
           "session_ttl_seconds": {
+            "type": "number"
+          },
+          "suspicious_factor": {
             "type": "number"
           },
           "transfer_timeout_seconds": {
@@ -43683,7 +43847,11 @@
           "hourly_volume_limit",
           "daily_volume_limit",
           "daily_bytes_limit",
-          "publication_grace_hours"
+          "publication_grace_hours",
+          "new_account_days",
+          "new_account_daily_volume_limit",
+          "suspicious_factor",
+          "high_daily_volume_limit"
         ],
         "type": "object"
       },
@@ -54224,6 +54392,14 @@
       },
       "RegistrationCheckDto": {
         "properties": {
+          "challenge_token": {
+            "nullable": true,
+            "type": "string"
+          },
+          "device": {
+            "nullable": true,
+            "type": "string"
+          },
           "email": {
             "format": "email",
             "type": "string"
@@ -54239,6 +54415,14 @@
             ],
             "type": "string"
           },
+          "step": {
+            "enum": [
+              "code",
+              "submit"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
           "user_agent": {
             "nullable": true,
             "type": "string"
@@ -54252,6 +54436,10 @@
       },
       "RegistrationContextDto": {
         "properties": {
+          "device": {
+            "nullable": true,
+            "type": "string"
+          },
           "ip": {
             "nullable": true,
             "type": "string"
@@ -54275,6 +54463,16 @@
           "allowed": {
             "type": "boolean"
           },
+          "challenge": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskChallengeDto"
+              }
+            ],
+            "description": "Where the client solves the challenge; set only when the code is RISK_CHALLENGE_REQUIRED",
+            "nullable": true,
+            "type": "object"
+          },
           "code": {
             "description": "Biz code the identity service raises when the registration is refused",
             "nullable": true,
@@ -54283,7 +54481,8 @@
         },
         "required": [
           "allowed",
-          "code"
+          "code",
+          "challenge"
         ],
         "type": "object"
       },
@@ -55825,6 +56024,18 @@
         ],
         "type": "object"
       },
+      "RiskChallengeDto": {
+        "properties": {
+          "endpoint": {
+            "description": "Public Cap endpoint, ending with a slash, that the client solves the challenge at before it retries with the token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "endpoint"
+        ],
+        "type": "object"
+      },
       "RiskClassCountDto": {
         "properties": {
           "action_class": {
@@ -55886,6 +56097,7 @@
             ]
           },
           "device_id": {
+            "description": "Verified device of the request",
             "nullable": true,
             "type": "string"
           },
@@ -56498,6 +56710,11 @@
       },
       "RiskRegistrationDto": {
         "properties": {
+          "device_id": {
+            "description": "Verified device the sign-up came from",
+            "nullable": true,
+            "type": "string"
+          },
           "email_domain": {
             "description": "Domain of the e-mail address the account signed up with",
             "type": "string"
@@ -56520,7 +56737,8 @@
           "method",
           "email_domain",
           "ip",
-          "user_agent"
+          "user_agent",
+          "device_id"
         ],
         "type": "object"
       },
@@ -56584,9 +56802,12 @@
               "consume.unattended",
               "consume.velocity",
               "account.new_burst",
+              "login.address_failures",
+              "login.account_failures",
               "register.domain_velocity",
               "cohort.collective_consumption",
               "address.account_fanout",
+              "device.account_fanout",
               "global.new_account_consumption"
             ],
             "type": "string"
@@ -56658,12 +56879,17 @@
               "$ref": "#/components/schemas/RiskClassCountDto"
             },
             "type": "array"
+          },
+          "devices_today": {
+            "description": "Distinct verified devices seen since the start of the UTC day",
+            "type": "number"
           }
         },
         "required": [
           "classes",
           "actions",
-          "addresses_hour"
+          "addresses_hour",
+          "devices_today"
         ],
         "type": "object"
       },
@@ -67441,6 +67667,85 @@
         ],
         "type": "object"
       },
+      "UpdateMangaReaderDto": {
+        "properties": {
+          "daily_chapter_limit": {
+            "maximum": 100000,
+            "minimum": 1,
+            "type": "number"
+          },
+          "daily_page_limit": {
+            "maximum": 10000000,
+            "minimum": 1,
+            "type": "number"
+          },
+          "guest_hourly_page_limit": {
+            "maximum": 1000000,
+            "minimum": 1,
+            "type": "number"
+          },
+          "high_daily_page_limit": {
+            "maximum": 10000000,
+            "minimum": 1,
+            "type": "number"
+          },
+          "hourly_page_limit": {
+            "maximum": 1000000,
+            "minimum": 1,
+            "type": "number"
+          },
+          "new_account_daily_chapter_limit": {
+            "maximum": 100000,
+            "minimum": 1,
+            "type": "number"
+          },
+          "new_account_daily_page_limit": {
+            "maximum": 10000000,
+            "minimum": 1,
+            "type": "number"
+          },
+          "new_account_days": {
+            "maximum": 365,
+            "minimum": 0,
+            "type": "number"
+          },
+          "offline_daily_chapter_limit": {
+            "maximum": 100000,
+            "minimum": 1,
+            "type": "number"
+          },
+          "offline_daily_page_limit": {
+            "maximum": 10000000,
+            "minimum": 1,
+            "type": "number"
+          },
+          "offline_hourly_page_limit": {
+            "maximum": 1000000,
+            "minimum": 1,
+            "type": "number"
+          },
+          "suspicious_factor": {
+            "maximum": 1,
+            "minimum": 0.01,
+            "type": "number"
+          }
+        },
+        "required": [
+          "hourly_page_limit",
+          "daily_page_limit",
+          "daily_chapter_limit",
+          "new_account_days",
+          "new_account_daily_page_limit",
+          "new_account_daily_chapter_limit",
+          "suspicious_factor",
+          "high_daily_page_limit",
+          "guest_hourly_page_limit",
+          "offline_hourly_page_limit",
+          "offline_daily_page_limit",
+          "offline_daily_chapter_limit"
+        ],
+        "type": "object"
+      },
       "UpdateMangaSourcePolicyDto": {
         "properties": {
           "ingestion": {
@@ -67754,6 +68059,11 @@
             "minimum": 1,
             "type": "number"
           },
+          "high_daily_volume_limit": {
+            "maximum": 10000,
+            "minimum": 1,
+            "type": "number"
+          },
           "hourly_transfer_limit": {
             "maximum": 10000,
             "minimum": 1,
@@ -67774,6 +68084,16 @@
             "minimum": 1,
             "type": "number"
           },
+          "new_account_daily_volume_limit": {
+            "maximum": 10000,
+            "minimum": 1,
+            "type": "number"
+          },
+          "new_account_days": {
+            "maximum": 365,
+            "minimum": 0,
+            "type": "number"
+          },
           "publication_grace_hours": {
             "maximum": 720,
             "minimum": 1,
@@ -67782,6 +68102,11 @@
           "session_ttl_seconds": {
             "maximum": 3600,
             "minimum": 300,
+            "type": "number"
+          },
+          "suspicious_factor": {
+            "maximum": 1,
+            "minimum": 0.01,
             "type": "number"
           },
           "transfer_timeout_seconds": {
@@ -67799,7 +68124,11 @@
           "hourly_volume_limit",
           "daily_volume_limit",
           "daily_bytes_limit",
-          "publication_grace_hours"
+          "publication_grace_hours",
+          "new_account_days",
+          "new_account_daily_volume_limit",
+          "suspicious_factor",
+          "high_daily_volume_limit"
         ],
         "type": "object"
       },
@@ -83280,6 +83609,56 @@
         ]
       }
     },
+    "/api/v3/admin/reader/manga/policy": {
+      "get": {
+        "operationId": "AdminMangaReaderController_get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MangaReaderPolicyDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/reader"
+        ]
+      },
+      "put": {
+        "operationId": "AdminMangaReaderController_update",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMangaReaderDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MangaReaderPolicyDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/reader"
+        ]
+      }
+    },
     "/api/v3/admin/reader/novel/policy": {
       "get": {
         "operationId": "AdminNovelReaderController_get",
@@ -83319,6 +83698,64 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/NovelReaderPolicyDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/reader"
+        ]
+      }
+    },
+    "/api/v3/admin/reader/novel/unreadable": {
+      "get": {
+        "operationId": "AdminUnreadableController_list",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "$ref": "#/components/schemas/AdminUnreadableVolumeDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageMetaDto"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "meta"
+                  ],
+                  "type": "object"
                 }
               }
             },
@@ -100730,6 +101167,37 @@
         ]
       }
     },
+    "/api/v3/internal/risk/login/check": {
+      "post": {
+        "operationId": "InternalRiskController_checkLogin",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginCheckDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginVerdictDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "InternalRisk"
+        ]
+      }
+    },
     "/api/v3/internal/risk/registration/check": {
       "post": {
         "operationId": "InternalRiskController_checkRegistration",
@@ -115481,6 +115949,117 @@
         ]
       }
     },
+    "/api/v3/reader/offline/mangas/{manga_id}/chapters/{chapter_id}/pages/{id}/content": {
+      "post": {
+        "operationId": "OfflineMangaController_read",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "manga_id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "path",
+            "name": "chapter_id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileTransferDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "OfflineManga"
+        ]
+      }
+    },
+    "/api/v3/reader/offline/sessions": {
+      "post": {
+        "operationId": "OfflineSessionController_create",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateReaderSessionDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReaderSessionDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "OfflineSession"
+        ]
+      }
+    },
+    "/api/v3/reader/offline/sessions/{id}": {
+      "delete": {
+        "operationId": "OfflineSessionController_release",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "OfflineSession"
+        ]
+      }
+    },
     "/api/v3/reader/sessions": {
       "post": {
         "operationId": "ReaderSessionController_create",
@@ -119163,6 +119742,55 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/DownloadManifestDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Download"
+        ]
+      }
+    },
+    "/api/v3/user/me/downloads/{id}/pages/{page}/content": {
+      "post": {
+        "operationId": "DownloadController_page",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "path",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileTransferDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
                 }
               }
             },

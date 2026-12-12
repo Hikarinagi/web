@@ -305,8 +305,15 @@ export const notification = {
       address: {
         account_fanout: '同一 IP 地址关联账号过多',
       },
+      device: {
+        account_fanout: '同一设备关联账号过多',
+      },
       global: {
         new_account_consumption: '新账号整体消费量异常',
+      },
+      login: {
+        address_failures: '同一 IP 地址登录失败过多',
+        account_failures: '同一账号登录失败过多',
       },
     },
     hit: {

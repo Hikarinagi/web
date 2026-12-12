@@ -27,7 +27,10 @@ export default defineEventHandler(async (event): Promise<unknown> => {
       /^reader\/mangas\/\d+\/chapters\/\d+\/pages\/\d+\/content$/.test(apiPath)) ||
     (method === 'GET' && /^reader\/sessions\/[^/]+\/content$/.test(apiPath)) ||
     (method === 'POST' &&
-      /^user\/me\/downloads\/\d+\/files\/\d+\/chunks\/\d+\/content$/.test(apiPath))
+      /^user\/me\/downloads\/\d+\/files\/\d+\/chunks\/\d+\/content$/.test(apiPath)) ||
+    (method === 'POST' && /^user\/me\/downloads\/\d+\/pages\/\d+\/content$/.test(apiPath)) ||
+    (method === 'POST' &&
+      /^reader\/offline\/mangas\/\d+\/chapters\/\d+\/pages\/\d+\/content$/.test(apiPath))
   const plan =
     method === 'POST' && /^user\/me\/downloads(?:\/quotes|\/\d+\/manifest)?$/.test(apiPath)
   if (isPublicCachedRequest(method, apiPath, search)) {

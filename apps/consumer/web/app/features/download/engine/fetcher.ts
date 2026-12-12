@@ -22,8 +22,8 @@ export class EntryError extends Error {
 function endpoint(manifest: DownloadManifest, file: ManifestFile, entry: ManifestEntry) {
   if (entry.kind === 'page') {
     return {
-      url: `/api/v3/reader/mangas/${manifest.series_id}/chapters/${entry.chapter_id}/pages/${entry.page_id}/content`,
-      aad: `manga:page:${manifest.series_id}:${entry.chapter_id}:${entry.page_id}`,
+      url: `/api/v3/user/me/downloads/${manifest.task_id}/pages/${entry.page_id}/content`,
+      aad: `download:${manifest.task_id}:page:${entry.page_id}`,
     }
   }
   return {

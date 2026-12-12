@@ -3765,6 +3765,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/reader/manga/policy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminMangaReaderController_get"];
+        put: operations["AdminMangaReaderController_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/reader/novel/policy": {
         parameters: {
             query?: never;
@@ -3774,6 +3790,22 @@ export interface paths {
         };
         get: operations["AdminNovelReaderController_get"];
         put: operations["AdminNovelReaderController_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/reader/novel/unreadable": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminUnreadableController_list"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -9733,6 +9765,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/internal/risk/login/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["InternalRiskController_checkLogin"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/internal/risk/registration/check": {
         parameters: {
             query?: never;
@@ -14647,6 +14695,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/reader/offline/mangas/{manga_id}/chapters/{chapter_id}/pages/{id}/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["OfflineMangaController_read"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/reader/offline/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["OfflineSessionController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/reader/offline/sessions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["OfflineSessionController_release"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/reader/sessions": {
         parameters: {
             query?: never;
@@ -15843,6 +15939,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["DownloadController_manifest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/user/me/downloads/{id}/pages/{page}/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["DownloadController_page"];
         delete?: never;
         options?: never;
         head?: never;
@@ -17335,6 +17447,7 @@ export interface components {
             account_id?: number | null;
             /** @enum {string} */
             action: "account.code.request" | "account.register" | "account.register.fail" | "account.login" | "account.login.fail" | "account.password_reset.request" | "account.password_reset";
+            device?: string | null;
             ip?: string | null;
             method?: string | null;
             user_agent?: string | null;
@@ -18921,6 +19034,16 @@ export interface components {
             trigger_keywords: string[];
             welcome_enabled: boolean;
             welcome_text: string;
+        };
+        AdminUnreadableVolumeDto: {
+            /** Format: date-time */
+            epub_unreadable_at: string;
+            epub_unreadable_reason: string | null;
+            epub_unreadable_sha: string;
+            id: number;
+            light_novel_id: number;
+            light_novel_title: string | null;
+            volume_label: string;
         };
         AdminUploadResultDto: {
             /** @description Matching MediaAsset id; used when saving a media foreign key (not added to the personal media library) */
@@ -25929,6 +26052,22 @@ export interface components {
             id: number;
             name: string;
         };
+        LoginCheckDto: {
+            account_id?: number | null;
+            challenge_token?: string | null;
+            device?: string | null;
+            ip?: string | null;
+            user_agent?: string | null;
+        };
+        LoginVerdictDto: {
+            /** @description Where the client solves the challenge; set only when the decision is challenge */
+            challenge: components["schemas"]["RiskChallengeDto"] | null;
+            /**
+             * @description Whether the identity service may go on to verify the password
+             * @enum {string}
+             */
+            decision: "allow" | "challenge" | "deny";
+        };
         /**
          * @description How it shows on the light theme: original, inverted or hidden; hidden when unset
          * @enum {string}
@@ -26049,7 +26188,7 @@ export interface components {
             viewer: components["schemas"]["LotteryViewerDto"];
         };
         /** @enum {string} */
-        LotteryExclusion: "INACTIVE" | "STAFF" | "NEW_ACCOUNT" | "NOT_FOLLOWING" | "NO_COMMENT" | "PRESET_UNMET";
+        LotteryExclusion: "INACTIVE" | "STAFF" | "NEW_ACCOUNT" | "NOT_FOLLOWING" | "NO_COMMENT" | "PRESET_UNMET" | "ACCOUNT_CHECK";
         LotteryParticipantDto: {
             counted: boolean;
             user_id: number;
@@ -27177,6 +27316,20 @@ export interface components {
             mime_type: string | null;
             page_number: number;
             width: number | null;
+        };
+        MangaReaderPolicyDto: {
+            daily_chapter_limit: number;
+            daily_page_limit: number;
+            guest_hourly_page_limit: number;
+            high_daily_page_limit: number;
+            hourly_page_limit: number;
+            new_account_daily_chapter_limit: number;
+            new_account_daily_page_limit: number;
+            new_account_days: number;
+            offline_daily_chapter_limit: number;
+            offline_daily_page_limit: number;
+            offline_hourly_page_limit: number;
+            suspicious_factor: number;
         };
         MangaReaderSeriesDto: {
             id: number;
@@ -28323,12 +28476,16 @@ export interface components {
         NovelReaderPolicyDto: {
             daily_bytes_limit: number;
             daily_volume_limit: number;
+            high_daily_volume_limit: number;
             hourly_transfer_limit: number;
             hourly_volume_limit: number;
             max_active_sessions: number;
             max_concurrent_transfers: number;
+            new_account_daily_volume_limit: number;
+            new_account_days: number;
             publication_grace_hours: number;
             session_ttl_seconds: number;
+            suspicious_factor: number;
             transfer_timeout_seconds: number;
         };
         NovelReleaseDto: {
@@ -31072,20 +31229,27 @@ export interface components {
             producer_ids?: number[];
         };
         RegistrationCheckDto: {
+            challenge_token?: string | null;
+            device?: string | null;
             /** Format: email */
             email: string;
             ip?: string | null;
             /** @enum {string} */
             scene: "register" | "email_change";
+            /** @enum {string|null} */
+            step?: "code" | "submit" | null;
             user_agent?: string | null;
         };
         RegistrationContextDto: {
+            device?: string | null;
             ip?: string | null;
             method: string;
             user_agent?: string | null;
         };
         RegistrationVerdictDto: {
             allowed: boolean;
+            /** @description Where the client solves the challenge; set only when the code is RISK_CHALLENGE_REQUIRED */
+            challenge: components["schemas"]["RiskChallengeDto"] | null;
             /** @description Biz code the identity service raises when the registration is refused */
             code: string | null;
         };
@@ -31478,6 +31642,10 @@ export interface components {
              */
             step: "raise" | "ban";
         };
+        RiskChallengeDto: {
+            /** @description Public Cap endpoint, ending with a slash, that the client solves the challenge at before it retries with the token */
+            endpoint: string;
+        };
         RiskClassCountDto: {
             action_class: components["schemas"]["RiskActionClass"];
             /** @description Actions in the last 24 hours */
@@ -31493,6 +31661,7 @@ export interface components {
             action: string;
             action_class: components["schemas"]["RiskActionClass"];
             decision: components["schemas"]["RiskDecision"];
+            /** @description Verified device of the request */
             device_id: string | null;
             /** @description Event id; a string because the column is a 64-bit integer */
             id: string;
@@ -31662,6 +31831,8 @@ export interface components {
             score: number;
         };
         RiskRegistrationDto: {
+            /** @description Verified device the sign-up came from */
+            device_id: string | null;
             /** @description Domain of the e-mail address the account signed up with */
             email_domain: string;
             /** @description Address the sign-up came from */
@@ -31689,7 +31860,7 @@ export interface components {
              * @description Key of a registered rule
              * @enum {string}
              */
-            key: "account.address_churn" | "consume.unattended" | "consume.velocity" | "account.new_burst" | "register.domain_velocity" | "cohort.collective_consumption" | "address.account_fanout" | "global.new_account_consumption";
+            key: "account.address_churn" | "consume.unattended" | "consume.velocity" | "account.new_burst" | "login.address_failures" | "login.account_failures" | "register.domain_velocity" | "cohort.collective_consumption" | "address.account_fanout" | "device.account_fanout" | "global.new_account_consumption";
             mode: components["schemas"]["RiskRuleMode"];
             /** @description Integer overrides of parameters the rule defines: ttl_hours, the hours an account keeps the reason a hit of the rule gives it, from 1 to 8760; any other from 1 to 1000000. An omitted parameter keeps its default */
             params: {
@@ -31711,6 +31882,8 @@ export interface components {
             /** @description Distinct public addresses seen in the last hour */
             addresses_hour: number;
             classes: components["schemas"]["RiskClassCountDto"][];
+            /** @description Distinct verified devices seen since the start of the UTC day */
+            devices_today: number;
         };
         RollbackEditsDto: {
             editor_id: number;
@@ -34446,6 +34619,20 @@ export interface components {
             /** @enum {string} */
             role: "MANAGER" | "TRANSLATOR" | "PROOFREADER" | "TYPESETTER" | "REDRAWER" | "REVIEWER";
         };
+        UpdateMangaReaderDto: {
+            daily_chapter_limit: number;
+            daily_page_limit: number;
+            guest_hourly_page_limit: number;
+            high_daily_page_limit: number;
+            hourly_page_limit: number;
+            new_account_daily_chapter_limit: number;
+            new_account_daily_page_limit: number;
+            new_account_days: number;
+            offline_daily_chapter_limit: number;
+            offline_daily_page_limit: number;
+            offline_hourly_page_limit: number;
+            suspicious_factor: number;
+        };
         UpdateMangaSourcePolicyDto: {
             ingestion: components["schemas"]["MangaIngestionSettingDto"];
             layout: components["schemas"]["MangaLayoutSettingDto"];
@@ -34543,12 +34730,16 @@ export interface components {
         UpdateNovelReaderDto: {
             daily_bytes_limit: number;
             daily_volume_limit: number;
+            high_daily_volume_limit: number;
             hourly_transfer_limit: number;
             hourly_volume_limit: number;
             max_active_sessions: number;
             max_concurrent_transfers: number;
+            new_account_daily_volume_limit: number;
+            new_account_days: number;
             publication_grace_hours: number;
             session_ttl_seconds: number;
+            suspicious_factor: number;
             transfer_timeout_seconds: number;
         };
         UpdateNovelSourceAccountDto: {
@@ -42521,6 +42712,48 @@ export interface operations {
             };
         };
     };
+    AdminMangaReaderController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MangaReaderPolicyDto"];
+                };
+            };
+        };
+    };
+    AdminMangaReaderController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateMangaReaderDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MangaReaderPolicyDto"];
+                };
+            };
+        };
+    };
     AdminNovelReaderController_get: {
         parameters: {
             query?: never;
@@ -42559,6 +42792,31 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["NovelReaderPolicyDto"];
+                };
+            };
+        };
+    };
+    AdminUnreadableController_list: {
+        parameters: {
+            query: {
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["AdminUnreadableVolumeDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
                 };
             };
         };
@@ -52688,6 +52946,29 @@ export interface operations {
             };
         };
     };
+    InternalRiskController_checkLogin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoginCheckDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoginVerdictDto"];
+                };
+            };
+        };
+    };
     InternalRiskController_checkRegistration: {
         parameters: {
             query?: never;
@@ -61025,6 +61306,75 @@ export interface operations {
             };
         };
     };
+    OfflineMangaController_read: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                manga_id: number;
+                chapter_id: number;
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FileTransferDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": string;
+                };
+            };
+        };
+    };
+    OfflineSessionController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateReaderSessionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReaderSessionDto"];
+                };
+            };
+        };
+    };
+    OfflineSessionController_release: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     ReaderSessionController_create: {
         parameters: {
             query?: never;
@@ -63226,6 +63576,32 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DownloadManifestDto"];
+                };
+            };
+        };
+    };
+    DownloadController_page: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                page: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FileTransferDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": string;
                 };
             };
         };

@@ -10,6 +10,9 @@ import {
   COOKIE_HEADER,
   HIKARI_APP_VERSION_HEADER,
   HIKARI_AUTH_STALE_HEADER,
+  HIKARI_CHALLENGE_CAPABLE_HEADER,
+  HIKARI_CHALLENGE_HEADER,
+  HIKARI_DEVICE_HEADER,
   HIKARI_REQUEST_ID_HEADER,
   HIKARI_SEARCH_ENGINE_HEADER,
   IF_MODIFIED_SINCE_HEADER,
@@ -25,6 +28,7 @@ import {
   X_REAL_IP_HEADER,
 } from '@hikarinagi/shared'
 import { appendResponseHeader, getRequestHeaders, setResponseHeader, type H3Event } from 'h3'
+import { readDevice } from './device'
 import { clearSessionCookies, setSessionCookies, type SessionTokens } from './oidc'
 
 export type BackendRequestMethod = 'DELETE' | 'GET' | 'HEAD' | 'OPTIONS' | 'PATCH' | 'POST' | 'PUT'
@@ -96,6 +100,8 @@ const REQUEST_HEADER_ALLOW_LIST = [
   CF_CONNECTING_IP_HEADER,
   CONTENT_TYPE_HEADER,
   COOKIE_HEADER,
+  HIKARI_CHALLENGE_CAPABLE_HEADER,
+  HIKARI_CHALLENGE_HEADER,
   HIKARI_REQUEST_ID_HEADER,
   IF_MODIFIED_SINCE_HEADER,
   IF_NONE_MATCH_HEADER,
@@ -182,10 +188,12 @@ function getAuthContext(event: H3Event) {
   const context = event.context as typeof event.context & {
     [EVENT_AUTH_CONTEXT_KEY]?: BackendAuthContext
   }
-  context[EVENT_AUTH_CONTEXT_KEY] ??= {
-    headers: getProxyHeaders(getRequestHeaders(event)),
-  }
-  return context[EVENT_AUTH_CONTEXT_KEY]
+  const current = context[EVENT_AUTH_CONTEXT_KEY]
+  if (current) return current
+  const headers = getProxyHeaders(getRequestHeaders(event))
+  const device = readDevice(event, serverRuntimeConfig(event).risk)
+  if (device) headers.set(HIKARI_DEVICE_HEADER, device)
+  return (context[EVENT_AUTH_CONTEXT_KEY] = { headers })
 }
 
 export function serverRuntimeConfig(event: H3Event) {

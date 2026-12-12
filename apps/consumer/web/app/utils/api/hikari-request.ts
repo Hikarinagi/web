@@ -26,6 +26,7 @@ import {
 import { normalizeApiPath, resolveApiPath, type ApiPathParamValue } from './path'
 import { unwrapApiResponse } from './response'
 import { readApiBinary, type DownloadProgress } from './binary'
+import { withChallenge } from './challenge'
 
 interface HikariFetchOptions {
   baseURL?: string
@@ -129,16 +130,20 @@ export async function hikariRequest<TPath extends ApiPath, TMethod extends ApiMe
   const fetcher = import.meta.server
     ? (useRequestFetch() as unknown as HikariFetch)
     : ($hikariFetch as unknown as HikariFetch)
+  const path = normalizeApiPath(
+    resolveApiPath(url, pathParams as Record<string, ApiPathParamValue> | undefined),
+    String(config.public.apiBase),
+  )
 
   try {
-    if (responseType === 'arrayBuffer') {
-      const response = await fetcher.raw<ReadableStream<Uint8Array>>(
-        normalizeApiPath(
-          resolveApiPath(url, pathParams as Record<string, ApiPathParamValue> | undefined),
-          String(config.public.apiBase),
-        ),
-        {
+    return await withChallenge(method, async extra => {
+      const headers = extra
+        ? { ...Object.fromEntries(new Headers(fetchOptions.headers)), ...extra }
+        : fetchOptions.headers
+      if (responseType === 'arrayBuffer') {
+        const response = await fetcher.raw<ReadableStream<Uint8Array>>(path, {
           ...fetchOptions,
+          headers,
           baseURL: String(config.public.apiBase),
           method: method as HikariRequestMethod,
           query: query as Record<string, unknown> | undefined,
@@ -147,27 +152,24 @@ export async function hikariRequest<TPath extends ApiPath, TMethod extends ApiMe
           responseType: 'stream',
           ignoreResponseError: true,
           retry: false,
-        },
-      )
-      const data = await readApiBinary(response, onDownload)
-      return decodeBinary ? await decodeBinary(data) : data
-    }
-    const response = await fetcher<ApiResponse<ApiData<TPath, TMethod>> | ApiData<TPath, TMethod>>(
-      normalizeApiPath(
-        resolveApiPath(url, pathParams as Record<string, ApiPathParamValue> | undefined),
-        String(config.public.apiBase),
-      ),
-      {
+        })
+        const data = await readApiBinary(response, onDownload)
+        return decodeBinary ? await decodeBinary(data) : data
+      }
+      const response = await fetcher<
+        ApiResponse<ApiData<TPath, TMethod>> | ApiData<TPath, TMethod>
+      >(path, {
         ...fetchOptions,
+        headers,
         baseURL: String(config.public.apiBase),
         method: method as HikariRequestMethod,
         query: query as Record<string, unknown> | undefined,
         body,
         credentials: 'include',
-      },
-    )
+      })
 
-    return unwrapApiResponse<ApiData<TPath, TMethod>>(response)
+      return unwrapApiResponse<ApiData<TPath, TMethod>>(response)
+    })
   } catch (error) {
     const abort = abortErrorOf(error)
     if (abort) throw abort

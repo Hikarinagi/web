@@ -3,6 +3,7 @@ import {
   HIKARI_BIZ_CODE,
   HIKARI_BIZ_CODE_STATUS,
   SHARED_MESSAGES,
+  type ApiChallenge,
   type ApiFailure,
   type ApiFieldError,
   type HikariBizCode,
@@ -32,6 +33,7 @@ interface HikariApiErrorInput {
   field_errors?: ApiFieldError[]
   details?: Record<string, unknown>
   retryable?: boolean
+  challenge?: ApiChallenge
   fallback?: 'network' | 'challenge' | 'unexpected'
   cause?: unknown
 }
@@ -43,6 +45,7 @@ export class HikariApiError extends Error {
   readonly field_errors?: ApiFieldError[]
   readonly details?: Record<string, unknown>
   readonly retryable: boolean
+  readonly challenge?: ApiChallenge
   readonly fallback?: 'network' | 'challenge' | 'unexpected'
 
   constructor(input: HikariApiErrorInput) {
@@ -54,6 +57,7 @@ export class HikariApiError extends Error {
     this.field_errors = input.field_errors
     this.details = input.details
     this.retryable = input.retryable ?? false
+    this.challenge = input.challenge
     this.fallback = input.fallback
   }
 }
@@ -194,6 +198,7 @@ export function normalizeApiError(error: unknown) {
       field_errors: data.error.field_errors,
       details: data.error.details,
       retryable: data.error.retryable,
+      challenge: data.error.challenge,
       cause: error,
     })
   }

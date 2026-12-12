@@ -35,6 +35,7 @@ export function unwrapApiResponse<T>(response: ApiResponse<T> | T) {
       field_errors: response.error.field_errors,
       details: response.error.details,
       retryable: response.error.retryable,
+      challenge: response.error.challenge,
     })
   }
 

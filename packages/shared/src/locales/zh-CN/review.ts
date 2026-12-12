@@ -20,6 +20,7 @@ export const review = {
     moderation: '内容审核未通过',
     hidden: '内容已被管理员下架',
     reported: '内容因举报被下架',
+    manual_review: '自动审核已通过，按规则转人工复核',
   },
   discovery: {
     label_listed_new_series: '文库在白名单中；新系列',

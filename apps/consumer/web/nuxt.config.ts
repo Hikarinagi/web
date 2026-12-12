@@ -180,6 +180,13 @@ export default defineNuxtConfig({
       redirectUri: 'http://localhost:3628/auth/callback',
       scopes: 'openid profile email offline_access',
     },
+    risk: {
+      capUrl: '',
+      capSiteKey: '',
+      deviceSecret: '',
+      deviceCookie: 'hk_device',
+      deviceCookieDomain: '',
+    },
     public: {
       apiBase: '/api/v3',
       siteUrl: '',

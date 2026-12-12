@@ -96,6 +96,8 @@ describe('download Nitro proxy', () => {
   it.each([
     '/api/v3/reader/mangas/1/chapters/2/pages/3/content',
     '/api/v3/user/me/downloads/1/files/2/chunks/3/content',
+    '/api/v3/user/me/downloads/1/pages/3/content',
+    '/api/v3/reader/offline/mangas/1/chapters/2/pages/3/content',
   ])('preserves encrypted manga bytes and abort propagation: %s', async path => {
     const bytes = Uint8Array.from([0, 255, 200, 128, 1])
     raw.mockResolvedValue({

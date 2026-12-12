@@ -54,6 +54,19 @@ describe('fetchEntry', () => {
     decrypt.mockReset()
   })
 
+  it('fetches a page through its download task and opens it with the task page binding', async () => {
+    fetchMock.mockResolvedValueOnce(ok())
+
+    await expect(
+      fetchEntry(manifest, file, entry, new AbortController().signal, { until: 0 }),
+    ).resolves.toEqual(body)
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/v3/user/me/downloads/1/pages/3/content',
+      expect.objectContaining({ method: 'POST' }),
+    )
+    expect(decrypt).toHaveBeenCalledWith('download:1:page:3', 'key', expect.any(ArrayBuffer))
+  })
+
   it('waits as long as the server asks when rate limited, without spending the retry budget', async () => {
     fetchMock
       .mockResolvedValueOnce(limited(2))

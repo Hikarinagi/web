@@ -55,6 +55,7 @@ export default {
     NOT_FOLLOWING: '开奖时未关注主办方',
     NO_COMMENT: '开奖时在抽奖{home}下没有已通过审核的评论',
     PRESET_UNMET: '不满足资格条件「{preset}」',
+    ACCOUNT_CHECK: '开奖时账号未通过资格核验',
   },
   result: {
     won: '你获得了{tier}：{name}',

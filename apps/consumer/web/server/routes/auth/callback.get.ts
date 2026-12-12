@@ -1,12 +1,13 @@
-import { HIKARI_BIZ_CODE } from '@hikarinagi/shared'
+import { HIKARI_BIZ_CODE, HIKARI_DEVICE_HEADER } from '@hikarinagi/shared'
 import { defineEventHandler, deleteCookie, getCookie, getQuery, sendRedirect } from 'h3'
+import { readDevice } from '../../utils/device'
 import { OIDC_TX_COOKIE, parseOidcTransaction, setSessionCookies } from '../../utils/oidc'
 
 const LOGIN_FAILED = '/login?auth_error=oidc'
 const LOGIN_ADMIN_ONLY = '/login?auth_error=admin_only'
 
 export default defineEventHandler(async event => {
-  const { oidc, apiBase } = useRuntimeConfig()
+  const { oidc, apiBase, risk } = useRuntimeConfig()
   const query = getQuery(event)
   const code = typeof query.code === 'string' ? query.code : undefined
   const state = typeof query.state === 'string' ? query.state : undefined
@@ -40,9 +41,13 @@ export default defineEventHandler(async event => {
 
   if (!tokens.access_token) return sendRedirect(event, LOGIN_FAILED, 302)
 
+  const device = readDevice(event, risk)
   try {
     await $fetch(`${apiBase}/user/me`, {
-      headers: { authorization: `Bearer ${tokens.access_token}` },
+      headers: {
+        authorization: `Bearer ${tokens.access_token}`,
+        ...(device ? { [HIKARI_DEVICE_HEADER]: device } : {}),
+      },
     })
   } catch (err) {
     const errorCode = (err as { data?: { error?: { code?: string } } }).data?.error?.code

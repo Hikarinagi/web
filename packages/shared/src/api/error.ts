@@ -212,6 +212,7 @@ export const HIKARI_BIZ_CODE = {
   READER_TRANSFER_LIMITED: 'READER_TRANSFER_LIMITED',
   READER_SESSION_LIMITED: 'READER_SESSION_LIMITED',
   READER_FILE_UNAVAILABLE: 'READER_FILE_UNAVAILABLE',
+  READER_FILE_UNREADABLE: 'READER_FILE_UNREADABLE',
   DOWNLOAD_CARD_UNAVAILABLE: 'DOWNLOAD_CARD_UNAVAILABLE',
   DOWNLOAD_COST_CHANGED: 'DOWNLOAD_COST_CHANGED',
   DOWNLOAD_INSUFFICIENT_POINTS: 'DOWNLOAD_INSUFFICIENT_POINTS',
@@ -319,10 +320,15 @@ export interface ApiFieldError {
   code?: string
 }
 
+export interface ApiChallenge {
+  endpoint: string
+}
+
 export interface ApiError {
   code: HikariBizCode
   message: string
   field_errors?: ApiFieldError[]
   details?: Record<string, unknown>
   retryable?: boolean
+  challenge?: ApiChallenge
 }

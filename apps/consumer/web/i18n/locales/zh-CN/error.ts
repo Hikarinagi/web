@@ -1,6 +1,7 @@
 export default {
   network: '服务暂时不可用，请稍后重试',
   challenge: '需要完成安全验证，请刷新页面',
+  verifying: '正在进行安全验证',
   unexpected: '请求失败',
   badFile: '文件响应格式不正确',
   saveFailed: '保存失败，请稍后重试。',
