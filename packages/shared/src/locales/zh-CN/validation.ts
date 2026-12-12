@@ -377,5 +377,14 @@ export const validation = {
       urlCredentials: '地址中的用户名或密码编码有误',
       mergeSelf: '合并目标与被合并项不能相同',
     },
+    risk: {
+      ruleParam: '该规则没有此参数',
+      paramValue: '参数应为 1 到 1000000 之间的整数',
+      ttlHours: '有效时长应为 1 到 8760 小时之间的整数',
+      highScore: '高风险分数应高于可疑分数',
+      listKind: '此类型不能加入名单',
+      listValue: '与所选类型的格式不符',
+      expiresAt: '到期时间应晚于现在',
+    },
   },
 }

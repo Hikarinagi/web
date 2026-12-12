@@ -286,4 +286,54 @@ export const notification = {
       body: '本次抽奖不再开奖。中止原因：{reason}',
     },
   },
+  risk: {
+    rule: {
+      account: {
+        address_churn: '账号频繁更换 IP 地址',
+        new_burst: '新账号短时间内大量消费内容',
+      },
+      consume: {
+        unattended: '大量阅读而无阅读进度',
+        velocity: '内容消费过快',
+      },
+      register: {
+        domain_velocity: '同域名注册过快',
+      },
+      cohort: {
+        collective_consumption: '同批注册账号集中消费内容',
+      },
+      address: {
+        account_fanout: '同一 IP 地址关联账号过多',
+      },
+      global: {
+        new_account_consumption: '新账号整体消费量异常',
+      },
+    },
+    hit: {
+      title: '风控命中：{rule}',
+      subject: {
+        ACCOUNT: '命中对象：账号 {subject}',
+        IP: '命中对象：IP 地址 {subject}',
+        IP_PREFIX: '命中对象：IP 网段 {subject}',
+        DEVICE: '命中对象：设备 {subject}',
+        EMAIL_DOMAIN: '命中对象：邮箱域名 {subject}',
+        COHORT: '命中对象：注册批次 {subject}',
+      },
+      accounts: '涉及账号：{count} 个',
+      mode: {
+        OBSERVE: '处理方式：仅观察，未作处置',
+        ENFORCE: '处理方式：自动处置',
+      },
+      applied: {
+        raised: '已调高 {count} 个账号的风险等级',
+        blocked: '已将邮箱域名 {domain} 列入黑名单',
+        banned: '已封禁 {count} 个账号',
+        skipped: '{count} 个账号在白名单中，未作处置',
+        failed: '{count} 个账号处置失败',
+        none: '未作任何处置',
+        error: '自动处置未完成，请到后台查看',
+      },
+      link: '查看：{url}',
+    },
+  },
 } as const

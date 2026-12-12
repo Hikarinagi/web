@@ -280,4 +280,7 @@ export const bizCode = {
   [HIKARI_BIZ_CODE.AI_DEFAULT_MODEL_DELETE]: '在删除此模型之前，将另一个模型设置为默认值。',
 
   [HIKARI_BIZ_CODE.CATALOG_CURSOR_EXPIRED]: '变更游标早于已保留的事件，请先拉取最新快照',
+
+  [HIKARI_BIZ_CODE.RISK_DENIED]: '操作存在异常，已被暂时限制',
+  [HIKARI_BIZ_CODE.RISK_CHALLENGE_REQUIRED]: '请先完成安全验证再继续操作',
 } as const satisfies Record<HikariBizCode, string>

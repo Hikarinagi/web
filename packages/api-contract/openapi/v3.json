@@ -23,6 +23,43 @@
         ],
         "type": "object"
       },
+      "AccountEventDto": {
+        "properties": {
+          "account_id": {
+            "minimum": 1,
+            "nullable": true,
+            "type": "number"
+          },
+          "action": {
+            "enum": [
+              "account.code.request",
+              "account.register",
+              "account.register.fail",
+              "account.login",
+              "account.login.fail",
+              "account.password_reset.request",
+              "account.password_reset"
+            ],
+            "type": "string"
+          },
+          "ip": {
+            "nullable": true,
+            "type": "string"
+          },
+          "method": {
+            "nullable": true,
+            "type": "string"
+          },
+          "user_agent": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
       "AddAiModelRouteDto": {
         "properties": {
           "input_price": {
@@ -1012,12 +1049,6 @@
             "nullable": true,
             "type": "string"
           },
-          "forbidden_email_domains": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
           "issuer": {
             "nullable": true,
             "type": "string"
@@ -1104,7 +1135,6 @@
           "username_max_length",
           "bcrypt_cost",
           "developer_app_limit",
-          "forbidden_email_domains",
           "login_background",
           "login_background_url",
           "login_background_dark",
@@ -18462,6 +18492,47 @@
         },
         "required": [
           "metadata"
+        ],
+        "type": "object"
+      },
+      "CreateRiskListEntryDto": {
+        "properties": {
+          "expires_at": {
+            "description": "When the entry stops applying; omitted or null keeps it until removed",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskSubjectKind"
+              }
+            ],
+            "description": "Kind of the listed value; COHORT is refused because no check reads it"
+          },
+          "list": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskListKind"
+              }
+            ]
+          },
+          "reason": {
+            "maxLength": 500,
+            "nullable": true,
+            "type": "string"
+          },
+          "value": {
+            "description": "Account id, IP address, IP prefix as recorded (203.0.113.0/24 or 2001:db8:1::/48), device id, or e-mail domain",
+            "maxLength": 255,
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "value",
+          "list"
         ],
         "type": "object"
       },
@@ -51865,6 +51936,9 @@
           "nickname": {
             "type": "string"
           },
+          "registration": {
+            "$ref": "#/components/schemas/RegistrationContextDto"
+          },
           "sub": {
             "minimum": 1,
             "type": "number"
@@ -54148,6 +54222,71 @@
         },
         "type": "object"
       },
+      "RegistrationCheckDto": {
+        "properties": {
+          "email": {
+            "format": "email",
+            "type": "string"
+          },
+          "ip": {
+            "nullable": true,
+            "type": "string"
+          },
+          "scene": {
+            "enum": [
+              "register",
+              "email_change"
+            ],
+            "type": "string"
+          },
+          "user_agent": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "scene",
+          "email"
+        ],
+        "type": "object"
+      },
+      "RegistrationContextDto": {
+        "properties": {
+          "ip": {
+            "nullable": true,
+            "type": "string"
+          },
+          "method": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "user_agent": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "method"
+        ],
+        "type": "object"
+      },
+      "RegistrationVerdictDto": {
+        "properties": {
+          "allowed": {
+            "type": "boolean"
+          },
+          "code": {
+            "description": "Biz code the identity service raises when the registration is refused",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "allowed",
+          "code"
+        ],
+        "type": "object"
+      },
       "ReindexResultDto": {
         "properties": {
           "enqueued": {
@@ -55513,6 +55652,1018 @@
         },
         "required": [
           "note"
+        ],
+        "type": "object"
+      },
+      "RiskAccountDto": {
+        "properties": {
+          "account_id": {
+            "type": "number"
+          },
+          "events": {
+            "description": "The 50 most recent risk events, newest first",
+            "items": {
+              "$ref": "#/components/schemas/RiskEventDto"
+            },
+            "type": "array"
+          },
+          "hits": {
+            "description": "The 20 most recent hits, newest first",
+            "items": {
+              "$ref": "#/components/schemas/RiskHitItemDto"
+            },
+            "type": "array"
+          },
+          "level": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskLevel"
+              }
+            ]
+          },
+          "reasons": {
+            "description": "Unexpired reasons only",
+            "items": {
+              "$ref": "#/components/schemas/RiskReasonDto"
+            },
+            "type": "array"
+          },
+          "registration": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskRegistrationDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "score": {
+            "description": "Sum of the scores of the unexpired reasons",
+            "type": "number"
+          },
+          "windows": {
+            "$ref": "#/components/schemas/RiskWindowsDto"
+          }
+        },
+        "required": [
+          "account_id",
+          "level",
+          "score",
+          "reasons",
+          "registration",
+          "windows",
+          "events",
+          "hits"
+        ],
+        "type": "object"
+      },
+      "RiskActionClass": {
+        "enum": [
+          "ACCOUNT",
+          "CONSUME",
+          "BENEFIT",
+          "PUBLISH",
+          "SIGNAL",
+          "COLLAB",
+          "REPORT",
+          "READ",
+          "SELF"
+        ],
+        "type": "string"
+      },
+      "RiskActionCountDto": {
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "day": {
+            "description": "Actions in the last 24 hours",
+            "type": "number"
+          },
+          "hour": {
+            "description": "Actions in the last hour",
+            "type": "number"
+          },
+          "subjects_day": {
+            "description": "Distinct subjects of the action since the start of the previous UTC day",
+            "type": "number"
+          }
+        },
+        "required": [
+          "action",
+          "hour",
+          "day",
+          "subjects_day"
+        ],
+        "type": "object"
+      },
+      "RiskAppliedDto": {
+        "properties": {
+          "banned": {
+            "description": "Accounts banned through the identity service",
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "blocked": {
+            "description": "E-mail domain put on the block list",
+            "nullable": true,
+            "type": "string"
+          },
+          "failed": {
+            "items": {
+              "$ref": "#/components/schemas/RiskAppliedFailureDto"
+            },
+            "type": "array"
+          },
+          "raised": {
+            "description": "Accounts whose risk level was raised",
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "skipped": {
+            "description": "Accounts left alone because they are allow-listed",
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "raised",
+          "blocked",
+          "banned",
+          "failed",
+          "skipped"
+        ],
+        "type": "object"
+      },
+      "RiskAppliedFailureDto": {
+        "properties": {
+          "account_id": {
+            "type": "number"
+          },
+          "error": {
+            "type": "string"
+          },
+          "step": {
+            "description": "Step that failed for the account",
+            "enum": [
+              "raise",
+              "ban"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "account_id",
+          "step",
+          "error"
+        ],
+        "type": "object"
+      },
+      "RiskClassCountDto": {
+        "properties": {
+          "action_class": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskActionClass"
+              }
+            ]
+          },
+          "day": {
+            "description": "Actions in the last 24 hours",
+            "type": "number"
+          },
+          "hour": {
+            "description": "Actions in the last hour",
+            "type": "number"
+          }
+        },
+        "required": [
+          "action_class",
+          "hour",
+          "day"
+        ],
+        "type": "object"
+      },
+      "RiskDecision": {
+        "enum": [
+          "ALLOW",
+          "CHALLENGE",
+          "REVIEW",
+          "DENY"
+        ],
+        "type": "string"
+      },
+      "RiskEntrySource": {
+        "enum": [
+          "MANUAL",
+          "RULE"
+        ],
+        "type": "string"
+      },
+      "RiskEventDto": {
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "action_class": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskActionClass"
+              }
+            ]
+          },
+          "decision": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskDecision"
+              }
+            ]
+          },
+          "device_id": {
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Event id; a string because the column is a 64-bit integer",
+            "type": "string"
+          },
+          "ip": {
+            "nullable": true,
+            "type": "string"
+          },
+          "occurred_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "subject": {
+            "nullable": true,
+            "type": "string"
+          },
+          "user_agent": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "occurred_at",
+          "action_class",
+          "action",
+          "subject",
+          "decision",
+          "ip",
+          "user_agent",
+          "device_id"
+        ],
+        "type": "object"
+      },
+      "RiskHitAccountDto": {
+        "properties": {
+          "avatar": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssetDto"
+              }
+            ],
+            "description": "Avatar",
+            "nullable": true,
+            "type": "object"
+          },
+          "created_at": {
+            "description": "When the account registered",
+            "format": "date-time",
+            "type": "string"
+          },
+          "equipped_badges": {
+            "description": "Badges worn now",
+            "items": {
+              "$ref": "#/components/schemas/EquippedBadgeDto"
+            },
+            "type": "array"
+          },
+          "equipped_frame": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EquippedFrameDto"
+              }
+            ],
+            "description": "Avatar frame worn now",
+            "nullable": true,
+            "type": "object"
+          },
+          "id": {
+            "description": "User ID",
+            "type": "number"
+          },
+          "name": {
+            "description": "Username",
+            "type": "string"
+          },
+          "nickname": {
+            "description": "Nickname",
+            "nullable": true,
+            "type": "string"
+          },
+          "registration": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskRegistrationDto"
+              }
+            ],
+            "description": "Sign-up context; null when none was recorded for the account",
+            "nullable": true,
+            "type": "object"
+          },
+          "role": {
+            "description": "User role",
+            "enum": [
+              "USER",
+              "ADMIN",
+              "SUPER_ADMIN"
+            ],
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserStatus"
+              }
+            ],
+            "x-enum-descriptions": {
+              "ACTIVE": "正常",
+              "BANNED": "已封禁",
+              "INACTIVE": "未激活"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "nickname",
+          "avatar",
+          "role",
+          "equipped_frame",
+          "equipped_badges",
+          "status",
+          "created_at",
+          "registration"
+        ],
+        "type": "object"
+      },
+      "RiskHitConfirmDto": {
+        "properties": {
+          "applied": {
+            "$ref": "#/components/schemas/RiskAppliedDto"
+          },
+          "id": {
+            "type": "number"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskHitStatus"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "applied"
+        ],
+        "type": "object"
+      },
+      "RiskHitDetailDto": {
+        "properties": {
+          "account_count": {
+            "description": "Number of accounts linked to the hit",
+            "type": "number"
+          },
+          "applied": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskAppliedDto"
+              }
+            ],
+            "description": "Consequences currently in force; null if none were ever applied",
+            "nullable": true,
+            "type": "object"
+          },
+          "applied_at": {
+            "description": "When consequences were last applied; null if none were ever applied",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "decision": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskDecision"
+              }
+            ]
+          },
+          "evidence": {
+            "additionalProperties": true,
+            "description": "What the rule observed when it produced the hit",
+            "type": "object"
+          },
+          "id": {
+            "type": "number"
+          },
+          "level": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskLevel"
+              }
+            ],
+            "nullable": true
+          },
+          "list_entries": {
+            "description": "List entries the hit created; dismissing the hit removes them",
+            "items": {
+              "$ref": "#/components/schemas/RiskListEntryDto"
+            },
+            "type": "array"
+          },
+          "mode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskHitMode"
+              }
+            ],
+            "description": "OBSERVE only records the hit; ENFORCE applied consequences when it was found"
+          },
+          "resolved_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "resolved_by": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserRefDto"
+              }
+            ],
+            "description": "Admin who confirmed or dismissed",
+            "nullable": true,
+            "type": "object"
+          },
+          "rule": {
+            "description": "Key of the rule that produced the hit",
+            "type": "string"
+          },
+          "score": {
+            "type": "number"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskHitStatus"
+              }
+            ]
+          },
+          "subject_key": {
+            "description": "Account id, address, e-mail domain or cohort key the hit is about",
+            "type": "string"
+          },
+          "subject_kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskSubjectKind"
+              }
+            ]
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "rule",
+          "mode",
+          "subject_kind",
+          "subject_key",
+          "level",
+          "decision",
+          "score",
+          "status",
+          "account_count",
+          "applied_at",
+          "created_at",
+          "updated_at",
+          "evidence",
+          "applied",
+          "resolved_at",
+          "resolved_by",
+          "list_entries"
+        ],
+        "type": "object"
+      },
+      "RiskHitDismissDto": {
+        "properties": {
+          "failed": {
+            "description": "Accounts whose risk level could not be taken back",
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "id": {
+            "type": "number"
+          },
+          "lowered": {
+            "description": "Accounts whose raised risk level was taken back",
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "removed_entries": {
+            "description": "Number of list entries of the hit that were removed",
+            "type": "number"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskHitStatus"
+              }
+            ]
+          },
+          "still_banned": {
+            "description": "Accounts the hit banned; dismissing does not lift a ban, so these stay banned until unbanned by hand",
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "lowered",
+          "failed",
+          "removed_entries",
+          "still_banned"
+        ],
+        "type": "object"
+      },
+      "RiskHitItemDto": {
+        "properties": {
+          "account_count": {
+            "description": "Number of accounts linked to the hit",
+            "type": "number"
+          },
+          "applied_at": {
+            "description": "When consequences were last applied; null if none were ever applied",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "decision": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskDecision"
+              }
+            ]
+          },
+          "id": {
+            "type": "number"
+          },
+          "level": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskLevel"
+              }
+            ],
+            "nullable": true
+          },
+          "mode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskHitMode"
+              }
+            ],
+            "description": "OBSERVE only records the hit; ENFORCE applied consequences when it was found"
+          },
+          "rule": {
+            "description": "Key of the rule that produced the hit",
+            "type": "string"
+          },
+          "score": {
+            "type": "number"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskHitStatus"
+              }
+            ]
+          },
+          "subject_key": {
+            "description": "Account id, address, e-mail domain or cohort key the hit is about",
+            "type": "string"
+          },
+          "subject_kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskSubjectKind"
+              }
+            ]
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "rule",
+          "mode",
+          "subject_kind",
+          "subject_key",
+          "level",
+          "decision",
+          "score",
+          "status",
+          "account_count",
+          "applied_at",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "RiskHitMode": {
+        "description": "OBSERVE only records the hit; ENFORCE applied consequences when it was found",
+        "enum": [
+          "OBSERVE",
+          "ENFORCE"
+        ],
+        "type": "string"
+      },
+      "RiskHitStatus": {
+        "enum": [
+          "OPEN",
+          "CONFIRMED",
+          "DISMISSED"
+        ],
+        "type": "string"
+      },
+      "RiskLevel": {
+        "enum": [
+          "NORMAL",
+          "SUSPICIOUS",
+          "HIGH"
+        ],
+        "type": "string"
+      },
+      "RiskListEntryDto": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "created_by": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserRefDto"
+              }
+            ],
+            "description": "Admin who added the entry; null when a rule added it",
+            "nullable": true,
+            "type": "object"
+          },
+          "expires_at": {
+            "description": "When the entry stops applying; null keeps it until removed",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "hit_id": {
+            "description": "Hit whose consequences listed the value; dismissing that hit removes the entry",
+            "nullable": true,
+            "type": "number"
+          },
+          "id": {
+            "type": "number"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskSubjectKind"
+              }
+            ]
+          },
+          "list": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskListKind"
+              }
+            ]
+          },
+          "reason": {
+            "description": "Reason the admin gave, or the key of the rule that listed the value",
+            "nullable": true,
+            "type": "string"
+          },
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskEntrySource"
+              }
+            ]
+          },
+          "value": {
+            "description": "Listed value, stored in lower case",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "value",
+          "list",
+          "reason",
+          "source",
+          "hit_id",
+          "expires_at",
+          "created_at",
+          "created_by"
+        ],
+        "type": "object"
+      },
+      "RiskListKind": {
+        "enum": [
+          "BLOCK",
+          "ALLOW"
+        ],
+        "type": "string"
+      },
+      "RiskListRemovedDto": {
+        "properties": {
+          "id": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "RiskPolicyDto": {
+        "properties": {
+          "high_score": {
+            "type": "number"
+          },
+          "hit_quiet_days": {
+            "type": "number"
+          },
+          "major_email_domains": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "retention_days": {
+            "type": "number"
+          },
+          "rules": {
+            "description": "Every registered rule, in registry order",
+            "items": {
+              "$ref": "#/components/schemas/RiskRuleDto"
+            },
+            "type": "array"
+          },
+          "suspicious_score": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "retention_days",
+          "suspicious_score",
+          "high_score",
+          "hit_quiet_days",
+          "major_email_domains",
+          "rules"
+        ],
+        "type": "object"
+      },
+      "RiskReasonDto": {
+        "properties": {
+          "expires_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "hit_id": {
+            "type": "number"
+          },
+          "level": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskLevel"
+              }
+            ],
+            "nullable": true
+          },
+          "rule": {
+            "description": "Key of the rule whose hit raised the account",
+            "type": "string"
+          },
+          "score": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "rule",
+          "hit_id",
+          "score",
+          "level",
+          "expires_at"
+        ],
+        "type": "object"
+      },
+      "RiskRegistrationDto": {
+        "properties": {
+          "email_domain": {
+            "description": "Domain of the e-mail address the account signed up with",
+            "type": "string"
+          },
+          "ip": {
+            "description": "Address the sign-up came from",
+            "nullable": true,
+            "type": "string"
+          },
+          "method": {
+            "description": "How the account signed up, as the identity service reported it",
+            "type": "string"
+          },
+          "user_agent": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "method",
+          "email_domain",
+          "ip",
+          "user_agent"
+        ],
+        "type": "object"
+      },
+      "RiskRuleDto": {
+        "properties": {
+          "default_mode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskRuleMode"
+              }
+            ]
+          },
+          "default_params": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object"
+          },
+          "key": {
+            "type": "string"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskRuleKind"
+              }
+            ],
+            "description": "sync rules judge each request as it happens; sweep rules run on a schedule"
+          },
+          "mode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskRuleMode"
+              }
+            ]
+          },
+          "params": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Parameters in force: the defaults with the saved overrides applied",
+            "type": "object"
+          }
+        },
+        "required": [
+          "key",
+          "kind",
+          "default_mode",
+          "default_params",
+          "mode",
+          "params"
+        ],
+        "type": "object"
+      },
+      "RiskRuleInputDto": {
+        "properties": {
+          "key": {
+            "description": "Key of a registered rule",
+            "enum": [
+              "account.address_churn",
+              "consume.unattended",
+              "consume.velocity",
+              "account.new_burst",
+              "register.domain_velocity",
+              "cohort.collective_consumption",
+              "address.account_fanout",
+              "global.new_account_consumption"
+            ],
+            "type": "string"
+          },
+          "mode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskRuleMode"
+              }
+            ]
+          },
+          "params": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Integer overrides of parameters the rule defines: ttl_hours, the hours an account keeps the reason a hit of the rule gives it, from 1 to 8760; any other from 1 to 1000000. An omitted parameter keeps its default",
+            "type": "object"
+          }
+        },
+        "required": [
+          "key",
+          "mode",
+          "params"
+        ],
+        "type": "object"
+      },
+      "RiskRuleKind": {
+        "description": "sync rules judge each request as it happens; sweep rules run on a schedule",
+        "enum": [
+          "sync",
+          "sweep"
+        ],
+        "type": "string"
+      },
+      "RiskRuleMode": {
+        "enum": [
+          "off",
+          "observe",
+          "enforce"
+        ],
+        "type": "string"
+      },
+      "RiskSubjectKind": {
+        "enum": [
+          "ACCOUNT",
+          "IP",
+          "IP_PREFIX",
+          "DEVICE",
+          "EMAIL_DOMAIN",
+          "COHORT"
+        ],
+        "type": "string"
+      },
+      "RiskWindowsDto": {
+        "properties": {
+          "actions": {
+            "description": "Named actions that appear among the recent events of the account",
+            "items": {
+              "$ref": "#/components/schemas/RiskActionCountDto"
+            },
+            "type": "array"
+          },
+          "addresses_hour": {
+            "description": "Distinct public addresses seen in the last hour",
+            "type": "number"
+          },
+          "classes": {
+            "items": {
+              "$ref": "#/components/schemas/RiskClassCountDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "classes",
+          "actions",
+          "addresses_hour"
         ],
         "type": "object"
       },
@@ -65954,12 +67105,6 @@
             "nullable": true,
             "type": "string"
           },
-          "forbidden_email_domains": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
           "issuer": {
             "nullable": true,
             "type": "string"
@@ -67818,6 +68963,61 @@
         },
         "required": [
           "status"
+        ],
+        "type": "object"
+      },
+      "UpdateRiskPolicyDto": {
+        "properties": {
+          "high_score": {
+            "description": "Score from which an account counts as high risk; must exceed suspicious_score",
+            "maximum": 1000,
+            "minimum": 1,
+            "type": "number"
+          },
+          "hit_quiet_days": {
+            "description": "Days during which a repeated finding of the same rule and subject folds into the latest hit instead of opening a new one",
+            "maximum": 90,
+            "minimum": 1,
+            "type": "number"
+          },
+          "major_email_domains": {
+            "description": "E-mail domains of large providers that the registration rules never flag",
+            "items": {
+              "maxLength": 253,
+              "type": "string"
+            },
+            "maxItems": 500,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "retention_days": {
+            "description": "Days risk events are kept before they are pruned",
+            "maximum": 365,
+            "minimum": 1,
+            "type": "number"
+          },
+          "rules": {
+            "description": "Mode and parameters per rule; a rule left out falls back to its defaults",
+            "items": {
+              "$ref": "#/components/schemas/RiskRuleInputDto"
+            },
+            "type": "array",
+            "uniqueItems": true
+          },
+          "suspicious_score": {
+            "description": "Score from which an account counts as suspicious",
+            "maximum": 1000,
+            "minimum": 1,
+            "type": "number"
+          }
+        },
+        "required": [
+          "retention_days",
+          "suspicious_score",
+          "high_score",
+          "hit_quiet_days",
+          "major_email_domains",
+          "rules"
         ],
         "type": "object"
       },
@@ -82409,6 +83609,477 @@
         },
         "tags": [
           "admin/release-notes"
+        ]
+      }
+    },
+    "/api/v3/admin/risk/accounts/{id}": {
+      "get": {
+        "operationId": "AdminRiskAccountController_detail",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiskAccountDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/risk"
+        ]
+      }
+    },
+    "/api/v3/admin/risk/hits": {
+      "get": {
+        "operationId": "AdminRiskHitController_list",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/RiskHitStatus"
+            }
+          },
+          {
+            "description": "Key of the rule that produced the hit",
+            "in": "query",
+            "name": "rule",
+            "required": false,
+            "schema": {
+              "maxLength": 64,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "mode",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/RiskHitMode"
+            }
+          },
+          {
+            "in": "query",
+            "name": "subject_kind",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/RiskSubjectKind"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "$ref": "#/components/schemas/RiskHitItemDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageMetaDto"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "meta"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/risk"
+        ]
+      }
+    },
+    "/api/v3/admin/risk/hits/{id}": {
+      "get": {
+        "operationId": "AdminRiskHitController_detail",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiskHitDetailDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/risk"
+        ]
+      }
+    },
+    "/api/v3/admin/risk/hits/{id}/accounts": {
+      "get": {
+        "operationId": "AdminRiskHitController_accounts",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "$ref": "#/components/schemas/RiskHitAccountDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageMetaDto"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "meta"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/risk"
+        ]
+      }
+    },
+    "/api/v3/admin/risk/hits/{id}/confirm": {
+      "post": {
+        "operationId": "AdminRiskHitController_confirm",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiskHitConfirmDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/risk"
+        ]
+      }
+    },
+    "/api/v3/admin/risk/hits/{id}/dismiss": {
+      "post": {
+        "operationId": "AdminRiskHitController_dismiss",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiskHitDismissDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/risk"
+        ]
+      }
+    },
+    "/api/v3/admin/risk/lists": {
+      "get": {
+        "operationId": "AdminRiskListController_list",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/RiskSubjectKind"
+            }
+          },
+          {
+            "in": "query",
+            "name": "list",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/RiskListKind"
+            }
+          },
+          {
+            "description": "Text to look for within the listed value",
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "maxLength": 255,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "$ref": "#/components/schemas/RiskListEntryDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageMetaDto"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "meta"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/risk"
+        ]
+      },
+      "post": {
+        "operationId": "AdminRiskListController_add",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRiskListEntryDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiskListEntryDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/risk"
+        ]
+      }
+    },
+    "/api/v3/admin/risk/lists/{id}": {
+      "delete": {
+        "operationId": "AdminRiskListController_remove",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiskListRemovedDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/risk"
+        ]
+      }
+    },
+    "/api/v3/admin/risk/policy": {
+      "get": {
+        "operationId": "AdminRiskPolicyController_get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiskPolicyDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/risk"
+        ]
+      },
+      "put": {
+        "operationId": "AdminRiskPolicyController_update",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRiskPolicyDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiskPolicyDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/risk"
         ]
       }
     },
@@ -99032,6 +100703,61 @@
         },
         "tags": [
           "InternalReleases"
+        ]
+      }
+    },
+    "/api/v3/internal/risk/events": {
+      "post": {
+        "operationId": "InternalRiskController_record",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountEventDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "InternalRisk"
+        ]
+      }
+    },
+    "/api/v3/internal/risk/registration/check": {
+      "post": {
+        "operationId": "InternalRiskController_checkRegistration",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrationCheckDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistrationVerdictDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "InternalRisk"
         ]
       }
     },

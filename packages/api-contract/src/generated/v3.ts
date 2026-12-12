@@ -3861,6 +3861,150 @@ export interface paths {
         patch: operations["AdminReleaseNotesController_update"];
         trace?: never;
     };
+    "/api/v3/admin/risk/accounts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRiskAccountController_detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/risk/hits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRiskHitController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/risk/hits/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRiskHitController_detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/risk/hits/{id}/accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRiskHitController_accounts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/risk/hits/{id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminRiskHitController_confirm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/risk/hits/{id}/dismiss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminRiskHitController_dismiss"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/risk/lists": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRiskListController_list"];
+        put?: never;
+        post: operations["AdminRiskListController_add"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/risk/lists/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["AdminRiskListController_remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/risk/policy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRiskPolicyController_get"];
+        put: operations["AdminRiskPolicyController_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/search/engine": {
         parameters: {
             query?: never;
@@ -9567,6 +9711,38 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["InternalReleasesController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/internal/risk/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["InternalRiskController_record"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/internal/risk/registration/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["InternalRiskController_checkRegistration"];
         delete?: never;
         options?: never;
         head?: never;
@@ -17155,6 +17331,14 @@ export interface components {
             /** @enum {string} */
             result: "ok" | "unset" | "rejected" | "failed";
         };
+        AccountEventDto: {
+            account_id?: number | null;
+            /** @enum {string} */
+            action: "account.code.request" | "account.register" | "account.register.fail" | "account.login" | "account.login.fail" | "account.password_reset.request" | "account.password_reset";
+            ip?: string | null;
+            method?: string | null;
+            user_agent?: string | null;
+        };
         AddAiModelRouteDto: {
             /** @description USD per million tokens */
             input_price?: number;
@@ -17385,7 +17569,6 @@ export interface components {
             email_provider_endpoint: string | null;
             email_sender_address: string | null;
             email_sender_name: string | null;
-            forbidden_email_domains: string[];
             issuer: string | null;
             /** @description Object storage key of the light sign-in background */
             login_background: string | null;
@@ -21713,6 +21896,19 @@ export interface components {
                 [key: string]: unknown;
             };
             note?: string | null;
+        };
+        CreateRiskListEntryDto: {
+            /**
+             * Format: date-time
+             * @description When the entry stops applying; omitted or null keeps it until removed
+             */
+            expires_at?: string | null;
+            /** @description Kind of the listed value; COHORT is refused because no check reads it */
+            kind: components["schemas"]["RiskSubjectKind"];
+            list: components["schemas"]["RiskListKind"];
+            reason?: string | null;
+            /** @description Account id, IP address, IP prefix as recorded (203.0.113.0/24 or 2001:db8:1::/48), device id, or e-mail domain */
+            value: string;
         };
         CreateRunAllowanceDto: {
             /**
@@ -30272,6 +30468,7 @@ export interface components {
             email: string;
             is_bot?: boolean;
             nickname?: string;
+            registration?: components["schemas"]["RegistrationContextDto"];
             sub: number;
             username: string;
         };
@@ -30874,6 +31071,24 @@ export interface components {
             post_ids?: number[];
             producer_ids?: number[];
         };
+        RegistrationCheckDto: {
+            /** Format: email */
+            email: string;
+            ip?: string | null;
+            /** @enum {string} */
+            scene: "register" | "email_change";
+            user_agent?: string | null;
+        };
+        RegistrationContextDto: {
+            ip?: string | null;
+            method: string;
+            user_agent?: string | null;
+        };
+        RegistrationVerdictDto: {
+            allowed: boolean;
+            /** @description Biz code the identity service raises when the registration is refused */
+            code: string | null;
+        };
         ReindexResultDto: {
             enqueued: boolean;
         };
@@ -31217,6 +31432,285 @@ export interface components {
         };
         RevokeLotteryWinnerDto: {
             note: string;
+        };
+        RiskAccountDto: {
+            account_id: number;
+            /** @description The 50 most recent risk events, newest first */
+            events: components["schemas"]["RiskEventDto"][];
+            /** @description The 20 most recent hits, newest first */
+            hits: components["schemas"]["RiskHitItemDto"][];
+            level: components["schemas"]["RiskLevel"];
+            /** @description Unexpired reasons only */
+            reasons: components["schemas"]["RiskReasonDto"][];
+            registration: components["schemas"]["RiskRegistrationDto"] | null;
+            /** @description Sum of the scores of the unexpired reasons */
+            score: number;
+            windows: components["schemas"]["RiskWindowsDto"];
+        };
+        /** @enum {string} */
+        RiskActionClass: "ACCOUNT" | "CONSUME" | "BENEFIT" | "PUBLISH" | "SIGNAL" | "COLLAB" | "REPORT" | "READ" | "SELF";
+        RiskActionCountDto: {
+            action: string;
+            /** @description Actions in the last 24 hours */
+            day: number;
+            /** @description Actions in the last hour */
+            hour: number;
+            /** @description Distinct subjects of the action since the start of the previous UTC day */
+            subjects_day: number;
+        };
+        RiskAppliedDto: {
+            /** @description Accounts banned through the identity service */
+            banned: number[];
+            /** @description E-mail domain put on the block list */
+            blocked: string | null;
+            failed: components["schemas"]["RiskAppliedFailureDto"][];
+            /** @description Accounts whose risk level was raised */
+            raised: number[];
+            /** @description Accounts left alone because they are allow-listed */
+            skipped: number[];
+        };
+        RiskAppliedFailureDto: {
+            account_id: number;
+            error: string;
+            /**
+             * @description Step that failed for the account
+             * @enum {string}
+             */
+            step: "raise" | "ban";
+        };
+        RiskClassCountDto: {
+            action_class: components["schemas"]["RiskActionClass"];
+            /** @description Actions in the last 24 hours */
+            day: number;
+            /** @description Actions in the last hour */
+            hour: number;
+        };
+        /** @enum {string} */
+        RiskDecision: "ALLOW" | "CHALLENGE" | "REVIEW" | "DENY";
+        /** @enum {string} */
+        RiskEntrySource: "MANUAL" | "RULE";
+        RiskEventDto: {
+            action: string;
+            action_class: components["schemas"]["RiskActionClass"];
+            decision: components["schemas"]["RiskDecision"];
+            device_id: string | null;
+            /** @description Event id; a string because the column is a 64-bit integer */
+            id: string;
+            ip: string | null;
+            /** Format: date-time */
+            occurred_at: string;
+            subject: string | null;
+            user_agent: string | null;
+        };
+        RiskHitAccountDto: {
+            /** @description Avatar */
+            avatar: components["schemas"]["MediaAssetDto"] | null;
+            /**
+             * Format: date-time
+             * @description When the account registered
+             */
+            created_at: string;
+            /** @description Badges worn now */
+            equipped_badges: components["schemas"]["EquippedBadgeDto"][];
+            /** @description Avatar frame worn now */
+            equipped_frame: components["schemas"]["EquippedFrameDto"] | null;
+            /** @description User ID */
+            id: number;
+            /** @description Username */
+            name: string;
+            /** @description Nickname */
+            nickname: string | null;
+            /** @description Sign-up context; null when none was recorded for the account */
+            registration: components["schemas"]["RiskRegistrationDto"] | null;
+            /**
+             * @description User role
+             * @enum {string}
+             */
+            role: "USER" | "ADMIN" | "SUPER_ADMIN";
+            status: components["schemas"]["UserStatus"];
+        };
+        RiskHitConfirmDto: {
+            applied: components["schemas"]["RiskAppliedDto"];
+            id: number;
+            status: components["schemas"]["RiskHitStatus"];
+        };
+        RiskHitDetailDto: {
+            /** @description Number of accounts linked to the hit */
+            account_count: number;
+            /** @description Consequences currently in force; null if none were ever applied */
+            applied: components["schemas"]["RiskAppliedDto"] | null;
+            /**
+             * Format: date-time
+             * @description When consequences were last applied; null if none were ever applied
+             */
+            applied_at: string | null;
+            /** Format: date-time */
+            created_at: string;
+            decision: components["schemas"]["RiskDecision"];
+            /** @description What the rule observed when it produced the hit */
+            evidence: {
+                [key: string]: unknown;
+            };
+            id: number;
+            level: components["schemas"]["RiskLevel"] | null;
+            /** @description List entries the hit created; dismissing the hit removes them */
+            list_entries: components["schemas"]["RiskListEntryDto"][];
+            /** @description OBSERVE only records the hit; ENFORCE applied consequences when it was found */
+            mode: components["schemas"]["RiskHitMode"];
+            /** Format: date-time */
+            resolved_at: string | null;
+            /** @description Admin who confirmed or dismissed */
+            resolved_by: components["schemas"]["UserRefDto"] | null;
+            /** @description Key of the rule that produced the hit */
+            rule: string;
+            score: number;
+            status: components["schemas"]["RiskHitStatus"];
+            /** @description Account id, address, e-mail domain or cohort key the hit is about */
+            subject_key: string;
+            subject_kind: components["schemas"]["RiskSubjectKind"];
+            /** Format: date-time */
+            updated_at: string;
+        };
+        RiskHitDismissDto: {
+            /** @description Accounts whose risk level could not be taken back */
+            failed: number[];
+            id: number;
+            /** @description Accounts whose raised risk level was taken back */
+            lowered: number[];
+            /** @description Number of list entries of the hit that were removed */
+            removed_entries: number;
+            status: components["schemas"]["RiskHitStatus"];
+            /** @description Accounts the hit banned; dismissing does not lift a ban, so these stay banned until unbanned by hand */
+            still_banned: number[];
+        };
+        RiskHitItemDto: {
+            /** @description Number of accounts linked to the hit */
+            account_count: number;
+            /**
+             * Format: date-time
+             * @description When consequences were last applied; null if none were ever applied
+             */
+            applied_at: string | null;
+            /** Format: date-time */
+            created_at: string;
+            decision: components["schemas"]["RiskDecision"];
+            id: number;
+            level: components["schemas"]["RiskLevel"] | null;
+            /** @description OBSERVE only records the hit; ENFORCE applied consequences when it was found */
+            mode: components["schemas"]["RiskHitMode"];
+            /** @description Key of the rule that produced the hit */
+            rule: string;
+            score: number;
+            status: components["schemas"]["RiskHitStatus"];
+            /** @description Account id, address, e-mail domain or cohort key the hit is about */
+            subject_key: string;
+            subject_kind: components["schemas"]["RiskSubjectKind"];
+            /** Format: date-time */
+            updated_at: string;
+        };
+        /**
+         * @description OBSERVE only records the hit; ENFORCE applied consequences when it was found
+         * @enum {string}
+         */
+        RiskHitMode: "OBSERVE" | "ENFORCE";
+        /** @enum {string} */
+        RiskHitStatus: "OPEN" | "CONFIRMED" | "DISMISSED";
+        /** @enum {string} */
+        RiskLevel: "NORMAL" | "SUSPICIOUS" | "HIGH";
+        RiskListEntryDto: {
+            /** Format: date-time */
+            created_at: string;
+            /** @description Admin who added the entry; null when a rule added it */
+            created_by: components["schemas"]["UserRefDto"] | null;
+            /**
+             * Format: date-time
+             * @description When the entry stops applying; null keeps it until removed
+             */
+            expires_at: string | null;
+            /** @description Hit whose consequences listed the value; dismissing that hit removes the entry */
+            hit_id: number | null;
+            id: number;
+            kind: components["schemas"]["RiskSubjectKind"];
+            list: components["schemas"]["RiskListKind"];
+            /** @description Reason the admin gave, or the key of the rule that listed the value */
+            reason: string | null;
+            source: components["schemas"]["RiskEntrySource"];
+            /** @description Listed value, stored in lower case */
+            value: string;
+        };
+        /** @enum {string} */
+        RiskListKind: "BLOCK" | "ALLOW";
+        RiskListRemovedDto: {
+            id: number;
+        };
+        RiskPolicyDto: {
+            high_score: number;
+            hit_quiet_days: number;
+            major_email_domains: string[];
+            retention_days: number;
+            /** @description Every registered rule, in registry order */
+            rules: components["schemas"]["RiskRuleDto"][];
+            suspicious_score: number;
+        };
+        RiskReasonDto: {
+            /** Format: date-time */
+            expires_at: string;
+            hit_id: number;
+            level: components["schemas"]["RiskLevel"] | null;
+            /** @description Key of the rule whose hit raised the account */
+            rule: string;
+            score: number;
+        };
+        RiskRegistrationDto: {
+            /** @description Domain of the e-mail address the account signed up with */
+            email_domain: string;
+            /** @description Address the sign-up came from */
+            ip: string | null;
+            /** @description How the account signed up, as the identity service reported it */
+            method: string;
+            user_agent: string | null;
+        };
+        RiskRuleDto: {
+            default_mode: components["schemas"]["RiskRuleMode"];
+            default_params: {
+                [key: string]: number;
+            };
+            key: string;
+            /** @description sync rules judge each request as it happens; sweep rules run on a schedule */
+            kind: components["schemas"]["RiskRuleKind"];
+            mode: components["schemas"]["RiskRuleMode"];
+            /** @description Parameters in force: the defaults with the saved overrides applied */
+            params: {
+                [key: string]: number;
+            };
+        };
+        RiskRuleInputDto: {
+            /**
+             * @description Key of a registered rule
+             * @enum {string}
+             */
+            key: "account.address_churn" | "consume.unattended" | "consume.velocity" | "account.new_burst" | "register.domain_velocity" | "cohort.collective_consumption" | "address.account_fanout" | "global.new_account_consumption";
+            mode: components["schemas"]["RiskRuleMode"];
+            /** @description Integer overrides of parameters the rule defines: ttl_hours, the hours an account keeps the reason a hit of the rule gives it, from 1 to 8760; any other from 1 to 1000000. An omitted parameter keeps its default */
+            params: {
+                [key: string]: number;
+            };
+        };
+        /**
+         * @description sync rules judge each request as it happens; sweep rules run on a schedule
+         * @enum {string}
+         */
+        RiskRuleKind: "sync" | "sweep";
+        /** @enum {string} */
+        RiskRuleMode: "off" | "observe" | "enforce";
+        /** @enum {string} */
+        RiskSubjectKind: "ACCOUNT" | "IP" | "IP_PREFIX" | "DEVICE" | "EMAIL_DOMAIN" | "COHORT";
+        RiskWindowsDto: {
+            /** @description Named actions that appear among the recent events of the account */
+            actions: components["schemas"]["RiskActionCountDto"][];
+            /** @description Distinct public addresses seen in the last hour */
+            addresses_hour: number;
+            classes: components["schemas"]["RiskClassCountDto"][];
         };
         RollbackEditsDto: {
             editor_id: number;
@@ -33856,7 +34350,6 @@ export interface components {
             email_provider_endpoint?: string | null;
             email_sender_address?: string | null;
             email_sender_name?: string | null;
-            forbidden_email_domains?: string[];
             issuer?: string | null;
             /** @description Object storage key of the light sign-in background */
             login_background?: string | null;
@@ -34341,6 +34834,20 @@ export interface components {
             process_comments?: string | null;
             /** @enum {string} */
             status: "PENDING" | "RESOLVED" | "DISMISSED";
+        };
+        UpdateRiskPolicyDto: {
+            /** @description Score from which an account counts as high risk; must exceed suspicious_score */
+            high_score: number;
+            /** @description Days during which a repeated finding of the same rule and subject folds into the latest hit instead of opening a new one */
+            hit_quiet_days: number;
+            /** @description E-mail domains of large providers that the registration rules never flag */
+            major_email_domains: string[];
+            /** @description Days risk events are kept before they are pruned */
+            retention_days: number;
+            /** @description Mode and parameters per rule; a rule left out falls back to its defaults */
+            rules: components["schemas"]["RiskRuleInputDto"][];
+            /** @description Score from which an account counts as suspicious */
+            suspicious_score: number;
         };
         UpdateRunInboxDto: {
             /** @description The attachments the waiting message keeps or gains, in place of its current ones */
@@ -42231,6 +42738,262 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AdminReleaseNoteDto"];
+                };
+            };
+        };
+    };
+    AdminRiskAccountController_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskAccountDto"];
+                };
+            };
+        };
+    };
+    AdminRiskHitController_list: {
+        parameters: {
+            query: {
+                status?: components["schemas"]["RiskHitStatus"];
+                /** @description Key of the rule that produced the hit */
+                rule?: string;
+                mode?: components["schemas"]["RiskHitMode"];
+                subject_kind?: components["schemas"]["RiskSubjectKind"];
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["RiskHitItemDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    AdminRiskHitController_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskHitDetailDto"];
+                };
+            };
+        };
+    };
+    AdminRiskHitController_accounts: {
+        parameters: {
+            query: {
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["RiskHitAccountDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    AdminRiskHitController_confirm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskHitConfirmDto"];
+                };
+            };
+        };
+    };
+    AdminRiskHitController_dismiss: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskHitDismissDto"];
+                };
+            };
+        };
+    };
+    AdminRiskListController_list: {
+        parameters: {
+            query: {
+                kind?: components["schemas"]["RiskSubjectKind"];
+                list?: components["schemas"]["RiskListKind"];
+                /** @description Text to look for within the listed value */
+                q?: string;
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["RiskListEntryDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    AdminRiskListController_add: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateRiskListEntryDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskListEntryDto"];
+                };
+            };
+        };
+    };
+    AdminRiskListController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskListRemovedDto"];
+                };
+            };
+        };
+    };
+    AdminRiskPolicyController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskPolicyDto"];
+                };
+            };
+        };
+    };
+    AdminRiskPolicyController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateRiskPolicyDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskPolicyDto"];
                 };
             };
         };
@@ -51900,6 +52663,50 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["InternalReleaseNoteDto"];
+                };
+            };
+        };
+    };
+    InternalRiskController_record: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AccountEventDto"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    InternalRiskController_checkRegistration: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegistrationCheckDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegistrationVerdictDto"];
                 };
             };
         };
