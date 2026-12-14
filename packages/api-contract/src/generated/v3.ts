@@ -4021,6 +4021,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/risk/metrics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRiskMetricController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/risk/policy": {
         parameters: {
             query?: never;
@@ -31975,6 +31991,27 @@ export interface components {
         RiskListRemovedDto: {
             id: number;
         };
+        RiskMetricDto: {
+            /** @description What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first hit falls in the week; discovery.samples, those of them with recorded actions before that hit, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first hit; missed.accounts, accounts banned or restricted by hand in the week without any earlier hit */
+            metric: components["schemas"]["RiskMetricKey"];
+            /** @description Rule key for rule.*, action class for blocked.*, and an empty string for a value of the whole week */
+            scope: string;
+            value: number;
+        };
+        /**
+         * @description What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first hit falls in the week; discovery.samples, those of them with recorded actions before that hit, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first hit; missed.accounts, accounts banned or restricted by hand in the week without any earlier hit
+         * @enum {string}
+         */
+        RiskMetricKey: "blocked.denied" | "blocked.limited" | "blocked.challenge_failed" | "challenge.passed" | "challenge.failed" | "rule.hits" | "rule.confirmed" | "rule.dismissed" | "discovery.accounts" | "discovery.samples" | "discovery.actions" | "discovery.hours" | "missed.accounts";
+        RiskMetricWeekDto: {
+            /** @description Values stored for the week; empty when the week has not been computed, and a scoped value that would be zero is left out */
+            metrics: components["schemas"]["RiskMetricDto"][];
+            /**
+             * Format: date
+             * @description Monday that starts the Beijing week
+             */
+            week: string;
+        };
         /**
          * @description The outcome so far; a refused action is already recorded, an allowed one is handed back with the result
          * @enum {string}
@@ -43603,6 +43640,28 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RiskListRemovedDto"];
+                };
+            };
+        };
+    };
+    AdminRiskMetricController_list: {
+        parameters: {
+            query?: {
+                /** @description How many of the latest completed Beijing weeks to return */
+                weeks?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskMetricWeekDto"][];
                 };
             };
         };
