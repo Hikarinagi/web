@@ -3925,6 +3925,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/risk/enforcements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRiskEnforcementController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/risk/hits": {
         parameters: {
             query?: never;
@@ -31859,9 +31875,14 @@ export interface components {
              */
             expires_at: string | null;
             id: number;
+            /**
+             * Format: date-time
+             * @description When the account was sent a system message about the enforcement; null when not
+             */
+            notified_at: string | null;
             /** @description Reasons the system decided, rendered, followed by the reason an admin wrote */
             reasons: string[];
-            /** @description Why the enforcement was revoked; SUPERSEDED means a later hit of the same rule took its place */
+            /** @description Why the enforcement was revoked; SUPERSEDED means a later enforcement of the same kind on the same account or content took its place, AUTHOR_CLEARED that content held for its author was released once the author was back to normal */
             revoke_cause: components["schemas"]["RiskRevokeCause"] | null;
             /** @description Reason the revoking admin wrote */
             revoke_reason: string | null;
@@ -31872,7 +31893,7 @@ export interface components {
             /** @description Key of the rule that applied or proposed the enforcement */
             rule: string | null;
             target_id: string | null;
-            /** @description Type of the content the enforcement applies to; null when it applies to the account */
+            /** @description Type of the content the enforcement applies to, whose author the account is; null when it applies to the account itself */
             target_type: string | null;
         };
         /** @enum {string} */
@@ -32320,10 +32341,10 @@ export interface components {
             violation: number;
         };
         /**
-         * @description Why the enforcement was revoked; SUPERSEDED means a later hit of the same rule took its place
+         * @description Why the enforcement was revoked; SUPERSEDED means a later enforcement of the same kind on the same account or content took its place, AUTHOR_CLEARED that content held for its author was released once the author was back to normal
          * @enum {string}
          */
-        RiskRevokeCause: "MANUAL" | "HIT_DISMISSED" | "APPEAL_UPHELD" | "SUPERSEDED";
+        RiskRevokeCause: "MANUAL" | "HIT_DISMISSED" | "APPEAL_UPHELD" | "SUPERSEDED" | "AUTHOR_CLEARED";
         RiskRuleDto: {
             /** @description Kind of wrongdoing the rule detects, which sets the false rate it may have */
             category: components["schemas"]["RiskCategory"];
@@ -43534,6 +43555,37 @@ export interface operations {
             path: {
                 id: number;
             };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["RiskEnforcementDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    AdminRiskEnforcementController_list: {
+        parameters: {
+            query: {
+                /** @description true lists only enforcements in force, false only those revoked or expired; left out lists both */
+                active?: boolean;
+                /** @description Type of the content, such as post, comment or epub_correction */
+                target_type: string;
+                /** @description Id of the content */
+                target_id: string;
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
             cookie?: never;
         };
         requestBody?: never;

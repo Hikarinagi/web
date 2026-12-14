@@ -56330,6 +56330,12 @@
           "id": {
             "type": "number"
           },
+          "notified_at": {
+            "description": "When the account was sent a system message about the enforcement; null when not",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
           "reasons": {
             "description": "Reasons the system decided, rendered, followed by the reason an admin wrote",
             "items": {
@@ -56343,7 +56349,7 @@
                 "$ref": "#/components/schemas/RiskRevokeCause"
               }
             ],
-            "description": "Why the enforcement was revoked; SUPERSEDED means a later hit of the same rule took its place",
+            "description": "Why the enforcement was revoked; SUPERSEDED means a later enforcement of the same kind on the same account or content took its place, AUTHOR_CLEARED that content held for its author was released once the author was back to normal",
             "nullable": true
           },
           "revoke_reason": {
@@ -56376,7 +56382,7 @@
             "type": "string"
           },
           "target_type": {
-            "description": "Type of the content the enforcement applies to; null when it applies to the account",
+            "description": "Type of the content the enforcement applies to, whose author the account is; null when it applies to the account itself",
             "nullable": true,
             "type": "string"
           }
@@ -56395,6 +56401,7 @@
           "detail",
           "actor",
           "rule",
+          "notified_at",
           "expires_at",
           "revoked_at",
           "revoked_by",
@@ -57873,12 +57880,13 @@
         "type": "object"
       },
       "RiskRevokeCause": {
-        "description": "Why the enforcement was revoked; SUPERSEDED means a later hit of the same rule took its place",
+        "description": "Why the enforcement was revoked; SUPERSEDED means a later enforcement of the same kind on the same account or content took its place, AUTHOR_CLEARED that content held for its author was released once the author was back to normal",
         "enum": [
           "MANUAL",
           "HIT_DISMISSED",
           "APPEAL_UPHELD",
-          "SUPERSEDED"
+          "SUPERSEDED",
+          "AUTHOR_CLEARED"
         ],
         "type": "string"
       },
@@ -85314,6 +85322,93 @@
             "required": false,
             "schema": {
               "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "$ref": "#/components/schemas/RiskEnforcementDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageMetaDto"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "meta"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/risk"
+        ]
+      }
+    },
+    "/api/v3/admin/risk/enforcements": {
+      "get": {
+        "operationId": "AdminRiskEnforcementController_list",
+        "parameters": [
+          {
+            "description": "true lists only enforcements in force, false only those revoked or expired; left out lists both",
+            "in": "query",
+            "name": "active",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Type of the content, such as post, comment or epub_correction",
+            "in": "query",
+            "name": "target_type",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Id of the content",
+            "in": "query",
+            "name": "target_id",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "type": "string"
             }
           },
           {
