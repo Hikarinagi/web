@@ -20335,7 +20335,7 @@ export interface components {
             id: number;
             reasons: string[];
             /** @enum {string} */
-            status: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED";
+            status: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED" | "HELD";
             target_id: number;
             target_type: string;
         };
@@ -21456,7 +21456,7 @@ export interface components {
             id: number;
             reasons: string[];
             /** @enum {string} */
-            status: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED";
+            status: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED" | "HELD";
         };
         ContentPreviewResultDto: {
             content_meta: components["schemas"]["ContentMetaResDto"];
@@ -23485,7 +23485,7 @@ export interface components {
             id: number;
             reasons: string[];
             /** @enum {string} */
-            status: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED";
+            status: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED" | "HELD";
         };
         EpubResourceSeriesDto: {
             id: number | null;
@@ -23514,7 +23514,7 @@ export interface components {
             reasons: string[];
             reviewer: components["schemas"]["UserRefDto"] | null;
             /** @enum {string} */
-            status: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED";
+            status: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED" | "HELD";
             submitter: components["schemas"]["UserRefDto"];
             volume: components["schemas"]["EpubReviewDetailVolumeDto"];
         };
@@ -23533,7 +23533,7 @@ export interface components {
             reasons: string[];
             reviewer: components["schemas"]["UserRefDto"] | null;
             /** @enum {string} */
-            status: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED";
+            status: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED" | "HELD";
             submitter: components["schemas"]["UserRefDto"];
             volume: components["schemas"]["EpubReviewVolumeDto"];
         };
@@ -28142,7 +28142,7 @@ export interface components {
             created_before?: string;
             reasons?: string[];
             /** @enum {string} */
-            status?: "FAILED" | "REJECTED" | "PASSED" | "PENDING" | "RUNNING" | "NEEDS_HUMAN";
+            status?: "FAILED" | "REJECTED" | "PASSED" | "PENDING" | "RUNNING" | "NEEDS_HUMAN" | "HELD";
             target_type?: string;
         };
         ModerationBulkDto: {
@@ -28193,7 +28193,7 @@ export interface components {
             /** Format: date-time */
             started_at: string | null;
             /** @enum {string} */
-            status: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED";
+            status: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED" | "HELD";
             target_id: number;
             target_type: string;
             verdict: {
@@ -28216,7 +28216,7 @@ export interface components {
             /** Format: date-time */
             started_at: string | null;
             /** @enum {string} */
-            status: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED";
+            status: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED" | "HELD";
             target_id: number;
             target_type: string;
         };
@@ -28234,7 +28234,7 @@ export interface components {
             silent_reject_confidence: number;
         };
         /** @enum {string} */
-        ModerationStatus: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED";
+        ModerationStatus: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED" | "HELD";
         ModerationStatusCountDto: {
             count: number;
             status: string;
@@ -28874,7 +28874,7 @@ export interface components {
             id: number;
             reasons: string[];
             /** @enum {string} */
-            status: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED";
+            status: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED" | "HELD";
             submitter: components["schemas"]["UserRefDto"];
         };
         NovelVolumeStatusCountsDto: {

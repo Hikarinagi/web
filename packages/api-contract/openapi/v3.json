@@ -11682,7 +11682,8 @@
               "PASSED",
               "REJECTED",
               "NEEDS_HUMAN",
-              "FAILED"
+              "FAILED",
+              "HELD"
             ],
             "type": "string"
           },
@@ -16372,7 +16373,8 @@
               "PASSED",
               "REJECTED",
               "NEEDS_HUMAN",
-              "FAILED"
+              "FAILED",
+              "HELD"
             ],
             "type": "string"
           }
@@ -24237,7 +24239,8 @@
               "PASSED",
               "REJECTED",
               "NEEDS_HUMAN",
-              "FAILED"
+              "FAILED",
+              "HELD"
             ],
             "type": "string"
           }
@@ -24356,7 +24359,8 @@
               "PASSED",
               "REJECTED",
               "NEEDS_HUMAN",
-              "FAILED"
+              "FAILED",
+              "HELD"
             ],
             "type": "string"
           },
@@ -24443,7 +24447,8 @@
               "PASSED",
               "REJECTED",
               "NEEDS_HUMAN",
-              "FAILED"
+              "FAILED",
+              "HELD"
             ],
             "type": "string"
           },
@@ -42375,7 +42380,8 @@
               "PASSED",
               "PENDING",
               "RUNNING",
-              "NEEDS_HUMAN"
+              "NEEDS_HUMAN",
+              "HELD"
             ],
             "type": "string"
           },
@@ -42583,7 +42589,8 @@
               "PASSED",
               "REJECTED",
               "NEEDS_HUMAN",
-              "FAILED"
+              "FAILED",
+              "HELD"
             ],
             "type": "string"
           },
@@ -42688,7 +42695,8 @@
               "PASSED",
               "REJECTED",
               "NEEDS_HUMAN",
-              "FAILED"
+              "FAILED",
+              "HELD"
             ],
             "type": "string"
           },
@@ -42776,7 +42784,8 @@
           "PASSED",
           "REJECTED",
           "NEEDS_HUMAN",
-          "FAILED"
+          "FAILED",
+          "HELD"
         ],
         "type": "string"
       },
@@ -45179,7 +45188,8 @@
               "PASSED",
               "REJECTED",
               "NEEDS_HUMAN",
-              "FAILED"
+              "FAILED",
+              "HELD"
             ],
             "type": "string"
           },
