@@ -18539,6 +18539,51 @@
         ],
         "type": "object"
       },
+      "CreateRiskReplayDto": {
+        "properties": {
+          "params": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Integer overrides of parameters the rule defines, with the same bounds as in the policy; an omitted parameter takes the value in force",
+            "type": "object"
+          },
+          "rule": {
+            "description": "Key of the registered rule to replay",
+            "enum": [
+              "account.address_churn",
+              "consume.unattended",
+              "consume.velocity",
+              "account.new_burst",
+              "login.address_failures",
+              "login.account_failures",
+              "register.domain_velocity",
+              "cohort.collective_consumption",
+              "address.account_fanout",
+              "device.account_fanout",
+              "global.new_account_consumption",
+              "principal.size"
+            ],
+            "type": "string"
+          },
+          "since": {
+            "description": "Start of the history to replay",
+            "format": "date-time",
+            "type": "string"
+          },
+          "until": {
+            "description": "End of the history to replay; later than since, at most 90 days after it, and not later than now",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rule",
+          "since",
+          "until"
+        ],
+        "type": "object"
+      },
       "CreateRiskSharedDto": {
         "properties": {
           "kind": {
@@ -55691,6 +55736,22 @@
         ],
         "type": "object"
       },
+      "ReviewRiskReplayHitDto": {
+        "properties": {
+          "verdict": {
+            "description": "What the reviewer found the subject to be",
+            "enum": [
+              "VIOLATION",
+              "NORMAL"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "verdict"
+        ],
+        "type": "object"
+      },
       "RevisionComparisonDto": {
         "properties": {
           "deleted": {
@@ -56100,6 +56161,28 @@
         ],
         "type": "object"
       },
+      "RiskCategory": {
+        "description": "Category of the rule that produced the hit; null for hits found before categories",
+        "enum": [
+          "MULTI_ACCOUNT",
+          "RING",
+          "MASS_SIGNUP",
+          "SCRAPING",
+          "AUTOMATION",
+          "ANOMALY",
+          "SPAM",
+          "SEXUAL",
+          "ABUSE",
+          "LOW_QUALITY",
+          "VANDALISM",
+          "CREDENTIAL_STUFFING",
+          "REPORT_ABUSE",
+          "LIST",
+          "MANUAL",
+          "GLOBAL"
+        ],
+        "type": "string"
+      },
       "RiskChallengeDto": {
         "properties": {
           "endpoint": {
@@ -56389,6 +56472,15 @@
             "nullable": true,
             "type": "string"
           },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskCategory"
+              }
+            ],
+            "description": "Category of the rule that produced the hit; null for hits found before categories",
+            "nullable": true
+          },
           "created_at": {
             "format": "date-time",
             "type": "string"
@@ -56482,6 +56574,7 @@
           "mode",
           "subject_kind",
           "subject_key",
+          "category",
           "level",
           "decision",
           "score",
@@ -56558,6 +56651,15 @@
             "nullable": true,
             "type": "string"
           },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskCategory"
+              }
+            ],
+            "description": "Category of the rule that produced the hit; null for hits found before categories",
+            "nullable": true
+          },
           "created_at": {
             "format": "date-time",
             "type": "string"
@@ -56624,6 +56726,7 @@
           "mode",
           "subject_kind",
           "subject_key",
+          "category",
           "level",
           "decision",
           "score",
@@ -56680,6 +56783,15 @@
           "value"
         ],
         "type": "object"
+      },
+      "RiskLabel": {
+        "description": "Standing of the subject when the replay finished, from its accounts",
+        "enum": [
+          "VIOLATION",
+          "NORMAL",
+          "UNKNOWN"
+        ],
+        "type": "string"
       },
       "RiskLevel": {
         "enum": [
@@ -56814,6 +56926,9 @@
             },
             "type": "array"
           },
+          "promotion": {
+            "$ref": "#/components/schemas/RiskPromotionPolicyDto"
+          },
           "retention_days": {
             "type": "number"
           },
@@ -56840,7 +56955,8 @@
           "hit_quiet_days",
           "connection_limit",
           "major_email_domains",
-          "rules"
+          "rules",
+          "promotion"
         ],
         "type": "object"
       },
@@ -57050,6 +57166,171 @@
         ],
         "type": "object"
       },
+      "RiskPromotionDto": {
+        "properties": {
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskCategory"
+              }
+            ]
+          },
+          "false_rate": {
+            "description": "Normal hits as a percentage of all hits; null without hits",
+            "nullable": true,
+            "type": "number"
+          },
+          "false_rate_limit": {
+            "description": "Highest false_rate the category of the rule allows",
+            "type": "number"
+          },
+          "fresh_days": {
+            "type": "number"
+          },
+          "hits": {
+            "description": "Subjects that replay hit",
+            "type": "number"
+          },
+          "key": {
+            "description": "Key of the rule",
+            "type": "string"
+          },
+          "min_days": {
+            "type": "number"
+          },
+          "missing": {
+            "description": "Conditions not met: replay, no completed replay with these parameters, ttl_hours aside, spans min_days and ends within fresh_days; false_rate, more of its hits were found normal than the category allows; reviews, fewer of its hits of unknown standing were reviewed than required. A replay that hit nothing has no false rate and passes",
+            "items": {
+              "$ref": "#/components/schemas/RiskPromotionGap"
+            },
+            "type": "array"
+          },
+          "normal": {
+            "description": "Of them, those known as normal or reviewed and found normal",
+            "type": "number"
+          },
+          "params": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Parameters the rule would be enforced with",
+            "type": "object"
+          },
+          "ready": {
+            "description": "Whether the rule may be switched to enforce",
+            "type": "boolean"
+          },
+          "replay_id": {
+            "description": "The latest replay that qualifies by parameters, span and age",
+            "nullable": true,
+            "type": "number"
+          },
+          "reviewed": {
+            "description": "Of them, those reviewed",
+            "type": "number"
+          },
+          "reviews_required": {
+            "description": "How many of them must have been reviewed",
+            "type": "number"
+          },
+          "unknown": {
+            "description": "Hits of unknown standing when that replay finished",
+            "type": "number"
+          }
+        },
+        "required": [
+          "key",
+          "category",
+          "params",
+          "ready",
+          "missing",
+          "replay_id",
+          "min_days",
+          "fresh_days",
+          "hits",
+          "normal",
+          "false_rate",
+          "false_rate_limit",
+          "unknown",
+          "reviewed",
+          "reviews_required"
+        ],
+        "type": "object"
+      },
+      "RiskPromotionGap": {
+        "description": "Conditions not met: replay, no completed replay with these parameters, ttl_hours aside, spans min_days and ends within fresh_days; false_rate, more of its hits were found normal than the category allows; reviews, fewer of its hits of unknown standing were reviewed than required. A replay that hit nothing has no false rate and passes",
+        "enum": [
+          "replay",
+          "false_rate",
+          "reviews"
+        ],
+        "type": "string"
+      },
+      "RiskPromotionInputDto": {
+        "properties": {
+          "false_rate": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Highest share, in percent from 0 to 100, of the hits of that replay found normal, keyed by rule category; a category left out keeps its value in force",
+            "type": "object"
+          },
+          "fresh_days": {
+            "description": "Days back from now within which the history a replay covers must end for it to back switching a rule to enforce",
+            "maximum": 365,
+            "minimum": 1,
+            "type": "number"
+          },
+          "min_days": {
+            "description": "Shortest span, in days, of a replay that can back switching a rule to enforce, at most the longest replay span",
+            "maximum": 90,
+            "minimum": 1,
+            "type": "number"
+          },
+          "reviews": {
+            "description": "Hits of unknown standing in that replay that must have been reviewed; when it has fewer, all of them",
+            "maximum": 1000,
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "min_days",
+          "fresh_days",
+          "reviews"
+        ],
+        "type": "object"
+      },
+      "RiskPromotionPolicyDto": {
+        "properties": {
+          "false_rate": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Highest share, in percent, of the hits of that replay found normal, for every rule category",
+            "type": "object"
+          },
+          "fresh_days": {
+            "description": "Days back from now within which the history a replay covers must end for it to back switching a rule to enforce",
+            "type": "number"
+          },
+          "min_days": {
+            "description": "Shortest span, in days, of a replay that can back switching a rule to enforce",
+            "type": "number"
+          },
+          "reviews": {
+            "description": "Hits of unknown standing in that replay that must have been reviewed; when it has fewer, all of them",
+            "type": "number"
+          }
+        },
+        "required": [
+          "min_days",
+          "fresh_days",
+          "reviews",
+          "false_rate"
+        ],
+        "type": "object"
+      },
       "RiskReasonDto": {
         "properties": {
           "expires_at": {
@@ -57118,8 +57399,249 @@
         ],
         "type": "object"
       },
+      "RiskReplayDto": {
+        "properties": {
+          "actor": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserRefDto"
+              }
+            ],
+            "description": "Admin who started the replay; null when an operator script ran it",
+            "nullable": true,
+            "type": "object"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "error": {
+            "description": "Why the replay failed",
+            "nullable": true,
+            "type": "string"
+          },
+          "finished_at": {
+            "description": "When the replay completed or failed",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "type": "number"
+          },
+          "params": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Parameters the rule was replayed with",
+            "type": "object"
+          },
+          "rule": {
+            "description": "Key of the rule replayed",
+            "type": "string"
+          },
+          "since": {
+            "description": "Start of the replayed history",
+            "format": "date-time",
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskReplayStatus"
+              }
+            ]
+          },
+          "summary": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskReplaySummaryDto"
+              }
+            ],
+            "description": "What the replay found; null until it has completed",
+            "nullable": true,
+            "type": "object"
+          },
+          "until": {
+            "description": "End of the replayed history",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "rule",
+          "params",
+          "since",
+          "until",
+          "status",
+          "summary",
+          "error",
+          "actor",
+          "created_at",
+          "finished_at"
+        ],
+        "type": "object"
+      },
+      "RiskReplayHitDto": {
+        "properties": {
+          "account_ids": {
+            "description": "Accounts the hits of this subject involved",
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "evidence": {
+            "additionalProperties": true,
+            "description": "What the rule observed when it would first have hit the subject",
+            "type": "object"
+          },
+          "first_at": {
+            "description": "When the rule would first have hit the subject",
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "number"
+          },
+          "label": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskLabel"
+              }
+            ],
+            "description": "Standing of the subject when the replay finished, from its accounts"
+          },
+          "review": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskLabel"
+              }
+            ],
+            "description": "What a reviewer found the subject to be; null until reviewed",
+            "nullable": true
+          },
+          "reviewed_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "reviewed_by": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserRefDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "subject_key": {
+            "description": "Account id, address, device, e-mail domain or cohort key hit",
+            "type": "string"
+          },
+          "subject_kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskSubjectKind"
+              }
+            ]
+          },
+          "times": {
+            "description": "How many times the rule would have hit the subject",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "subject_kind",
+          "subject_key",
+          "account_ids",
+          "first_at",
+          "times",
+          "evidence",
+          "label",
+          "review",
+          "reviewed_by",
+          "reviewed_at"
+        ],
+        "type": "object"
+      },
+      "RiskReplayNote": {
+        "description": "Inputs the replay could not rebuild from history: current_members and current_identifiers, persons and when identifiers were last seen as they are now; current_domains, the major e-mail domains as listed now; tally_addresses, only the first address of each five-minute tally; failure_outcomes, every failed sign-in outcome counted as a wrong credential",
+        "enum": [
+          "current_members",
+          "current_identifiers",
+          "current_domains",
+          "tally_addresses",
+          "failure_outcomes"
+        ],
+        "type": "string"
+      },
+      "RiskReplayStatus": {
+        "enum": [
+          "QUEUED",
+          "RUNNING",
+          "COMPLETED",
+          "FAILED"
+        ],
+        "type": "string"
+      },
+      "RiskReplaySummaryDto": {
+        "properties": {
+          "events": {
+            "description": "Events of the replayed span that were read; for a sweep rule, the events recorded in the span",
+            "type": "number"
+          },
+          "hits": {
+            "description": "Subjects the rule would have hit",
+            "type": "number"
+          },
+          "normal": {
+            "description": "Hit subjects already known as normal when the replay finished",
+            "type": "number"
+          },
+          "notes": {
+            "description": "Inputs the replay could not rebuild from history: current_members and current_identifiers, persons and when identifiers were last seen as they are now; current_domains, the major e-mail domains as listed now; tally_addresses, only the first address of each five-minute tally; failure_outcomes, every failed sign-in outcome counted as a wrong credential",
+            "items": {
+              "$ref": "#/components/schemas/RiskReplayNote"
+            },
+            "type": "array"
+          },
+          "sweeps": {
+            "description": "Scheduled sweeps rerun over the span; 0 for a rule judged per request",
+            "type": "number"
+          },
+          "unknown": {
+            "description": "Hit subjects without a known standing when the replay finished",
+            "type": "number"
+          },
+          "violation": {
+            "description": "Hit subjects already known as violators when the replay finished",
+            "type": "number"
+          }
+        },
+        "required": [
+          "events",
+          "sweeps",
+          "hits",
+          "violation",
+          "normal",
+          "unknown",
+          "notes"
+        ],
+        "type": "object"
+      },
       "RiskRuleDto": {
         "properties": {
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskCategory"
+              }
+            ],
+            "description": "Kind of wrongdoing the rule detects, which sets the false rate it may have"
+          },
           "default_mode": {
             "allOf": [
               {
@@ -57162,6 +57684,7 @@
         "required": [
           "key",
           "kind",
+          "category",
           "default_mode",
           "default_params",
           "mode",
@@ -69744,6 +70267,14 @@
             "maxItems": 500,
             "type": "array",
             "uniqueItems": true
+          },
+          "promotion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskPromotionInputDto"
+              }
+            ],
+            "description": "What a replay must show before a rule may be switched to enforce; omitted keeps the thresholds in force"
           },
           "retention_days": {
             "description": "Days risk events are kept before they are pruned",
@@ -84955,6 +85486,36 @@
         ]
       }
     },
+    "/api/v3/admin/risk/policy/rules/{key}/promotion": {
+      "get": {
+        "operationId": "AdminRiskPolicyController_promotion",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiskPromotionDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/risk"
+        ]
+      }
+    },
     "/api/v3/admin/risk/principals/{id}/restriction": {
       "delete": {
         "operationId": "AdminRiskPrincipalController_release",
@@ -85002,6 +85563,256 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/RiskPrincipalStandingDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/risk"
+        ]
+      }
+    },
+    "/api/v3/admin/risk/replays": {
+      "get": {
+        "operationId": "AdminRiskReplayController_list",
+        "parameters": [
+          {
+            "description": "Key of the rule replayed",
+            "in": "query",
+            "name": "rule",
+            "required": false,
+            "schema": {
+              "maxLength": 64,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "$ref": "#/components/schemas/RiskReplayDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageMetaDto"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "meta"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/risk"
+        ]
+      },
+      "post": {
+        "operationId": "AdminRiskReplayController_start",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRiskReplayDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiskReplayDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/risk"
+        ]
+      }
+    },
+    "/api/v3/admin/risk/replays/{id}": {
+      "get": {
+        "operationId": "AdminRiskReplayController_detail",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiskReplayDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/risk"
+        ]
+      }
+    },
+    "/api/v3/admin/risk/replays/{id}/hits": {
+      "get": {
+        "operationId": "AdminRiskReplayController_hits",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "description": "Label the subject had when the replay finished",
+            "in": "query",
+            "name": "label",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/RiskLabel"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "$ref": "#/components/schemas/RiskReplayHitDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageMetaDto"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "meta"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/risk"
+        ]
+      }
+    },
+    "/api/v3/admin/risk/replays/{id}/hits/{hitId}/review": {
+      "post": {
+        "operationId": "AdminRiskReplayController_review",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "path",
+            "name": "hitId",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewRiskReplayHitDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiskReplayHitDto"
                 }
               }
             },

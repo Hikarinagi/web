@@ -389,6 +389,10 @@ export const validation = {
       listKind: '此类型不能加入名单',
       listValue: '与所选类型的格式不符',
       expiresAt: '到期时间应晚于现在',
+      replayUntil: '结束时间应晚于开始时间，且不能晚于现在',
+      replaySpan: '回放的时间跨度不能超过 90 天',
+      category: '没有此类别',
+      falseRate: '误伤率上限应为 0 到 100 之间的数',
     },
   },
 }

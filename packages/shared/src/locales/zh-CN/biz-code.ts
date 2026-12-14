@@ -284,4 +284,5 @@ export const bizCode = {
 
   [HIKARI_BIZ_CODE.RISK_DENIED]: '操作存在异常，已被暂时限制',
   [HIKARI_BIZ_CODE.RISK_CHALLENGE_REQUIRED]: '请先完成安全验证再继续操作',
+  [HIKARI_BIZ_CODE.RISK_RULE_UNPROVEN]: '该规则尚未通过历史回放的检验，暂不能设为生效',
 } as const satisfies Record<HikariBizCode, string>

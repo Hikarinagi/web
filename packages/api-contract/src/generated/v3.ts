@@ -4037,6 +4037,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/risk/policy/rules/{key}/promotion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRiskPolicyController_promotion"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/risk/principals/{id}/restriction": {
         parameters: {
             query?: never;
@@ -4048,6 +4064,70 @@ export interface paths {
         put?: never;
         post: operations["AdminRiskPrincipalController_restrict"];
         delete: operations["AdminRiskPrincipalController_release"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/risk/replays": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRiskReplayController_list"];
+        put?: never;
+        post: operations["AdminRiskReplayController_start"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/risk/replays/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRiskReplayController_detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/risk/replays/{id}/hits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRiskReplayController_hits"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/risk/replays/{id}/hits/{hitId}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminRiskReplayController_review"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -22040,6 +22120,27 @@ export interface components {
             /** @description Account id, IP address, IP prefix as recorded (203.0.113.0/24 or 2001:db8:1::/48), device id, or e-mail domain */
             value: string;
         };
+        CreateRiskReplayDto: {
+            /** @description Integer overrides of parameters the rule defines, with the same bounds as in the policy; an omitted parameter takes the value in force */
+            params?: {
+                [key: string]: number;
+            };
+            /**
+             * @description Key of the registered rule to replay
+             * @enum {string}
+             */
+            rule: "account.address_churn" | "consume.unattended" | "consume.velocity" | "account.new_burst" | "login.address_failures" | "login.account_failures" | "register.domain_velocity" | "cohort.collective_consumption" | "address.account_fanout" | "device.account_fanout" | "global.new_account_consumption" | "principal.size";
+            /**
+             * Format: date-time
+             * @description Start of the history to replay
+             */
+            since: string;
+            /**
+             * Format: date-time
+             * @description End of the history to replay; later than since, at most 90 days after it, and not later than now
+             */
+            until: string;
+        };
         CreateRiskSharedDto: {
             kind: components["schemas"]["RiskIdentifierKind"];
             /** @description Why the identifier is shared, such as a public computer or a campus network */
@@ -31556,6 +31657,13 @@ export interface components {
             id: number;
             name: string;
         };
+        ReviewRiskReplayHitDto: {
+            /**
+             * @description What the reviewer found the subject to be
+             * @enum {string}
+             */
+            verdict: "VIOLATION" | "NORMAL";
+        };
         RevisionComparisonDto: {
             deleted: components["schemas"]["DeletedChangeDto"] | null;
             entries: components["schemas"]["EntryRefDto"][];
@@ -31664,6 +31772,11 @@ export interface components {
              */
             step: "raise" | "ban";
         };
+        /**
+         * @description Category of the rule that produced the hit; null for hits found before categories
+         * @enum {string}
+         */
+        RiskCategory: "MULTI_ACCOUNT" | "RING" | "MASS_SIGNUP" | "SCRAPING" | "AUTOMATION" | "ANOMALY" | "SPAM" | "SEXUAL" | "ABUSE" | "LOW_QUALITY" | "VANDALISM" | "CREDENTIAL_STUFFING" | "REPORT_ABUSE" | "LIST" | "MANUAL" | "GLOBAL";
         RiskChallengeDto: {
             /** @description Public Cap endpoint, ending with a slash, that the client solves the challenge at before it retries with the token */
             endpoint: string;
@@ -31747,6 +31860,8 @@ export interface components {
              * @description When consequences were last applied; null if none were ever applied
              */
             applied_at: string | null;
+            /** @description Category of the rule that produced the hit; null for hits found before categories */
+            category: components["schemas"]["RiskCategory"] | null;
             /** Format: date-time */
             created_at: string;
             decision: components["schemas"]["RiskDecision"];
@@ -31794,6 +31909,8 @@ export interface components {
              * @description When consequences were last applied; null if none were ever applied
              */
             applied_at: string | null;
+            /** @description Category of the rule that produced the hit; null for hits found before categories */
+            category: components["schemas"]["RiskCategory"] | null;
             /** Format: date-time */
             created_at: string;
             decision: components["schemas"]["RiskDecision"];
@@ -31825,6 +31942,11 @@ export interface components {
             /** @description Verified device id, app install id, browser environment fingerprint, IPv6 /64 network (2001:db8:1:2::/64) or public IPv4 address */
             value: string;
         };
+        /**
+         * @description Standing of the subject when the replay finished, from its accounts
+         * @enum {string}
+         */
+        RiskLabel: "VIOLATION" | "NORMAL" | "UNKNOWN";
         /** @enum {string} */
         RiskLevel: "NORMAL" | "SUSPICIOUS" | "HIGH";
         RiskListEntryDto: {
@@ -31864,6 +31986,7 @@ export interface components {
             hit_quiet_days: number;
             identifier_ip4_days: number;
             major_email_domains: string[];
+            promotion: components["schemas"]["RiskPromotionPolicyDto"];
             retention_days: number;
             /** @description Every registered rule, in registry order */
             rules: components["schemas"]["RiskRuleDto"][];
@@ -31931,6 +32054,66 @@ export interface components {
             /** @description MEMBER_BANNED lasts while a linked account is banned; MANUAL lasts until an admin lifts it */
             standing_reason: components["schemas"]["RiskPrincipalReason"] | null;
         };
+        RiskPromotionDto: {
+            category: components["schemas"]["RiskCategory"];
+            /** @description Normal hits as a percentage of all hits; null without hits */
+            false_rate: number | null;
+            /** @description Highest false_rate the category of the rule allows */
+            false_rate_limit: number;
+            fresh_days: number;
+            /** @description Subjects that replay hit */
+            hits: number;
+            /** @description Key of the rule */
+            key: string;
+            min_days: number;
+            /** @description Conditions not met: replay, no completed replay with these parameters, ttl_hours aside, spans min_days and ends within fresh_days; false_rate, more of its hits were found normal than the category allows; reviews, fewer of its hits of unknown standing were reviewed than required. A replay that hit nothing has no false rate and passes */
+            missing: components["schemas"]["RiskPromotionGap"][];
+            /** @description Of them, those known as normal or reviewed and found normal */
+            normal: number;
+            /** @description Parameters the rule would be enforced with */
+            params: {
+                [key: string]: number;
+            };
+            /** @description Whether the rule may be switched to enforce */
+            ready: boolean;
+            /** @description The latest replay that qualifies by parameters, span and age */
+            replay_id: number | null;
+            /** @description Of them, those reviewed */
+            reviewed: number;
+            /** @description How many of them must have been reviewed */
+            reviews_required: number;
+            /** @description Hits of unknown standing when that replay finished */
+            unknown: number;
+        };
+        /**
+         * @description Conditions not met: replay, no completed replay with these parameters, ttl_hours aside, spans min_days and ends within fresh_days; false_rate, more of its hits were found normal than the category allows; reviews, fewer of its hits of unknown standing were reviewed than required. A replay that hit nothing has no false rate and passes
+         * @enum {string}
+         */
+        RiskPromotionGap: "replay" | "false_rate" | "reviews";
+        RiskPromotionInputDto: {
+            /** @description Highest share, in percent from 0 to 100, of the hits of that replay found normal, keyed by rule category; a category left out keeps its value in force */
+            false_rate?: {
+                [key: string]: number;
+            };
+            /** @description Days back from now within which the history a replay covers must end for it to back switching a rule to enforce */
+            fresh_days: number;
+            /** @description Shortest span, in days, of a replay that can back switching a rule to enforce, at most the longest replay span */
+            min_days: number;
+            /** @description Hits of unknown standing in that replay that must have been reviewed; when it has fewer, all of them */
+            reviews: number;
+        };
+        RiskPromotionPolicyDto: {
+            /** @description Highest share, in percent, of the hits of that replay found normal, for every rule category */
+            false_rate: {
+                [key: string]: number;
+            };
+            /** @description Days back from now within which the history a replay covers must end for it to back switching a rule to enforce */
+            fresh_days: number;
+            /** @description Shortest span, in days, of a replay that can back switching a rule to enforce */
+            min_days: number;
+            /** @description Hits of unknown standing in that replay that must have been reviewed; when it has fewer, all of them */
+            reviews: number;
+        };
         RiskReasonDto: {
             /** Format: date-time */
             expires_at: string;
@@ -31951,7 +32134,91 @@ export interface components {
             method: string;
             user_agent: string | null;
         };
+        RiskReplayDto: {
+            /** @description Admin who started the replay; null when an operator script ran it */
+            actor: components["schemas"]["UserRefDto"] | null;
+            /** Format: date-time */
+            created_at: string;
+            /** @description Why the replay failed */
+            error: string | null;
+            /**
+             * Format: date-time
+             * @description When the replay completed or failed
+             */
+            finished_at: string | null;
+            id: number;
+            /** @description Parameters the rule was replayed with */
+            params: {
+                [key: string]: number;
+            };
+            /** @description Key of the rule replayed */
+            rule: string;
+            /**
+             * Format: date-time
+             * @description Start of the replayed history
+             */
+            since: string;
+            status: components["schemas"]["RiskReplayStatus"];
+            /** @description What the replay found; null until it has completed */
+            summary: components["schemas"]["RiskReplaySummaryDto"] | null;
+            /**
+             * Format: date-time
+             * @description End of the replayed history
+             */
+            until: string;
+        };
+        RiskReplayHitDto: {
+            /** @description Accounts the hits of this subject involved */
+            account_ids: number[];
+            /** @description What the rule observed when it would first have hit the subject */
+            evidence: {
+                [key: string]: unknown;
+            };
+            /**
+             * Format: date-time
+             * @description When the rule would first have hit the subject
+             */
+            first_at: string;
+            id: number;
+            /** @description Standing of the subject when the replay finished, from its accounts */
+            label: components["schemas"]["RiskLabel"];
+            /** @description What a reviewer found the subject to be; null until reviewed */
+            review: components["schemas"]["RiskLabel"] | null;
+            /** Format: date-time */
+            reviewed_at: string | null;
+            reviewed_by: components["schemas"]["UserRefDto"] | null;
+            /** @description Account id, address, device, e-mail domain or cohort key hit */
+            subject_key: string;
+            subject_kind: components["schemas"]["RiskSubjectKind"];
+            /** @description How many times the rule would have hit the subject */
+            times: number;
+        };
+        /**
+         * @description Inputs the replay could not rebuild from history: current_members and current_identifiers, persons and when identifiers were last seen as they are now; current_domains, the major e-mail domains as listed now; tally_addresses, only the first address of each five-minute tally; failure_outcomes, every failed sign-in outcome counted as a wrong credential
+         * @enum {string}
+         */
+        RiskReplayNote: "current_members" | "current_identifiers" | "current_domains" | "tally_addresses" | "failure_outcomes";
+        /** @enum {string} */
+        RiskReplayStatus: "QUEUED" | "RUNNING" | "COMPLETED" | "FAILED";
+        RiskReplaySummaryDto: {
+            /** @description Events of the replayed span that were read; for a sweep rule, the events recorded in the span */
+            events: number;
+            /** @description Subjects the rule would have hit */
+            hits: number;
+            /** @description Hit subjects already known as normal when the replay finished */
+            normal: number;
+            /** @description Inputs the replay could not rebuild from history: current_members and current_identifiers, persons and when identifiers were last seen as they are now; current_domains, the major e-mail domains as listed now; tally_addresses, only the first address of each five-minute tally; failure_outcomes, every failed sign-in outcome counted as a wrong credential */
+            notes: components["schemas"]["RiskReplayNote"][];
+            /** @description Scheduled sweeps rerun over the span; 0 for a rule judged per request */
+            sweeps: number;
+            /** @description Hit subjects without a known standing when the replay finished */
+            unknown: number;
+            /** @description Hit subjects already known as violators when the replay finished */
+            violation: number;
+        };
         RiskRuleDto: {
+            /** @description Kind of wrongdoing the rule detects, which sets the false rate it may have */
+            category: components["schemas"]["RiskCategory"];
             default_mode: components["schemas"]["RiskRuleMode"];
             default_params: {
                 [key: string]: number;
@@ -35155,6 +35422,8 @@ export interface components {
             identifier_ip4_days: number;
             /** @description E-mail domains of large providers that the registration rules never flag */
             major_email_domains: string[];
+            /** @description What a replay must show before a rule may be switched to enforce; omitted keeps the thresholds in force */
+            promotion?: components["schemas"]["RiskPromotionInputDto"];
             /** @description Days risk events are kept before they are pruned */
             retention_days: number;
             /** @description Mode and parameters per rule; a rule left out falls back to its defaults */
@@ -43380,6 +43649,27 @@ export interface operations {
             };
         };
     };
+    AdminRiskPolicyController_promotion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskPromotionDto"];
+                };
+            };
+        };
+    };
     AdminRiskPrincipalController_restrict: {
         parameters: {
             query?: never;
@@ -43418,6 +43708,132 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RiskPrincipalStandingDto"];
+                };
+            };
+        };
+    };
+    AdminRiskReplayController_list: {
+        parameters: {
+            query: {
+                /** @description Key of the rule replayed */
+                rule?: string;
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["RiskReplayDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    AdminRiskReplayController_start: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateRiskReplayDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskReplayDto"];
+                };
+            };
+        };
+    };
+    AdminRiskReplayController_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskReplayDto"];
+                };
+            };
+        };
+    };
+    AdminRiskReplayController_hits: {
+        parameters: {
+            query: {
+                /** @description Label the subject had when the replay finished */
+                label?: components["schemas"]["RiskLabel"];
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["RiskReplayHitDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    AdminRiskReplayController_review: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                hitId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewRiskReplayHitDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskReplayHitDto"];
                 };
             };
         };
