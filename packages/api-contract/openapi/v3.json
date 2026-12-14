@@ -56764,6 +56764,9 @@
       },
       "RiskPolicyDto": {
         "properties": {
+          "connection_limit": {
+            "type": "number"
+          },
           "high_score": {
             "type": "number"
           },
@@ -56803,6 +56806,7 @@
           "suspicious_score",
           "high_score",
           "hit_quiet_days",
+          "connection_limit",
           "major_email_domains",
           "rules"
         ],
@@ -69675,6 +69679,12 @@
       },
       "UpdateRiskPolicyDto": {
         "properties": {
+          "connection_limit": {
+            "description": "Most live connections a person may hold at once, across all of its accounts and every realtime and workbench channel; a connection over it is refused",
+            "maximum": 1000,
+            "minimum": 1,
+            "type": "number"
+          },
           "high_score": {
             "description": "Score from which an account counts as high risk; must exceed suspicious_score",
             "maximum": 1000,
@@ -69737,6 +69747,7 @@
           "suspicious_score",
           "high_score",
           "hit_quiet_days",
+          "connection_limit",
           "major_email_domains",
           "rules"
         ],

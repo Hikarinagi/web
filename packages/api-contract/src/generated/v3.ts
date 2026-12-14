@@ -31872,6 +31872,7 @@ export interface components {
         /** @enum {string} */
         RiskOutcome: "ALLOWED" | "CHALLENGE_PASSED" | "CHALLENGE_FAILED" | "LIMITED" | "DENIED" | "FAILED";
         RiskPolicyDto: {
+            connection_limit: number;
             high_score: number;
             hit_quiet_days: number;
             identifier_ip4_days: number;
@@ -35157,6 +35158,8 @@ export interface components {
             status: "PENDING" | "RESOLVED" | "DISMISSED";
         };
         UpdateRiskPolicyDto: {
+            /** @description Most live connections a person may hold at once, across all of its accounts and every realtime and workbench channel; a connection over it is refused */
+            connection_limit: number;
             /** @description Score from which an account counts as high risk; must exceed suspicious_score */
             high_score: number;
             /** @description Days during which a repeated finding of the same rule and subject folds into the latest hit instead of opening a new one */
