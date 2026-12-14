@@ -31660,7 +31660,7 @@ export interface components {
             day: number;
             /** @description Actions in the last hour */
             hour: number;
-            /** @description Distinct subjects of the action since the start of the previous UTC day */
+            /** @description Distinct targets of the action since the start of the previous UTC day */
             subjects_day: number;
         };
         RiskAppliedDto: {
@@ -31697,6 +31697,8 @@ export interface components {
         /** @enum {string} */
         RiskDecision: "ALLOW" | "CHALLENGE" | "REVIEW" | "DENY";
         /** @enum {string} */
+        RiskEntry: "WEB" | "APP" | "OPEN" | "BOT" | "IDENTITY" | "TASK";
+        /** @enum {string} */
         RiskEntrySource: "MANUAL" | "RULE";
         RiskEventDto: {
             action: string;
@@ -31704,12 +31706,19 @@ export interface components {
             decision: components["schemas"]["RiskDecision"];
             /** @description Verified device of the request */
             device_id: string | null;
+            entry: components["schemas"]["RiskEntry"];
             /** @description Event id; a string because the column is a 64-bit integer */
             id: string;
             ip: string | null;
             /** Format: date-time */
             occurred_at: string;
-            subject: string | null;
+            outcome: components["schemas"]["RiskOutcome"];
+            /** @description Actions the row stands for; above one for an action tallied over a five-minute window */
+            quantity: number;
+            /** @description Id of that object */
+            target_id: string | null;
+            /** @description Type of the object the action produced or acted on */
+            target_type: string | null;
             user_agent: string | null;
         };
         RiskHitAccountDto: {
@@ -31860,6 +31869,8 @@ export interface components {
         RiskListRemovedDto: {
             id: number;
         };
+        /** @enum {string} */
+        RiskOutcome: "ALLOWED" | "CHALLENGE_PASSED" | "CHALLENGE_FAILED" | "LIMITED" | "DENIED" | "FAILED";
         RiskPolicyDto: {
             high_score: number;
             hit_quiet_days: number;

@@ -55990,7 +55990,7 @@
             "type": "number"
           },
           "subjects_day": {
-            "description": "Distinct subjects of the action since the start of the previous UTC day",
+            "description": "Distinct targets of the action since the start of the previous UTC day",
             "type": "number"
           }
         },
@@ -56116,6 +56116,17 @@
         ],
         "type": "string"
       },
+      "RiskEntry": {
+        "enum": [
+          "WEB",
+          "APP",
+          "OPEN",
+          "BOT",
+          "IDENTITY",
+          "TASK"
+        ],
+        "type": "string"
+      },
       "RiskEntrySource": {
         "enum": [
           "MANUAL",
@@ -56147,6 +56158,13 @@
             "nullable": true,
             "type": "string"
           },
+          "entry": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskEntry"
+              }
+            ]
+          },
           "id": {
             "description": "Event id; a string because the column is a 64-bit integer",
             "type": "string"
@@ -56159,7 +56177,24 @@
             "format": "date-time",
             "type": "string"
           },
-          "subject": {
+          "outcome": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskOutcome"
+              }
+            ]
+          },
+          "quantity": {
+            "description": "Actions the row stands for; above one for an action tallied over a five-minute window",
+            "type": "number"
+          },
+          "target_id": {
+            "description": "Id of that object",
+            "nullable": true,
+            "type": "string"
+          },
+          "target_type": {
+            "description": "Type of the object the action produced or acted on",
             "nullable": true,
             "type": "string"
           },
@@ -56173,8 +56208,12 @@
           "occurred_at",
           "action_class",
           "action",
-          "subject",
+          "entry",
+          "target_type",
+          "target_id",
           "decision",
+          "outcome",
+          "quantity",
           "ip",
           "user_agent",
           "device_id"
@@ -56711,6 +56750,17 @@
           "id"
         ],
         "type": "object"
+      },
+      "RiskOutcome": {
+        "enum": [
+          "ALLOWED",
+          "CHALLENGE_PASSED",
+          "CHALLENGE_FAILED",
+          "LIMITED",
+          "DENIED",
+          "FAILED"
+        ],
+        "type": "string"
       },
       "RiskPolicyDto": {
         "properties": {
