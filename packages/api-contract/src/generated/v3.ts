@@ -9781,7 +9781,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v3/internal/risk/events": {
+    "/api/v3/internal/risk/judge": {
         parameters: {
             query?: never;
             header?: never;
@@ -9790,14 +9790,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["InternalRiskController_record"];
+        post: operations["InternalRiskController_judge"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v3/internal/risk/login/check": {
+    "/api/v3/internal/risk/result": {
         parameters: {
             query?: never;
             header?: never;
@@ -9806,23 +9806,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["InternalRiskController_checkLogin"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/internal/risk/registration/check": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["InternalRiskController_checkRegistration"];
+        post: operations["InternalRiskController_result"];
         delete?: never;
         options?: never;
         head?: never;
@@ -17475,15 +17459,6 @@ export interface components {
             /** @enum {string} */
             result: "ok" | "unset" | "rejected" | "failed";
         };
-        AccountEventDto: {
-            account_id?: number | null;
-            /** @enum {string} */
-            action: "account.code.request" | "account.register" | "account.register.fail" | "account.login" | "account.login.fail" | "account.password_reset.request" | "account.password_reset";
-            device?: string | null;
-            ip?: string | null;
-            method?: string | null;
-            user_agent?: string | null;
-        };
         AddAiModelRouteDto: {
             /** @description USD per million tokens */
             input_price?: number;
@@ -25057,6 +25032,47 @@ export interface components {
             created: boolean;
             id: number;
         };
+        InternalRiskJudgeDto: {
+            account_id?: number | null;
+            /** @enum {string} */
+            action: "account.code.request" | "account.password_reset.request" | "account.register" | "account.login" | "account.password_reset" | "account.password_change" | "account.password_set" | "account.email_change.request" | "account.email_change" | "account.passkey.add" | "account.passkey.rename" | "account.passkey.remove" | "account.oauth.bind" | "account.oauth.unbind";
+            capable?: boolean;
+            challenge_token?: string | null;
+            device?: string | null;
+            email_domain?: string | null;
+            env?: string | null;
+            install?: string | null;
+            ip?: string | null;
+            target_id?: number | null;
+            user_agent?: string | null;
+        };
+        InternalRiskResultDto: {
+            account_id?: number | null;
+            /** @enum {string} */
+            action: "account.code.request" | "account.password_reset.request" | "account.register" | "account.login" | "account.password_reset" | "account.password_change" | "account.password_set" | "account.email_change.request" | "account.email_change" | "account.passkey.add" | "account.passkey.rename" | "account.passkey.remove" | "account.oauth.bind" | "account.oauth.unbind";
+            /** @enum {string} */
+            decision: "ALLOW" | "REVIEW";
+            device?: string | null;
+            env?: string | null;
+            /** @enum {string|null} */
+            failure?: "credential" | "failed" | "limited" | null;
+            install?: string | null;
+            ip?: string | null;
+            /** @enum {string} */
+            outcome: "ALLOWED" | "CHALLENGE_PASSED";
+            target_id?: number | null;
+            user_agent?: string | null;
+        };
+        InternalRiskVerdictDto: {
+            /** @description Where the client solves the challenge; set only when the code is RISK_CHALLENGE_REQUIRED */
+            challenge: components["schemas"]["RiskChallengeDto"] | null;
+            /** @description Biz code the login service raises when the action is refused */
+            code: string | null;
+            /** @description The decision of the checkpoint; the login service hands it back with the result */
+            decision: components["schemas"]["RiskDecision"];
+            /** @description The outcome so far; a refused action is already recorded, an allowed one is handed back with the result */
+            outcome: components["schemas"]["RiskOutcome"];
+        };
         KeptValueDto: {
             entry_id: number | null;
             /** @description The image whose rating is kept */
@@ -26089,22 +26105,6 @@ export interface components {
         LogTaskDto: {
             id: number;
             name: string;
-        };
-        LoginCheckDto: {
-            account_id?: number | null;
-            challenge_token?: string | null;
-            device?: string | null;
-            ip?: string | null;
-            user_agent?: string | null;
-        };
-        LoginVerdictDto: {
-            /** @description Where the client solves the challenge; set only when the decision is challenge */
-            challenge: components["schemas"]["RiskChallengeDto"] | null;
-            /**
-             * @description Whether the identity service may go on to verify the password
-             * @enum {string}
-             */
-            decision: "allow" | "challenge" | "deny";
         };
         /**
          * @description How it shows on the light theme: original, inverted or hidden; hidden when unset
@@ -31265,30 +31265,11 @@ export interface components {
             post_ids?: number[];
             producer_ids?: number[];
         };
-        RegistrationCheckDto: {
-            challenge_token?: string | null;
-            device?: string | null;
-            /** Format: email */
-            email: string;
-            ip?: string | null;
-            /** @enum {string} */
-            scene: "register" | "email_change";
-            /** @enum {string|null} */
-            step?: "code" | "submit" | null;
-            user_agent?: string | null;
-        };
         RegistrationContextDto: {
             device?: string | null;
             ip?: string | null;
             method: string;
             user_agent?: string | null;
-        };
-        RegistrationVerdictDto: {
-            allowed: boolean;
-            /** @description Where the client solves the challenge; set only when the code is RISK_CHALLENGE_REQUIRED */
-            challenge: components["schemas"]["RiskChallengeDto"] | null;
-            /** @description Biz code the identity service raises when the registration is refused */
-            code: string | null;
         };
         ReindexResultDto: {
             enqueued: boolean;
@@ -31694,7 +31675,10 @@ export interface components {
             /** @description Actions in the last hour */
             hour: number;
         };
-        /** @enum {string} */
+        /**
+         * @description The decision of the checkpoint; the login service hands it back with the result
+         * @enum {string}
+         */
         RiskDecision: "ALLOW" | "CHALLENGE" | "REVIEW" | "DENY";
         /** @enum {string} */
         RiskEntry: "WEB" | "APP" | "OPEN" | "BOT" | "IDENTITY" | "TASK";
@@ -31869,7 +31853,10 @@ export interface components {
         RiskListRemovedDto: {
             id: number;
         };
-        /** @enum {string} */
+        /**
+         * @description The outcome so far; a refused action is already recorded, an allowed one is handed back with the result
+         * @enum {string}
+         */
         RiskOutcome: "ALLOWED" | "CHALLENGE_PASSED" | "CHALLENGE_FAILED" | "LIMITED" | "DENIED" | "FAILED";
         RiskPolicyDto: {
             connection_limit: number;
@@ -53150,7 +53137,7 @@ export interface operations {
             };
         };
     };
-    InternalRiskController_record: {
+    InternalRiskController_judge: {
         parameters: {
             query?: never;
             header?: never;
@@ -53159,7 +53146,30 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["AccountEventDto"];
+                "application/json": components["schemas"]["InternalRiskJudgeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalRiskVerdictDto"];
+                };
+            };
+        };
+    };
+    InternalRiskController_result: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InternalRiskResultDto"];
             };
         };
         responses: {
@@ -53168,52 +53178,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
-            };
-        };
-    };
-    InternalRiskController_checkLogin: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["LoginCheckDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LoginVerdictDto"];
-                };
-            };
-        };
-    };
-    InternalRiskController_checkRegistration: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RegistrationCheckDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RegistrationVerdictDto"];
-                };
             };
         };
     };

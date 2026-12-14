@@ -1,4 +1,4 @@
-export async function fingerprint(): Promise<string> {
+export async function envFingerprint(): Promise<string> {
   const randomized = !('chrome' in window) || 'brave' in navigator
   const parts = [
     navigator.userAgent,

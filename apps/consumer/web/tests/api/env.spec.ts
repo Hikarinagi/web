@@ -5,7 +5,10 @@ const nuxt = vi.hoisted(() => ({
   useFetch: vi.fn((_url: unknown, options: Record<string, unknown>) => options),
 }))
 
-vi.mock('../../app/utils/api/fingerprint', () => probe)
+vi.mock('@hikarinagi/shared', async original => ({
+  ...(await original<typeof import('@hikarinagi/shared')>()),
+  envFingerprint: probe.fingerprint,
+}))
 vi.mock('@vueuse/core', async original => ({
   ...(await original<typeof import('@vueuse/core')>()),
   useFetch: nuxt.useFetch,

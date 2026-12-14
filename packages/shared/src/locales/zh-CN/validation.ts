@@ -25,6 +25,10 @@ export const validation = {
   isUrl: '要是完整的网址',
   isUuid: '格式不对',
   isEmail: '要是电子邮箱地址',
+  email: {
+    empty: '请输入邮箱',
+    format: '邮箱格式不正确',
+  },
   notEquals: '不能是这个值',
   whitelistValidation: '没有这一栏，去掉它',
   nestedValidation: '要是对象或列表',

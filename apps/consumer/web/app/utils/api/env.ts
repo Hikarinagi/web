@@ -1,3 +1,4 @@
+import { envFingerprint } from '@hikarinagi/shared'
 import { HIKARI_ENV_HEADER } from '#shared/utils/hikari-env'
 
 let value: string | undefined
@@ -13,14 +14,12 @@ export function attachEnv({ options }: { options: { headers: Headers } }) {
   started = true
   requestIdleCallback(
     () => {
-      void import('./fingerprint')
-        .then(({ fingerprint }) => fingerprint())
-        .then(
-          result => {
-            value = result
-          },
-          () => undefined,
-        )
+      void envFingerprint().then(
+        result => {
+          value = result
+        },
+        () => undefined,
+      )
     },
     { timeout: 2000 },
   )

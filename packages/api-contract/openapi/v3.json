@@ -23,47 +23,6 @@
         ],
         "type": "object"
       },
-      "AccountEventDto": {
-        "properties": {
-          "account_id": {
-            "minimum": 1,
-            "nullable": true,
-            "type": "number"
-          },
-          "action": {
-            "enum": [
-              "account.code.request",
-              "account.register",
-              "account.register.fail",
-              "account.login",
-              "account.login.fail",
-              "account.password_reset.request",
-              "account.password_reset"
-            ],
-            "type": "string"
-          },
-          "device": {
-            "nullable": true,
-            "type": "string"
-          },
-          "ip": {
-            "nullable": true,
-            "type": "string"
-          },
-          "method": {
-            "nullable": true,
-            "type": "string"
-          },
-          "user_agent": {
-            "nullable": true,
-            "type": "string"
-          }
-        },
-        "required": [
-          "action"
-        ],
-        "type": "object"
-      },
       "AddAiModelRouteDto": {
         "properties": {
           "input_price": {
@@ -30422,6 +30381,203 @@
         ],
         "type": "object"
       },
+      "InternalRiskJudgeDto": {
+        "properties": {
+          "account_id": {
+            "minimum": 1,
+            "nullable": true,
+            "type": "number"
+          },
+          "action": {
+            "enum": [
+              "account.code.request",
+              "account.password_reset.request",
+              "account.register",
+              "account.login",
+              "account.password_reset",
+              "account.password_change",
+              "account.password_set",
+              "account.email_change.request",
+              "account.email_change",
+              "account.passkey.add",
+              "account.passkey.rename",
+              "account.passkey.remove",
+              "account.oauth.bind",
+              "account.oauth.unbind"
+            ],
+            "type": "string"
+          },
+          "capable": {
+            "type": "boolean"
+          },
+          "challenge_token": {
+            "nullable": true,
+            "type": "string"
+          },
+          "device": {
+            "nullable": true,
+            "type": "string"
+          },
+          "email_domain": {
+            "maxLength": 253,
+            "nullable": true,
+            "type": "string"
+          },
+          "env": {
+            "maxLength": 64,
+            "nullable": true,
+            "type": "string"
+          },
+          "install": {
+            "maxLength": 64,
+            "nullable": true,
+            "type": "string"
+          },
+          "ip": {
+            "nullable": true,
+            "type": "string"
+          },
+          "target_id": {
+            "minimum": 1,
+            "nullable": true,
+            "type": "number"
+          },
+          "user_agent": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "InternalRiskResultDto": {
+        "properties": {
+          "account_id": {
+            "minimum": 1,
+            "nullable": true,
+            "type": "number"
+          },
+          "action": {
+            "enum": [
+              "account.code.request",
+              "account.password_reset.request",
+              "account.register",
+              "account.login",
+              "account.password_reset",
+              "account.password_change",
+              "account.password_set",
+              "account.email_change.request",
+              "account.email_change",
+              "account.passkey.add",
+              "account.passkey.rename",
+              "account.passkey.remove",
+              "account.oauth.bind",
+              "account.oauth.unbind"
+            ],
+            "type": "string"
+          },
+          "decision": {
+            "enum": [
+              "ALLOW",
+              "REVIEW"
+            ],
+            "type": "string"
+          },
+          "device": {
+            "nullable": true,
+            "type": "string"
+          },
+          "env": {
+            "maxLength": 64,
+            "nullable": true,
+            "type": "string"
+          },
+          "failure": {
+            "enum": [
+              "credential",
+              "failed",
+              "limited"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "install": {
+            "maxLength": 64,
+            "nullable": true,
+            "type": "string"
+          },
+          "ip": {
+            "nullable": true,
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "ALLOWED",
+              "CHALLENGE_PASSED"
+            ],
+            "type": "string"
+          },
+          "target_id": {
+            "minimum": 1,
+            "nullable": true,
+            "type": "number"
+          },
+          "user_agent": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "decision",
+          "outcome",
+          "action"
+        ],
+        "type": "object"
+      },
+      "InternalRiskVerdictDto": {
+        "properties": {
+          "challenge": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskChallengeDto"
+              }
+            ],
+            "description": "Where the client solves the challenge; set only when the code is RISK_CHALLENGE_REQUIRED",
+            "nullable": true,
+            "type": "object"
+          },
+          "code": {
+            "description": "Biz code the login service raises when the action is refused",
+            "nullable": true,
+            "type": "string"
+          },
+          "decision": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskDecision"
+              }
+            ],
+            "description": "The decision of the checkpoint; the login service hands it back with the result"
+          },
+          "outcome": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskOutcome"
+              }
+            ],
+            "description": "The outcome so far; a refused action is already recorded, an allowed one is handed back with the result"
+          }
+        },
+        "required": [
+          "decision",
+          "outcome",
+          "code",
+          "challenge"
+        ],
+        "type": "object"
+      },
       "KeptValueDto": {
         "properties": {
           "entry_id": {
@@ -34363,60 +34519,6 @@
         "required": [
           "id",
           "name"
-        ],
-        "type": "object"
-      },
-      "LoginCheckDto": {
-        "properties": {
-          "account_id": {
-            "minimum": 1,
-            "nullable": true,
-            "type": "number"
-          },
-          "challenge_token": {
-            "nullable": true,
-            "type": "string"
-          },
-          "device": {
-            "nullable": true,
-            "type": "string"
-          },
-          "ip": {
-            "nullable": true,
-            "type": "string"
-          },
-          "user_agent": {
-            "nullable": true,
-            "type": "string"
-          }
-        },
-        "type": "object"
-      },
-      "LoginVerdictDto": {
-        "properties": {
-          "challenge": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/RiskChallengeDto"
-              }
-            ],
-            "description": "Where the client solves the challenge; set only when the decision is challenge",
-            "nullable": true,
-            "type": "object"
-          },
-          "decision": {
-            "description": "Whether the identity service may go on to verify the password",
-            "enum": [
-              "allow",
-              "challenge",
-              "deny"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "decision",
-          "challenge"
         ],
         "type": "object"
       },
@@ -54417,50 +54519,6 @@
         },
         "type": "object"
       },
-      "RegistrationCheckDto": {
-        "properties": {
-          "challenge_token": {
-            "nullable": true,
-            "type": "string"
-          },
-          "device": {
-            "nullable": true,
-            "type": "string"
-          },
-          "email": {
-            "format": "email",
-            "type": "string"
-          },
-          "ip": {
-            "nullable": true,
-            "type": "string"
-          },
-          "scene": {
-            "enum": [
-              "register",
-              "email_change"
-            ],
-            "type": "string"
-          },
-          "step": {
-            "enum": [
-              "code",
-              "submit"
-            ],
-            "nullable": true,
-            "type": "string"
-          },
-          "user_agent": {
-            "nullable": true,
-            "type": "string"
-          }
-        },
-        "required": [
-          "scene",
-          "email"
-        ],
-        "type": "object"
-      },
       "RegistrationContextDto": {
         "properties": {
           "device": {
@@ -54482,34 +54540,6 @@
         },
         "required": [
           "method"
-        ],
-        "type": "object"
-      },
-      "RegistrationVerdictDto": {
-        "properties": {
-          "allowed": {
-            "type": "boolean"
-          },
-          "challenge": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/RiskChallengeDto"
-              }
-            ],
-            "description": "Where the client solves the challenge; set only when the code is RISK_CHALLENGE_REQUIRED",
-            "nullable": true,
-            "type": "object"
-          },
-          "code": {
-            "description": "Biz code the identity service raises when the registration is refused",
-            "nullable": true,
-            "type": "string"
-          }
-        },
-        "required": [
-          "allowed",
-          "code",
-          "challenge"
         ],
         "type": "object"
       },
@@ -56108,6 +56138,7 @@
         "type": "object"
       },
       "RiskDecision": {
+        "description": "The decision of the checkpoint; the login service hands it back with the result",
         "enum": [
           "ALLOW",
           "CHALLENGE",
@@ -56752,6 +56783,7 @@
         "type": "object"
       },
       "RiskOutcome": {
+        "description": "The outcome so far; a refused action is already recorded, an allowed one is handed back with the result",
         "enum": [
           "ALLOWED",
           "CHALLENGE_PASSED",
@@ -101673,15 +101705,46 @@
         ]
       }
     },
-    "/api/v3/internal/risk/events": {
+    "/api/v3/internal/risk/judge": {
       "post": {
-        "operationId": "InternalRiskController_record",
+        "operationId": "InternalRiskController_judge",
         "parameters": [],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/AccountEventDto"
+                "$ref": "#/components/schemas/InternalRiskJudgeDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalRiskVerdictDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "InternalRisk"
+        ]
+      }
+    },
+    "/api/v3/internal/risk/result": {
+      "post": {
+        "operationId": "InternalRiskController_result",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InternalRiskResultDto"
               }
             }
           },
@@ -101689,68 +101752,6 @@
         },
         "responses": {
           "204": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "InternalRisk"
-        ]
-      }
-    },
-    "/api/v3/internal/risk/login/check": {
-      "post": {
-        "operationId": "InternalRiskController_checkLogin",
-        "parameters": [],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/LoginCheckDto"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LoginVerdictDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "InternalRisk"
-        ]
-      }
-    },
-    "/api/v3/internal/risk/registration/check": {
-      "post": {
-        "operationId": "InternalRiskController_checkRegistration",
-        "parameters": [],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RegistrationCheckDto"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RegistrationVerdictDto"
-                }
-              }
-            },
             "description": ""
           }
         },

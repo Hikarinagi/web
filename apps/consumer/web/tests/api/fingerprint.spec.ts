@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { fingerprint } from '../../app/utils/api/fingerprint'
+import { envFingerprint } from '@hikarinagi/shared'
 
 const CHROME =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36'
@@ -80,7 +80,7 @@ describe('browser environment fingerprint', () => {
   it('reduces the environment to the first 128 bits of a SHA-256 in base64url', async () => {
     use()
 
-    const value = await fingerprint()
+    const value = await envFingerprint()
 
     expect(value).toMatch(/^[A-Za-z0-9_-]{22}$/)
     expect(value).toBe(
@@ -103,13 +103,13 @@ describe('browser environment fingerprint', () => {
 
   it('gives the same value for the same environment, whatever the screen orientation', async () => {
     use()
-    const first = await fingerprint()
-    const second = await fingerprint()
+    const first = await envFingerprint()
+    const second = await envFingerprint()
     vi.unstubAllGlobals()
     use({ screen: { width: 1117, height: 1728 } })
 
     expect(second).toBe(first)
-    expect(await fingerprint()).toBe(first)
+    expect(await envFingerprint()).toBe(first)
   })
 
   it.each<[string, Browser]>([
@@ -120,11 +120,11 @@ describe('browser environment fingerprint', () => {
     ['the graphics renderer', { webgl: false }],
   ])('changes with %s', async (_, browser) => {
     use()
-    const base = await fingerprint()
+    const base = await envFingerprint()
     vi.unstubAllGlobals()
     use(browser)
 
-    expect(await fingerprint()).not.toBe(base)
+    expect(await envFingerprint()).not.toBe(base)
   })
 
   it.each<[string, Browser]>([
@@ -134,7 +134,7 @@ describe('browser environment fingerprint', () => {
     'leaves out canvas and core count in %s, which randomize them per session',
     async (_, browser) => {
       use(browser)
-      const base = await fingerprint()
+      const base = await envFingerprint()
       vi.restoreAllMocks()
       vi.unstubAllGlobals()
       use({
@@ -143,20 +143,20 @@ describe('browser environment fingerprint', () => {
         canvas: 'data:image/png;base64,BBBB',
       })
 
-      expect(await fingerprint()).toBe(base)
+      expect(await envFingerprint()).toBe(base)
     },
   )
 
   it('reads the unmasked graphics renderer only where the plain one is masked, and releases the context', async () => {
     use()
-    await fingerprint()
+    await envFingerprint()
     expect(extensions).toEqual(['WEBGL_debug_renderer_info', 'WEBGL_lose_context'])
     expect(loseContext).toHaveBeenCalledTimes(1)
 
     vi.unstubAllGlobals()
     extensions.length = 0
     use({ chromium: false, masked: 'Apple M2, or similar' })
-    await fingerprint()
+    await envFingerprint()
     expect(extensions).toEqual(['WEBGL_lose_context'])
     expect(loseContext).toHaveBeenCalledTimes(2)
   })
@@ -164,6 +164,6 @@ describe('browser environment fingerprint', () => {
   it('still yields a value without canvas or WebGL', async () => {
     use({ canvas: null, webgl: false })
 
-    expect(await fingerprint()).toMatch(/^[A-Za-z0-9_-]{22}$/)
+    expect(await envFingerprint()).toMatch(/^[A-Za-z0-9_-]{22}$/)
   })
 })
