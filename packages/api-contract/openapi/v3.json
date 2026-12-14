@@ -18578,6 +18578,33 @@
         ],
         "type": "object"
       },
+      "CreateRiskSharedDto": {
+        "properties": {
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskIdentifierKind"
+              }
+            ]
+          },
+          "note": {
+            "description": "Why the identifier is shared, such as a public computer or a campus network",
+            "maxLength": 500,
+            "nullable": true,
+            "type": "string"
+          },
+          "value": {
+            "description": "Identifier as recorded: device id, app install id, browser environment fingerprint, IPv6 network (2001:db8:1:2::/64) or IPv4 address",
+            "maxLength": 64,
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "value"
+        ],
+        "type": "object"
+      },
       "CreateRunAllowanceDto": {
         "properties": {
           "action": {
@@ -26287,11 +26314,6 @@
             "minimum": 0,
             "type": "number"
           },
-          "rate": {
-            "maximum": 100000,
-            "minimum": 0,
-            "type": "number"
-          },
           "reading": {
             "maximum": 100000,
             "minimum": 0,
@@ -26309,7 +26331,6 @@
           }
         },
         "required": [
-          "rate",
           "review",
           "contribution",
           "reading",
@@ -49025,9 +49046,6 @@
           "post": {
             "$ref": "#/components/schemas/PointChannelInputDto"
           },
-          "rate": {
-            "$ref": "#/components/schemas/PointChannelInputDto"
-          },
           "reading": {
             "$ref": "#/components/schemas/PointChannelInputDto"
           },
@@ -49042,7 +49060,6 @@
           }
         },
         "required": [
-          "rate",
           "review",
           "contribution",
           "reading",
@@ -55880,6 +55897,16 @@
               }
             ]
           },
+          "principal": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskPrincipalDto"
+              }
+            ],
+            "description": "Accounts linked to this one as the same person; null when none is",
+            "nullable": true,
+            "type": "object"
+          },
           "reasons": {
             "description": "Unexpired reasons only",
             "items": {
@@ -55900,6 +55927,13 @@
             "description": "Sum of the scores of the unexpired reasons",
             "type": "number"
           },
+          "shared": {
+            "description": "Identifiers held by this account or its linked accounts that are marked as shared and link no accounts",
+            "items": {
+              "$ref": "#/components/schemas/RiskSharedIdentifierDto"
+            },
+            "type": "array"
+          },
           "windows": {
             "$ref": "#/components/schemas/RiskWindowsDto"
           }
@@ -55912,7 +55946,9 @@
           "registration",
           "windows",
           "events",
-          "hits"
+          "hits",
+          "principal",
+          "shared"
         ],
         "type": "object"
       },
@@ -56535,6 +56571,36 @@
         ],
         "type": "string"
       },
+      "RiskIdentifierKind": {
+        "enum": [
+          "DEVICE",
+          "INSTALL",
+          "ENV",
+          "IP6_NET",
+          "IP4"
+        ],
+        "type": "string"
+      },
+      "RiskIdentifierRefDto": {
+        "properties": {
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskIdentifierKind"
+              }
+            ]
+          },
+          "value": {
+            "description": "Verified device id, app install id, browser environment fingerprint, IPv6 /64 network (2001:db8:1:2::/64) or public IPv4 address",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "value"
+        ],
+        "type": "object"
+      },
       "RiskLevel": {
         "enum": [
           "NORMAL",
@@ -56644,6 +56710,9 @@
           "hit_quiet_days": {
             "type": "number"
           },
+          "identifier_ip4_days": {
+            "type": "number"
+          },
           "major_email_domains": {
             "items": {
               "type": "string"
@@ -56666,11 +56735,218 @@
         },
         "required": [
           "retention_days",
+          "identifier_ip4_days",
           "suspicious_score",
           "high_score",
           "hit_quiet_days",
           "major_email_domains",
           "rules"
+        ],
+        "type": "object"
+      },
+      "RiskPrincipalDto": {
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "links": {
+            "description": "Up to 200 identifiers that link the listed accounts, those shared by most accounts first; identifiers marked as shared are left out",
+            "items": {
+              "$ref": "#/components/schemas/RiskPrincipalLinkDto"
+            },
+            "type": "array"
+          },
+          "member_count": {
+            "description": "Number of linked accounts, including the requested one",
+            "type": "number"
+          },
+          "members": {
+            "description": "Up to 200 linked accounts, in the order they were linked",
+            "items": {
+              "$ref": "#/components/schemas/RiskPrincipalMemberDto"
+            },
+            "type": "array"
+          },
+          "standing": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskPrincipalStanding"
+              }
+            ]
+          },
+          "standing_reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskPrincipalReason"
+              }
+            ],
+            "description": "MEMBER_BANNED lasts while a linked account is banned; MANUAL lasts until an admin lifts it",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "standing",
+          "standing_reason",
+          "member_count",
+          "members",
+          "links"
+        ],
+        "type": "object"
+      },
+      "RiskPrincipalLinkDto": {
+        "properties": {
+          "accounts": {
+            "description": "Linked accounts that hold every one of them",
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "identifiers": {
+            "description": "A device or app install id on its own, or a browser environment together with an IPv6 network",
+            "items": {
+              "$ref": "#/components/schemas/RiskIdentifierRefDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "identifiers",
+          "accounts"
+        ],
+        "type": "object"
+      },
+      "RiskPrincipalMemberDto": {
+        "properties": {
+          "avatar": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssetDto"
+              }
+            ],
+            "description": "Avatar",
+            "nullable": true,
+            "type": "object"
+          },
+          "created_at": {
+            "description": "When the account registered",
+            "format": "date-time",
+            "type": "string"
+          },
+          "equipped_badges": {
+            "description": "Badges worn now",
+            "items": {
+              "$ref": "#/components/schemas/EquippedBadgeDto"
+            },
+            "type": "array"
+          },
+          "equipped_frame": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EquippedFrameDto"
+              }
+            ],
+            "description": "Avatar frame worn now",
+            "nullable": true,
+            "type": "object"
+          },
+          "id": {
+            "description": "User ID",
+            "type": "number"
+          },
+          "last_seen_at": {
+            "description": "When a device or network of the account was last seen; null when none was",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Username",
+            "type": "string"
+          },
+          "nickname": {
+            "description": "Nickname",
+            "nullable": true,
+            "type": "string"
+          },
+          "role": {
+            "description": "User role",
+            "enum": [
+              "USER",
+              "ADMIN",
+              "SUPER_ADMIN"
+            ],
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserStatus"
+              }
+            ],
+            "x-enum-descriptions": {
+              "ACTIVE": "正常",
+              "BANNED": "已封禁",
+              "INACTIVE": "未激活"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "nickname",
+          "avatar",
+          "role",
+          "equipped_frame",
+          "equipped_badges",
+          "status",
+          "created_at",
+          "last_seen_at"
+        ],
+        "type": "object"
+      },
+      "RiskPrincipalReason": {
+        "description": "MEMBER_BANNED lasts while a linked account is banned; MANUAL lasts until an admin lifts it",
+        "enum": [
+          "MEMBER_BANNED",
+          "MANUAL"
+        ],
+        "type": "string"
+      },
+      "RiskPrincipalStanding": {
+        "enum": [
+          "NORMAL",
+          "RESTRICTED"
+        ],
+        "type": "string"
+      },
+      "RiskPrincipalStandingDto": {
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "standing": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskPrincipalStanding"
+              }
+            ]
+          },
+          "standing_reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskPrincipalReason"
+              }
+            ],
+            "description": "MEMBER_BANNED lasts while a linked account is banned; MANUAL lasts until an admin lifts it",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "standing",
+          "standing_reason"
         ],
         "type": "object"
       },
@@ -56808,7 +57084,8 @@
               "cohort.collective_consumption",
               "address.account_fanout",
               "device.account_fanout",
-              "global.new_account_consumption"
+              "global.new_account_consumption",
+              "principal.size"
             ],
             "type": "string"
           },
@@ -56850,6 +57127,46 @@
         ],
         "type": "string"
       },
+      "RiskSharedIdentifierDto": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "created_by": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserRefDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskIdentifierKind"
+              }
+            ]
+          },
+          "note": {
+            "nullable": true,
+            "type": "string"
+          },
+          "value": {
+            "description": "Verified device id, app install id, browser environment fingerprint, IPv6 /64 network (2001:db8:1:2::/64) or public IPv4 address",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "value",
+          "note",
+          "created_at",
+          "created_by"
+        ],
+        "type": "object"
+      },
       "RiskSubjectKind": {
         "enum": [
           "ACCOUNT",
@@ -56857,7 +57174,8 @@
           "IP_PREFIX",
           "DEVICE",
           "EMAIL_DOMAIN",
-          "COHORT"
+          "COHORT",
+          "PRINCIPAL"
         ],
         "type": "string"
       },
@@ -68637,9 +68955,6 @@
           "post": {
             "$ref": "#/components/schemas/PointChannelInputDto"
           },
-          "rate": {
-            "$ref": "#/components/schemas/PointChannelInputDto"
-          },
           "reading": {
             "$ref": "#/components/schemas/PointChannelInputDto"
           },
@@ -68661,7 +68976,6 @@
           }
         },
         "required": [
-          "rate",
           "review",
           "contribution",
           "reading",
@@ -69309,6 +69623,12 @@
             "minimum": 1,
             "type": "number"
           },
+          "identifier_ip4_days": {
+            "description": "Days a public IPv4 address stays recorded for an account after it was last seen",
+            "maximum": 365,
+            "minimum": 1,
+            "type": "number"
+          },
           "major_email_domains": {
             "description": "E-mail domains of large providers that the registration rules never flag",
             "items": {
@@ -69342,6 +69662,7 @@
         },
         "required": [
           "retention_days",
+          "identifier_ip4_days",
           "suspicious_score",
           "high_score",
           "hit_quiet_days",
@@ -84509,6 +84830,133 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/RiskPolicyDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/risk"
+        ]
+      }
+    },
+    "/api/v3/admin/risk/principals/{id}/restriction": {
+      "delete": {
+        "operationId": "AdminRiskPrincipalController_release",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiskPrincipalStandingDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/risk"
+        ]
+      },
+      "post": {
+        "operationId": "AdminRiskPrincipalController_restrict",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiskPrincipalStandingDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/risk"
+        ]
+      }
+    },
+    "/api/v3/admin/risk/shared": {
+      "delete": {
+        "operationId": "AdminRiskSharedController_remove",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/RiskIdentifierKind"
+            }
+          },
+          {
+            "description": "Identifier as recorded: device id, app install id, browser environment fingerprint, IPv6 network (2001:db8:1:2::/64) or IPv4 address",
+            "in": "query",
+            "name": "value",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiskIdentifierRefDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/risk"
+        ]
+      },
+      "post": {
+        "operationId": "AdminRiskSharedController_add",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRiskSharedDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiskSharedIdentifierDto"
                 }
               }
             },

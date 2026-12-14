@@ -1,3 +1,5 @@
+import { attachEnv } from '~/utils/api/env'
+
 // Internal raw fetch provider only. App code should use the public request
 // entrypoints: useHikariApiData for page/BFF data, hikariRequest for user events.
 export default defineNuxtPlugin({
@@ -9,6 +11,7 @@ export default defineNuxtPlugin({
       baseURL: config.public.apiBase,
       credentials: 'include',
       retry: false,
+      onRequest: attachEnv,
     })
 
     return {

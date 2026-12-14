@@ -31,10 +31,13 @@ export default defineConfig({
     }),
     {
       name: 'nuxt-env-flags',
-      transform: code =>
-        code.includes('import.meta.client') || code.includes('import.meta.server')
-          ? code.replaceAll('import.meta.client', 'true').replaceAll('import.meta.server', 'false')
-          : undefined,
+      transform: (code, id) => {
+        if (!code.includes('import.meta.client') && !code.includes('import.meta.server')) return
+        const server = id.endsWith('?server')
+        return code
+          .replaceAll('import.meta.client', String(!server))
+          .replaceAll('import.meta.server', String(server))
+      },
     },
   ],
   resolve: {

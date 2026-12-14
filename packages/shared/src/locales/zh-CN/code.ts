@@ -656,7 +656,6 @@ export const code = {
     bl: 'BL',
   },
   pointChannel: {
-    rate: '评分作品',
     review: '写长评',
     contribution: 'wiki 贡献被采纳',
     reading: '读完一卷',
@@ -667,10 +666,9 @@ export const code = {
     translation: '共建定稿',
   },
   pointChannelHint: {
-    rate: '为你玩过或读过的作品打分，留下自己的评价',
-    review: '评分时附上一段足够字数的评价，表达你的真实想法',
+    review: '评分时附上一段足够字数的评价，评价通过审核后发放，每条评分只发一次',
     contribution: '编辑或完善 wiki 条目，修改经检查确认后发放',
-    reading: '在阅读器中读完整整一卷，进度达到要求即可计入',
+    reading: '在阅读器中读完整整一卷，进度达到要求即可计入，每卷只计一次',
     post: '在社区发布一条帖子，参与日常的讨论与分享',
     article: '认真撰写并发表一篇文章，分享你的见解或创作',
     comment: '在帖子或文章下留言，加入大家的讨论',

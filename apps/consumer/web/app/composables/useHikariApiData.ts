@@ -32,6 +32,7 @@ import {
   toNuxtError,
 } from '../utils/api/error'
 import { PROMO_PREVIEW_HEADER } from '#shared/utils/promo-preview'
+import { attachEnv } from '../utils/api/env'
 import { type ApiPathParamValue, normalizeApiPath, resolveApiPath } from '../utils/api/path'
 import { unwrapApiResponse } from '../utils/api/response'
 
@@ -168,6 +169,7 @@ function useResolvedApiData<TData>(
     credentials: 'include',
     query: query as HikariUseFetchOptions<TData>['query'],
     transform: response => unwrapApiResponse<TData>(response),
+    onRequest: attachEnv,
     onRequestError: ({ error }) => {
       throwFetchError(error, toast)
     },

@@ -28,6 +28,7 @@ import {
   X_REAL_IP_HEADER,
 } from '@hikarinagi/shared'
 import { appendResponseHeader, getRequestHeaders, setResponseHeader, type H3Event } from 'h3'
+import { HIKARI_ENV_HEADER, HIKARI_ENV_PATTERN } from '#shared/utils/hikari-env'
 import { readDevice } from './device'
 import { clearSessionCookies, setSessionCookies, type SessionTokens } from './oidc'
 
@@ -190,9 +191,12 @@ function getAuthContext(event: H3Event) {
   }
   const current = context[EVENT_AUTH_CONTEXT_KEY]
   if (current) return current
-  const headers = getProxyHeaders(getRequestHeaders(event))
+  const requestHeaders = getRequestHeaders(event)
+  const headers = getProxyHeaders(requestHeaders)
   const device = readDevice(event, serverRuntimeConfig(event).risk)
   if (device) headers.set(HIKARI_DEVICE_HEADER, device)
+  const env = requestHeaders[HIKARI_ENV_HEADER]
+  if (env && HIKARI_ENV_PATTERN.test(env)) headers.set(HIKARI_ENV_HEADER, env)
   return (context[EVENT_AUTH_CONTEXT_KEY] = { headers })
 }
 

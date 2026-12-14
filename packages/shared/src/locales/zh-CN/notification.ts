@@ -308,6 +308,9 @@ export const notification = {
       device: {
         account_fanout: '同一设备关联账号过多',
       },
+      principal: {
+        size: '同一人关联的账号过多',
+      },
       global: {
         new_account_consumption: '新账号整体消费量异常',
       },
@@ -325,6 +328,7 @@ export const notification = {
         DEVICE: '命中对象：设备 {subject}',
         EMAIL_DOMAIN: '命中对象：邮箱域名 {subject}',
         COHORT: '命中对象：注册批次 {subject}',
+        PRINCIPAL: '命中对象：关联账号组 {subject}',
       },
       accounts: '涉及账号：{count} 个',
       mode: {
@@ -340,6 +344,15 @@ export const notification = {
         none: '未作任何处置',
         error: '自动处置未完成，请到后台查看',
       },
+      link: '查看：{url}',
+    },
+    digest: {
+      title: '风控日报：{day, date, month_day}',
+      hits: '新增命中 {total} 条，其中自动处置 {enforced} 条，仅观察 {observed} 条',
+      accounts: '自动处置的账号：{count} 个',
+      open: '等待复核的命中：{count} 条',
+      top: '命中最多的规则：',
+      rule: '{rule}：{count} 条',
       link: '查看：{url}',
     },
   },

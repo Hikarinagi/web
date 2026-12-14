@@ -4037,6 +4037,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/risk/principals/{id}/restriction": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminRiskPrincipalController_restrict"];
+        delete: operations["AdminRiskPrincipalController_release"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/risk/shared": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminRiskSharedController_add"];
+        delete: operations["AdminRiskSharedController_remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/search/engine": {
         parameters: {
             query?: never;
@@ -22033,6 +22065,13 @@ export interface components {
             /** @description Account id, IP address, IP prefix as recorded (203.0.113.0/24 or 2001:db8:1::/48), device id, or e-mail domain */
             value: string;
         };
+        CreateRiskSharedDto: {
+            kind: components["schemas"]["RiskIdentifierKind"];
+            /** @description Why the identifier is shared, such as a public computer or a campus network */
+            note?: string | null;
+            /** @description Identifier as recorded: device id, app install id, browser environment fingerprint, IPv6 network (2001:db8:1:2::/64) or IPv4 address */
+            value: string;
+        };
         CreateRunAllowanceDto: {
             /**
              * @description The action a rule refused that the bot may take once in this session
@@ -23960,7 +23999,6 @@ export interface components {
             contribution: number;
             epub: number;
             post: number;
-            rate: number;
             reading: number;
             review: number;
             translation: number;
@@ -29987,7 +30025,6 @@ export interface components {
             frozen: boolean;
             new_account_days: number;
             post: components["schemas"]["PointChannelInputDto"];
-            rate: components["schemas"]["PointChannelInputDto"];
             reading: components["schemas"]["PointChannelInputDto"];
             review: components["schemas"]["PointChannelInputDto"];
             review_min_length: number;
@@ -31604,11 +31641,15 @@ export interface components {
             /** @description The 20 most recent hits, newest first */
             hits: components["schemas"]["RiskHitItemDto"][];
             level: components["schemas"]["RiskLevel"];
+            /** @description Accounts linked to this one as the same person; null when none is */
+            principal: components["schemas"]["RiskPrincipalDto"] | null;
             /** @description Unexpired reasons only */
             reasons: components["schemas"]["RiskReasonDto"][];
             registration: components["schemas"]["RiskRegistrationDto"] | null;
             /** @description Sum of the scores of the unexpired reasons */
             score: number;
+            /** @description Identifiers held by this account or its linked accounts that are marked as shared and link no accounts */
+            shared: components["schemas"]["RiskSharedIdentifierDto"][];
             windows: components["schemas"]["RiskWindowsDto"];
         };
         /** @enum {string} */
@@ -31785,6 +31826,13 @@ export interface components {
         /** @enum {string} */
         RiskHitStatus: "OPEN" | "CONFIRMED" | "DISMISSED";
         /** @enum {string} */
+        RiskIdentifierKind: "DEVICE" | "INSTALL" | "ENV" | "IP6_NET" | "IP4";
+        RiskIdentifierRefDto: {
+            kind: components["schemas"]["RiskIdentifierKind"];
+            /** @description Verified device id, app install id, browser environment fingerprint, IPv6 /64 network (2001:db8:1:2::/64) or public IPv4 address */
+            value: string;
+        };
+        /** @enum {string} */
         RiskLevel: "NORMAL" | "SUSPICIOUS" | "HIGH";
         RiskListEntryDto: {
             /** Format: date-time */
@@ -31815,11 +31863,73 @@ export interface components {
         RiskPolicyDto: {
             high_score: number;
             hit_quiet_days: number;
+            identifier_ip4_days: number;
             major_email_domains: string[];
             retention_days: number;
             /** @description Every registered rule, in registry order */
             rules: components["schemas"]["RiskRuleDto"][];
             suspicious_score: number;
+        };
+        RiskPrincipalDto: {
+            id: number;
+            /** @description Up to 200 identifiers that link the listed accounts, those shared by most accounts first; identifiers marked as shared are left out */
+            links: components["schemas"]["RiskPrincipalLinkDto"][];
+            /** @description Number of linked accounts, including the requested one */
+            member_count: number;
+            /** @description Up to 200 linked accounts, in the order they were linked */
+            members: components["schemas"]["RiskPrincipalMemberDto"][];
+            standing: components["schemas"]["RiskPrincipalStanding"];
+            /** @description MEMBER_BANNED lasts while a linked account is banned; MANUAL lasts until an admin lifts it */
+            standing_reason: components["schemas"]["RiskPrincipalReason"] | null;
+        };
+        RiskPrincipalLinkDto: {
+            /** @description Linked accounts that hold every one of them */
+            accounts: number[];
+            /** @description A device or app install id on its own, or a browser environment together with an IPv6 network */
+            identifiers: components["schemas"]["RiskIdentifierRefDto"][];
+        };
+        RiskPrincipalMemberDto: {
+            /** @description Avatar */
+            avatar: components["schemas"]["MediaAssetDto"] | null;
+            /**
+             * Format: date-time
+             * @description When the account registered
+             */
+            created_at: string;
+            /** @description Badges worn now */
+            equipped_badges: components["schemas"]["EquippedBadgeDto"][];
+            /** @description Avatar frame worn now */
+            equipped_frame: components["schemas"]["EquippedFrameDto"] | null;
+            /** @description User ID */
+            id: number;
+            /**
+             * Format: date-time
+             * @description When a device or network of the account was last seen; null when none was
+             */
+            last_seen_at: string | null;
+            /** @description Username */
+            name: string;
+            /** @description Nickname */
+            nickname: string | null;
+            /**
+             * @description User role
+             * @enum {string}
+             */
+            role: "USER" | "ADMIN" | "SUPER_ADMIN";
+            status: components["schemas"]["UserStatus"];
+        };
+        /**
+         * @description MEMBER_BANNED lasts while a linked account is banned; MANUAL lasts until an admin lifts it
+         * @enum {string}
+         */
+        RiskPrincipalReason: "MEMBER_BANNED" | "MANUAL";
+        /** @enum {string} */
+        RiskPrincipalStanding: "NORMAL" | "RESTRICTED";
+        RiskPrincipalStandingDto: {
+            id: number;
+            standing: components["schemas"]["RiskPrincipalStanding"];
+            /** @description MEMBER_BANNED lasts while a linked account is banned; MANUAL lasts until an admin lifts it */
+            standing_reason: components["schemas"]["RiskPrincipalReason"] | null;
         };
         RiskReasonDto: {
             /** Format: date-time */
@@ -31860,7 +31970,7 @@ export interface components {
              * @description Key of a registered rule
              * @enum {string}
              */
-            key: "account.address_churn" | "consume.unattended" | "consume.velocity" | "account.new_burst" | "login.address_failures" | "login.account_failures" | "register.domain_velocity" | "cohort.collective_consumption" | "address.account_fanout" | "device.account_fanout" | "global.new_account_consumption";
+            key: "account.address_churn" | "consume.unattended" | "consume.velocity" | "account.new_burst" | "login.address_failures" | "login.account_failures" | "register.domain_velocity" | "cohort.collective_consumption" | "address.account_fanout" | "device.account_fanout" | "global.new_account_consumption" | "principal.size";
             mode: components["schemas"]["RiskRuleMode"];
             /** @description Integer overrides of parameters the rule defines: ttl_hours, the hours an account keeps the reason a hit of the rule gives it, from 1 to 8760; any other from 1 to 1000000. An omitted parameter keeps its default */
             params: {
@@ -31874,8 +31984,17 @@ export interface components {
         RiskRuleKind: "sync" | "sweep";
         /** @enum {string} */
         RiskRuleMode: "off" | "observe" | "enforce";
+        RiskSharedIdentifierDto: {
+            /** Format: date-time */
+            created_at: string;
+            created_by: components["schemas"]["UserRefDto"] | null;
+            kind: components["schemas"]["RiskIdentifierKind"];
+            note: string | null;
+            /** @description Verified device id, app install id, browser environment fingerprint, IPv6 /64 network (2001:db8:1:2::/64) or public IPv4 address */
+            value: string;
+        };
         /** @enum {string} */
-        RiskSubjectKind: "ACCOUNT" | "IP" | "IP_PREFIX" | "DEVICE" | "EMAIL_DOMAIN" | "COHORT";
+        RiskSubjectKind: "ACCOUNT" | "IP" | "IP_PREFIX" | "DEVICE" | "EMAIL_DOMAIN" | "COHORT" | "PRINCIPAL";
         RiskWindowsDto: {
             /** @description Named actions that appear among the recent events of the account */
             actions: components["schemas"]["RiskActionCountDto"][];
@@ -34869,7 +34988,6 @@ export interface components {
             /** @description Accounts registered fewer days ago than this earn no points; 0 means no limit */
             new_account_days?: number;
             post: components["schemas"]["PointChannelInputDto"];
-            rate: components["schemas"]["PointChannelInputDto"];
             reading: components["schemas"]["PointChannelInputDto"];
             review: components["schemas"]["PointChannelInputDto"];
             review_min_length: number;
@@ -35031,6 +35149,8 @@ export interface components {
             high_score: number;
             /** @description Days during which a repeated finding of the same rule and subject folds into the latest hit instead of opening a new one */
             hit_quiet_days: number;
+            /** @description Days a public IPv4 address stays recorded for an account after it was last seen */
+            identifier_ip4_days: number;
             /** @description E-mail domains of large providers that the registration rules never flag */
             major_email_domains: string[];
             /** @description Days risk events are kept before they are pruned */
@@ -43252,6 +43372,94 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RiskPolicyDto"];
+                };
+            };
+        };
+    };
+    AdminRiskPrincipalController_restrict: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskPrincipalStandingDto"];
+                };
+            };
+        };
+    };
+    AdminRiskPrincipalController_release: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskPrincipalStandingDto"];
+                };
+            };
+        };
+    };
+    AdminRiskSharedController_add: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateRiskSharedDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskSharedIdentifierDto"];
+                };
+            };
+        };
+    };
+    AdminRiskSharedController_remove: {
+        parameters: {
+            query: {
+                kind: components["schemas"]["RiskIdentifierKind"];
+                /** @description Identifier as recorded: device id, app install id, browser environment fingerprint, IPv6 network (2001:db8:1:2::/64) or IPv4 address */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskIdentifierRefDto"];
                 };
             };
         };
