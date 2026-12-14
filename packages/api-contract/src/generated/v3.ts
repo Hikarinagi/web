@@ -31868,6 +31868,7 @@ export interface components {
             retention_days: number;
             /** @description Every registered rule, in registry order */
             rules: components["schemas"]["RiskRuleDto"][];
+            signal_min_account_days: number;
             suspicious_score: number;
         };
         RiskPrincipalDto: {
@@ -35157,6 +35158,8 @@ export interface components {
             retention_days: number;
             /** @description Mode and parameters per rule; a rule left out falls back to its defaults */
             rules: components["schemas"]["RiskRuleInputDto"][];
+            /** @description Days that must have passed since the earliest registration among the accounts of a person before its ratings and favourites count toward public numbers; 0 counts them at once */
+            signal_min_account_days: number;
             /** @description Score from which an account counts as suspicious */
             suspicious_score: number;
         };

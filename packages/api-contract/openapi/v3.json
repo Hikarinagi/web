@@ -56729,12 +56729,16 @@
             },
             "type": "array"
           },
+          "signal_min_account_days": {
+            "type": "number"
+          },
           "suspicious_score": {
             "type": "number"
           }
         },
         "required": [
           "retention_days",
+          "signal_min_account_days",
           "identifier_ip4_days",
           "suspicious_score",
           "high_score",
@@ -69653,6 +69657,12 @@
             "type": "array",
             "uniqueItems": true
           },
+          "signal_min_account_days": {
+            "description": "Days that must have passed since the earliest registration among the accounts of a person before its ratings and favourites count toward public numbers; 0 counts them at once",
+            "maximum": 365,
+            "minimum": 0,
+            "type": "number"
+          },
           "suspicious_score": {
             "description": "Score from which an account counts as suspicious",
             "maximum": 1000,
@@ -69662,6 +69672,7 @@
         },
         "required": [
           "retention_days",
+          "signal_min_account_days",
           "identifier_ip4_days",
           "suspicious_score",
           "high_score",
