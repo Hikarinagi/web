@@ -3909,6 +3909,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/risk/accounts/{id}/enforcements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRiskAccountController_enforcements"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/risk/hits": {
         parameters: {
             query?: never;
@@ -28259,7 +28275,7 @@ export interface components {
             created_before?: string;
             reasons?: string[];
             /** @enum {string} */
-            status?: "FAILED" | "REJECTED" | "PASSED" | "PENDING" | "RUNNING" | "NEEDS_HUMAN" | "HELD";
+            status?: "FAILED" | "REJECTED" | "PASSED" | "PENDING" | "NEEDS_HUMAN" | "RUNNING" | "HELD";
             target_type?: string;
         };
         ModerationBulkDto: {
@@ -31810,6 +31826,56 @@ export interface components {
          */
         RiskDecision: "ALLOW" | "CHALLENGE" | "REVIEW" | "DENY";
         /** @enum {string} */
+        RiskEnforcementAction: "WARN" | "RESTRICT" | "BAN" | "HOLD" | "VOID" | "REMOVE" | "RESTORE";
+        /**
+         * @description What the enforcement rests on: a risk hit, a review, a report, an appeal or an admin
+         * @enum {string}
+         */
+        RiskEnforcementBasis: "HIT" | "MODERATION" | "EPUB_REVIEW" | "REPORT" | "APPEAL" | "MANUAL";
+        RiskEnforcementDto: {
+            /** @description Account the enforcement applies to; null once that account is deleted */
+            account: components["schemas"]["UserRefDto"] | null;
+            action: components["schemas"]["RiskEnforcementAction"];
+            /** @description Whether the enforcement is in force: neither revoked nor expired */
+            active: boolean;
+            /** @description Admin who applied the enforcement; null when a rule applied it on its own */
+            actor: components["schemas"]["UserRefDto"] | null;
+            /** @description What the enforcement rests on: a risk hit, a review, a report, an appeal or an admin */
+            basis: components["schemas"]["RiskEnforcementBasis"];
+            /** @description Id of the record the enforcement rests on, such as the risk hit id */
+            basis_id: string | null;
+            /** @description Shared by every enforcement one operation applied to several accounts at once */
+            batch: string;
+            category: components["schemas"]["RiskCategory"] | null;
+            /** Format: date-time */
+            created_at: string;
+            /** @description What the enforcement set, such as the risk level an account was raised to or the standing of its person */
+            detail: {
+                [key: string]: unknown;
+            };
+            /**
+             * Format: date-time
+             * @description When the enforcement lapses on its own; null when it lasts until revoked
+             */
+            expires_at: string | null;
+            id: number;
+            /** @description Reasons the system decided, rendered, followed by the reason an admin wrote */
+            reasons: string[];
+            /** @description Why the enforcement was revoked; SUPERSEDED means a later hit of the same rule took its place */
+            revoke_cause: components["schemas"]["RiskRevokeCause"] | null;
+            /** @description Reason the revoking admin wrote */
+            revoke_reason: string | null;
+            /** Format: date-time */
+            revoked_at: string | null;
+            /** @description Admin who revoked the enforcement; null when the system revoked it */
+            revoked_by: components["schemas"]["UserRefDto"] | null;
+            /** @description Key of the rule that applied or proposed the enforcement */
+            rule: string | null;
+            target_id: string | null;
+            /** @description Type of the content the enforcement applies to; null when it applies to the account */
+            target_type: string | null;
+        };
+        /** @enum {string} */
         RiskEntry: "WEB" | "APP" | "OPEN" | "BOT" | "IDENTITY" | "TASK";
         /** @enum {string} */
         RiskEntrySource: "MANUAL" | "RULE";
@@ -31992,14 +32058,14 @@ export interface components {
             id: number;
         };
         RiskMetricDto: {
-            /** @description What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first hit falls in the week; discovery.samples, those of them with recorded actions before that hit, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first hit; missed.accounts, accounts banned or restricted by hand in the week without any earlier hit */
+            /** @description What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first hit falls in the week; discovery.samples, those of them with recorded actions before that hit, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first hit; missed.accounts, accounts banned or restricted by hand in the week with neither an earlier hit nor an earlier enforcement */
             metric: components["schemas"]["RiskMetricKey"];
             /** @description Rule key for rule.*, action class for blocked.*, and an empty string for a value of the whole week */
             scope: string;
             value: number;
         };
         /**
-         * @description What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first hit falls in the week; discovery.samples, those of them with recorded actions before that hit, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first hit; missed.accounts, accounts banned or restricted by hand in the week without any earlier hit
+         * @description What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first hit falls in the week; discovery.samples, those of them with recorded actions before that hit, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first hit; missed.accounts, accounts banned or restricted by hand in the week with neither an earlier hit nor an earlier enforcement
          * @enum {string}
          */
         RiskMetricKey: "blocked.denied" | "blocked.limited" | "blocked.challenge_failed" | "challenge.passed" | "challenge.failed" | "rule.hits" | "rule.confirmed" | "rule.dismissed" | "discovery.accounts" | "discovery.samples" | "discovery.actions" | "discovery.hours" | "missed.accounts";
@@ -32253,6 +32319,11 @@ export interface components {
             /** @description Hit subjects already known as violators when the replay finished */
             violation: number;
         };
+        /**
+         * @description Why the enforcement was revoked; SUPERSEDED means a later hit of the same rule took its place
+         * @enum {string}
+         */
+        RiskRevokeCause: "MANUAL" | "HIT_DISMISSED" | "APPEAL_UPHELD" | "SUPERSEDED";
         RiskRuleDto: {
             /** @description Kind of wrongdoing the rule detects, which sets the false rate it may have */
             category: components["schemas"]["RiskCategory"];
@@ -43447,6 +43518,35 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RiskAccountDto"];
+                };
+            };
+        };
+    };
+    AdminRiskAccountController_enforcements: {
+        parameters: {
+            query: {
+                /** @description true lists only enforcements in force, false only those revoked or expired; left out lists both */
+                active?: boolean;
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["RiskEnforcementDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
                 };
             };
         };

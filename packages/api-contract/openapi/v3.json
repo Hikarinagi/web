@@ -42526,8 +42526,8 @@
               "REJECTED",
               "PASSED",
               "PENDING",
-              "RUNNING",
               "NEEDS_HUMAN",
+              "RUNNING",
               "HELD"
             ],
             "type": "string"
@@ -56230,6 +56230,181 @@
         ],
         "type": "string"
       },
+      "RiskEnforcementAction": {
+        "enum": [
+          "WARN",
+          "RESTRICT",
+          "BAN",
+          "HOLD",
+          "VOID",
+          "REMOVE",
+          "RESTORE"
+        ],
+        "type": "string"
+      },
+      "RiskEnforcementBasis": {
+        "description": "What the enforcement rests on: a risk hit, a review, a report, an appeal or an admin",
+        "enum": [
+          "HIT",
+          "MODERATION",
+          "EPUB_REVIEW",
+          "REPORT",
+          "APPEAL",
+          "MANUAL"
+        ],
+        "type": "string"
+      },
+      "RiskEnforcementDto": {
+        "properties": {
+          "account": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserRefDto"
+              }
+            ],
+            "description": "Account the enforcement applies to; null once that account is deleted",
+            "nullable": true,
+            "type": "object"
+          },
+          "action": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskEnforcementAction"
+              }
+            ]
+          },
+          "active": {
+            "description": "Whether the enforcement is in force: neither revoked nor expired",
+            "type": "boolean"
+          },
+          "actor": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserRefDto"
+              }
+            ],
+            "description": "Admin who applied the enforcement; null when a rule applied it on its own",
+            "nullable": true,
+            "type": "object"
+          },
+          "basis": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskEnforcementBasis"
+              }
+            ],
+            "description": "What the enforcement rests on: a risk hit, a review, a report, an appeal or an admin"
+          },
+          "basis_id": {
+            "description": "Id of the record the enforcement rests on, such as the risk hit id",
+            "nullable": true,
+            "type": "string"
+          },
+          "batch": {
+            "description": "Shared by every enforcement one operation applied to several accounts at once",
+            "type": "string"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskCategory"
+              }
+            ],
+            "nullable": true
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "detail": {
+            "additionalProperties": true,
+            "description": "What the enforcement set, such as the risk level an account was raised to or the standing of its person",
+            "type": "object"
+          },
+          "expires_at": {
+            "description": "When the enforcement lapses on its own; null when it lasts until revoked",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "type": "number"
+          },
+          "reasons": {
+            "description": "Reasons the system decided, rendered, followed by the reason an admin wrote",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "revoke_cause": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskRevokeCause"
+              }
+            ],
+            "description": "Why the enforcement was revoked; SUPERSEDED means a later hit of the same rule took its place",
+            "nullable": true
+          },
+          "revoke_reason": {
+            "description": "Reason the revoking admin wrote",
+            "nullable": true,
+            "type": "string"
+          },
+          "revoked_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "revoked_by": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserRefDto"
+              }
+            ],
+            "description": "Admin who revoked the enforcement; null when the system revoked it",
+            "nullable": true,
+            "type": "object"
+          },
+          "rule": {
+            "description": "Key of the rule that applied or proposed the enforcement",
+            "nullable": true,
+            "type": "string"
+          },
+          "target_id": {
+            "nullable": true,
+            "type": "string"
+          },
+          "target_type": {
+            "description": "Type of the content the enforcement applies to; null when it applies to the account",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "batch",
+          "account",
+          "target_type",
+          "target_id",
+          "action",
+          "category",
+          "basis",
+          "basis_id",
+          "reasons",
+          "detail",
+          "actor",
+          "rule",
+          "expires_at",
+          "revoked_at",
+          "revoked_by",
+          "revoke_cause",
+          "revoke_reason",
+          "created_at",
+          "active"
+        ],
+        "type": "object"
+      },
       "RiskEntry": {
         "enum": [
           "WEB",
@@ -56902,7 +57077,7 @@
                 "$ref": "#/components/schemas/RiskMetricKey"
               }
             ],
-            "description": "What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first hit falls in the week; discovery.samples, those of them with recorded actions before that hit, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first hit; missed.accounts, accounts banned or restricted by hand in the week without any earlier hit"
+            "description": "What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first hit falls in the week; discovery.samples, those of them with recorded actions before that hit, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first hit; missed.accounts, accounts banned or restricted by hand in the week with neither an earlier hit nor an earlier enforcement"
           },
           "scope": {
             "description": "Rule key for rule.*, action class for blocked.*, and an empty string for a value of the whole week",
@@ -56920,7 +57095,7 @@
         "type": "object"
       },
       "RiskMetricKey": {
-        "description": "What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first hit falls in the week; discovery.samples, those of them with recorded actions before that hit, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first hit; missed.accounts, accounts banned or restricted by hand in the week without any earlier hit",
+        "description": "What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first hit falls in the week; discovery.samples, those of them with recorded actions before that hit, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first hit; missed.accounts, accounts banned or restricted by hand in the week with neither an earlier hit nor an earlier enforcement",
         "enum": [
           "blocked.denied",
           "blocked.limited",
@@ -57696,6 +57871,16 @@
           "notes"
         ],
         "type": "object"
+      },
+      "RiskRevokeCause": {
+        "description": "Why the enforcement was revoked; SUPERSEDED means a later hit of the same rule took its place",
+        "enum": [
+          "MANUAL",
+          "HIT_DISMISSED",
+          "APPEAL_UPHELD",
+          "SUPERSEDED"
+        ],
+        "type": "string"
       },
       "RiskRuleDto": {
         "properties": {
@@ -85099,6 +85284,81 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/RiskAccountDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin/risk"
+        ]
+      }
+    },
+    "/api/v3/admin/risk/accounts/{id}/enforcements": {
+      "get": {
+        "operationId": "AdminRiskAccountController_enforcements",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "description": "true lists only enforcements in force, false only those revoked or expired; left out lists both",
+            "in": "query",
+            "name": "active",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "$ref": "#/components/schemas/RiskEnforcementDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageMetaDto"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "meta"
+                  ],
+                  "type": "object"
                 }
               }
             },
