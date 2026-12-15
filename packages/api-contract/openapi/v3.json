@@ -42551,9 +42551,9 @@
               "REJECTED",
               "PASSED",
               "PENDING",
-              "NEEDS_HUMAN",
+              "HELD",
               "RUNNING",
-              "HELD"
+              "NEEDS_HUMAN"
             ],
             "type": "string"
           },
