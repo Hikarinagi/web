@@ -20850,6 +20850,8 @@ export interface components {
             label: string;
             /** @description Model the scene runs on now */
             model: string | null;
+            /** @description The primary model of the scene and its alternates, first the primary: what a task of a bot on this scene may run on */
+            models: components["schemas"]["BotRouteModelDto"][];
             /** @description Why the scene cannot run on its model now */
             problem: string | null;
             /** @description Provider the scene is pinned to; null when the route is chosen automatically */
@@ -20863,6 +20865,10 @@ export interface components {
             at: string;
             error_kind: components["schemas"]["AiErrorKind"] | null;
             message: string | null;
+        };
+        BotRouteModelDto: {
+            key: string;
+            name: string;
         };
         BotRunRefDto: {
             /** @description Times another process took the session over after its own process was lost */
@@ -27262,7 +27268,7 @@ export interface components {
              * @description Why it was not placed accordingly
              * @enum {string|null}
              */
-            problem: "unknown" | "mismatch" | "unsure" | "no_volume" | "several" | "extra" | "taken" | "refused" | "moved" | "failed" | "unsettled" | "unreadable" | null;
+            problem: "unknown" | "mismatch" | "unsure" | "no_volume" | "several" | "extra" | "taken" | "refused" | "moved" | "failed" | "unsettled" | "unreadable" | "awaiting" | "unnumbered" | null;
             /** @description Volume set of the wiki volume */
             set_entry_id: number | null;
             /** @description Name of the volume set when it is not the original edition */
@@ -33906,6 +33912,8 @@ export interface components {
             kind: components["schemas"]["WikiAgentKind"];
             /** Format: date-time */
             last_edit_at: string | null;
+            /** @description Key of the model the task runs on, one of the primary and alternate models of the scene of its bot; null to run on the model of that scene */
+            model: string | null;
             name: string;
             /** @description Why the bot starts nothing at the moment, such as a fault of the page rendering service */
             paused: string | null;
@@ -33962,6 +33970,8 @@ export interface components {
             kind: components["schemas"]["WikiAgentKind"];
             /** Format: date-time */
             last_edit_at: string | null;
+            /** @description Key of the model the task runs on, one of the primary and alternate models of the scene of its bot; null to run on the model of that scene */
+            model: string | null;
             name: string;
             /** @description Why the bot starts nothing at the moment, such as a fault of the page rendering service */
             paused: string | null;
@@ -35589,6 +35599,8 @@ export interface components {
             description?: string;
             /** @description Told to the bot after the brief of every session of this task, as written; empty for none */
             instructions?: string;
+            /** @description Key of the model the task runs on, one of the primary and alternate models of the scene of its bot; null to run on the model of that scene */
+            model?: string | null;
             name?: string;
             /** @description Higher runs first when tasks compete for the bot */
             priority?: number;
@@ -36292,6 +36304,8 @@ export interface components {
             projects: components["schemas"]["WorkbenchProjectsPolicyInputDto"];
         };
         WorkbenchProjectsPolicyInputDto: {
+            /** @description Days an uploaded volume waits for the wiki to give its volume a number before it is sent back */
+            awaiting_days: number;
             /** @description Days without action before a draft is archived */
             draft_days: number;
             /** @description Size limit of an imported file in MB */

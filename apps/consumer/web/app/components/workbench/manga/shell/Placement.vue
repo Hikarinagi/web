@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { Alert, Text } from '@hina-ui/vue'
+  import { Alert, Stack, Text } from '@hina-ui/vue'
   import { placementHeading } from '~/features/workbench/manga/placement'
   import type { WorkbenchMangaProjectPageData } from '~~/server/api/pages/create/manga/[id].get'
 
@@ -19,6 +19,7 @@
   const pending = computed(
     () => props.project.mode === 'TRANSLATION' && !props.project.placement?.applied,
   )
+  const awaiting = computed(() => props.project.placement?.problem === 'awaiting')
 </script>
 
 <template>
@@ -31,9 +32,14 @@
     :closable="false"
     :title="t('workbench.manga.info.place')"
   >
-    <Text v-if="project.placement" size="sm">
-      {{ placementHeading(project.placement)
-      }}{{ pending ? t('workbench.manga.placement.pendingSuffix') : '' }}
-    </Text>
+    <Stack v-if="project.placement" gap="xs">
+      <Text size="sm">
+        {{ placementHeading(project.placement)
+        }}{{ pending ? t('workbench.manga.placement.pendingSuffix') : '' }}
+      </Text>
+      <Text v-if="awaiting" size="sm" tone="muted">
+        {{ t('workbench.manga.placement.awaiting') }}
+      </Text>
+    </Stack>
   </Alert>
 </template>

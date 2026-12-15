@@ -493,7 +493,10 @@ export default {
         failed: '未能确定位置',
         unsettled: '未能确定位置',
         unreadable: '图片无法读取',
+        awaiting: '等待维基补全卷号',
+        unnumbered: '这一卷在维基里没有卷号',
       },
+      awaiting: '这一卷在维基里还没有卷号，正在补全。补全后会自动发布，不需要重新提交。',
     },
     series: {
       unconfirmed: '{heading}（待确认）',

@@ -41,6 +41,7 @@ export const validation = {
     window: '时间段应写成 HH:MM-HH:MM',
     cronRequired: '这种任务要写明运行时间',
     filter: '这种任务没有这项筛选',
+    model: '只能选机器人账号所在场景的主模型或备选模型',
   },
   wikiMemory: {
     host: '应填写网站域名，如 dlsite.com',

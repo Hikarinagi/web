@@ -16,6 +16,7 @@ export const review = {
       chapter: '这一话已有其他投稿',
     },
     refused: '文件是{position}，但无法放到这个位置',
+    unnumbered: '文件是{position}，但这一卷在维基里没有卷号，暂时不能整卷发布',
     moved: '这份文件判断为{position}，与已发布的{published}不符',
     moderation: '内容审核未通过',
     hidden: '内容已被管理员下架',

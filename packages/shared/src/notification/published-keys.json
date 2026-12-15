@@ -325,6 +325,7 @@
   "review.reason.taken.volume": {},
   "review.reason.taken.chapter": {},
   "review.reason.refused": { "position": "argument" },
+  "review.reason.unnumbered": { "position": "argument" },
   "review.reason.moved": { "position": "argument", "published": "argument" },
   "review.reason.moderation": {},
   "review.reason.hidden": {},

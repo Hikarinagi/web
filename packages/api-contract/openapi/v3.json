@@ -13143,6 +13143,13 @@
             "nullable": true,
             "type": "string"
           },
+          "models": {
+            "description": "The primary model of the scene and its alternates, first the primary: what a task of a bot on this scene may run on",
+            "items": {
+              "$ref": "#/components/schemas/BotRouteModelDto"
+            },
+            "type": "array"
+          },
           "problem": {
             "description": "Why the scene cannot run on its model now",
             "nullable": true,
@@ -13165,6 +13172,7 @@
           "key",
           "label",
           "model",
+          "models",
           "provider",
           "requires_tools",
           "problem",
@@ -13197,6 +13205,21 @@
           "error_kind",
           "message",
           "at"
+        ],
+        "type": "object"
+      },
+      "BotRouteModelDto": {
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "name"
         ],
         "type": "object"
       },
@@ -38573,7 +38596,9 @@
               "moved",
               "failed",
               "unsettled",
-              "unreadable"
+              "unreadable",
+              "awaiting",
+              "unnumbered"
             ],
             "nullable": true,
             "type": "string"
@@ -64012,6 +64037,11 @@
             "nullable": true,
             "type": "string"
           },
+          "model": {
+            "description": "Key of the model the task runs on, one of the primary and alternate models of the scene of its bot; null to run on the model of that scene",
+            "nullable": true,
+            "type": "string"
+          },
           "name": {
             "type": "string"
           },
@@ -64052,6 +64082,7 @@
           "name",
           "description",
           "instructions",
+          "model",
           "bot",
           "scope",
           "schedule",
@@ -64244,6 +64275,11 @@
             "nullable": true,
             "type": "string"
           },
+          "model": {
+            "description": "Key of the model the task runs on, one of the primary and alternate models of the scene of its bot; null to run on the model of that scene",
+            "nullable": true,
+            "type": "string"
+          },
           "name": {
             "type": "string"
           },
@@ -64284,6 +64320,7 @@
           "name",
           "description",
           "instructions",
+          "model",
           "bot",
           "scope",
           "schedule",
@@ -70677,6 +70714,13 @@
             "maxLength": 20000,
             "type": "string"
           },
+          "model": {
+            "description": "Key of the model the task runs on, one of the primary and alternate models of the scene of its bot; null to run on the model of that scene",
+            "maxLength": 200,
+            "minLength": 1,
+            "nullable": true,
+            "type": "string"
+          },
           "name": {
             "maxLength": 100,
             "minLength": 1,
@@ -73419,6 +73463,12 @@
       },
       "WorkbenchProjectsPolicyInputDto": {
         "properties": {
+          "awaiting_days": {
+            "description": "Days an uploaded volume waits for the wiki to give its volume a number before it is sent back",
+            "maximum": 90,
+            "minimum": 1,
+            "type": "number"
+          },
           "draft_days": {
             "description": "Days without action before a draft is archived",
             "maximum": 365,
@@ -73448,7 +73498,8 @@
           "stale_days",
           "draft_days",
           "lock_ttl_seconds",
-          "import_max_mb"
+          "import_max_mb",
+          "awaiting_days"
         ],
         "type": "object"
       }
