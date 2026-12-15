@@ -56243,14 +56243,15 @@
         "type": "string"
       },
       "RiskEnforcementBasis": {
-        "description": "What the enforcement rests on: a risk hit, a review, a report, an appeal or an admin",
+        "description": "What the enforcement rests on: a risk hit, a review, a report, an appeal, an admin, or a risk judgement that refused the action",
         "enum": [
           "HIT",
           "MODERATION",
           "EPUB_REVIEW",
           "REPORT",
           "APPEAL",
-          "MANUAL"
+          "MANUAL",
+          "JUDGEMENT"
         ],
         "type": "string"
       },
@@ -56293,7 +56294,7 @@
                 "$ref": "#/components/schemas/RiskEnforcementBasis"
               }
             ],
-            "description": "What the enforcement rests on: a risk hit, a review, a report, an appeal or an admin"
+            "description": "What the enforcement rests on: a risk hit, a review, a report, an appeal, an admin, or a risk judgement that refused the action"
           },
           "basis_id": {
             "description": "Id of the record the enforcement rests on, such as the risk hit id",

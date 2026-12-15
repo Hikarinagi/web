@@ -36,7 +36,11 @@
     {{ t('lottery.result.excludedReason', { reason }) }}
   </Text>
   <Text v-else-if="result?.kind === 'REVOKED'" as="p" size="sm" tone="danger" truncate class="m-0!">
-    {{ t('lottery.result.revokedNote', { note: result.revoke_note }) }}
+    {{
+      result.revoke_note
+        ? t('lottery.result.revokedNote', { note: result.revoke_note })
+        : t('lottery.result.revoked')
+    }}
   </Text>
   <Text v-else-if="result?.kind === 'LOST'" as="p" size="sm" tone="muted" truncate class="m-0!">
     {{ t('lottery.result.lost') }}

@@ -330,6 +330,7 @@
   "review.reason.reported": {},
   "review.reason.manual_review": {},
   "review.reason.risk_hit": { "rule": "argument" },
+  "review.reason.risk_denied": {},
   "review.discovery.label_listed_new_series": {},
   "review.discovery.comics_label_new_manga": {},
   "review.discovery.fiction_new_series": {},

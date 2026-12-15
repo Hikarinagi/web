@@ -59,7 +59,7 @@
     {{ reason }}
   </Callout>
   <Callout v-else-if="result.kind === 'REVOKED'" tone="danger" :title="t('lottery.result.revoked')">
-    {{ result.revoke_note }}
+    <template v-if="result.revoke_note">{{ result.revoke_note }}</template>
   </Callout>
   <Callout v-else tone="neutral" :title="t('lottery.result.lost')" />
 </template>

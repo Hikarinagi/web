@@ -31844,10 +31844,10 @@ export interface components {
         /** @enum {string} */
         RiskEnforcementAction: "WARN" | "RESTRICT" | "BAN" | "HOLD" | "VOID" | "REMOVE" | "RESTORE";
         /**
-         * @description What the enforcement rests on: a risk hit, a review, a report, an appeal or an admin
+         * @description What the enforcement rests on: a risk hit, a review, a report, an appeal, an admin, or a risk judgement that refused the action
          * @enum {string}
          */
-        RiskEnforcementBasis: "HIT" | "MODERATION" | "EPUB_REVIEW" | "REPORT" | "APPEAL" | "MANUAL";
+        RiskEnforcementBasis: "HIT" | "MODERATION" | "EPUB_REVIEW" | "REPORT" | "APPEAL" | "MANUAL" | "JUDGEMENT";
         RiskEnforcementDto: {
             /** @description Account the enforcement applies to; null once that account is deleted */
             account: components["schemas"]["UserRefDto"] | null;
@@ -31856,7 +31856,7 @@ export interface components {
             active: boolean;
             /** @description Admin who applied the enforcement; null when a rule applied it on its own */
             actor: components["schemas"]["UserRefDto"] | null;
-            /** @description What the enforcement rests on: a risk hit, a review, a report, an appeal or an admin */
+            /** @description What the enforcement rests on: a risk hit, a review, a report, an appeal, an admin, or a risk judgement that refused the action */
             basis: components["schemas"]["RiskEnforcementBasis"];
             /** @description Id of the record the enforcement rests on, such as the risk hit id */
             basis_id: string | null;
