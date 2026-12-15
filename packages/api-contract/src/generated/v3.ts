@@ -10508,7 +10508,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["LightNovelVolumeController_getTopContributors"];
+        get: operations["LightNovelVolumeController_listContributors"];
         put?: never;
         post?: never;
         delete?: never;
@@ -11436,7 +11436,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["MangaChapterController_getTopContributors"];
+        get: operations["MangaChapterController_listContributors"];
         put?: never;
         post?: never;
         delete?: never;
@@ -27272,9 +27272,9 @@ export interface components {
              * @enum {string}
              */
             source: "mechanical" | "model";
-            /** @description Title of the extra */
+            /** @description Title of the extra, or of the matched wiki volume when it has no number */
             title: string | null;
-            /** @description Volume number printed in the book */
+            /** @description Number of the matched wiki volume, null when it has none; the number printed in the book when no wiki volume matched */
             volume: number | null;
             /** @description Matched wiki volume */
             wiki_volume: number | null;
@@ -54580,9 +54580,12 @@ export interface operations {
             };
         };
     };
-    LightNovelVolumeController_getTopContributors: {
+    LightNovelVolumeController_listContributors: {
         parameters: {
-            query?: never;
+            query: {
+                page: number;
+                page_size: number;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -54594,7 +54597,10 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ContentContributorDto"][];
+                    "application/json": {
+                        items: components["schemas"]["ContentContributorDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
                 };
             };
         };
@@ -56056,9 +56062,12 @@ export interface operations {
             };
         };
     };
-    MangaChapterController_getTopContributors: {
+    MangaChapterController_listContributors: {
         parameters: {
-            query?: never;
+            query: {
+                page: number;
+                page_size: number;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -56070,7 +56079,10 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ContentContributorDto"][];
+                    "application/json": {
+                        items: components["schemas"]["ContentContributorDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
                 };
             };
         };

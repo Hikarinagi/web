@@ -148,6 +148,7 @@ export const notification = {
   manga: {
     position:
       '{position, select, volume {第 {number} 卷} volume_edition {第 {number} 卷（{edition}）} single {单行本} single_edition {单行本（{edition}）} chapter {第 {number} 话} chapters {第 {number} 至 {last} 话} extra {番外「{title}」} named {{title}} other {番外}}',
+    book: '《{title}》',
     work: '{series} {position}',
     update: {
       title: '你追的漫画《{work_title}》更新啦',

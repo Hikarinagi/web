@@ -12,13 +12,14 @@ async function handler(event: H3Event) {
   const volumeId = positive(query.volume)
   const mangaId = positive(query.manga)
   const page = { page: 1, page_size: 100 }
+  const wall = { page: 1, page_size: 60 }
   const [volumes, chapters, mangaVolumes, novelContributors, mangaContributors, matches, manga] =
     await Promise.all([
       fetchBackendData(event, '/api/v3/light-novel-volumes/wanted', { query: page }),
       fetchBackendData(event, '/api/v3/manga-chapters/wanted', { query: page }),
       fetchBackendData(event, '/api/v3/manga-volumes/wanted', { query: page }),
-      fetchBackendData(event, '/api/v3/light-novel-volumes/contributors'),
-      fetchBackendData(event, '/api/v3/manga-chapters/contributors'),
+      fetchBackendData(event, '/api/v3/light-novel-volumes/contributors', { query: wall }),
+      fetchBackendData(event, '/api/v3/manga-chapters/contributors', { query: wall }),
       volumeId
         ? fetchBackendData(event, '/api/v3/light-novel-volumes', {
             query: { search: String(volumeId), page: 1, page_size: 50 },

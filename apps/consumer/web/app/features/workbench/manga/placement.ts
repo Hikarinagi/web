@@ -5,6 +5,7 @@ export type MangaPlacement = NonNullable<BackendMangaProject['placement']>
 
 export function placementHeading(placement: MangaPlacement): string {
   const number = (value: number | null) => mangaChapterNumber(String(value ?? ''))
+  if (placement.kind === 'volume' && placement.title) return placement.title
   if (placement.kind === 'volume') {
     const edition = placement.set_name ?? placement.edition
     return `${edition ?? ''}${

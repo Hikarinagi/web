@@ -143,6 +143,7 @@
       }
     }
   },
+  "manga.book": { "title": "argument" },
   "manga.work": { "position": "argument", "series": "argument" },
   "manga.update.title": { "work_title": "argument" },
   "manga.update.latest": { "latest": "argument" },

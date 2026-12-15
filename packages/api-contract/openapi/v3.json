@@ -38597,12 +38597,12 @@
             "type": "string"
           },
           "title": {
-            "description": "Title of the extra",
+            "description": "Title of the extra, or of the matched wiki volume when it has no number",
             "nullable": true,
             "type": "string"
           },
           "volume": {
-            "description": "Volume number printed in the book",
+            "description": "Number of the matched wiki volume, null when it has none; the number printed in the book when no wiki volume matched",
             "nullable": true,
             "type": "number"
           },
@@ -104124,17 +104124,51 @@
     },
     "/api/v3/light-novel-volumes/contributors": {
       "get": {
-        "operationId": "LightNovelVolumeController_getTopContributors",
-        "parameters": [],
+        "operationId": "LightNovelVolumeController_listContributors",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
               "application/json": {
                 "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/ContentContributorDto"
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "$ref": "#/components/schemas/ContentContributorDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageMetaDto"
+                    }
                   },
-                  "type": "array"
+                  "required": [
+                    "items",
+                    "meta"
+                  ],
+                  "type": "object"
                 }
               }
             },
@@ -106904,17 +106938,51 @@
     },
     "/api/v3/manga-chapters/contributors": {
       "get": {
-        "operationId": "MangaChapterController_getTopContributors",
-        "parameters": [],
+        "operationId": "MangaChapterController_listContributors",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
               "application/json": {
                 "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/ContentContributorDto"
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "$ref": "#/components/schemas/ContentContributorDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageMetaDto"
+                    }
                   },
-                  "type": "array"
+                  "required": [
+                    "items",
+                    "meta"
+                  ],
+                  "type": "object"
                 }
               }
             },

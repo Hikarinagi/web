@@ -77,7 +77,7 @@
           <Section :title="t('common.contribution.wanted')">
             <ContributeNovelList :volumes="data.volumes" :target="data.target" />
           </Section>
-          <ContributeContributors :contributors="data.contributors.novel" />
+          <ContributeContributors :contributors="data.contributors.novel" kind="novel" />
         </Stack>
       </Stack>
     </TabsContent>
@@ -91,7 +91,7 @@
           <Section :title="t('common.contribution.wanted')">
             <ContributeMangaList :chapters="data.chapters" :volumes="data.manga_volumes" />
           </Section>
-          <ContributeContributors :contributors="data.contributors.manga" />
+          <ContributeContributors :contributors="data.contributors.manga" kind="manga" />
         </Stack>
       </Stack>
     </TabsContent>
