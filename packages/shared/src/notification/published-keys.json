@@ -298,6 +298,10 @@
   "risk.weekly.hits": { "count": "argument" },
   "risk.weekly.confirmed": { "count": "argument" },
   "risk.weekly.dismissed": { "count": "argument" },
+  "risk.weekly.enforcement": {
+    "enforced": "argument",
+    "revoked": { "plural": { "=0": {}, "other": { "revoked": "argument" } } }
+  },
   "risk.weekly.denied": { "count": "argument" },
   "risk.weekly.limited": { "count": "argument" },
   "risk.weekly.challenges": { "count": "argument", "passed": "argument" },

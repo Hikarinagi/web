@@ -32046,7 +32046,7 @@ export interface components {
             value: string;
         };
         /**
-         * @description Standing of the subject when the replay finished, from its accounts
+         * @description Standing of the subject when the replay finished, from its accounts and the other accounts of their persons: a ban or a confirmed hit makes a violator, while a dismissed hit, a replay hit reviewed as normal, or a ban or restriction revoked by hand, by dismissing its hit or by upholding an appeal makes a normal account, and a violator wins over a normal one
          * @enum {string}
          */
         RiskLabel: "VIOLATION" | "NORMAL" | "UNKNOWN";
@@ -32079,17 +32079,17 @@ export interface components {
             id: number;
         };
         RiskMetricDto: {
-            /** @description What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first hit falls in the week; discovery.samples, those of them with recorded actions before that hit, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first hit; missed.accounts, accounts banned or restricted by hand in the week with neither an earlier hit nor an earlier enforcement */
+            /** @description What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first enforcement of any action but restore falls in the week; discovery.samples, those of them with recorded actions before that enforcement, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first enforcement; enforcement.imposed, enforcements recorded in the week other than restores; enforcement.revoked, enforcements revoked in the week by hand, by dismissing their hit or by upholding an appeal, whose ratio to enforcement.imposed is the share wrongly imposed; missed.accounts, accounts banned or restricted by hand in the week with neither an earlier hit nor an earlier enforcement */
             metric: components["schemas"]["RiskMetricKey"];
-            /** @description Rule key for rule.*, action class for blocked.*, and an empty string for a value of the whole week */
+            /** @description Rule key for rule.*, action class for blocked.*, enforcement action for enforcement.*, and an empty string for a value of the whole week */
             scope: string;
             value: number;
         };
         /**
-         * @description What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first hit falls in the week; discovery.samples, those of them with recorded actions before that hit, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first hit; missed.accounts, accounts banned or restricted by hand in the week with neither an earlier hit nor an earlier enforcement
+         * @description What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first enforcement of any action but restore falls in the week; discovery.samples, those of them with recorded actions before that enforcement, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first enforcement; enforcement.imposed, enforcements recorded in the week other than restores; enforcement.revoked, enforcements revoked in the week by hand, by dismissing their hit or by upholding an appeal, whose ratio to enforcement.imposed is the share wrongly imposed; missed.accounts, accounts banned or restricted by hand in the week with neither an earlier hit nor an earlier enforcement
          * @enum {string}
          */
-        RiskMetricKey: "blocked.denied" | "blocked.limited" | "blocked.challenge_failed" | "challenge.passed" | "challenge.failed" | "rule.hits" | "rule.confirmed" | "rule.dismissed" | "discovery.accounts" | "discovery.samples" | "discovery.actions" | "discovery.hours" | "missed.accounts";
+        RiskMetricKey: "blocked.denied" | "blocked.limited" | "blocked.challenge_failed" | "challenge.passed" | "challenge.failed" | "rule.hits" | "rule.confirmed" | "rule.dismissed" | "discovery.accounts" | "discovery.samples" | "discovery.actions" | "discovery.hours" | "enforcement.imposed" | "enforcement.revoked" | "missed.accounts";
         RiskMetricWeekDto: {
             /** @description Values stored for the week; empty when the week has not been computed, and a scoped value that would be zero is left out */
             metrics: components["schemas"]["RiskMetricDto"][];
@@ -32304,7 +32304,7 @@ export interface components {
              */
             first_at: string;
             id: number;
-            /** @description Standing of the subject when the replay finished, from its accounts */
+            /** @description Standing of the subject when the replay finished, from its accounts and the other accounts of their persons: a ban or a confirmed hit makes a violator, while a dismissed hit, a replay hit reviewed as normal, or a ban or restriction revoked by hand, by dismissing its hit or by upholding an appeal makes a normal account, and a violator wins over a normal one */
             label: components["schemas"]["RiskLabel"];
             /** @description What a reviewer found the subject to be; null until reviewed */
             review: components["schemas"]["RiskLabel"] | null;

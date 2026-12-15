@@ -360,6 +360,8 @@ export const notification = {
       hits: '新增命中：{count} 条',
       confirmed: '确认的命中：{count} 条',
       dismissed: '驳回的命中：{count} 条',
+      enforcement:
+        '新增处置：{enforced} 次{revoked, plural, =0 {} other {，同期撤销 {revoked} 次}}',
       denied: '拒绝的请求：{count} 次',
       limited: '限流的请求：{count} 次',
       challenges: '加验：{count} 次，其中通过 {passed} 次',
