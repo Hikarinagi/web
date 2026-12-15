@@ -21372,7 +21372,7 @@ export interface components {
             entity_summaries: components["schemas"]["EntitySummariesResDto"];
             page: components["schemas"]["CommentItemPageDto"];
             thread_id: number;
-            /** @description Count of undeleted comments, top-level and replies, independent of the page total_items */
+            /** @description Count of the comments in the thread the viewer can see, top-level and replies, independent of the page total_items. A comment still under review or held counts for its author only. */
             total: number;
         };
         CommentNodeDto: {

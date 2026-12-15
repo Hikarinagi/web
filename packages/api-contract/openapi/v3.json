@@ -15393,7 +15393,7 @@
             "type": "number"
           },
           "total": {
-            "description": "Count of undeleted comments, top-level and replies, independent of the page total_items",
+            "description": "Count of the comments in the thread the viewer can see, top-level and replies, independent of the page total_items. A comment still under review or held counts for its author only.",
             "type": "number"
           }
         },
