@@ -24,7 +24,9 @@
 
   const { t } = useLocaleText()
   const { displayed, state, pending, update, reload } = useMessagesResults(props.initial)
-  const { set: setUnread } = useUnread()
+  const { summary: unread, set: setUnread } = useUnread()
+  const { connected } = useRealtime()
+  const mounted = useMounted()
   const listScroll = useTemplateRef<{ viewport: HTMLElement | null }>('listScroll')
   watch(
     () => state.value.type,
@@ -33,8 +35,14 @@
     },
   )
 
-  const summary = computed(() => displayed.value.summary)
+  const summary = computed(() => (mounted.value ? unread.value : props.initial.summary))
   const page = computed(() => displayed.value.page)
+
+  function seedUnread() {
+    if (!connected.value) setUnread(displayed.value.summary)
+  }
+  onMounted(seedUnread)
+  watch(displayed, seedUnread)
 
   function tabBadge(key: MessageTab) {
     return key === 'all' ? summary.value.total : summary.value[key]
@@ -45,8 +53,8 @@
     marking.value = true
     try {
       await hikariRequest('/api/v3/system-messages/read-all', { method: 'POST' })
-      await reload()
-      setUnread(summary.value)
+      setUnread(null)
+      reload()
     } finally {
       marking.value = false
     }
