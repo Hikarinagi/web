@@ -827,6 +827,11 @@
           "id": "ParamCheek",
           "value": 0.42,
           "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthOpenY",
+          "value": 0.85,
+          "blend": "Overwrite"
         }
       ],
       "partOpacities": {
@@ -960,6 +965,11 @@
         {
           "id": "ParamCheek",
           "value": 0.24,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthOpenY",
+          "value": 0.85,
           "blend": "Overwrite"
         }
       ],
@@ -1918,6 +1928,11 @@
         {
           "id": "ParamBrowLForm",
           "value": -0.84,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthOpenY",
+          "value": 0.85,
           "blend": "Overwrite"
         }
       ],

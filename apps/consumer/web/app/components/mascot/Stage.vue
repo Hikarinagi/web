@@ -28,7 +28,6 @@
   const canvasRef = useTemplateRef<HTMLCanvasElement>('canvasRef')
 
   const {
-    loading,
     hasLoaded,
     switching,
     ready,
@@ -67,15 +66,13 @@
   )
 
   watch(
-    [loading, hasLoaded, webglError],
-    ([isLoading, loaded, hasError]) => {
-      if (!loaded && isLoading && !hasError) {
+    [switching, webglError],
+    ([isSwitching, hasError]) => {
+      if (isSwitching && !hasError) {
         if (!pillTimer && !showLoadingPill.value) {
           pillTimer = setTimeout(() => {
             pillTimer = null
-            if (!hasLoaded.value && loading.value && !webglError.value) {
-              showLoadingPill.value = true
-            }
+            if (switching.value && !webglError.value) showLoadingPill.value = true
           }, LOADING_PILL_DELAY_MS)
         }
         return
@@ -122,10 +119,7 @@
   >
     <canvas ref="canvasRef" :class="canvasClass" @pointerdown="onPointerDown" />
 
-    <Center
-      v-if="showLoadingPill && !hasLoaded && loading && !webglError"
-      class="pointer-events-none absolute inset-0"
-    >
+    <Center v-if="showLoadingPill" class="pointer-events-none absolute inset-0">
       <Stack gap="xs" align="center" class="rounded-xl bg-surface/80 px-3 py-2 backdrop-blur-sm">
         <Spinner size="sm" />
         <Text size="xs" tone="muted">

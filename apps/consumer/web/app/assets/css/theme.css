@@ -719,14 +719,12 @@ html.dark {
 .hikari-mascot-vn-box::after {
   content: '';
   position: absolute;
-  right: 0.45rem;
-  bottom: 0.2rem;
-  width: 6rem;
-  height: 4rem;
+  inset: 0;
+  border-radius: inherit;
   background-image: var(--vn-bg-mark);
-  background-size: contain;
+  background-size: 6rem 4rem;
   background-repeat: no-repeat;
-  background-position: right bottom;
+  background-position: right 0.45rem bottom 0.2rem;
   opacity: 0.11;
   pointer-events: none;
 }

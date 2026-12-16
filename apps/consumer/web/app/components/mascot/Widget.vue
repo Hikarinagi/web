@@ -7,14 +7,11 @@
   import { useMascotActions } from '~/features/mascot/useMascotActions'
   import { useMascotContext } from '~/features/mascot/useMascotContext'
   import { useMascotHover } from '~/features/mascot/useMascotHover'
+  import { useStageLayout } from '~/features/mascot/useStageLayout'
   import { TRANSITION } from '~/lib/motion'
 
   defineOptions({ name: 'MascotWidget' })
 
-  const BASE_STAGE_WIDTH = 240
-  const BASE_STAGE_HEIGHT = 320
-  const DOCK_LEFT_OFFSET_PX = 12
-  const DOCK_RIGHT_OFFSET_PX = 76
   const GREET_DELAY_MS = 220
 
   const STAGE_SPRING: $Transition = {
@@ -41,15 +38,15 @@
   let greetScheduled = false
   let greetTimer: ReturnType<typeof setTimeout> | null = null
 
-  const stageWidth = computed(() => Math.round(BASE_STAGE_WIDTH * store.scale))
-  const stageHeight = computed(() => Math.round(BASE_STAGE_HEIGHT * store.scale))
-
-  const dockedX = computed(() => {
-    const vw = viewportWidth.value > 0 ? viewportWidth.value : 1280
-    return store.dockSide === 'right'
-      ? Math.max(DOCK_LEFT_OFFSET_PX, vw - stageWidth.value - DOCK_RIGHT_OFFSET_PX)
-      : DOCK_LEFT_OFFSET_PX
-  })
+  const {
+    stageWidth,
+    dockedX,
+    stageBoxStyle,
+    stagePreviewStyle,
+    railWrapStyle,
+    scalePreview,
+    onScalePreview,
+  } = useStageLayout(viewportWidth)
 
   const {
     speechText,
@@ -62,6 +59,7 @@
     onInteract,
     onSwitch,
     onRandomEntry,
+    pickingEntry,
     onSpeechAction,
   } = useMascotActions(applyReaction, markActive, stageReady, { stageWidth, dockedX })
 
@@ -90,19 +88,8 @@
 
   const railOffsetX = computed(() => (store.dockSide === 'left' ? -6 : 6))
 
-  const stageBoxStyle = computed(() => ({
-    width: `${stageWidth.value}px`,
-    height: `${stageHeight.value}px`,
-  }))
-
-  const railWrapStyle = computed(() => ({
-    bottom: '12px',
-    left: store.dockSide === 'left' ? 'calc(100% + 4px)' : undefined,
-    right: store.dockSide === 'right' ? 'calc(100% + 4px)' : undefined,
-  }))
-
   const stageTransition = computed(() =>
-    draggingDock.value
+    draggingDock.value || scalePreview.value !== null
       ? INSTANT_DRAG
       : {
           opacity: TRANSITION,
@@ -182,6 +169,7 @@
         </Stack>
 
         <MascotStage
+          :style="stagePreviewStyle"
           :active="isExpanded"
           :lighting="lightingPreset"
           :speech-id="store.speech?.id ?? 0"
@@ -205,11 +193,13 @@
           <Stack ref="railRef" gap="none">
             <MascotControlsBar
               :visible="showControls"
+              :picking-entry="pickingEntry"
               @switch="onSwitch"
               @random-entry="onRandomEntry"
               @minimize="store.setMode('bookmark')"
               @popover-change="popoverOpen = $event"
               @dock-down="onDockDown"
+              @scale-preview="onScalePreview"
             />
           </Stack>
         </motion.div>

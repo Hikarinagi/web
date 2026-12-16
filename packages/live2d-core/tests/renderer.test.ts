@@ -557,4 +557,54 @@ describe('Live2DRuntime scheduler', () => {
       globalThis.cancelAnimationFrame = origCaf
     }
   })
+
+  it('redraws the last frame in place as soon as the canvas is resized', () => {
+    const controller = new Live2DController()
+    controller.setModel(createSampleModel())
+    const observers: ResizeObserverCallback[] = []
+    const origObserver = globalThis.ResizeObserver
+    globalThis.ResizeObserver = class {
+      constructor(cb: ResizeObserverCallback) {
+        observers.push(cb)
+      }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    } as unknown as typeof ResizeObserver
+
+    try {
+      const { gl } = createMockGl(true)
+      const canvas = createMockCanvas(gl, 'webgl2')
+      const runtime = new Live2DRuntime({
+        canvas,
+        controller,
+        pauseWhenHidden: false,
+        pauseWhenOffscreen: false,
+        respectReducedMotion: false,
+      })
+      const resize = () =>
+        observers[0]!(
+          [{ contentRect: { width: 300, height: 400 } } as ResizeObserverEntry],
+          {} as ResizeObserver,
+        )
+      const render = vi.spyOn(runtime.renderer, 'render')
+
+      resize()
+      expect(render).not.toHaveBeenCalled()
+
+      const state = runtime.stepOnce(1 / 60)
+      const time = state.time
+      render.mockClear()
+      resize()
+      expect(render).toHaveBeenCalledTimes(1)
+      expect(render).toHaveBeenCalledWith(state, 0)
+      expect(state.time).toBe(time)
+      expect(canvas.width).toBe(300)
+      expect(canvas.height).toBe(400)
+
+      runtime.dispose()
+    } finally {
+      globalThis.ResizeObserver = origObserver
+    }
+  })
 })

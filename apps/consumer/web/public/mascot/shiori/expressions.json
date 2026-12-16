@@ -703,6 +703,11 @@
           "id": "ParamCheek",
           "value": 0.24,
           "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthOpenY",
+          "value": 0.85,
+          "blend": "Overwrite"
         }
       ],
       "partOpacities": {
@@ -901,6 +906,11 @@
         {
           "id": "ParamCheek",
           "value": 0.16,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthOpenY",
+          "value": 0.85,
           "blend": "Overwrite"
         }
       ],
@@ -1539,6 +1549,11 @@
           "id": "ParamBrowLForm",
           "value": -0.92,
           "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthOpenY",
+          "value": 0.85,
+          "blend": "Overwrite"
         }
       ],
       "partOpacities": {
@@ -1613,76 +1628,6 @@
       "partOpacities": {
         "mouth_closed": 0,
         "mouth_closed_wavy": 1,
-        "face_blush_heavy": 1
-      }
-    },
-    {
-      "id": "shy_soft",
-      "parameters": [
-        {
-          "id": "ParamEyeLOpen",
-          "value": 0.94,
-          "blend": "Multiply"
-        },
-        {
-          "id": "ParamEyeROpen",
-          "value": 0.94,
-          "blend": "Multiply"
-        },
-        {
-          "id": "ParamEyeBallY",
-          "value": -0.45,
-          "blend": "Overwrite"
-        },
-        {
-          "id": "ParamEyeLSmile",
-          "value": 0.18,
-          "blend": "Overwrite"
-        },
-        {
-          "id": "ParamEyeRSmile",
-          "value": 0.18,
-          "blend": "Overwrite"
-        },
-        {
-          "id": "ParamBrowLY",
-          "value": 0.02,
-          "blend": "Overwrite"
-        },
-        {
-          "id": "ParamBrowRY",
-          "value": 0.14,
-          "blend": "Overwrite"
-        },
-        {
-          "id": "ParamBrowLAngle",
-          "value": -0.7,
-          "blend": "Overwrite"
-        },
-        {
-          "id": "ParamBrowRAngle",
-          "value": -0.7,
-          "blend": "Overwrite"
-        },
-        {
-          "id": "ParamCheek",
-          "value": 0.72,
-          "blend": "Overwrite"
-        },
-        {
-          "id": "ParamBrowRForm",
-          "value": -0.84,
-          "blend": "Overwrite"
-        },
-        {
-          "id": "ParamBrowLForm",
-          "value": -0.84,
-          "blend": "Overwrite"
-        }
-      ],
-      "partOpacities": {
-        "mouth_closed": 0,
-        "mouth_pout_subtle": 1,
         "face_blush_heavy": 1
       }
     },
@@ -1793,6 +1738,11 @@
         {
           "id": "ParamBrowLAngle",
           "value": -0.66,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthOpenY",
+          "value": 0.85,
           "blend": "Overwrite"
         }
       ],

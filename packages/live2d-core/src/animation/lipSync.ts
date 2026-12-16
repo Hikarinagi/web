@@ -621,7 +621,7 @@ export class LipSyncDriver {
 
     const lipGroup = model.getGroupParams('LipSync')
     for (let i = 0; i < lipGroup.length; i++) {
-      model.params.add(lipGroup[i]!, this.curOpenY, this.mixWeight)
+      model.params.set(lipGroup[i]!, this.curOpenY, this.mixWeight)
     }
 
     const formGroup = model.getGroupParams('LipSyncForm')

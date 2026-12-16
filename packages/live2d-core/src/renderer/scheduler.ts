@@ -44,6 +44,7 @@ export class Live2DRuntime {
   private lastRenderMs = 0
   private calmIdleSec = IDLE_HOLD_SEC + IDLE_RAMP_SEC
   private activityBoostSec = 0
+  private lastState: RenderFrameState | null = null
 
   private intersectionObserver: IntersectionObserver | null = null
   private resizeObserver: ResizeObserver | null = null
@@ -152,7 +153,10 @@ export class Live2DRuntime {
         const entry = entries[entries.length - 1]
         if (!entry) return
         const { width, height } = entry.contentRect
-        if (width > 0 && height > 0) this.renderer.resize(width, height)
+        if (width <= 0 || height <= 0) return
+        this.renderer.resize(width, height)
+        if (this.lastState && this.renderer.isContextReady())
+          this.renderer.render(this.lastState, 0)
       })
       this.resizeObserver.observe(this.canvas)
     }
@@ -187,6 +191,7 @@ export class Live2DRuntime {
 
   private executeFrame(dt: number): void {
     const state = this.controller.tick(dt)
+    this.lastState = state
     this.onFrameCb?.(state, dt)
   }
 
@@ -300,6 +305,7 @@ export class Live2DRuntime {
   public stepOnce(dt = 1 / 60): RenderFrameState {
     const clamped = Math.min(MAX_DT_SEC, Math.max(0.001, dt))
     const state = this.controller.tick(clamped)
+    this.lastState = state
     this.onFrameCb?.(state, clamped)
     return state
   }

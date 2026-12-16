@@ -184,7 +184,7 @@ describe('mascot store persistence and state', () => {
   it('persists settings to localStorage and clamps out-of-range values on load', () => {
     const store = useMascotStore()
     expect(store.dockSide).toBe('left')
-    expect(store.scale).toBe(1.25)
+    expect(store.scale).toBe(1.2)
     store.setCharacter('shion')
     store.setDockSide('right')
     store.setScale(1.8)
@@ -213,7 +213,7 @@ describe('mascot store persistence and state', () => {
     expect(() => store.load()).not.toThrow()
     expect(store.character).toBe('shion')
     expect(store.dockSide).toBe('left')
-    expect(store.scale).toBe(1.25)
+    expect(store.scale).toBe(1.2)
   })
 
   it('auto-collapses expanded mascot on focus layouts and restores on exit', () => {

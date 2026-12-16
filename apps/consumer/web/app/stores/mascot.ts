@@ -23,7 +23,7 @@ export const DEFAULT_EXPRESSION_ID = 'default'
 export const EXPRESSION_FALLBACK_HOLD_MS = 4500
 const SCALE_MIN = 0.75
 const SCALE_MAX = 1.35
-const DEFAULT_SCALE = 1.25
+const DEFAULT_SCALE = 1.2
 const DEFAULT_DOCK_SIDE: MascotDockSide = 'left'
 const BOOKMARK_Y_MIN = 0.12
 const BOOKMARK_Y_MAX = 0.88
@@ -232,7 +232,7 @@ export const useMascotStore = defineStore('mascot', () => {
       )
     }
     if (typeof data.scale === 'number' && Number.isFinite(data.scale)) {
-      scale.value = clamp(Math.round(data.scale * 100) / 100, SCALE_MIN, SCALE_MAX)
+      scale.value = clamp(Math.round(data.scale * 1000) / 1000, SCALE_MIN, SCALE_MAX)
     }
     if (typeof data.gazeEnabled === 'boolean') gazeEnabled.value = data.gazeEnabled
     if (typeof data.speechEnabled === 'boolean') speechEnabled.value = data.speechEnabled
@@ -338,7 +338,7 @@ export const useMascotStore = defineStore('mascot', () => {
 
   function setScale(value: number) {
     if (!Number.isFinite(value)) return
-    scale.value = clamp(Math.round(value * 100) / 100, SCALE_MIN, SCALE_MAX)
+    scale.value = clamp(Math.round(value * 1000) / 1000, SCALE_MIN, SCALE_MAX)
     save()
   }
 

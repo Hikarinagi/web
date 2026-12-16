@@ -221,11 +221,11 @@ export function useMascotActions(
     applyReaction(switchReaction(next))
   }
 
-  let pickingEntry = false
+  const pickingEntry = ref(false)
 
   async function onRandomEntry() {
-    if (pickingEntry) return
-    pickingEntry = true
+    if (pickingEntry.value) return
+    pickingEntry.value = true
     markActive()
     try {
       const res = await $fetch<{ entry: MascotRandomEntry | null }>('/api/mascot/random-entry', {
@@ -237,7 +237,7 @@ export function useMascotActions(
     } catch {
       applyReaction(randomEntryReaction(store.character, null, ''))
     } finally {
-      pickingEntry = false
+      pickingEntry.value = false
     }
   }
 
@@ -263,6 +263,7 @@ export function useMascotActions(
     onInteract,
     onSwitch,
     onRandomEntry,
+    pickingEntry,
     onSpeechAction,
   }
 }

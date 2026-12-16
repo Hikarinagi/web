@@ -19,10 +19,16 @@
 
   const open = defineModel<boolean>('open', { default: false })
 
+  const emit = defineEmits<{
+    scalePreview: [value: number | null]
+  }>()
+
   const store = useMascotStore()
   const { t } = useLocaleText()
 
-  const scalePercent = computed(() => Math.round(store.scale * 100))
+  const draftScale = ref<number | null>(null)
+  const shownScale = computed(() => draftScale.value ?? store.scale)
+  const scalePercent = computed(() => Math.round(shownScale.value * 100))
   const popoverSide = computed(() => (store.dockSide === 'left' ? 'right' : 'left'))
 
   const dockOptions = computed(() => [
@@ -31,8 +37,20 @@
   ])
 
   function onScale(value: number | undefined) {
-    if (typeof value === 'number') store.setScale(value)
+    if (typeof value !== 'number') return
+    draftScale.value = value
+    emit('scalePreview', value)
   }
+
+  function onScaleCommit(value: number) {
+    store.setScale(value)
+    draftScale.value = null
+    emit('scalePreview', null)
+  }
+
+  watch(open, isOpen => {
+    if (!isOpen && draftScale.value !== null) onScaleCommit(draftScale.value)
+  })
 
   function onDock(value: string | number | undefined) {
     if (value === 'left' || value === 'right') {
@@ -84,13 +102,14 @@
               </Text>
             </Inline>
             <Slider
-              :model-value="store.scale"
+              :model-value="shownScale"
               :min="0.75"
               :max="1.35"
-              :step="0.05"
+              :step="0.001"
               size="sm"
               label="none"
               @update:model-value="onScale"
+              @commit="onScaleCommit"
             />
           </Stack>
 

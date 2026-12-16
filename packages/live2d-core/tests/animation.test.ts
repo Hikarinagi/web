@@ -482,6 +482,21 @@ describe('PoseController, EyeBlink, Breath, LookAt, LipSync', () => {
     expect(model.params.getById('ParamMouthOpen')).toBeGreaterThan(0.2)
   })
 
+  it('lets speech take the mouth over from an expression that holds it open', () => {
+    const model = new Live2DModel(createSampleModel())
+    const lip = new LipSyncDriver()
+    lip.speakText('你好世界。你好')
+    const trace: number[] = []
+    for (let i = 0; i < 200; i++) {
+      model.params.reset()
+      model.params.setById('ParamMouthOpen', 1)
+      lip.update(model, 0.01)
+      trace.push(model.params.getById('ParamMouthOpen'))
+    }
+    expect(Math.max(...trace.slice(15, 48))).toBeLessThan(0.9)
+    expect(Math.min(...trace.slice(55, 74))).toBeLessThan(0.05)
+    expect(Math.min(...trace.slice(150))).toBeGreaterThan(0.99)
+  })
   it('classifies real vowel formants from PCM/spectrum audio and auto-polls attached AnalyserNode into LipSync/Form/Funnel groups', () => {
     const sampleRate = 48000
     const synthTone = (freqs: readonly [number, number][]): Float32Array => {

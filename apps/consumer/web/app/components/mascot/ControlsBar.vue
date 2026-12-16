@@ -18,6 +18,7 @@
 
   const props = defineProps<{
     visible: boolean
+    pickingEntry: boolean
   }>()
 
   const emit = defineEmits<{
@@ -26,6 +27,7 @@
     minimize: []
     popoverChange: [open: boolean]
     dockDown: [event: PointerEvent]
+    scalePreview: [value: number | null]
   }>()
 
   const store = useMascotStore()
@@ -174,6 +176,7 @@
         :label="t('mascot.controls.randomEntry')"
         :tooltip="!suppressTooltips"
         :side="popoverSide"
+        :loading="pickingEntry"
         size="xs"
         variant="ghost"
         tone="neutral"
@@ -183,7 +186,10 @@
         <Dices aria-hidden="true" />
       </IconButton>
 
-      <MascotSettingsPopover v-model:open="settingsOpen" />
+      <MascotSettingsPopover
+        v-model:open="settingsOpen"
+        @scale-preview="emit('scalePreview', $event)"
+      />
 
       <IconButton
         :label="t('mascot.controls.minimize')"
