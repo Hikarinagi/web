@@ -36,11 +36,15 @@
       ? ({ tone: 'success', text: t('space.setting.enforcement.tag.restored') } as const)
       : ({ tone: 'neutral', text: t('space.setting.enforcement.tag.expired') } as const)
   })
-  const title = computed(() =>
-    props.item.target_work
+  const title = computed(() => {
+    const action = enforcementAction(props.item.action)
+    if (kind.value === 'account' && action !== 'VOID' && action !== 'REMOVE') {
+      return t(`space.setting.enforcement.account.${action}`)
+    }
+    return props.item.target_work
       ? t('space.setting.enforcement.rate', { work: props.item.target_work })
-      : (props.item.target_title ?? t(`space.setting.enforcement.kind.${kind.value}`)),
-  )
+      : (props.item.target_title ?? t(`space.setting.enforcement.kind.${kind.value}`))
+  })
   const excerpt = computed(() => (props.item.target_work ? props.item.target_title : null))
   const href = computed(() => enforcementLink(props.item, props.userId))
   const edit = computed(() =>

@@ -135,7 +135,7 @@ describe('SpaceSettingEnforcementItem', () => {
     )
 
     expect(wrapper.text()).toContain('已到期')
-    expect(wrapper.text()).toContain('账号')
+    expect(wrapper.text()).toContain('你的账号被限制使用部分功能')
     expect(wrapper.text()).toContain('已于 2026 年 12 月 2 日到期')
     expect(wrapper.find('a').exists()).toBe(false)
   })
