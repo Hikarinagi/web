@@ -135,6 +135,23 @@ export const notification = {
     upheld: { title: '你的申诉已通过', body: '内容已恢复。' },
     denied: { title: '你的申诉未通过' },
   },
+  report: {
+    result: {
+      upheld: '你对{target}的举报经核实成立',
+      rejected: '你对{target}的举报经核实不成立',
+    },
+    target: {
+      user: '用户「{name}」',
+      post: '图文',
+      article: '文章',
+      comment: '评论',
+      galgame_rate: '评分',
+      light_novel_rate: '评分',
+      light_novel_volume_rate: '评分',
+      manga_rate: '评分',
+    },
+    excerpt: '被举报的内容：「{excerpt}」',
+  },
   achievement: {
     unlock: { title: '解锁新装扮「{decoration_name}」' },
   },

@@ -31542,6 +31542,8 @@ export interface components {
             created_at: string;
             description: string | null;
             id: number;
+            /** @description Queue priority; negative when most reports of this reporter were not upheld */
+            priority: number;
             process_comments: string | null;
             /** Format: date-time */
             processed_at: string | null;
@@ -31563,6 +31565,8 @@ export interface components {
             created_at: string;
             description: string | null;
             id: number;
+            /** @description Queue priority; negative when most reports of this reporter were not upheld */
+            priority: number;
             process_comments: string | null;
             /** Format: date-time */
             processed_at: string | null;
@@ -31574,6 +31578,8 @@ export interface components {
             type: string;
         };
         ReportProcessDto: {
+            /** @enum {string|null} */
+            category?: "SPAM" | "SEXUAL" | "ABUSE" | "LOW_QUALITY" | null;
             process_comments?: string;
             reasons?: string[];
         };
@@ -31582,7 +31588,7 @@ export interface components {
         ReportRefDto: {
             id: number;
             /** @enum {string} */
-            type: "user" | "article" | "post" | "comment" | "galgame_rate" | "light_novel_rate" | "light_novel_volume_rate" | "epub";
+            type: "user" | "article" | "post" | "comment" | "galgame_rate" | "light_novel_rate" | "light_novel_volume_rate" | "manga_rate" | "epub";
         };
         /** @enum {string} */
         ReportStatus: "PENDING" | "RESOLVED" | "REJECTED";
@@ -46853,7 +46859,7 @@ export interface operations {
     AdminReportController_list: {
         parameters: {
             query: {
-                type?: "user" | "article" | "post" | "comment" | "galgame_rate" | "light_novel_rate" | "light_novel_volume_rate" | "epub";
+                type?: "user" | "article" | "post" | "comment" | "galgame_rate" | "light_novel_rate" | "light_novel_volume_rate" | "manga_rate" | "epub";
                 status?: components["schemas"]["ReportStatus"];
                 reason?: components["schemas"]["ReportReason"];
                 created_from?: string;

@@ -55069,6 +55069,10 @@
           "id": {
             "type": "number"
           },
+          "priority": {
+            "description": "Queue priority; negative when most reports of this reporter were not upheld",
+            "type": "number"
+          },
           "process_comments": {
             "nullable": true,
             "type": "string"
@@ -55111,6 +55115,7 @@
           "reason",
           "description",
           "status",
+          "priority",
           "reporter",
           "processor",
           "process_comments",
@@ -55168,6 +55173,10 @@
           "id": {
             "type": "number"
           },
+          "priority": {
+            "description": "Queue priority; negative when most reports of this reporter were not upheld",
+            "type": "number"
+          },
           "process_comments": {
             "nullable": true,
             "type": "string"
@@ -55210,6 +55219,7 @@
           "reason",
           "description",
           "status",
+          "priority",
           "reporter",
           "processor",
           "process_comments",
@@ -55221,6 +55231,16 @@
       },
       "ReportProcessDto": {
         "properties": {
+          "category": {
+            "enum": [
+              "SPAM",
+              "SEXUAL",
+              "ABUSE",
+              "LOW_QUALITY"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
           "process_comments": {
             "maxLength": 1000,
             "type": "string"
@@ -55262,6 +55282,7 @@
               "galgame_rate",
               "light_novel_rate",
               "light_novel_volume_rate",
+              "manga_rate",
               "epub"
             ],
             "type": "string"
@@ -90972,6 +90993,7 @@
                 "galgame_rate",
                 "light_novel_rate",
                 "light_novel_volume_rate",
+                "manga_rate",
                 "epub"
               ],
               "type": "string"
