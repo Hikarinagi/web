@@ -9,7 +9,7 @@ import {
 import { clientToCanvas, hitTestModel } from '../src/renderer/hitTester.js'
 import { Live2DRuntime } from '../src/renderer/scheduler.js'
 import { WebGL2Live2DRenderer } from '../src/renderer/webglRenderer.js'
-import { DEFAULT_VIEW_TRANSFORM } from '../src/schema/defaults.js'
+import { DEFAULT_VIEW_TRANSFORM, THEME_LIGHTING_PRESETS } from '../src/schema/defaults.js'
 import type { ArtMeshSpec, Live2DModelSpec } from '../src/schema/types.js'
 import { createSampleModel } from './fixtures/sampleModel.js'
 
@@ -310,6 +310,41 @@ describe('WebGL2Live2DRenderer', () => {
       d => d.mode === 0 && d.maskChannel[0] === 1 && d.invertMask === 0,
     )
     expect(primaryOrderAfter).toBeGreaterThan(clippedOrderAfter)
+
+    renderer.dispose()
+  })
+
+  it('gives every batch fresh buffer storage instead of overwriting buffers an earlier draw still reads', async () => {
+    stubImageLoader()
+    const { gl, drawLog } = createMockGl(true)
+    const canvas = createMockCanvas(gl, 'webgl2')
+    const renderer = new WebGL2Live2DRenderer({ dpr: 1 })
+    renderer.attach(canvas)
+    const model = new Live2DModel(createSampleModel())
+    model.update()
+    await renderer.loadModel(model, '/assets/')
+    const bufferData = gl.bufferData as ReturnType<typeof vi.fn>
+    const bufferSubData = gl.bufferSubData as ReturnType<typeof vi.fn>
+    bufferData.mockClear()
+    bufferSubData.mockClear()
+
+    renderer.render(
+      {
+        model,
+        lighting: THEME_LIGHTING_PRESETS.light,
+        masterAlpha: 1,
+        time: 0.1,
+        view: DEFAULT_VIEW_TRANSFORM,
+      },
+      0.016,
+    )
+
+    expect(drawLog.length).toBeGreaterThan(1)
+    expect(bufferSubData).not.toHaveBeenCalled()
+    const vertexUploads = bufferData.mock.calls.filter(([target]) => target === 0x8892)
+    const indexUploads = bufferData.mock.calls.filter(([target]) => target === 0x8893)
+    expect(vertexUploads).toHaveLength(drawLog.length)
+    expect(indexUploads).toHaveLength(drawLog.length)
 
     renderer.dispose()
   })

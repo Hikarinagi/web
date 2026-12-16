@@ -92,8 +92,6 @@ export class WebGL2Live2DRenderer implements ILive2DRenderer {
   private batchVao: WebGLVertexArrayObject | WebGLVertexArrayObjectOES | null = null
   private batchVerts = new Float32Array(INITIAL_BATCH_VERTS * FLOATS_PER_VERT)
   private batchIndices = new Uint16Array(INITIAL_BATCH_INDICES)
-  private gpuVboCapacity = 0
-  private gpuIboCapacity = 0
   private batchVertCount = 0
   private batchIndexCount = 0
 
@@ -218,11 +216,9 @@ export class WebGL2Live2DRenderer implements ILive2DRenderer {
 
     gl.bindBuffer(gl.ARRAY_BUFFER, vbo)
     gl.bufferData(gl.ARRAY_BUFFER, this.batchVerts.byteLength, gl.DYNAMIC_DRAW)
-    this.gpuVboCapacity = this.batchVerts.length
 
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo)
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, this.batchIndices.byteLength, gl.DYNAMIC_DRAW)
-    this.gpuIboCapacity = this.batchIndices.length
 
     let vao: WebGLVertexArrayObject | WebGLVertexArrayObjectOES | null = null
     if (this.gl2) {
@@ -276,8 +272,6 @@ export class WebGL2Live2DRenderer implements ILive2DRenderer {
     this.batchVao = null
     this.batchVbo = null
     this.batchIbo = null
-    this.gpuVboCapacity = 0
-    this.gpuIboCapacity = 0
     this.batchVertCount = 0
     this.batchIndexCount = 0
   }
@@ -499,24 +493,14 @@ export class WebGL2Live2DRenderer implements ILive2DRenderer {
 
     const vertFloats = this.batchVertCount * FLOATS_PER_VERT
     gl.bindBuffer(gl.ARRAY_BUFFER, this.batchVbo)
-    if (this.batchVerts.length > this.gpuVboCapacity) {
-      gl.bufferData(gl.ARRAY_BUFFER, this.batchVerts, gl.DYNAMIC_DRAW)
-      this.gpuVboCapacity = this.batchVerts.length
-    } else {
-      gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.batchVerts.subarray(0, vertFloats))
-    }
+    gl.bufferData(gl.ARRAY_BUFFER, this.batchVerts.subarray(0, vertFloats), gl.DYNAMIC_DRAW)
 
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.batchIbo)
-    if (this.batchIndices.length > this.gpuIboCapacity) {
-      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, this.batchIndices, gl.DYNAMIC_DRAW)
-      this.gpuIboCapacity = this.batchIndices.length
-    } else {
-      gl.bufferSubData(
-        gl.ELEMENT_ARRAY_BUFFER,
-        0,
-        this.batchIndices.subarray(0, this.batchIndexCount),
-      )
-    }
+    gl.bufferData(
+      gl.ELEMENT_ARRAY_BUFFER,
+      this.batchIndices.subarray(0, this.batchIndexCount),
+      gl.DYNAMIC_DRAW,
+    )
 
     if (this.boundTexture !== this.batchTexture) {
       gl.activeTexture(gl.TEXTURE0)
