@@ -28296,8 +28296,7 @@ export interface components {
             /** Format: date-time */
             created_before?: string;
             reasons?: string[];
-            /** @enum {string} */
-            status?: "FAILED" | "REJECTED" | "PASSED" | "PENDING" | "HELD" | "RUNNING" | "NEEDS_HUMAN";
+            status?: components["schemas"]["ModerationStatus"];
             target_type?: string;
         };
         ModerationBulkDto: {

@@ -42546,16 +42546,11 @@
             "type": "array"
           },
           "status": {
-            "enum": [
-              "FAILED",
-              "REJECTED",
-              "PASSED",
-              "PENDING",
-              "HELD",
-              "RUNNING",
-              "NEEDS_HUMAN"
-            ],
-            "type": "string"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ModerationStatus"
+              }
+            ]
           },
           "target_type": {
             "maxLength": 50,
