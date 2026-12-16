@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { Flex, NavLink } from '@hina-ui/vue'
   import { NuxtLink } from '#components'
-  import { Bell, ShieldCheck, SlidersHorizontal, User } from '@lucide/vue'
+  import { Bell, Scale, ShieldCheck, SlidersHorizontal, User } from '@lucide/vue'
 
   defineOptions({ name: 'SpaceSettingNav' })
 
@@ -13,6 +13,7 @@
     { label: 'space.setting.nav.account', icon: ShieldCheck, to: '/setting/account' },
     { label: 'space.setting.nav.preference', icon: SlidersHorizontal, to: '/setting/preference' },
     { label: 'space.setting.nav.notification', icon: Bell, to: '/setting/notification' },
+    { label: 'space.setting.nav.enforcement', icon: Scale, to: '/setting/enforcement' },
   ] as const
 </script>
 

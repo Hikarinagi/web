@@ -20,6 +20,7 @@ export const review = {
     moved: '这份文件判断为{position}，与已发布的{published}不符',
     moderation: '内容审核未通过',
     hidden: '内容已被管理员下架',
+    deleted: '内容已被管理员删除',
     reported: '内容因举报被下架',
     manual_review: '自动审核已通过，按规则转人工复核',
     risk_hit: '命中风控规则「{rule}」',

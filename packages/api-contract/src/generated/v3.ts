@@ -16121,6 +16121,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/user/me/enforcements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["EnforcementController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/user/me/epub/corrections": {
         parameters: {
             query?: never;
@@ -20398,8 +20414,13 @@ export interface components {
             /** Format: date-time */
             decided_at: string | null;
             decision_note: string | null;
+            /** @description The enforcement appealed against; null for appeals filed against a review */
+            enforcement: components["schemas"]["AppealEnforcementDto"] | null;
             id: number;
-            moderation_record: components["schemas"]["AppealRecordRefDto"];
+            /** @description The review an appeal filed before enforcements were appealed against */
+            moderation_record: components["schemas"]["AppealRecordRefDto"] | null;
+            /** @description Enforcements on the appealer account besides the appealed one, restores excluded */
+            other_enforcements: number;
             reason: string;
             reviewed_by: components["schemas"]["UserRefDto"] | null;
             /** @enum {string} */
@@ -20412,9 +20433,39 @@ export interface components {
             /** Format: date-time */
             decided_at: string | null;
             decision_note: string | null;
+            /** @description The enforcement appealed against; null for appeals filed against a review */
+            enforcement: components["schemas"]["AppealEnforcementDto"] | null;
             id: number;
-            moderation_record: components["schemas"]["AppealRecordRefDto"];
+            /** @description The review an appeal filed before enforcements were appealed against */
+            moderation_record: components["schemas"]["AppealRecordRefDto"] | null;
+            /** @description Enforcements on the appealer account besides the appealed one, restores excluded */
+            other_enforcements: number;
             reason: string;
+            reviewed_by: components["schemas"]["UserRefDto"] | null;
+            /** @enum {string} */
+            status: "PENDING" | "UPHELD" | "DENIED";
+        };
+        AppealCreatedDto: {
+            id: number;
+        };
+        AppealDecidedDto: {
+            appealer: components["schemas"]["UserRefDto"];
+            context: components["schemas"]["ContentContextDto"] | null;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            decided_at: string | null;
+            decision_note: string | null;
+            /** @description The enforcement appealed against; null for appeals filed against a review */
+            enforcement: components["schemas"]["AppealEnforcementDto"] | null;
+            id: number;
+            /** @description The review an appeal filed before enforcements were appealed against */
+            moderation_record: components["schemas"]["AppealRecordRefDto"] | null;
+            /** @description Enforcements on the appealer account besides the appealed one, restores excluded */
+            other_enforcements: number;
+            reason: string;
+            /** @description Whether the decision lifted the enforcement; false for a denial, and for an upheld appeal whose enforcement had already been revoked, superseded or had expired */
+            restored: boolean;
             reviewed_by: components["schemas"]["UserRefDto"] | null;
             /** @enum {string} */
             status: "PENDING" | "UPHELD" | "DENIED";
@@ -20422,14 +20473,53 @@ export interface components {
         AppealDecisionDto: {
             note?: string;
         };
+        AppealEnforcementDto: {
+            action: components["schemas"]["RiskEnforcementAction"];
+            /** @description Neither revoked nor expired */
+            active: boolean;
+            /** @description Admin who applied it; null when the system applied it */
+            actor: components["schemas"]["UserRefDto"] | null;
+            /** @description What the enforcement rests on: a risk hit, a review, a report, an appeal, an admin, or a risk judgement that refused the action */
+            basis: components["schemas"]["RiskEnforcementBasis"];
+            basis_id: string | null;
+            /** @description Kind of wrongdoing the enforcement was applied for; null when none was named */
+            category: components["schemas"]["RiskCategory"] | null;
+            /** Format: date-time */
+            created_at: string;
+            /** @description What the enforcement set, such as whether a removal hid or deleted the content */
+            detail: {
+                [key: string]: unknown;
+            };
+            /** Format: date-time */
+            expires_at: string | null;
+            id: number;
+            /** @description Reasons the system decided, rendered, followed by the reason a person wrote */
+            reasons: string[];
+            /** Format: date-time */
+            revoked_at: string | null;
+            target_id: string | null;
+            /** @description Type of the content it applies to; null when it applies to the account */
+            target_type: string | null;
+        };
+        AppealEnforcementRefDto: {
+            action: components["schemas"]["RiskEnforcementAction"];
+            /** Format: date-time */
+            created_at: string;
+            id: number;
+            target_id: string | null;
+            target_type: string | null;
+        };
         AppealItemDto: {
             /** Format: date-time */
             created_at: string;
             /** Format: date-time */
             decided_at: string | null;
             decision_note: string | null;
+            /** @description The enforcement appealed against; null for appeals filed against a review */
+            enforcement: components["schemas"]["AppealEnforcementRefDto"] | null;
             id: number;
-            moderation_record: components["schemas"]["AppealTargetDto"];
+            /** @description The review an appeal filed before enforcements were appealed against */
+            moderation_record: components["schemas"]["AppealTargetDto"] | null;
             reason: string;
             /** @enum {string} */
             status: "PENDING" | "UPHELD" | "DENIED";
@@ -20445,9 +20535,8 @@ export interface components {
         /** @enum {string} */
         AppealStatus: "PENDING" | "UPHELD" | "DENIED";
         AppealSubmitDto: {
+            enforcement_id: number;
             reason: string;
-            target_id: number;
-            target_type: string;
         };
         AppealTargetDto: {
             target_id: number;
@@ -23102,6 +23191,33 @@ export interface components {
         };
         EnableTaskDto: {
             reason: string;
+        };
+        EnforcementAppealDto: {
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            decided_at: string | null;
+            decision_note: string | null;
+            status: components["schemas"]["AppealStatus"];
+        };
+        EnforcementItemDto: {
+            action: components["schemas"]["RiskEnforcementAction"];
+            /** @description Still in effect: neither revoked nor expired */
+            active: boolean;
+            appeal: components["schemas"]["EnforcementAppealDto"] | null;
+            appealable: boolean;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            expires_at: string | null;
+            id: number;
+            /** @description Reasons the system decided, rendered, followed by the reasons written for the account: those of the review, or those a moderator gave the account; never the internal note of whoever applied it */
+            reasons: string[];
+            target_id: string | null;
+            /** @description Title or excerpt of the content; null when it has none or no longer exists */
+            target_title: string | null;
+            /** @description Type of the content it applies to; null when it applies to the account */
+            target_type: string | null;
         };
         EngineStatusDto: {
             active: boolean;
@@ -44746,7 +44862,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AppealAdminDetailDto"];
+                    "application/json": components["schemas"]["AppealDecidedDto"];
                 };
             };
         };
@@ -44771,7 +44887,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AppealAdminDetailDto"];
+                    "application/json": components["schemas"]["AppealDecidedDto"];
                 };
             };
         };
@@ -46672,7 +46788,7 @@ export interface operations {
                 created_to?: string;
                 page: number;
                 page_size: number;
-                kind: "galgame" | "light_novel" | "volume";
+                kind: "galgame" | "light_novel" | "volume" | "manga";
             };
             header?: never;
             path?: never;
@@ -50523,7 +50639,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["AppealCreatedDto"];
+                };
             };
         };
     };
@@ -64538,6 +64656,31 @@ export interface operations {
                 content: {
                     "application/json": {
                         items: components["schemas"]["DraftListItemDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    EnforcementController_list: {
+        parameters: {
+            query: {
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["EnforcementItemDto"][];
                         meta: components["schemas"]["PageMetaDto"];
                     };
                 };

@@ -6,4 +6,7 @@ export default {
   signatureMax: '个性签名最多 {requirement} 个字',
   bioType: '简介应为文本',
   bioMax: '简介最多 {requirement} 个字',
+  appealReasonType: '申诉理由应为文本',
+  appealReasonRequired: '请写明申诉理由',
+  appealReasonMax: '申诉理由最多 {requirement} 个字',
 }

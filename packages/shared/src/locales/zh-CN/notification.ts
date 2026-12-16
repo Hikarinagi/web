@@ -134,6 +134,34 @@ export const notification = {
   appeal: {
     upheld: { title: '你的申诉已通过', body: '内容已恢复。' },
     denied: { title: '你的申诉未通过' },
+    decided: {
+      upheld: '你对{subject}的申诉已通过',
+      denied: '你对{subject}的申诉未通过',
+    },
+    titled: '{kind}「{title}」',
+    kind: {
+      post: '图文',
+      article: '文章',
+      comment: '评论',
+      galgame_rate: '评分',
+      light_novel_rate: '评分',
+      light_novel_volume_rate: '评分',
+      manga_rate: '评分',
+      topic: '话题',
+      emoji_set: '贴纸包',
+      favorite_collection: '收藏夹',
+      user_profile: '个人资料',
+      user_image: '头像或头图',
+    },
+    action: {
+      WARN: '账号警告',
+      RESTRICT: '账号限制',
+      VOID: '账号处理',
+      REMOVE: '账号处理',
+    },
+    revoked: '这项处理已撤销。',
+    stale: '这项处理此前已经撤销。',
+    hint: '如有异议，可以在设置的「违规与申诉」里申诉。',
   },
   report: {
     result: {
@@ -393,5 +421,6 @@ export const notification = {
       rule: '{rule}：{count} 条',
       link: '查看：{url}',
     },
+    restricted: { title: '你的账号已被管理员限制' },
   },
 } as const

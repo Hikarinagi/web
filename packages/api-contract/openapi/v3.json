@@ -11471,11 +11471,32 @@
             "nullable": true,
             "type": "string"
           },
+          "enforcement": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AppealEnforcementDto"
+              }
+            ],
+            "description": "The enforcement appealed against; null for appeals filed against a review",
+            "nullable": true,
+            "type": "object"
+          },
           "id": {
             "type": "number"
           },
           "moderation_record": {
-            "$ref": "#/components/schemas/AppealRecordRefDto"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AppealRecordRefDto"
+              }
+            ],
+            "description": "The review an appeal filed before enforcements were appealed against",
+            "nullable": true,
+            "type": "object"
+          },
+          "other_enforcements": {
+            "description": "Enforcements on the appealer account besides the appealed one, restores excluded",
+            "type": "number"
           },
           "reason": {
             "type": "string"
@@ -11507,7 +11528,9 @@
           "created_at",
           "appealer",
           "reviewed_by",
+          "enforcement",
           "moderation_record",
+          "other_enforcements",
           "context"
         ],
         "type": "object"
@@ -11530,11 +11553,32 @@
             "nullable": true,
             "type": "string"
           },
+          "enforcement": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AppealEnforcementDto"
+              }
+            ],
+            "description": "The enforcement appealed against; null for appeals filed against a review",
+            "nullable": true,
+            "type": "object"
+          },
           "id": {
             "type": "number"
           },
           "moderation_record": {
-            "$ref": "#/components/schemas/AppealRecordRefDto"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AppealRecordRefDto"
+              }
+            ],
+            "description": "The review an appeal filed before enforcements were appealed against",
+            "nullable": true,
+            "type": "object"
+          },
+          "other_enforcements": {
+            "description": "Enforcements on the appealer account besides the appealed one, restores excluded",
+            "type": "number"
           },
           "reason": {
             "type": "string"
@@ -11566,7 +11610,116 @@
           "created_at",
           "appealer",
           "reviewed_by",
-          "moderation_record"
+          "enforcement",
+          "moderation_record",
+          "other_enforcements"
+        ],
+        "type": "object"
+      },
+      "AppealCreatedDto": {
+        "properties": {
+          "id": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "AppealDecidedDto": {
+        "properties": {
+          "appealer": {
+            "$ref": "#/components/schemas/UserRefDto"
+          },
+          "context": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ContentContextDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "decided_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "decision_note": {
+            "nullable": true,
+            "type": "string"
+          },
+          "enforcement": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AppealEnforcementDto"
+              }
+            ],
+            "description": "The enforcement appealed against; null for appeals filed against a review",
+            "nullable": true,
+            "type": "object"
+          },
+          "id": {
+            "type": "number"
+          },
+          "moderation_record": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AppealRecordRefDto"
+              }
+            ],
+            "description": "The review an appeal filed before enforcements were appealed against",
+            "nullable": true,
+            "type": "object"
+          },
+          "other_enforcements": {
+            "description": "Enforcements on the appealer account besides the appealed one, restores excluded",
+            "type": "number"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "restored": {
+            "description": "Whether the decision lifted the enforcement; false for a denial, and for an upheld appeal whose enforcement had already been revoked, superseded or had expired",
+            "type": "boolean"
+          },
+          "reviewed_by": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserRefDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "status": {
+            "enum": [
+              "PENDING",
+              "UPHELD",
+              "DENIED"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "reason",
+          "status",
+          "decision_note",
+          "decided_at",
+          "created_at",
+          "appealer",
+          "reviewed_by",
+          "enforcement",
+          "moderation_record",
+          "other_enforcements",
+          "context",
+          "restored"
         ],
         "type": "object"
       },
@@ -11577,6 +11730,141 @@
             "type": "string"
           }
         },
+        "type": "object"
+      },
+      "AppealEnforcementDto": {
+        "properties": {
+          "action": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskEnforcementAction"
+              }
+            ]
+          },
+          "active": {
+            "description": "Neither revoked nor expired",
+            "type": "boolean"
+          },
+          "actor": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserRefDto"
+              }
+            ],
+            "description": "Admin who applied it; null when the system applied it",
+            "nullable": true,
+            "type": "object"
+          },
+          "basis": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskEnforcementBasis"
+              }
+            ],
+            "description": "What the enforcement rests on: a risk hit, a review, a report, an appeal, an admin, or a risk judgement that refused the action"
+          },
+          "basis_id": {
+            "nullable": true,
+            "type": "string"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskCategory"
+              }
+            ],
+            "description": "Kind of wrongdoing the enforcement was applied for; null when none was named",
+            "nullable": true
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "detail": {
+            "additionalProperties": true,
+            "description": "What the enforcement set, such as whether a removal hid or deleted the content",
+            "type": "object"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "type": "number"
+          },
+          "reasons": {
+            "description": "Reasons the system decided, rendered, followed by the reason a person wrote",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "revoked_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "target_id": {
+            "nullable": true,
+            "type": "string"
+          },
+          "target_type": {
+            "description": "Type of the content it applies to; null when it applies to the account",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "action",
+          "category",
+          "basis",
+          "basis_id",
+          "target_type",
+          "target_id",
+          "reasons",
+          "detail",
+          "actor",
+          "created_at",
+          "expires_at",
+          "revoked_at",
+          "active"
+        ],
+        "type": "object"
+      },
+      "AppealEnforcementRefDto": {
+        "properties": {
+          "action": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskEnforcementAction"
+              }
+            ]
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "number"
+          },
+          "target_id": {
+            "nullable": true,
+            "type": "string"
+          },
+          "target_type": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "action",
+          "target_type",
+          "target_id",
+          "created_at"
+        ],
         "type": "object"
       },
       "AppealItemDto": {
@@ -11594,11 +11882,28 @@
             "nullable": true,
             "type": "string"
           },
+          "enforcement": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AppealEnforcementRefDto"
+              }
+            ],
+            "description": "The enforcement appealed against; null for appeals filed against a review",
+            "nullable": true,
+            "type": "object"
+          },
           "id": {
             "type": "number"
           },
           "moderation_record": {
-            "$ref": "#/components/schemas/AppealTargetDto"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AppealTargetDto"
+              }
+            ],
+            "description": "The review an appeal filed before enforcements were appealed against",
+            "nullable": true,
+            "type": "object"
           },
           "reason": {
             "type": "string"
@@ -11619,6 +11924,7 @@
           "decision_note",
           "decided_at",
           "created_at",
+          "enforcement",
           "moderation_record"
         ],
         "type": "object"
@@ -11672,22 +11978,18 @@
       },
       "AppealSubmitDto": {
         "properties": {
+          "enforcement_id": {
+            "minimum": 1,
+            "type": "number"
+          },
           "reason": {
             "maxLength": 1000,
             "minLength": 1,
             "type": "string"
-          },
-          "target_id": {
-            "type": "number"
-          },
-          "target_type": {
-            "maxLength": 50,
-            "type": "string"
           }
         },
         "required": [
-          "target_type",
-          "target_id",
+          "enforcement_id",
           "reason"
         ],
         "type": "object"
@@ -22032,6 +22334,111 @@
         },
         "required": [
           "reason"
+        ],
+        "type": "object"
+      },
+      "EnforcementAppealDto": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "decided_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "decision_note": {
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AppealStatus"
+              }
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "decision_note",
+          "created_at",
+          "decided_at"
+        ],
+        "type": "object"
+      },
+      "EnforcementItemDto": {
+        "properties": {
+          "action": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskEnforcementAction"
+              }
+            ]
+          },
+          "active": {
+            "description": "Still in effect: neither revoked nor expired",
+            "type": "boolean"
+          },
+          "appeal": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EnforcementAppealDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "appealable": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "type": "number"
+          },
+          "reasons": {
+            "description": "Reasons the system decided, rendered, followed by the reasons written for the account: those of the review, or those a moderator gave the account; never the internal note of whoever applied it",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "target_id": {
+            "nullable": true,
+            "type": "string"
+          },
+          "target_title": {
+            "description": "Title or excerpt of the content; null when it has none or no longer exists",
+            "nullable": true,
+            "type": "string"
+          },
+          "target_type": {
+            "description": "Type of the content it applies to; null when it applies to the account",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "action",
+          "target_type",
+          "target_id",
+          "target_title",
+          "reasons",
+          "created_at",
+          "expires_at",
+          "active",
+          "appealable",
+          "appeal"
         ],
         "type": "object"
       },
@@ -87550,7 +87957,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AppealAdminDetailDto"
+                  "$ref": "#/components/schemas/AppealDecidedDto"
                 }
               }
             },
@@ -87590,7 +87997,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AppealAdminDetailDto"
+                  "$ref": "#/components/schemas/AppealDecidedDto"
                 }
               }
             },
@@ -90827,7 +91234,8 @@
               "enum": [
                 "galgame",
                 "light_novel",
-                "volume"
+                "volume",
+                "manga"
               ],
               "type": "string"
             }
@@ -97190,6 +97598,13 @@
         },
         "responses": {
           "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppealCreatedDto"
+                }
+              }
+            },
             "description": ""
           }
         },
@@ -122094,6 +122509,64 @@
         },
         "tags": [
           "UserContent"
+        ]
+      }
+    },
+    "/api/v3/user/me/enforcements": {
+      "get": {
+        "operationId": "EnforcementController_list",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "$ref": "#/components/schemas/EnforcementItemDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageMetaDto"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "meta"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Enforcement"
         ]
       }
     },

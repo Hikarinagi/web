@@ -28,3 +28,13 @@ export const nicknameSchema = v.object({
   ),
 })
 export type NicknameValues = v.InferOutput<typeof nicknameSchema>
+
+export const appealSchema = v.object({
+  reason: v.pipe(
+    v.string(issueMessage('validation.space.appealReasonType')),
+    v.trim(),
+    v.nonEmpty(issueMessage('validation.space.appealReasonRequired')),
+    v.maxLength(1000, issueMessage('validation.space.appealReasonMax')),
+  ),
+})
+export type AppealValues = v.InferOutput<typeof appealSchema>
