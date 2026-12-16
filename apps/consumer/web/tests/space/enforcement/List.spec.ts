@@ -76,13 +76,13 @@ describe('SpaceSettingEnforcementList', () => {
   it('lists every enforcement of the page', () => {
     const wrapper = render(pageOf([31, 30]))
     expect(wrapper.findAll('article').map(node => node.attributes('data-id'))).toEqual(['31', '30'])
-    expect(wrapper.text()).not.toContain('没有违规记录')
+    expect(wrapper.text()).not.toContain('暂无处理记录')
   })
 
   it('says there is nothing on record when the account was never told of any enforcement', () => {
     const wrapper = render(pageOf([]))
     expect(wrapper.findAll('article')).toHaveLength(0)
-    expect(wrapper.text()).toContain('没有违规记录')
+    expect(wrapper.text()).toContain('暂无处理记录')
   })
 
   it('opens the appeal form on the enforcement the user picked', async () => {

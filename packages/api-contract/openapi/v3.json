@@ -22412,6 +22412,12 @@
             },
             "type": "array"
           },
+          "revoked_at": {
+            "description": "When it was lifted, by an appeal, a moderator or a later decision",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
           "target_id": {
             "nullable": true,
             "type": "string"
@@ -22425,6 +22431,11 @@
             "description": "Type of the content it applies to; null when it applies to the account",
             "nullable": true,
             "type": "string"
+          },
+          "target_work": {
+            "description": "Title of the work a rating was given to; null for anything else",
+            "nullable": true,
+            "type": "string"
           }
         },
         "required": [
@@ -22433,9 +22444,11 @@
           "target_type",
           "target_id",
           "target_title",
+          "target_work",
           "reasons",
           "created_at",
           "expires_at",
+          "revoked_at",
           "active",
           "appealable",
           "appeal"

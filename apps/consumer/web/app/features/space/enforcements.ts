@@ -32,11 +32,16 @@ export function enforcementBff(state: EnforcementResultsState): `/api/pages/${st
     : '/api/pages/setting/enforcement'
 }
 
+export const ENFORCEMENT_ACTIONS = ['VOID', 'REMOVE', 'WARN', 'RESTRICT', 'BAN'] as const
+
 export function enforcementTarget(
   type: string | null,
-): (typeof ENFORCEMENT_TARGETS)[number] | 'account' | 'other' {
-  if (type === null) return 'account'
-  return ENFORCEMENT_TARGETS.find(target => target === type) ?? 'other'
+): (typeof ENFORCEMENT_TARGETS)[number] | 'account' {
+  return ENFORCEMENT_TARGETS.find(target => target === type) ?? 'account'
+}
+
+export function enforcementAction(action: string): (typeof ENFORCEMENT_ACTIONS)[number] {
+  return ENFORCEMENT_ACTIONS.find(known => known === action) ?? 'VOID'
 }
 
 export function enforcementLink(

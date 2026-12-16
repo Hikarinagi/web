@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  enforcementAction,
   enforcementBff,
   enforcementLink,
   enforcementTarget,
@@ -14,10 +15,11 @@ describe('space/enforcements', () => {
     expect(enforcementBff({ page: 3, page_size: 20 })).toBe('/api/pages/setting/enforcement?page=3')
   })
 
-  it('tells account enforcements, known content and unknown content apart', () => {
+  it('tells account enforcements from content, and names each action the page lists', () => {
     expect(enforcementTarget(null)).toBe('account')
     expect(enforcementTarget('manga_rate')).toBe('manga_rate')
-    expect(enforcementTarget('light_novel_volume')).toBe('other')
+    expect(enforcementAction('REMOVE')).toBe('REMOVE')
+    expect(enforcementAction('RESTRICT')).toBe('RESTRICT')
   })
 
   it('links only to content that has a page of its own', () => {

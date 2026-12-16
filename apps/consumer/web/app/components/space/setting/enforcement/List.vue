@@ -38,13 +38,7 @@
       />
       <LoadingOverlay :visible="pending" />
     </Stack>
-    <Empty
-      v-else
-      :title="t('space.setting.enforcement.empty.title')"
-      :description="t('space.setting.enforcement.empty.description')"
-      size="sm"
-      class="p-(--hn-panel-p)"
-    >
+    <Empty v-else :title="t('space.setting.enforcement.empty')" size="sm" class="p-(--hn-panel-p)">
       <template #icon><ShieldCheck class="size-8 text-faint" /></template>
     </Empty>
     <Stack

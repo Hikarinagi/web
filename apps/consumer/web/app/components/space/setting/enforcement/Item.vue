@@ -1,18 +1,12 @@
 <script setup lang="ts">
-  import {
-    Button,
-    DescriptionDetails,
-    DescriptionList,
-    DescriptionTerm,
-    Inline,
-    Link,
-    Stack,
-    Tag,
-    Text,
-  } from '@hina-ui/vue'
+  import { Button, Inline, Link, Stack, Tag, Text } from '@hina-ui/vue'
   import { NuxtLink } from '#components'
   import type { EnforcementPageData } from '~~/server/api/pages/setting/enforcement.get'
-  import { enforcementLink, enforcementTarget } from '~/features/space/enforcements'
+  import {
+    enforcementAction,
+    enforcementLink,
+    enforcementTarget,
+  } from '~/features/space/enforcements'
   import { formatDate } from '~/utils/time-format'
 
   defineOptions({ name: 'SpaceSettingEnforcementItem' })
@@ -23,90 +17,79 @@
   }>()
   const emit = defineEmits<{ appeal: [] }>()
 
-  const { t, d } = useLocaleText()
+  const { t } = useLocaleText()
 
   const APPEAL_TONE = { PENDING: 'warning', UPHELD: 'success', DENIED: 'neutral' } as const
 
-  const target = computed(() =>
-    t(`space.setting.enforcement.target.${enforcementTarget(props.item.target_type)}`),
-  )
-  const subject = computed(() =>
-    props.item.target_title
-      ? t('space.setting.enforcement.subject', {
-          target: target.value,
-          title: props.item.target_title,
-        })
-      : target.value,
+  const kind = computed(() => enforcementTarget(props.item.target_type))
+  const subject = computed(() => {
+    const label = t(`space.setting.enforcement.kind.${kind.value}`)
+    if (props.item.target_work) {
+      return t('space.setting.enforcement.subject.rate', { work: props.item.target_work })
+    }
+    if (props.item.target_title) {
+      return t('space.setting.enforcement.subject.titled', {
+        kind: label,
+        title: props.item.target_title,
+      })
+    }
+    return label
+  })
+  const headline = computed(() =>
+    t(`space.setting.enforcement.headline.${enforcementAction(props.item.action)}`, {
+      subject: subject.value,
+    }),
   )
   const link = computed(() => enforcementLink(props.item, props.userId))
-
-  function at(value: string) {
-    return t('space.setting.enforcement.time', {
-      date: formatDate(value, 'date'),
-      time: d(Date.parse(value), 'time'),
+  const state = computed(() => {
+    const { revoked_at, expires_at, active } = props.item
+    if (revoked_at) {
+      return t(
+        kind.value === 'account'
+          ? 'space.setting.enforcement.restored.account'
+          : 'space.setting.enforcement.restored.content',
+        { date: formatDate(revoked_at, 'date') },
+      )
+    }
+    if (!expires_at) return null
+    return t(active ? 'space.setting.enforcement.ends' : 'space.setting.enforcement.ended', {
+      date: formatDate(expires_at, 'date'),
     })
-  }
+  })
 </script>
 
 <template>
-  <Stack gap="sm" class="px-(--hn-panel-p) py-4">
-    <Inline justify="between" gap="sm" :wrap="false">
-      <Inline gap="sm" class="min-w-0">
-        <Tag :tone="item.active ? 'danger' : 'neutral'">
-          {{ t(`space.setting.enforcement.action.${item.action}`) }}
-        </Tag>
-        <Link v-if="link" :as="NuxtLink" :to="link" class="min-w-0 truncate">{{ subject }}</Link>
-        <Text v-else weight="medium" truncate class="min-w-0">{{ subject }}</Text>
+  <Inline justify="between" align="start" gap="md" :wrap="false" class="px-(--hn-panel-p) py-4">
+    <Stack gap="xs" class="min-w-0">
+      <Link v-if="link" :as="NuxtLink" :to="link" class="font-medium">{{ headline }}</Link>
+      <Text v-else weight="medium">{{ headline }}</Text>
+      <Text v-for="(reason, index) in item.reasons" :key="index" size="sm">
+        {{ index === 0 ? t('space.setting.enforcement.reason', { reason }) : reason }}
+      </Text>
+      <Inline gap="md">
+        <Text size="sm" tone="muted">
+          {{
+            t('space.setting.enforcement.handled', { date: formatDate(item.created_at, 'date') })
+          }}
+        </Text>
+        <Text v-if="state" size="sm" tone="muted">{{ state }}</Text>
       </Inline>
-      <Button
-        v-if="item.appealable"
-        size="sm"
-        variant="outline"
-        tone="neutral"
-        class="shrink-0"
-        @click="emit('appeal')"
-      >
-        {{ t('space.setting.enforcement.appeal') }}
-      </Button>
-    </Inline>
-
-    <DescriptionList orientation="horizontal" class="text-sm">
-      <template v-if="item.reasons.length">
-        <DescriptionTerm>{{ t('space.setting.enforcement.reasons') }}</DescriptionTerm>
-        <DescriptionDetails v-for="(reason, index) in item.reasons" :key="index">
-          {{ reason }}
-        </DescriptionDetails>
-      </template>
-      <DescriptionTerm>{{ t('space.setting.enforcement.createdAt') }}</DescriptionTerm>
-      <DescriptionDetails>
-        <Inline gap="sm">
-          <Text as="span" size="sm">{{ at(item.created_at) }}</Text>
-          <Text as="span" size="sm" tone="muted">
-            {{
-              item.active
-                ? t('space.setting.enforcement.active')
-                : t('space.setting.enforcement.inactive')
-            }}
-          </Text>
-        </Inline>
-      </DescriptionDetails>
-      <template v-if="item.expires_at">
-        <DescriptionTerm>{{ t('space.setting.enforcement.expiresAt') }}</DescriptionTerm>
-        <DescriptionDetails>{{ at(item.expires_at) }}</DescriptionDetails>
-      </template>
-      <template v-if="item.appeal">
-        <DescriptionTerm>{{ t('space.setting.enforcement.appealState') }}</DescriptionTerm>
-        <DescriptionDetails>
-          <Stack gap="xs">
-            <Tag :tone="APPEAL_TONE[item.appeal.status]" class="self-start">
-              {{ t(`space.setting.enforcement.appealStatus.${item.appeal.status}`) }}
-            </Tag>
-            <Text v-if="item.appeal.decision_note" size="sm" tone="muted">
-              {{ t('space.setting.enforcement.decisionNote', { note: item.appeal.decision_note }) }}
-            </Text>
-          </Stack>
-        </DescriptionDetails>
-      </template>
-    </DescriptionList>
-  </Stack>
+      <Text v-if="item.appeal?.decision_note" size="sm" tone="muted">
+        {{ t('space.setting.enforcement.reply', { note: item.appeal.decision_note }) }}
+      </Text>
+    </Stack>
+    <Tag v-if="item.appeal" :tone="APPEAL_TONE[item.appeal.status]" class="shrink-0">
+      {{ t(`space.setting.enforcement.appealStatus.${item.appeal.status}`) }}
+    </Tag>
+    <Button
+      v-else-if="item.appealable"
+      size="sm"
+      variant="outline"
+      tone="neutral"
+      class="shrink-0"
+      @click="emit('appeal')"
+    >
+      {{ t('space.setting.enforcement.appeal') }}
+    </Button>
+  </Inline>
 </template>

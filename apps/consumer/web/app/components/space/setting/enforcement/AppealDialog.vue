@@ -56,13 +56,7 @@
         @submit="onSubmit"
       >
         <FormField name="reason" :label="t('space.setting.enforcement.dialog.reason')" required>
-          <Textarea
-            v-model="values.reason"
-            :rows="4"
-            autosize
-            maxlength="1000"
-            :placeholder="t('space.setting.enforcement.dialog.placeholder')"
-          />
+          <Textarea v-model="values.reason" :rows="4" autosize maxlength="1000" />
         </FormField>
       </Form>
     </template>

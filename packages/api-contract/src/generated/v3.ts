@@ -23213,11 +23213,18 @@ export interface components {
             id: number;
             /** @description Reasons the system decided, rendered, followed by the reasons written for the account: those of the review, or those a moderator gave the account; never the internal note of whoever applied it */
             reasons: string[];
+            /**
+             * Format: date-time
+             * @description When it was lifted, by an appeal, a moderator or a later decision
+             */
+            revoked_at: string | null;
             target_id: string | null;
             /** @description Title or excerpt of the content; null when it has none or no longer exists */
             target_title: string | null;
             /** @description Type of the content it applies to; null when it applies to the account */
             target_type: string | null;
+            /** @description Title of the work a rating was given to; null for anything else */
+            target_work: string | null;
         };
         EngineStatusDto: {
             active: boolean;
