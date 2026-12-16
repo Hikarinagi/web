@@ -58,6 +58,9 @@
         </template>
       </NuxtErrorBoundary>
       <MediaLibrary />
+      <ClientOnly>
+        <LazyMascotWidget />
+      </ClientOnly>
     </TooltipProvider>
   </MotionConfig>
 </template>

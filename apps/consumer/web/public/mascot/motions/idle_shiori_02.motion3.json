@@ -1,0 +1,82 @@
+{
+  "Version": 3,
+  "Meta": {
+    "Duration": 8,
+    "Fps": 30,
+    "Loop": false,
+    "AreBeziersRestricted": true,
+    "CurveCount": 10,
+    "TotalSegmentCount": 28,
+    "TotalPointCount": 90,
+    "FadeInTime": 0.7,
+    "FadeOutTime": 0.7
+  },
+  "Curves": [
+    { "Target": "PartOpacity", "Id": "arm_upper_R", "Segments": [0, 1, 0, 8, 1] },
+    { "Target": "PartOpacity", "Id": "arm_upper_L", "Segments": [0, 1, 0, 8, 1] },
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngleX",
+      "Segments": [
+        0, 0, 1, 0.7333, 0, 1.4667, 4.2, 2.2, 4.2, 1, 3, 4.2, 3.8, 2.3889, 4.6, 0.8, 1, 5.2,
+        -0.3917, 5.8, -3.8, 6.4, -3.8, 1, 6.9333, -3.8, 7.4667, 0, 8, 0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngleY",
+      "Segments": [
+        0, 0, 1, 0.6667, 0, 1.3333, 2, 2, 2, 1, 2.8, 2, 3.6, -2.2, 4.4, -2.2, 1, 5.1, -2.2, 5.8,
+        0.8, 6.5, 0.8, 1, 7, 0.8, 7.5, 0, 8, 0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngleZ",
+      "Segments": [
+        0, 0, 1, 0.8333, 0, 1.6667, 2.8, 2.5, 2.8, 1, 3.3333, 2.8, 4.1667, -2.4, 5, -2.4, 1, 6,
+        -2.4, 7, 0, 8, 0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamBodyAngleX",
+      "Segments": [
+        0, 0, 1, 0.8667, 0, 1.7333, 1.5, 2.6, 1.5, 1, 3.5333, 1.5, 4.4667, -1.4, 5.4, -1.4, 1,
+        6.2667, -1.4, 7.1333, 0, 8, 0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamBodyAngleY",
+      "Segments": [
+        0, 0, 1, 0.7333, 0, 1.4667, 1, 2.2, 1, 1, 3.0667, 1, 3.9333, -1.1, 4.8, -1.1, 1, 5.8667,
+        -1.1, 6.9333, 0, 8, 0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamBodyAngleZ",
+      "Segments": [
+        0, 0, 1, 0.9333, 0, 1.8667, 1, 2.8, 1, 1, 3.7, 1, 4.6, -1.1, 5.5, -1.1, 1, 6.3333, -1.1,
+        7.1667, 0, 8, 0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamArmL",
+      "Segments": [
+        0, 0, 1, 1, 0, 2, -2.4, 3, -2.4, 1, 3.9333, -2.4, 4.8667, 2.8, 5.8, 2.8, 1, 6.5333, 2.8,
+        7.2667, 0, 8, 0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamArmR",
+      "Segments": [
+        0, 0, 1, 1.0333, 0, 2.0667, 2.8, 3.1, 2.8, 1, 4.0333, 2.8, 4.9667, -2.4, 5.9, -2.4, 1, 6.6,
+        -2.4, 7.3, 0, 8, 0
+      ]
+    }
+  ]
+}

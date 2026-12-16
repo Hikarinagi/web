@@ -36260,6 +36260,8 @@ export interface components {
             tag_id: number | null;
         };
         WorkTagVoteDto: {
+            /** @description Likes of the tag on this work */
+            likes: number;
             tag: components["schemas"]["WorkTagVoteTagDto"];
             value: number;
         };

@@ -585,3 +585,238 @@ html.dark {
 html.dark {
   --kungal-text: oklch(0.715 0.1495 257.9);
 }
+
+:root {
+  --mascot-vn-shion-bg: linear-gradient(
+    160deg,
+    rgb(255 255 255 / 0.94) 0%,
+    rgb(244 249 255 / 0.92) 100%
+  );
+  --mascot-vn-shion-border: 1px solid rgb(75 139 230 / 0.32);
+  --mascot-vn-shion-top-rule: linear-gradient(
+    90deg,
+    #4b8be6 0%,
+    rgb(99 164 245 / 0.4) 55%,
+    transparent 100%
+  );
+  --mascot-vn-shion-shadow: 0 10px 28px -8px rgb(37 68 118 / 0.16);
+  --mascot-vn-shion-plate-bg: linear-gradient(135deg, #4b8be6 0%, #63a4f5 100%);
+  --mascot-vn-shion-plate-border: none;
+  --mascot-vn-shion-plate-ink: #ffffff;
+  --mascot-vn-shion-plate-shadow: 0 4px 12px -2px rgb(75 139 230 / 0.36);
+  --mascot-vn-shion-cursor: #e04f5f;
+  --mascot-vn-shion-ink: #1e293b;
+
+  --mascot-vn-shiori-bg: linear-gradient(
+    160deg,
+    rgb(255 253 248 / 0.95) 0%,
+    rgb(250 245 234 / 0.93) 100%
+  );
+  --mascot-vn-shiori-border: 1px solid rgb(201 150 46 / 0.38);
+  --mascot-vn-shiori-top-rule: linear-gradient(
+    90deg,
+    #c9962e 0%,
+    rgb(217 164 54 / 0.38) 55%,
+    transparent 100%
+  );
+  --mascot-vn-shiori-shadow: 0 10px 28px -8px rgb(37 44 76 / 0.18);
+  --mascot-vn-shiori-plate-bg: linear-gradient(135deg, #252c4c 0%, #333d66 100%);
+  --mascot-vn-shiori-plate-border: 1px solid rgb(217 164 54 / 0.7);
+  --mascot-vn-shiori-plate-ink: #f6de9d;
+  --mascot-vn-shiori-plate-shadow: 0 4px 12px -2px rgb(37 44 76 / 0.38);
+  --mascot-vn-shiori-cursor: #c9962e;
+  --mascot-vn-shiori-ink: #1e2438;
+}
+
+html.dark {
+  --mascot-vn-shion-bg: linear-gradient(160deg, rgb(18 26 46 / 0.93) 0%, rgb(24 36 62 / 0.92) 100%);
+  --mascot-vn-shion-border: 1px solid rgb(116 172 248 / 0.34);
+  --mascot-vn-shion-top-rule: linear-gradient(
+    90deg,
+    #5a9cf5 0%,
+    rgb(116 172 248 / 0.36) 55%,
+    transparent 100%
+  );
+  --mascot-vn-shion-shadow: 0 14px 32px -8px rgb(4 10 24 / 0.7);
+  --mascot-vn-shion-plate-bg: linear-gradient(135deg, #2b5294 0%, #3b6ec2 100%);
+  --mascot-vn-shion-plate-border: none;
+  --mascot-vn-shion-plate-ink: #ffffff;
+  --mascot-vn-shion-plate-shadow: 0 4px 12px -2px rgb(3 8 20 / 0.55);
+  --mascot-vn-shion-cursor: #fb7185;
+  --mascot-vn-shion-ink: #f1f5f9;
+
+  --mascot-vn-shiori-bg: linear-gradient(
+    160deg,
+    rgb(19 22 39 / 0.94) 0%,
+    rgb(26 30 52 / 0.93) 100%
+  );
+  --mascot-vn-shiori-border: 1px solid rgb(217 164 54 / 0.4);
+  --mascot-vn-shiori-top-rule: linear-gradient(
+    90deg,
+    #d9a436 0%,
+    rgb(240 198 90 / 0.34) 55%,
+    transparent 100%
+  );
+  --mascot-vn-shiori-shadow: 0 14px 34px -8px rgb(2 6 18 / 0.74);
+  --mascot-vn-shiori-plate-bg: linear-gradient(135deg, #252c4c 0%, #333d66 100%);
+  --mascot-vn-shiori-plate-border: 1px solid rgb(217 164 54 / 0.7);
+  --mascot-vn-shiori-plate-ink: #f6de9d;
+  --mascot-vn-shiori-plate-shadow: 0 4px 12px -2px rgb(2 6 18 / 0.58);
+  --mascot-vn-shiori-cursor: #f0c65a;
+  --mascot-vn-shiori-ink: #f8f4e6;
+}
+
+.hikari-mascot-vn-box {
+  position: relative;
+  border-radius: 0.95rem;
+  backdrop-filter: blur(14px);
+  background: var(--vn-bg);
+  border: var(--vn-border);
+  box-shadow: var(--vn-shadow);
+  color: var(--vn-ink);
+}
+
+.hikari-mascot-vn-box[data-character='shion'] {
+  --vn-bg: var(--mascot-vn-shion-bg);
+  --vn-border: var(--mascot-vn-shion-border);
+  --vn-top-rule: var(--mascot-vn-shion-top-rule);
+  --vn-shadow: var(--mascot-vn-shion-shadow);
+  --vn-plate-bg: var(--mascot-vn-shion-plate-bg);
+  --vn-plate-border: var(--mascot-vn-shion-plate-border);
+  --vn-plate-ink: var(--mascot-vn-shion-plate-ink);
+  --vn-plate-shadow: var(--mascot-vn-shion-plate-shadow);
+  --mascot-vn-cursor: var(--mascot-vn-shion-cursor);
+  --vn-ink: var(--mascot-vn-shion-ink);
+  --vn-bg-mark: url('/mascot/emblems/shion-feather-bg.svg');
+}
+
+.hikari-mascot-vn-box[data-character='shiori'] {
+  --vn-bg: var(--mascot-vn-shiori-bg);
+  --vn-border: var(--mascot-vn-shiori-border);
+  --vn-top-rule: var(--mascot-vn-shiori-top-rule);
+  --vn-shadow: var(--mascot-vn-shiori-shadow);
+  --vn-plate-bg: var(--mascot-vn-shiori-plate-bg);
+  --vn-plate-border: var(--mascot-vn-shiori-plate-border);
+  --vn-plate-ink: var(--mascot-vn-shiori-plate-ink);
+  --vn-plate-shadow: var(--mascot-vn-shiori-plate-shadow);
+  --mascot-vn-cursor: var(--mascot-vn-shiori-cursor);
+  --vn-ink: var(--mascot-vn-shiori-ink);
+  --vn-bg-mark: url('/mascot/emblems/shiori-book-bg.svg');
+}
+
+.hikari-mascot-vn-box::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 1.5rem;
+  right: 1rem;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--vn-top-rule);
+  pointer-events: none;
+}
+
+.hikari-mascot-vn-box::after {
+  content: '';
+  position: absolute;
+  right: 0.45rem;
+  bottom: 0.2rem;
+  width: 6rem;
+  height: 4rem;
+  background-image: var(--vn-bg-mark);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  opacity: 0.11;
+  pointer-events: none;
+}
+
+.hikari-mascot-vn-plate {
+  position: absolute;
+  top: 0;
+  left: 0.85rem;
+  transform: translateY(-50%);
+  height: 1.55rem;
+  padding: 0 0.7rem 0 0.5rem;
+  border-radius: 0.65rem 0.65rem 0.65rem 0.2rem;
+  background: var(--vn-plate-bg);
+  border: var(--vn-plate-border);
+  color: var(--vn-plate-ink);
+  box-shadow: var(--vn-plate-shadow);
+  line-height: 1;
+  z-index: 2;
+}
+
+.hikari-mascot-vn-emblem {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex-shrink: 0;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+}
+
+.hikari-mascot-vn-box[data-character='shion'] .hikari-mascot-vn-emblem {
+  background-image: url('/mascot/emblems/shion-feather-mark.svg');
+}
+
+.hikari-mascot-vn-box[data-character='shiori'] .hikari-mascot-vn-emblem {
+  background-image: url('/mascot/emblems/shiori-book-mark.svg');
+}
+
+.hikari-mascot-vn-cursor {
+  display: inline-block;
+  width: 0.44rem;
+  height: 0.32rem;
+  margin-inline-start: 0.15rem;
+  vertical-align: middle;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background-color: var(--mascot-vn-cursor);
+  animation: mascot-vn-cursor 1.15s ease-in-out infinite;
+}
+
+@keyframes mascot-vn-cursor {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.95;
+  }
+
+  50% {
+    transform: translateY(2px);
+    opacity: 0.5;
+  }
+}
+
+.hikari-mascot-bookmark {
+  transition:
+    transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-radius 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 200ms ease,
+    opacity 200ms ease;
+}
+
+.hikari-mascot-bookmark[data-dock='right']:not([data-dragging='true']):not([data-hovered='true']) {
+  transform: translateX(10px);
+  opacity: 0.9;
+}
+
+.hikari-mascot-bookmark[data-dock='left']:not([data-dragging='true']):not([data-hovered='true']) {
+  transform: translateX(-10px);
+  opacity: 0.9;
+}
+
+.hikari-mascot-bookmark[data-hovered='true'],
+.hikari-mascot-bookmark[data-dragging='true'] {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.hikari-mascot-bookmark[data-character='shion'] {
+  border-color: color-mix(in srgb, var(--mascot-vn-shion-accent) 44%, transparent);
+}
+
+.hikari-mascot-bookmark[data-character='shiori'] {
+  border-color: color-mix(in srgb, var(--mascot-vn-shiori-accent) 48%, transparent);
+}

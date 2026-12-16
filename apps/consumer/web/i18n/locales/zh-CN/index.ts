@@ -42,6 +42,7 @@ import lottery from './lottery'
 import manga from './manga'
 import mangaVolumes from './manga-volumes'
 import mangas from './mangas'
+import mascot from './mascot'
 import me from './me'
 import mediaLibrary from './media-library'
 import messages from './messages'
@@ -121,6 +122,7 @@ export default {
   manga,
   mangaVolumes,
   mangas,
+  mascot,
   me,
   mediaLibrary,
   messages,

@@ -44,17 +44,18 @@ export function useWorkTags(
       ),
     ])
     const tags = all.value.filter(tag => !tag.proposed)
-    for (const { tag, value } of votes) {
+    for (const { tag, value, likes } of votes) {
       const found = tags.find(item => item.id === tag.id)
       if (found) {
         found.mine = value
+        found.likes = likes
         continue
       }
       tags.push({
         id: tag.id,
         name: tag.name,
         spoiler: tag.spoiler,
-        likes: Math.max(value, 0),
+        likes,
         mine: value,
         proposed: false,
       })

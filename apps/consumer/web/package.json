@@ -26,6 +26,7 @@
     "@hikarinagi/apm-node": "workspace:*",
     "@hikarinagi/config": "workspace:*",
     "@hikarinagi/editor-schema": "workspace:*",
+    "@hikarinagi/live2d-core": "workspace:*",
     "@hikarinagi/shared": "workspace:*",
     "@hina-ui/vue": "^1.7.17",
     "@lucide/vue": "^1.14.0",

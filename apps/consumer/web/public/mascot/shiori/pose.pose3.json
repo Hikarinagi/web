@@ -1,0 +1,32 @@
+{
+  "Type": "Live2D Pose",
+  "FadeInTime": 0.06,
+  "Groups": [
+    [
+      {
+        "Id": "arm_upper_R",
+        "Link": ["arm_forearm_R"]
+      },
+      {
+        "Id": "arm_pose_stop_R"
+      },
+      {
+        "Id": "arm_pose_shy_R"
+      },
+      {
+        "Id": "arm_pose_cross_R",
+        "Link": ["arm_pose_cross"]
+      }
+    ],
+    [
+      {
+        "Id": "arm_upper_L",
+        "Link": ["arm_forearm_L"]
+      },
+      {
+        "Id": "arm_pose_cross_L",
+        "Link": ["arm_pose_cross"]
+      }
+    ]
+  ]
+}

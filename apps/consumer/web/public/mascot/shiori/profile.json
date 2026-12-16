@@ -1,0 +1,898 @@
+{
+  "schema": 1,
+  "id": "shiori",
+  "props": [],
+  "greetings": {
+    "holidays": {
+      "newYear": {
+        "key": "mascot.dialogue.shiori.holidayNewYear",
+        "expression": "smile_soft_closed",
+        "clip": "nod"
+      },
+      "springFestival": {
+        "key": "mascot.dialogue.shiori.holidaySpringFestival",
+        "expression": "smile_faint",
+        "clip": "nodDouble"
+      },
+      "lantern": {
+        "key": "mascot.dialogue.shiori.holidayLantern",
+        "expression": "gentle",
+        "clip": "nod"
+      },
+      "valentine": {
+        "key": "mascot.dialogue.shiori.holidayValentine",
+        "expression": "smug",
+        "clip": "lookAwayPout"
+      },
+      "aprilFools": {
+        "key": "mascot.dialogue.shiori.holidayAprilFools",
+        "expression": "smug_side",
+        "clip": "scoffTurn"
+      },
+      "labor": {
+        "key": "mascot.dialogue.shiori.holidayLabor",
+        "expression": "smile_faint",
+        "clip": "stretchRelax"
+      },
+      "children": {
+        "key": "mascot.dialogue.shiori.holidayChildren",
+        "expression": "smile_faint",
+        "clip": "headShake"
+      },
+      "dragonBoat": {
+        "key": "mascot.dialogue.shiori.holidayDragonBoat",
+        "expression": "gloom_sigh",
+        "clip": "sighDrop"
+      },
+      "qixi": {
+        "key": "mascot.dialogue.shiori.holidayQixi",
+        "expression": "smile_faint",
+        "clip": "headTiltLeft"
+      },
+      "midAutumn": {
+        "key": "mascot.dialogue.shiori.holidayMidAutumn",
+        "expression": "smile_soft_closed",
+        "clip": "headTilt"
+      },
+      "national": {
+        "key": "mascot.dialogue.shiori.holidayNational",
+        "expression": "reading_focused",
+        "clip": "nod"
+      },
+      "halloween": {
+        "key": "mascot.dialogue.shiori.holidayHalloween",
+        "expression": "smug",
+        "clip": "thinkChin"
+      },
+      "singles": {
+        "key": "mascot.dialogue.shiori.holidaySingles",
+        "expression": "sigh_sweat",
+        "clip": "shrugPlayful"
+      },
+      "christmas": {
+        "key": "mascot.dialogue.shiori.holidayChristmas",
+        "expression": "smile_closed",
+        "clip": "shyFidget"
+      },
+      "newYearEve": {
+        "key": "mascot.dialogue.shiori.holidayNewYearEve",
+        "expression": "gentle",
+        "clip": "nod"
+      }
+    },
+    "timeSlots": {
+      "dawn": [
+        {
+          "key": "mascot.dialogue.shiori.greetDawn1",
+          "expression": "smug_side"
+        },
+        {
+          "key": "mascot.dialogue.shiori.greetDawn2",
+          "expression": "sleepy"
+        }
+      ],
+      "morning": [
+        {
+          "key": "mascot.dialogue.shiori.greetMorning1",
+          "expression": "default"
+        },
+        {
+          "key": "mascot.dialogue.shiori.greetMorning2",
+          "expression": "reading"
+        }
+      ],
+      "noon": [
+        {
+          "key": "mascot.dialogue.shiori.greetNoon1",
+          "expression": "speaking"
+        },
+        {
+          "key": "mascot.dialogue.shiori.greetNoon2",
+          "expression": "gentle"
+        }
+      ],
+      "afternoon": [
+        {
+          "key": "mascot.dialogue.shiori.greetAfternoon1",
+          "expression": "reading_focused"
+        },
+        {
+          "key": "mascot.dialogue.shiori.greetAfternoon2",
+          "expression": "gloom_sigh"
+        }
+      ],
+      "evening": [
+        {
+          "key": "mascot.dialogue.shiori.greetEvening1",
+          "expression": "smile_faint"
+        },
+        {
+          "key": "mascot.dialogue.shiori.greetEvening2",
+          "expression": "gentle"
+        }
+      ],
+      "lateNight": [
+        {
+          "key": "mascot.dialogue.shiori.greetLateNight1",
+          "expression": "glare"
+        },
+        {
+          "key": "mascot.dialogue.shiori.greetLateNight2",
+          "expression": "pout"
+        }
+      ],
+      "midnight": [
+        {
+          "key": "mascot.dialogue.shiori.greetMidnight1",
+          "expression": "gloom"
+        },
+        {
+          "key": "mascot.dialogue.shiori.greetMidnight2",
+          "expression": "sigh"
+        }
+      ]
+    }
+  },
+  "weather": {
+    "rain": [
+      {
+        "key": "mascot.dialogue.shiori.weatherRain1",
+        "expression": "flustered",
+        "clip": "startle",
+        "fx": "rain"
+      },
+      {
+        "key": "mascot.dialogue.shiori.weatherRain2",
+        "expression": "gloom",
+        "clip": "gloomSlump",
+        "fx": "rain"
+      }
+    ],
+    "storm": [
+      {
+        "key": "mascot.dialogue.shiori.weatherStorm",
+        "expression": "angry_shout",
+        "clip": "flinchBack",
+        "fx": "rain"
+      }
+    ],
+    "snow": [
+      {
+        "key": "mascot.dialogue.shiori.weatherSnow",
+        "expression": "smile_faint",
+        "clip": "headTilt"
+      }
+    ],
+    "hot": [
+      {
+        "key": "mascot.dialogue.shiori.weatherHot",
+        "expression": "gloom",
+        "clip": "gloomSlump"
+      }
+    ],
+    "cold": [
+      {
+        "key": "mascot.dialogue.shiori.weatherCold",
+        "expression": "speaking",
+        "clip": "coldShiver"
+      }
+    ],
+    "sunny": [
+      {
+        "key": "mascot.dialogue.shiori.weatherSunny",
+        "expression": "sigh_sweat",
+        "clip": "lookAwayPout"
+      }
+    ]
+  },
+  "hoverHints": {
+    "search": {
+      "key": "mascot.dialogue.shiori.hoverSearch",
+      "expression": "reading_focused"
+    },
+    "login": {
+      "key": "mascot.dialogue.shiori.hoverLogin",
+      "expression": "skeptical"
+    },
+    "galgames": {
+      "key": "mascot.dialogue.shiori.hoverGalgames",
+      "expression": "smug"
+    },
+    "lightNovels": {
+      "key": "mascot.dialogue.shiori.hoverLightNovels",
+      "expression": "reading"
+    },
+    "mangas": {
+      "key": "mascot.dialogue.shiori.hoverMangas",
+      "expression": "default"
+    },
+    "footer": {
+      "key": "mascot.dialogue.shiori.hoverFooter",
+      "expression": "deadpan"
+    }
+  },
+  "routes": [
+    {
+      "exact": "/",
+      "reaction": {
+        "key": "mascot.dialogue.shiori.routeHome",
+        "expression": "smile_faint"
+      }
+    },
+    {
+      "prefixes": ["/galgame"],
+      "reaction": {
+        "key": "mascot.dialogue.shiori.routeGalgames",
+        "expression": "reading_focused"
+      }
+    },
+    {
+      "prefixes": ["/light-novel"],
+      "reaction": {
+        "key": "mascot.dialogue.shiori.routeLightNovels",
+        "expression": "gentle"
+      }
+    },
+    {
+      "prefixes": ["/manga"],
+      "reaction": {
+        "key": "mascot.dialogue.shiori.routeMangas",
+        "expression": "skeptical"
+      }
+    },
+    {
+      "prefixes": ["/search"],
+      "reaction": {
+        "key": "mascot.dialogue.shiori.routeSearch",
+        "expression": "smug"
+      }
+    },
+    {
+      "prefixes": ["/posts", "/articles", "/topics", "/sections"],
+      "reaction": {
+        "key": "mascot.dialogue.shiori.routeCommunity",
+        "expression": "smug_side"
+      }
+    }
+  ],
+  "events": {
+    "copy": [
+      {
+        "key": "mascot.dialogue.shiori.copy1",
+        "expression": "skeptical",
+        "clip": "leanInCurious"
+      },
+      {
+        "key": "mascot.dialogue.shiori.copy2",
+        "expression": "smug_side",
+        "clip": "scoffTurn"
+      },
+      {
+        "key": "mascot.dialogue.shiori.copy3",
+        "expression": "speaking",
+        "clip": "nod"
+      }
+    ],
+    "tabReturn": [
+      {
+        "key": "mascot.dialogue.shiori.tabReturn1",
+        "expression": "smile_faint",
+        "clip": "armsCross"
+      },
+      {
+        "key": "mascot.dialogue.shiori.tabReturn2",
+        "expression": "skeptical",
+        "clip": "headTilt"
+      },
+      {
+        "key": "mascot.dialogue.shiori.tabReturn3",
+        "expression": "default",
+        "clip": "nod"
+      }
+    ],
+    "longSession": [
+      {
+        "key": "mascot.dialogue.shiori.longSession1",
+        "expression": "sigh",
+        "clip": "stretchRelax"
+      },
+      {
+        "key": "mascot.dialogue.shiori.longSession2",
+        "expression": "speaking",
+        "clip": "nodDouble"
+      }
+    ],
+    "switchIn": [
+      {
+        "key": "mascot.dialogue.shiori.switchIn1",
+        "expression": "tsundere"
+      },
+      {
+        "key": "mascot.dialogue.shiori.switchIn2",
+        "expression": "glare"
+      },
+      {
+        "key": "mascot.dialogue.shiori.switchIn3",
+        "expression": "skeptical"
+      }
+    ],
+    "doze": [
+      {
+        "key": "mascot.dialogue.shiori.doze1",
+        "expression": "default"
+      },
+      {
+        "key": "mascot.dialogue.shiori.doze2",
+        "expression": "default"
+      }
+    ],
+    "wakeUp": [
+      {
+        "key": "mascot.dialogue.shiori.wakeUp1",
+        "expression": "default",
+        "clip": "wakeUp"
+      },
+      {
+        "key": "mascot.dialogue.shiori.wakeUp2",
+        "expression": "default",
+        "clip": "wakeUp"
+      },
+      {
+        "key": "mascot.dialogue.shiori.wakeUp3",
+        "expression": "default",
+        "clip": "wakeUp"
+      }
+    ],
+    "checkinSuccess": [
+      {
+        "key": "mascot.dialogue.shiori.checkinSuccess",
+        "expression": "smile_faint",
+        "clip": "armsCross"
+      }
+    ],
+    "checkinPoints": [
+      {
+        "key": "mascot.dialogue.shiori.checkinPoints",
+        "expression": "gentle",
+        "clip": "nod"
+      }
+    ],
+    "lotteryWin": [
+      {
+        "key": "mascot.dialogue.shiori.lotteryWin",
+        "expression": "smile_closed",
+        "clip": "happyBounce"
+      }
+    ],
+    "lotteryMiss": [
+      {
+        "key": "mascot.dialogue.shiori.lotteryMiss",
+        "expression": "sigh",
+        "clip": "sighDrop"
+      }
+    ],
+    "nsfwReveal": [
+      {
+        "key": "mascot.dialogue.shiori.nsfwReveal",
+        "expression": "glare",
+        "clip": "handStop"
+      }
+    ],
+    "nsfwConceal": [
+      {
+        "key": "mascot.dialogue.shiori.nsfwConceal",
+        "expression": "default",
+        "clip": "nod"
+      }
+    ],
+    "randomEntry": [
+      {
+        "key": "mascot.dialogue.shiori.randomEntry1",
+        "expression": "reading",
+        "clip": "nod"
+      },
+      {
+        "key": "mascot.dialogue.shiori.randomEntry2",
+        "expression": "speaking",
+        "clip": "shrugPlayful"
+      },
+      {
+        "key": "mascot.dialogue.shiori.randomEntry3",
+        "expression": "gentle",
+        "clip": "leanInCurious"
+      }
+    ],
+    "randomEntryEmpty": [
+      {
+        "key": "mascot.dialogue.shiori.randomEntryEmpty",
+        "expression": "sigh",
+        "clip": "headTilt"
+      }
+    ]
+  },
+  "defaultZone": "body",
+  "zones": {
+    "head": {
+      "streakAt": 3,
+      "streak": [
+        {
+          "key": "mascot.dialogue.shiori.headpatGentle1",
+          "expression": "shy",
+          "clip": "shyGuard"
+        },
+        {
+          "key": "mascot.dialogue.shiori.headpatGentle2",
+          "expression": "pout_blush",
+          "clip": "shyFidget"
+        },
+        {
+          "key": "mascot.dialogue.shiori.headpatGentle3",
+          "expression": "smile_closed",
+          "clip": "headpatBliss"
+        },
+        {
+          "key": "mascot.dialogue.shiori.headpatGentle4",
+          "expression": "gentle_blush",
+          "clip": "cheekNuzzle"
+        }
+      ],
+      "normal": [
+        {
+          "key": "mascot.dialogue.shiori.headpat1",
+          "expression": "glare",
+          "clip": "handStop"
+        },
+        {
+          "key": "mascot.dialogue.shiori.headpat2",
+          "expression": "glare_cold",
+          "clip": "glareLean"
+        },
+        {
+          "key": "mascot.dialogue.shiori.headpat3",
+          "expression": "pout",
+          "clip": "cheekPuffTurn"
+        },
+        {
+          "key": "mascot.dialogue.shiori.headpat4",
+          "expression": "angry",
+          "clip": "armsCross"
+        }
+      ]
+    },
+    "hair": {
+      "aliases": ["hair_accessory", "ahoge"],
+      "normal": [
+        {
+          "key": "mascot.dialogue.shiori.hair1",
+          "expression": "sigh",
+          "clip": "hairBrush"
+        },
+        {
+          "key": "mascot.dialogue.shiori.hair2",
+          "expression": "pout",
+          "clip": "headShake"
+        },
+        {
+          "key": "mascot.dialogue.shiori.hair3",
+          "expression": "glare_cold",
+          "clip": "scoffTurn"
+        },
+        {
+          "key": "mascot.dialogue.shiori.hair4",
+          "expression": "pout",
+          "clip": "cheekLean"
+        }
+      ]
+    },
+    "ear": {
+      "normal": [
+        {
+          "key": "mascot.dialogue.shiori.ear1",
+          "expression": "skeptical",
+          "clip": "earTwitch"
+        },
+        {
+          "key": "mascot.dialogue.shiori.ear2",
+          "expression": "shock",
+          "clip": "startle"
+        },
+        {
+          "key": "mascot.dialogue.shiori.ear3",
+          "expression": "glare_blush",
+          "clip": "lookAwayPout"
+        },
+        {
+          "key": "mascot.dialogue.shiori.ear4",
+          "expression": "smug_side",
+          "clip": "scoffTurn"
+        }
+      ]
+    },
+    "eye": {
+      "normal": [
+        {
+          "key": "mascot.dialogue.shiori.eye1",
+          "expression": "glare",
+          "clip": "eyeBlinkDodge"
+        },
+        {
+          "key": "mascot.dialogue.shiori.eye2",
+          "expression": "speaking",
+          "clip": "thinkChin"
+        },
+        {
+          "key": "mascot.dialogue.shiori.eye3",
+          "expression": "deadpan",
+          "clip": "scoffTurn"
+        },
+        {
+          "key": "mascot.dialogue.shiori.eye4",
+          "expression": "reading",
+          "clip": "headTilt"
+        }
+      ]
+    },
+    "cheek": {
+      "aliases": ["face"],
+      "streakAt": 3,
+      "streak": [
+        {
+          "key": "mascot.dialogue.shiori.cheekStreak1",
+          "expression": "glare_cold",
+          "clip": "glareLean"
+        },
+        {
+          "key": "mascot.dialogue.shiori.cheekStreak2",
+          "expression": "sigh_sweat",
+          "clip": "mouthHush"
+        },
+        {
+          "key": "mascot.dialogue.shiori.cheekStreak3",
+          "expression": "gloom_sigh",
+          "clip": "gloomSlump"
+        }
+      ],
+      "normal": [
+        {
+          "key": "mascot.dialogue.shiori.cheek1",
+          "expression": "glare",
+          "clip": "cheekPuffTurn"
+        },
+        {
+          "key": "mascot.dialogue.shiori.cheek2",
+          "expression": "pout",
+          "clip": "cheekLean"
+        },
+        {
+          "key": "mascot.dialogue.shiori.cheek3",
+          "expression": "sigh_sweat",
+          "clip": "sighDrop"
+        },
+        {
+          "key": "mascot.dialogue.shiori.cheek4",
+          "expression": "smug",
+          "clip": "scoffTurn"
+        }
+      ]
+    },
+    "mouth": {
+      "streakAt": 3,
+      "streak": [
+        {
+          "key": "mascot.dialogue.shiori.mouthStreak1",
+          "expression": "tsundere_avert",
+          "clip": "lookAwayPout"
+        },
+        {
+          "key": "mascot.dialogue.shiori.mouthStreak2",
+          "expression": "sigh_sweat",
+          "clip": "sighDrop"
+        }
+      ],
+      "normal": [
+        {
+          "key": "mascot.dialogue.shiori.mouth1",
+          "expression": "smug_side",
+          "clip": "mouthHush"
+        },
+        {
+          "key": "mascot.dialogue.shiori.mouth2",
+          "expression": "glare",
+          "clip": "armsCross"
+        },
+        {
+          "key": "mascot.dialogue.shiori.mouth3",
+          "expression": "angry",
+          "clip": "headShake"
+        },
+        {
+          "key": "mascot.dialogue.shiori.mouth4",
+          "expression": "smug",
+          "clip": "scoffTurn"
+        }
+      ]
+    },
+    "neck": {
+      "normal": [
+        {
+          "key": "mascot.dialogue.shiori.neck1",
+          "expression": "shock",
+          "clip": "coldShiver"
+        },
+        {
+          "key": "mascot.dialogue.shiori.neck2",
+          "expression": "glare",
+          "clip": "earTwitch"
+        },
+        {
+          "key": "mascot.dialogue.shiori.neck3",
+          "expression": "pout",
+          "clip": "shyGuard"
+        },
+        {
+          "key": "mascot.dialogue.shiori.neck4",
+          "expression": "flustered",
+          "clip": "tickleSquirm"
+        }
+      ]
+    },
+    "chest": {
+      "streakAt": 3,
+      "streak": [
+        {
+          "key": "mascot.dialogue.shiori.chestStreak1",
+          "expression": "angry_shout",
+          "clip": "handStopStrict"
+        },
+        {
+          "key": "mascot.dialogue.shiori.chestStreak2",
+          "expression": "angry",
+          "clip": "skirtGuard"
+        },
+        {
+          "key": "mascot.dialogue.shiori.chestStreak3",
+          "expression": "deadpan",
+          "clip": "gloomSlump"
+        }
+      ],
+      "normal": [
+        {
+          "key": "mascot.dialogue.shiori.chest1",
+          "expression": "glare_cold",
+          "clip": "handStop"
+        },
+        {
+          "key": "mascot.dialogue.shiori.chest2",
+          "expression": "angry_shout",
+          "clip": "skirtGuard"
+        },
+        {
+          "key": "mascot.dialogue.shiori.chest3",
+          "expression": "flustered_sweat",
+          "clip": "shyFidget"
+        },
+        {
+          "key": "mascot.dialogue.shiori.chest4",
+          "expression": "glare",
+          "clip": "armsCross"
+        }
+      ]
+    },
+    "belly": {
+      "streakAt": 3,
+      "streak": [
+        {
+          "key": "mascot.dialogue.shiori.bellyStreak1",
+          "expression": "angry",
+          "clip": "cheekPuffTurn"
+        },
+        {
+          "key": "mascot.dialogue.shiori.bellyStreak2",
+          "expression": "gloom_sigh",
+          "clip": "sighDrop"
+        }
+      ],
+      "normal": [
+        {
+          "key": "mascot.dialogue.shiori.belly1",
+          "expression": "pout",
+          "clip": "bellyProtect"
+        },
+        {
+          "key": "mascot.dialogue.shiori.belly2",
+          "expression": "glare",
+          "clip": "flinchBack"
+        },
+        {
+          "key": "mascot.dialogue.shiori.belly3",
+          "expression": "shock",
+          "clip": "tickleSquirm"
+        },
+        {
+          "key": "mascot.dialogue.shiori.belly4",
+          "expression": "deadpan",
+          "clip": "shrugPlayful"
+        }
+      ]
+    },
+    "arm": {
+      "normal": [
+        {
+          "key": "mascot.dialogue.shiori.arm1",
+          "expression": "sigh",
+          "clip": "sleeveTug"
+        },
+        {
+          "key": "mascot.dialogue.shiori.arm2",
+          "expression": "speaking",
+          "clip": "nod"
+        },
+        {
+          "key": "mascot.dialogue.shiori.arm3",
+          "expression": "tsundere",
+          "clip": "shyFidget"
+        },
+        {
+          "key": "mascot.dialogue.shiori.arm4",
+          "expression": "pout",
+          "clip": "armsCross"
+        }
+      ]
+    },
+    "hand": {
+      "streakAt": 3,
+      "streak": [
+        {
+          "key": "mascot.dialogue.shiori.handStreak1",
+          "expression": "smile_soft_closed",
+          "clip": "cheekNuzzle"
+        },
+        {
+          "key": "mascot.dialogue.shiori.handStreak2",
+          "expression": "shy_soft",
+          "clip": "shyGuard"
+        }
+      ],
+      "normal": [
+        {
+          "key": "mascot.dialogue.shiori.hand1",
+          "expression": "tsundere_avert",
+          "clip": "handHoldShy"
+        },
+        {
+          "key": "mascot.dialogue.shiori.hand2",
+          "expression": "gentle",
+          "clip": "cheekLean"
+        },
+        {
+          "key": "mascot.dialogue.shiori.hand3",
+          "expression": "skeptical",
+          "clip": "lookAwayPout"
+        },
+        {
+          "key": "mascot.dialogue.shiori.hand4",
+          "expression": "speaking",
+          "clip": "nodDouble"
+        }
+      ]
+    },
+    "skirt": {
+      "streakAt": 3,
+      "streak": [
+        {
+          "key": "mascot.dialogue.shiori.skirtStreak1",
+          "expression": "angry_shout",
+          "clip": "handStopStrict"
+        },
+        {
+          "key": "mascot.dialogue.shiori.skirtStreak2",
+          "expression": "glare_cold",
+          "clip": "glareLean"
+        }
+      ],
+      "normal": [
+        {
+          "key": "mascot.dialogue.shiori.skirt1",
+          "expression": "angry",
+          "clip": "skirtGuard"
+        },
+        {
+          "key": "mascot.dialogue.shiori.skirt2",
+          "expression": "glare",
+          "clip": "handStop"
+        },
+        {
+          "key": "mascot.dialogue.shiori.skirt3",
+          "expression": "angry_shout",
+          "clip": "thighRecoil"
+        },
+        {
+          "key": "mascot.dialogue.shiori.skirt4",
+          "expression": "gloom",
+          "clip": "gloomSlump"
+        }
+      ]
+    },
+    "thigh": {
+      "streakAt": 3,
+      "streak": [
+        {
+          "key": "mascot.dialogue.shiori.thighStreak1",
+          "expression": "angry_shout",
+          "clip": "handStopStrict"
+        },
+        {
+          "key": "mascot.dialogue.shiori.thighStreak2",
+          "expression": "gloom_sigh",
+          "clip": "sighDrop"
+        },
+        {
+          "key": "mascot.dialogue.shiori.thighStreak3",
+          "expression": "glare_cold",
+          "clip": "lookAwayPout"
+        }
+      ],
+      "normal": [
+        {
+          "key": "mascot.dialogue.shiori.thigh1",
+          "expression": "shock_blank",
+          "clip": "thighRecoil"
+        },
+        {
+          "key": "mascot.dialogue.shiori.thigh2",
+          "expression": "angry",
+          "clip": "handStop"
+        },
+        {
+          "key": "mascot.dialogue.shiori.thigh3",
+          "expression": "glare_blush",
+          "clip": "glareLean"
+        },
+        {
+          "key": "mascot.dialogue.shiori.thigh4",
+          "expression": "shock",
+          "clip": "startle"
+        }
+      ]
+    },
+    "body": {
+      "normal": [
+        {
+          "key": "mascot.dialogue.shiori.bodyPoke1",
+          "expression": "glare",
+          "clip": "armsCross"
+        },
+        {
+          "key": "mascot.dialogue.shiori.bodyPoke2",
+          "expression": "sigh",
+          "clip": "sighDrop"
+        },
+        {
+          "key": "mascot.dialogue.shiori.bodyPoke3",
+          "expression": "default",
+          "clip": "headTilt"
+        }
+      ]
+    }
+  }
+}

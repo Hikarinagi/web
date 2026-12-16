@@ -73302,6 +73302,10 @@
       },
       "WorkTagVoteDto": {
         "properties": {
+          "likes": {
+            "description": "Likes of the tag on this work",
+            "type": "number"
+          },
           "tag": {
             "$ref": "#/components/schemas/WorkTagVoteTagDto"
           },
@@ -73311,6 +73315,7 @@
         },
         "required": [
           "value",
+          "likes",
           "tag"
         ],
         "type": "object"

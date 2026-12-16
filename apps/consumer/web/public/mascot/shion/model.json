@@ -1,0 +1,415 @@
+{
+  "schema": 4,
+  "id": "shion",
+  "version": "4.0.0-shion",
+  "contentHash": "74a6c800dcce8d33",
+  "canvasWidth": 864,
+  "canvasHeight": 1152,
+  "textures": [
+    {
+      "src": "atlas-base.png",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "src": "atlas-hair-default.png",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "src": "atlas-outfit-default.png",
+      "width": 2048,
+      "height": 2048
+    }
+  ],
+  "geometryFile": "geometry.json",
+  "poseFile": "pose.pose3.json",
+  "physicsFile": "physics.physics3.json",
+  "expressionsFile": "expressions.json",
+  "symmetry": {
+    "negateParams": [
+      "ParamAngleX",
+      "ParamAngleZ",
+      "ParamBodyAngleX",
+      "ParamBodyAngleZ",
+      "ParamEyeBallX",
+      "ParamPoseSwayR",
+      "ParamPoseSwayL",
+      "ParamHairFrontSub",
+      "ParamHairSideSub",
+      "ParamHairBackMid",
+      "ParamHairBackOuter",
+      "ParamRibbonSub",
+      "ParamSkirtSub",
+      "ParamCollarSway"
+    ],
+    "swapParams": [
+      ["ParamArmL", "ParamArmR"],
+      ["ParamForearmL", "ParamForearmR"],
+      ["ParamLeftShoulderUp", "ParamRightShoulderUp"],
+      ["ParamPoseLiftL", "ParamPoseLiftR"],
+      ["ParamPoseSwayL", "ParamPoseSwayR"],
+      ["ParamBrowLY", "ParamBrowRY"],
+      ["ParamBrowLAngle", "ParamBrowRAngle"]
+    ],
+    "swapParts": [
+      ["arm_upper_L", "arm_upper_R"],
+      ["arm_forearm_L", "arm_forearm_R"],
+      ["arm_pose_shy_L", "arm_pose_shy_R"],
+      ["arm_pose_hip_L", "arm_pose_hip_R"]
+    ]
+  },
+  "breath": [
+    {
+      "paramId": "ParamAngleX",
+      "offset": 0,
+      "peak": 2.2,
+      "cycle": 6.5345,
+      "weight": 0.5
+    },
+    {
+      "paramId": "ParamAngleY",
+      "offset": 0,
+      "peak": 1.8,
+      "cycle": 3.5345,
+      "weight": 0.5
+    },
+    {
+      "paramId": "ParamAngleZ",
+      "offset": 0,
+      "peak": 1.6,
+      "cycle": 5.5345,
+      "weight": 0.5
+    },
+    {
+      "paramId": "ParamBodyAngleX",
+      "offset": 0,
+      "peak": 1.2,
+      "cycle": 15.5345,
+      "weight": 0.5
+    },
+    {
+      "paramId": "ParamBreath",
+      "offset": 0.5,
+      "peak": 0.5,
+      "cycle": 3.2345,
+      "weight": 1
+    }
+  ],
+  "lookAt": {
+    "bindings": [
+      {
+        "paramId": "ParamEyeBallX",
+        "scaleX": 1,
+        "channel": "eye"
+      },
+      {
+        "paramId": "ParamEyeBallY",
+        "scaleYPos": 0.85,
+        "scaleYNeg": 1,
+        "channel": "eye"
+      },
+      {
+        "paramId": "ParamAngleX",
+        "scaleX": 22,
+        "channel": "head"
+      },
+      {
+        "paramId": "ParamAngleY",
+        "scaleY": 18,
+        "channel": "head"
+      },
+      {
+        "paramId": "ParamAngleZ",
+        "scaleXY": -4.5,
+        "channel": "head"
+      },
+      {
+        "paramId": "ParamBodyAngleX",
+        "scaleX": 6.5,
+        "channel": "body"
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "idle_01",
+      "group": "Idle",
+      "file": "../motions/idle_shion_01.motion3.json",
+      "loop": false,
+      "fadeIn": 0.65,
+      "fadeOut": 0.65
+    },
+    {
+      "id": "idle_02",
+      "group": "Idle",
+      "file": "../motions/idle_shion_02.motion3.json",
+      "loop": false,
+      "fadeIn": 0.65,
+      "fadeOut": 0.65
+    },
+    {
+      "id": "idle_03",
+      "group": "Idle",
+      "file": "../motions/idle_shion_03.motion3.json",
+      "loop": false,
+      "fadeIn": 0.65,
+      "fadeOut": 0.65
+    },
+    {
+      "id": "doze",
+      "group": "Doze",
+      "file": "../motions/doze.motion3.json",
+      "loop": true,
+      "fadeIn": 0.9,
+      "fadeOut": 0.5
+    },
+    {
+      "id": "headpat",
+      "file": "../motions/headpat.motion3.json",
+      "fadeIn": 0.42,
+      "fadeOut": 0.6
+    },
+    {
+      "id": "headpatBliss",
+      "file": "../motions/headpatBliss.motion3.json",
+      "fadeIn": 0.45,
+      "fadeOut": 0.65
+    },
+    {
+      "id": "cheekLean",
+      "file": "../motions/cheekLean.motion3.json",
+      "fadeIn": 0.4,
+      "fadeOut": 0.58
+    },
+    {
+      "id": "cheekNuzzle",
+      "file": "../motions/cheekNuzzle.motion3.json",
+      "fadeIn": 0.42,
+      "fadeOut": 0.6
+    },
+    {
+      "id": "hairBrush",
+      "file": "../motions/hairBrush.motion3.json",
+      "fadeIn": 0.44,
+      "fadeOut": 0.64
+    },
+    {
+      "id": "headTilt",
+      "file": "../motions/headTilt.motion3.json",
+      "fadeIn": 0.38,
+      "fadeOut": 0.56
+    },
+    {
+      "id": "headTiltLeft",
+      "file": "../motions/headTiltLeft.motion3.json",
+      "fadeIn": 0.38,
+      "fadeOut": 0.56
+    },
+    {
+      "id": "leanInCurious",
+      "file": "../motions/leanInCurious.motion3.json",
+      "fadeIn": 0.4,
+      "fadeOut": 0.58
+    },
+    {
+      "id": "thinkChin",
+      "file": "../motions/thinkChin.motion3.json",
+      "fadeIn": 0.42,
+      "fadeOut": 0.62
+    },
+    {
+      "id": "nod",
+      "file": "../motions/nod.motion3.json",
+      "fadeIn": 0.34,
+      "fadeOut": 0.54,
+      "mirrorable": false
+    },
+    {
+      "id": "nodDouble",
+      "file": "../motions/nodDouble.motion3.json",
+      "fadeIn": 0.34,
+      "fadeOut": 0.54,
+      "mirrorable": false
+    },
+    {
+      "id": "headShake",
+      "file": "../motions/headShake.motion3.json",
+      "fadeIn": 0.34,
+      "fadeOut": 0.56
+    },
+    {
+      "id": "bookTease",
+      "file": "../motions/bookTease.motion3.json",
+      "fadeIn": 0.38,
+      "fadeOut": 0.56
+    },
+    {
+      "id": "happyBounce",
+      "file": "../motions/happyBounce.motion3.json",
+      "fadeIn": 0.36,
+      "fadeOut": 0.56
+    },
+    {
+      "id": "cheerPop",
+      "file": "../motions/cheerPop.motion3.json",
+      "fadeIn": 0.36,
+      "fadeOut": 0.58
+    },
+    {
+      "id": "giggleBounce",
+      "file": "../motions/giggleBounce.motion3.json",
+      "fadeIn": 0.38,
+      "fadeOut": 0.58
+    },
+    {
+      "id": "shrugPlayful",
+      "file": "../motions/shrugPlayful.motion3.json",
+      "fadeIn": 0.36,
+      "fadeOut": 0.56
+    },
+    {
+      "id": "stretchRelax",
+      "file": "../motions/stretchRelax.motion3.json",
+      "fadeIn": 0.46,
+      "fadeOut": 0.65,
+      "mirrorable": false
+    },
+    {
+      "id": "shyFidget",
+      "file": "../motions/shyFidget.motion3.json",
+      "fadeIn": 0.4,
+      "fadeOut": 0.6
+    },
+    {
+      "id": "lookAwayPout",
+      "file": "../motions/lookAwayPout.motion3.json",
+      "fadeIn": 0.38,
+      "fadeOut": 0.6
+    },
+    {
+      "id": "cheekPuffTurn",
+      "file": "../motions/cheekPuffTurn.motion3.json",
+      "fadeIn": 0.38,
+      "fadeOut": 0.58
+    },
+    {
+      "id": "handHoldShy",
+      "file": "../motions/handHoldShy.motion3.json",
+      "fadeIn": 0.42,
+      "fadeOut": 0.62
+    },
+    {
+      "id": "sleeveTug",
+      "file": "../motions/sleeveTug.motion3.json",
+      "fadeIn": 0.38,
+      "fadeOut": 0.56
+    },
+    {
+      "id": "earTwitch",
+      "file": "../motions/earTwitch.motion3.json",
+      "fadeIn": 0.34,
+      "fadeOut": 0.54
+    },
+    {
+      "id": "ahogeRebound",
+      "file": "../motions/ahogeRebound.motion3.json",
+      "fadeIn": 0.32,
+      "fadeOut": 0.54
+    },
+    {
+      "id": "eyeBlinkDodge",
+      "file": "../motions/eyeBlinkDodge.motion3.json",
+      "fadeIn": 0.34,
+      "fadeOut": 0.54
+    },
+    {
+      "id": "mouthHush",
+      "file": "../motions/mouthHush.motion3.json",
+      "fadeIn": 0.36,
+      "fadeOut": 0.56
+    },
+    {
+      "id": "tickleSquirm",
+      "file": "../motions/tickleSquirm.motion3.json",
+      "fadeIn": 0.36,
+      "fadeOut": 0.56
+    },
+    {
+      "id": "bellyProtect",
+      "file": "../motions/bellyProtect.motion3.json",
+      "fadeIn": 0.38,
+      "fadeOut": 0.58
+    },
+    {
+      "id": "coldShiver",
+      "file": "../motions/coldShiver.motion3.json",
+      "fadeIn": 0.38,
+      "fadeOut": 0.58
+    },
+    {
+      "id": "startle",
+      "file": "../motions/startle.motion3.json",
+      "fadeIn": 0.32,
+      "fadeOut": 0.54
+    },
+    {
+      "id": "flinchBack",
+      "file": "../motions/flinchBack.motion3.json",
+      "fadeIn": 0.34,
+      "fadeOut": 0.56
+    },
+    {
+      "id": "skirtGuard",
+      "file": "../motions/skirtGuard.motion3.json",
+      "fadeIn": 0.36,
+      "fadeOut": 0.58
+    },
+    {
+      "id": "thighRecoil",
+      "file": "../motions/thighRecoil.motion3.json",
+      "fadeIn": 0.36,
+      "fadeOut": 0.58
+    },
+    {
+      "id": "sighDrop",
+      "file": "../motions/sighDrop.motion3.json",
+      "fadeIn": 0.44,
+      "fadeOut": 0.65
+    },
+    {
+      "id": "gloomSlump",
+      "file": "../motions/gloomSlump.motion3.json",
+      "fadeIn": 0.46,
+      "fadeOut": 0.65
+    },
+    {
+      "id": "wakeUp",
+      "file": "../motions/wakeUp.motion3.json",
+      "fadeIn": 0.42,
+      "fadeOut": 0.62,
+      "mirrorable": false
+    },
+    {
+      "id": "waveGreet",
+      "file": "../motions/waveGreet.motion3.json",
+      "fadeIn": 0.4,
+      "fadeOut": 0.6,
+      "mirrorable": false
+    },
+    {
+      "id": "proudHip",
+      "file": "../motions/proudHip.motion3.json",
+      "fadeIn": 0.4,
+      "fadeOut": 0.6,
+      "mirrorable": false
+    },
+    {
+      "id": "shyGuard",
+      "file": "../motions/shyGuard.motion3.json",
+      "fadeIn": 0.4,
+      "fadeOut": 0.62,
+      "mirrorable": false
+    }
+  ]
+}

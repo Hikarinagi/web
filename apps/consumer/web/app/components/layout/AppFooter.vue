@@ -6,6 +6,8 @@
 
   const flags = useFeatureFlags()
   const { t } = useLocaleText()
+  const mascot = useMascotStore()
+  const mounted = useMounted()
   const year = new Date().getFullYear()
   const { appVersion, buildTime } = useRuntimeConfig().public
   const buildLabel = computed(() =>
@@ -72,6 +74,16 @@
             >
               {{ t('common.section.developers') }}
             </Link>
+            <Button
+              v-if="mounted && mascot.mode === 'hidden'"
+              variant="link"
+              tone="neutral"
+              size="sm"
+              class="h-auto px-0 text-sm text-muted"
+              @click="mascot.restore()"
+            >
+              {{ t('mascot.restore.footerAction') }}
+            </Button>
           </Inline>
         </Stack>
         <LayoutFooterSocial class="order-1 md:order-2" />

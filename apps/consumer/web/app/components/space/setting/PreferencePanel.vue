@@ -11,6 +11,8 @@
   }>()
 
   const { t } = useLocaleText()
+  const mascot = useMascotStore()
+  const mascotVisible = computed(() => mascot.mode !== 'hidden')
   const {
     enabled: otomeHidden,
     saving: otomeSaving,
@@ -20,6 +22,11 @@
   function onOtome(value: boolean) {
     otomeHidden.value = value
     saveOtome(value)
+  }
+
+  function onMascot(value: boolean) {
+    if (value) mascot.restore()
+    else mascot.setMode('hidden')
   }
 </script>
 
@@ -40,6 +47,21 @@
         @update:model-value="onOtome"
       >
         {{ t('space.setting.otome.toggle') }}
+      </Switch>
+    </Panel>
+
+    <Panel
+      :title="t('mascot.restore.panelTitle')"
+      :description="t('mascot.restore.panelDescription')"
+    >
+      <Switch
+        :model-value="mascotVisible"
+        :description="t('mascot.restore.toggleHint')"
+        control-placement="end"
+        block
+        @update:model-value="onMascot"
+      >
+        {{ t('mascot.restore.toggle') }}
       </Switch>
     </Panel>
   </Stack>

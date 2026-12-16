@@ -1,6 +1,7 @@
 import { toast } from '@hina-ui/vue'
 import { NotificationsCheckInMakeUpToast, NotificationsCheckInRewardToast } from '#components'
 import { makeUpCardItem } from '~/features/items/make-up-card'
+import { emitMascotEvent } from '~/features/mascot/bus'
 import { usePurchaseDialog } from '~/features/purchase/usePurchaseDialog'
 import type { CheckInRecord, CheckInStatus } from '../checkin'
 import { monthOf } from '../checkin'
@@ -78,6 +79,7 @@ export function useCheckin() {
           milestone: result.milestone,
         },
       })
+      emitMascotEvent('checkin:success', { points: result.points })
       await Promise.all([
         loadStatus(),
         month.value === monthOf(new Date()) ? loadRecords(month.value) : Promise.resolve(),

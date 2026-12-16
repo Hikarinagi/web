@@ -1,0 +1,2158 @@
+{
+  "baseParts": {
+    "mouth_cavity": 1,
+    "mouth_tongue": 1,
+    "mouth_teeth": 1,
+    "mouth_lip_open": 1,
+    "eye_R_closed": 1,
+    "eye_L_closed": 1,
+    "eye_R_highlight_main": 1,
+    "eye_L_highlight_main": 1,
+    "mouth_closed": 1,
+    "mouth_closed_smile": 0,
+    "mouth_closed_smirk": 0,
+    "mouth_closed_wavy": 0,
+    "mouth_angry_open": 0,
+    "mouth_pout_subtle": 0,
+    "mouth_shock": 0,
+    "mouth_frown": 0,
+    "face_sweatdrop": 0,
+    "face_anger": 0,
+    "face_blush_heavy": 0,
+    "face_gloom": 0
+  },
+  "defaultFadeInTime": 0.26,
+  "defaultFadeOutTime": 0.34,
+  "expressions": [
+    {
+      "id": "default",
+      "parameters": [
+        {
+          "id": "ParamBrowLY",
+          "value": 0.0,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.0,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": 0.0,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": 0.0,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": 0.0,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": 0.0,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthForm",
+          "value": -0.08,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheek",
+          "value": 0.08,
+          "blend": "Overwrite"
+        }
+      ]
+    },
+    {
+      "id": "tsundere",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0.98,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0.98,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeLSmile",
+          "value": 0.08,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRSmile",
+          "value": 0.08,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": -0.04,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.08,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": 0.56,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": 0.56,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": -0.78,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.78,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthForm",
+          "value": -0.42,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthPucker",
+          "value": 0.25,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthX",
+          "value": -0.1,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheekPuff",
+          "value": 0.2,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheek",
+          "value": 0.72,
+          "blend": "Overwrite"
+        }
+      ]
+    },
+    {
+      "id": "gentle",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 1.0,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 1.0,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeLSmile",
+          "value": 0.36,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRSmile",
+          "value": 0.36,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeStarry",
+          "value": 0.9,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": 0.04,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.08,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": -0.38,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": -0.34,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": 0.18,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": 0.18,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthForm",
+          "value": 0.45,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheek",
+          "value": 0.28,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "mouth_closed": 0,
+        "mouth_closed_smile": 1
+      }
+    },
+    {
+      "id": "smile_closed",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeLSmile",
+          "value": 1.0,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRSmile",
+          "value": 1.0,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": 0.06,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.1,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": -0.36,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": -0.32,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": 0.22,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": 0.22,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthForm",
+          "value": 0.32,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheek",
+          "value": 0.24,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "mouth_closed": 0,
+        "mouth_closed_smile": 1,
+        "face_blush_heavy": 0
+      }
+    },
+    {
+      "id": "speaking",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 1.02,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 1.02,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeLSmile",
+          "value": 0.04,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRSmile",
+          "value": 0.04,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": 0.02,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.02,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": -0.18,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": -0.14,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": 0.04,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.08,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthOpenY",
+          "value": 0.56,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthForm",
+          "value": 0.25,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheek",
+          "value": 0.12,
+          "blend": "Overwrite"
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0.86,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0.86,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeLSmile",
+          "value": 0.08,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRSmile",
+          "value": 0.08,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": -0.06,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": -0.02,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": 0.08,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": 0.08,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": -0.28,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.28,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthForm",
+          "value": -0.04,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheek",
+          "value": 0.08,
+          "blend": "Overwrite"
+        }
+      ]
+    },
+    {
+      "id": "sigh",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeLSmile",
+          "value": 0.25,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRSmile",
+          "value": 0.25,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": -0.02,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.1,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": -0.68,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": -0.68,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": -0.82,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.82,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthForm",
+          "value": -0.12,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheek",
+          "value": 0.1,
+          "blend": "Overwrite"
+        }
+      ]
+    },
+    {
+      "id": "smug",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0.9,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0.9,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeLSmile",
+          "value": 0.42,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRSmile",
+          "value": 0.42,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeStarry",
+          "value": 0.7,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": 0.16,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": -0.02,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": -0.36,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": 0.28,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": 0.16,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.14,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthForm",
+          "value": 0.38,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthX",
+          "value": 0.12,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheek",
+          "value": 0.22,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "mouth_closed": 0,
+        "mouth_closed_smirk": 1
+      }
+    },
+    {
+      "id": "glare",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0.9,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0.9,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeLForm",
+          "value": -0.14,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRForm",
+          "value": -0.14,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": -0.04,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.1,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": 0.74,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": 0.74,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": -0.86,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.86,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthForm",
+          "value": -0.08,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheek",
+          "value": 0.06,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "mouth_closed": 0,
+        "mouth_frown": 1
+      }
+    },
+    {
+      "id": "angry",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 1.0,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 1.0,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeLForm",
+          "value": -0.06,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRForm",
+          "value": -0.06,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": 0.18,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.24,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": 0.84,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": 0.84,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": -0.9,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.9,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthForm",
+          "value": -0.06,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheek",
+          "value": 0.24,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "mouth_closed": 0,
+        "mouth_angry_open": 1,
+        "face_anger": 1,
+        "mouth_cavity": 0,
+        "mouth_tongue": 0,
+        "mouth_teeth": 0,
+        "mouth_lip_open": 0
+      }
+    },
+    {
+      "id": "shy",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0.96,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0.96,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeLSmile",
+          "value": 0.14,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRSmile",
+          "value": 0.14,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeLForm",
+          "value": 0.18,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRForm",
+          "value": 0.18,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": 0.02,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.14,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": -0.74,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": -0.74,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": -0.88,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.88,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheek",
+          "value": 0.68,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "mouth_closed": 0,
+        "mouth_pout_subtle": 1,
+        "face_blush_heavy": 1
+      }
+    },
+    {
+      "id": "flustered",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 1.06,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 1.06,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": 0.08,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.2,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": -0.8,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": -0.8,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": -0.92,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.92,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthForm",
+          "value": -0.2,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheek",
+          "value": 0.65,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "mouth_closed": 0,
+        "mouth_closed_wavy": 1,
+        "face_sweatdrop": 1
+      }
+    },
+    {
+      "id": "shock",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 1.16,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 1.16,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeBallForm",
+          "value": -0.62,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": 0.16,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.28,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": -0.7,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": -0.7,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": -0.84,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.84,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheek",
+          "value": 0.16,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "mouth_closed": 0,
+        "mouth_shock": 1,
+        "face_sweatdrop": 1,
+        "mouth_cavity": 0,
+        "mouth_tongue": 0,
+        "mouth_teeth": 0,
+        "mouth_lip_open": 0
+      }
+    },
+    {
+      "id": "gloom",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0.86,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0.86,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeLForm",
+          "value": -0.32,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRForm",
+          "value": -0.32,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": -0.06,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.06,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": -0.7,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": -0.7,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": -0.84,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.84,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthForm",
+          "value": -0.06,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheek",
+          "value": 0.02,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "eye_R_highlight_main": 0,
+        "eye_L_highlight_main": 0,
+        "mouth_closed": 0,
+        "mouth_frown": 1,
+        "face_gloom": 1
+      }
+    },
+    {
+      "id": "pout",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0.98,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0.98,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeLForm",
+          "value": -0.08,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRForm",
+          "value": -0.08,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": -0.04,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.1,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": 0.52,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": 0.52,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": -0.76,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.76,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheekPuff",
+          "value": 0.42,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheek",
+          "value": 0.32,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "mouth_closed": 0,
+        "mouth_pout_subtle": 1
+      }
+    },
+    {
+      "id": "doze",
+      "fadeInTime": 0.9,
+      "fadeOutTime": 0.45,
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeLSmile",
+          "value": 0.15,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRSmile",
+          "value": 0.15,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": -0.1,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": -0.06,
+          "blend": "Overwrite"
+        }
+      ]
+    },
+    {
+      "id": "gentle_blush",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0.96,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0.96,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeLSmile",
+          "value": 0.48,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRSmile",
+          "value": 0.48,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": 0.04,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.08,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthForm",
+          "value": 0.35,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheek",
+          "value": 0.62,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "mouth_closed": 0,
+        "mouth_closed_smile": 1,
+        "face_blush_heavy": 1
+      }
+    },
+    {
+      "id": "smile_faint",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0.96,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0.96,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeLSmile",
+          "value": 0.24,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRSmile",
+          "value": 0.24,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": 0.02,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.03,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthForm",
+          "value": 0.22,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "mouth_closed": 0,
+        "mouth_closed_smile": 1
+      }
+    },
+    {
+      "id": "reading_focused",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0.8,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0.8,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeBallY",
+          "value": -0.42,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": -0.06,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.02,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": 0.34,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": 0.34,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthForm",
+          "value": -0.06,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.52,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": -0.52,
+          "blend": "Overwrite"
+        }
+      ]
+    },
+    {
+      "id": "sigh_sweat",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeLSmile",
+          "value": 0.12,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRSmile",
+          "value": 0.12,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": 0.0,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.12,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": -0.74,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": -0.74,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.86,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": -0.86,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "mouth_closed": 0,
+        "mouth_frown": 1,
+        "face_sweatdrop": 1
+      }
+    },
+    {
+      "id": "smug_side",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0.88,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0.88,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeLSmile",
+          "value": 0.36,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRSmile",
+          "value": 0.36,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeBallX",
+          "value": 0.58,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": 0.16,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": -0.04,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": -0.36,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": 0.32,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "mouth_closed": 0,
+        "mouth_closed_smirk": 1
+      }
+    },
+    {
+      "id": "glare_cold",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0.82,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0.82,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeLForm",
+          "value": -0.18,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRForm",
+          "value": -0.18,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": -0.06,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.08,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": 0.78,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": 0.78,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.88,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": -0.88,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "eye_R_highlight_main": 0,
+        "eye_L_highlight_main": 0,
+        "mouth_closed": 0,
+        "mouth_frown": 1,
+        "face_gloom": 1
+      }
+    },
+    {
+      "id": "glare_blush",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0.92,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0.92,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeLForm",
+          "value": -0.14,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRForm",
+          "value": -0.14,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": -0.04,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.1,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": 0.68,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": 0.68,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheek",
+          "value": 0.75,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.84,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": -0.84,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "mouth_closed": 0,
+        "mouth_pout_subtle": 1,
+        "face_blush_heavy": 1
+      }
+    },
+    {
+      "id": "angry_shout",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 1.02,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 1.02,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeLForm",
+          "value": -0.08,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRForm",
+          "value": -0.08,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": 0.16,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.22,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": 0.9,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": 0.9,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheek",
+          "value": 0.35,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.92,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": -0.92,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "mouth_closed": 0,
+        "mouth_angry_open": 1,
+        "face_anger": 1,
+        "mouth_cavity": 0,
+        "mouth_tongue": 0,
+        "mouth_teeth": 0,
+        "mouth_lip_open": 0
+      }
+    },
+    {
+      "id": "tsundere_avert",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0.96,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0.96,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeBallX",
+          "value": -0.65,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeBallY",
+          "value": 0.12,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": -0.04,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.08,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": 0.54,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": 0.54,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheek",
+          "value": 0.78,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.76,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": -0.76,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "mouth_closed": 0,
+        "mouth_closed_wavy": 1,
+        "face_blush_heavy": 1
+      }
+    },
+    {
+      "id": "shy_soft",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0.94,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0.94,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeBallY",
+          "value": -0.45,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeLSmile",
+          "value": 0.18,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRSmile",
+          "value": 0.18,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": 0.02,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.14,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": -0.7,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": -0.7,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheek",
+          "value": 0.72,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.84,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": -0.84,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "mouth_closed": 0,
+        "mouth_pout_subtle": 1,
+        "face_blush_heavy": 1
+      }
+    },
+    {
+      "id": "flustered_sweat",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 1.08,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 1.08,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeBallForm",
+          "value": -0.35,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": 0.1,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.22,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": -0.8,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": -0.8,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheek",
+          "value": 0.72,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.92,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": -0.92,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "mouth_closed": 0,
+        "mouth_closed_wavy": 1,
+        "face_sweatdrop": 1,
+        "face_blush_heavy": 1
+      }
+    },
+    {
+      "id": "shock_blank",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 1.16,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 1.16,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeBallForm",
+          "value": -0.72,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": 0.14,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.26,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.8,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": -0.8,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": -0.66,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": -0.66,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "eye_R_highlight_main": 0,
+        "eye_L_highlight_main": 0,
+        "mouth_closed": 0,
+        "mouth_shock": 1,
+        "face_gloom": 1,
+        "mouth_cavity": 0,
+        "mouth_tongue": 0,
+        "mouth_teeth": 0,
+        "mouth_lip_open": 0
+      }
+    },
+    {
+      "id": "gloom_sigh",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0.64,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0.64,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeLForm",
+          "value": -0.35,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRForm",
+          "value": -0.35,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": -0.08,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.04,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": -0.72,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": -0.72,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.86,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": -0.86,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "eye_R_highlight_main": 0,
+        "eye_L_highlight_main": 0,
+        "mouth_closed": 0,
+        "mouth_frown": 1,
+        "face_gloom": 1
+      }
+    },
+    {
+      "id": "pout_blush",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0.96,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0.96,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeBallX",
+          "value": 0.45,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": -0.04,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.1,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": 0.48,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": 0.48,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheekPuff",
+          "value": 0.45,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheek",
+          "value": 0.65,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.76,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": -0.76,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "mouth_closed": 0,
+        "mouth_pout_subtle": 1,
+        "face_blush_heavy": 1
+      }
+    },
+    {
+      "id": "skeptical",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0.86,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0.96,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeLForm",
+          "value": -0.38,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRForm",
+          "value": 0.08,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": -0.06,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.18,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": 0.48,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": -0.36,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": 0.14,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": -0.7,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "mouth_closed": 0,
+        "mouth_frown": 1
+      }
+    },
+    {
+      "id": "sleepy",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0.52,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0.52,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": -0.12,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": -0.02,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLAngle",
+          "value": -0.52,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRAngle",
+          "value": -0.52,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthOpenY",
+          "value": 0.16,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthFunnel",
+          "value": 0.7,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthPucker",
+          "value": 0.55,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.62,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": -0.62,
+          "blend": "Overwrite"
+        }
+      ]
+    },
+    {
+      "id": "deadpan",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0.62,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0.62,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeLForm",
+          "value": -0.35,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRForm",
+          "value": -0.35,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": -0.12,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": -0.04,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRForm",
+          "value": -0.52,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLForm",
+          "value": -0.52,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "eye_R_highlight_main": 0,
+        "eye_L_highlight_main": 0,
+        "mouth_closed": 0,
+        "mouth_frown": 1
+      }
+    },
+    {
+      "id": "smile_soft_closed",
+      "parameters": [
+        {
+          "id": "ParamEyeLOpen",
+          "value": 0,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeROpen",
+          "value": 0,
+          "blend": "Multiply"
+        },
+        {
+          "id": "ParamEyeLSmile",
+          "value": 1.0,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamEyeRSmile",
+          "value": 1.0,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowLY",
+          "value": 0.05,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamBrowRY",
+          "value": 0.09,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamMouthForm",
+          "value": 0.35,
+          "blend": "Overwrite"
+        },
+        {
+          "id": "ParamCheek",
+          "value": 0.22,
+          "blend": "Overwrite"
+        }
+      ],
+      "partOpacities": {
+        "mouth_closed": 0,
+        "mouth_closed_smile": 1
+      }
+    }
+  ]
+}

@@ -3,6 +3,7 @@
   import { Gift } from '@lucide/vue'
   import { NuxtLink } from '#components'
   import { exclusionReason } from '~/features/lottery/labels'
+  import { emitMascotEvent } from '~/features/mascot/bus'
   import type { BackendLottery, BackendLotteryPrize } from '~/features/lottery/lottery'
 
   const props = defineProps<{
@@ -15,6 +16,18 @@
   const reason = computed(() =>
     props.result.exclusion ? exclusionReason(props.lottery, props.result.exclusion) : '',
   )
+
+  onMounted(() => {
+    if (props.result.kind === 'WON') {
+      emitMascotEvent('lottery:win', { title: props.lottery.title })
+    } else if (
+      props.result.kind !== 'STANDBY' &&
+      props.result.kind !== 'EXCLUDED' &&
+      props.result.kind !== 'REVOKED'
+    ) {
+      emitMascotEvent('lottery:miss', { title: props.lottery.title })
+    }
+  })
 </script>
 
 <template>

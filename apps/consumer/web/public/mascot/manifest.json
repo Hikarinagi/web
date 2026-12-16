@@ -1,0 +1,66 @@
+{
+  "schema": 4,
+  "defaultId": "shion",
+  "entries": [
+    {
+      "id": "shion",
+      "order": 1,
+      "accent": "#E24A59",
+      "modelUrl": "/mascot/shion/model.json",
+      "avatarUrl": "/mascot/shion/avatar.png",
+      "profileUrl": "/mascot/shion/profile.json",
+      "defaultExpression": "default",
+      "defaultOutfit": "default",
+      "outfits": [
+        {
+          "id": "default",
+          "modelUrl": "/mascot/shion/model.json",
+          "previewUrl": "/mascot/shion/preview-default.png",
+          "labelKey": "mascot.outfit.default"
+        },
+        {
+          "id": "neko_maid",
+          "modelUrl": "/mascot/shion/model-neko-maid.json",
+          "previewUrl": "/mascot/shion/preview-neko-maid.png",
+          "labelKey": "mascot.outfit.neko_maid"
+        }
+      ],
+      "meta": {
+        "nameKey": "mascot.character.shion.name",
+        "shortNameKey": "mascot.character.shion.shortName",
+        "switchToLabelKey": "mascot.controls.switchToShion",
+        "actionTone": "accent"
+      }
+    },
+    {
+      "id": "shiori",
+      "order": 2,
+      "accent": "#D9A436",
+      "modelUrl": "/mascot/shiori/model.json",
+      "avatarUrl": "/mascot/shiori/avatar.png",
+      "profileUrl": "/mascot/shiori/profile.json",
+      "defaultExpression": "default",
+      "defaultOutfit": "default",
+      "outfits": [
+        {
+          "id": "default",
+          "modelUrl": "/mascot/shiori/model.json",
+          "previewUrl": "/mascot/shiori/preview-default.png",
+          "labelKey": "mascot.outfit.default"
+        },
+        {
+          "id": "miko",
+          "modelUrl": "/mascot/shiori/model-miko.json",
+          "previewUrl": "/mascot/shiori/preview-miko.png",
+          "labelKey": "mascot.outfit.miko"
+        }
+      ],
+      "meta": {
+        "nameKey": "mascot.character.shiori.name",
+        "shortNameKey": "mascot.character.shiori.shortName",
+        "switchToLabelKey": "mascot.controls.switchToShiori",
+        "actionTone": "neutral"
+      }
+    }
+  ]
+}
