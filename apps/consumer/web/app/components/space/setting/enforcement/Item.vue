@@ -57,10 +57,12 @@
         kind.value === 'account'
           ? 'space.setting.enforcement.restored.account'
           : 'space.setting.enforcement.restored.content'
-      return t(key, { date: formatDate(revoked_at, 'date') })
+      return t(key, { date: formatDate(revoked_at, 'date', { timeZone: 'Asia/Shanghai' }) })
     }
     if (!props.item.active && expires_at) {
-      return t('space.setting.enforcement.ended', { date: formatDate(expires_at, 'date') })
+      return t('space.setting.enforcement.ended', {
+        date: formatDate(expires_at, 'date', { timeZone: 'Asia/Shanghai' }),
+      })
     }
     return null
   })
@@ -76,7 +78,9 @@
         </Inline>
         <Text size="sm" tone="muted">
           {{
-            t('space.setting.enforcement.handled', { date: formatDate(item.created_at, 'date') })
+            t('space.setting.enforcement.handled', {
+              date: formatDate(item.created_at, 'date', { timeZone: 'Asia/Shanghai' }),
+            })
           }}
         </Text>
       </Inline>

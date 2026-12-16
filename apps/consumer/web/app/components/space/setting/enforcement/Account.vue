@@ -29,7 +29,7 @@
       <Text v-if="item.expires_at" size="sm">
         {{
           t('space.setting.enforcement.account.until', {
-            date: formatDate(item.expires_at, 'date'),
+            date: formatDate(item.expires_at, 'date', { timeZone: 'Asia/Shanghai' }),
           })
         }}
       </Text>
