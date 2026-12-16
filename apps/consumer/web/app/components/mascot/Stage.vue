@@ -7,7 +7,7 @@
 
   defineOptions({ name: 'MascotStage' })
 
-  const LOADING_PILL_DELAY_MS = 250
+  const SPINNER_DELAY_MS = 250
 
   const props = defineProps<{
     active: boolean
@@ -47,13 +47,13 @@
     onSpeechComplete: () => emit('speechComplete'),
   })
 
-  const showLoadingPill = ref(false)
-  let pillTimer: ReturnType<typeof setTimeout> | null = null
+  const showSpinner = ref(false)
+  let spinnerTimer: ReturnType<typeof setTimeout> | null = null
 
-  function clearPillTimer() {
-    if (pillTimer) {
-      clearTimeout(pillTimer)
-      pillTimer = null
+  function clearSpinnerTimer() {
+    if (spinnerTimer) {
+      clearTimeout(spinnerTimer)
+      spinnerTimer = null
     }
   }
 
@@ -69,22 +69,22 @@
     [switching, webglError],
     ([isSwitching, hasError]) => {
       if (isSwitching && !hasError) {
-        if (!pillTimer && !showLoadingPill.value) {
-          pillTimer = setTimeout(() => {
-            pillTimer = null
-            if (switching.value && !webglError.value) showLoadingPill.value = true
-          }, LOADING_PILL_DELAY_MS)
+        if (!spinnerTimer && !showSpinner.value) {
+          spinnerTimer = setTimeout(() => {
+            spinnerTimer = null
+            if (switching.value && !webglError.value) showSpinner.value = true
+          }, SPINNER_DELAY_MS)
         }
         return
       }
-      clearPillTimer()
-      showLoadingPill.value = false
+      clearSpinnerTimer()
+      showSpinner.value = false
     },
     { immediate: true },
   )
 
   onBeforeUnmount(() => {
-    clearPillTimer()
+    clearSpinnerTimer()
     emit('readyChange', false)
   })
 
@@ -119,13 +119,8 @@
   >
     <canvas ref="canvasRef" :class="canvasClass" @pointerdown="onPointerDown" />
 
-    <Center v-if="showLoadingPill" class="pointer-events-none absolute inset-0">
-      <Stack gap="xs" align="center" class="rounded-xl bg-surface/80 px-3 py-2 backdrop-blur-sm">
-        <Spinner size="sm" />
-        <Text size="xs" tone="muted">
-          {{ t('mascot.stage.loading', { name: characterName }) }}
-        </Text>
-      </Stack>
+    <Center v-if="showSpinner" class="pointer-events-none absolute inset-0">
+      <Spinner />
     </Center>
 
     <Center v-else-if="webglError" class="pointer-events-none absolute inset-0">

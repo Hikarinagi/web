@@ -11,7 +11,6 @@ export default {
   },
   stage: {
     regionLabel: '{name}',
-    loading: '正在唤醒 {name}…',
     fallbackHint: '渲染上下文暂不可用',
   },
   bookmark: {
