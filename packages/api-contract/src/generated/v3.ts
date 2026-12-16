@@ -22183,7 +22183,7 @@ export interface components {
              * @description Key of the registered rule to replay
              * @enum {string}
              */
-            rule: "account.address_churn" | "consume.unattended" | "consume.velocity" | "account.new_burst" | "login.address_failures" | "login.account_failures" | "register.domain_velocity" | "cohort.collective_consumption" | "address.account_fanout" | "device.account_fanout" | "global.new_account_consumption" | "principal.size";
+            rule: "account.address_churn" | "consume.unattended" | "consume.velocity" | "account.new_burst" | "login.address_failures" | "login.account_failures" | "register.domain_velocity" | "cohort.collective_consumption" | "address.account_fanout" | "device.account_fanout" | "global.new_account_consumption" | "principal.size" | "content.spam_repeat";
             /**
              * Format: date-time
              * @description Start of the history to replay
@@ -28304,6 +28304,8 @@ export interface components {
             notes?: string;
             reasons?: string[];
         };
+        /** @enum {string} */
+        ModerationCategory: "SPAM" | "SEXUAL" | "ABUSE" | "LOW_QUALITY";
         ModerationCountDto: {
             count: number;
             status: string;
@@ -28330,6 +28332,7 @@ export interface components {
             candidate: {
                 [key: string]: unknown;
             } | null;
+            category: components["schemas"]["RiskCategory"] | null;
             confidence: number | null;
             content: string | null;
             context: components["schemas"]["ContentContextDto"] | null;
@@ -28344,6 +28347,7 @@ export interface components {
             prompt: string | null;
             reasons: string[];
             reviewed_by: components["schemas"]["UserRefDto"] | null;
+            severity: components["schemas"]["ModerationSeverity"] | null;
             /** Format: date-time */
             started_at: string | null;
             /** @enum {string} */
@@ -28357,6 +28361,7 @@ export interface components {
         ModerationRecordItemDto: {
             assigned_to: components["schemas"]["UserRefDto"] | null;
             attempts: number;
+            category: components["schemas"]["RiskCategory"] | null;
             confidence: number | null;
             /** Format: date-time */
             created_at: string;
@@ -28367,6 +28372,7 @@ export interface components {
             model_name: string | null;
             reasons: string[];
             reviewed_by: components["schemas"]["UserRefDto"] | null;
+            severity: components["schemas"]["ModerationSeverity"] | null;
             /** Format: date-time */
             started_at: string | null;
             /** @enum {string} */
@@ -28375,8 +28381,12 @@ export interface components {
             target_type: string;
         };
         ModerationRejectDto: {
+            /** @description Kind of the violation; null for any other kind, omitted to keep the kind the record already has */
+            category?: components["schemas"]["ModerationCategory"] | null;
             notes?: string;
             reasons?: string[];
+            /** @description Severity of the violation; omitted keeps the severity the record already has, or minor */
+            severity?: components["schemas"]["ModerationSeverity"];
         };
         ModerationSettingsResDto: {
             prompts: components["schemas"]["ModerationPromptsResDto"];
@@ -28385,8 +28395,9 @@ export interface components {
             queue_concurrency: number;
             queue_remove_on_complete: number;
             queue_remove_on_fail: number;
-            silent_reject_confidence: number;
         };
+        /** @enum {string} */
+        ModerationSeverity: "MINOR" | "MAJOR";
         /** @enum {string} */
         ModerationStatus: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED" | "HELD";
         ModerationStatusCountDto: {
@@ -31784,17 +31795,20 @@ export interface components {
         };
         RiskAccountDto: {
             account_id: number;
+            /** @description Scores of the unexpired evidence of the person by category, counted or not */
+            categories: components["schemas"]["RiskCategoryScoreDto"][];
             /** @description The 50 most recent risk events, newest first */
             events: components["schemas"]["RiskEventDto"][];
+            /** @description Unexpired evidence on every account of the person this account belongs to, latest first */
+            evidence: components["schemas"]["RiskEvidenceDto"][];
             /** @description The 20 most recent hits, newest first */
             hits: components["schemas"]["RiskHitItemDto"][];
+            /** @description Level the counted evidence of the person gives */
             level: components["schemas"]["RiskLevel"];
             /** @description Accounts linked to this one as the same person; null when none is */
             principal: components["schemas"]["RiskPrincipalDto"] | null;
-            /** @description Unexpired reasons only */
-            reasons: components["schemas"]["RiskReasonDto"][];
             registration: components["schemas"]["RiskRegistrationDto"] | null;
-            /** @description Sum of the scores of the unexpired reasons */
+            /** @description Sum of the weights of the unexpired evidence of the person that counts */
             score: number;
             /** @description Identifiers held by this account or its linked accounts that are marked as shared and link no accounts */
             shared: components["schemas"]["RiskSharedIdentifierDto"][];
@@ -31831,11 +31845,13 @@ export interface components {
              */
             step: "raise" | "ban";
         };
-        /**
-         * @description Category of the rule that produced the hit; null for hits found before categories
-         * @enum {string}
-         */
+        /** @enum {string} */
         RiskCategory: "MULTI_ACCOUNT" | "RING" | "MASS_SIGNUP" | "SCRAPING" | "AUTOMATION" | "ANOMALY" | "SPAM" | "SEXUAL" | "ABUSE" | "LOW_QUALITY" | "VANDALISM" | "CREDENTIAL_STUFFING" | "REPORT_ABUSE" | "LIST" | "MANUAL" | "GLOBAL";
+        RiskCategoryScoreDto: {
+            category: components["schemas"]["RiskCategory"];
+            /** @description Sum of the weights of the evidence of the category */
+            score: number;
+        };
         RiskChallengeDto: {
             /** @description Public Cap endpoint, ending with a slash, that the client solves the challenge at before it retries with the token */
             endpoint: string;
@@ -31931,6 +31947,25 @@ export interface components {
             /** @description Type of the object the action produced or acted on */
             target_type: string | null;
             user_agent: string | null;
+        };
+        /** @enum {string} */
+        RiskEvidenceBasis: "HIT" | "MODERATION" | "REPORT" | "MANUAL";
+        RiskEvidenceDto: {
+            /** @description Account of the person the evidence was left on */
+            account_id: number;
+            basis: components["schemas"]["RiskEvidenceBasis"];
+            /** @description Id of what the evidence rests on: the hit id, or the moderation record id */
+            basis_id: string;
+            category: components["schemas"]["RiskCategory"] | null;
+            /** @description Whether the evidence counts toward the score and the level: content categories are only recorded for now, and of the evidence one finding left on several accounts only the heaviest counts */
+            counted: boolean;
+            /** @description What left the evidence: the key of a rule for a hit, content.review for a moderation rejection */
+            detector: string;
+            /** Format: date-time */
+            expires_at: string;
+            /** @description Level the evidence sets on its own, whatever the score */
+            level: components["schemas"]["RiskLevel"] | null;
+            weight: number;
         };
         RiskHitAccountDto: {
             /** @description Avatar */
@@ -32110,6 +32145,34 @@ export interface components {
              */
             week: string;
         };
+        RiskModerationInputDto: {
+            /** @description Weight of the evidence a rejection for abuse leaves */
+            abuse: number;
+            /** @description Lowest confidence, in percent from 0 to 100, at which a major rejection for advertising leaves spam_major; a moderator counts as 100 */
+            major_confidence: number;
+            /** @description Weight of the evidence a rejection for sexual content leaves */
+            sexual: number;
+            /** @description Weight of the evidence any other rejection for advertising leaves */
+            spam: number;
+            /** @description Weight of the evidence a rejection for advertising leaves when it is major and at least as sure as major_confidence */
+            spam_major: number;
+            /** @description Days the evidence of a rejection lasts */
+            ttl_days: number;
+        };
+        RiskModerationPolicyDto: {
+            /** @description Weight of the evidence a rejection for abuse leaves */
+            abuse: number;
+            /** @description Lowest confidence, in percent, at which a major rejection for advertising leaves spam_major; a moderator counts as 100 */
+            major_confidence: number;
+            /** @description Weight of the evidence a rejection for sexual content leaves */
+            sexual: number;
+            /** @description Weight of the evidence any other rejection for advertising leaves */
+            spam: number;
+            /** @description Weight of the evidence a rejection for advertising leaves when it is major and at least as sure as major_confidence */
+            spam_major: number;
+            /** @description Days the evidence of a rejection lasts */
+            ttl_days: number;
+        };
         /**
          * @description The outcome so far; a refused action is already recorded, an allowed one is handed back with the result
          * @enum {string}
@@ -32121,6 +32184,8 @@ export interface components {
             hit_quiet_days: number;
             identifier_ip4_days: number;
             major_email_domains: string[];
+            /** @description Evidence moderation rejections leave on their authors */
+            moderation: components["schemas"]["RiskModerationPolicyDto"];
             promotion: components["schemas"]["RiskPromotionPolicyDto"];
             retention_days: number;
             /** @description Every registered rule, in registry order */
@@ -32249,15 +32314,6 @@ export interface components {
             /** @description Hits of unknown standing in that replay that must have been reviewed; when it has fewer, all of them */
             reviews: number;
         };
-        RiskReasonDto: {
-            /** Format: date-time */
-            expires_at: string;
-            hit_id: number;
-            level: components["schemas"]["RiskLevel"] | null;
-            /** @description Key of the rule whose hit raised the account */
-            rule: string;
-            score: number;
-        };
         RiskRegistrationDto: {
             /** @description Verified device the sign-up came from */
             device_id: string | null;
@@ -32377,7 +32433,7 @@ export interface components {
              * @description Key of a registered rule
              * @enum {string}
              */
-            key: "account.address_churn" | "consume.unattended" | "consume.velocity" | "account.new_burst" | "login.address_failures" | "login.account_failures" | "register.domain_velocity" | "cohort.collective_consumption" | "address.account_fanout" | "device.account_fanout" | "global.new_account_consumption" | "principal.size";
+            key: "account.address_churn" | "consume.unattended" | "consume.velocity" | "account.new_burst" | "login.address_failures" | "login.account_failures" | "register.domain_velocity" | "cohort.collective_consumption" | "address.account_fanout" | "device.account_fanout" | "global.new_account_consumption" | "principal.size" | "content.spam_repeat";
             mode: components["schemas"]["RiskRuleMode"];
             /** @description Integer overrides of parameters the rule defines: ttl_hours, the hours an account keeps the reason a hit of the rule gives it, from 1 to 8760; any other from 1 to 1000000. An omitted parameter keeps its default */
             params: {
@@ -35229,7 +35285,6 @@ export interface components {
             queue_concurrency?: number;
             queue_remove_on_complete?: number;
             queue_remove_on_fail?: number;
-            silent_reject_confidence?: number;
         };
         UpdateNovelChapterDto: {
             sort_key?: number;
@@ -35566,6 +35621,8 @@ export interface components {
             identifier_ip4_days: number;
             /** @description E-mail domains of large providers that the registration rules never flag */
             major_email_domains: string[];
+            /** @description Evidence moderation rejections leave on their authors; omitted keeps the values in force */
+            moderation?: components["schemas"]["RiskModerationInputDto"];
             /** @description What a replay must show before a rule may be switched to enforce; omitted keeps the thresholds in force */
             promotion?: components["schemas"]["RiskPromotionInputDto"];
             /** @description Days risk events are kept before they are pruned */
@@ -46048,6 +46105,8 @@ export interface operations {
         parameters: {
             query: {
                 status?: components["schemas"]["ModerationStatus"];
+                /** @description Only records rejected as this kind of violation */
+                category?: components["schemas"]["ModerationCategory"];
                 sort_by?: "created_at" | "decided_at" | "confidence" | "status";
                 sort_order?: "asc" | "desc";
                 target_type?: string;

@@ -18585,7 +18585,8 @@
               "address.account_fanout",
               "device.account_fanout",
               "global.new_account_consumption",
-              "principal.size"
+              "principal.size",
+              "content.spam_repeat"
             ],
             "type": "string"
           },
@@ -42590,6 +42591,15 @@
         ],
         "type": "object"
       },
+      "ModerationCategory": {
+        "enum": [
+          "SPAM",
+          "SEXUAL",
+          "ABUSE",
+          "LOW_QUALITY"
+        ],
+        "type": "string"
+      },
       "ModerationCountDto": {
         "properties": {
           "count": {
@@ -42684,6 +42694,14 @@
             "nullable": true,
             "type": "object"
           },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskCategory"
+              }
+            ],
+            "nullable": true
+          },
           "confidence": {
             "nullable": true,
             "type": "number"
@@ -42744,6 +42762,14 @@
             "nullable": true,
             "type": "object"
           },
+          "severity": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ModerationSeverity"
+              }
+            ],
+            "nullable": true
+          },
           "started_at": {
             "format": "date-time",
             "nullable": true,
@@ -42780,6 +42806,8 @@
           "status",
           "decision",
           "confidence",
+          "category",
+          "severity",
           "reasons",
           "model_name",
           "attempts",
@@ -42810,6 +42838,14 @@
           },
           "attempts": {
             "type": "number"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskCategory"
+              }
+            ],
+            "nullable": true
           },
           "confidence": {
             "nullable": true,
@@ -42850,6 +42886,14 @@
             "nullable": true,
             "type": "object"
           },
+          "severity": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ModerationSeverity"
+              }
+            ],
+            "nullable": true
+          },
           "started_at": {
             "format": "date-time",
             "nullable": true,
@@ -42881,6 +42925,8 @@
           "status",
           "decision",
           "confidence",
+          "category",
+          "severity",
           "reasons",
           "model_name",
           "attempts",
@@ -42894,6 +42940,15 @@
       },
       "ModerationRejectDto": {
         "properties": {
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ModerationCategory"
+              }
+            ],
+            "description": "Kind of the violation; null for any other kind, omitted to keep the kind the record already has",
+            "nullable": true
+          },
           "notes": {
             "maxLength": 1000,
             "type": "string"
@@ -42905,6 +42960,14 @@
             },
             "maxItems": 10,
             "type": "array"
+          },
+          "severity": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ModerationSeverity"
+              }
+            ],
+            "description": "Severity of the violation; omitted keeps the severity the record already has, or minor"
           }
         },
         "type": "object"
@@ -42928,13 +42991,9 @@
           },
           "queue_remove_on_fail": {
             "type": "number"
-          },
-          "silent_reject_confidence": {
-            "type": "number"
           }
         },
         "required": [
-          "silent_reject_confidence",
           "queue_concurrency",
           "queue_attempts",
           "queue_backoff_ms",
@@ -42943,6 +43002,13 @@
           "prompts"
         ],
         "type": "object"
+      },
+      "ModerationSeverity": {
+        "enum": [
+          "MINOR",
+          "MAJOR"
+        ],
+        "type": "string"
       },
       "ModerationStatus": {
         "enum": [
@@ -56018,10 +56084,24 @@
           "account_id": {
             "type": "number"
           },
+          "categories": {
+            "description": "Scores of the unexpired evidence of the person by category, counted or not",
+            "items": {
+              "$ref": "#/components/schemas/RiskCategoryScoreDto"
+            },
+            "type": "array"
+          },
           "events": {
             "description": "The 50 most recent risk events, newest first",
             "items": {
               "$ref": "#/components/schemas/RiskEventDto"
+            },
+            "type": "array"
+          },
+          "evidence": {
+            "description": "Unexpired evidence on every account of the person this account belongs to, latest first",
+            "items": {
+              "$ref": "#/components/schemas/RiskEvidenceDto"
             },
             "type": "array"
           },
@@ -56037,7 +56117,8 @@
               {
                 "$ref": "#/components/schemas/RiskLevel"
               }
-            ]
+            ],
+            "description": "Level the counted evidence of the person gives"
           },
           "principal": {
             "allOf": [
@@ -56049,13 +56130,6 @@
             "nullable": true,
             "type": "object"
           },
-          "reasons": {
-            "description": "Unexpired reasons only",
-            "items": {
-              "$ref": "#/components/schemas/RiskReasonDto"
-            },
-            "type": "array"
-          },
           "registration": {
             "allOf": [
               {
@@ -56066,7 +56140,7 @@
             "type": "object"
           },
           "score": {
-            "description": "Sum of the scores of the unexpired reasons",
+            "description": "Sum of the weights of the unexpired evidence of the person that counts",
             "type": "number"
           },
           "shared": {
@@ -56084,7 +56158,8 @@
           "account_id",
           "level",
           "score",
-          "reasons",
+          "categories",
+          "evidence",
           "registration",
           "windows",
           "events",
@@ -56203,7 +56278,6 @@
         "type": "object"
       },
       "RiskCategory": {
-        "description": "Category of the rule that produced the hit; null for hits found before categories",
         "enum": [
           "MULTI_ACCOUNT",
           "RING",
@@ -56223,6 +56297,26 @@
           "GLOBAL"
         ],
         "type": "string"
+      },
+      "RiskCategoryScoreDto": {
+        "properties": {
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskCategory"
+              }
+            ]
+          },
+          "score": {
+            "description": "Sum of the weights of the evidence of the category",
+            "type": "number"
+          }
+        },
+        "required": [
+          "category",
+          "score"
+        ],
+        "type": "object"
       },
       "RiskChallengeDto": {
         "properties": {
@@ -56555,6 +56649,78 @@
           "ip",
           "user_agent",
           "device_id"
+        ],
+        "type": "object"
+      },
+      "RiskEvidenceBasis": {
+        "enum": [
+          "HIT",
+          "MODERATION",
+          "REPORT",
+          "MANUAL"
+        ],
+        "type": "string"
+      },
+      "RiskEvidenceDto": {
+        "properties": {
+          "account_id": {
+            "description": "Account of the person the evidence was left on",
+            "type": "number"
+          },
+          "basis": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskEvidenceBasis"
+              }
+            ]
+          },
+          "basis_id": {
+            "description": "Id of what the evidence rests on: the hit id, or the moderation record id",
+            "type": "string"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskCategory"
+              }
+            ],
+            "nullable": true
+          },
+          "counted": {
+            "description": "Whether the evidence counts toward the score and the level: content categories are only recorded for now, and of the evidence one finding left on several accounts only the heaviest counts",
+            "type": "boolean"
+          },
+          "detector": {
+            "description": "What left the evidence: the key of a rule for a hit, content.review for a moderation rejection",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "level": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskLevel"
+              }
+            ],
+            "description": "Level the evidence sets on its own, whatever the score",
+            "nullable": true
+          },
+          "weight": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "account_id",
+          "detector",
+          "category",
+          "weight",
+          "level",
+          "expires_at",
+          "basis",
+          "basis_id",
+          "counted"
         ],
         "type": "object"
       },
@@ -57186,6 +57352,92 @@
         ],
         "type": "object"
       },
+      "RiskModerationInputDto": {
+        "properties": {
+          "abuse": {
+            "description": "Weight of the evidence a rejection for abuse leaves",
+            "maximum": 1000,
+            "minimum": 0,
+            "type": "number"
+          },
+          "major_confidence": {
+            "description": "Lowest confidence, in percent from 0 to 100, at which a major rejection for advertising leaves spam_major; a moderator counts as 100",
+            "maximum": 100,
+            "minimum": 0,
+            "type": "number"
+          },
+          "sexual": {
+            "description": "Weight of the evidence a rejection for sexual content leaves",
+            "maximum": 1000,
+            "minimum": 0,
+            "type": "number"
+          },
+          "spam": {
+            "description": "Weight of the evidence any other rejection for advertising leaves",
+            "maximum": 1000,
+            "minimum": 0,
+            "type": "number"
+          },
+          "spam_major": {
+            "description": "Weight of the evidence a rejection for advertising leaves when it is major and at least as sure as major_confidence",
+            "maximum": 1000,
+            "minimum": 0,
+            "type": "number"
+          },
+          "ttl_days": {
+            "description": "Days the evidence of a rejection lasts",
+            "maximum": 365,
+            "minimum": 1,
+            "type": "number"
+          }
+        },
+        "required": [
+          "spam_major",
+          "spam",
+          "sexual",
+          "abuse",
+          "major_confidence",
+          "ttl_days"
+        ],
+        "type": "object"
+      },
+      "RiskModerationPolicyDto": {
+        "properties": {
+          "abuse": {
+            "description": "Weight of the evidence a rejection for abuse leaves",
+            "type": "number"
+          },
+          "major_confidence": {
+            "description": "Lowest confidence, in percent, at which a major rejection for advertising leaves spam_major; a moderator counts as 100",
+            "type": "number"
+          },
+          "sexual": {
+            "description": "Weight of the evidence a rejection for sexual content leaves",
+            "type": "number"
+          },
+          "spam": {
+            "description": "Weight of the evidence any other rejection for advertising leaves",
+            "type": "number"
+          },
+          "spam_major": {
+            "description": "Weight of the evidence a rejection for advertising leaves when it is major and at least as sure as major_confidence",
+            "type": "number"
+          },
+          "ttl_days": {
+            "description": "Days the evidence of a rejection lasts",
+            "type": "number"
+          }
+        },
+        "required": [
+          "spam_major",
+          "spam",
+          "sexual",
+          "abuse",
+          "major_confidence",
+          "ttl_days"
+        ],
+        "type": "object"
+      },
       "RiskOutcome": {
         "description": "The outcome so far; a refused action is already recorded, an allowed one is handed back with the result",
         "enum": [
@@ -57218,6 +57470,14 @@
             },
             "type": "array"
           },
+          "moderation": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskModerationPolicyDto"
+              }
+            ],
+            "description": "Evidence moderation rejections leave on their authors"
+          },
           "promotion": {
             "$ref": "#/components/schemas/RiskPromotionPolicyDto"
           },
@@ -57248,7 +57508,8 @@
           "connection_limit",
           "major_email_domains",
           "rules",
-          "promotion"
+          "promotion",
+          "moderation"
         ],
         "type": "object"
       },
@@ -57623,40 +57884,6 @@
         ],
         "type": "object"
       },
-      "RiskReasonDto": {
-        "properties": {
-          "expires_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "hit_id": {
-            "type": "number"
-          },
-          "level": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/RiskLevel"
-              }
-            ],
-            "nullable": true
-          },
-          "rule": {
-            "description": "Key of the rule whose hit raised the account",
-            "type": "string"
-          },
-          "score": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "rule",
-          "hit_id",
-          "score",
-          "level",
-          "expires_at"
-        ],
-        "type": "object"
-      },
       "RiskRegistrationDto": {
         "properties": {
           "device_id": {
@@ -58011,7 +58238,8 @@
               "address.account_fanout",
               "device.account_fanout",
               "global.new_account_consumption",
-              "principal.size"
+              "principal.size",
+              "content.spam_repeat"
             ],
             "type": "string"
           },
@@ -69206,11 +69434,6 @@
           "queue_remove_on_fail": {
             "minimum": 0,
             "type": "number"
-          },
-          "silent_reject_confidence": {
-            "maximum": 1,
-            "minimum": 0,
-            "type": "number"
           }
         },
         "type": "object"
@@ -70582,6 +70805,14 @@
             "maxItems": 500,
             "type": "array",
             "uniqueItems": true
+          },
+          "moderation": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskModerationInputDto"
+              }
+            ],
+            "description": "Evidence moderation rejections leave on their authors; omitted keeps the values in force"
           },
           "promotion": {
             "allOf": [
@@ -89594,6 +89825,15 @@
             "required": false,
             "schema": {
               "$ref": "#/components/schemas/ModerationStatus"
+            }
+          },
+          {
+            "description": "Only records rejected as this kind of violation",
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/ModerationCategory"
             }
           },
           {

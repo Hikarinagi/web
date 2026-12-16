@@ -336,6 +336,9 @@ export const notification = {
         address_failures: '同一 IP 地址登录失败过多',
         account_failures: '同一账号登录失败过多',
       },
+      content: {
+        spam_repeat: '多次发布广告',
+      },
     },
     hit: {
       title: '风控命中：{rule}',

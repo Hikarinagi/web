@@ -193,6 +193,7 @@ export const bizCode = {
 
   [HIKARI_BIZ_CODE.MODERATION_UNAVAILABLE]: '内容审核服务暂时不可用，请稍后重试',
   [HIKARI_BIZ_CODE.MODERATION_MALFORMED]: '内容审核返回结果无法解析',
+  [HIKARI_BIZ_CODE.MODERATION_IN_PROGRESS]: '这条内容正在审核，请稍后再处理',
 
   [HIKARI_BIZ_CODE.EPUB_REVIEW_INVALID_FILE]: '文件不是有效的 EPUB',
   [HIKARI_BIZ_CODE.EPUB_REVIEW_NOT_FOUND]: '审核记录不存在',
