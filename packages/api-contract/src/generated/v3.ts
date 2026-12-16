@@ -16137,6 +16137,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/user/me/enforcements/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["EnforcementController_summary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/user/me/epub/corrections": {
         parameters: {
             query?: never;
@@ -23206,11 +23222,15 @@ export interface components {
             active: boolean;
             appeal: components["schemas"]["EnforcementAppealDto"] | null;
             appealable: boolean;
+            /** @description Cover of the post or article, or of the work a rating was given to */
+            cover: components["schemas"]["RatedMediaAssetDto"] | null;
             /** Format: date-time */
             created_at: string;
             /** Format: date-time */
             expires_at: string | null;
             id: number;
+            /** @description Where the content can be seen, when it is a post, an article, a rating or a comment */
+            link: components["schemas"]["EnforcementLinkDto"] | null;
             /** @description Reasons the system decided, rendered, followed by the reasons written for the account: those of the review, or those a moderator gave the account; never the internal note of whoever applied it */
             reasons: string[];
             /**
@@ -23225,6 +23245,23 @@ export interface components {
             target_type: string | null;
             /** @description Title of the work a rating was given to; null for anything else */
             target_work: string | null;
+        };
+        EnforcementLinkDto: {
+            /** @description The comment to scroll to on that page */
+            comment_id: number | null;
+            id: number;
+            /** @description Kind of the page to open: post, article, a work kind, person, producer, character, or a rating kind */
+            kind: string;
+            /** @description The work or volume a rating belongs to, which its page is reached through */
+            parent_id: number | null;
+        };
+        EnforcementSummaryDto: {
+            /** @description The latest enforcement on the account itself that is still in effect */
+            account: components["schemas"]["EnforcementItemDto"] | null;
+            /** @description Enforcements still in effect */
+            active: number;
+            /** @description Enforcements lifted, expired or settled by an appeal */
+            ended: number;
         };
         EngineStatusDto: {
             active: boolean;
@@ -64672,6 +64709,10 @@ export interface operations {
     EnforcementController_list: {
         parameters: {
             query: {
+                /** @description Still in effect, or lifted, expired or settled by an appeal */
+                state?: "active" | "ended";
+                /** @description What it applies to: rate covers every kind of rating, account the account itself, other topics, sticker sets, favorite collections and the profile */
+                kind?: "post" | "article" | "comment" | "rate" | "account" | "other";
                 page: number;
                 page_size: number;
             };
@@ -64690,6 +64731,25 @@ export interface operations {
                         items: components["schemas"]["EnforcementItemDto"][];
                         meta: components["schemas"]["PageMetaDto"];
                     };
+                };
+            };
+        };
+    };
+    EnforcementController_summary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnforcementSummaryDto"];
                 };
             };
         };

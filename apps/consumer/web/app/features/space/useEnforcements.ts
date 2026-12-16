@@ -46,13 +46,13 @@ export function useEnforcements<TData extends { state: EnforcementResultsState }
     () => route.fullPath,
     () => {
       const next = readEnforcementQuery(route.query)
-      if (next.page === state.value.page) return
+      if (enforcementBff(next) === enforcementBff(state.value)) return
       void commit(next)
     },
   )
 
   onMounted(() => {
-    if (state.value.page !== initial.state.page) void commit(state.value)
+    if (enforcementBff(state.value) !== enforcementBff(initial.state)) void commit(state.value)
   })
 
   return { displayed, pending, reload }

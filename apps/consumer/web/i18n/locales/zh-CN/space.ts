@@ -161,9 +161,33 @@ export default {
     },
     enforcement: {
       title: '处理与申诉',
-      description:
-        '这里列出你的内容和账号被处理的记录。认为处理有误的，可以提出申诉，每条记录只能申诉一次。',
-      empty: '暂无处理记录',
+      description: '内容或账号被处理后，可以在这里查看原因、修改后重新提交，或者提出申诉。',
+      state: {
+        active: '待处理 {count}',
+        ended: '已结束 {count}',
+      },
+      filter: {
+        all: '全部类型',
+        post: '图文',
+        article: '文章',
+        comment: '评论',
+        rate: '评分',
+        account: '账号',
+        other: '其他',
+      },
+      empty: {
+        active: '没有待处理的记录',
+        ended: '没有已结束的记录',
+      },
+      tag: {
+        VOID: '未通过审核',
+        REMOVE: '已撤下',
+        WARN: '警告',
+        RESTRICT: '受限',
+        BAN: '封禁',
+        restored: '已恢复',
+        expired: '已到期',
+      },
       kind: {
         post: '图文',
         article: '文章',
@@ -179,35 +203,33 @@ export default {
         user_image: '头像或头图',
         account: '账号',
       },
-      subject: {
-        titled: '{kind}「{title}」',
-        rate: '你给《{work}》的评分',
-      },
-      headline: {
-        VOID: '{subject}未通过审核',
-        REMOVE: '{subject}已被撤下',
-        WARN: '{subject}收到警告',
-        RESTRICT: '{subject}被限制使用部分功能',
-        BAN: '{subject}已被封禁',
-      },
+      rate: '你给《{work}》的评分',
       reason: '原因：{reason}',
       handled: '处理于 {date}',
       restored: {
         content: '已于 {date}恢复',
         account: '已于 {date}解除',
       },
-      ends: '将于 {date}解除',
-      ended: '已于 {date}到期解除',
+      ended: '已于 {date}到期',
+      hint: {
+        edit: '修改后重新提交，审核通过即可恢复',
+        appeal: '认为处理有误，可以申诉，每条只能申诉一次',
+      },
+      edit: '修改',
       appeal: '申诉',
       appealStatus: {
-        PENDING: '申诉审核中',
+        PENDING: '申诉审核中，结果会通过站内信通知你',
         UPHELD: '申诉成立',
         DENIED: '申诉未成立',
       },
       reply: '管理员回复：{note}',
-      dialog: {
-        title: '提出申诉',
-        description: '说明你认为处理有误的理由。管理员复核后，结果会通过站内信通知你。',
+      account: {
+        WARN: '你的账号收到警告',
+        RESTRICT: '你的账号被限制使用部分功能',
+        BAN: '你的账号已被封禁',
+        until: '将于 {date}恢复',
+      },
+      form: {
         reason: '申诉理由',
         submit: '提交申诉',
         submitted: '申诉已提交',

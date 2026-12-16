@@ -22393,6 +22393,16 @@
           "appealable": {
             "type": "boolean"
           },
+          "cover": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RatedMediaAssetDto"
+              }
+            ],
+            "description": "Cover of the post or article, or of the work a rating was given to",
+            "nullable": true,
+            "type": "object"
+          },
           "created_at": {
             "format": "date-time",
             "type": "string"
@@ -22404,6 +22414,16 @@
           },
           "id": {
             "type": "number"
+          },
+          "link": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EnforcementLinkDto"
+              }
+            ],
+            "description": "Where the content can be seen, when it is a post, an article, a rating or a comment",
+            "nullable": true,
+            "type": "object"
           },
           "reasons": {
             "description": "Reasons the system decided, rendered, followed by the reasons written for the account: those of the review, or those a moderator gave the account; never the internal note of whoever applied it",
@@ -22445,6 +22465,8 @@
           "target_id",
           "target_title",
           "target_work",
+          "cover",
+          "link",
           "reasons",
           "created_at",
           "expires_at",
@@ -22452,6 +22474,62 @@
           "active",
           "appealable",
           "appeal"
+        ],
+        "type": "object"
+      },
+      "EnforcementLinkDto": {
+        "properties": {
+          "comment_id": {
+            "description": "The comment to scroll to on that page",
+            "nullable": true,
+            "type": "number"
+          },
+          "id": {
+            "type": "number"
+          },
+          "kind": {
+            "description": "Kind of the page to open: post, article, a work kind, person, producer, character, or a rating kind",
+            "type": "string"
+          },
+          "parent_id": {
+            "description": "The work or volume a rating belongs to, which its page is reached through",
+            "nullable": true,
+            "type": "number"
+          }
+        },
+        "required": [
+          "kind",
+          "id",
+          "parent_id",
+          "comment_id"
+        ],
+        "type": "object"
+      },
+      "EnforcementSummaryDto": {
+        "properties": {
+          "account": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EnforcementItemDto"
+              }
+            ],
+            "description": "The latest enforcement on the account itself that is still in effect",
+            "nullable": true,
+            "type": "object"
+          },
+          "active": {
+            "description": "Enforcements still in effect",
+            "type": "number"
+          },
+          "ended": {
+            "description": "Enforcements lifted, expired or settled by an appeal",
+            "type": "number"
+          }
+        },
+        "required": [
+          "active",
+          "ended",
+          "account"
         ],
         "type": "object"
       },
@@ -122530,6 +122608,37 @@
         "operationId": "EnforcementController_list",
         "parameters": [
           {
+            "description": "Still in effect, or lifted, expired or settled by an appeal",
+            "in": "query",
+            "name": "state",
+            "required": false,
+            "schema": {
+              "default": "active",
+              "enum": [
+                "active",
+                "ended"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "What it applies to: rate covers every kind of rating, account the account itself, other topics, sticker sets, favorite collections and the profile",
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "enum": [
+                "post",
+                "article",
+                "comment",
+                "rate",
+                "account",
+                "other"
+              ],
+              "type": "string"
+            }
+          },
+          {
             "in": "query",
             "name": "page",
             "required": true,
@@ -122572,6 +122681,27 @@
                     "meta"
                   ],
                   "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Enforcement"
+        ]
+      }
+    },
+    "/api/v3/user/me/enforcements/summary": {
+      "get": {
+        "operationId": "EnforcementController_summary",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnforcementSummaryDto"
                 }
               }
             },

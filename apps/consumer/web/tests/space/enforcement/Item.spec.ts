@@ -1,4 +1,5 @@
 import { mount } from '@vue/test-utils'
+import { defineComponent, h } from 'vue'
 import { describe, expect, it } from 'vitest'
 import Item from '../../../app/components/space/setting/enforcement/Item.vue'
 import type { EnforcementPageData } from '../../../server/api/pages/setting/enforcement.get'
@@ -8,12 +9,14 @@ type Enforcement = EnforcementPageData['list']['items'][number]
 function enforcement(fields: Partial<Enforcement> = {}): Enforcement {
   return {
     id: 30,
-    action: 'REMOVE',
+    action: 'VOID',
     target_type: 'post',
     target_id: '42',
     target_title: '春日游记',
     target_work: null,
-    reasons: ['内容因举报被下架', '含有广告链接'],
+    cover: null,
+    link: { kind: 'post', id: 42, parent_id: null, comment_id: null },
+    reasons: ['含有广告链接'],
     created_at: '2026-12-01T04:00:00.000Z',
     expires_at: null,
     revoked_at: null,
@@ -24,32 +27,62 @@ function enforcement(fields: Partial<Enforcement> = {}): Enforcement {
   } as Enforcement
 }
 
+const AppealForm = defineComponent({
+  name: 'SpaceSettingEnforcementAppealForm',
+  props: { enforcementId: Number },
+  emits: ['submitted', 'cancel'],
+  setup: () => () => h('form'),
+})
+
 function render(item: Enforcement) {
-  return mount(Item, { props: { item, userId: 4 } })
+  return mount(Item, {
+    props: { item, userId: 4 },
+    global: {
+      components: { SpaceSettingEnforcementAppealForm: AppealForm },
+      stubs: { HikariImage: true },
+    },
+  })
 }
 
+const buttons = (wrapper: ReturnType<typeof render>) =>
+  wrapper.findAll('a, button').map(node => node.text())
+
 describe('SpaceSettingEnforcementItem', () => {
-  it('says in one sentence what happened to which content, links to it, and gives the reasons', () => {
+  it('shows what was rejected, links to it, gives the reason, and offers to fix it before appealing', () => {
     const wrapper = render(enforcement())
 
-    expect(wrapper.get('a').text()).toBe('图文「春日游记」已被撤下')
-    expect(wrapper.get('a').attributes('href')).toBe('/posts/42')
-    expect(wrapper.text()).toContain('原因：内容因举报被下架')
-    expect(wrapper.text()).toContain('含有广告链接')
+    expect(wrapper.text()).toContain('未通过审核')
+    expect(wrapper.text()).toContain('图文')
     expect(wrapper.text()).toContain('处理于 2026 年 12 月 1 日')
+    expect(wrapper.get('a[href="/posts/42"]').text()).toBe('春日游记')
+    expect(wrapper.text()).toContain('原因：含有广告链接')
+    expect(wrapper.text()).toContain('修改后重新提交，审核通过即可恢复')
+    expect(wrapper.get('a[href="/posts/42/edit"]').text()).toBe('修改')
+    expect(buttons(wrapper)).toContain('申诉')
   })
 
-  it('offers an appeal only on an appealable enforcement and asks the list to open it', async () => {
-    const wrapper = render(enforcement())
-    const button = wrapper.findAll('button').find(node => node.text() === '申诉')!
-    await button.trigger('click')
-    expect(wrapper.emitted('appeal')).toHaveLength(1)
+  it('offers only an appeal for a takedown, since editing does not bring it back', () => {
+    const wrapper = render(enforcement({ action: 'REMOVE' }))
 
-    const closed = render(enforcement({ appealable: false }))
-    expect(closed.findAll('button').some(node => node.text() === '申诉')).toBe(false)
+    expect(wrapper.text()).toContain('已撤下')
+    expect(wrapper.find('a[href="/posts/42/edit"]').exists()).toBe(false)
+    expect(wrapper.text()).toContain('认为处理有误，可以申诉，每条只能申诉一次')
   })
 
-  it('shows the result of an appeal in place of the button, with the reply and when it was restored', () => {
+  it('opens the appeal form in place and tells the list once it is filed', async () => {
+    const wrapper = render(enforcement({ action: 'REMOVE' }))
+    await wrapper
+      .findAll('button')
+      .find(node => node.text() === '申诉')!
+      .trigger('click')
+
+    const form = wrapper.getComponent(AppealForm)
+    expect(form.props('enforcementId')).toBe(30)
+    form.vm.$emit('submitted')
+    expect(wrapper.emitted('appealed')).toHaveLength(1)
+  })
+
+  it('shows the appeal and its result in place of the actions, and when the content came back', () => {
     const wrapper = render(
       enforcement({
         active: false,
@@ -64,52 +97,46 @@ describe('SpaceSettingEnforcementItem', () => {
       }),
     )
 
+    expect(wrapper.text()).toContain('已恢复')
     expect(wrapper.text()).toContain('申诉成立')
     expect(wrapper.text()).toContain('管理员回复：复核后恢复')
     expect(wrapper.text()).toContain('已于 2026 年 12 月 3 日恢复')
-    expect(wrapper.findAll('button')).toHaveLength(0)
+    expect(buttons(wrapper)).not.toContain('申诉')
+    expect(buttons(wrapper)).not.toContain('修改')
   })
 
-  it('names an account enforcement without a link and says when it ends', () => {
+  it('names a rating by its work, links to the rating page, and shows its short review', () => {
+    const wrapper = render(
+      enforcement({
+        target_type: 'galgame_rate',
+        target_id: '50',
+        target_title: '剧情后半段节奏太慢',
+        target_work: '白色相簿2',
+        link: { kind: 'galgame_rate', id: 50, parent_id: 7, comment_id: null },
+      }),
+    )
+
+    expect(wrapper.get('a[href="/galgames/7/rates/50"]').text()).toBe('你给《白色相簿2》的评分')
+    expect(wrapper.text()).toContain('剧情后半段节奏太慢')
+  })
+
+  it('says when an expired restriction on the account ended', () => {
     const wrapper = render(
       enforcement({
         action: 'RESTRICT',
         target_type: null,
         target_id: null,
         target_title: null,
-        reasons: ['注意言辞'],
-        expires_at: '2026-12-20T04:00:00.000Z',
-      }),
-    )
-
-    expect(wrapper.text()).toContain('账号被限制使用部分功能')
-    expect(wrapper.find('a').exists()).toBe(false)
-    expect(wrapper.text()).toContain('将于 2026 年 12 月 20 日解除')
-
-    const ended = render(
-      enforcement({
-        action: 'WARN',
-        target_type: null,
-        target_id: null,
-        target_title: null,
+        link: null,
         expires_at: '2026-12-02T04:00:00.000Z',
         active: false,
+        appealable: false,
       }),
     )
-    expect(ended.text()).toContain('账号收到警告')
-    expect(ended.text()).toContain('已于 2026 年 12 月 2 日到期解除')
-  })
 
-  it('names a rating by its work and a comment by its excerpt', () => {
-    const rating = render(
-      enforcement({ target_type: 'galgame_rate', target_title: '不错', target_work: '白色相簿2' }),
-    )
-    expect(rating.text()).toContain('你给《白色相簿2》的评分已被撤下')
-    expect(rating.find('a').exists()).toBe(false)
-
-    const comment = render(
-      enforcement({ action: 'VOID', target_type: 'comment', target_title: '好看' }),
-    )
-    expect(comment.text()).toContain('评论「好看」未通过审核')
+    expect(wrapper.text()).toContain('已到期')
+    expect(wrapper.text()).toContain('账号')
+    expect(wrapper.text()).toContain('已于 2026 年 12 月 2 日到期')
+    expect(wrapper.find('a').exists()).toBe(false)
   })
 })

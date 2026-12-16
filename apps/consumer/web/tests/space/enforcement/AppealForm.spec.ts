@@ -1,17 +1,10 @@
 import { Form } from '@hina-ui/vue'
 import { flushPromises, mount } from '@vue/test-utils'
-import { defineComponent, h, nextTick } from 'vue'
+import { nextTick } from 'vue'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import AppealDialog from '../../../app/components/space/setting/enforcement/AppealDialog.vue'
+import AppealForm from '../../../app/components/space/setting/enforcement/AppealForm.vue'
 
-const HnDialog = defineComponent({
-  setup:
-    (_, { slots }) =>
-    () =>
-      h('section', [slots.content?.(), slots.footer?.()]),
-})
-
-describe('SpaceSettingEnforcementAppealDialog', () => {
+describe('SpaceSettingEnforcementAppealForm', () => {
   const request = vi.fn()
 
   beforeEach(() => {
@@ -22,10 +15,7 @@ describe('SpaceSettingEnforcementAppealDialog', () => {
   afterEach(() => vi.unstubAllGlobals())
 
   function render() {
-    return mount(AppealDialog, {
-      props: { open: true, enforcementId: 30 },
-      global: { stubs: { HnDialog } },
-    })
+    return mount(AppealForm, { props: { enforcementId: 30 } })
   }
 
   async function submit(wrapper: ReturnType<typeof render>) {
@@ -44,7 +34,7 @@ describe('SpaceSettingEnforcementAppealDialog', () => {
     wrapper.unmount()
   })
 
-  it('files the appeal against the enforcement, then closes and tells the list', async () => {
+  it('files the appeal against the enforcement and tells the card', async () => {
     const wrapper = render()
     await wrapper.get('textarea').setValue('  这是原创的游戏评测  ')
     await submit(wrapper)
@@ -53,19 +43,25 @@ describe('SpaceSettingEnforcementAppealDialog', () => {
       method: 'POST',
       body: { enforcement_id: 30, reason: '这是原创的游戏评测' },
     })
-    expect(wrapper.emitted('update:open')).toEqual([[false]])
     expect(wrapper.emitted('submitted')).toHaveLength(1)
     wrapper.unmount()
   })
 
-  it('stays open and tells the list nothing when the appeal is refused', async () => {
+  it('tells the card nothing when the appeal is refused', async () => {
     request.mockRejectedValue(new Error('refused'))
     const wrapper = render()
     await wrapper.get('textarea').setValue('请复核')
     await submit(wrapper)
 
-    expect(wrapper.emitted('update:open')).toBeUndefined()
     expect(wrapper.emitted('submitted')).toBeUndefined()
+    wrapper.unmount()
+  })
+
+  it('lets the writer give up', async () => {
+    const wrapper = render()
+    const cancel = wrapper.findAll('button').find(node => node.text() === '取消')!
+    await cancel.trigger('click')
+    expect(wrapper.emitted('cancel')).toHaveLength(1)
     wrapper.unmount()
   })
 
