@@ -1,5 +1,4 @@
 import { mount } from '@vue/test-utils'
-import { defineComponent, h } from 'vue'
 import { describe, expect, it } from 'vitest'
 import Item from '../../../app/components/space/setting/enforcement/Item.vue'
 import type { EnforcementPageData } from '../../../server/api/pages/setting/enforcement.get'
@@ -27,20 +26,10 @@ function enforcement(fields: Partial<Enforcement> = {}): Enforcement {
   } as Enforcement
 }
 
-const AppealForm = defineComponent({
-  name: 'SpaceSettingEnforcementAppealForm',
-  props: { enforcementId: Number },
-  emits: ['submitted', 'cancel'],
-  setup: () => () => h('form'),
-})
-
 function render(item: Enforcement) {
   return mount(Item, {
     props: { item, userId: 4 },
-    global: {
-      components: { SpaceSettingEnforcementAppealForm: AppealForm },
-      stubs: { HikariImage: true },
-    },
+    global: { stubs: { HikariImage: true } },
   })
 }
 
@@ -53,33 +42,31 @@ describe('SpaceSettingEnforcementItem', () => {
 
     expect(wrapper.text()).toContain('未通过审核')
     expect(wrapper.text()).toContain('图文')
-    expect(wrapper.text()).toContain('处理于 2026 年 12 月 1 日')
+    expect(wrapper.text()).toContain('2026 年 12 月 1 日')
     expect(wrapper.get('a[href="/posts/42"]').text()).toBe('春日游记')
     expect(wrapper.text()).toContain('原因：含有广告链接')
-    expect(wrapper.text()).toContain('修改后重新提交，审核通过即可恢复')
-    expect(wrapper.get('a[href="/posts/42/edit"]').text()).toBe('修改')
+    expect(wrapper.text()).toContain('修改后重新提交审核，通过后会自动恢复显示')
+    expect(wrapper.get('a[href="/posts/42/edit"]').text()).toBe('去修改')
     expect(buttons(wrapper)).toContain('申诉')
   })
 
   it('offers only an appeal for a takedown, since editing does not bring it back', () => {
     const wrapper = render(enforcement({ action: 'REMOVE' }))
 
-    expect(wrapper.text()).toContain('已撤下')
+    expect(wrapper.text()).toContain('已下架')
     expect(wrapper.find('a[href="/posts/42/edit"]').exists()).toBe(false)
-    expect(wrapper.text()).toContain('认为处理有误，可以申诉，每条只能申诉一次')
+    expect(wrapper.text()).not.toContain('修改后重新提交')
+    expect(buttons(wrapper)).toContain('申诉')
   })
 
-  it('opens the appeal form in place and tells the list once it is filed', async () => {
+  it('asks the list to open the appeal dialog', async () => {
     const wrapper = render(enforcement({ action: 'REMOVE' }))
     await wrapper
       .findAll('button')
       .find(node => node.text() === '申诉')!
       .trigger('click')
 
-    const form = wrapper.getComponent(AppealForm)
-    expect(form.props('enforcementId')).toBe(30)
-    form.vm.$emit('submitted')
-    expect(wrapper.emitted('appealed')).toHaveLength(1)
+    expect(wrapper.emitted('appeal')).toHaveLength(1)
   })
 
   it('shows the appeal and its result in place of the actions, and when the content came back', () => {
@@ -98,11 +85,11 @@ describe('SpaceSettingEnforcementItem', () => {
     )
 
     expect(wrapper.text()).toContain('已恢复')
-    expect(wrapper.text()).toContain('申诉成立')
+    expect(wrapper.text()).toContain('申诉已通过')
     expect(wrapper.text()).toContain('管理员回复：复核后恢复')
-    expect(wrapper.text()).toContain('已于 2026 年 12 月 3 日恢复')
+    expect(wrapper.text()).toContain('已于 2026 年 12 月 3 日恢复显示')
     expect(buttons(wrapper)).not.toContain('申诉')
-    expect(buttons(wrapper)).not.toContain('修改')
+    expect(buttons(wrapper)).not.toContain('去修改')
   })
 
   it('names a rating by its work, links to the rating page, and shows its short review', () => {
@@ -134,9 +121,9 @@ describe('SpaceSettingEnforcementItem', () => {
       }),
     )
 
-    expect(wrapper.text()).toContain('已到期')
-    expect(wrapper.text()).toContain('你的账号被限制使用部分功能')
-    expect(wrapper.text()).toContain('已于 2026 年 12 月 2 日到期')
+    expect(wrapper.text()).toContain('已解除')
+    expect(wrapper.text()).toContain('你的账号已被限制')
+    expect(wrapper.text()).toContain('已于 2026 年 12 月 2 日到期解除')
     expect(wrapper.find('a').exists()).toBe(false)
   })
 })

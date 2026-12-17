@@ -43,8 +43,15 @@ function pageOf(
 const Item = defineComponent({
   name: 'SpaceSettingEnforcementItem',
   props: { item: Object, userId: Number },
-  emits: ['appealed'],
+  emits: ['appeal'],
   setup: props => () => h('article', { 'data-id': (props.item as { id: number }).id }),
+})
+
+const AppealDialog = defineComponent({
+  name: 'SpaceSettingEnforcementAppealDialog',
+  props: { open: Boolean, enforcementId: Number },
+  emits: ['update:open', 'submitted'],
+  setup: () => () => h('div'),
 })
 
 describe('SpaceSettingEnforcementList', () => {
@@ -68,8 +75,16 @@ describe('SpaceSettingEnforcementList', () => {
     return mount(List, {
       props: { initial: page, userId: 4 },
       global: {
-        components: { SpaceSettingEnforcementItem: Item },
-        stubs: { LoadingOverlay: true, Paginator: true, FilterSelect: true },
+        components: {
+          SpaceSettingEnforcementItem: Item,
+          SpaceSettingEnforcementAppealDialog: AppealDialog,
+        },
+        stubs: {
+          LoadingOverlay: true,
+          Paginator: true,
+          FilterSelect: true,
+          SpaceSettingEnforcementAccount: true,
+        },
       },
     })
   }
@@ -77,21 +92,32 @@ describe('SpaceSettingEnforcementList', () => {
   it('lists every enforcement of the page and counts both states', () => {
     const wrapper = render(pageOf([31, 30]))
     expect(wrapper.findAll('article').map(node => node.attributes('data-id'))).toEqual(['31', '30'])
-    expect(wrapper.text()).toContain('待处理 3')
-    expect(wrapper.text()).toContain('已结束 12')
+    expect(wrapper.text()).toContain('当前 3')
+    expect(wrapper.text()).toContain('历史 12')
   })
 
   it('says there is nothing in the state shown', () => {
-    expect(render(pageOf([])).text()).toContain('没有待处理的记录')
-    expect(render(pageOf([], { state: 'ended', kind: null })).text()).toContain('没有已结束的记录')
+    expect(render(pageOf([])).text()).toContain('目前没有处理记录')
+    expect(render(pageOf([], { state: 'ended', kind: null })).text()).toContain('没有历史记录')
   })
 
   it('moves to the other state through the address, back on the first page, keeping the kind', async () => {
     const wrapper = render(pageOf([30], { state: 'active', kind: 'rate' }))
-    const ended = wrapper.findAll('button').find(node => node.text().startsWith('已结束'))!
+    const ended = wrapper.findAll('button').find(node => node.text().startsWith('历史'))!
     await ended.trigger('click')
 
     expect(navigate).toHaveBeenCalledWith({ query: { state: 'ended', kind: 'rate' } })
+  })
+
+  it('opens the appeal dialog on the enforcement the user picked', async () => {
+    const wrapper = render(pageOf([31, 30]))
+    wrapper.findAllComponents(Item)[1].vm.$emit('appeal')
+    await flushPromises()
+
+    expect(wrapper.getComponent(AppealDialog).props()).toMatchObject({
+      open: true,
+      enforcementId: 30,
+    })
   })
 
   it('reloads the page in place once an appeal is filed', async () => {
@@ -108,7 +134,7 @@ describe('SpaceSettingEnforcementList', () => {
       },
     } as never
     data.value = filed
-    wrapper.getComponent(Item).vm.$emit('appealed')
+    wrapper.getComponent(AppealDialog).vm.$emit('submitted')
     await flushPromises()
 
     expect(execute).toHaveBeenCalledTimes(1)

@@ -161,7 +161,7 @@ export const notification = {
     },
     revoked: '这项处理已撤销。',
     stale: '这项处理此前已经撤销。',
-    hint: '如有异议，可以在设置的「违规与申诉」里申诉。',
+    hint: '如有异议，可以在设置的「处理与申诉」中提出申诉。',
   },
   report: {
     result: {

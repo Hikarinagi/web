@@ -21,7 +21,7 @@ export const ENFORCEMENT_TARGETS = [
   'user_image',
 ] as const
 
-export const ENFORCEMENT_ACTIONS = ['VOID', 'REMOVE', 'WARN', 'RESTRICT', 'BAN'] as const
+export const ENFORCEMENT_ACTIONS = ['VOID', 'REMOVE', 'RESTRICT', 'BAN'] as const
 
 export interface EnforcementResultsState {
   page: number

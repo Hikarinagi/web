@@ -23256,7 +23256,7 @@ export interface components {
             parent_id: number | null;
         };
         EnforcementSummaryDto: {
-            /** @description The latest enforcement on the account itself that is still in effect */
+            /** @description The latest restriction or ban on the account itself that is still in effect; a warning restricts nothing and is left out */
             account: components["schemas"]["EnforcementItemDto"] | null;
             /** @description Enforcements still in effect */
             active: number;

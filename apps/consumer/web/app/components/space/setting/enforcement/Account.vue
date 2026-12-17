@@ -5,28 +5,29 @@
 
   defineOptions({ name: 'SpaceSettingEnforcementAccount' })
 
-  const props = defineProps<{
-    item: NonNullable<EnforcementPageData['summary']['account']>
-  }>()
+  const props = defineProps<{ item: EnforcementPageData['summary']['account'] }>()
 
   const { t } = useLocaleText()
 
-  const ACCOUNT_ACTIONS = ['WARN', 'RESTRICT', 'BAN'] as const
-  const action = computed(
-    () => ACCOUNT_ACTIONS.find(known => known === props.item.action) ?? 'RESTRICT',
-  )
+  const banned = computed(() => props.item?.action === 'BAN')
 </script>
 
 <template>
   <Alert
-    :tone="action === 'WARN' ? 'warning' : 'danger'"
-    :title="t(`space.setting.enforcement.account.${action}`)"
+    :open="item !== null"
+    tone="danger"
+    :title="
+      banned
+        ? t('space.setting.enforcement.account.BAN')
+        : t('space.setting.enforcement.account.RESTRICT')
+    "
   >
     <Stack gap="xs">
-      <Text v-for="(reason, index) in item.reasons" :key="index" size="sm">
+      <Text v-if="!banned" size="sm">{{ t('space.setting.enforcement.account.effect') }}</Text>
+      <Text v-for="(reason, index) in item?.reasons ?? []" :key="index" size="sm">
         {{ index === 0 ? t('space.setting.enforcement.reason', { reason }) : reason }}
       </Text>
-      <Text v-if="item.expires_at" size="sm">
+      <Text v-if="item?.expires_at" size="sm">
         {{
           t('space.setting.enforcement.account.until', {
             date: formatDate(item.expires_at, 'date', { timeZone: 'Asia/Shanghai' }),

@@ -16,20 +16,18 @@
     item: EnforcementPageData['list']['items'][number]
     userId: number
   }>()
-  const emit = defineEmits<{ appealed: [] }>()
+  const emit = defineEmits<{ appeal: [] }>()
 
   const { t } = useLocaleText()
-  const writing = ref(false)
 
   const APPEAL_TONE = { PENDING: 'warning', UPHELD: 'success', DENIED: 'neutral' } as const
 
   const kind = computed(() => enforcementTarget(props.item.target_type))
   const tag = computed(() => {
     if (props.item.active) {
-      const action = enforcementAction(props.item.action)
       return {
-        tone: action === 'WARN' ? 'warning' : 'danger',
-        text: t(`space.setting.enforcement.tag.${action}`),
+        tone: 'danger',
+        text: t(`space.setting.enforcement.tag.${enforcementAction(props.item.action)}`),
       } as const
     }
     return props.item.revoked_at
@@ -77,11 +75,7 @@
           <Text size="sm" tone="muted">{{ t(`space.setting.enforcement.kind.${kind}`) }}</Text>
         </Inline>
         <Text size="sm" tone="muted">
-          {{
-            t('space.setting.enforcement.handled', {
-              date: formatDate(item.created_at, 'date', { timeZone: 'Asia/Shanghai' }),
-            })
-          }}
+          {{ formatDate(item.created_at, 'date', { timeZone: 'Asia/Shanghai' }) }}
         </Text>
       </Inline>
 
@@ -120,19 +114,9 @@
       </Stack>
       <Text v-if="ended" size="sm" tone="muted">{{ ended }}</Text>
 
-      <SpaceSettingEnforcementAppealForm
-        v-if="writing"
-        :enforcement-id="item.id"
-        @submitted="emit('appealed')"
-        @cancel="writing = false"
-      />
-      <Inline v-else-if="edit || item.appealable" justify="between" gap="sm">
-        <Text size="sm" tone="muted">
-          {{
-            edit
-              ? t('space.setting.enforcement.hint.edit')
-              : t('space.setting.enforcement.hint.appeal')
-          }}
+      <Inline v-if="edit || item.appealable" justify="end" gap="sm">
+        <Text v-if="edit" size="sm" tone="muted" class="me-auto">
+          {{ t('space.setting.enforcement.hint') }}
         </Text>
         <Inline gap="sm">
           <Button v-if="edit" :as="NuxtLink" :to="edit" size="sm">
@@ -143,7 +127,7 @@
             size="sm"
             variant="outline"
             tone="neutral"
-            @click="writing = true"
+            @click="emit('appeal')"
           >
             {{ t('space.setting.enforcement.appeal') }}
           </Button>
