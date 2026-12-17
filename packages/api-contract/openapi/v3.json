@@ -93094,39 +93094,6 @@
         ]
       }
     },
-    "/api/v3/admin/users/{id}/warn": {
-      "post": {
-        "operationId": "AdminUserController_warn",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UserBanDto"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "admin/user"
-        ]
-      }
-    },
     "/api/v3/admin/wiki/agent/memory": {
       "get": {
         "operationId": "AdminAgentMemoryController_getList",
