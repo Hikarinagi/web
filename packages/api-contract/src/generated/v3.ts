@@ -19300,6 +19300,8 @@ export interface components {
             after_text: string | null;
             before_summary: string | null;
             before_text: string | null;
+            /** @description Set when neither a session nor a person made the change: IDLE for notes retired after going unused, SCRIPT for an operator script */
+            cause: components["schemas"]["WikiAgentMemoryCause"] | null;
             /** Format: date-time */
             created_at: string;
             id: number;
@@ -36383,6 +36385,11 @@ export interface components {
         WikiAgentKind: "ENTRY" | "LEAD" | "SCOUT" | "IMAGE" | "PATROL" | "MEMORY" | "CHAT" | "LIST";
         /** @enum {string} */
         WikiAgentMemoryAction: "CREATE" | "UPDATE" | "RETIRE" | "RESTORE";
+        /**
+         * @description Set when neither a session nor a person made the change: IDLE for notes retired after going unused, SCRIPT for an operator script
+         * @enum {string}
+         */
+        WikiAgentMemoryCause: "IDLE" | "SCRIPT";
         /** @enum {string} */
         WikiAgentOutcome: "WRITTEN" | "PRESENT" | "NOT_FOUND" | "UNSURE";
         /** @enum {string} */

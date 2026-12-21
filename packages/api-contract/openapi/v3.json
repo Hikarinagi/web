@@ -6995,6 +6995,15 @@
             "nullable": true,
             "type": "string"
           },
+          "cause": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentMemoryCause"
+              }
+            ],
+            "description": "Set when neither a session nor a person made the change: IDLE for notes retired after going unused, SCRIPT for an operator script",
+            "nullable": true
+          },
           "created_at": {
             "format": "date-time",
             "type": "string"
@@ -7030,6 +7039,7 @@
         "required": [
           "id",
           "action",
+          "cause",
           "path",
           "before_summary",
           "before_text",
@@ -73636,6 +73646,14 @@
           "UPDATE",
           "RETIRE",
           "RESTORE"
+        ],
+        "type": "string"
+      },
+      "WikiAgentMemoryCause": {
+        "description": "Set when neither a session nor a person made the change: IDLE for notes retired after going unused, SCRIPT for an operator script",
+        "enum": [
+          "IDLE",
+          "SCRIPT"
         ],
         "type": "string"
       },
