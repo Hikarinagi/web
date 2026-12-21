@@ -6969,8 +6969,32 @@
         ],
         "type": "object"
       },
-      "AgentMemoryDto": {
+      "AgentMemoryChangeDto": {
         "properties": {
+          "action": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentMemoryAction"
+              }
+            ]
+          },
+          "after_summary": {
+            "nullable": true,
+            "type": "string"
+          },
+          "after_text": {
+            "description": "The text after this change; empty for a retirement",
+            "nullable": true,
+            "type": "string"
+          },
+          "before_summary": {
+            "nullable": true,
+            "type": "string"
+          },
+          "before_text": {
+            "nullable": true,
+            "type": "string"
+          },
           "created_at": {
             "format": "date-time",
             "type": "string"
@@ -6979,6 +7003,84 @@
             "type": "number"
           },
           "path": {
+            "description": "The path the memory had after this change",
+            "type": "string"
+          },
+          "run": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AgentMemoryRunDto"
+              }
+            ],
+            "description": "The session that made the change, when the bot did",
+            "nullable": true,
+            "type": "object"
+          },
+          "user": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunUserDto"
+              }
+            ],
+            "description": "Who made the change, when a person did",
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "action",
+          "path",
+          "before_summary",
+          "before_text",
+          "after_summary",
+          "after_text",
+          "run",
+          "user",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "AgentMemoryDetailDto": {
+        "properties": {
+          "changes": {
+            "description": "Every change, the latest first",
+            "items": {
+              "$ref": "#/components/schemas/AgentMemoryChangeDto"
+            },
+            "type": "array"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "entries": {
+            "description": "The entries the memory belongs to or mentions",
+            "items": {
+              "$ref": "#/components/schemas/LookupEntryCardDto"
+            },
+            "type": "array"
+          },
+          "entry": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LookupEntryCardDto"
+              }
+            ],
+            "description": "The entry it belongs to, when it belongs to one that still exists",
+            "nullable": true,
+            "type": "object"
+          },
+          "id": {
+            "type": "number"
+          },
+          "path": {
+            "type": "string"
+          },
+          "retired_at": {
+            "description": "When it was retired; a retired memory is left out of every session until restored",
+            "format": "date-time",
+            "nullable": true,
             "type": "string"
           },
           "run": {
@@ -7012,6 +7114,16 @@
             "format": "date-time",
             "type": "string"
           },
+          "use_count": {
+            "description": "How many times sessions read it or had it recalled",
+            "type": "number"
+          },
+          "used_at": {
+            "description": "When a session last read it or had it recalled",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
           "user": {
             "allOf": [
               {
@@ -7027,10 +7139,109 @@
           "id",
           "path",
           "summary",
-          "text",
           "run",
           "user",
           "said_by",
+          "entry",
+          "retired_at",
+          "used_at",
+          "use_count",
+          "created_at",
+          "updated_at",
+          "text",
+          "changes",
+          "entries"
+        ],
+        "type": "object"
+      },
+      "AgentMemoryDto": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "entry": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LookupEntryCardDto"
+              }
+            ],
+            "description": "The entry it belongs to, when it belongs to one that still exists",
+            "nullable": true,
+            "type": "object"
+          },
+          "id": {
+            "type": "number"
+          },
+          "path": {
+            "type": "string"
+          },
+          "retired_at": {
+            "description": "When it was retired; a retired memory is left out of every session until restored",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "run": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AgentMemoryRunDto"
+              }
+            ],
+            "description": "The session that wrote it last, when the bot did",
+            "nullable": true,
+            "type": "object"
+          },
+          "said_by": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunUserDto"
+              }
+            ],
+            "description": "The person whose words or decision it records; the bot changes such a memory only after a person confirms",
+            "nullable": true,
+            "type": "object"
+          },
+          "summary": {
+            "description": "One sentence shown in the index; the first sentence of the text when none was given",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "use_count": {
+            "description": "How many times sessions read it or had it recalled",
+            "type": "number"
+          },
+          "used_at": {
+            "description": "When a session last read it or had it recalled",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "user": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunUserDto"
+              }
+            ],
+            "description": "Who wrote it last, when a person did",
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "path",
+          "summary",
+          "run",
+          "user",
+          "said_by",
+          "entry",
+          "retired_at",
+          "used_at",
+          "use_count",
           "created_at",
           "updated_at"
         ],
@@ -42540,28 +42751,13 @@
       },
       "MemoryPageDto": {
         "properties": {
-          "entries": {
-            "description": "The entries the memories belong to or mention",
-            "items": {
-              "$ref": "#/components/schemas/LookupEntryCardDto"
-            },
-            "type": "array"
-          },
           "instructions": {
             "description": "Read into the prompt of every session",
             "type": "string"
-          },
-          "memories": {
-            "items": {
-              "$ref": "#/components/schemas/AgentMemoryDto"
-            },
-            "type": "array"
           }
         },
         "required": [
-          "instructions",
-          "memories",
-          "entries"
+          "instructions"
         ],
         "type": "object"
       },
@@ -56028,6 +56224,19 @@
         ],
         "type": "object"
       },
+      "RestoreAgentMemoryDto": {
+        "properties": {
+          "change_id": {
+            "description": "The change whose resulting text the memory goes back to",
+            "minimum": 1,
+            "type": "number"
+          }
+        },
+        "required": [
+          "change_id"
+        ],
+        "type": "object"
+      },
       "RestoreRevisionDto": {
         "properties": {
           "note": {
@@ -60547,6 +60756,7 @@
             "type": "string"
           },
           "done": {
+            "description": "removed means the memory was retired, which can be undone from its history",
             "enum": [
               "created",
               "updated",
@@ -73416,6 +73626,15 @@
           "MEMORY",
           "CHAT",
           "LIST"
+        ],
+        "type": "string"
+      },
+      "WikiAgentMemoryAction": {
+        "enum": [
+          "CREATE",
+          "UPDATE",
+          "RETIRE",
+          "RESTORE"
         ],
         "type": "string"
       },
@@ -93125,13 +93344,66 @@
             }
           },
           {
-            "description": "Words in the path or the text",
+            "description": "Only items that belong to this kind of owner",
+            "in": "query",
+            "name": "owner",
+            "required": false,
+            "schema": {
+              "enum": [
+                "general",
+                "site",
+                "entry"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only items that record a person's decision when true, only the bot's own notes when false",
+            "in": "query",
+            "name": "decided",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Retired items instead of the ones in use when true",
+            "in": "query",
+            "name": "retired",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Words in the path, the summary or the text",
             "in": "query",
             "name": "q",
             "required": false,
             "schema": {
               "maxLength": 200,
               "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
             }
           }
         ],
@@ -93140,10 +93412,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/AgentMemoryDto"
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "$ref": "#/components/schemas/AgentMemoryDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageMetaDto"
+                    }
                   },
-                  "type": "array"
+                  "required": [
+                    "items",
+                    "meta"
+                  ],
+                  "type": "object"
                 }
               }
             },
@@ -93217,7 +93501,7 @@
     },
     "/api/v3/admin/wiki/agent/memory/{id}": {
       "delete": {
-        "operationId": "AdminAgentMemoryController_remove",
+        "operationId": "AdminAgentMemoryController_retire",
         "parameters": [
           {
             "in": "path",
@@ -93230,6 +93514,34 @@
         ],
         "responses": {
           "204": {
+            "description": "Retires the memory; it can be restored from its history"
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      },
+      "get": {
+        "operationId": "AdminAgentMemoryController_getById",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentMemoryDetailDto"
+                }
+              }
+            },
             "description": ""
           }
         },
@@ -93254,6 +93566,46 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateAgentMemoryDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentMemorySavedDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/agent/memory/{id}/restore": {
+      "post": {
+        "operationId": "AdminAgentMemoryController_restore",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RestoreAgentMemoryDto"
               }
             }
           },

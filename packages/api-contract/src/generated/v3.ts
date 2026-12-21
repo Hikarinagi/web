@@ -6572,13 +6572,29 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        get: operations["AdminAgentMemoryController_getById"];
         put?: never;
         post?: never;
-        delete: operations["AdminAgentMemoryController_remove"];
+        delete: operations["AdminAgentMemoryController_retire"];
         options?: never;
         head?: never;
         patch: operations["AdminAgentMemoryController_update"];
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/agent/memory/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminAgentMemoryController_restore"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v3/admin/wiki/agent/permissions/defaults": {
@@ -19277,11 +19293,39 @@ export interface components {
             /** @description Read into the prompt of every session */
             text: string;
         };
-        AgentMemoryDto: {
+        AgentMemoryChangeDto: {
+            action: components["schemas"]["WikiAgentMemoryAction"];
+            after_summary: string | null;
+            /** @description The text after this change; empty for a retirement */
+            after_text: string | null;
+            before_summary: string | null;
+            before_text: string | null;
             /** Format: date-time */
             created_at: string;
             id: number;
+            /** @description The path the memory had after this change */
             path: string;
+            /** @description The session that made the change, when the bot did */
+            run: components["schemas"]["AgentMemoryRunDto"] | null;
+            /** @description Who made the change, when a person did */
+            user: components["schemas"]["RunUserDto"] | null;
+        };
+        AgentMemoryDetailDto: {
+            /** @description Every change, the latest first */
+            changes: components["schemas"]["AgentMemoryChangeDto"][];
+            /** Format: date-time */
+            created_at: string;
+            /** @description The entries the memory belongs to or mentions */
+            entries: components["schemas"]["LookupEntryCardDto"][];
+            /** @description The entry it belongs to, when it belongs to one that still exists */
+            entry: components["schemas"]["LookupEntryCardDto"] | null;
+            id: number;
+            path: string;
+            /**
+             * Format: date-time
+             * @description When it was retired; a retired memory is left out of every session until restored
+             */
+            retired_at: string | null;
             /** @description The session that wrote it last, when the bot did */
             run: components["schemas"]["AgentMemoryRunDto"] | null;
             /** @description The person whose words or decision it records; the bot changes such a memory only after a person confirms */
@@ -19291,6 +19335,43 @@ export interface components {
             text: string;
             /** Format: date-time */
             updated_at: string;
+            /** @description How many times sessions read it or had it recalled */
+            use_count: number;
+            /**
+             * Format: date-time
+             * @description When a session last read it or had it recalled
+             */
+            used_at: string | null;
+            /** @description Who wrote it last, when a person did */
+            user: components["schemas"]["RunUserDto"] | null;
+        };
+        AgentMemoryDto: {
+            /** Format: date-time */
+            created_at: string;
+            /** @description The entry it belongs to, when it belongs to one that still exists */
+            entry: components["schemas"]["LookupEntryCardDto"] | null;
+            id: number;
+            path: string;
+            /**
+             * Format: date-time
+             * @description When it was retired; a retired memory is left out of every session until restored
+             */
+            retired_at: string | null;
+            /** @description The session that wrote it last, when the bot did */
+            run: components["schemas"]["AgentMemoryRunDto"] | null;
+            /** @description The person whose words or decision it records; the bot changes such a memory only after a person confirms */
+            said_by: components["schemas"]["RunUserDto"] | null;
+            /** @description One sentence shown in the index; the first sentence of the text when none was given */
+            summary: string;
+            /** Format: date-time */
+            updated_at: string;
+            /** @description How many times sessions read it or had it recalled */
+            use_count: number;
+            /**
+             * Format: date-time
+             * @description When a session last read it or had it recalled
+             */
+            used_at: string | null;
             /** @description Who wrote it last, when a person did */
             user: components["schemas"]["RunUserDto"] | null;
         };
@@ -28310,11 +28391,8 @@ export interface components {
             schedule: string;
         };
         MemoryPageDto: {
-            /** @description The entries the memories belong to or mention */
-            entries: components["schemas"]["LookupEntryCardDto"][];
             /** @description Read into the prompt of every session */
             instructions: string;
-            memories: components["schemas"]["AgentMemoryDto"][];
         };
         MentionUserSummaryResDto: {
             avatar: components["schemas"]["MediaAssetDto"] | null;
@@ -31789,6 +31867,10 @@ export interface components {
             cover: string | null;
             title: string;
         };
+        RestoreAgentMemoryDto: {
+            /** @description The change whose resulting text the memory goes back to */
+            change_id: number;
+        };
         RestoreRevisionDto: {
             note?: string;
             number: number;
@@ -33085,7 +33167,10 @@ export interface components {
             after: string | null;
             /** @description The item before the write */
             before: string | null;
-            /** @enum {string} */
+            /**
+             * @description removed means the memory was retired, which can be undone from its history
+             * @enum {string}
+             */
             done: "created" | "updated" | "removed" | "unchanged";
             /** @enum {string} */
             kind: "memory";
@@ -36296,6 +36381,8 @@ export interface components {
         WikiAgentEventType: "SYSTEM" | "BRIEF" | "TEXT" | "REASONING" | "CALL" | "RESULT" | "CONDENSE" | "STATE" | "DRAFT" | "SAVE" | "FINISH" | "REVIEW" | "MESSAGE" | "HALT" | "PAUSE" | "RESUME" | "ERROR";
         /** @enum {string} */
         WikiAgentKind: "ENTRY" | "LEAD" | "SCOUT" | "IMAGE" | "PATROL" | "MEMORY" | "CHAT" | "LIST";
+        /** @enum {string} */
+        WikiAgentMemoryAction: "CREATE" | "UPDATE" | "RETIRE" | "RESTORE";
         /** @enum {string} */
         WikiAgentOutcome: "WRITTEN" | "PRESENT" | "NOT_FOUND" | "UNSURE";
         /** @enum {string} */
@@ -47892,11 +47979,19 @@ export interface operations {
     };
     AdminAgentMemoryController_getList: {
         parameters: {
-            query?: {
+            query: {
                 /** @description Only items at or under this path, such as entry/12, site or general */
                 prefix?: string;
-                /** @description Words in the path or the text */
+                /** @description Only items that belong to this kind of owner */
+                owner?: "general" | "site" | "entry";
+                /** @description Only items that record a person's decision when true, only the bot's own notes when false */
+                decided?: boolean;
+                /** @description Retired items instead of the ones in use when true */
+                retired?: boolean;
+                /** @description Words in the path, the summary or the text */
                 q?: string;
+                page: number;
+                page_size: number;
             };
             header?: never;
             path?: never;
@@ -47909,7 +48004,10 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AgentMemoryDto"][];
+                    "application/json": {
+                        items: components["schemas"]["AgentMemoryDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
                 };
             };
         };
@@ -47960,7 +48058,7 @@ export interface operations {
             };
         };
     };
-    AdminAgentMemoryController_remove: {
+    AdminAgentMemoryController_getById: {
         parameters: {
             query?: never;
             header?: never;
@@ -47971,6 +48069,28 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMemoryDetailDto"];
+                };
+            };
+        };
+    };
+    AdminAgentMemoryController_retire: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Retires the memory; it can be restored from its history */
             204: {
                 headers: {
                     [name: string]: unknown;
@@ -47991,6 +48111,31 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["UpdateAgentMemoryDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentMemorySavedDto"];
+                };
+            };
+        };
+    };
+    AdminAgentMemoryController_restore: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RestoreAgentMemoryDto"];
             };
         };
         responses: {
