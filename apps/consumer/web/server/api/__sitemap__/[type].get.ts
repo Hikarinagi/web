@@ -1,4 +1,5 @@
 import { fetchBackendData } from '~~/server/utils/backend-api'
+import { lastmodOf } from '~~/server/utils/sitemap'
 
 const LOC_BUILDERS: Record<string, (id: number) => string> = {
   'galgame-downloads': id => `/galgames/${id}/downloads`,
@@ -26,5 +27,5 @@ export default defineEventHandler(async event => {
     path: { type },
   }).catch(() => [])
   const buildLoc = LOC_BUILDERS[type] ?? ((id: number) => `/${type}/${id}`)
-  return (rows ?? []).map(row => ({ loc: buildLoc(row.id), lastmod: row.lastmod }))
+  return (rows ?? []).map(row => ({ loc: buildLoc(row.id), lastmod: lastmodOf(type, row.lastmod) }))
 })

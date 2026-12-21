@@ -1,10 +1,14 @@
 <script setup lang="ts">
-  import { Heading, IconButton, Inline, Link, Section, Stack, Text } from '@hina-ui/vue'
+  import { IconButton, Inline, Link, Section, Stack, Text } from '@hina-ui/vue'
   import { ChevronLeft, ChevronRight } from '@lucide/vue'
   import { NuxtLink } from '#components'
   import type { LightNovelVolumePageData } from '~~/server/api/pages/light-novel-volumes/[id].get'
   import { dateText } from '~/features/entry/date'
-  import { getLightNovelTitle, getLightNovelVolumeTitle } from '~/utils/media/light-novel'
+  import {
+    getLightNovelTitle,
+    getLightNovelVolumeLabel,
+    getLightNovelVolumeTitle,
+  } from '~/utils/media/light-novel'
 
   defineOptions({ name: 'LightNovelVolumeHero' })
   const props = defineProps<{
@@ -24,6 +28,15 @@
 
   const { t } = useLocaleText()
   const title = computed(() => getLightNovelVolumeTitle(props.volume))
+  const heading = computed(
+    () =>
+      props.volume.name_cn ||
+      getLightNovelVolumeLabel(props.volume) ||
+      getLightNovelVolumeTitle(props.volume),
+  )
+  const original = computed(() =>
+    props.volume.name && props.volume.name !== heading.value ? props.volume.name : null,
+  )
   const seriesTitle = computed(() => getLightNovelTitle(props.lightNovel))
   const cover = computed(() => props.volume.display_cover)
   const groups = computed(() =>
@@ -93,7 +106,7 @@
       </Stack>
 
       <Stack gap="lg" class="min-w-0 flex-1 lg:max-w-2xl">
-        <Stack gap="sm">
+        <Stack as="h1" gap="sm">
           <Link
             :as="NuxtLink"
             :to="`/light-novels/${lightNovel.id}`"
@@ -102,14 +115,14 @@
           >
             {{ seriesTitle }}
           </Link>
-          <Heading
-            :level="1"
-            lang="ja"
-            class="text-2xl leading-snug font-semibold text-balance [word-break:auto-phrase] lg:text-3xl"
+          <Text
+            as="span"
+            class="text-2xl leading-snug font-semibold tracking-tight text-balance [word-break:auto-phrase] lg:text-3xl"
           >
-            {{ title }}
-          </Heading>
+            {{ heading }}
+          </Text>
         </Stack>
+        <Text v-if="original" lang="ja" size="sm" tone="muted">{{ original }}</Text>
 
         <Stack gap="xs">
           <Inline gap="none" class="gap-x-4 gap-y-1">

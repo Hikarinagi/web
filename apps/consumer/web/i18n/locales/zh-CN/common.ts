@@ -63,6 +63,7 @@ export default {
   followSystem: '跟随系统',
   intro: '简介',
   originalText: '原文',
+  machineTranslation: '机器翻译',
   spoiler: '剧透',
   cover: '封面',
   replaceCover: '更换封面',

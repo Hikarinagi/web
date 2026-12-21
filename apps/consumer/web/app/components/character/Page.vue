@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { Stack } from '@hina-ui/vue'
   import type { CharacterPageData } from '~~/server/api/pages/characters/[id].get'
-  import { appearancesOf, characterPath } from '~/features/character/appearances'
+  import { appearancesOf, characterPath, isDefaultWork } from '~/features/character/appearances'
   import { useCast } from '~/features/character/useCast'
 
   defineOptions({ name: 'CharacterPage' })
@@ -12,7 +12,16 @@
   const selected = ref(props.data.selected ?? '')
   const work = computed(() => list.value.find(item => item.key === selected.value) ?? null)
   const cast = useCast(props.data.cast, work)
-  watch(selected, () => void router.replace(characterPath(props.data.character.id, work.value)))
+  watch(
+    selected,
+    () =>
+      void router.replace(
+        characterPath(
+          props.data.character.id,
+          isDefaultWork(list.value, work.value?.key ?? null) ? null : work.value,
+        ),
+      ),
+  )
 
   const external = computed(() => {
     const { vndb_id: vndb, bangumi_id: bangumi } = props.data.character

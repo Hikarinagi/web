@@ -3,6 +3,7 @@ import {
   appearancesOf,
   characterPath,
   galgameCast,
+  isDefaultWork,
   pickAppearance,
   readSpoiler,
   readWork,
@@ -94,6 +95,34 @@ describe('pickAppearance', () => {
 
   it('has nothing to open without appearances', () => {
     expect(pickAppearance([], 'galgame:447')).toBeNull()
+  })
+})
+
+describe('isDefaultWork', () => {
+  const list = appearancesOf(
+    lists([game(447, '2014-01-01'), game(448, '2015-01-01')], [manga(3, '2020-01-01')]),
+  )
+
+  it('is never redundant without a work', () => {
+    expect(isDefaultWork(list, null)).toBe(false)
+  })
+
+  it('is redundant when it names the only appearance', () => {
+    const only = appearancesOf(lists([game(447, '2014-01-01')]))
+    expect(isDefaultWork(only, 'galgame:447')).toBe(true)
+  })
+
+  it('is redundant when it names the appearance the page opens on anyway', () => {
+    expect(isDefaultWork(list, 'galgame:448')).toBe(true)
+  })
+
+  it('is needed when it names another appearance', () => {
+    expect(isDefaultWork(list, 'galgame:447')).toBe(false)
+    expect(isDefaultWork(list, 'manga:3')).toBe(false)
+  })
+
+  it('is redundant when it names a work the character does not appear in', () => {
+    expect(isDefaultWork(list, 'galgame:1')).toBe(true)
   })
 })
 

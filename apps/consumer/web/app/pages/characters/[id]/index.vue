@@ -21,6 +21,12 @@
     { fatal: true },
   )
   await redirectIfMerged(data)
+  if (import.meta.server && data.value?.redundant_work) {
+    const spoiler = readSpoiler(route.query)
+    await navigateTo(spoiler ? `/characters/${id}?spoiler=${spoiler}` : `/characters/${id}`, {
+      redirectCode: 301,
+    })
+  }
 
   const { t } = useLocaleText()
   const seo = computed(() => (data.value ? characterSeo(data.value, t) : null))

@@ -32,9 +32,6 @@
   const genre = computed(() => values('GENRE_TEXT')[0]?.text)
   const aliases = computed(() => values('ALIAS').map(value => value.text))
   const allAliases = ref(false)
-  const shownAliases = computed(() =>
-    allAliases.value ? aliases.value : aliases.value.slice(0, 3),
-  )
   const host = computed(() => props.website?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))
 </script>
 
@@ -133,7 +130,15 @@
       <DescriptionTerm>{{ t('common.facts.aliases') }}</DescriptionTerm>
       <DescriptionDetails class="wrap-anywhere">
         <Stack gap="none">
-          <Text v-for="alias in shownAliases" :key="alias" as="span" size="sm">{{ alias }}</Text>
+          <Text
+            v-for="(alias, index) in aliases"
+            v-show="index < 3 || allAliases"
+            :key="alias"
+            as="span"
+            size="sm"
+          >
+            {{ alias }}
+          </Text>
           <HnButton
             v-if="aliases.length > 3"
             variant="link"

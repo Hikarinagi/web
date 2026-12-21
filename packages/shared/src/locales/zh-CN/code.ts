@@ -733,9 +733,6 @@ export const code = {
     song: '宋体',
     kai: '楷体',
   },
-  introMark: {
-    machine: '（机器翻译）',
-  },
   entryType: {
     GAME: '游戏',
     PRODUCT: '发行版本',

@@ -158,6 +158,9 @@
             summary
           }}</Text>
         </LineClamp>
+        <Tag v-if="lightNovel.summary_cn && lightNovel.summary_cn_machine" class="self-start">
+          {{ t('common.machineTranslation') }}
+        </Tag>
         <LightNovelHeroCta
           :light-novel-id="lightNovel.id"
           :title="title"

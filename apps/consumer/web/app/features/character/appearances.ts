@@ -113,6 +113,9 @@ export const pickAppearance = (list: Appearance[], key: string | null) =>
   list.at(-1) ??
   null
 
+export const isDefaultWork = (list: Appearance[], key: string | null) =>
+  Boolean(key) && pickAppearance(list, key)?.key === pickAppearance(list, null)?.key
+
 export const characterPath = (id: number, work?: { kind: AppearanceKind; id: number } | null) =>
   work ? `/characters/${id}?work=${work.kind}:${work.id}` : `/characters/${id}`
 

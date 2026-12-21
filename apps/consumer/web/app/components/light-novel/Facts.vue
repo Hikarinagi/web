@@ -27,11 +27,6 @@
   const ORGANIZATION_ROLES = ['PUBLISHER', 'CHINESE_PUBLISHER', 'LABEL', 'MAGAZINE']
   const COLLAPSED = 2
   const allAliases = ref(false)
-  const aliases = computed(() =>
-    allAliases.value
-      ? props.lightNovel.other_names
-      : props.lightNovel.other_names.slice(0, COLLAPSED),
-  )
   const groups = computed(() => {
     const map = new Map<string, { id: number | null; name: string }[]>()
     for (const item of props.people) {
@@ -155,7 +150,15 @@
       <DescriptionTerm>{{ t('common.facts.aliases') }}</DescriptionTerm>
       <DescriptionDetails class="wrap-anywhere">
         <Stack gap="none">
-          <Text v-for="alias in aliases" :key="alias" as="span" size="sm">{{ alias }}</Text>
+          <Text
+            v-for="(alias, index) in lightNovel.other_names"
+            v-show="index < COLLAPSED || allAliases"
+            :key="alias"
+            as="span"
+            size="sm"
+          >
+            {{ alias }}
+          </Text>
           <HnButton
             v-if="lightNovel.other_names.length > COLLAPSED"
             variant="link"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { LineClamp, SegmentedControl, Text } from '@hina-ui/vue'
+  import { Inline, LineClamp, SegmentedControl, Tag, Text } from '@hina-ui/vue'
   import type { GalgamePageData } from '~~/server/api/pages/galgames/[id].get'
   import { getRevisionEditPath } from '~/features/revision/resources'
 
@@ -22,17 +22,22 @@
     () => props.intros.find(intro => intro.property === selected.value)?.values[0] ?? null,
   )
   const lang = computed(() => LANGUAGES.find(item => item.value === selected.value)?.lang)
+  const machine = computed(() => current.value?.code === 'MACHINE_TRANSLATION')
 </script>
 
 <template>
   <EntrySectionHead id="intro" :title="t('common.intro')">
-    <template v-if="options.length > 1" #actions>
-      <SegmentedControl
-        v-model="selected"
-        :options="options"
-        size="sm"
-        :aria-label="t('galgame.intro.language')"
-      />
+    <template v-if="machine || options.length > 1" #actions>
+      <Inline gap="sm" align="center" :wrap="false">
+        <Tag v-if="machine">{{ t('common.machineTranslation') }}</Tag>
+        <SegmentedControl
+          v-if="options.length > 1"
+          v-model="selected"
+          :options="options"
+          size="sm"
+          :aria-label="t('galgame.intro.language')"
+        />
+      </Inline>
     </template>
   </EntrySectionHead>
   <LineClamp

@@ -27584,6 +27584,9 @@
             "nullable": true,
             "type": "string"
           },
+          "trans_intro_machine": {
+            "type": "boolean"
+          },
           "trans_title": {
             "nullable": true,
             "type": "string"
@@ -27615,6 +27618,7 @@
           "release_date_tbd_note",
           "origin_intro",
           "trans_intro",
+          "trans_intro_machine",
           "en_intro",
           "adv_type",
           "platforms",
@@ -32042,6 +32046,9 @@
             "nullable": true,
             "type": "string"
           },
+          "summary_cn_machine": {
+            "type": "boolean"
+          },
           "summary_en": {
             "description": "English summary",
             "nullable": true,
@@ -32075,6 +32082,7 @@
           "credit_names",
           "summary",
           "summary_cn",
+          "summary_cn_machine",
           "summary_en",
           "nsfw",
           "status",

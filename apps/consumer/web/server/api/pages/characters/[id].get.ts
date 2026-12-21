@@ -2,6 +2,7 @@ import { getQuery, type H3Event } from 'h3'
 import {
   appearancesOf,
   galgameCast,
+  isDefaultWork,
   pickAppearance,
   readSpoiler,
   readWork,
@@ -30,10 +31,9 @@ async function handler(event: H3Event) {
     fetchBackendData(event, '/api/v3/characters/{id}/contributors', { path: { id } }),
   ])
 
-  const work = pickAppearance(
-    appearancesOf({ galgames, light_novels, mangas }),
-    readWork(getQuery(event)),
-  )
+  const list = appearancesOf({ galgames, light_novels, mangas })
+  const requested = readWork(getQuery(event))
+  const work = pickAppearance(list, requested)
   const path = { id: work?.id ?? 0 }
   const cast = await (
     work?.kind === 'galgame'
@@ -62,6 +62,7 @@ async function handler(event: H3Event) {
     contributors,
     cast,
     selected: work?.key ?? null,
+    redundant_work: isDefaultWork(list, requested),
     spoiler: spoiler ?? ('NONE' as const),
   }
 }

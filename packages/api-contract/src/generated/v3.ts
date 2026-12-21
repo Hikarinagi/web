@@ -24493,6 +24493,7 @@ export interface components {
             steam_apps: components["schemas"]["GalgameSteamAppDto"][];
             title_reading: string | null;
             trans_intro: string | null;
+            trans_intro_machine: boolean;
             trans_title: string | null;
             /** Format: date-time */
             updated_at: string;
@@ -25637,6 +25638,7 @@ export interface components {
             status: "PENDING" | "PUBLISHED" | "REJECTED" | "DRAFT";
             summary: string | null;
             summary_cn: string | null;
+            summary_cn_machine: boolean;
             /** @description English summary */
             summary_en: string | null;
             total_volumes: number;
