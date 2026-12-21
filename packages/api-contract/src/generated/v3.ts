@@ -36376,7 +36376,7 @@ export interface components {
          * @description How the last turn ended
          * @enum {string}
          */
-        WikiAgentEnd: "SELF" | "IDLE" | "OPERATOR" | "TIME" | "CALLS" | "OUTAGE" | "ERROR";
+        WikiAgentEnd: "SELF" | "IDLE" | "OPERATOR" | "TIME" | "CALLS" | "OUTAGE" | "ERROR" | "BUDGET";
         /** @enum {string} */
         WikiAgentEventType: "SYSTEM" | "BRIEF" | "TEXT" | "REASONING" | "CALL" | "RESULT" | "CONDENSE" | "STATE" | "DRAFT" | "SAVE" | "FINISH" | "REVIEW" | "MESSAGE" | "HALT" | "PAUSE" | "RESUME" | "ERROR";
         /** @enum {string} */
