@@ -64890,8 +64890,18 @@
             "minimum": 1,
             "type": "number"
           },
+          "manga_with_chapters": {
+            "description": "Whether release, gap and popularity rounds take only manga series with a published chapter on the site",
+            "type": "boolean"
+          },
           "new_days": {
             "maximum": 365,
+            "minimum": 1,
+            "type": "number"
+          },
+          "not_found_days": {
+            "description": "Days the bot leaves alone a property it last looked for and could not find, outside requests and checks of member edits",
+            "maximum": 730,
             "minimum": 1,
             "type": "number"
           },
@@ -64946,7 +64956,13 @@
           "lead_days": {
             "type": "number"
           },
+          "manga_with_chapters": {
+            "type": "boolean"
+          },
           "new_days": {
+            "type": "number"
+          },
+          "not_found_days": {
             "type": "number"
           },
           "reasons": {

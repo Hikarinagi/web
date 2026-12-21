@@ -34142,7 +34142,11 @@ export interface components {
             gap_recheck_days?: number;
             hot_count?: number;
             lead_days?: number;
+            /** @description Whether release, gap and popularity rounds take only manga series with a published chapter on the site */
+            manga_with_chapters?: boolean;
             new_days?: number;
+            /** @description Days the bot leaves alone a property it last looked for and could not find, outside requests and checks of member edits */
+            not_found_days?: number;
             reasons?: ("fresh" | "new" | "edited" | "hot" | "gap")[];
             recheck_days?: number;
             /** @description Days after a game in the release window, or the next volume of a series, comes out when the bot checks it again */
@@ -34156,7 +34160,9 @@ export interface components {
             gap_recheck_days?: number;
             hot_count?: number;
             lead_days?: number;
+            manga_with_chapters?: boolean;
             new_days?: number;
+            not_found_days?: number;
             reasons?: ("fresh" | "new" | "edited" | "hot" | "gap")[];
             recheck_days?: number;
             release_after_days?: number;
