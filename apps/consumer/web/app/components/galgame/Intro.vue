@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { Inline, LineClamp, SegmentedControl, Tag, Text } from '@hina-ui/vue'
+  import { Center, LineClamp, SegmentedControl, Tag, Text } from '@hina-ui/vue'
   import type { GalgamePageData } from '~~/server/api/pages/galgames/[id].get'
   import { getRevisionEditPath } from '~/features/revision/resources'
 
@@ -27,17 +27,13 @@
 
 <template>
   <EntrySectionHead id="intro" :title="t('common.intro')">
-    <template v-if="machine || options.length > 1" #actions>
-      <Inline gap="sm" align="center" :wrap="false">
-        <Tag v-if="machine">{{ t('common.machineTranslation') }}</Tag>
-        <SegmentedControl
-          v-if="options.length > 1"
-          v-model="selected"
-          :options="options"
-          size="sm"
-          :aria-label="t('galgame.intro.language')"
-        />
-      </Inline>
+    <template v-if="options.length > 1" #actions>
+      <SegmentedControl
+        v-model="selected"
+        :options="options"
+        size="sm"
+        :aria-label="t('galgame.intro.language')"
+      />
     </template>
   </EntrySectionHead>
   <LineClamp
@@ -47,9 +43,17 @@
     :expand-label="t('common.expand')"
     :collapse-label="t('common.collapse')"
   >
-    <Text :lang="lang" class="leading-relaxed wrap-anywhere whitespace-pre-line">
-      {{ current.text }}
-    </Text>
+    <Text :lang="lang" class="leading-relaxed wrap-anywhere whitespace-pre-line"
+      ><Center
+        v-if="machine"
+        inline
+        as="span"
+        data-nosnippet
+        lang="zh-CN"
+        class="me-2 h-lh align-top"
+        ><Tag>{{ t('common.machineTranslation') }}</Tag></Center
+      >{{ current.text }}</Text
+    >
   </LineClamp>
   <WorkIntro v-else :edit-to="getRevisionEditPath('galgame', galgame.id)" />
 </template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { Heading, Inline, LineClamp, Link, Section, Stack, Tag, Text } from '@hina-ui/vue'
+  import { Center, Heading, Inline, LineClamp, Link, Section, Stack, Tag, Text } from '@hina-ui/vue'
   import { NuxtLink } from '#components'
   import type { EntryRating } from '~/components/entry/RatingCard.vue'
   import type { LightNovelPageData } from '~~/server/api/pages/light-novels/[id].get'
@@ -154,13 +154,17 @@
           :collapse-label="t('common.collapse')"
           class="max-w-3xl"
         >
-          <Text size="sm" class="leading-relaxed whitespace-pre-line text-fg/85">{{
-            summary
-          }}</Text>
+          <Text size="sm" class="leading-relaxed whitespace-pre-line text-fg/85"
+            ><Center
+              v-if="lightNovel.summary_cn && lightNovel.summary_cn_machine"
+              inline
+              as="span"
+              data-nosnippet
+              class="me-2 h-lh align-top"
+              ><Tag>{{ t('common.machineTranslation') }}</Tag></Center
+            >{{ summary }}</Text
+          >
         </LineClamp>
-        <Tag v-if="lightNovel.summary_cn && lightNovel.summary_cn_machine" class="self-start">
-          {{ t('common.machineTranslation') }}
-        </Tag>
         <LightNovelHeroCta
           :light-novel-id="lightNovel.id"
           :title="title"
