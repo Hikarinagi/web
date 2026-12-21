@@ -27,6 +27,7 @@ describe('book page meta outside a Nuxt instance', () => {
           id: 1,
           name: '銀河英雄伝説',
           name_cn: '银河英雄传说',
+          other_names: ['Legend of the Galactic Heroes', '銀河英雄傳說'],
           total_volumes: 10,
           publication_status: 'COMPLETED',
           summary: null,
@@ -78,7 +79,7 @@ describe('book page meta outside a Nuxt instance', () => {
       t as never,
     )
 
-    expect(novel.title).toBe('「银河英雄传说」田中芳樹 轻小说')
+    expect(novel.title).toBe('银河英雄传说（銀河英雄伝説、銀河英雄傳說）轻小说')
     expect(novel.description.at(-1)).toContain('共 10 卷，已完结')
     expect(manga.title).toBe('「剑风传奇」三浦建太郎 漫画')
     expect(manga.description.at(-1)).toContain('单行本 2 卷，中断')

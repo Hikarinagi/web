@@ -1,7 +1,7 @@
 import type { LightNovelPageData } from '~~/server/api/pages/light-novels/[id].get'
 import { getLightNovelTitle } from '~/utils/media/light-novel'
 import { publicationStatusLabel } from '~/features/entry/status'
-import { breadcrumbNode, ratingNode } from './shared'
+import { breadcrumbNode, ratingNode, workTitle } from './shared'
 import { zhText } from '~/utils/seo'
 import type { translate } from '~/utils/i18n'
 
@@ -37,7 +37,8 @@ export function lightNovelSeo(data: LightNovelPageData, t: typeof translate) {
 
   const book: Record<string, unknown> = { '@type': 'Book' }
   book.name = name
-  if (ln.name_cn && ln.name && ln.name_cn !== ln.name) book.alternateName = ln.name
+  const otherNames = [...new Set([ln.name, ...ln.other_names])].filter(other => other !== name)
+  if (otherNames.length) book.alternateName = otherNames
   if (author) book.author = { '@type': 'Person', name: author }
   if (bunko) book.publisher = { '@type': 'Organization', name: bunko }
   if (ln.publication_date) book.datePublished = ln.publication_date.slice(0, 10)
@@ -45,11 +46,12 @@ export function lightNovelSeo(data: LightNovelPageData, t: typeof translate) {
   if (rating) book.aggregateRating = rating
 
   return {
-    title: t('seo.lightNovel.title', {
+    title: workTitle(
+      t,
       name,
-      author: author ? `${author} ` : '',
-      read: readable ? t('common.readOnline') : '',
-    }),
+      [ln.name, ln.other_names.find(alias => alias !== name && zhText(alias))],
+      readable ? t('seo.lightNovel.titleReadable') : t('seo.lightNovel.title'),
+    ),
     headerTitle: name,
     description: [zhText(ln.summary_cn), zhText(ln.summary), fallbackDesc],
     schema: [

@@ -1,6 +1,5 @@
 import type { GalgameDownloadsPageData } from '~~/server/api/pages/galgames/[id]/downloads.get'
-import { breadcrumbNode } from './shared'
-import { zhText } from '~/utils/seo'
+import { breadcrumbNode, workTitle } from './shared'
 import type { translate } from '~/utils/i18n'
 
 export function galgameDownloadSeo(data: GalgameDownloadsPageData, t: typeof translate) {
@@ -26,9 +25,9 @@ export function galgameDownloadSeo(data: GalgameDownloadsPageData, t: typeof tra
   })
 
   return {
-    title: t('seo.galgameDownload.title', { name }),
+    title: workTitle(t, name, [g.origin_title], t('seo.galgameDownload.title')),
     headerTitle: t('seo.galgameDownload.headerTitle', { name }),
-    description: [zhText(g.trans_intro), fallbackDesc],
+    description: fallbackDesc,
     schema: [
       breadcrumbNode([
         { name: t('seo.home'), item: '/' },

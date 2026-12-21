@@ -1,5 +1,5 @@
 import type { GalgamePageData } from '~~/server/api/pages/galgames/[id].get'
-import { breadcrumbNode, ratingNode } from './shared'
+import { breadcrumbNode, ratingNode, workTitle } from './shared'
 import { zhText } from '~/utils/seo'
 import type { translate } from '~/utils/i18n'
 
@@ -33,8 +33,12 @@ export function galgameSeo(data: GalgamePageData, t: typeof translate) {
     download: downloadText,
   })
 
+  const aliases =
+    data.facts.find(fact => fact.property === 'ALIAS')?.values.map(value => value.text) ?? []
+  const otherNames = [...new Set([g.origin_title, ...aliases])].filter(other => other !== name)
+
   const videoGame: Record<string, unknown> = { '@type': 'VideoGame', name }
-  if (g.trans_title && g.trans_title !== g.origin_title) videoGame.alternateName = g.origin_title
+  if (otherNames.length) videoGame.alternateName = otherNames
   if (g.origin_lang) videoGame.inLanguage = g.origin_lang
   if (g.release_date) videoGame.datePublished = g.release_date.slice(0, 10)
   if (g.platforms.length) videoGame.gamePlatform = g.platforms
@@ -44,11 +48,12 @@ export function galgameSeo(data: GalgamePageData, t: typeof translate) {
   if (rating) videoGame.aggregateRating = rating
 
   return {
-    title: t('seo.galgame.title', {
+    title: workTitle(
+      t,
       name,
-      developer: developer ? `${developer} ` : '',
-      download: hasDownload ? t('seo.galgame.titleDownload') : '',
-    }),
+      [g.origin_title, aliases.find(alias => alias !== name && zhText(alias))],
+      t('seo.galgame.title'),
+    ),
     headerTitle: name,
     description: [zhText(g.trans_intro), zhText(g.origin_intro), fallbackDesc],
     schema: [

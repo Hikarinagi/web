@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { Heading, Inline, Link, Section, Stack, Text } from '@hina-ui/vue'
+  import { Inline, Link, Section, Stack, Text } from '@hina-ui/vue'
   import { ArrowLeft } from '@lucide/vue'
   import { NuxtLink } from '#components'
   import type { GalgamePageData } from '~~/server/api/pages/galgames/[id].get'
@@ -53,7 +53,7 @@
         preload
         class="h-28 w-auto shrink-0 overflow-hidden rounded-md shadow-lg ring-1 ring-fg/10"
       />
-      <Stack gap="xs" class="min-w-0">
+      <Stack as="h1" gap="xs" class="min-w-0">
         <Link
           :as="NuxtLink"
           :to="`/galgames/${galgame.id}`"
@@ -64,9 +64,9 @@
           <ArrowLeft class="size-3.5 shrink-0" />
           <Text as="span" size="sm" truncate class="text-inherit">{{ title }}</Text>
         </Link>
-        <Heading :level="1" class="text-3xl leading-tight font-bold tracking-tight">
+        <Text as="span" class="text-3xl leading-tight font-bold tracking-tight text-fg">
           {{ heading }}
-        </Heading>
+        </Text>
       </Stack>
     </Inline>
   </Section>

@@ -7,6 +7,10 @@ export default {
   galgameAndLightNovel: 'Galgame・轻小说',
   galgameCount: '{count} 部 Galgame',
   lightNovelCount: '{count} 部轻小说',
+  title: {
+    plain: '{name} {suffix}',
+    named: '{name}（{others}）{suffix}',
+  },
   article: {
     description: '{by}{kind}「{title}」。在 Hikarinagi 阅读这篇{kind}，和大家一起参与讨论吧！',
   },
@@ -28,8 +32,7 @@ export default {
     released: '，{year} 年发售',
     download: '，提供资源下载',
     description: '{head}{released}。在 Hikarinagi 查看游戏介绍、角色CV、Staff 和玩家评分{download}',
-    title: '「{name}」{developer}Galgame 角色・CV・评分{download}',
-    titleDownload: '・资源下载',
+    title: 'Galgame 介绍与评分',
   },
   galgameDownload: {
     maker: '{developer}的',
@@ -37,7 +40,7 @@ export default {
     platforms: '，支持 {platforms} 平台',
     description:
       '「{name}」{maker}Galgame 资源下载{files}{platforms}。资源由 Shionlib 提供，可前往 Shionlib 下载',
-    title: '「{name}」Galgame 资源下载',
+    title: 'Galgame 下载',
     headerTitle: '{name} 资源下载',
   },
   lightNovel: {
@@ -45,7 +48,8 @@ export default {
     byPlain: '是一部轻小说',
     readable: '免费在线阅读，',
     description: '「{name}」{by}{meta}。在 Hikarinagi {read}查看角色、评分与各卷发售信息',
-    title: '「{name}」{author}轻小说{read}',
+    title: '轻小说',
+    titleReadable: '轻小说在线阅读',
   },
   lightNovelVolume: {
     readable: '免费在线阅读本卷，',
