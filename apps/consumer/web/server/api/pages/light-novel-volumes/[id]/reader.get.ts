@@ -25,12 +25,15 @@ async function handler(event: H3Event) {
   const volume = await fetchBackendData(event, '/api/v3/light-novel-volumes/{id}', {
     path: { id },
   })
-  const [light_novel, sets, reader] = await Promise.all([
+  const [light_novel, sets, reader, outline] = await Promise.all([
     fetchBackendData(event, '/api/v3/light-novels/{id}', { path: { id: volume.series_id } }),
     fetchBackendData(event, '/api/v3/light-novels/{id}/sets', {
       path: { id: volume.series_id },
     }),
     readerState(event, id, volume.series_id),
+    fetchBackendData(event, '/api/v3/light-novel-volumes/{id}/outline', { path: { id } }).catch(
+      () => [],
+    ),
   ])
   const volumes =
     sets.find(item => item.volumes.some(entry => entry.id === volume.id))?.volumes ??
@@ -38,7 +41,7 @@ async function handler(event: H3Event) {
       path: { id: volume.series_id },
     }))
 
-  return { volume, light_novel, volumes, reader }
+  return { volume, light_novel, volumes, reader, outline }
 }
 
 export type LightNovelVolumeReaderPageData = Awaited<ReturnType<typeof handler>>

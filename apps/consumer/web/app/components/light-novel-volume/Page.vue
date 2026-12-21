@@ -88,6 +88,14 @@
           </LineClamp>
           <WorkIntro v-else :edit-to="getRevisionEditPath('light-novel-volume', volumeId)" />
         </Stack>
+        <Stack v-if="data.outline.length" gap="md">
+          <EntrySectionHead
+            id="outline"
+            :title="t('lightNovel.outline.title')"
+            :count="data.outline.length"
+          />
+          <LightNovelOutlineList :volume-id="volumeId" :chapters="data.outline" />
+        </Stack>
         <Stack v-if="data.volumes.length" gap="md">
           <LightNovelVolumeSeriesStrip
             :volumes="data.volumes"

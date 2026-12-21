@@ -10677,6 +10677,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/light-novel-volumes/{id}/outline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["LightNovelVolumeController_getOutline"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/light-novel-volumes/{id}/rate": {
         parameters: {
             query?: never;
@@ -10989,6 +11005,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["LightNovelController_getHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/light-novels/{id}/outline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["LightNovelController_getOutline"];
         put?: never;
         post?: never;
         delete?: never;
@@ -23659,6 +23691,10 @@ export interface components {
             /** @description Volume IDs */
             ids: number[];
         };
+        EpubChapterDto: {
+            depth: number;
+            title: string;
+        };
         EpubCorrectionDto: {
             /** Format: date-time */
             created_at: string;
@@ -25810,6 +25846,10 @@ export interface components {
             readable: boolean;
             /** @description Volume count */
             volume_count: number;
+        };
+        LightNovelOutlineDto: {
+            chapters: components["schemas"]["EpubChapterDto"][];
+            volume_id: number;
         };
         LightNovelPeopleRelationDto: {
             /** @description New role or relation code */
@@ -55202,6 +55242,27 @@ export interface operations {
             };
         };
     };
+    LightNovelVolumeController_getOutline: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EpubChapterDto"][];
+                };
+            };
+        };
+    };
     CurrentUserLightNovelVolumeRateController_getMine: {
         parameters: {
             query?: never;
@@ -55725,6 +55786,27 @@ export interface operations {
                         items: components["schemas"]["HistoryRowDto"][];
                         meta: components["schemas"]["PageMetaDto"];
                     };
+                };
+            };
+        };
+    };
+    LightNovelController_getOutline: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LightNovelOutlineDto"][];
                 };
             };
         };

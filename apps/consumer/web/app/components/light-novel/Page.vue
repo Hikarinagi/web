@@ -103,6 +103,13 @@
         <Stack v-if="shelf.some(group => group.items.length)" gap="md">
           <LightNovelShelf :groups="shelf" :progress="data.progress" />
         </Stack>
+        <Stack v-if="data.outline.length" gap="md">
+          <LightNovelOutlineSection
+            :outline="data.outline"
+            :volumes="data.volumes"
+            :progress="data.progress"
+          />
+        </Stack>
         <Stack v-if="characters.length" gap="md"
           ><EntryCharacters
             :characters="characters"

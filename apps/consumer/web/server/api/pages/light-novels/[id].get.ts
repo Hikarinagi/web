@@ -21,6 +21,7 @@ async function handler(event: H3Event) {
     my_rate,
     favorite,
     progress,
+    outline,
   ] = await Promise.all([
     fetchBackendData(event, '/api/v3/light-novels/{id}', { path: { id } }),
     fetchBackendData(event, '/api/v3/light-novels/{id}/volumes', { path: { id } }),
@@ -47,6 +48,7 @@ async function handler(event: H3Event) {
     fetchBackendData(event, '/api/v3/reader/light-novels/{light_novel_id}/progress', {
       path: { light_novel_id: id },
     }).catch(() => null),
+    fetchBackendData(event, '/api/v3/light-novels/{id}/outline', { path: { id } }).catch(() => []),
   ])
 
   const worksOf = (relation: 'author' | 'illustrator') => {
@@ -78,6 +80,7 @@ async function handler(event: H3Event) {
     my_rate,
     favorite,
     progress,
+    outline,
     author_works,
     illustrator_works,
   }

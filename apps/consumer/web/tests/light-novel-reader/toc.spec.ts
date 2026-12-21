@@ -1,6 +1,6 @@
 import type { Reader, TocEntry } from '@ritojs/core'
 import { describe, expect, it } from 'vitest'
-import { rowAt, spineIndexOf, tocRows } from '~/features/light-novel-reader/toc'
+import { rowAt, rowOf, spineIndexOf, tocRows } from '~/features/light-novel-reader/toc'
 
 const entry = (label: string, href: string, children: TocEntry[] = []): TocEntry => ({
   label,
@@ -68,6 +68,47 @@ describe('rowAt', () => {
     expect(rowAt(rows, 6)?.label).toBe('一')
     expect(rowAt(rows, 25)?.label).toBe('二')
     expect(rowAt(rows, 43)?.label).toBe('后记')
+  })
+})
+
+describe('rowOf', () => {
+  const rows = tocRows(
+    {
+      toc: [
+        entry('插图', 'Text/insert1.xhtml'),
+        entry('第一章', 'Text/ch1.xhtml'),
+        entry('插图', 'Text/insert2.xhtml'),
+        entry('后记', 'Text/afterword.xhtml'),
+      ],
+    } as unknown as Reader,
+    false,
+  )
+
+  it('takes the row at the index when its label matches the title', () => {
+    expect(rowOf(rows, 2, '插图')).toBe(rows[2])
+    expect(rowOf(rows, 1, '第一章')).toBe(rows[1])
+  })
+
+  it('falls back to the first row with the same title when the index points elsewhere', () => {
+    expect(rowOf(rows, 1, '插图')).toBe(rows[0])
+    expect(rowOf(rows, 0, '后记')).toBe(rows[3])
+  })
+
+  it('ignores whitespace around the title and the label', () => {
+    expect(rowOf(rows, 3, '  后记 ')).toBe(rows[3])
+    const padded = rows.map(row => ({ ...row, label: ` ${row.label} ` }))
+    expect(rowOf(padded, 1, '第一章')).toBe(padded[1])
+    expect(rowOf(padded, 0, ' 后记')).toBe(padded[3])
+  })
+
+  it('returns undefined when no row has the title', () => {
+    expect(rowOf(rows, 0, '序章')).toBeUndefined()
+    expect(rowOf([], 0, '插图')).toBeUndefined()
+  })
+
+  it('searches by title when the index is out of range', () => {
+    expect(rowOf(rows, 10, '后记')).toBe(rows[3])
+    expect(rowOf(rows, 10, '序章')).toBeUndefined()
   })
 })
 

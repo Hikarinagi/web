@@ -24310,6 +24310,21 @@
         ],
         "type": "object"
       },
+      "EpubChapterDto": {
+        "properties": {
+          "depth": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "depth"
+        ],
+        "type": "object"
+      },
       "EpubCorrectionDto": {
         "properties": {
           "created_at": {
@@ -32644,6 +32659,24 @@
           "latest_volume_date",
           "readable",
           "rating"
+        ],
+        "type": "object"
+      },
+      "LightNovelOutlineDto": {
+        "properties": {
+          "chapters": {
+            "items": {
+              "$ref": "#/components/schemas/EpubChapterDto"
+            },
+            "type": "array"
+          },
+          "volume_id": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "volume_id",
+          "chapters"
         ],
         "type": "object"
       },
@@ -105767,6 +105800,39 @@
         ]
       }
     },
+    "/api/v3/light-novel-volumes/{id}/outline": {
+      "get": {
+        "operationId": "LightNovelVolumeController_getOutline",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/EpubChapterDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "LightNovelVolume"
+        ]
+      }
+    },
     "/api/v3/light-novel-volumes/{id}/rate": {
       "delete": {
         "operationId": "CurrentUserLightNovelVolumeRateController_withdraw",
@@ -106807,6 +106873,39 @@
                     "meta"
                   ],
                   "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "LightNovel"
+        ]
+      }
+    },
+    "/api/v3/light-novels/{id}/outline": {
+      "get": {
+        "operationId": "LightNovelController_getOutline",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/LightNovelOutlineDto"
+                  },
+                  "type": "array"
                 }
               }
             },

@@ -42,6 +42,13 @@ export function rowAt(rows: readonly TocRow[], page: number) {
   return found
 }
 
+export function rowOf(rows: readonly TocRow[], index: number, title: string) {
+  const wanted = title.trim()
+  const row = rows[index]
+  if (row && row.label.trim() === wanted) return row
+  return rows.find(other => other.label.trim() === wanted)
+}
+
 export function spineIndexOf(reader: Reader, href: string | undefined) {
   if (!href) return undefined
   const index = [...reader.manifestHrefMap.values()].indexOf(href)

@@ -66,4 +66,8 @@ export default {
     collection: 'EPUB 合集',
     read: '阅读 {format}',
   },
+  outline: {
+    title: '目录',
+    volume: '选择分卷',
+  },
 }

@@ -21,6 +21,7 @@
   import { useReaderSettings } from '~/features/light-novel-reader/useReaderSettings'
   import { useReaderShell } from '~/features/light-novel-reader/useReaderShell'
   import { useReaderSync } from '~/features/light-novel-reader/useReaderSync'
+  import { useReaderTocLink } from '~/features/light-novel-reader/useReaderTocLink'
   import { useReaderTour } from '~/features/light-novel-reader/useReaderTour'
   import { getLightNovelTitle, getLightNovelVolumeTitle } from '~/utils/media/light-novel'
 
@@ -143,6 +144,8 @@
     engine.goToEntry(row.entry)
     shell.settle()
   }
+
+  useReaderTocLink({ engine, location, outline: () => props.data.outline, goTo })
 
   const resume = useReaderResume({ volumeId: () => props.data.volume.id, engine, location })
   const selection = useReaderSelection(engine, host)
