@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { Select } from '@hina-ui/vue'
+  import { Tabs, TabsList, TabsTrigger } from '@hina-ui/vue'
   import type { LightNovelPageData } from '~~/server/api/pages/light-novels/[id].get'
   import { getLightNovelVolumeLabel, getLightNovelVolumeTitle } from '~/utils/media/light-novel'
 
@@ -18,36 +18,32 @@
       const label =
         getLightNovelVolumeLabel({ ...volume, volume_set: null }) ??
         getLightNovelVolumeTitle(volume)
-      return [{ ...entry, label }]
+      return [{ ...entry, value: String(entry.volume_id), label }]
     }),
   )
-  const options = computed(() =>
-    entries.value.map(entry => ({ value: entry.volume_id, label: entry.label })),
-  )
   const selected = ref(
-    entries.value.find(entry => entry.volume_id === props.progress?.continue_volume_id)
-      ?.volume_id ?? entries.value[0]?.volume_id,
+    entries.value.find(entry => entry.volume_id === props.progress?.continue_volume_id)?.value ??
+      entries.value[0]?.value,
+  )
+  const count = computed(
+    () => entries.value.find(entry => entry.value === selected.value)?.chapters.length,
   )
 </script>
 
 <template>
   <template v-if="entries.length">
-    <EntrySectionHead id="outline" :title="t('lightNovel.outline.title')">
-      <template #actions>
-        <Select
-          v-if="entries.length > 1"
-          v-model="selected"
-          :options="options"
-          size="sm"
-          :aria-label="t('lightNovel.outline.volume')"
-          class="w-40"
-        />
-      </template>
-    </EntrySectionHead>
+    <EntrySectionHead id="outline" :title="t('lightNovel.outline.title')" :count="count" />
+    <Tabs v-if="entries.length > 1" v-model="selected">
+      <TabsList :label="t('lightNovel.outline.volume')">
+        <TabsTrigger v-for="entry in entries" :key="entry.value" :value="entry.value">
+          {{ entry.label }}
+        </TabsTrigger>
+      </TabsList>
+    </Tabs>
     <LightNovelOutlineList
       v-for="entry in entries"
-      v-show="entry.volume_id === selected"
-      :key="entry.volume_id"
+      v-show="entry.value === selected"
+      :key="entry.value"
       :volume-id="entry.volume_id"
       :chapters="entry.chapters"
     />

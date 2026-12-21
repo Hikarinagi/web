@@ -23693,6 +23693,8 @@ export interface components {
         };
         EpubChapterDto: {
             depth: number;
+            /** @description Position of the entry in the full table of contents of the file, counted from 0; kept as is when cover, contents and credits entries are left out */
+            index: number;
             title: string;
         };
         EpubCorrectionDto: {

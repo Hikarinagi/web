@@ -1,50 +1,48 @@
 <script setup lang="ts">
-  import { Button as HnButton, Grid, Stack, Text } from '@hina-ui/vue'
-  import type { LightNovelPageData } from '~~/server/api/pages/light-novels/[id].get'
+  import { Grid, NavLink, Text } from '@hina-ui/vue'
+  import type { ApiData } from '@hikarinagi/api-contract/v3'
 
   defineOptions({ name: 'LightNovelOutlineList' })
   const props = defineProps<{
     volumeId: number
-    chapters: LightNovelPageData['outline'][number]['chapters']
+    chapters: ApiData<'/api/v3/light-novel-volumes/{id}/outline', 'get'>
   }>()
 
-  const { t } = useLocaleText()
-  const COLLAPSED = 12
-  const open = ref(false)
-  const read = (index: number) =>
-    navigateTo(`/light-novel-volumes/${props.volumeId}/read?toc=${index}`, {
+  const { requireLogin } = useAuthGate()
+  const read = (index: number) => {
+    if (!requireLogin()) return
+    void navigateTo(`/light-novel-volumes/${props.volumeId}/read?toc=${index}`, {
       open: { target: '_blank' },
     })
+  }
 </script>
 
 <template>
-  <Stack gap="sm">
-    <Grid :cols="1" class="gap-x-6 gap-y-1 sm:grid-cols-2">
-      <Button
-        v-for="(chapter, index) in chapters"
-        v-show="open || index < COLLAPSED"
-        :key="index"
-        variant="link"
-        tone="neutral"
-        size="sm"
-        login-required
-        class="max-w-full justify-self-start"
-        :class="chapter.depth > 1 ? 'pl-4' : undefined"
-        @click="read(index)"
-      >
-        <Text as="span" size="inherit" tone="inherit" weight="inherit" truncate>
-          {{ chapter.title }}
-        </Text>
-      </Button>
-    </Grid>
-    <HnButton
-      v-if="chapters.length > COLLAPSED"
-      variant="link"
-      size="sm"
-      class="self-start"
-      @click="open = !open"
+  <Grid
+    :cols="1"
+    gap="none"
+    class="gap-x-6 sm:auto-cols-fr sm:grid-flow-col sm:grid-rows-(--rows-2) lg:grid-rows-(--rows-3)"
+    :style="{
+      '--rows-2': `repeat(${Math.ceil(chapters.length / 2)}, auto)`,
+      '--rows-3': `repeat(${Math.ceil(chapters.length / 3)}, auto)`,
+    }"
+  >
+    <NavLink
+      v-for="(chapter, order) in chapters"
+      :key="chapter.index"
+      as="button"
+      type="button"
+      class="text-fg"
+      @click="read(chapter.index)"
     >
-      {{ open ? t('common.collapse') : t('common.expand') }}
-    </HnButton>
-  </Stack>
+      <template #icon>
+        <Text as="span" size="sm" tone="faint" class="tabular-nums" aria-hidden="true">
+          {{ String(order + 1).padStart(2, '0') }}
+        </Text>
+      </template>
+      <Text as="span" size="inherit" tone="inherit" :class="chapter.depth > 1 ? 'ps-4' : undefined">
+        {{ chapter.title }}
+      </Text>
+    </NavLink>
+  </Grid>
 </template>
