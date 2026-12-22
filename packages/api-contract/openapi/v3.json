@@ -60915,6 +60915,13 @@
       },
       "RunMetricsDto": {
         "properties": {
+          "absent": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Tool calls by tool that found the page, record, entry or clause did not exist, a normal answer and no failure; absent from runs recorded before results had kinds",
+            "type": "object"
+          },
           "calls": {
             "additionalProperties": {
               "type": "number"
@@ -60928,10 +60935,25 @@
             "description": "Times the context was condensed",
             "type": "number"
           },
+          "fault": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Tool calls by tool that failed on a site, the tools host or the program; absent from runs recorded before results had kinds",
+            "type": "object"
+          },
+          "invalid": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Tool calls by tool that did not fit the definition of the tool or were refused by a rule; absent from runs recorded before results had kinds",
+            "type": "object"
+          },
           "refused": {
             "additionalProperties": {
               "type": "number"
             },
+            "description": "Failed tool calls by tool: invalid calls and faults; a lookup that found nothing is not a failure",
             "type": "object"
           },
           "review_issues": {

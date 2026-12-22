@@ -33247,12 +33247,25 @@ export interface components {
             id: number;
         };
         RunMetricsDto: {
+            /** @description Tool calls by tool that found the page, record, entry or clause did not exist, a normal answer and no failure; absent from runs recorded before results had kinds */
+            absent?: {
+                [key: string]: number;
+            };
             calls: {
                 [key: string]: number;
             };
             citations_failed: number;
             /** @description Times the context was condensed */
             condensed: number;
+            /** @description Tool calls by tool that failed on a site, the tools host or the program; absent from runs recorded before results had kinds */
+            fault?: {
+                [key: string]: number;
+            };
+            /** @description Tool calls by tool that did not fit the definition of the tool or were refused by a rule; absent from runs recorded before results had kinds */
+            invalid?: {
+                [key: string]: number;
+            };
+            /** @description Failed tool calls by tool: invalid calls and faults; a lookup that found nothing is not a failure */
             refused: {
                 [key: string]: number;
             };
