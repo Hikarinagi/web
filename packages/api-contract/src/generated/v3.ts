@@ -36700,7 +36700,7 @@ export interface components {
             /** @description Key of the rule */
             key: string;
             min_days: number;
-            /** @description Conditions not met: replay, no completed replay with these parameters, ttl_hours aside, spans min_days and ends within fresh_days; false_rate, more of its hits were found normal than the category allows; reviews, fewer of its hits of unknown standing were reviewed than required. A replay that hit nothing has no false rate and passes */
+            /** @description Conditions not met: replay, no completed replay with these parameters, ttl_hours aside, spans min_days of complete records and ends within fresh_days; false_rate, more of its hits were found normal than the category allows; reviews, fewer of its hits of unknown standing were reviewed than required. A replay that hit nothing has no false rate and passes */
             missing: components["schemas"]["RiskPromotionGap"][];
             /** @description Of them, those known as normal or reviewed and found normal */
             normal: number;
@@ -36710,8 +36710,8 @@ export interface components {
             };
             /** @description Whether the rule may be switched to enforce */
             ready: boolean;
-            /** @description Whole days the longest completed replay with these parameters that ends within fresh_days spans; 0 without one */
-            replay_days: number;
+            /** @description Most whole days a completed replay with these parameters that ends within fresh_days spans, counted from when every action began to be recorded; null without such a replay */
+            replay_days: number | null;
             /** @description The latest replay that qualifies by parameters, span and age */
             replay_id: number | null;
             /** @description Of them, those reviewed */
@@ -36722,7 +36722,7 @@ export interface components {
             unknown: number;
         };
         /**
-         * @description Conditions not met: replay, no completed replay with these parameters, ttl_hours aside, spans min_days and ends within fresh_days; false_rate, more of its hits were found normal than the category allows; reviews, fewer of its hits of unknown standing were reviewed than required. A replay that hit nothing has no false rate and passes
+         * @description Conditions not met: replay, no completed replay with these parameters, ttl_hours aside, spans min_days of complete records and ends within fresh_days; false_rate, more of its hits were found normal than the category allows; reviews, fewer of its hits of unknown standing were reviewed than required. A replay that hit nothing has no false rate and passes
          * @enum {string}
          */
         RiskPromotionGap: "replay" | "false_rate" | "reviews";

@@ -353,7 +353,7 @@ export const notification = {
       consume: {
         rhythm: '打开内容的间隔过于均匀',
         unattended: '大量阅读而无阅读进度',
-        velocity: '内容消费过快',
+        velocity: '打开轻小说过于频繁',
       },
       challenge: {
         unsolved: '始终未通过安全验证',

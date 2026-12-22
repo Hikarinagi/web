@@ -68016,7 +68016,7 @@
             "type": "number"
           },
           "missing": {
-            "description": "Conditions not met: replay, no completed replay with these parameters, ttl_hours aside, spans min_days and ends within fresh_days; false_rate, more of its hits were found normal than the category allows; reviews, fewer of its hits of unknown standing were reviewed than required. A replay that hit nothing has no false rate and passes",
+            "description": "Conditions not met: replay, no completed replay with these parameters, ttl_hours aside, spans min_days of complete records and ends within fresh_days; false_rate, more of its hits were found normal than the category allows; reviews, fewer of its hits of unknown standing were reviewed than required. A replay that hit nothing has no false rate and passes",
             "items": {
               "$ref": "#/components/schemas/RiskPromotionGap"
             },
@@ -68038,7 +68038,8 @@
             "type": "boolean"
           },
           "replay_days": {
-            "description": "Whole days the longest completed replay with these parameters that ends within fresh_days spans; 0 without one",
+            "description": "Most whole days a completed replay with these parameters that ends within fresh_days spans, counted from when every action began to be recorded; null without such a replay",
+            "nullable": true,
             "type": "number"
           },
           "replay_id": {
@@ -68080,7 +68081,7 @@
         "type": "object"
       },
       "RiskPromotionGap": {
-        "description": "Conditions not met: replay, no completed replay with these parameters, ttl_hours aside, spans min_days and ends within fresh_days; false_rate, more of its hits were found normal than the category allows; reviews, fewer of its hits of unknown standing were reviewed than required. A replay that hit nothing has no false rate and passes",
+        "description": "Conditions not met: replay, no completed replay with these parameters, ttl_hours aside, spans min_days of complete records and ends within fresh_days; false_rate, more of its hits were found normal than the category allows; reviews, fewer of its hits of unknown standing were reviewed than required. A replay that hit nothing has no false rate and passes",
         "enum": [
           "replay",
           "false_rate",
