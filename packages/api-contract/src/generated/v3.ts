@@ -20979,13 +20979,13 @@ export interface components {
             detail: string | null;
             error_kind: components["schemas"]["AiErrorKind"] | null;
             /**
-             * @description Only what a person must and can fix, most blocking first; a site the bot cannot open for a while is not one, the bot retries or goes another way. BUDGET: today the bots spent the daily cap, so no new session or turn starts until tomorrow (Beijing time), changed with PUT admin/wiki/settings/sessions; TOOLS: a service the bots work through is down and has to be brought back on its host: the browser or the code sandbox of the bot tools host failed two health checks in a row, or the page rendering service fails and every session waits for it; MODEL: the model route of a bot cannot be used or its last call failed, fixed on the model routes of its AI scene
+             * @description Only what a person must and can fix, most blocking first; a site the bot cannot open for a while is not one, the bot retries or goes another way. BUDGET: today the bots spent the daily cap, so no new session or turn starts until tomorrow (Beijing time), changed with PUT admin/wiki/settings/sessions; TOOLS: a service the bots work through is down and has to be brought back on its host: the browser or the code sandbox of the bot tools host failed two health checks in a row, no page opens through the exit the bots reach other sites by (egress), the nodes of that exit have not been refreshed for over two days and will leave it down once they stop working (egress_nodes), or the page rendering service fails and every session waits for it; MODEL: the model route of a bot cannot be used or its last call failed, fixed on the model routes of its AI scene
              * @enum {string}
              */
             kind: "BUDGET" | "TOOLS" | "MODEL";
             /** @description BUDGET: USD spent today */
             spent_usd: number | null;
-            /** @description MODEL: the AI scene; TOOLS: the service, browser, sandbox or render */
+            /** @description MODEL: the AI scene; TOOLS: the service, browser, sandbox, egress, egress_nodes or render */
             target: string | null;
         };
         BotItemDto: {

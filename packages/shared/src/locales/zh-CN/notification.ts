@@ -308,6 +308,16 @@ export const notification = {
       fault:
         '渲染服务 {base} 故障：最近 {minutes} 分钟内 {attempts} 次渲染请求中有 {failures} 次因渲染服务本身失败，最多的错误为 {top}（{count} 次），判定于 {stamp}。',
     },
+    tools: {
+      browser:
+        '工具机上的浏览器无法使用，维基机器人因此无法打开网页。错误信息：{failure}。判定于 {stamp}。',
+      sandbox:
+        '工具机上的代码沙箱无法使用，维基机器人因此无法运行代码。错误信息：{failure}。判定于 {stamp}。',
+      egress:
+        '工具机的日本出口已中断，维基机器人因此无法打开外部网页。错误信息：{failure}。判定于 {stamp}。',
+      egress_nodes:
+        '工具机的日本出口节点已超过两天未能刷新，现有节点失效后，维基机器人将无法打开外部网页。错误信息：{failure}。判定于 {stamp}。',
+    },
   },
   lottery: {
     won: {

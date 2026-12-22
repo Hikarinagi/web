@@ -279,6 +279,10 @@
     "count": "argument",
     "stamp": "argument"
   },
+  "apm.tools.browser": { "failure": "argument", "stamp": "argument" },
+  "apm.tools.sandbox": { "failure": "argument", "stamp": "argument" },
+  "apm.tools.egress": { "failure": "argument", "stamp": "argument" },
+  "apm.tools.egress_nodes": { "failure": "argument", "stamp": "argument" },
   "lottery.won.title": { "lottery_title": "argument", "tier": "argument" },
   "lottery.won.prize": { "prize_name": "argument" },
   "lottery.won.claim": { "claim_by": "date" },
