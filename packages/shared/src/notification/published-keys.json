@@ -385,6 +385,8 @@
   "risk.weekly.rule": { "rule": "argument", "count": "argument" },
   "risk.weekly.link": { "url": "argument" },
   "risk.restricted.title": {},
+  "risk.warned.title": {},
+  "risk.warned.reason": { "reason": "argument" },
   "review.reason.bundle": {},
   "review.reason.chinese_script": {},
   "review.reason.unsettled": {},

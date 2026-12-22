@@ -464,5 +464,6 @@ export const notification = {
       link: '查看：{url}',
     },
     restricted: { title: '你的账号已被管理员限制' },
+    warned: { title: '你的账号收到管理员的警告', reason: '原因：{reason}' },
   },
 } as const

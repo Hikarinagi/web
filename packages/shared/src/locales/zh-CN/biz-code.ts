@@ -289,4 +289,5 @@ export const bizCode = {
   [HIKARI_BIZ_CODE.RISK_CHALLENGE_REQUIRED]: '请先完成安全验证再继续操作',
   [HIKARI_BIZ_CODE.RISK_UNAVAILABLE]: '暂时无法完成，请稍后再试',
   [HIKARI_BIZ_CODE.RISK_RULE_UNPROVEN]: '该规则尚未通过历史回放的检验，暂不能设为生效',
+  [HIKARI_BIZ_CODE.RISK_RULE_RETIRED]: '产生这条命中的规则已经删除，只能驳回，不能确认',
 } as const satisfies Record<HikariBizCode, string>

@@ -1637,6 +1637,662 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/integrity/cases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityCaseController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/cases/appeal/{id}/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["IntegrityCaseController_appeal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/cases/content/retry-failed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["IntegrityCaseController_retryFailed"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/cases/content/{id}/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["IntegrityCaseController_content"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/cases/counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityCaseController_counts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/cases/hit/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityCaseController_hitDetail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/cases/hit/{id}/accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityCaseController_hitAccounts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/cases/hit/{id}/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["IntegrityCaseController_hit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/cases/next": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityCaseController_next"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/cases/report/{id}/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["IntegrityCaseController_report"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/cases/report/{id}/epub-version": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["IntegrityCaseController_epubVersion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/cases/shared/{id}/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["IntegrityCaseController_shared"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/cases/{kind}/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityCaseController_detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/contents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityContentController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/contents/actions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["IntegrityContentController_act"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/contents/{type}/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityContentController_detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/people": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityPersonController_search"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/people/shared": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["IntegrityPersonController_share"];
+        delete: operations["IntegrityPersonController_unshare"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/people/{accountId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityPersonController_detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/people/{accountId}/actions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["IntegrityPersonController_act"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/people/{accountId}/contents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityPersonController_contents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/people/{accountId}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityPersonController_events"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/people/{accountId}/hits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityPersonController_hits"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/people/{accountId}/records": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityPersonController_records"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/records": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityRecordController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/records/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityRecordController_detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/records/{id}/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["IntegrityRecordController_revoke"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityRuleController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/rules/disposition": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityRuleController_disposition"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/rules/lists": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityRuleController_listEntries"];
+        put?: never;
+        post: operations["IntegrityRuleController_addEntry"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/rules/lists/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["IntegrityRuleController_removeEntry"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/rules/moderation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityRuleController_moderation"];
+        put: operations["IntegrityRuleController_setModeration"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/rules/replays": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityRuleController_listReplays"];
+        put?: never;
+        post: operations["IntegrityRuleController_startReplay"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/rules/replays/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityRuleController_replay"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/rules/replays/{id}/hits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityRuleController_replayHits"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/rules/replays/{id}/hits/{hitId}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["IntegrityRuleController_reviewHit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/rules/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["IntegrityRuleController_setSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/rules/thresholds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["IntegrityRuleController_setThresholds"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/rules/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["IntegrityRuleController_setRule"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/rules/{key}/hits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityRuleController_hits"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/rules/{key}/promotion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityRuleController_promotion"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/landing/slides": {
         parameters: {
             query?: never;
@@ -2917,6 +3573,198 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/novel-source/epub-reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminEpubReviewController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/novel-source/epub-reviews/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminEpubReviewController_detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/novel-source/epub-reviews/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminEpubReviewController_approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/novel-source/epub-reviews/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminEpubReviewController_reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/novel-source/epubs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminEpubResourceController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/novel-source/epubs/bulk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminEpubResourceController_bulk"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/novel-source/epubs/duplicates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminEpubResourceController_duplicates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/novel-source/epubs/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminEpubResourceController_overview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/novel-source/epubs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminEpubResourceController_detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/novel-source/epubs/{id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminEpubResourceController_replace"];
+        delete: operations["AdminEpubResourceController_remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/novel-source/epubs/{id}/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminEpubResourceController_reports"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/novel-source/epubs/{id}/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminEpubResourceController_reviews"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/novel-source/pipeline": {
         parameters: {
             query?: never;
@@ -2975,6 +3823,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["AdminNovelSourcePipelineController_resume"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/novel-source/series": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminNovelSeriesController_list"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -3173,6 +4037,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/novel-source/volumes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminNovelVolumeController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/novel-source/volumes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminNovelVolumeController_detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["AdminNovelVolumeController_updateFlags"];
+        trace?: never;
+    };
     "/api/v3/admin/novel-source/works": {
         parameters: {
             query?: never;
@@ -3235,54 +4131,6 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/novel/series": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminNovelSeriesController_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/novel/volumes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminNovelVolumeController_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/novel/volumes/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminNovelVolumeController_detail"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch: operations["AdminNovelVolumeController_updateFlags"];
         trace?: never;
     };
     "/api/v3/admin/platform/analytics": {
@@ -5087,198 +5935,6 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["AdminEmojiContentController_undelete"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/ugc/epub-reviews": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminEpubReviewController_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/ugc/epub-reviews/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminEpubReviewController_detail"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/ugc/epub-reviews/{id}/approve": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminEpubReviewController_approve"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/ugc/epub-reviews/{id}/reject": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminEpubReviewController_reject"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/ugc/epubs": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminEpubResourceController_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/ugc/epubs/bulk": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminEpubResourceController_bulk"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/ugc/epubs/duplicates": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminEpubResourceController_duplicates"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/ugc/epubs/overview": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminEpubResourceController_overview"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/ugc/epubs/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminEpubResourceController_detail"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/ugc/epubs/{id}/file": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminEpubResourceController_replace"];
-        delete: operations["AdminEpubResourceController_remove"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/ugc/epubs/{id}/reports": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminEpubResourceController_reports"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/ugc/epubs/{id}/reviews": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminEpubResourceController_reviews"];
-        put?: never;
-        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -28057,6 +28713,863 @@ export interface components {
         InstantResponseDto: {
             groups: components["schemas"]["InstantGroupDto"][];
         };
+        IntegrityAccountDto: {
+            /** @description Avatar */
+            avatar: components["schemas"]["MediaAssetDto"] | null;
+            /**
+             * Format: date-time
+             * @description When the account registered
+             */
+            created_at: string;
+            /** @description Badges worn now */
+            equipped_badges: components["schemas"]["EquippedBadgeDto"][];
+            /** @description Avatar frame worn now */
+            equipped_frame: components["schemas"]["EquippedFrameDto"] | null;
+            /** @description User ID */
+            id: number;
+            /** @description Username */
+            name: string;
+            /** @description Nickname */
+            nickname: string | null;
+            /**
+             * @description User role
+             * @enum {string}
+             */
+            role: "USER" | "ADMIN" | "SUPER_ADMIN";
+            status: components["schemas"]["UserStatus"];
+        };
+        IntegrityActionCountDto: {
+            action: components["schemas"]["RiskEnforcementAction"];
+            count: number;
+        };
+        IntegrityAppealDecisionDto: {
+            /** @description Sent to the person who appealed */
+            note: string;
+            /** @description Whether to take the enforcement back */
+            upheld: boolean;
+        };
+        /**
+         * @description Kind of wrongdoing; required to ban, and settles what becomes of what the accounts left behind: SPAM voids their content; MULTI_ACCOUNT, RING and MASS_SIGNUP void their ratings, favourites, likes and other signals; under any other kind content stays and signals stop counting
+         * @enum {string}
+         */
+        IntegrityBanCategory: "SPAM" | "MULTI_ACCOUNT" | "RING" | "MASS_SIGNUP" | "SCRAPING" | "AUTOMATION" | "SEXUAL" | "ABUSE" | "VANDALISM" | "MANUAL";
+        IntegrityCaseBriefDto: {
+            /** @description Number of accounts of the person */
+            account_count: number;
+            /** @description Account of the person the case is about */
+            account_id: number;
+            /** @description Accounts of the person, oldest first, at most 200 */
+            accounts: components["schemas"]["IntegrityPersonAccountDto"][];
+            /** @description Where the person stands for every capability: the worst any of its accounts has */
+            capabilities: components["schemas"]["RiskCapabilityDto"][];
+            /** @description Scores of the unexpired evidence of the person by category, counted or not */
+            categories: components["schemas"]["RiskCategoryScoreDto"][];
+            /** @description Past enforcements on the person and its content by action, superseded ones aside */
+            enforced: components["schemas"]["IntegrityActionCountDto"][];
+            /** @description Unexpired evidence on every account of the person, latest first */
+            evidence: components["schemas"]["RiskEvidenceDto"][];
+            principal_id: number | null;
+            /** @description Reports filed against the person or its content */
+            reported: number;
+            standing: components["schemas"]["RiskPrincipalStanding"];
+            /** @description MEMBER_BANNED lasts while a linked account is banned; MANUAL lasts until an admin lifts it */
+            standing_reason: components["schemas"]["RiskPrincipalReason"] | null;
+        };
+        IntegrityCaseClosedDto: {
+            /** Format: date-time */
+            at: string | null;
+            /** @description Admin who decided it; null when the system did */
+            by: components["schemas"]["UserRefDto"] | null;
+            /** @description Note left with the decision */
+            note: string | null;
+            outcome: components["schemas"]["IntegrityCaseOutcome"];
+        };
+        IntegrityCaseCountsDto: {
+            appeal: number;
+            content: number;
+            /** @description Reviews that failed and were followed by no other; a fault of the system, so not listed as cases */
+            failed: number;
+            hit: number;
+            report: number;
+            shared: number;
+        };
+        IntegrityCaseDecidedDto: {
+            /** @description Accounts of a hit the decision could not be carried out on */
+            failed: number[];
+            /** @description Id within its kind: a review, an appeal, a hit, a person for a shared identifier, and for reports the earliest one of the case, written epub-<id> when it is about an EPUB file */
+            id: string;
+            kind: components["schemas"]["IntegrityCaseKind"];
+            /** @description Case to open next; null when none is left */
+            next: components["schemas"]["IntegrityCaseRefDto"] | null;
+            /** @description Accounts a dismissed hit had banned; dismissing does not lift a ban, so they stay banned until unbanned */
+            still_banned: number[];
+        };
+        IntegrityCaseDetailDto: {
+            appeal: components["schemas"]["AppealAdminItemDto"] | null;
+            /** @description How it was decided; null while it is open */
+            closed: components["schemas"]["IntegrityCaseClosedDto"] | null;
+            /** @description The content itself with its surroundings; null when the case is about none */
+            content: components["schemas"]["IntegrityContentBodyDto"] | null;
+            /** @description The reported file and the current one, for reports of an EPUB file */
+            epub: components["schemas"]["EpubReportVersionsDto"] | null;
+            hit: components["schemas"]["IntegrityCaseHitDto"] | null;
+            /** @description Id within its kind: a review, an appeal, a hit, a person for a shared identifier, and for reports the earliest one of the case, written epub-<id> when it is about an EPUB file */
+            id: string;
+            kind: components["schemas"]["IntegrityCaseKind"];
+            /** @description Whether the case still waits for a decision */
+            open: boolean;
+            person: components["schemas"]["IntegrityCaseBriefDto"] | null;
+            /** @description Reports of the same object, latest first, at most 50 */
+            reports: components["schemas"]["ReportItemDto"][];
+            /** @description The review waiting for a decision, for a content case */
+            review: components["schemas"]["ModerationRecordItemDto"] | null;
+            /** @description Other reviews of the same content, latest first, at most 50 */
+            reviews: components["schemas"]["ModerationRecordItemDto"][];
+            shared: components["schemas"]["IntegrityCaseSharedDto"] | null;
+            subject: components["schemas"]["IntegrityCaseSubjectDto"];
+            /** Format: date-time */
+            waiting_since: string;
+            why: components["schemas"]["IntegrityCaseWhyDto"];
+        };
+        IntegrityCaseHitDto: {
+            /** @description Number of accounts linked to the hit */
+            account_count: number;
+            /** @description First 50 accounts; the rest are served by the accounts of the hit */
+            accounts: components["schemas"]["RiskHitAccountDto"][];
+            /** @description Consequences currently in force; null if none were ever applied */
+            applied: components["schemas"]["RiskAppliedDto"] | null;
+            /**
+             * Format: date-time
+             * @description When consequences were last applied; null if none were ever applied
+             */
+            applied_at: string | null;
+            /** @description Whether applying the hit bans its accounts, besides leaving evidence on them */
+            bans: boolean;
+            /** @description Category of the rule that produced the hit; null for hits found before categories */
+            category: components["schemas"]["RiskCategory"] | null;
+            /** Format: date-time */
+            created_at: string;
+            /** @description What the rule decided about the request it judged; null for a rule that runs on a schedule */
+            decision: components["schemas"]["RiskDecision"] | null;
+            /** @description What the rule observed when it produced the hit */
+            evidence: {
+                [key: string]: unknown;
+            };
+            id: number;
+            /** @description List entries the hit created; dismissing the hit removes them */
+            list_entries: components["schemas"]["RiskListEntryDto"][];
+            /** @description OBSERVE only records the hit; ENFORCE applied consequences when it was found */
+            mode: components["schemas"]["RiskHitMode"];
+            /** Format: date-time */
+            resolved_at: string | null;
+            /** @description Admin who confirmed or dismissed */
+            resolved_by: components["schemas"]["UserRefDto"] | null;
+            /** @description The rule no longer exists, so the hit can only be dismissed */
+            retired: boolean;
+            /** @description Key of the rule that produced the hit */
+            rule: string;
+            /** @description Weight of the evidence the hit leaves on each of its accounts */
+            score: number;
+            status: components["schemas"]["RiskHitStatus"];
+            /** @description Account id, address, e-mail domain or cohort key the hit is about */
+            subject_key: string;
+            subject_kind: components["schemas"]["RiskSubjectKind"];
+            /** Format: date-time */
+            updated_at: string;
+        };
+        IntegrityCaseItemDto: {
+            /** @description Id within its kind: a review, an appeal, a hit, a person for a shared identifier, and for reports the earliest one of the case, written epub-<id> when it is about an EPUB file */
+            id: string;
+            kind: components["schemas"]["IntegrityCaseKind"];
+            /** @description Null when the case names no account, or the account is gone */
+            person: components["schemas"]["IntegrityCasePersonDto"] | null;
+            subject: components["schemas"]["IntegrityCaseSubjectDto"];
+            /** Format: date-time */
+            waiting_since: string;
+            /** @description Why somebody has to look: the field of the kind of the case, the others null */
+            why: components["schemas"]["IntegrityCaseWhyDto"];
+        };
+        /** @enum {string} */
+        IntegrityCaseKind: "content" | "report" | "appeal" | "hit" | "shared";
+        IntegrityCaseNextDto: {
+            /** @description First case after the given one, from the top again past the last; null when none */
+            next: components["schemas"]["IntegrityCaseRefDto"] | null;
+        };
+        /** @enum {string} */
+        IntegrityCaseOutcome: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED" | "HELD" | "RESOLVED" | "UPHELD" | "DENIED" | "OPEN" | "CONFIRMED" | "DISMISSED";
+        IntegrityCasePersonDto: {
+            /** @description Author of the content, person appealing, or the account a hit names; the first of them when it names several */
+            account: components["schemas"]["UserRefDto"];
+            principal_id: number | null;
+            /** @description Where the person stands for the capability: new, registered lately and without any evidence; normal; watch and restricted, by the score or because an account of the person is banned or an admin restricted it; banned, the account itself is banned */
+            publish_tier: components["schemas"]["RiskTier"];
+        };
+        IntegrityCaseRefDto: {
+            /** @description Id within its kind: a review, an appeal, a hit, a person for a shared identifier, and for reports the earliest one of the case, written epub-<id> when it is about an EPUB file */
+            id: string;
+            kind: components["schemas"]["IntegrityCaseKind"];
+        };
+        IntegrityCaseSharedDto: {
+            /** @description Accounts of the person altogether */
+            accounts: number;
+            /**
+             * Format: date-time
+             * @description When it was first seen
+             */
+            first_seen_at: string | null;
+            /** @description Accounts this identifier joined to the person */
+            held: number;
+            kind: components["schemas"]["RiskIdentifierKind"];
+            /**
+             * Format: date-time
+             * @description When it was last seen
+             */
+            last_seen_at: string | null;
+            value: string;
+        };
+        IntegrityCaseSubjectDto: {
+            id: string;
+            link: components["schemas"]["IntegrityLinkDto"] | null;
+            /** @description Title or start of the text */
+            text: string | null;
+            /** @description What the case is about: a kind of content, user, epub, the subject kind of a hit, or the kind of an identifier */
+            type: string;
+        };
+        IntegrityCaseWhyDto: {
+            appeal: components["schemas"]["IntegrityWhyAppealDto"] | null;
+            content: components["schemas"]["IntegrityWhyContentDto"] | null;
+            hit: components["schemas"]["IntegrityWhyHitDto"] | null;
+            report: components["schemas"]["IntegrityWhyReportDto"] | null;
+            shared: components["schemas"]["IntegrityWhySharedDto"] | null;
+        };
+        /**
+         * @description remove takes the content down and restore puts it back; delete marks it deleted and undelete takes the mark off; pin and unpin apply to posts and articles; purge erases it for good and needs integrity.contents.purge
+         * @enum {string}
+         */
+        IntegrityContentAction: "remove" | "restore" | "delete" | "undelete" | "pin" | "unpin" | "purge";
+        IntegrityContentActionDto: {
+            /** @description remove takes the content down and restore puts it back; delete marks it deleted and undelete takes the mark off; pin and unpin apply to posts and articles; purge erases it for good and needs integrity.contents.purge */
+            action: components["schemas"]["IntegrityContentAction"];
+            /** @description Up to 100 contents */
+            items: components["schemas"]["IntegrityContentRefDto"][];
+            /** @description Why; kept on the record, and sent to the author when the content is removed or deleted */
+            reason?: string | null;
+        };
+        IntegrityContentBodyDto: {
+            /** @description What a submitted change of a profile or a collection would replace; empty for any other content */
+            changes: components["schemas"]["IntegrityContentChangeDto"][];
+            context: components["schemas"]["ContentContextDto"] | null;
+            /** @description Comments around a comment, in reading order; empty for any other content */
+            discussion: components["schemas"]["IntegrityDiscussionItemDto"][];
+            /** @description Formatted text of a post, an article or a comment */
+            document: components["schemas"]["EditorDocumentDto"] | null;
+            /** @description Score of a rating */
+            score: number | null;
+            /** @description Whole text without formatting */
+            text: string | null;
+            title: string | null;
+        };
+        IntegrityContentChangeDto: {
+            /** @description Value submitted */
+            after: string | null;
+            /** @description Value in place now */
+            before: string | null;
+            /** @description Changed field: nickname, bio, signature, avatar, head_cover, mobile_head_cover, name or description */
+            field: string;
+            /** @description Whether both values are image addresses */
+            image: boolean;
+        };
+        IntegrityContentDecisionDto: {
+            category?: components["schemas"]["ModerationCategory"] | null;
+            /** @enum {string} */
+            decision: "pass" | "reject";
+            /** @description Reason sent to the author as written when rejecting; omitted sends the reasons of the model */
+            reason?: string | null;
+            /** @description Severity when rejecting; omitted keeps what the model said, or minor */
+            severity?: components["schemas"]["ModerationSeverity"];
+        };
+        IntegrityContentDetailDto: {
+            author: components["schemas"]["UserRefDto"] | null;
+            body: components["schemas"]["IntegrityContentBodyDto"];
+            /** Format: date-time */
+            created_at: string;
+            deleted: boolean;
+            effect: components["schemas"]["RiskEffect"] | null;
+            /** @description Enforcements on the content, latest first, at most 50 */
+            enforcements: components["schemas"]["RiskEnforcementDto"][];
+            id: number;
+            link: components["schemas"]["IntegrityLinkDto"] | null;
+            pinned: boolean;
+            /** @description Reports of the content, latest first, at most 50 */
+            reports: components["schemas"]["ReportItemDto"][];
+            /** @description Reviews of the content, latest first, at most 50 */
+            reviews: components["schemas"]["ModerationRecordItemDto"][];
+            /** @description Title or start of the text; null for a rating without text */
+            text: string | null;
+            /** @description Effect of the text of a rating, judged apart from its score; null for any other kind */
+            text_effect: components["schemas"]["RiskEffect"] | null;
+            type: components["schemas"]["IntegrityContentType"];
+        };
+        IntegrityContentItemDto: {
+            author: components["schemas"]["UserRefDto"] | null;
+            /** Format: date-time */
+            created_at: string;
+            deleted: boolean;
+            effect: components["schemas"]["RiskEffect"] | null;
+            id: number;
+            link: components["schemas"]["IntegrityLinkDto"] | null;
+            pinned: boolean;
+            /** @description Title or start of the text; null for a rating without text */
+            text: string | null;
+            /** @description Effect of the text of a rating, judged apart from its score; null for any other kind */
+            text_effect: components["schemas"]["RiskEffect"] | null;
+            type: components["schemas"]["IntegrityContentType"];
+        };
+        IntegrityContentRefDto: {
+            id: number;
+            type: components["schemas"]["IntegrityContentType"];
+        };
+        IntegrityContentResultDto: {
+            /**
+             * @description Business code of the failure; null when the action was done
+             * @enum {string|null}
+             */
+            code: "COMMON_BAD_REQUEST" | "COMMON_VALIDATION_FAILED" | "COMMON_UNEXPECTED_ERROR" | "COMMON_NOT_FOUND" | "COMMON_CONFLICT" | "COMMON_RATE_LIMITED" | "COMMON_SERVICE_UNAVAILABLE" | "SITE_MAINTENANCE" | "COMMON_NOT_IMPLEMENTED" | "AUTH_UNAUTHENTICATED" | "AUTH_FORBIDDEN" | "AUTH_ADMIN_ONLY" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_INVALID_CREDENTIALS" | "AUTH_REFRESH_TOKEN_EXPIRED" | "AUTH_REFRESH_TOKEN_INVALID" | "AUTH_REFRESH_TOKEN_REUSED" | "AUTH_FAMILY_BLOCKED" | "AUTH_VERIFICATION_CODE_EXPIRED" | "AUTH_VERIFICATION_CODE_INVALID" | "AUTH_VERIFICATION_CODE_TOO_FREQUENT" | "AUTH_VERIFICATION_TOKEN_EXPIRED" | "AUTH_VERIFICATION_TOKEN_INVALID" | "USER_NOT_FOUND" | "USER_EMAIL_ALREADY_USED" | "USER_EMAIL_DOMAIN_NOT_ALLOWED" | "USER_NAME_ALREADY_USED" | "USER_NAME_CHANGED_ONCE" | "USER_INVALID_PASSWORD" | "USER_NOT_VERIFIED" | "USER_BANNED" | "USER_REGISTER_CLOSED" | "REVIEW_GROUP_APPLICATION_NOT_FOUND" | "REVIEW_GROUP_APPLICATION_PENDING_EXISTS" | "REVIEW_GROUP_APPLICATION_ALREADY_MEMBER" | "REVIEW_GROUP_APPLICATION_NOT_PENDING" | "CHECK_IN_ALREADY_DONE" | "CHECK_IN_MAKE_UP_LIMIT_REACHED" | "CHECK_IN_INSUFFICIENT_POINTS" | "CHECK_IN_MAKE_UP_OUT_OF_WINDOW" | "CHECK_IN_MAKE_UP_CARD_UNAVAILABLE" | "CHECK_IN_MAKE_UP_CARD_PURCHASE_LIMIT_REACHED" | "TELEGRAM_NOT_LINKED" | "TELEGRAM_ALREADY_LINKED" | "TELEGRAM_CODE_INVALID" | "TELEGRAM_CODE_EXPIRED" | "TELEGRAM_CODE_TOO_FREQUENT" | "FAVORITE_COLLECTION_NOT_FOUND" | "FAVORITE_COLLECTION_ALREADY_EXISTS" | "FAVORITE_COLLECTION_NOT_OWNER" | "FAVORITE_COLLECTION_DEFAULT_NOT_ALLOW_DELETE" | "FAVORITE_ITEM_NOT_FOUND" | "DECORATION_NOT_FOUND" | "DECORATION_UNAVAILABLE" | "DECORATION_NOT_PURCHASABLE" | "DECORATION_ALREADY_OWNED" | "DECORATION_NOT_OWNED" | "DECORATION_INSUFFICIENT_POINTS" | "CONDITION_PRESET_NOT_FOUND" | "CONDITION_PRESET_IN_USE" | "GALGAME_NOT_FOUND" | "GALGAME_DOWNLOAD_SOURCE_UNAVAILABLE" | "LIGHT_NOVEL_NOT_FOUND" | "MANGA_NOT_FOUND" | "MANGA_CHAPTER_NOT_FOUND" | "VOLUME_NOT_FOUND" | "TAG_NOT_FOUND" | "TAG_NOT_ALLOWED" | "PERSON_NOT_FOUND" | "PRODUCER_NOT_FOUND" | "CHARACTER_NOT_FOUND" | "WIKI_RESOURCE_MERGED" | "WIKI_MERGE_UNDO_NOT_FOUND" | "WIKI_MERGE_UNDO_UNAVAILABLE" | "WIKI_ENTRY_NOT_FOUND" | "WIKI_STATEMENT_NOT_FOUND" | "WIKI_EDIT_CONFLICT" | "WIKI_CONSTRAINT_VIOLATED" | "WIKI_ENTRY_PROTECTED" | "WIKI_REVERT_UNAVAILABLE" | "WIKI_TASK_NOT_FOUND" | "WIKI_TASK_STOPPED" | "WIKI_TASK_SCOPE" | "WIKI_TASK_IN_USE" | "WIKI_BASIS_REQUIRED" | "WIKI_BOT_NOT_FOUND" | "WIKI_BOT_AMBIGUOUS" | "WIKI_BOT_BUSY" | "WIKI_BOT_BUDGET_SPENT" | "WIKI_TASK_IDLE" | "WIKI_RUN_NOT_FOUND" | "WIKI_RUN_ENDED" | "WIKI_RUN_MESSAGE_DELIVERED" | "WIKI_RUN_ATTACHMENT_GONE" | "WIKI_RUN_TITLE_FIXED" | "WIKI_RUN_REQUEST_NOT_FOUND" | "WIKI_RUN_REQUEST_SETTLED" | "WIKI_PERMISSION_NOT_FOUND" | "WIKI_MEMORY_NOT_FOUND" | "WIKI_MEMORY_EXISTS" | "WIKI_MEMORY_QUOTE_NOT_FOUND" | "WIKI_PERMISSION_INVALID" | "WIKI_RUN_RUNNING" | "WIKI_NOTE_NOT_FOUND" | "WIKI_LEAD_NOT_FOUND" | "WIKI_LEAD_SETTLED" | "ARTICLE_NOT_FOUND" | "POST_NOT_FOUND" | "POLL_NOT_FOUND" | "POLL_CLOSED" | "POLL_OPTION_INVALID" | "POLL_MULTIPLE_NOT_ALLOWED" | "POLL_LOCKED" | "POLL_VOTE_LOCKED" | "POLL_MAX_CHOICES" | "LOTTERY_NOT_FOUND" | "LOTTERY_NOT_OPEN" | "LOTTERY_CONDITION_UNMET" | "LOTTERY_LOCKED" | "LOTTERY_PUBLISH_BLOCKED" | "LOTTERY_STATE_INVALID" | "LOTTERY_PRIZE_NOT_FOUND" | "LOTTERY_CLAIM_CLOSED" | "LOTTERY_ACCOUNT_CHANGED" | "LOTTERY_INELIGIBLE" | "LOTTERY_POST_TAKEN" | "LOTTERY_ARTICLE_TAKEN" | "LOTTERY_REFERENCE_INVALID" | "LOTTERY_HOME_LOCKED" | "LOTTERY_BEACON_UNAVAILABLE" | "PROMOTION_SLOT_TAKEN" | "PROMOTION_IN_USE" | "PROMOTION_REFERENCE_INVALID" | "PROMOTION_RENDER_UNAVAILABLE" | "COMMENT_NOT_FOUND" | "COMMENT_THREAD_NOT_FOUND" | "COMMENT_EDIT_WINDOW_CLOSED" | "COMMENT_ATTACHMENT_LIMIT_EXCEEDED" | "COMMENT_PARENT_INVALID" | "REPORT_ALREADY_PENDING" | "APPEAL_ALREADY_SUBMITTED" | "APPEAL_SELF_REVIEW" | "APPEAL_ALREADY_DECIDED" | "SECTION_NOT_FOUND" | "TOPIC_NOT_FOUND" | "EMOJI_SET_NOT_FOUND" | "EMOJI_SET_NAME_TAKEN" | "EMOJI_SET_LIMIT_EXCEEDED" | "EMOJI_SET_NOT_SUBSCRIBABLE" | "EMOJI_LIMIT_EXCEEDED" | "EMOJI_NAME_TAKEN" | "MEDIA_NOT_FOUND" | "MEDIA_IN_USE" | "MEDIA_SCAN_ALREADY_RUNNING" | "MANGA_DOWNLOAD_CHANGED" | "MANGA_DOWNLOAD_UNAVAILABLE" | "DOWNLOAD_TASK_NOT_FOUND" | "DOWNLOAD_CONTENT_CHANGED" | "DOWNLOAD_FILE_TOO_LARGE" | "DOWNLOAD_DAILY_LIMITED" | "DOWNLOAD_UNAVAILABLE" | "READER_SESSION_EXPIRED" | "READER_FILE_CHANGED" | "READER_TRANSFER_LIMITED" | "READER_SESSION_LIMITED" | "READER_FILE_UNAVAILABLE" | "READER_FILE_UNREADABLE" | "DOWNLOAD_CARD_UNAVAILABLE" | "DOWNLOAD_COST_CHANGED" | "DOWNLOAD_INSUFFICIENT_POINTS" | "READER_EPUB_NOT_AVAILABLE" | "READER_BOOKMARK_NOT_FOUND" | "READER_ANNOTATION_NOT_FOUND" | "MODERATION_UNAVAILABLE" | "MODERATION_MALFORMED" | "MODERATION_IN_PROGRESS" | "EPUB_REVIEW_INVALID_FILE" | "EPUB_REVIEW_NOT_FOUND" | "EPUB_REPORT_FILE_SUPERSEDED" | "EPUB_REPORT_VERSION_UNAVAILABLE" | "CHANGE_REQUEST_NOT_FOUND" | "CHANGE_REQUEST_RESOURCE_NOT_FOUND" | "CHANGE_REQUEST_RESOURCE_UNSUPPORTED" | "CHANGE_REQUEST_RESOURCE_LOCKED" | "CHANGE_REQUEST_ALREADY_OPEN" | "CHANGE_REQUEST_INVALID_CHANGESET" | "CHANGE_REQUEST_NOT_OPEN" | "CHANGE_REQUEST_DUPLICATE_SUSPECTED" | "CHANGE_REQUEST_NOTHING_TO_CORRECT" | "REVISION_NOT_FOUND" | "REVISION_NOT_ROLLBACKABLE" | "REVISION_ROLLBACK_NOOP" | "PERMISSION_GROUP_NOT_FOUND" | "PERMISSION_GROUP_NAME_TAKEN" | "PERMISSION_GROUP_SYSTEM_READONLY" | "PERMISSION_KEY_INVALID" | "PERMISSION_ESCALATION_DENIED" | "PERMISSION_GROUP_MEMBER_EXISTS" | "PERMISSION_GROUP_MEMBER_NOT_FOUND" | "DEVELOPER_APP_LIMIT_EXCEEDED" | "TRANSLATION_TEAM_NOT_FOUND" | "TRANSLATION_TEAM_NAME_TAKEN" | "TRANSLATION_TEAM_MEMBER_EXISTS" | "TRANSLATION_TEAM_MEMBER_NOT_FOUND" | "TRANSLATION_TEAM_OWNER_LOCKED" | "NOVEL_PROJECT_NOT_FOUND" | "NOVEL_PROJECT_ALREADY_ACTIVE" | "NOVEL_PROJECT_NOT_EDITABLE" | "NOVEL_PROJECT_MEMBER_EXISTS" | "NOVEL_PROJECT_MEMBER_NOT_FOUND" | "NOVEL_PROJECT_EMPTY" | "NOVEL_PROJECT_UNFINISHED" | "NOVEL_PROJECT_IMPORT_INVALID" | "NOVEL_PROJECT_NOT_IN_REVIEW" | "NOVEL_CHAPTER_NOT_FOUND" | "NOVEL_SEGMENT_NOT_FOUND" | "NOVEL_SEGMENT_CONFLICT" | "NOVEL_SEGMENT_LOCKED" | "NOVEL_TRANSLATION_NOT_FOUND" | "NOVEL_TERM_NOT_FOUND" | "NOVEL_TERM_EXISTS" | "NOVEL_TRANSLATION_QA_FAILED" | "NOVEL_PROJECT_NOT_TRANSLATION" | "MANGA_PROJECT_NOT_FOUND" | "MANGA_PROJECT_ALREADY_ACTIVE" | "MANGA_PROJECT_NOT_EDITABLE" | "MANGA_PROJECT_MEMBER_EXISTS" | "MANGA_PROJECT_MEMBER_NOT_FOUND" | "MANGA_PROJECT_EMPTY" | "MANGA_PROJECT_UNFINISHED" | "MANGA_PROJECT_IMPORT_INVALID" | "MANGA_PROJECT_NOT_IN_REVIEW" | "MANGA_PROJECT_NOT_TRANSLATION" | "MANGA_PROJECT_TASKS_PENDING" | "MANGA_PROJECT_WITHDRAWN" | "MANGA_PROJECT_CONTENT_TAKEN" | "MANGA_PROJECT_NOT_HELD" | "MANGA_PROJECT_UNPLACED" | "MANGA_PAGE_TASK_NOT_FOUND" | "MANGA_PAGE_TASK_NOT_PENDING" | "MANGA_PROJECT_PAGE_NOT_FOUND" | "MANGA_TEXT_REGION_NOT_FOUND" | "MANGA_TEXT_REGION_CONFLICT" | "MANGA_TEXT_REGION_LOCKED" | "MANGA_REGION_TRANSLATION_NOT_FOUND" | "MANGA_PAGE_TASK_UNAVAILABLE" | "AI_CREDITS_INSUFFICIENT" | "AI_POINTS_INSUFFICIENT" | "AI_MODEL_UNAVAILABLE" | "AI_DEFAULT_MODEL_DELETE" | "CATALOG_CURSOR_EXPIRED" | "RISK_DENIED" | "RISK_CHALLENGE_REQUIRED" | "RISK_UNAVAILABLE" | "RISK_RULE_UNPROVEN" | "RISK_RULE_RETIRED" | null;
+            done: boolean;
+            id: number;
+            type: components["schemas"]["IntegrityContentType"];
+        };
+        IntegrityContentResultsDto: {
+            /** @description One for each item, in order */
+            results: components["schemas"]["IntegrityContentResultDto"][];
+        };
+        /** @enum {string} */
+        IntegrityContentType: "comment" | "post" | "article" | "galgame_rate" | "light_novel_rate" | "light_novel_volume_rate" | "manga_rate" | "topic" | "emoji_set" | "favorite_collection";
+        IntegrityDiscussionItemDto: {
+            author: components["schemas"]["UserRefDto"] | null;
+            /** Format: date-time */
+            created_at: string;
+            deleted: boolean;
+            id: number;
+            /**
+             * @description The comment it replies under, or a comment next to it at the same level
+             * @enum {string}
+             */
+            position: "parent" | "before" | "after";
+            text: string;
+        };
+        IntegrityDispositionDto: {
+            /** @description Bans for these void the content of the account; other bans leave it up */
+            content_voided_by: components["schemas"]["RiskCategory"][];
+            effects: components["schemas"]["IntegrityTierEffectDto"][];
+            limits: components["schemas"]["IntegrityLimitDto"][];
+            /** @description What becomes of an action, by capability and by where the person stands for it */
+            matrix: components["schemas"]["IntegrityMatrixRowDto"][];
+            newcomer_pool_download_bytes: number;
+            newcomer_pool_manga_pages: number;
+            newcomer_pool_novel_volumes: number;
+            /** @description Days after sign-up a person draws on the newcomer pools */
+            pool_days: number;
+            restrict_score: number;
+            scopes: components["schemas"]["IntegrityScopeDto"][];
+            /** @description The rest of the policy, saved apart from the thresholds */
+            settings: components["schemas"]["IntegritySettingsDto"];
+            /** @description Bans for these void the ratings, favourites, likes and other signals of the account; other bans stop counting them */
+            signals_voided_by: components["schemas"]["RiskCategory"][];
+            watch_score: number;
+        };
+        IntegrityHitDecisionDto: {
+            /** @description Account to spare; required to clear */
+            account_id?: number;
+            /**
+             * @description confirm finds the hit right and carries its consequences out on accounts not handled yet, also for a hit only observed; dismiss takes them back; clear spares one account, lifting the ban the hit put on it, and leaves the rest waiting
+             * @enum {string}
+             */
+            decision: "confirm" | "dismiss" | "clear";
+            /** @description Why the account is spared */
+            reason?: string | null;
+        };
+        IntegrityHitDto: {
+            /** @description Number of accounts linked to the hit */
+            account_count: number;
+            /** @description First few accounts of the hit; among the hits of a person, the accounts of that person */
+            accounts: components["schemas"]["UserRefDto"][];
+            /**
+             * Format: date-time
+             * @description When consequences were last applied; null if none were ever applied
+             */
+            applied_at: string | null;
+            /** @description Category of the rule that produced the hit; null for hits found before categories */
+            category: components["schemas"]["RiskCategory"] | null;
+            /** Format: date-time */
+            created_at: string;
+            /** @description What the rule decided about the request it judged; null for a rule that runs on a schedule */
+            decision: components["schemas"]["RiskDecision"] | null;
+            /** @description What the rule observed when it last hit the subject */
+            evidence: {
+                [key: string]: unknown;
+            };
+            id: number;
+            /** @description OBSERVE only records the hit; ENFORCE applied consequences when it was found */
+            mode: components["schemas"]["RiskHitMode"];
+            /** Format: date-time */
+            resolved_at: string | null;
+            /** @description Admin who confirmed or dismissed */
+            resolved_by: components["schemas"]["UserRefDto"] | null;
+            /** @description Key of the rule that produced the hit */
+            rule: string;
+            /** @description Weight of the evidence the hit leaves on each of its accounts */
+            score: number;
+            status: components["schemas"]["RiskHitStatus"];
+            /** @description Account id, address, e-mail domain or cohort key the hit is about */
+            subject_key: string;
+            subject_kind: components["schemas"]["RiskSubjectKind"];
+            /** Format: date-time */
+            updated_at: string;
+        };
+        IntegrityLimitDto: {
+            /** @description Most a newcomer nothing was found against can take in a day; manga pages add up reading online and caching offline */
+            newcomer: number;
+            /** @description Days after sign-up the newcomer limit holds for a person; 0 when newcomers have no limit of their own */
+            newcomer_days: number;
+            /** @description Most all newcomers can take together in a day; null when unlimited */
+            newcomers_total: number | null;
+            /** @description The same for a person past those days */
+            regular: number;
+            resource: components["schemas"]["RiskPool"];
+        };
+        IntegrityLinkDto: {
+            /** @description Comment to go to on that page */
+            comment_id: number | null;
+            id: number;
+            /** @description Kind of the page that shows the content: its own, or its host for a comment */
+            kind: string;
+            /** @description Work, or volume, a rating page belongs to */
+            parent_id: number | null;
+        };
+        IntegrityMatrixRowDto: {
+            banned: components["schemas"]["RiskDisposition"];
+            capability: components["schemas"]["RiskCapability"];
+            new: components["schemas"]["RiskDisposition"];
+            normal: components["schemas"]["RiskDisposition"];
+            restricted: components["schemas"]["RiskDisposition"];
+            watch: components["schemas"]["RiskDisposition"];
+        };
+        IntegrityModerationDto: {
+            prompts: components["schemas"]["ModerationPromptsResDto"];
+            queue_attempts: number;
+            queue_backoff_ms: number;
+            queue_concurrency: number;
+            queue_remove_on_complete: number;
+            queue_remove_on_fail: number;
+            /** @description Evidence rejections leave on their authors */
+            weights: components["schemas"]["RiskModerationPolicyDto"];
+        };
+        IntegrityModerationUpdateDto: {
+            prompts?: components["schemas"]["ModerationPromptsDto"];
+            queue_attempts?: number;
+            queue_backoff_ms?: number;
+            queue_concurrency?: number;
+            queue_remove_on_complete?: number;
+            queue_remove_on_fail?: number;
+            /** @description Evidence rejections leave on their authors; omitted keeps the values in force */
+            weights?: components["schemas"]["RiskModerationInputDto"];
+        };
+        IntegrityPersonAccountDto: {
+            /** @description Avatar */
+            avatar: components["schemas"]["MediaAssetDto"] | null;
+            /**
+             * Format: date-time
+             * @description When the account registered
+             */
+            created_at: string;
+            /** @description Badges worn now */
+            equipped_badges: components["schemas"]["EquippedBadgeDto"][];
+            /** @description Avatar frame worn now */
+            equipped_frame: components["schemas"]["EquippedFrameDto"] | null;
+            /** @description User ID */
+            id: number;
+            /** Format: date-time */
+            last_seen_at: string | null;
+            /** @description Username */
+            name: string;
+            /** @description Nickname */
+            nickname: string | null;
+            /** @description Sign-up context; null when none was recorded for the account */
+            registration: components["schemas"]["RiskRegistrationDto"] | null;
+            /**
+             * @description User role
+             * @enum {string}
+             */
+            role: "USER" | "ADMIN" | "SUPER_ADMIN";
+            status: components["schemas"]["UserStatus"];
+        };
+        /**
+         * @description warn sends every account not banned a message; restrict and lift set and take off a restriction by hand; ban and unban act on every account of the person
+         * @enum {string}
+         */
+        IntegrityPersonAction: "warn" | "restrict" | "ban" | "lift" | "unban";
+        IntegrityPersonActionDto: {
+            /** @description warn sends every account not banned a message; restrict and lift set and take off a restriction by hand; ban and unban act on every account of the person */
+            action: components["schemas"]["IntegrityPersonAction"];
+            /** @description Kind of wrongdoing; required to ban, and settles what becomes of what the accounts left behind: SPAM voids their content; MULTI_ACCOUNT, RING and MASS_SIGNUP void their ratings, favourites, likes and other signals; under any other kind content stays and signals stop counting */
+            category?: components["schemas"]["IntegrityBanCategory"];
+            /** @description Why; required to warn, restrict or ban. A warning quotes it to the person, for anything else only admins see it */
+            reason?: string;
+        };
+        IntegrityPersonDetailDto: {
+            /** @description Number of accounts of the person */
+            account_count: number;
+            /** @description Accounts of the person, oldest first, at most 200 */
+            accounts: components["schemas"]["IntegrityPersonAccountDto"][];
+            /** @description Where the person stands for every capability: the worst any of its accounts has */
+            capabilities: components["schemas"]["RiskCapabilityDto"][];
+            /** @description Scores of the unexpired evidence of the person by category, counted or not */
+            categories: components["schemas"]["RiskCategoryScoreDto"][];
+            /** @description Past enforcements on the person and its content by action, superseded ones aside */
+            enforced: components["schemas"]["IntegrityActionCountDto"][];
+            /** @description Unexpired evidence on every account of the person, latest first */
+            evidence: components["schemas"]["RiskEvidenceDto"][];
+            /** @description Up to 200 identifiers that link the accounts, those shared by most accounts first; identifiers marked as shared are left out */
+            links: components["schemas"]["RiskPrincipalLinkDto"][];
+            principal_id: number | null;
+            /** @description Reports filed against the person or its content */
+            reported: number;
+            /** @description Identifiers held by the accounts that are marked as shared and link no accounts */
+            shared: components["schemas"]["RiskSharedIdentifierDto"][];
+            standing: components["schemas"]["RiskPrincipalStanding"];
+            /** @description Warnings, restrictions and bans of the person in force */
+            standing_enforcements: components["schemas"]["IntegrityRecordItemDto"][];
+            /** @description MEMBER_BANNED lasts while a linked account is banned; MANUAL lasts until an admin lifts it */
+            standing_reason: components["schemas"]["RiskPrincipalReason"] | null;
+        };
+        IntegrityPersonEventDto: {
+            /** @description Account of the person that acted */
+            account_id: number;
+            action: string;
+            action_class: components["schemas"]["RiskActionClass"];
+            decision: components["schemas"]["RiskDecision"];
+            /** @description Verified device of the request */
+            device_id: string | null;
+            entry: components["schemas"]["RiskEntry"];
+            /** @description Event id; a string because the column is a 64-bit integer */
+            id: string;
+            ip: string | null;
+            /** Format: date-time */
+            occurred_at: string;
+            outcome: components["schemas"]["RiskOutcome"];
+            /** @description Actions the row stands for; above one for an action tallied over a five-minute window */
+            quantity: number;
+            /** @description Id of that object */
+            target_id: string | null;
+            /** @description Type of the object the action produced or acted on */
+            target_type: string | null;
+            user_agent: string | null;
+        };
+        IntegrityPersonItemDto: {
+            /** @description Account the search matched; the best match when several of the person did */
+            account: components["schemas"]["IntegrityAccountDto"];
+            /** @description Accounts of the person, this one included */
+            account_count: number;
+            /** @description How many of them are banned */
+            banned_count: number;
+            /**
+             * Format: date-time
+             * @description When a device or network of any of its accounts was last seen
+             */
+            last_seen_at: string | null;
+            /** @description Id of the person; null for an account not assigned to one yet */
+            principal_id: number | null;
+            /** @description RESTRICTED by hand, or because an account of the person is banned */
+            standing: components["schemas"]["RiskPrincipalStanding"];
+            /** @description The capability the person stands worst for */
+            worst: components["schemas"]["RiskCapabilityDto"];
+        };
+        IntegrityPersonRecordDto: {
+            appeal: components["schemas"]["AppealAdminItemDto"] | null;
+            /** Format: date-time */
+            at: string;
+            enforcement: components["schemas"]["IntegrityRecordItemDto"] | null;
+            id: number;
+            /** @enum {string} */
+            kind: "enforcement" | "report" | "appeal";
+            /** @description Report filed against the person or its content */
+            report: components["schemas"]["ReportItemDto"] | null;
+        };
+        IntegrityRecordBasisDto: {
+            appeal: components["schemas"]["AppealAdminItemDto"] | null;
+            hit: components["schemas"]["RiskHitDetailDto"] | null;
+            report: components["schemas"]["ReportItemDto"] | null;
+            review: components["schemas"]["ModerationRecordItemDto"] | null;
+        };
+        IntegrityRecordDetailDto: {
+            /** @description Account the enforcement applies to; null once that account is deleted */
+            account: components["schemas"]["UserRefDto"] | null;
+            action: components["schemas"]["RiskEnforcementAction"];
+            /** @description Whether the enforcement is in force: neither revoked nor expired */
+            active: boolean;
+            /** @description Admin who applied the enforcement; null when a rule applied it on its own */
+            actor: components["schemas"]["UserRefDto"] | null;
+            /** @description What the enforcement rests on: a risk hit, a review, a report, an appeal, an admin, or a risk judgement that refused the action */
+            basis: components["schemas"]["RiskEnforcementBasis"];
+            /** @description Id of the record the enforcement rests on, such as the risk hit id */
+            basis_id: string | null;
+            /** @description Shared by every enforcement one operation applied to several accounts at once */
+            batch: string;
+            category: components["schemas"]["RiskCategory"] | null;
+            /** Format: date-time */
+            created_at: string;
+            /** @description What the enforcement set, such as the weight of the evidence a hit left on an account or the standing of its person */
+            detail: {
+                [key: string]: unknown;
+            };
+            /** @description What the enforcement rests on: the field its basis names, the others null; all null when an admin decided it or what it rested on is gone */
+            evidence: components["schemas"]["IntegrityRecordBasisDto"];
+            /**
+             * Format: date-time
+             * @description When the enforcement lapses on its own; null when it lasts until revoked
+             */
+            expires_at: string | null;
+            id: number;
+            link: components["schemas"]["IntegrityLinkDto"] | null;
+            /**
+             * Format: date-time
+             * @description When the account was sent a system message about the enforcement; null when not
+             */
+            notified_at: string | null;
+            /** @description Reasons the system decided, rendered, followed by the reason an admin wrote */
+            reasons: string[];
+            /** @description Whether the enforcement is in force and can be taken back by hand; the right to do so still depends on the permission */
+            revocable: boolean;
+            /** @description Why the enforcement was revoked; SUPERSEDED means a later enforcement of the same kind on the same account or content took its place, AUTHOR_CLEARED that content held for its author was released once the author was back to normal */
+            revoke_cause: components["schemas"]["RiskRevokeCause"] | null;
+            /** @description Reason the revoking admin wrote */
+            revoke_reason: string | null;
+            /** Format: date-time */
+            revoked_at: string | null;
+            /** @description Admin who revoked the enforcement; null when the system revoked it */
+            revoked_by: components["schemas"]["UserRefDto"] | null;
+            /** @description Key of the rule that applied or proposed the enforcement */
+            rule: string | null;
+            target_id: string | null;
+            /** @description Title or start of the content the enforcement applies to; null when it applies to the account or the content is gone */
+            target_text: string | null;
+            /** @description Type of the content the enforcement applies to, whose author the account is; null when it applies to the account itself */
+            target_type: string | null;
+        };
+        IntegrityRecordItemDto: {
+            /** @description Account the enforcement applies to; null once that account is deleted */
+            account: components["schemas"]["UserRefDto"] | null;
+            action: components["schemas"]["RiskEnforcementAction"];
+            /** @description Whether the enforcement is in force: neither revoked nor expired */
+            active: boolean;
+            /** @description Admin who applied the enforcement; null when a rule applied it on its own */
+            actor: components["schemas"]["UserRefDto"] | null;
+            /** @description What the enforcement rests on: a risk hit, a review, a report, an appeal, an admin, or a risk judgement that refused the action */
+            basis: components["schemas"]["RiskEnforcementBasis"];
+            /** @description Id of the record the enforcement rests on, such as the risk hit id */
+            basis_id: string | null;
+            /** @description Shared by every enforcement one operation applied to several accounts at once */
+            batch: string;
+            category: components["schemas"]["RiskCategory"] | null;
+            /** Format: date-time */
+            created_at: string;
+            /** @description What the enforcement set, such as the weight of the evidence a hit left on an account or the standing of its person */
+            detail: {
+                [key: string]: unknown;
+            };
+            /**
+             * Format: date-time
+             * @description When the enforcement lapses on its own; null when it lasts until revoked
+             */
+            expires_at: string | null;
+            id: number;
+            link: components["schemas"]["IntegrityLinkDto"] | null;
+            /**
+             * Format: date-time
+             * @description When the account was sent a system message about the enforcement; null when not
+             */
+            notified_at: string | null;
+            /** @description Reasons the system decided, rendered, followed by the reason an admin wrote */
+            reasons: string[];
+            /** @description Whether the enforcement is in force and can be taken back by hand; the right to do so still depends on the permission */
+            revocable: boolean;
+            /** @description Why the enforcement was revoked; SUPERSEDED means a later enforcement of the same kind on the same account or content took its place, AUTHOR_CLEARED that content held for its author was released once the author was back to normal */
+            revoke_cause: components["schemas"]["RiskRevokeCause"] | null;
+            /** @description Reason the revoking admin wrote */
+            revoke_reason: string | null;
+            /** Format: date-time */
+            revoked_at: string | null;
+            /** @description Admin who revoked the enforcement; null when the system revoked it */
+            revoked_by: components["schemas"]["UserRefDto"] | null;
+            /** @description Key of the rule that applied or proposed the enforcement */
+            rule: string | null;
+            target_id: string | null;
+            /** @description Title or start of the content the enforcement applies to; null when it applies to the account or the content is gone */
+            target_text: string | null;
+            /** @description Type of the content the enforcement applies to, whose author the account is; null when it applies to the account itself */
+            target_type: string | null;
+        };
+        IntegrityRecordRevokeDto: {
+            /** @description Why the enforcement is taken back; kept on the record */
+            reason: string;
+        };
+        IntegrityReportDecisionDto: {
+            category?: components["schemas"]["ModerationCategory"] | null;
+            /** @description Note kept on the reports, not sent to anybody */
+            note?: string | null;
+            /** @description Whether the reports are right */
+            upheld: boolean;
+        };
+        IntegrityReportReasonDto: {
+            count: number;
+            reason: string;
+        };
+        IntegrityRetiredRuleDto: {
+            /** @description Hits it left */
+            hits: number;
+            /** @description Key of a rule that no longer exists but left hits */
+            key: string;
+            /**
+             * Format: date-time
+             * @description When the latest of them was touched
+             */
+            last_at: string | null;
+        };
+        IntegrityRetryDto: {
+            /** @description Failed reviews put back in the queue */
+            requeued: number;
+        };
+        IntegrityRuleDto: {
+            /** @description Kind of wrongdoing the rule detects, which sets the false rate it may have */
+            category: components["schemas"]["RiskCategory"];
+            /** @description Of them, those an admin confirmed */
+            confirmed: number;
+            default_mode: components["schemas"]["RiskRuleMode"];
+            default_params: {
+                [key: string]: number;
+            };
+            /** @description Of them, those an admin dismissed */
+            dismissed: number;
+            /** @description Hits of the last 30 days, observed ones included */
+            hits: number;
+            key: string;
+            /** @description sync rules judge each request as it happens; sweep rules run on a schedule */
+            kind: components["schemas"]["RiskRuleKind"];
+            mode: components["schemas"]["RiskRuleMode"];
+            /** @description Parameters in force: the defaults with the saved overrides applied */
+            params: {
+                [key: string]: number;
+            };
+            /** @description Whether the rule may be switched to enforce with its parameters, and what lacks */
+            promotion: components["schemas"]["RiskPromotionDto"];
+        };
+        IntegrityRuleUpdateDto: {
+            mode: components["schemas"]["RiskRuleMode"];
+            /** @description Integer overrides of parameters the rule defines: ttl_hours, the hours an account keeps the reason a hit of the rule gives it, from 1 to 8760; any other from 1 to 1000000. An omitted parameter keeps its default */
+            params: {
+                [key: string]: number;
+            };
+        };
+        IntegrityRulesDto: {
+            retired: components["schemas"]["IntegrityRetiredRuleDto"][];
+            /** @description Every registered rule, in order */
+            rules: components["schemas"]["IntegrityRuleDto"][];
+        };
+        IntegrityScopeDto: {
+            /** @description Capabilities evidence of the category bears on; empty when it bears on none */
+            capabilities: components["schemas"]["RiskCapability"][];
+            category: components["schemas"]["RiskCategory"];
+        };
+        IntegritySettingsDto: {
+            connection_limit: number;
+            hit_quiet_days: number;
+            identifier_ip4_days: number;
+            major_email_domains: string[];
+            promotion: components["schemas"]["RiskPromotionPolicyDto"];
+            retention_days: number;
+            signal_min_account_days: number;
+        };
+        IntegritySettingsUpdateDto: {
+            /** @description Most live connections a person may hold at once, across all of its accounts and every realtime and workbench channel; a connection over it is refused */
+            connection_limit: number;
+            /** @description Days during which a repeated finding of the same rule and subject folds into the latest hit instead of opening a new one */
+            hit_quiet_days: number;
+            /** @description Days a public IPv4 address stays recorded for an account after it was last seen */
+            identifier_ip4_days: number;
+            /** @description E-mail domains of large providers that the registration rules never flag */
+            major_email_domains: string[];
+            /** @description What a replay must show before a rule may be switched to enforce; omitted keeps the thresholds in force */
+            promotion?: components["schemas"]["RiskPromotionInputDto"];
+            /** @description Days risk events are kept before they are pruned */
+            retention_days: number;
+            /** @description Days that must have passed since the earliest registration among the accounts of a person before its ratings and favourites count toward public numbers and it no longer draws on the newcomer pools; 0 counts them at once and leaves nobody to the pools */
+            signal_min_account_days: number;
+        };
+        IntegritySharedDecisionDto: {
+            /** @description Identifier the decision was made on, as the case showed it */
+            kind: components["schemas"]["RiskIdentifierKind"];
+            note?: string | null;
+            /** @description true marks the identifier as shared by strangers, so it joins nobody any more; false keeps the accounts together and asks no more */
+            shared: boolean;
+            value: string;
+        };
+        IntegrityThresholdsDto: {
+            /** @description The same limit for the bytes newly granted for download; 0 sets no limit */
+            newcomer_pool_download_bytes: number;
+            /** @description Most manga pages, read online or cached offline, that all persons younger than signal_min_account_days may take together in one Beijing day; past half of it their own daily limits shrink with what is left, down to none; 0 sets no limit */
+            newcomer_pool_manga_pages: number;
+            /** @description The same limit for light novel volumes opened, a volume counting once a day per person; 0 sets no limit */
+            newcomer_pool_novel_volumes: number;
+            /** @description Score of a capability from which a person is restricted for it: refused, and its content and signals held back; must exceed watch_score */
+            restrict_score: number;
+            /** @description Score of a capability from which a person is watched for it: asked to pass a challenge, and its content and signals shown but not counted */
+            watch_score: number;
+        };
+        IntegrityTierEffectDto: {
+            /** @description Effect of the content and signals of a person standing there */
+            effect: components["schemas"]["RiskEffect"];
+            tier: components["schemas"]["RiskTier"];
+        };
+        IntegrityWhyAppealDto: {
+            enforcement: components["schemas"]["AppealEnforcementDto"] | null;
+            /** @description What the person wrote */
+            reason: string;
+            /** @description Review an old appeal was filed against */
+            review: components["schemas"]["AppealRecordRefDto"] | null;
+        };
+        IntegrityWhyContentDto: {
+            category: components["schemas"]["RiskCategory"] | null;
+            /** @description How sure the model was, from 0 to 1 */
+            confidence: number | null;
+            reasons: string[];
+            severity: components["schemas"]["ModerationSeverity"] | null;
+        };
+        IntegrityWhyHitDto: {
+            account_count: number;
+            category: components["schemas"]["RiskCategory"] | null;
+            evidence: {
+                [key: string]: unknown;
+            };
+            rule: string;
+            score: number;
+        };
+        IntegrityWhyReportDto: {
+            /** @description What the earliest reporter to write anything wrote */
+            description: string | null;
+            /** @description People who reported it; several accounts of one person count once */
+            people: number;
+            /** @description Most given reason first */
+            reasons: components["schemas"]["IntegrityReportReasonDto"][];
+        };
+        IntegrityWhySharedDto: {
+            /** @description Accounts of the person altogether */
+            accounts: number;
+            /** @description Accounts this identifier joined to the person */
+            held: number;
+            kind: components["schemas"]["RiskIdentifierKind"];
+            value: string;
+        };
         InternalReleaseNoteDto: {
             created: boolean;
             id: number;
@@ -34761,6 +36274,10 @@ export interface components {
          */
         RiskDecision: "ALLOW" | "CHALLENGE" | "REVIEW" | "DENY";
         /** @enum {string} */
+        RiskDisposition: "allow" | "challenge" | "withhold" | "deny";
+        /** @enum {string} */
+        RiskEffect: "PENDING" | "HELD" | "SHOWN" | "EFFECTIVE" | "VOID";
+        /** @enum {string} */
         RiskEnforcementAction: "WARN" | "RESTRICT" | "BAN" | "HOLD" | "VOID" | "REMOVE" | "RESTORE";
         /**
          * @description What the enforcement rests on: a risk hit, a review, a report, an appeal, an admin, or a risk judgement that refused the action
@@ -35095,6 +36612,8 @@ export interface components {
             signal_min_account_days: number;
             watch_score: number;
         };
+        /** @enum {string} */
+        RiskPool: "manga_pages" | "novel_volumes" | "download_bytes";
         RiskPrincipalDto: {
             id: number;
             /** @description Up to 200 identifiers that link the listed accounts, those shared by most accounts first; identifiers marked as shared are left out */
@@ -42416,6 +43935,1110 @@ export interface operations {
             };
         };
     };
+    IntegrityCaseController_list: {
+        parameters: {
+            query: {
+                kind?: components["schemas"]["IntegrityCaseKind"];
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["IntegrityCaseItemDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    IntegrityCaseController_appeal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IntegrityAppealDecisionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityCaseDecidedDto"];
+                };
+            };
+        };
+    };
+    IntegrityCaseController_retryFailed: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityRetryDto"];
+                };
+            };
+        };
+    };
+    IntegrityCaseController_content: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IntegrityContentDecisionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityCaseDecidedDto"];
+                };
+            };
+        };
+    };
+    IntegrityCaseController_counts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityCaseCountsDto"];
+                };
+            };
+        };
+    };
+    IntegrityCaseController_hitDetail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityCaseDetailDto"];
+                };
+            };
+        };
+    };
+    IntegrityCaseController_hitAccounts: {
+        parameters: {
+            query: {
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["RiskHitAccountDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    IntegrityCaseController_hit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IntegrityHitDecisionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityCaseDecidedDto"];
+                };
+            };
+        };
+    };
+    IntegrityCaseController_next: {
+        parameters: {
+            query?: {
+                /** @description Kind of the case on screen; left out together with id asks for the first case */
+                kind?: components["schemas"]["IntegrityCaseKind"];
+                /** @description Id of the case on screen */
+                id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityCaseNextDto"];
+                };
+            };
+        };
+    };
+    IntegrityCaseController_report: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IntegrityReportDecisionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityCaseDecidedDto"];
+                };
+            };
+        };
+    };
+    IntegrityCaseController_epubVersion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EpubReportVersionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityCaseDecidedDto"];
+                };
+            };
+        };
+    };
+    IntegrityCaseController_shared: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IntegritySharedDecisionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityCaseDecidedDto"];
+                };
+            };
+        };
+    };
+    IntegrityCaseController_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kind: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityCaseDetailDto"];
+                };
+            };
+        };
+    };
+    IntegrityContentController_list: {
+        parameters: {
+            query: {
+                /** @description Kinds of content to list, comma-separated; left out lists every kind */
+                type?: components["schemas"]["IntegrityContentType"][];
+                /** @description Account that wrote the content */
+                author_id?: number;
+                /** @description Effects to list, comma-separated; a rating matches by the effect of its score or by that of its text */
+                effect?: components["schemas"]["RiskEffect"][];
+                /** @description true lists only deleted content, false only content not deleted; left out lists both */
+                deleted?: boolean;
+                created_from?: string;
+                created_to?: string;
+                /** @description Text to look for in the title or the body */
+                q?: string;
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["IntegrityContentItemDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    IntegrityContentController_act: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IntegrityContentActionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityContentResultsDto"];
+                };
+            };
+        };
+    };
+    IntegrityContentController_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                type: string;
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityContentDetailDto"];
+                };
+            };
+        };
+    };
+    IntegrityPersonController_search: {
+        parameters: {
+            query: {
+                /** @description Account id, IP address, device id, user name or nickname; an e-mail address finds something only for a super admin; left out lists the people acted on lately */
+                q?: string;
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["IntegrityPersonItemDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    IntegrityPersonController_share: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateRiskSharedDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskSharedIdentifierDto"];
+                };
+            };
+        };
+    };
+    IntegrityPersonController_unshare: {
+        parameters: {
+            query: {
+                kind: components["schemas"]["RiskIdentifierKind"];
+                /** @description Identifier as recorded: device id, app install id, browser environment fingerprint, IPv6 network (2001:db8:1:2::/64) or IPv4 address */
+                value: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskIdentifierRefDto"];
+                };
+            };
+        };
+    };
+    IntegrityPersonController_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                accountId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityPersonDetailDto"];
+                };
+            };
+        };
+    };
+    IntegrityPersonController_act: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                accountId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IntegrityPersonActionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityPersonDetailDto"];
+                };
+            };
+        };
+    };
+    IntegrityPersonController_contents: {
+        parameters: {
+            query: {
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path: {
+                accountId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["IntegrityContentItemDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    IntegrityPersonController_events: {
+        parameters: {
+            query: {
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path: {
+                accountId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["IntegrityPersonEventDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    IntegrityPersonController_hits: {
+        parameters: {
+            query: {
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path: {
+                accountId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["IntegrityHitDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    IntegrityPersonController_records: {
+        parameters: {
+            query: {
+                /** @description true also lists enforcements a later one of the same kind took the place of; left out hides them */
+                superseded?: boolean;
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path: {
+                accountId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["IntegrityPersonRecordDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    IntegrityRecordController_list: {
+        parameters: {
+            query: {
+                /** @description Any account of a person; lists the enforcements on all of its accounts */
+                account_id?: number;
+                /** @description Admin who applied the enforcement */
+                actor_id?: number;
+                /** @description Key of the rule that applied or proposed it */
+                rule?: string;
+                action?: components["schemas"]["RiskEnforcementAction"];
+                basis?: components["schemas"]["RiskEnforcementBasis"];
+                from?: string;
+                to?: string;
+                /** @description true also lists enforcements a later one of the same kind took the place of; left out hides them */
+                superseded?: boolean;
+                /** @description true lists only enforcements in force */
+                standing?: boolean;
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["IntegrityRecordItemDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    IntegrityRecordController_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityRecordDetailDto"];
+                };
+            };
+        };
+    };
+    IntegrityRecordController_revoke: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IntegrityRecordRevokeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityRecordDetailDto"];
+                };
+            };
+        };
+    };
+    IntegrityRuleController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityRulesDto"];
+                };
+            };
+        };
+    };
+    IntegrityRuleController_disposition: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityDispositionDto"];
+                };
+            };
+        };
+    };
+    IntegrityRuleController_listEntries: {
+        parameters: {
+            query: {
+                kind?: components["schemas"]["RiskSubjectKind"];
+                list?: components["schemas"]["RiskListKind"];
+                /** @description Text to look for within the listed value */
+                q?: string;
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["RiskListEntryDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    IntegrityRuleController_addEntry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateRiskListEntryDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskListEntryDto"];
+                };
+            };
+        };
+    };
+    IntegrityRuleController_removeEntry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskListRemovedDto"];
+                };
+            };
+        };
+    };
+    IntegrityRuleController_moderation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityModerationDto"];
+                };
+            };
+        };
+    };
+    IntegrityRuleController_setModeration: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IntegrityModerationUpdateDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityModerationDto"];
+                };
+            };
+        };
+    };
+    IntegrityRuleController_listReplays: {
+        parameters: {
+            query: {
+                /** @description Key of the rule replayed */
+                rule?: string;
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["RiskReplayDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    IntegrityRuleController_startReplay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateRiskReplayDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskReplayDto"];
+                };
+            };
+        };
+    };
+    IntegrityRuleController_replay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskReplayDto"];
+                };
+            };
+        };
+    };
+    IntegrityRuleController_replayHits: {
+        parameters: {
+            query: {
+                /** @description Label the subject had when the replay finished */
+                label?: components["schemas"]["RiskLabel"];
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["RiskReplayHitDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    IntegrityRuleController_reviewHit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                hitId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewRiskReplayHitDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskReplayHitDto"];
+                };
+            };
+        };
+    };
+    IntegrityRuleController_setSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IntegritySettingsUpdateDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityDispositionDto"];
+                };
+            };
+        };
+    };
+    IntegrityRuleController_setThresholds: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IntegrityThresholdsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityDispositionDto"];
+                };
+            };
+        };
+    };
+    IntegrityRuleController_setRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IntegrityRuleUpdateDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityRulesDto"];
+                };
+            };
+        };
+    };
+    IntegrityRuleController_hits: {
+        parameters: {
+            query: {
+                mode?: components["schemas"]["RiskHitMode"];
+                status?: components["schemas"]["RiskHitStatus"];
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["IntegrityHitDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    IntegrityRuleController_promotion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RiskPromotionDto"];
+                };
+            };
+        };
+    };
     AdminLandingSlideController_getList: {
         parameters: {
             query?: never;
@@ -44562,6 +47185,310 @@ export interface operations {
             };
         };
     };
+    AdminEpubReviewController_list: {
+        parameters: {
+            query: {
+                status?: components["schemas"]["ModerationStatus"];
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["EpubReviewItemDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    AdminEpubReviewController_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EpubReviewDetailDto"];
+                };
+            };
+        };
+    };
+    AdminEpubReviewController_approve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminEpubReviewController_reject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminEpubResourceController_list: {
+        parameters: {
+            query: {
+                availability?: "all" | "available" | "missing";
+                source?: "collected" | "curated";
+                q?: string;
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["EpubResourceItemDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    AdminEpubResourceController_bulk: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EpubBulkDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BulkResultDto"];
+                };
+            };
+        };
+    };
+    AdminEpubResourceController_duplicates: {
+        parameters: {
+            query: {
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["EpubDuplicateGroupDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    AdminEpubResourceController_overview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EpubOverviewDto"];
+                };
+            };
+        };
+    };
+    AdminEpubResourceController_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EpubResourceDetailDto"];
+                };
+            };
+        };
+    };
+    AdminEpubResourceController_replace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LightNovelVolumeFileStateDto"];
+                };
+            };
+        };
+    };
+    AdminEpubResourceController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LightNovelVolumeFileStateDto"];
+                };
+            };
+        };
+    };
+    AdminEpubResourceController_reports: {
+        parameters: {
+            query: {
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["EpubResourceReportDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    AdminEpubResourceController_reviews: {
+        parameters: {
+            query: {
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["EpubResourceReviewDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
     AdminNovelSourcePipelineController_status: {
         parameters: {
             query?: never;
@@ -44634,6 +47561,35 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["NovelSourcePipelineStatusDto"];
+                };
+            };
+        };
+    };
+    AdminNovelSeriesController_list: {
+        parameters: {
+            query: {
+                /** @description Series name or series ID */
+                q?: string;
+                /** @description Only series that still have volumes without an EPUB */
+                incomplete?: boolean;
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["NovelSeriesItemDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
                 };
             };
         };
@@ -44949,6 +47905,83 @@ export interface operations {
             };
         };
     };
+    AdminNovelVolumeController_list: {
+        parameters: {
+            query: {
+                /** @description Volume name, series name or volume ID */
+                q?: string;
+                /** @description Only curated, or only uncurated */
+                curated?: boolean;
+                /** @description Only volumes marked as bundles */
+                is_collection?: boolean;
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["NovelVolumeItemDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    AdminNovelVolumeController_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NovelVolumeDetailDto"];
+                };
+            };
+        };
+    };
+    AdminNovelVolumeController_updateFlags: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NovelVolumeFlagsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NovelVolumeItemDto"];
+                };
+            };
+        };
+    };
     AdminNovelSourceWorkController_list: {
         parameters: {
             query?: {
@@ -45036,112 +48069,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AdminNovelWorkActionResultDto"];
-                };
-            };
-        };
-    };
-    AdminNovelSeriesController_list: {
-        parameters: {
-            query: {
-                /** @description Series name or series ID */
-                q?: string;
-                /** @description Only series that still have volumes without an EPUB */
-                incomplete?: boolean;
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["NovelSeriesItemDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
-                };
-            };
-        };
-    };
-    AdminNovelVolumeController_list: {
-        parameters: {
-            query: {
-                /** @description Volume name, series name or volume ID */
-                q?: string;
-                /** @description Only curated, or only uncurated */
-                curated?: boolean;
-                /** @description Only volumes marked as bundles */
-                is_collection?: boolean;
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["NovelVolumeItemDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
-                };
-            };
-        };
-    };
-    AdminNovelVolumeController_detail: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["NovelVolumeDetailDto"];
-                };
-            };
-        };
-    };
-    AdminNovelVolumeController_updateFlags: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["NovelVolumeFlagsDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["NovelVolumeItemDto"];
                 };
             };
         };
@@ -48486,310 +51413,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
-            };
-        };
-    };
-    AdminEpubReviewController_list: {
-        parameters: {
-            query: {
-                status?: components["schemas"]["ModerationStatus"];
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["EpubReviewItemDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
-                };
-            };
-        };
-    };
-    AdminEpubReviewController_detail: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EpubReviewDetailDto"];
-                };
-            };
-        };
-    };
-    AdminEpubReviewController_approve: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AdminEpubReviewController_reject: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AdminEpubResourceController_list: {
-        parameters: {
-            query: {
-                availability?: "all" | "available" | "missing";
-                source?: "collected" | "curated";
-                q?: string;
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["EpubResourceItemDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
-                };
-            };
-        };
-    };
-    AdminEpubResourceController_bulk: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["EpubBulkDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["BulkResultDto"];
-                };
-            };
-        };
-    };
-    AdminEpubResourceController_duplicates: {
-        parameters: {
-            query: {
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["EpubDuplicateGroupDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
-                };
-            };
-        };
-    };
-    AdminEpubResourceController_overview: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EpubOverviewDto"];
-                };
-            };
-        };
-    };
-    AdminEpubResourceController_detail: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EpubResourceDetailDto"];
-                };
-            };
-        };
-    };
-    AdminEpubResourceController_replace: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /** Format: binary */
-                    file: string;
-                };
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LightNovelVolumeFileStateDto"];
-                };
-            };
-        };
-    };
-    AdminEpubResourceController_remove: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LightNovelVolumeFileStateDto"];
-                };
-            };
-        };
-    };
-    AdminEpubResourceController_reports: {
-        parameters: {
-            query: {
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["EpubResourceReportDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
-                };
-            };
-        };
-    };
-    AdminEpubResourceController_reviews: {
-        parameters: {
-            query: {
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["EpubResourceReviewDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
-                };
             };
         };
     };

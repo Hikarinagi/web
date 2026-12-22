@@ -31,6 +31,16 @@ export const MODERATION_PERMISSIONS = {
   SETTINGS_WRITE: 'moderation.settings.write',
 } as const
 
+export const INTEGRITY_PERMISSIONS = {
+  CASES_HANDLE: 'integrity.cases.handle',
+  PEOPLE_READ: 'integrity.people.read',
+  PEOPLE_ACT: 'integrity.people.act',
+  CONTENTS_ACT: 'integrity.contents.act',
+  CONTENTS_PURGE: 'integrity.contents.purge',
+  RECORDS_READ: 'integrity.records.read',
+  RULES_MANAGE: 'integrity.rules.manage',
+} as const
+
 export const USERS_PERMISSIONS = {
   LIST_READ: 'users.list.read',
   DETAIL_READ: 'users.detail.read',
@@ -132,6 +142,8 @@ export const NOVEL_SOURCE_PERMISSIONS = {
   SOURCES_WRITE: 'novel_source.sources.write',
   VOLUMES_READ: 'novel_source.volumes.read',
   VOLUMES_WRITE: 'novel_source.volumes.write',
+  EPUBS_READ: 'novel_source.epubs.read',
+  EPUBS_WRITE: 'novel_source.epubs.write',
   BACKFILL_RUN: 'novel_source.backfill.run',
   SETTINGS_READ: 'novel_source.settings.read',
   SETTINGS_WRITE: 'novel_source.settings.write',
@@ -185,6 +197,7 @@ export const DOMAIN_PERMISSION_KEYS: readonly string[] = [
   ...Object.values(GOVERNANCE_PERMISSIONS),
   ...Object.values(COMMUNITY_PERMISSIONS),
   ...Object.values(MODERATION_PERMISSIONS),
+  ...Object.values(INTEGRITY_PERMISSIONS),
   ...Object.values(USERS_PERMISSIONS),
   ...Object.values(IDP_PERMISSIONS),
   ...Object.values(PLATFORM_PERMISSIONS),
@@ -214,6 +227,7 @@ export type PermissionKey =
   | ValueOf<typeof GOVERNANCE_PERMISSIONS>
   | ValueOf<typeof COMMUNITY_PERMISSIONS>
   | ValueOf<typeof MODERATION_PERMISSIONS>
+  | ValueOf<typeof INTEGRITY_PERMISSIONS>
   | ValueOf<typeof USERS_PERMISSIONS>
   | ValueOf<typeof IDP_PERMISSIONS>
   | ValueOf<typeof PLATFORM_PERMISSIONS>
