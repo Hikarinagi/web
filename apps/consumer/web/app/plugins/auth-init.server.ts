@@ -11,7 +11,8 @@ export default defineNuxtPlugin({
 
     try {
       const event = useRequestEvent()
-      if (!event || !hasSessionCookies(event)) {
+      const bare = useRoute().meta.layout === false
+      if (!event || bare || !hasSessionCookies(event)) {
         auth.setUser(null)
         return
       }

@@ -1,6 +1,8 @@
 import { BProgress } from '@bprogress/core'
 
 export default defineNuxtPlugin(nuxtApp => {
+  if (useRoute().meta.layout === false) return
+
   BProgress.configure({
     showSpinner: true,
   })

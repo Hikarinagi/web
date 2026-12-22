@@ -16,8 +16,10 @@
   })
 
   const route = useRoute()
+  const auth = useAuthStore()
   const tabs = useCreatorTabsStore()
   const creator = computed(() => route.meta.layout === 'creator')
+  const bare = computed(() => route.meta.layout === false)
   const keepalive = computed(() =>
     creator.value
       ? { max: 12 }
@@ -37,7 +39,7 @@
 <template>
   <MotionConfig :transition="TRANSITION" reduced-motion="user">
     <TooltipProvider>
-      <HikariProvider />
+      <HikariProvider v-if="!bare" />
       <NuxtErrorBoundary>
         <ErrorRecoverableGuard>
           <NuxtLayout>
@@ -57,10 +59,12 @@
           <ErrorPage :error="error" :reset="reset" :show-header="false" />
         </template>
       </NuxtErrorBoundary>
-      <MediaLibrary />
-      <ClientOnly>
-        <LazyMascotWidget />
-      </ClientOnly>
+      <template v-if="!bare">
+        <MediaLibrary />
+        <ClientOnly>
+          <LazyMascotWidget v-if="!auth.banned" />
+        </ClientOnly>
+      </template>
     </TooltipProvider>
   </MotionConfig>
 </template>

@@ -4,6 +4,7 @@ import article from './article'
 import articles from './articles'
 import auth from './auth'
 import browse from './browse'
+import challenge from './challenge'
 import changelog from './changelog'
 import character from './character'
 import checkin from './checkin'
@@ -84,6 +85,7 @@ export default {
   articles,
   auth,
   browse,
+  challenge,
   changelog,
   character,
   checkin,

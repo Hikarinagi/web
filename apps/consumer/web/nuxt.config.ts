@@ -75,6 +75,7 @@ export default defineNuxtConfig({
       '/register',
       '/promotions',
       '/create',
+      '/challenge',
       '/nagi',
       '/api/',
       '/*/*/revisions',

@@ -9,7 +9,7 @@ export default defineNuxtPlugin({
     const flags = useFeatureFlags()
     const limits = useContentLimits()
     const event = useRequestEvent()
-    if (!event) return
+    if (!event || useRoute().meta.layout === false) return
     try {
       const body = await event.$fetch<ApiResponse<SiteConfig>>('/api/v3/site/config', {
         headers: { accept: 'application/json' },

@@ -13,6 +13,7 @@ import {
   HIKARI_CHALLENGE_CAPABLE_HEADER,
   HIKARI_CHALLENGE_HEADER,
   HIKARI_DEVICE_HEADER,
+  HIKARI_INSTALL_HEADER,
   HIKARI_REQUEST_ID_HEADER,
   HIKARI_SEARCH_ENGINE_HEADER,
   IF_MODIFIED_SINCE_HEADER,
@@ -103,6 +104,7 @@ const REQUEST_HEADER_ALLOW_LIST = [
   COOKIE_HEADER,
   HIKARI_CHALLENGE_CAPABLE_HEADER,
   HIKARI_CHALLENGE_HEADER,
+  HIKARI_INSTALL_HEADER,
   HIKARI_REQUEST_ID_HEADER,
   IF_MODIFIED_SINCE_HEADER,
   IF_NONE_MATCH_HEADER,
@@ -344,7 +346,7 @@ function shouldRefreshFirst(apiPath: string, headers: Headers) {
   }
 }
 
-function getProxyHeaders(requestHeaders: Record<string, string | undefined>) {
+export function getProxyHeaders(requestHeaders: Record<string, string | undefined>) {
   return REQUEST_HEADER_ALLOW_LIST.reduce((headers, name) => {
     const value = requestHeaders[name]
     if (value) headers.set(name, value)
