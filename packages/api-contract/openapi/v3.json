@@ -19060,17 +19060,22 @@
             "description": "Key of the registered rule to replay",
             "enum": [
               "account.address_churn",
+              "account.deviation",
+              "consume.rhythm",
               "consume.unattended",
               "consume.velocity",
-              "account.new_burst",
+              "challenge.unsolved",
               "login.address_failures",
               "login.account_failures",
               "register.domain_velocity",
+              "register.method_burst",
               "cohort.collective_consumption",
+              "group.sync",
               "address.account_fanout",
               "device.account_fanout",
               "principal.size",
-              "content.spam_repeat"
+              "content.spam_repeat",
+              "wiki.reverted"
             ],
             "type": "string"
           },
@@ -58940,17 +58945,22 @@
             "description": "Key of a registered rule",
             "enum": [
               "account.address_churn",
+              "account.deviation",
+              "consume.rhythm",
               "consume.unattended",
               "consume.velocity",
-              "account.new_burst",
+              "challenge.unsolved",
               "login.address_failures",
               "login.account_failures",
               "register.domain_velocity",
+              "register.method_burst",
               "cohort.collective_consumption",
+              "group.sync",
               "address.account_fanout",
               "device.account_fanout",
               "principal.size",
-              "content.spam_repeat"
+              "content.spam_repeat",
+              "wiki.reverted"
             ],
             "type": "string"
           },

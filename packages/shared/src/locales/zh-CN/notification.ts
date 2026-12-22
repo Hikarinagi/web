@@ -348,16 +348,25 @@ export const notification = {
       account: {
         address_churn: '账号频繁更换 IP 地址',
         new_burst: '新账号短时间内大量消费内容',
+        deviation: '操作次数远超常人',
       },
       consume: {
+        rhythm: '打开内容的间隔过于均匀',
         unattended: '大量阅读而无阅读进度',
         velocity: '内容消费过快',
       },
+      challenge: {
+        unsolved: '始终未通过安全验证',
+      },
       register: {
         domain_velocity: '同域名注册过快',
+        method_burst: '同一第三方来源注册过快',
       },
       cohort: {
         collective_consumption: '同批注册账号集中消费内容',
+      },
+      group: {
+        sync: '多人同步操作相同的内容',
       },
       address: {
         account_fanout: '同一 IP 地址关联账号过多',
@@ -378,6 +387,9 @@ export const notification = {
       content: {
         spam_repeat: '多次发布广告',
       },
+      wiki: {
+        reverted: '维基编辑多次被回退',
+      },
     },
     hit: {
       title: '风控命中：{rule}',
@@ -387,7 +399,7 @@ export const notification = {
         IP_PREFIX: '命中对象：IP 网段 {subject}',
         DEVICE: '命中对象：设备 {subject}',
         EMAIL_DOMAIN: '命中对象：邮箱域名 {subject}',
-        COHORT: '命中对象：注册批次 {subject}',
+        COHORT: '命中对象：账号批次 {subject}',
         PRINCIPAL: '命中对象：关联账号组 {subject}',
       },
       accounts: '涉及账号：{count} 个',

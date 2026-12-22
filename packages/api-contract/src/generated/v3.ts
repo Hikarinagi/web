@@ -22346,7 +22346,7 @@ export interface components {
              * @description Key of the registered rule to replay
              * @enum {string}
              */
-            rule: "account.address_churn" | "consume.unattended" | "consume.velocity" | "account.new_burst" | "login.address_failures" | "login.account_failures" | "register.domain_velocity" | "cohort.collective_consumption" | "address.account_fanout" | "device.account_fanout" | "principal.size" | "content.spam_repeat";
+            rule: "account.address_churn" | "account.deviation" | "consume.rhythm" | "consume.unattended" | "consume.velocity" | "challenge.unsolved" | "login.address_failures" | "login.account_failures" | "register.domain_velocity" | "register.method_burst" | "cohort.collective_consumption" | "group.sync" | "address.account_fanout" | "device.account_fanout" | "principal.size" | "content.spam_repeat" | "wiki.reverted";
             /**
              * Format: date-time
              * @description Start of the history to replay
@@ -32661,7 +32661,7 @@ export interface components {
              * @description Key of a registered rule
              * @enum {string}
              */
-            key: "account.address_churn" | "consume.unattended" | "consume.velocity" | "account.new_burst" | "login.address_failures" | "login.account_failures" | "register.domain_velocity" | "cohort.collective_consumption" | "address.account_fanout" | "device.account_fanout" | "principal.size" | "content.spam_repeat";
+            key: "account.address_churn" | "account.deviation" | "consume.rhythm" | "consume.unattended" | "consume.velocity" | "challenge.unsolved" | "login.address_failures" | "login.account_failures" | "register.domain_velocity" | "register.method_burst" | "cohort.collective_consumption" | "group.sync" | "address.account_fanout" | "device.account_fanout" | "principal.size" | "content.spam_repeat" | "wiki.reverted";
             mode: components["schemas"]["RiskRuleMode"];
             /** @description Integer overrides of parameters the rule defines: ttl_hours, the hours an account keeps the reason a hit of the rule gives it, from 1 to 8760; any other from 1 to 1000000. An omitted parameter keeps its default */
             params: {
