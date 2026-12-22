@@ -331,6 +331,7 @@
   "risk.digest.hits": { "total": "argument", "enforced": "argument", "observed": "argument" },
   "risk.digest.accounts": { "count": "argument" },
   "risk.digest.open": { "count": "argument" },
+  "risk.digest.errors": { "count": "argument" },
   "risk.digest.top": {},
   "risk.digest.rule": { "rule": "argument", "count": "argument" },
   "risk.digest.link": { "url": "argument" },

@@ -22957,6 +22957,7 @@ export interface components {
             memory_fallback_max_bytes: number;
             novel_band_size: number;
             parallel_connections: number;
+            watch_factor: number;
         };
         DownloadQuoteDto: {
             /** @enum {string|null} */
@@ -25392,7 +25393,7 @@ export interface components {
         InternalRiskJudgeDto: {
             account_id?: number | null;
             /** @enum {string} */
-            action: "account.code.request" | "account.password_reset.request" | "account.register" | "account.login" | "account.password_reset" | "account.password_change" | "account.password_set" | "account.email_change.request" | "account.email_change" | "account.passkey.add" | "account.passkey.rename" | "account.passkey.remove" | "account.oauth.bind" | "account.oauth.unbind";
+            action: "account.code.request" | "account.password_reset.request" | "account.register" | "account.login" | "account.password_reset" | "account.password_change" | "account.password_set" | "account.email_change.request" | "account.email_change" | "account.passkey.add" | "account.passkey.rename" | "account.passkey.remove" | "account.oauth.login" | "account.oauth.bind" | "account.oauth.unbind";
             capable?: boolean;
             challenge_token?: string | null;
             device?: string | null;
@@ -25406,7 +25407,7 @@ export interface components {
         InternalRiskResultDto: {
             account_id?: number | null;
             /** @enum {string} */
-            action: "account.code.request" | "account.password_reset.request" | "account.register" | "account.login" | "account.password_reset" | "account.password_change" | "account.password_set" | "account.email_change.request" | "account.email_change" | "account.passkey.add" | "account.passkey.rename" | "account.passkey.remove" | "account.oauth.bind" | "account.oauth.unbind";
+            action: "account.code.request" | "account.password_reset.request" | "account.register" | "account.login" | "account.password_reset" | "account.password_change" | "account.password_set" | "account.email_change.request" | "account.email_change" | "account.passkey.add" | "account.passkey.rename" | "account.passkey.remove" | "account.oauth.login" | "account.oauth.bind" | "account.oauth.unbind";
             /** @enum {string} */
             decision: "ALLOW" | "REVIEW";
             device?: string | null;
@@ -27721,7 +27722,6 @@ export interface components {
             daily_chapter_limit: number;
             daily_page_limit: number;
             guest_hourly_page_limit: number;
-            high_daily_page_limit: number;
             hourly_page_limit: number;
             new_account_daily_chapter_limit: number;
             new_account_daily_page_limit: number;
@@ -27729,7 +27729,7 @@ export interface components {
             offline_daily_chapter_limit: number;
             offline_daily_page_limit: number;
             offline_hourly_page_limit: number;
-            suspicious_factor: number;
+            watch_factor: number;
         };
         MangaReaderSeriesDto: {
             id: number;
@@ -28883,7 +28883,6 @@ export interface components {
         NovelReaderPolicyDto: {
             daily_bytes_limit: number;
             daily_volume_limit: number;
-            high_daily_volume_limit: number;
             hourly_transfer_limit: number;
             hourly_volume_limit: number;
             max_active_sessions: number;
@@ -28892,8 +28891,8 @@ export interface components {
             new_account_days: number;
             publication_grace_hours: number;
             session_ttl_seconds: number;
-            suspicious_factor: number;
             transfer_timeout_seconds: number;
+            watch_factor: number;
         };
         NovelReleaseDto: {
             /** Format: date-time */
@@ -32003,6 +32002,8 @@ export interface components {
         };
         RiskAccountDto: {
             account_id: number;
+            /** @description Where the person stands for every capability */
+            capabilities: components["schemas"]["RiskCapabilityDto"][];
             /** @description Scores of the unexpired evidence of the person by category, counted or not */
             categories: components["schemas"]["RiskCategoryScoreDto"][];
             /** @description The 50 most recent risk events, newest first */
@@ -32011,13 +32012,9 @@ export interface components {
             evidence: components["schemas"]["RiskEvidenceDto"][];
             /** @description The 20 most recent hits, newest first */
             hits: components["schemas"]["RiskHitItemDto"][];
-            /** @description Level the counted evidence of the person gives */
-            level: components["schemas"]["RiskLevel"];
             /** @description Accounts linked to this one as the same person; null when none is */
             principal: components["schemas"]["RiskPrincipalDto"] | null;
             registration: components["schemas"]["RiskRegistrationDto"] | null;
-            /** @description Sum of the weights of the unexpired evidence of the person that counts */
-            score: number;
             /** @description Identifiers held by this account or its linked accounts that are marked as shared and link no accounts */
             shared: components["schemas"]["RiskSharedIdentifierDto"][];
             windows: components["schemas"]["RiskWindowsDto"];
@@ -32039,9 +32036,9 @@ export interface components {
             /** @description E-mail domain put on the block list */
             blocked: string | null;
             failed: components["schemas"]["RiskAppliedFailureDto"][];
-            /** @description Accounts whose risk level was raised */
+            /** @description Accounts the hit left evidence on */
             raised: number[];
-            /** @description Accounts left alone because they are allow-listed */
+            /** @description Accounts left alone because they are allow-listed, or because a ban a hit of the rule put on them was lifted */
             skipped: number[];
         };
         RiskAppliedFailureDto: {
@@ -32052,6 +32049,19 @@ export interface components {
              * @enum {string}
              */
             step: "raise" | "ban";
+        };
+        /**
+         * @description What the person may do, judged apart from everything else it does
+         * @enum {string}
+         */
+        RiskCapability: "login" | "browse" | "consume" | "download" | "earn" | "redeem" | "publish" | "signal" | "collab" | "report" | "message" | "self";
+        RiskCapabilityDto: {
+            /** @description What the person may do, judged apart from everything else it does */
+            capability: components["schemas"]["RiskCapability"];
+            /** @description Sum of the weights of the unexpired evidence of the person whose category bears on the capability */
+            score: number;
+            /** @description Where the person stands for the capability: new, registered lately and without any evidence; normal; watch and restricted, by the score or because an account of the person is banned or an admin restricted it; banned, the account itself is banned */
+            tier: components["schemas"]["RiskTier"];
         };
         /** @enum {string} */
         RiskCategory: "MULTI_ACCOUNT" | "RING" | "MASS_SIGNUP" | "SCRAPING" | "AUTOMATION" | "ANOMALY" | "SPAM" | "SEXUAL" | "ABUSE" | "LOW_QUALITY" | "VANDALISM" | "CREDENTIAL_STUFFING" | "REPORT_ABUSE" | "LIST" | "MANUAL" | "GLOBAL";
@@ -32100,7 +32110,7 @@ export interface components {
             category: components["schemas"]["RiskCategory"] | null;
             /** Format: date-time */
             created_at: string;
-            /** @description What the enforcement set, such as the risk level an account was raised to or the standing of its person */
+            /** @description What the enforcement set, such as the weight of the evidence a hit left on an account or the standing of its person */
             detail: {
                 [key: string]: unknown;
             };
@@ -32165,19 +32175,24 @@ export interface components {
             /** @description Id of what the evidence rests on: the hit id, or the moderation record id */
             basis_id: string;
             category: components["schemas"]["RiskCategory"] | null;
-            /** @description Whether the evidence counts toward the score and the level: content categories are only recorded for now, and of the evidence one finding left on several accounts only the heaviest counts */
+            /** @description Whether the evidence counts toward the score of any capability: some categories bear on none, and of the evidence one finding left on several accounts only the heaviest counts */
             counted: boolean;
             /** @description What left the evidence: the key of a rule for a hit, content.review for a moderation rejection */
             detector: string;
             /** Format: date-time */
             expires_at: string;
-            /** @description Level the evidence sets on its own, whatever the score */
-            level: components["schemas"]["RiskLevel"] | null;
             weight: number;
         };
         RiskHitAccountDto: {
             /** @description Avatar */
             avatar: components["schemas"]["MediaAssetDto"] | null;
+            /** @description Where the person of the account stands now for every capability */
+            capabilities: components["schemas"]["RiskCapabilityDto"][];
+            /**
+             * Format: date-time
+             * @description When the account was cleared of the hit, by an upheld appeal or by lifting its ban by hand; the hit leaves a cleared account alone
+             */
+            cleared_at: string | null;
             /**
              * Format: date-time
              * @description When the account registered
@@ -32217,17 +32232,19 @@ export interface components {
              * @description When consequences were last applied; null if none were ever applied
              */
             applied_at: string | null;
+            /** @description Whether applying the hit bans its accounts, besides leaving evidence on them */
+            bans: boolean;
             /** @description Category of the rule that produced the hit; null for hits found before categories */
             category: components["schemas"]["RiskCategory"] | null;
             /** Format: date-time */
             created_at: string;
-            decision: components["schemas"]["RiskDecision"];
+            /** @description What the rule decided about the request it judged; null for a rule that runs on a schedule */
+            decision: components["schemas"]["RiskDecision"] | null;
             /** @description What the rule observed when it produced the hit */
             evidence: {
                 [key: string]: unknown;
             };
             id: number;
-            level: components["schemas"]["RiskLevel"] | null;
             /** @description List entries the hit created; dismissing the hit removes them */
             list_entries: components["schemas"]["RiskListEntryDto"][];
             /** @description OBSERVE only records the hit; ENFORCE applied consequences when it was found */
@@ -32238,6 +32255,7 @@ export interface components {
             resolved_by: components["schemas"]["UserRefDto"] | null;
             /** @description Key of the rule that produced the hit */
             rule: string;
+            /** @description Weight of the evidence the hit leaves on each of its accounts */
             score: number;
             status: components["schemas"]["RiskHitStatus"];
             /** @description Account id, address, e-mail domain or cohort key the hit is about */
@@ -32247,10 +32265,10 @@ export interface components {
             updated_at: string;
         };
         RiskHitDismissDto: {
-            /** @description Accounts whose risk level could not be taken back */
+            /** @description Accounts whose evidence could not be taken back */
             failed: number[];
             id: number;
-            /** @description Accounts whose raised risk level was taken back */
+            /** @description Accounts whose evidence was taken back */
             lowered: number[];
             /** @description Number of list entries of the hit that were removed */
             removed_entries: number;
@@ -32270,13 +32288,14 @@ export interface components {
             category: components["schemas"]["RiskCategory"] | null;
             /** Format: date-time */
             created_at: string;
-            decision: components["schemas"]["RiskDecision"];
+            /** @description What the rule decided about the request it judged; null for a rule that runs on a schedule */
+            decision: components["schemas"]["RiskDecision"] | null;
             id: number;
-            level: components["schemas"]["RiskLevel"] | null;
             /** @description OBSERVE only records the hit; ENFORCE applied consequences when it was found */
             mode: components["schemas"]["RiskHitMode"];
             /** @description Key of the rule that produced the hit */
             rule: string;
+            /** @description Weight of the evidence the hit leaves on each of its accounts */
             score: number;
             status: components["schemas"]["RiskHitStatus"];
             /** @description Account id, address, e-mail domain or cohort key the hit is about */
@@ -32304,8 +32323,6 @@ export interface components {
          * @enum {string}
          */
         RiskLabel: "VIOLATION" | "NORMAL" | "UNKNOWN";
-        /** @enum {string} */
-        RiskLevel: "NORMAL" | "SUSPICIOUS" | "HIGH";
         RiskListEntryDto: {
             /** Format: date-time */
             created_at: string;
@@ -32333,17 +32350,17 @@ export interface components {
             id: number;
         };
         RiskMetricDto: {
-            /** @description What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first enforcement of any action but restore falls in the week; discovery.samples, those of them with recorded actions before that enforcement, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first enforcement; enforcement.imposed, enforcements recorded in the week other than restores; enforcement.revoked, enforcements revoked in the week by hand, by dismissing their hit or by upholding an appeal, whose ratio to enforcement.imposed is the share wrongly imposed; missed.accounts, accounts banned or restricted by hand in the week with neither an earlier hit nor an earlier enforcement; signal.uncounted, signals created in the week whose effect is not effective now, so they stay out of every public number */
+            /** @description What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; challenge.unpassed, the percentage of the devices asked for a challenge in the week, or of the addresses where no device was known, that never passed one in it; decision.errors, judgements that failed, per capability; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first enforcement of any action but restore falls in the week; discovery.samples, those of them with recorded actions before that enforcement, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first enforcement; enforcement.imposed, enforcements recorded in the week other than restores; enforcement.revoked, enforcements revoked in the week by hand, by dismissing their hit or by upholding an appeal, whose ratio to enforcement.imposed is the share wrongly imposed; missed.accounts, accounts banned or restricted by hand in the week with neither an earlier hit nor an earlier enforcement; signal.uncounted, signals created in the week whose effect is not effective now, so they stay out of every public number */
             metric: components["schemas"]["RiskMetricKey"];
-            /** @description Rule key for rule.*, action class for blocked.*, enforcement action for enforcement.*, signal table for signal.*, and an empty string for a value of the whole week */
+            /** @description Rule key for rule.*, action class for blocked.*, capability for decision.*, enforcement action for enforcement.*, signal table for signal.*, and an empty string for a value of the whole week */
             scope: string;
             value: number;
         };
         /**
-         * @description What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first enforcement of any action but restore falls in the week; discovery.samples, those of them with recorded actions before that enforcement, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first enforcement; enforcement.imposed, enforcements recorded in the week other than restores; enforcement.revoked, enforcements revoked in the week by hand, by dismissing their hit or by upholding an appeal, whose ratio to enforcement.imposed is the share wrongly imposed; missed.accounts, accounts banned or restricted by hand in the week with neither an earlier hit nor an earlier enforcement; signal.uncounted, signals created in the week whose effect is not effective now, so they stay out of every public number
+         * @description What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; challenge.unpassed, the percentage of the devices asked for a challenge in the week, or of the addresses where no device was known, that never passed one in it; decision.errors, judgements that failed, per capability; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first enforcement of any action but restore falls in the week; discovery.samples, those of them with recorded actions before that enforcement, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first enforcement; enforcement.imposed, enforcements recorded in the week other than restores; enforcement.revoked, enforcements revoked in the week by hand, by dismissing their hit or by upholding an appeal, whose ratio to enforcement.imposed is the share wrongly imposed; missed.accounts, accounts banned or restricted by hand in the week with neither an earlier hit nor an earlier enforcement; signal.uncounted, signals created in the week whose effect is not effective now, so they stay out of every public number
          * @enum {string}
          */
-        RiskMetricKey: "blocked.denied" | "blocked.limited" | "blocked.challenge_failed" | "challenge.passed" | "challenge.failed" | "rule.hits" | "rule.confirmed" | "rule.dismissed" | "discovery.accounts" | "discovery.samples" | "discovery.actions" | "discovery.hours" | "enforcement.imposed" | "enforcement.revoked" | "missed.accounts" | "signal.uncounted";
+        RiskMetricKey: "blocked.denied" | "blocked.limited" | "blocked.challenge_failed" | "challenge.passed" | "challenge.failed" | "challenge.unpassed" | "decision.errors" | "rule.hits" | "rule.confirmed" | "rule.dismissed" | "discovery.accounts" | "discovery.samples" | "discovery.actions" | "discovery.hours" | "enforcement.imposed" | "enforcement.revoked" | "missed.accounts" | "signal.uncounted";
         RiskMetricWeekDto: {
             /** @description Values stored for the week; empty when the week has not been computed, and a scoped value that would be zero is left out */
             metrics: components["schemas"]["RiskMetricDto"][];
@@ -32385,21 +32402,21 @@ export interface components {
          * @description The outcome so far; a refused action is already recorded, an allowed one is handed back with the result
          * @enum {string}
          */
-        RiskOutcome: "ALLOWED" | "CHALLENGE_PASSED" | "CHALLENGE_FAILED" | "LIMITED" | "DENIED" | "FAILED";
+        RiskOutcome: "ALLOWED" | "CHALLENGE_REQUIRED" | "CHALLENGE_PASSED" | "CHALLENGE_FAILED" | "LIMITED" | "DENIED" | "FAILED";
         RiskPolicyDto: {
             connection_limit: number;
-            high_score: number;
             hit_quiet_days: number;
             identifier_ip4_days: number;
             major_email_domains: string[];
             /** @description Evidence moderation rejections leave on their authors */
             moderation: components["schemas"]["RiskModerationPolicyDto"];
             promotion: components["schemas"]["RiskPromotionPolicyDto"];
+            restrict_score: number;
             retention_days: number;
             /** @description Every registered rule, in registry order */
             rules: components["schemas"]["RiskRuleDto"][];
             signal_min_account_days: number;
-            suspicious_score: number;
+            watch_score: number;
         };
         RiskPrincipalDto: {
             id: number;
@@ -32666,6 +32683,11 @@ export interface components {
         };
         /** @enum {string} */
         RiskSubjectKind: "ACCOUNT" | "IP" | "IP_PREFIX" | "DEVICE" | "EMAIL_DOMAIN" | "COHORT" | "PRINCIPAL";
+        /**
+         * @description Where the person stands for the capability: new, registered lately and without any evidence; normal; watch and restricted, by the score or because an account of the person is banned or an admin restricted it; banned, the account itself is banned
+         * @enum {string}
+         */
+        RiskTier: "new" | "normal" | "watch" | "restricted" | "banned";
         RiskWindowsDto: {
             /** @description Named actions that appear among the recent events of the account */
             actions: components["schemas"]["RiskActionCountDto"][];
@@ -35257,6 +35279,7 @@ export interface components {
             memory_fallback_max_bytes: number;
             novel_band_size: number;
             parallel_connections: number;
+            watch_factor: number;
         };
         UpdateEntryFlagsDto: {
             audience?: components["schemas"]["MangaAudience"] | null;
@@ -35429,7 +35452,6 @@ export interface components {
             daily_chapter_limit: number;
             daily_page_limit: number;
             guest_hourly_page_limit: number;
-            high_daily_page_limit: number;
             hourly_page_limit: number;
             new_account_daily_chapter_limit: number;
             new_account_daily_page_limit: number;
@@ -35437,7 +35459,7 @@ export interface components {
             offline_daily_chapter_limit: number;
             offline_daily_page_limit: number;
             offline_hourly_page_limit: number;
-            suspicious_factor: number;
+            watch_factor: number;
         };
         UpdateMangaSourcePolicyDto: {
             ingestion: components["schemas"]["MangaIngestionSettingDto"];
@@ -35535,7 +35557,6 @@ export interface components {
         UpdateNovelReaderDto: {
             daily_bytes_limit: number;
             daily_volume_limit: number;
-            high_daily_volume_limit: number;
             hourly_transfer_limit: number;
             hourly_volume_limit: number;
             max_active_sessions: number;
@@ -35544,8 +35565,8 @@ export interface components {
             new_account_days: number;
             publication_grace_hours: number;
             session_ttl_seconds: number;
-            suspicious_factor: number;
             transfer_timeout_seconds: number;
+            watch_factor: number;
         };
         UpdateNovelSourceAccountDto: {
             /** @description Daily download limit; empty when unknown or unlimited */
@@ -35833,8 +35854,6 @@ export interface components {
         UpdateRiskPolicyDto: {
             /** @description Most live connections a person may hold at once, across all of its accounts and every realtime and workbench channel; a connection over it is refused */
             connection_limit: number;
-            /** @description Score from which an account counts as high risk; must exceed suspicious_score */
-            high_score: number;
             /** @description Days during which a repeated finding of the same rule and subject folds into the latest hit instead of opening a new one */
             hit_quiet_days: number;
             /** @description Days a public IPv4 address stays recorded for an account after it was last seen */
@@ -35845,14 +35864,16 @@ export interface components {
             moderation?: components["schemas"]["RiskModerationInputDto"];
             /** @description What a replay must show before a rule may be switched to enforce; omitted keeps the thresholds in force */
             promotion?: components["schemas"]["RiskPromotionInputDto"];
+            /** @description Score of a capability from which a person is restricted for it: refused, and its content and signals held back; must exceed watch_score */
+            restrict_score: number;
             /** @description Days risk events are kept before they are pruned */
             retention_days: number;
             /** @description Mode and parameters per rule; a rule left out falls back to its defaults */
             rules: components["schemas"]["RiskRuleInputDto"][];
             /** @description Days that must have passed since the earliest registration among the accounts of a person before its ratings and favourites count toward public numbers; 0 counts them at once */
             signal_min_account_days: number;
-            /** @description Score from which an account counts as suspicious */
-            suspicious_score: number;
+            /** @description Score of a capability from which a person is watched for it: asked to pass a challenge, and its content and signals shown but not counted */
+            watch_score: number;
         };
         UpdateRunInboxDto: {
             /** @description The attachments the waiting message keeps or gains, in place of its current ones */

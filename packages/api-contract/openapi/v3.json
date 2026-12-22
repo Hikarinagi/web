@@ -21307,6 +21307,11 @@
             "maximum": 16,
             "minimum": 1,
             "type": "number"
+          },
+          "watch_factor": {
+            "maximum": 1,
+            "minimum": 0.01,
+            "type": "number"
           }
         },
         "required": [
@@ -21317,6 +21322,7 @@
           "file_max_bytes",
           "manifest_ttl_seconds",
           "daily_bytes_limit",
+          "watch_factor",
           "memory_fallback_max_bytes"
         ],
         "type": "object"
@@ -31116,6 +31122,7 @@
               "account.passkey.add",
               "account.passkey.rename",
               "account.passkey.remove",
+              "account.oauth.login",
               "account.oauth.bind",
               "account.oauth.unbind"
             ],
@@ -31187,6 +31194,7 @@
               "account.passkey.add",
               "account.passkey.rename",
               "account.passkey.remove",
+              "account.oauth.login",
               "account.oauth.bind",
               "account.oauth.unbind"
             ],
@@ -40165,9 +40173,6 @@
           "guest_hourly_page_limit": {
             "type": "number"
           },
-          "high_daily_page_limit": {
-            "type": "number"
-          },
           "hourly_page_limit": {
             "type": "number"
           },
@@ -40189,7 +40194,7 @@
           "offline_hourly_page_limit": {
             "type": "number"
           },
-          "suspicious_factor": {
+          "watch_factor": {
             "type": "number"
           }
         },
@@ -40200,8 +40205,7 @@
           "new_account_days",
           "new_account_daily_page_limit",
           "new_account_daily_chapter_limit",
-          "suspicious_factor",
-          "high_daily_page_limit",
+          "watch_factor",
           "guest_hourly_page_limit",
           "offline_hourly_page_limit",
           "offline_daily_page_limit",
@@ -44719,9 +44723,6 @@
           "daily_volume_limit": {
             "type": "number"
           },
-          "high_daily_volume_limit": {
-            "type": "number"
-          },
           "hourly_transfer_limit": {
             "type": "number"
           },
@@ -44746,10 +44747,10 @@
           "session_ttl_seconds": {
             "type": "number"
           },
-          "suspicious_factor": {
+          "transfer_timeout_seconds": {
             "type": "number"
           },
-          "transfer_timeout_seconds": {
+          "watch_factor": {
             "type": "number"
           }
         },
@@ -44765,8 +44766,7 @@
           "publication_grace_hours",
           "new_account_days",
           "new_account_daily_volume_limit",
-          "suspicious_factor",
-          "high_daily_volume_limit"
+          "watch_factor"
         ],
         "type": "object"
       },
@@ -56749,6 +56749,13 @@
           "account_id": {
             "type": "number"
           },
+          "capabilities": {
+            "description": "Where the person stands for every capability",
+            "items": {
+              "$ref": "#/components/schemas/RiskCapabilityDto"
+            },
+            "type": "array"
+          },
           "categories": {
             "description": "Scores of the unexpired evidence of the person by category, counted or not",
             "items": {
@@ -56777,14 +56784,6 @@
             },
             "type": "array"
           },
-          "level": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/RiskLevel"
-              }
-            ],
-            "description": "Level the counted evidence of the person gives"
-          },
           "principal": {
             "allOf": [
               {
@@ -56804,10 +56803,6 @@
             "nullable": true,
             "type": "object"
           },
-          "score": {
-            "description": "Sum of the weights of the unexpired evidence of the person that counts",
-            "type": "number"
-          },
           "shared": {
             "description": "Identifiers held by this account or its linked accounts that are marked as shared and link no accounts",
             "items": {
@@ -56821,8 +56816,7 @@
         },
         "required": [
           "account_id",
-          "level",
-          "score",
+          "capabilities",
           "categories",
           "evidence",
           "registration",
@@ -56895,14 +56889,14 @@
             "type": "array"
           },
           "raised": {
-            "description": "Accounts whose risk level was raised",
+            "description": "Accounts the hit left evidence on",
             "items": {
               "type": "number"
             },
             "type": "array"
           },
           "skipped": {
-            "description": "Accounts left alone because they are allow-listed",
+            "description": "Accounts left alone because they are allow-listed, or because a ban a hit of the rule put on them was lifted",
             "items": {
               "type": "number"
             },
@@ -56939,6 +56933,54 @@
           "account_id",
           "step",
           "error"
+        ],
+        "type": "object"
+      },
+      "RiskCapability": {
+        "description": "What the person may do, judged apart from everything else it does",
+        "enum": [
+          "login",
+          "browse",
+          "consume",
+          "download",
+          "earn",
+          "redeem",
+          "publish",
+          "signal",
+          "collab",
+          "report",
+          "message",
+          "self"
+        ],
+        "type": "string"
+      },
+      "RiskCapabilityDto": {
+        "properties": {
+          "capability": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskCapability"
+              }
+            ],
+            "description": "What the person may do, judged apart from everything else it does"
+          },
+          "score": {
+            "description": "Sum of the weights of the unexpired evidence of the person whose category bears on the capability",
+            "type": "number"
+          },
+          "tier": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskTier"
+              }
+            ],
+            "description": "Where the person stands for the capability: new, registered lately and without any evidence; normal; watch and restricted, by the score or because an account of the person is banned or an admin restricted it; banned, the account itself is banned"
+          }
+        },
+        "required": [
+          "capability",
+          "tier",
+          "score"
         ],
         "type": "object"
       },
@@ -57119,7 +57161,7 @@
           },
           "detail": {
             "additionalProperties": true,
-            "description": "What the enforcement set, such as the risk level an account was raised to or the standing of its person",
+            "description": "What the enforcement set, such as the weight of the evidence a hit left on an account or the standing of its person",
             "type": "object"
           },
           "expires_at": {
@@ -57352,7 +57394,7 @@
             "nullable": true
           },
           "counted": {
-            "description": "Whether the evidence counts toward the score and the level: content categories are only recorded for now, and of the evidence one finding left on several accounts only the heaviest counts",
+            "description": "Whether the evidence counts toward the score of any capability: some categories bear on none, and of the evidence one finding left on several accounts only the heaviest counts",
             "type": "boolean"
           },
           "detector": {
@@ -57363,15 +57405,6 @@
             "format": "date-time",
             "type": "string"
           },
-          "level": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/RiskLevel"
-              }
-            ],
-            "description": "Level the evidence sets on its own, whatever the score",
-            "nullable": true
-          },
           "weight": {
             "type": "number"
           }
@@ -57381,7 +57414,6 @@
           "detector",
           "category",
           "weight",
-          "level",
           "expires_at",
           "basis",
           "basis_id",
@@ -57400,6 +57432,19 @@
             "description": "Avatar",
             "nullable": true,
             "type": "object"
+          },
+          "capabilities": {
+            "description": "Where the person of the account stands now for every capability",
+            "items": {
+              "$ref": "#/components/schemas/RiskCapabilityDto"
+            },
+            "type": "array"
+          },
+          "cleared_at": {
+            "description": "When the account was cleared of the hit, by an upheld appeal or by lifting its ban by hand; the hit leaves a cleared account alone",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
           },
           "created_at": {
             "description": "When the account registered",
@@ -57478,6 +57523,8 @@
           "equipped_badges",
           "status",
           "created_at",
+          "cleared_at",
+          "capabilities",
           "registration"
         ],
         "type": "object"
@@ -57527,6 +57574,10 @@
             "nullable": true,
             "type": "string"
           },
+          "bans": {
+            "description": "Whether applying the hit bans its accounts, besides leaving evidence on them",
+            "type": "boolean"
+          },
           "category": {
             "allOf": [
               {
@@ -57545,7 +57596,9 @@
               {
                 "$ref": "#/components/schemas/RiskDecision"
               }
-            ]
+            ],
+            "description": "What the rule decided about the request it judged; null for a rule that runs on a schedule",
+            "nullable": true
           },
           "evidence": {
             "additionalProperties": true,
@@ -57554,14 +57607,6 @@
           },
           "id": {
             "type": "number"
-          },
-          "level": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/RiskLevel"
-              }
-            ],
-            "nullable": true
           },
           "list_entries": {
             "description": "List entries the hit created; dismissing the hit removes them",
@@ -57598,6 +57643,7 @@
             "type": "string"
           },
           "score": {
+            "description": "Weight of the evidence the hit leaves on each of its accounts",
             "type": "number"
           },
           "status": {
@@ -57630,7 +57676,6 @@
           "subject_kind",
           "subject_key",
           "category",
-          "level",
           "decision",
           "score",
           "status",
@@ -57639,6 +57684,7 @@
           "created_at",
           "updated_at",
           "evidence",
+          "bans",
           "applied",
           "resolved_at",
           "resolved_by",
@@ -57649,7 +57695,7 @@
       "RiskHitDismissDto": {
         "properties": {
           "failed": {
-            "description": "Accounts whose risk level could not be taken back",
+            "description": "Accounts whose evidence could not be taken back",
             "items": {
               "type": "number"
             },
@@ -57659,7 +57705,7 @@
             "type": "number"
           },
           "lowered": {
-            "description": "Accounts whose raised risk level was taken back",
+            "description": "Accounts whose evidence was taken back",
             "items": {
               "type": "number"
             },
@@ -57724,18 +57770,12 @@
               {
                 "$ref": "#/components/schemas/RiskDecision"
               }
-            ]
+            ],
+            "description": "What the rule decided about the request it judged; null for a rule that runs on a schedule",
+            "nullable": true
           },
           "id": {
             "type": "number"
-          },
-          "level": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/RiskLevel"
-              }
-            ],
-            "nullable": true
           },
           "mode": {
             "allOf": [
@@ -57750,6 +57790,7 @@
             "type": "string"
           },
           "score": {
+            "description": "Weight of the evidence the hit leaves on each of its accounts",
             "type": "number"
           },
           "status": {
@@ -57782,7 +57823,6 @@
           "subject_kind",
           "subject_key",
           "category",
-          "level",
           "decision",
           "score",
           "status",
@@ -57845,14 +57885,6 @@
           "VIOLATION",
           "NORMAL",
           "UNKNOWN"
-        ],
-        "type": "string"
-      },
-      "RiskLevel": {
-        "enum": [
-          "NORMAL",
-          "SUSPICIOUS",
-          "HIGH"
         ],
         "type": "string"
       },
@@ -57957,10 +57989,10 @@
                 "$ref": "#/components/schemas/RiskMetricKey"
               }
             ],
-            "description": "What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first enforcement of any action but restore falls in the week; discovery.samples, those of them with recorded actions before that enforcement, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first enforcement; enforcement.imposed, enforcements recorded in the week other than restores; enforcement.revoked, enforcements revoked in the week by hand, by dismissing their hit or by upholding an appeal, whose ratio to enforcement.imposed is the share wrongly imposed; missed.accounts, accounts banned or restricted by hand in the week with neither an earlier hit nor an earlier enforcement; signal.uncounted, signals created in the week whose effect is not effective now, so they stay out of every public number"
+            "description": "What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; challenge.unpassed, the percentage of the devices asked for a challenge in the week, or of the addresses where no device was known, that never passed one in it; decision.errors, judgements that failed, per capability; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first enforcement of any action but restore falls in the week; discovery.samples, those of them with recorded actions before that enforcement, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first enforcement; enforcement.imposed, enforcements recorded in the week other than restores; enforcement.revoked, enforcements revoked in the week by hand, by dismissing their hit or by upholding an appeal, whose ratio to enforcement.imposed is the share wrongly imposed; missed.accounts, accounts banned or restricted by hand in the week with neither an earlier hit nor an earlier enforcement; signal.uncounted, signals created in the week whose effect is not effective now, so they stay out of every public number"
           },
           "scope": {
-            "description": "Rule key for rule.*, action class for blocked.*, enforcement action for enforcement.*, signal table for signal.*, and an empty string for a value of the whole week",
+            "description": "Rule key for rule.*, action class for blocked.*, capability for decision.*, enforcement action for enforcement.*, signal table for signal.*, and an empty string for a value of the whole week",
             "type": "string"
           },
           "value": {
@@ -57975,13 +58007,15 @@
         "type": "object"
       },
       "RiskMetricKey": {
-        "description": "What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first enforcement of any action but restore falls in the week; discovery.samples, those of them with recorded actions before that enforcement, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first enforcement; enforcement.imposed, enforcements recorded in the week other than restores; enforcement.revoked, enforcements revoked in the week by hand, by dismissing their hit or by upholding an appeal, whose ratio to enforcement.imposed is the share wrongly imposed; missed.accounts, accounts banned or restricted by hand in the week with neither an earlier hit nor an earlier enforcement; signal.uncounted, signals created in the week whose effect is not effective now, so they stay out of every public number",
+        "description": "What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; challenge.unpassed, the percentage of the devices asked for a challenge in the week, or of the addresses where no device was known, that never passed one in it; decision.errors, judgements that failed, per capability; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first enforcement of any action but restore falls in the week; discovery.samples, those of them with recorded actions before that enforcement, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first enforcement; enforcement.imposed, enforcements recorded in the week other than restores; enforcement.revoked, enforcements revoked in the week by hand, by dismissing their hit or by upholding an appeal, whose ratio to enforcement.imposed is the share wrongly imposed; missed.accounts, accounts banned or restricted by hand in the week with neither an earlier hit nor an earlier enforcement; signal.uncounted, signals created in the week whose effect is not effective now, so they stay out of every public number",
         "enum": [
           "blocked.denied",
           "blocked.limited",
           "blocked.challenge_failed",
           "challenge.passed",
           "challenge.failed",
+          "challenge.unpassed",
+          "decision.errors",
           "rule.hits",
           "rule.confirmed",
           "rule.dismissed",
@@ -58107,6 +58141,7 @@
         "description": "The outcome so far; a refused action is already recorded, an allowed one is handed back with the result",
         "enum": [
           "ALLOWED",
+          "CHALLENGE_REQUIRED",
           "CHALLENGE_PASSED",
           "CHALLENGE_FAILED",
           "LIMITED",
@@ -58118,9 +58153,6 @@
       "RiskPolicyDto": {
         "properties": {
           "connection_limit": {
-            "type": "number"
-          },
-          "high_score": {
             "type": "number"
           },
           "hit_quiet_days": {
@@ -58146,6 +58178,9 @@
           "promotion": {
             "$ref": "#/components/schemas/RiskPromotionPolicyDto"
           },
+          "restrict_score": {
+            "type": "number"
+          },
           "retention_days": {
             "type": "number"
           },
@@ -58159,7 +58194,7 @@
           "signal_min_account_days": {
             "type": "number"
           },
-          "suspicious_score": {
+          "watch_score": {
             "type": "number"
           }
         },
@@ -58167,8 +58202,8 @@
           "retention_days",
           "signal_min_account_days",
           "identifier_ip4_days",
-          "suspicious_score",
-          "high_score",
+          "watch_score",
+          "restrict_score",
           "hit_quiet_days",
           "connection_limit",
           "major_email_domains",
@@ -58995,6 +59030,17 @@
           "EMAIL_DOMAIN",
           "COHORT",
           "PRINCIPAL"
+        ],
+        "type": "string"
+      },
+      "RiskTier": {
+        "description": "Where the person stands for the capability: new, registered lately and without any evidence; normal; watch and restricted, by the score or because an account of the person is banned or an admin restricted it; banned, the account itself is banned",
+        "enum": [
+          "new",
+          "normal",
+          "watch",
+          "restricted",
+          "banned"
         ],
         "type": "string"
       },
@@ -69239,6 +69285,11 @@
             "maximum": 16,
             "minimum": 1,
             "type": "number"
+          },
+          "watch_factor": {
+            "maximum": 1,
+            "minimum": 0.01,
+            "type": "number"
           }
         },
         "required": [
@@ -69249,6 +69300,7 @@
           "file_max_bytes",
           "manifest_ttl_seconds",
           "daily_bytes_limit",
+          "watch_factor",
           "memory_fallback_max_bytes"
         ],
         "type": "object"
@@ -69845,11 +69897,6 @@
             "minimum": 1,
             "type": "number"
           },
-          "high_daily_page_limit": {
-            "maximum": 10000000,
-            "minimum": 1,
-            "type": "number"
-          },
           "hourly_page_limit": {
             "maximum": 1000000,
             "minimum": 1,
@@ -69885,7 +69932,7 @@
             "minimum": 1,
             "type": "number"
           },
-          "suspicious_factor": {
+          "watch_factor": {
             "maximum": 1,
             "minimum": 0.01,
             "type": "number"
@@ -69898,8 +69945,7 @@
           "new_account_days",
           "new_account_daily_page_limit",
           "new_account_daily_chapter_limit",
-          "suspicious_factor",
-          "high_daily_page_limit",
+          "watch_factor",
           "guest_hourly_page_limit",
           "offline_hourly_page_limit",
           "offline_daily_page_limit",
@@ -70215,11 +70261,6 @@
             "minimum": 1,
             "type": "number"
           },
-          "high_daily_volume_limit": {
-            "maximum": 10000,
-            "minimum": 1,
-            "type": "number"
-          },
           "hourly_transfer_limit": {
             "maximum": 10000,
             "minimum": 1,
@@ -70260,14 +70301,14 @@
             "minimum": 300,
             "type": "number"
           },
-          "suspicious_factor": {
-            "maximum": 1,
-            "minimum": 0.01,
-            "type": "number"
-          },
           "transfer_timeout_seconds": {
             "maximum": 300,
             "minimum": 30,
+            "type": "number"
+          },
+          "watch_factor": {
+            "maximum": 1,
+            "minimum": 0.01,
             "type": "number"
           }
         },
@@ -70283,8 +70324,7 @@
           "publication_grace_hours",
           "new_account_days",
           "new_account_daily_volume_limit",
-          "suspicious_factor",
-          "high_daily_volume_limit"
+          "watch_factor"
         ],
         "type": "object"
       },
@@ -71455,12 +71495,6 @@
             "minimum": 1,
             "type": "number"
           },
-          "high_score": {
-            "description": "Score from which an account counts as high risk; must exceed suspicious_score",
-            "maximum": 1000,
-            "minimum": 1,
-            "type": "number"
-          },
           "hit_quiet_days": {
             "description": "Days during which a repeated finding of the same rule and subject folds into the latest hit instead of opening a new one",
             "maximum": 90,
@@ -71499,6 +71533,12 @@
             ],
             "description": "What a replay must show before a rule may be switched to enforce; omitted keeps the thresholds in force"
           },
+          "restrict_score": {
+            "description": "Score of a capability from which a person is restricted for it: refused, and its content and signals held back; must exceed watch_score",
+            "maximum": 1000,
+            "minimum": 1,
+            "type": "number"
+          },
           "retention_days": {
             "description": "Days risk events are kept before they are pruned",
             "maximum": 365,
@@ -71519,8 +71559,8 @@
             "minimum": 0,
             "type": "number"
           },
-          "suspicious_score": {
-            "description": "Score from which an account counts as suspicious",
+          "watch_score": {
+            "description": "Score of a capability from which a person is watched for it: asked to pass a challenge, and its content and signals shown but not counted",
             "maximum": 1000,
             "minimum": 1,
             "type": "number"
@@ -71530,8 +71570,8 @@
           "retention_days",
           "signal_min_account_days",
           "identifier_ip4_days",
-          "suspicious_score",
-          "high_score",
+          "watch_score",
+          "restrict_score",
           "hit_quiet_days",
           "connection_limit",
           "major_email_domains",
