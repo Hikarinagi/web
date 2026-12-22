@@ -63,7 +63,7 @@
         <template #icon><FileUp /></template>
         {{ t('workbench.novel.menu.reimport') }}
       </DropdownMenuItem>
-      <DropdownMenuItem v-if="project.status === 'PUBLISHED'" @select="emit('select', 'view')">
+      <DropdownMenuItem v-if="project.latest_release" @select="emit('select', 'view')">
         <template #icon><BookOpen /></template>
         {{ t('workbench.novel.menu.view') }}
       </DropdownMenuItem>

@@ -74,7 +74,7 @@
           {{ t('workbench.manga.menu.exportTranslation') }}
         </DropdownMenuItem>
       </template>
-      <DropdownMenuItem v-if="project.status === 'PUBLISHED'" @select="emit('select', 'view')">
+      <DropdownMenuItem v-if="project.published_at" @select="emit('select', 'view')">
         <template #icon><BookOpen /></template>
         {{ t('workbench.manga.menu.view') }}
       </DropdownMenuItem>
