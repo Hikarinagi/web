@@ -19069,7 +19069,6 @@
               "cohort.collective_consumption",
               "address.account_fanout",
               "device.account_fanout",
-              "global.new_account_consumption",
               "principal.size",
               "content.spam_repeat"
             ],
@@ -57989,10 +57988,10 @@
                 "$ref": "#/components/schemas/RiskMetricKey"
               }
             ],
-            "description": "What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; challenge.unpassed, the percentage of the devices asked for a challenge in the week, or of the addresses where no device was known, that never passed one in it; decision.errors, judgements that failed, per capability; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first enforcement of any action but restore falls in the week; discovery.samples, those of them with recorded actions before that enforcement, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first enforcement; enforcement.imposed, enforcements recorded in the week other than restores; enforcement.revoked, enforcements revoked in the week by hand, by dismissing their hit or by upholding an appeal, whose ratio to enforcement.imposed is the share wrongly imposed; missed.accounts, accounts banned or restricted by hand in the week with neither an earlier hit nor an earlier enforcement; signal.uncounted, signals created in the week whose effect is not effective now, so they stay out of every public number"
+            "description": "What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; challenge.unpassed, the percentage of the devices asked for a challenge in the week, or of the addresses where no device was known, that never passed one in it; decision.errors, judgements that failed, per capability; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first enforcement of any action but restore falls in the week; discovery.samples, those of them with recorded actions before that enforcement, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first enforcement; enforcement.imposed, enforcements recorded in the week other than restores; enforcement.revoked, enforcements revoked in the week by hand, by dismissing their hit or by upholding an appeal, whose ratio to enforcement.imposed is the share wrongly imposed; missed.accounts, accounts banned or restricted by hand in the week with neither an earlier hit nor an earlier enforcement; signal.uncounted, signals created in the week whose effect is not effective now, so they stay out of every public number; pool.peak, the largest use of a newcomer pool on one Beijing day of the week, in percent of the limit in force when it was computed, left out while the pool has no limit"
           },
           "scope": {
-            "description": "Rule key for rule.*, action class for blocked.*, capability for decision.*, enforcement action for enforcement.*, signal table for signal.*, and an empty string for a value of the whole week",
+            "description": "Rule key for rule.*, action class for blocked.*, capability for decision.*, enforcement action for enforcement.*, signal table for signal.*, pool for pool.* (manga_pages, novel_volumes or download_bytes), and an empty string for a value of the whole week",
             "type": "string"
           },
           "value": {
@@ -58007,7 +58006,7 @@
         "type": "object"
       },
       "RiskMetricKey": {
-        "description": "What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; challenge.unpassed, the percentage of the devices asked for a challenge in the week, or of the addresses where no device was known, that never passed one in it; decision.errors, judgements that failed, per capability; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first enforcement of any action but restore falls in the week; discovery.samples, those of them with recorded actions before that enforcement, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first enforcement; enforcement.imposed, enforcements recorded in the week other than restores; enforcement.revoked, enforcements revoked in the week by hand, by dismissing their hit or by upholding an appeal, whose ratio to enforcement.imposed is the share wrongly imposed; missed.accounts, accounts banned or restricted by hand in the week with neither an earlier hit nor an earlier enforcement; signal.uncounted, signals created in the week whose effect is not effective now, so they stay out of every public number",
+        "description": "What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; challenge.unpassed, the percentage of the devices asked for a challenge in the week, or of the addresses where no device was known, that never passed one in it; decision.errors, judgements that failed, per capability; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first enforcement of any action but restore falls in the week; discovery.samples, those of them with recorded actions before that enforcement, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first enforcement; enforcement.imposed, enforcements recorded in the week other than restores; enforcement.revoked, enforcements revoked in the week by hand, by dismissing their hit or by upholding an appeal, whose ratio to enforcement.imposed is the share wrongly imposed; missed.accounts, accounts banned or restricted by hand in the week with neither an earlier hit nor an earlier enforcement; signal.uncounted, signals created in the week whose effect is not effective now, so they stay out of every public number; pool.peak, the largest use of a newcomer pool on one Beijing day of the week, in percent of the limit in force when it was computed, left out while the pool has no limit",
         "enum": [
           "blocked.denied",
           "blocked.limited",
@@ -58026,7 +58025,8 @@
           "enforcement.imposed",
           "enforcement.revoked",
           "missed.accounts",
-          "signal.uncounted"
+          "signal.uncounted",
+          "pool.peak"
         ],
         "type": "string"
       },
@@ -58175,6 +58175,15 @@
             ],
             "description": "Evidence moderation rejections leave on their authors"
           },
+          "newcomer_pool_download_bytes": {
+            "type": "number"
+          },
+          "newcomer_pool_manga_pages": {
+            "type": "number"
+          },
+          "newcomer_pool_novel_volumes": {
+            "type": "number"
+          },
           "promotion": {
             "$ref": "#/components/schemas/RiskPromotionPolicyDto"
           },
@@ -58206,6 +58215,9 @@
           "restrict_score",
           "hit_quiet_days",
           "connection_limit",
+          "newcomer_pool_manga_pages",
+          "newcomer_pool_novel_volumes",
+          "newcomer_pool_download_bytes",
           "major_email_domains",
           "rules",
           "promotion",
@@ -58937,7 +58949,6 @@
               "cohort.collective_consumption",
               "address.account_fanout",
               "device.account_fanout",
-              "global.new_account_consumption",
               "principal.size",
               "content.spam_repeat"
             ],
@@ -71525,6 +71536,24 @@
             ],
             "description": "Evidence moderation rejections leave on their authors; omitted keeps the values in force"
           },
+          "newcomer_pool_download_bytes": {
+            "description": "The same limit for the bytes newly granted for download; 0 sets no limit",
+            "maximum": 1099511627776,
+            "minimum": 0,
+            "type": "number"
+          },
+          "newcomer_pool_manga_pages": {
+            "description": "Most manga pages, read online or cached offline, that all persons younger than signal_min_account_days may take together in one Beijing day; past half of it their own daily limits shrink with what is left, down to none; 0 sets no limit",
+            "maximum": 100000000,
+            "minimum": 0,
+            "type": "number"
+          },
+          "newcomer_pool_novel_volumes": {
+            "description": "The same limit for light novel volumes opened, a volume counting once a day per person; 0 sets no limit",
+            "maximum": 1000000,
+            "minimum": 0,
+            "type": "number"
+          },
           "promotion": {
             "allOf": [
               {
@@ -71554,7 +71583,7 @@
             "uniqueItems": true
           },
           "signal_min_account_days": {
-            "description": "Days that must have passed since the earliest registration among the accounts of a person before its ratings and favourites count toward public numbers; 0 counts them at once",
+            "description": "Days that must have passed since the earliest registration among the accounts of a person before its ratings and favourites count toward public numbers and it no longer draws on the newcomer pools; 0 counts them at once and leaves nobody to the pools",
             "maximum": 365,
             "minimum": 0,
             "type": "number"
@@ -71574,6 +71603,9 @@
           "restrict_score",
           "hit_quiet_days",
           "connection_limit",
+          "newcomer_pool_manga_pages",
+          "newcomer_pool_novel_volumes",
+          "newcomer_pool_download_bytes",
           "major_email_domains",
           "rules"
         ],

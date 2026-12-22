@@ -332,6 +332,32 @@
   "risk.digest.accounts": { "count": "argument" },
   "risk.digest.open": { "count": "argument" },
   "risk.digest.errors": { "count": "argument" },
+  "risk.digest.pool.half.manga_pages": { "used": "number", "limit": "number", "people": "number" },
+  "risk.digest.pool.half.novel_volumes": {
+    "used": "number",
+    "limit": "number",
+    "people": "number"
+  },
+  "risk.digest.pool.half.download_bytes": {
+    "used": "number",
+    "limit": "number",
+    "people": "number"
+  },
+  "risk.digest.pool.spent.manga_pages": {
+    "used": "number",
+    "limit": "number",
+    "people": "number"
+  },
+  "risk.digest.pool.spent.novel_volumes": {
+    "used": "number",
+    "limit": "number",
+    "people": "number"
+  },
+  "risk.digest.pool.spent.download_bytes": {
+    "used": "number",
+    "limit": "number",
+    "people": "number"
+  },
   "risk.digest.top": {},
   "risk.digest.rule": { "rule": "argument", "count": "argument" },
   "risk.digest.link": { "url": "argument" },

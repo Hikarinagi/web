@@ -412,6 +412,24 @@ export const notification = {
       accounts: '自动处置的账号：{count} 个',
       open: '等待复核的命中：{count} 条',
       errors: '风控判定出错：{count} 次',
+      pool: {
+        half: {
+          manga_pages:
+            '新人每日漫画总量已用过半：已用 {used, number} 页，上限 {limit, number} 页，涉及新人 {people, number} 名',
+          novel_volumes:
+            '新人每日轻小说总量已用过半：已用 {used, number} 卷，上限 {limit, number} 卷，涉及新人 {people, number} 名',
+          download_bytes:
+            '新人每日下载总量已用过半：已用 {used, number, ::.##} GiB，上限 {limit, number, ::.##} GiB，涉及新人 {people, number} 名',
+        },
+        spent: {
+          manga_pages:
+            '新人每日漫画总量已用完：已用 {used, number} 页，上限 {limit, number} 页，涉及新人 {people, number} 名',
+          novel_volumes:
+            '新人每日轻小说总量已用完：已用 {used, number} 卷，上限 {limit, number} 卷，涉及新人 {people, number} 名',
+          download_bytes:
+            '新人每日下载总量已用完：已用 {used, number, ::.##} GiB，上限 {limit, number, ::.##} GiB，涉及新人 {people, number} 名',
+        },
+      },
       top: '命中最多的规则：',
       rule: '{rule}：{count} 条',
       link: '查看：{url}',

@@ -22346,7 +22346,7 @@ export interface components {
              * @description Key of the registered rule to replay
              * @enum {string}
              */
-            rule: "account.address_churn" | "consume.unattended" | "consume.velocity" | "account.new_burst" | "login.address_failures" | "login.account_failures" | "register.domain_velocity" | "cohort.collective_consumption" | "address.account_fanout" | "device.account_fanout" | "global.new_account_consumption" | "principal.size" | "content.spam_repeat";
+            rule: "account.address_churn" | "consume.unattended" | "consume.velocity" | "account.new_burst" | "login.address_failures" | "login.account_failures" | "register.domain_velocity" | "cohort.collective_consumption" | "address.account_fanout" | "device.account_fanout" | "principal.size" | "content.spam_repeat";
             /**
              * Format: date-time
              * @description Start of the history to replay
@@ -32350,17 +32350,17 @@ export interface components {
             id: number;
         };
         RiskMetricDto: {
-            /** @description What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; challenge.unpassed, the percentage of the devices asked for a challenge in the week, or of the addresses where no device was known, that never passed one in it; decision.errors, judgements that failed, per capability; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first enforcement of any action but restore falls in the week; discovery.samples, those of them with recorded actions before that enforcement, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first enforcement; enforcement.imposed, enforcements recorded in the week other than restores; enforcement.revoked, enforcements revoked in the week by hand, by dismissing their hit or by upholding an appeal, whose ratio to enforcement.imposed is the share wrongly imposed; missed.accounts, accounts banned or restricted by hand in the week with neither an earlier hit nor an earlier enforcement; signal.uncounted, signals created in the week whose effect is not effective now, so they stay out of every public number */
+            /** @description What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; challenge.unpassed, the percentage of the devices asked for a challenge in the week, or of the addresses where no device was known, that never passed one in it; decision.errors, judgements that failed, per capability; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first enforcement of any action but restore falls in the week; discovery.samples, those of them with recorded actions before that enforcement, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first enforcement; enforcement.imposed, enforcements recorded in the week other than restores; enforcement.revoked, enforcements revoked in the week by hand, by dismissing their hit or by upholding an appeal, whose ratio to enforcement.imposed is the share wrongly imposed; missed.accounts, accounts banned or restricted by hand in the week with neither an earlier hit nor an earlier enforcement; signal.uncounted, signals created in the week whose effect is not effective now, so they stay out of every public number; pool.peak, the largest use of a newcomer pool on one Beijing day of the week, in percent of the limit in force when it was computed, left out while the pool has no limit */
             metric: components["schemas"]["RiskMetricKey"];
-            /** @description Rule key for rule.*, action class for blocked.*, capability for decision.*, enforcement action for enforcement.*, signal table for signal.*, and an empty string for a value of the whole week */
+            /** @description Rule key for rule.*, action class for blocked.*, capability for decision.*, enforcement action for enforcement.*, signal table for signal.*, pool for pool.* (manga_pages, novel_volumes or download_bytes), and an empty string for a value of the whole week */
             scope: string;
             value: number;
         };
         /**
-         * @description What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; challenge.unpassed, the percentage of the devices asked for a challenge in the week, or of the addresses where no device was known, that never passed one in it; decision.errors, judgements that failed, per capability; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first enforcement of any action but restore falls in the week; discovery.samples, those of them with recorded actions before that enforcement, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first enforcement; enforcement.imposed, enforcements recorded in the week other than restores; enforcement.revoked, enforcements revoked in the week by hand, by dismissing their hit or by upholding an appeal, whose ratio to enforcement.imposed is the share wrongly imposed; missed.accounts, accounts banned or restricted by hand in the week with neither an earlier hit nor an earlier enforcement; signal.uncounted, signals created in the week whose effect is not effective now, so they stay out of every public number
+         * @description What the value measures: blocked.denied, blocked.limited and blocked.challenge_failed, requests refused, throttled or failing a challenge per action class; challenge.passed and challenge.failed, challenges answered; challenge.unpassed, the percentage of the devices asked for a challenge in the week, or of the addresses where no device was known, that never passed one in it; decision.errors, judgements that failed, per capability; rule.hits, rule.confirmed and rule.dismissed, hits a rule produced and hits of it closed in the week; discovery.accounts, accounts labeled violators whose first enforcement of any action but restore falls in the week; discovery.samples, those of them with recorded actions before that enforcement, and discovery.actions and discovery.hours, the medians of their actions and hours from the first action to the first enforcement; enforcement.imposed, enforcements recorded in the week other than restores; enforcement.revoked, enforcements revoked in the week by hand, by dismissing their hit or by upholding an appeal, whose ratio to enforcement.imposed is the share wrongly imposed; missed.accounts, accounts banned or restricted by hand in the week with neither an earlier hit nor an earlier enforcement; signal.uncounted, signals created in the week whose effect is not effective now, so they stay out of every public number; pool.peak, the largest use of a newcomer pool on one Beijing day of the week, in percent of the limit in force when it was computed, left out while the pool has no limit
          * @enum {string}
          */
-        RiskMetricKey: "blocked.denied" | "blocked.limited" | "blocked.challenge_failed" | "challenge.passed" | "challenge.failed" | "challenge.unpassed" | "decision.errors" | "rule.hits" | "rule.confirmed" | "rule.dismissed" | "discovery.accounts" | "discovery.samples" | "discovery.actions" | "discovery.hours" | "enforcement.imposed" | "enforcement.revoked" | "missed.accounts" | "signal.uncounted";
+        RiskMetricKey: "blocked.denied" | "blocked.limited" | "blocked.challenge_failed" | "challenge.passed" | "challenge.failed" | "challenge.unpassed" | "decision.errors" | "rule.hits" | "rule.confirmed" | "rule.dismissed" | "discovery.accounts" | "discovery.samples" | "discovery.actions" | "discovery.hours" | "enforcement.imposed" | "enforcement.revoked" | "missed.accounts" | "signal.uncounted" | "pool.peak";
         RiskMetricWeekDto: {
             /** @description Values stored for the week; empty when the week has not been computed, and a scoped value that would be zero is left out */
             metrics: components["schemas"]["RiskMetricDto"][];
@@ -32410,6 +32410,9 @@ export interface components {
             major_email_domains: string[];
             /** @description Evidence moderation rejections leave on their authors */
             moderation: components["schemas"]["RiskModerationPolicyDto"];
+            newcomer_pool_download_bytes: number;
+            newcomer_pool_manga_pages: number;
+            newcomer_pool_novel_volumes: number;
             promotion: components["schemas"]["RiskPromotionPolicyDto"];
             restrict_score: number;
             retention_days: number;
@@ -32658,7 +32661,7 @@ export interface components {
              * @description Key of a registered rule
              * @enum {string}
              */
-            key: "account.address_churn" | "consume.unattended" | "consume.velocity" | "account.new_burst" | "login.address_failures" | "login.account_failures" | "register.domain_velocity" | "cohort.collective_consumption" | "address.account_fanout" | "device.account_fanout" | "global.new_account_consumption" | "principal.size" | "content.spam_repeat";
+            key: "account.address_churn" | "consume.unattended" | "consume.velocity" | "account.new_burst" | "login.address_failures" | "login.account_failures" | "register.domain_velocity" | "cohort.collective_consumption" | "address.account_fanout" | "device.account_fanout" | "principal.size" | "content.spam_repeat";
             mode: components["schemas"]["RiskRuleMode"];
             /** @description Integer overrides of parameters the rule defines: ttl_hours, the hours an account keeps the reason a hit of the rule gives it, from 1 to 8760; any other from 1 to 1000000. An omitted parameter keeps its default */
             params: {
@@ -35862,6 +35865,12 @@ export interface components {
             major_email_domains: string[];
             /** @description Evidence moderation rejections leave on their authors; omitted keeps the values in force */
             moderation?: components["schemas"]["RiskModerationInputDto"];
+            /** @description The same limit for the bytes newly granted for download; 0 sets no limit */
+            newcomer_pool_download_bytes: number;
+            /** @description Most manga pages, read online or cached offline, that all persons younger than signal_min_account_days may take together in one Beijing day; past half of it their own daily limits shrink with what is left, down to none; 0 sets no limit */
+            newcomer_pool_manga_pages: number;
+            /** @description The same limit for light novel volumes opened, a volume counting once a day per person; 0 sets no limit */
+            newcomer_pool_novel_volumes: number;
             /** @description What a replay must show before a rule may be switched to enforce; omitted keeps the thresholds in force */
             promotion?: components["schemas"]["RiskPromotionInputDto"];
             /** @description Score of a capability from which a person is restricted for it: refused, and its content and signals held back; must exceed watch_score */
@@ -35870,7 +35879,7 @@ export interface components {
             retention_days: number;
             /** @description Mode and parameters per rule; a rule left out falls back to its defaults */
             rules: components["schemas"]["RiskRuleInputDto"][];
-            /** @description Days that must have passed since the earliest registration among the accounts of a person before its ratings and favourites count toward public numbers; 0 counts them at once */
+            /** @description Days that must have passed since the earliest registration among the accounts of a person before its ratings and favourites count toward public numbers and it no longer draws on the newcomer pools; 0 counts them at once and leaves nobody to the pools */
             signal_min_account_days: number;
             /** @description Score of a capability from which a person is watched for it: asked to pass a challenge, and its content and signals shown but not counted */
             watch_score: number;
