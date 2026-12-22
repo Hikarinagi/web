@@ -1,28 +1,6 @@
 {
   "components": {
     "schemas": {
-      "AccountCheckDto": {
-        "properties": {
-          "at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "result": {
-            "enum": [
-              "ok",
-              "unset",
-              "rejected",
-              "failed"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "at",
-          "result"
-        ],
-        "type": "object"
-      },
       "AddAiModelRouteDto": {
         "properties": {
           "input_price": {
@@ -13512,7 +13490,7 @@
       "BotFaultDto": {
         "properties": {
           "at": {
-            "description": "Since when it has been failing: MODEL, the first failed call after the last good one of its scene; TOOLS, the first of the failed health checks in a row of the tools host service; ACCOUNT, when the site refused the account. Null when not known: BUDGET (today), a model route that cannot be used, the page rendering service",
+            "description": "Since when it has been failing: MODEL, the first failed call after the last good one of its scene; TOOLS, the first of the failed health checks in a row of the tools host service. Null when not known: BUDGET (today), a model route that cannot be used, the page rendering service",
             "format": "date-time",
             "nullable": true,
             "type": "string"
@@ -13541,12 +13519,11 @@
             "nullable": true
           },
           "kind": {
-            "description": "Only what a person must and can fix, most blocking first; a site the bot cannot open for a while is not one, the bot retries or goes another way. BUDGET: today the bots spent the daily cap, so no new session or turn starts until tomorrow (Beijing time), changed with PUT admin/wiki/settings/sessions; TOOLS: a service the bots work through is down and has to be brought back on its host: the browser or the code sandbox of the bot tools host failed two health checks in a row, or the page rendering service fails and every session waits for it; MODEL: the model route of a bot cannot be used or its last call failed, fixed on the model routes of its AI scene; ACCOUNT: a site refused the account of the bot, fixed by updating it (PUT admin/wiki/settings/erogamescape)",
+            "description": "Only what a person must and can fix, most blocking first; a site the bot cannot open for a while is not one, the bot retries or goes another way. BUDGET: today the bots spent the daily cap, so no new session or turn starts until tomorrow (Beijing time), changed with PUT admin/wiki/settings/sessions; TOOLS: a service the bots work through is down and has to be brought back on its host: the browser or the code sandbox of the bot tools host failed two health checks in a row, or the page rendering service fails and every session waits for it; MODEL: the model route of a bot cannot be used or its last call failed, fixed on the model routes of its AI scene",
             "enum": [
               "BUDGET",
               "TOOLS",
-              "MODEL",
-              "ACCOUNT"
+              "MODEL"
             ],
             "type": "string"
           },
@@ -13556,7 +13533,7 @@
             "type": "number"
           },
           "target": {
-            "description": "MODEL: the AI scene; ACCOUNT: the site, erogamescape; TOOLS: the service, browser, sandbox or render",
+            "description": "MODEL: the AI scene; TOOLS: the service, browser, sandbox or render",
             "nullable": true,
             "type": "string"
           }
@@ -13932,19 +13909,6 @@
             },
             "type": "array"
           },
-          "erogamescape": {
-            "$ref": "#/components/schemas/ErogameScapeAccessDto"
-          },
-          "erogamescape_check": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AccountCheckDto"
-              }
-            ],
-            "description": "The latest check of the supporter server account since its access was last saved; null when none was made since",
-            "nullable": true,
-            "type": "object"
-          },
           "routes": {
             "description": "The scenes the bots run on, the image check scene and the scenes a bot may switch to",
             "items": {
@@ -13967,8 +13931,6 @@
           "bots",
           "settings",
           "routes",
-          "erogamescape",
-          "erogamescape_check",
           "sessions"
         ],
         "type": "object"
@@ -25420,66 +25382,6 @@
           "name",
           "scale",
           "image"
-        ],
-        "type": "object"
-      },
-      "ErogameScapeAccessDto": {
-        "properties": {
-          "password_length": {
-            "description": "Length of the saved password, the only thing told of it; null when none is saved",
-            "nullable": true,
-            "type": "number"
-          },
-          "password_set": {
-            "description": "Whether a password is saved; it is never returned",
-            "type": "boolean"
-          },
-          "rejected_at": {
-            "description": "When the server refused the saved name and password; null while they work",
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "url": {
-            "description": "Address of the directory of the supporter server that holds the query form",
-            "nullable": true,
-            "type": "string"
-          },
-          "username": {
-            "nullable": true,
-            "type": "string"
-          }
-        },
-        "required": [
-          "url",
-          "username",
-          "password_set",
-          "password_length",
-          "rejected_at"
-        ],
-        "type": "object"
-      },
-      "ErogameScapeCheckDto": {
-        "properties": {
-          "detail": {
-            "description": "What went wrong when it failed",
-            "nullable": true,
-            "type": "string"
-          },
-          "result": {
-            "description": "ok: the server answered a query; unset: address, name or password is missing; rejected: the server refused the name and password; failed: the server could not be reached or gave no result",
-            "enum": [
-              "ok",
-              "unset",
-              "rejected",
-              "failed"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "result",
-          "detail"
         ],
         "type": "object"
       },
@@ -69376,33 +69278,6 @@
         },
         "type": "object"
       },
-      "UpdateErogameScapeAccessDto": {
-        "properties": {
-          "password": {
-            "description": "New password; leave out to keep the saved one",
-            "maxLength": 200,
-            "minLength": 1,
-            "type": "string"
-          },
-          "url": {
-            "description": "Address of the directory of the supporter server that holds the query form",
-            "format": "uri",
-            "maxLength": 500,
-            "nullable": true,
-            "type": "string"
-          },
-          "username": {
-            "maxLength": 200,
-            "nullable": true,
-            "type": "string"
-          }
-        },
-        "required": [
-          "url",
-          "username"
-        ],
-        "type": "object"
-      },
       "UpdateFavoriteCollectionDto": {
         "properties": {
           "description": {
@@ -96704,77 +96579,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/WikiSettingsDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/settings/erogamescape": {
-      "get": {
-        "operationId": "AdminSettingsController_getErogameScape",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErogameScapeAccessDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      },
-      "put": {
-        "operationId": "AdminSettingsController_updateErogameScape",
-        "parameters": [],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateErogameScapeAccessDto"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErogameScapeAccessDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/settings/erogamescape/check": {
-      "post": {
-        "operationId": "AdminSettingsController_checkErogameScape",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErogameScapeCheckDto"
                 }
               }
             },

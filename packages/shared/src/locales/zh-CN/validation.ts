@@ -379,7 +379,6 @@ export const validation = {
     },
     wiki: {
       dueAt: '时间应晚于现在',
-      urlCredentials: '地址中的用户名或密码编码有误',
       mergeSelf: '合并目标与被合并项不能相同',
     },
     risk: {

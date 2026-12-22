@@ -7637,38 +7637,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v3/admin/wiki/settings/erogamescape": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminSettingsController_getErogameScape"];
-        put: operations["AdminSettingsController_updateErogameScape"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/settings/erogamescape/check": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminSettingsController_checkErogameScape"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v3/admin/wiki/settings/instructions": {
         parameters: {
             query?: never;
@@ -17645,12 +17613,6 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        AccountCheckDto: {
-            /** Format: date-time */
-            at: string;
-            /** @enum {string} */
-            result: "ok" | "unset" | "rejected" | "failed";
-        };
         AddAiModelRouteDto: {
             /** @description USD per million tokens */
             input_price?: number;
@@ -21006,7 +20968,7 @@ export interface components {
         BotFaultDto: {
             /**
              * Format: date-time
-             * @description Since when it has been failing: MODEL, the first failed call after the last good one of its scene; TOOLS, the first of the failed health checks in a row of the tools host service; ACCOUNT, when the site refused the account. Null when not known: BUDGET (today), a model route that cannot be used, the page rendering service
+             * @description Since when it has been failing: MODEL, the first failed call after the last good one of its scene; TOOLS, the first of the failed health checks in a row of the tools host service. Null when not known: BUDGET (today), a model route that cannot be used, the page rendering service
              */
             at: string | null;
             /** @description MODEL: the bot */
@@ -21017,13 +20979,13 @@ export interface components {
             detail: string | null;
             error_kind: components["schemas"]["AiErrorKind"] | null;
             /**
-             * @description Only what a person must and can fix, most blocking first; a site the bot cannot open for a while is not one, the bot retries or goes another way. BUDGET: today the bots spent the daily cap, so no new session or turn starts until tomorrow (Beijing time), changed with PUT admin/wiki/settings/sessions; TOOLS: a service the bots work through is down and has to be brought back on its host: the browser or the code sandbox of the bot tools host failed two health checks in a row, or the page rendering service fails and every session waits for it; MODEL: the model route of a bot cannot be used or its last call failed, fixed on the model routes of its AI scene; ACCOUNT: a site refused the account of the bot, fixed by updating it (PUT admin/wiki/settings/erogamescape)
+             * @description Only what a person must and can fix, most blocking first; a site the bot cannot open for a while is not one, the bot retries or goes another way. BUDGET: today the bots spent the daily cap, so no new session or turn starts until tomorrow (Beijing time), changed with PUT admin/wiki/settings/sessions; TOOLS: a service the bots work through is down and has to be brought back on its host: the browser or the code sandbox of the bot tools host failed two health checks in a row, or the page rendering service fails and every session waits for it; MODEL: the model route of a bot cannot be used or its last call failed, fixed on the model routes of its AI scene
              * @enum {string}
              */
-            kind: "BUDGET" | "TOOLS" | "MODEL" | "ACCOUNT";
+            kind: "BUDGET" | "TOOLS" | "MODEL";
             /** @description BUDGET: USD spent today */
             spent_usd: number | null;
-            /** @description MODEL: the AI scene; ACCOUNT: the site, erogamescape; TOOLS: the service, browser, sandbox or render */
+            /** @description MODEL: the AI scene; TOOLS: the service, browser, sandbox or render */
             target: string | null;
         };
         BotItemDto: {
@@ -21118,9 +21080,6 @@ export interface components {
         };
         BotSettingsPageDto: {
             bots: components["schemas"]["BotItemDto"][];
-            erogamescape: components["schemas"]["ErogameScapeAccessDto"];
-            /** @description The latest check of the supporter server account since its access was last saved; null when none was made since */
-            erogamescape_check: components["schemas"]["AccountCheckDto"] | null;
             /** @description The scenes the bots run on, the image check scene and the scenes a bot may switch to */
             routes: components["schemas"]["BotRouteDto"][];
             sessions: components["schemas"]["SessionSettingsDto"];
@@ -23977,29 +23936,6 @@ export interface components {
             name: string;
             /** @description Scale of the decoration relative to the avatar */
             scale: number;
-        };
-        ErogameScapeAccessDto: {
-            /** @description Length of the saved password, the only thing told of it; null when none is saved */
-            password_length: number | null;
-            /** @description Whether a password is saved; it is never returned */
-            password_set: boolean;
-            /**
-             * Format: date-time
-             * @description When the server refused the saved name and password; null while they work
-             */
-            rejected_at: string | null;
-            /** @description Address of the directory of the supporter server that holds the query form */
-            url: string | null;
-            username: string | null;
-        };
-        ErogameScapeCheckDto: {
-            /** @description What went wrong when it failed */
-            detail: string | null;
-            /**
-             * @description ok: the server answered a query; unset: address, name or password is missing; rejected: the server refused the name and password; failed: the server could not be reached or gave no result
-             * @enum {string}
-             */
-            result: "ok" | "unset" | "rejected" | "failed";
         };
         FactDto: {
             /** @description Name of the property */
@@ -35326,16 +35262,6 @@ export interface components {
             audience?: components["schemas"]["MangaAudience"] | null;
             nsfw?: boolean;
             otome?: boolean;
-        };
-        UpdateErogameScapeAccessDto: {
-            /** @description New password; leave out to keep the saved one */
-            password?: string;
-            /**
-             * Format: uri
-             * @description Address of the directory of the supporter server that holds the query form
-             */
-            url: string | null;
-            username: string | null;
         };
         UpdateFavoriteCollectionDto: {
             /** @description Collection description */
@@ -49996,67 +49922,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WikiSettingsDto"];
-                };
-            };
-        };
-    };
-    AdminSettingsController_getErogameScape: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErogameScapeAccessDto"];
-                };
-            };
-        };
-    };
-    AdminSettingsController_updateErogameScape: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateErogameScapeAccessDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErogameScapeAccessDto"];
-                };
-            };
-        };
-    };
-    AdminSettingsController_checkErogameScape: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErogameScapeCheckDto"];
                 };
             };
         };
