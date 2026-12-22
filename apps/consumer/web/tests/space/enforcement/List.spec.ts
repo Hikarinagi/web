@@ -42,9 +42,16 @@ function pageOf(
 
 const Item = defineComponent({
   name: 'SpaceSettingEnforcementItem',
-  props: { item: Object, userId: Number },
+  props: { item: Object, userId: Number, banned: Boolean },
   emits: ['appeal'],
   setup: props => () => h('article', { 'data-id': (props.item as { id: number }).id }),
+})
+
+const Account = defineComponent({
+  name: 'SpaceSettingEnforcementAccount',
+  props: { item: Object, banned: Boolean },
+  emits: ['appeal'],
+  setup: () => () => h('aside'),
 })
 
 const AppealDialog = defineComponent({
@@ -71,19 +78,19 @@ describe('SpaceSettingEnforcementList', () => {
 
   afterEach(() => vi.unstubAllGlobals())
 
-  function render(page: EnforcementPageData) {
+  function render(page: EnforcementPageData, banned = false) {
     return mount(List, {
-      props: { initial: page, userId: 4 },
+      props: { initial: page, userId: 4, banned },
       global: {
         components: {
           SpaceSettingEnforcementItem: Item,
+          SpaceSettingEnforcementAccount: Account,
           SpaceSettingEnforcementAppealDialog: AppealDialog,
         },
         stubs: {
           LoadingOverlay: true,
           Paginator: true,
           FilterSelect: true,
-          SpaceSettingEnforcementAccount: true,
         },
       },
     })
@@ -139,6 +146,36 @@ describe('SpaceSettingEnforcementList', () => {
 
     expect(execute).toHaveBeenCalledTimes(1)
     expect(wrapper.getComponent(Item).props('item')).toMatchObject({
+      appealable: false,
+      appeal: { status: 'PENDING' },
+    })
+  })
+
+  it('opens the same dialog on the ban named at the top, and shows its appeal there once filed', async () => {
+    const page = pageOf([30])
+    page.summary.account = { ...page.list.items[0], id: 41, action: 'BAN' } as never
+    const wrapper = render(page, true)
+    expect(wrapper.getComponent(Account).props()).toMatchObject({ item: { id: 41 }, banned: true })
+    expect(wrapper.getComponent(Item).props('banned')).toBe(true)
+
+    wrapper.getComponent(Account).vm.$emit('appeal')
+    await flushPromises()
+    expect(wrapper.getComponent(AppealDialog).props()).toMatchObject({
+      open: true,
+      enforcementId: 41,
+    })
+
+    const filed = pageOf([30])
+    filed.summary.account = {
+      ...page.summary.account,
+      appealable: false,
+      appeal: { status: 'PENDING' },
+    } as never
+    data.value = filed
+    wrapper.getComponent(AppealDialog).vm.$emit('submitted')
+    await flushPromises()
+    expect(wrapper.getComponent(Account).props('item')).toMatchObject({
+      id: 41,
       appealable: false,
       appeal: { status: 'PENDING' },
     })

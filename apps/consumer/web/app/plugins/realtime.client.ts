@@ -20,9 +20,9 @@ export default defineNuxtPlugin(() => {
   })
 
   watch(
-    () => auth.isAuthenticated,
-    authed => {
-      if (authed) {
+    () => auth.isAuthenticated && !auth.banned,
+    allowed => {
+      if (allowed) {
         connect()
       } else {
         disconnect()
@@ -36,6 +36,6 @@ export default defineNuxtPlugin(() => {
   const online = useOnline()
   const visibility = useDocumentVisibility()
   watch([online, visibility], ([isOnline, vis]) => {
-    if (auth.isAuthenticated && isOnline && vis === 'visible') ensureConnected()
+    if (auth.isAuthenticated && !auth.banned && isOnline && vis === 'visible') ensureConnected()
   })
 })

@@ -10,7 +10,7 @@
 
   defineOptions({ name: 'SpaceSettingEnforcementList' })
 
-  const props = defineProps<{ initial: EnforcementPageData; userId: number }>()
+  const props = defineProps<{ initial: EnforcementPageData; userId: number; banned?: boolean }>()
 
   const { t } = useLocaleText()
   const { displayed, pending, reload } = useEnforcements(props.initial)
@@ -58,7 +58,11 @@
 
 <template>
   <Stack gap="lg">
-    <SpaceSettingEnforcementAccount :item="summary.account" />
+    <SpaceSettingEnforcementAccount
+      :item="summary.account"
+      :banned="banned"
+      @appeal="summary.account && appeal(summary.account.id)"
+    />
     <Panel
       :title="t('space.setting.enforcement.title')"
       :description="t('space.setting.enforcement.description')"
@@ -78,6 +82,7 @@
             :key="item.id"
             :item="item"
             :user-id="userId"
+            :banned="banned"
             @appeal="appeal(item.id)"
           />
           <LoadingOverlay :visible="pending" />

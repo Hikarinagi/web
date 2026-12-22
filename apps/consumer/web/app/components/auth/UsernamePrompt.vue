@@ -10,7 +10,7 @@
 
   const needsSetup = computed(() => {
     const u = auth.user
-    return !!u && !u.username_changed && isAutoUsername(u.name)
+    return !!u && !auth.banned && !u.username_changed && isAutoUsername(u.name)
   })
 
   function maybeShow() {

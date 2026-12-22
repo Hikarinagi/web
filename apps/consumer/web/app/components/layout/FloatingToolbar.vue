@@ -32,12 +32,13 @@
 
   const route = useRoute()
   const router = useRouter()
+  const auth = useAuthStore()
   const { t } = useLocaleText()
   const { y } = useWindowScroll()
   const { actions, topHandlers, activeTop, elevated } = useFloatingToolbar()
 
   const routePath = computed(() => route.path.replace(/\/+$/, '') || '/')
-  const showBack = computed(() => !HOME_PATHS.has(routePath.value))
+  const showBack = computed(() => !auth.banned && !HOME_PATHS.has(routePath.value))
   const showTop = computed(() => y.value > SCROLL_THRESHOLD)
   const suppressed = computed(() => route.meta.floatingToolbar === false)
   const toolbarStyle = {

@@ -26,9 +26,9 @@ function enforcement(fields: Partial<Enforcement> = {}): Enforcement {
   } as Enforcement
 }
 
-function render(item: Enforcement) {
+function render(item: Enforcement, banned = false) {
   return mount(Item, {
-    props: { item, userId: 4 },
+    props: { item, userId: 4, banned },
     global: { stubs: { HikariImage: true } },
   })
 }
@@ -105,6 +105,31 @@ describe('SpaceSettingEnforcementItem', () => {
 
     expect(wrapper.get('a[href="/galgames/7/rates/50"]').text()).toBe('你给《白色相簿2》的评分')
     expect(wrapper.text()).toContain('剧情后半段节奏太慢')
+  })
+
+  it('offers a banned account the appeal alone, and no page it cannot open', () => {
+    const wrapper = render(enforcement(), true)
+
+    expect(wrapper.text()).toContain('春日游记')
+    expect(wrapper.find('a').exists()).toBe(false)
+    expect(buttons(wrapper)).toEqual(['申诉'])
+    expect(wrapper.text()).not.toContain('修改后重新提交')
+  })
+
+  it('tells a banned account the answer to its appeal comes to this page', () => {
+    const appeal = {
+      status: 'PENDING' as const,
+      decision_note: null,
+      created_at: '2026-12-02T00:00:00.000Z',
+      decided_at: null,
+    }
+
+    expect(render(enforcement({ appealable: false, appeal }), true).text()).toContain(
+      '结果会显示在此页面',
+    )
+    expect(render(enforcement({ appealable: false, appeal })).text()).toContain(
+      '结果会通过站内信通知你',
+    )
   })
 
   it('says when an expired restriction on the account ended', () => {

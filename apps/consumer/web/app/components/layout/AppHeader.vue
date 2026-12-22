@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { Button, IconButton, Inline, Space, Stack } from '@hina-ui/vue'
   import { useScroll } from '@vueuse/core'
-  import { ArrowLeft, LogIn, Menu } from '@lucide/vue'
+  import { ArrowLeft, LogIn, LogOut, Menu } from '@lucide/vue'
   import { AnimatePresence, motion } from 'motion-v'
   import { NuxtLink } from '#components'
   import logoUrl from '~/assets/images/wordmark.svg'
@@ -19,6 +19,7 @@
   const { t } = useLocaleText()
   const { loginTo, registerTo } = useAuthReturn()
   const { toLogin } = useAuthGate()
+  const { open: openLogout, pending: logoutPending } = useLogout()
   const { y } = useScroll(() => (import.meta.client ? window : null))
   const mounted = useMounted()
   const transparent = computed(() => !props.flush && y.value <= 8)
@@ -29,7 +30,7 @@
   const headerTitle = useState<string>('hikari:header-title', () => '')
   const isTopLevel = computed(() => HEADER_NAV_ITEMS.some(item => item.to === route.path))
   const showMobileTitle = computed(
-    () => mounted.value && !isTopLevel.value && Boolean(headerTitle.value),
+    () => mounted.value && !auth.banned && !isTopLevel.value && Boolean(headerTitle.value),
   )
 
   function goBack() {
@@ -65,19 +66,21 @@
       class="relative mx-auto h-(--app-header-height) w-full max-w-header px-4"
     >
       <Inline gap="lg" align="center" :wrap="false" class="min-w-0">
-        <IconButton
-          v-if="!showMobileTitle"
-          :label="t('layout.header.menu')"
-          :tooltip="false"
-          pill
-          aria-haspopup="dialog"
-          :aria-expanded="menuOpen"
-          class="-ml-1.5 lg:hidden"
-          @click="menuOpen = true"
-        >
-          <Menu aria-hidden="true" />
-        </IconButton>
-        <LayoutHeaderMobileMenu v-model:open="menuOpen" :fills="promoFills" :token="promoToken" />
+        <template v-if="!auth.banned">
+          <IconButton
+            v-if="!showMobileTitle"
+            :label="t('layout.header.menu')"
+            :tooltip="false"
+            pill
+            aria-haspopup="dialog"
+            :aria-expanded="menuOpen"
+            class="-ml-1.5 lg:hidden"
+            @click="menuOpen = true"
+          >
+            <Menu aria-hidden="true" />
+          </IconButton>
+          <LayoutHeaderMobileMenu v-model:open="menuOpen" :fills="promoFills" :token="promoToken" />
+        </template>
 
         <Inline
           v-if="showMobileTitle"
@@ -124,14 +127,24 @@
             :preload="{ fetchPriority: 'high' }"
           />
         </NuxtLink>
-        <LayoutHeaderDesktopNav :fills="promoFills" :token="promoToken" />
+        <LayoutHeaderDesktopNav v-if="!auth.banned" :fills="promoFills" :token="promoToken" />
       </Inline>
 
       <Inline as="nav" gap="sm" align="center" :wrap="false" class="shrink-0">
-        <LayoutHeaderSearch />
-        <ThemeToggle v-if="!auth.isAuthenticated" />
-        <LayoutHeaderNotificationBell v-if="auth.isAuthenticated && auth.user" />
-        <template v-if="auth.isAuthenticated && auth.user">
+        <LayoutHeaderSearch v-if="!auth.banned" />
+        <ThemeToggle v-if="!auth.isAuthenticated || auth.banned" />
+        <Button
+          v-if="auth.banned"
+          variant="ghost"
+          tone="neutral"
+          :disabled="logoutPending"
+          @click="openLogout"
+        >
+          <template #icon><LogOut /></template>
+          {{ t('common.logout') }}
+        </Button>
+        <template v-else-if="auth.isAuthenticated && auth.user">
+          <LayoutHeaderNotificationBell />
           <LayoutHeaderUserMenu />
         </template>
         <template v-else-if="auth.loaded && !auth.loading">

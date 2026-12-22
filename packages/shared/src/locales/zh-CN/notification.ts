@@ -156,6 +156,7 @@ export const notification = {
     action: {
       WARN: '账号警告',
       RESTRICT: '账号限制',
+      BAN: '账号封禁',
       VOID: '账号处理',
       REMOVE: '账号处理',
     },

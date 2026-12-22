@@ -14,5 +14,10 @@
 </script>
 
 <template>
-  <SpaceSettingEnforcementList v-if="data" :initial="data" :user-id="me.id" />
+  <SpaceSettingEnforcementList
+    v-if="data"
+    :initial="data"
+    :user-id="me.id"
+    :banned="me.status === 'BANNED'"
+  />
 </template>

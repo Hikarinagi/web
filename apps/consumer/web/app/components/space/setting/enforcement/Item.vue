@@ -15,6 +15,7 @@
   const props = defineProps<{
     item: EnforcementPageData['list']['items'][number]
     userId: number
+    banned?: boolean
   }>()
   const emit = defineEmits<{ appeal: [] }>()
 
@@ -44,10 +45,17 @@
       : (props.item.target_title ?? t(`space.setting.enforcement.kind.${kind.value}`))
   })
   const excerpt = computed(() => (props.item.target_work ? props.item.target_title : null))
-  const href = computed(() => enforcementLink(props.item, props.userId))
+  const href = computed(() => (props.banned ? null : enforcementLink(props.item, props.userId)))
   const edit = computed(() =>
-    props.item.appeal ? null : enforcementEdit(props.item, props.userId),
+    props.banned || props.item.appeal ? null : enforcementEdit(props.item, props.userId),
   )
+  const appeal = computed(() => {
+    const status = props.item.appeal?.status
+    if (!status) return ''
+    return props.banned && status === 'PENDING'
+      ? t('space.setting.enforcement.appealPending')
+      : t(`space.setting.enforcement.appealStatus.${status}`)
+  })
   const ended = computed(() => {
     const { revoked_at, expires_at } = props.item
     if (revoked_at) {
@@ -106,7 +114,7 @@
 
       <Stack v-if="item.appeal" gap="xs">
         <Tag :tone="APPEAL_TONE[item.appeal.status]" class="self-start">
-          {{ t(`space.setting.enforcement.appealStatus.${item.appeal.status}`) }}
+          {{ appeal }}
         </Tag>
         <Text v-if="item.appeal.decision_note" size="sm" tone="muted">
           {{ t('space.setting.enforcement.reply', { note: item.appeal.decision_note }) }}

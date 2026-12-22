@@ -23289,7 +23289,7 @@ export interface components {
             id: number;
             /** @description Where the content can be seen, when it is a post, an article, a rating or a comment */
             link: components["schemas"]["EnforcementLinkDto"] | null;
-            /** @description Reasons the system decided, rendered, followed by the reasons written for the account: those of the review, or those a moderator gave the account; never the internal note of whoever applied it */
+            /** @description Reasons the system decided, rendered, followed by the reasons written for the account: those of the review, or those a moderator gave the account; never the internal note of whoever applied it, nor the rule a risk control hit rests on */
             reasons: string[];
             /**
              * Format: date-time
@@ -23314,7 +23314,7 @@ export interface components {
             parent_id: number | null;
         };
         EnforcementSummaryDto: {
-            /** @description The latest restriction or ban on the account itself that is still in effect; a warning restricts nothing and is left out */
+            /** @description The latest ban on the account itself that is still in effect, or else its latest restriction; a warning restricts nothing and is left out */
             account: components["schemas"]["EnforcementItemDto"] | null;
             /** @description Enforcements still in effect */
             active: number;

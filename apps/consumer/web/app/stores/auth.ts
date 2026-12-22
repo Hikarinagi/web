@@ -9,6 +9,7 @@ export const useAuthStore = defineStore('auth', () => {
   const loaded = ref(false)
 
   const isAuthenticated = computed(() => user.value !== null)
+  const banned = computed(() => user.value?.status === 'BANNED')
 
   function setUser(nextUser: CurrentUser | null) {
     const prevId = user.value?.id ?? null
@@ -31,6 +32,7 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   return {
+    banned,
     isAuthenticated,
     loaded,
     loading,

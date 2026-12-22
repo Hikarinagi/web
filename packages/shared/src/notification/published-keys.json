@@ -152,6 +152,7 @@
   "appeal.kind.user_image": {},
   "appeal.action.WARN": {},
   "appeal.action.RESTRICT": {},
+  "appeal.action.BAN": {},
   "appeal.action.VOID": {},
   "appeal.action.REMOVE": {},
   "appeal.revoked": {},

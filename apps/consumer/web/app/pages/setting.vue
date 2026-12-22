@@ -28,11 +28,12 @@
   <Stack v-if="data" gap="lg" class="py-8">
     <Stack as="header" gap="xs">
       <Heading :level="1" size="2xl" class="font-bold">{{ t('common.settings') }}</Heading>
-      <Text size="sm" tone="muted">{{ t('setting.description') }}</Text>
+      <Text v-if="!auth.banned" size="sm" tone="muted">{{ t('setting.description') }}</Text>
     </Stack>
 
     <Flex direction="col" gap="lg" class="lg:flex-row lg:items-start lg:gap-8">
       <Stack
+        v-if="!auth.banned"
         as="aside"
         gap="none"
         class="lg:sticky lg:top-[calc(var(--app-header-height)+1.5rem)] lg:w-56 lg:shrink-0"

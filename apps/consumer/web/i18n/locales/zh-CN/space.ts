@@ -217,6 +217,7 @@ export default {
         UPHELD: '申诉已通过',
         DENIED: '申诉未通过',
       },
+      appealPending: '申诉已提交，正在审核，结果会显示在此页面',
       reply: '管理员回复：{note}',
       account: {
         RESTRICT: '你的账号已被限制',

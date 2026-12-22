@@ -2,9 +2,10 @@
   import { Container, Stack } from '@hina-ui/vue'
 
   const route = useRoute()
+  const auth = useAuthStore()
   const footerMode = computed(() => route.meta.footer)
   const fluid = computed(() => route.meta.container === 'full')
-  const showBottomBar = computed(() => route.meta.bottomBar !== false)
+  const showBottomBar = computed(() => route.meta.bottomBar !== false && !auth.banned)
 
   const shellClass = computed(() =>
     cn(

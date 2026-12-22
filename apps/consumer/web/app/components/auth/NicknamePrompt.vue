@@ -13,7 +13,7 @@
 
   const needsNickname = computed(() => {
     const u = auth.user
-    return !!u && (!u.nickname || u.nickname === u.name)
+    return !!u && !auth.banned && (!u.nickname || u.nickname === u.name)
   })
 
   function maybeShow() {
