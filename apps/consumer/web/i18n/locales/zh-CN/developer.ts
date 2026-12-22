@@ -1,5 +1,9 @@
 export default {
   domain: {
+    works: '作品',
+    entities: '角色、人物与厂商',
+    find: '查找',
+    sync: '同步',
     catalog: '条目数据',
     account: '账号资料',
     profile: '用户资料',
@@ -33,8 +37,7 @@ export default {
     },
     'catalog:sync': {
       label: '同步条目数据',
-      description:
-        '下载条目全量快照、读取条目变更事件流，并在 Galgame、厂商、角色详情中返回 VNDB 与 Bangumi ID；不含 catalog:read',
+      description: '下载条目全量快照、读取条目变更流；不含 catalog:read',
     },
     'user:read': {
       label: '读取用户公开资料',
@@ -88,22 +91,29 @@ export default {
     empty: '没有匹配的内容',
     toc: '文档目录',
     nav: '开发者文档导航',
+    version: '接口版本',
   },
   reference: {
+    title: '端点参考 {version}',
+    sunset: 'v3 将于 {date}停用',
+    successor: 'v4 中对应的端点：',
+    migrate: '字段对照与行为变更，请参阅「{guide}」。',
+    migrationGuide: '从 v3 迁移',
+    showAll: '显示全部 {count} 个取值',
     status: {
       ok: '成功',
       created: '已创建',
       noContent: '成功，无响应体',
     },
     intro:
-      '能否调用一个端点由两件事决定，与令牌来自哪种授权流程无关。响应示例展示的是信封内{data}字段的内容，完整信封见{conventions}。',
+      '端点能否调用取决于以下两项，与令牌所属的授权流程无关。响应示例仅展示信封内{data}字段的内容，完整信封见{conventions}。',
     conventions: '响应约定',
     scopes: '所需 scope',
     scopesDetail:
       '逐端点标注。令牌缺少其中任意一项即返回 403，响应会指出缺失的具体 scope。scope 集合不得超出应用在控制台勾选的范围。',
     userAuth: '是否需要用户授权',
     userAuthDetail:
-      '标注于每组标题旁。「需用户授权」的端点要求令牌代表某个已授权用户，只有授权码流程签发的令牌满足；「无需用户授权」的端点两种流程签发的令牌都可调用。',
+      '标注于每组标题旁。「需用户授权」的端点要求令牌代表某个已授权用户，仅授权码流程签发的令牌符合要求；其余端点，两种流程签发的令牌均可调用。',
     children: '{name} 的子字段',
   },
   api: {
@@ -115,6 +125,7 @@ export default {
     example: '示例',
     exampleLanguage: '示例语言',
     responseExample: '响应示例',
+    lines: '文件每行的结构',
     statuses: '响应状态',
   },
   playground: {

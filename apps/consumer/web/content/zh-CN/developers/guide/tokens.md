@@ -9,7 +9,7 @@ description: 令牌形态、受众、刷新与撤销。
 
 **访问令牌形态**：授权包含开放 API 权限时，签发自包含 JWT，无需调用内省端点即可验证；仅包含 `openid` / `profile` / `email` 时，签发不透明的身份令牌，用于调用用户信息端点。有效期均为 1 小时。
 
-**受众**：开放 API 令牌的 `aud` 固定为 Hikarinagi ID 的 open 受众，仅 `api.hikarinagi.org/v3/**` 接受该受众；身份令牌不携带受众。
+**受众**：开放 API 令牌的 `aud` 固定为 Hikarinagi ID 的 open 受众，仅 `api.hikarinagi.org` 接受该受众，v4 与 v3 通用；身份令牌不携带受众。
 
 **用户信息端点**：服务发现文档中的 `userinfo_endpoint`。仅接受身份令牌；以绑定受众的 JWT 调用会返回 401，用户资料声明请读取 ID 令牌，或按下文换取身份令牌。
 

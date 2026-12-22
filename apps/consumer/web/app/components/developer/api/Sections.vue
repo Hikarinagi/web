@@ -1,11 +1,9 @@
 <script setup lang="ts">
   import {
     CodeBlock,
-    Grid,
     Heading,
     Inline,
     Section,
-    Stack,
     Tabs,
     TabsContent,
     TabsList,
@@ -13,7 +11,7 @@
     Tag,
     Text,
   } from '@hina-ui/vue'
-  import type { DevelopersApiOperationPageData } from '~~/server/api/pages/developers/api/[id].get'
+  import type { DevelopersApiOperationPageData } from '~~/server/api/pages/developers/api/[version]/[id].get'
   import { referenceStatusLabel } from '~/features/developer/referenceLabels'
 
   defineOptions({ name: 'DeveloperApiSections' })
@@ -37,21 +35,7 @@
 
   <Section v-if="queryParams.length" id="params">
     <Heading :level="2" size="lg">{{ t('developer.api.params') }}</Heading>
-    <Stack gap="none" class="divide-y divide-line">
-      <Grid
-        v-for="param in queryParams"
-        :key="param.name"
-        :cols="1"
-        class="gap-1 py-2 sm:grid-cols-3 sm:gap-3"
-      >
-        <Text as="span" size="sm" class="font-mono break-words">
-          {{ param.name }}
-          <Text v-if="param.required" as="span" size="sm" tone="danger">*</Text>
-        </Text>
-        <Text as="span" size="xs" tone="muted" class="font-mono break-words">{{ param.type }}</Text>
-        <Text as="span" size="sm" tone="muted">{{ param.description }}</Text>
-      </Grid>
-    </Stack>
+    <DeveloperReferenceSchemaFields :fields="queryParams" />
   </Section>
 
   <Section v-if="operation.request?.length" id="request">
@@ -61,7 +45,12 @@
 
   <Section v-if="operation.response?.length" id="response">
     <Heading :level="2" size="lg">{{ t('developer.api.response') }}</Heading>
-    <DeveloperReferenceSchemaFields :fields="operation.response" />
+    <DeveloperReferenceSchemaFields :fields="operation.response" response />
+  </Section>
+
+  <Section v-if="operation.lines?.length" id="lines">
+    <Heading :level="2" size="lg">{{ t('developer.api.lines') }}</Heading>
+    <DeveloperReferenceSchemaFields :fields="operation.lines" response />
   </Section>
 
   <Section id="example">

@@ -7268,7 +7268,7 @@
   ],
   "tags": [
     {
-      "description": "Public entry data; needs catalog:read or catalog:full. The change event stream and external source IDs need catalog:sync. The token need not act for any user.",
+      "description": "Public entry data; needs catalog:read or catalog:full. The snapshot and the change event stream need catalog:sync. The token need not act for any user.",
       "name": "open"
     },
     {

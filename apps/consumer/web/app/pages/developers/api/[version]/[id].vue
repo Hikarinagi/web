@@ -11,20 +11,26 @@
     Stack,
   } from '@hina-ui/vue'
   import { NuxtLink } from '#components'
-  import type { DevelopersApiOperationPageData } from '~~/server/api/pages/developers/api/[id].get'
+  import type { DevelopersApiOperationPageData } from '~~/server/api/pages/developers/api/[version]/[id].get'
   import { referenceTagTitle } from '~/features/developer/referenceLabels'
+  import { CURRENT_VERSION, referencePath } from '~/features/developer/versions'
 
   defineOptions({ name: 'DevelopersApiOperationPage' })
-  definePageMeta({ layout: 'developers', container: 'full', scrollToTop: true })
+  definePageMeta({
+    layout: 'developers',
+    container: 'full',
+    scrollToTop: true,
+    key: route => route.path,
+  })
 
   const route = useRoute()
-  const id = computed(() => String(route.params.id ?? ''))
-  const { t } = useLocaleText()
+  const { t, locale } = useLocaleText()
 
   const { data } = await useHikariApiData<DevelopersApiOperationPageData>(
-    () => `/api/pages/developers/api/${id.value}`,
-    { fatal: true, watch: false },
+    `/api/pages/developers/api/${String(route.params.version)}/${String(route.params.id)}`,
+    { fatal: true, watch: false, query: { locale } },
   )
+  const outdated = computed(() => data.value?.operation.version !== CURRENT_VERSION)
 
   const toc = computed(() => {
     if (!data.value) return []
@@ -38,6 +44,7 @@
       ...(operation.response?.length
         ? [{ id: 'response', label: t('developer.api.response') }]
         : []),
+      ...(operation.lines?.length ? [{ id: 'lines', label: t('developer.api.lines') }] : []),
       { id: 'example', label: t('developer.api.example') },
       ...(operation.statuses.length
         ? [{ id: 'statuses', label: t('developer.api.statuses') }]
@@ -49,8 +56,9 @@
     title: () => data.value?.operation.summary ?? t('developer.docs.reference'),
     description: () =>
       data.value
-        ? `${data.value.operation.method} ${data.value.operation.path} —— ${data.value.operation.summary ?? ''}`
+        ? `${data.value.operation.method} ${data.value.operation.path} —— ${data.value.operation.description?.text ?? data.value.operation.summary}`
         : '',
+    noindex: outdated,
   })
 </script>
 
@@ -62,25 +70,35 @@
           {{ t('common.section.developers') }}
         </BreadcrumbItem>
         <BreadcrumbSeparator />
-        <BreadcrumbItem :as="NuxtLink" to="/developers/api">
-          {{ t('developer.docs.reference') }}
+        <BreadcrumbItem :as="NuxtLink" :to="referencePath(data.operation.version)">
+          {{ t('developer.reference.title', { version: data.operation.version }) }}
         </BreadcrumbItem>
         <BreadcrumbSeparator />
-        <BreadcrumbItem :as="NuxtLink" :to="`/developers/api#${data.group.tag}`">
-          {{ referenceTagTitle(data.group.tag) }}
+        <BreadcrumbItem
+          :as="NuxtLink"
+          :to="`${referencePath(data.operation.version)}#${data.operation.tag}`"
+        >
+          {{ referenceTagTitle(data.operation.tag) }}
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem current>{{ data.operation.summary }}</BreadcrumbItem>
       </Breadcrumb>
 
-      <PageHeader :title="data.operation.summary" :description="data.operation.description">
-        <DeveloperApiEndpointLine :operation="data.operation" :auth="data.group.auth" />
+      <PageHeader :title="data.operation.summary">
+        <Stack gap="md">
+          <DeveloperApiEndpointLine :operation="data.operation" />
+          <DeveloperReferenceMarkdown
+            v-if="data.operation.description"
+            :html="data.operation.description.html"
+          />
+        </Stack>
       </PageHeader>
     </Stack>
 
     <PageBody>
+      <DeveloperReferenceDeprecation v-if="outdated" :successors="data.successors" />
       <DeveloperApiSections :data="data" />
-      <DeveloperApiPrevNext :prev="data.prev" :next="data.next" />
+      <DeveloperApiPrevNext :version="data.operation.version" :prev="data.prev" :next="data.next" />
     </PageBody>
 
     <template #aside>

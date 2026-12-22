@@ -90,7 +90,7 @@ Hikarinagi ID 仅接受 `S256`，不接受 `plain`。
 
 ## 5. 访问受保护资源
 
-以 `Authorization: Bearer` 请求头携带访问令牌。相关端点统一位于 `/v3/user/me/**` 之下，主体由令牌的 `sub` 声明确定，不接受在请求中指定用户。
+以 `Authorization: Bearer` 请求头携带访问令牌。相关端点统一位于 `/v4/me` 之下，主体由令牌的 `sub` 声明确定，不接受在请求中指定用户。
 
 ::guide-snippet{name="user_call"}
 ::

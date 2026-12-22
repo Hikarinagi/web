@@ -7,4 +7,7 @@ export const openPlatform = {
       '此端点要求代表用户签发的访问令牌；当前令牌的主体是客户端自身，请通过 authorization_code 授权类型获取令牌',
     scopeMissing: '访问令牌缺少此端点所需的 scope：{scopes}',
   },
+  introMark: {
+    machine: '（机器翻译）',
+  },
 } as const

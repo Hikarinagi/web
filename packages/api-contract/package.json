@@ -14,6 +14,7 @@
       "default": "./dist/v3.js"
     },
     "./openapi/open.json": "./openapi/open.json",
+    "./openapi/open-v4.json": "./openapi/open-v4.json",
     "./openapi/v3.json": "./openapi/v3.json"
   },
   "scripts": {

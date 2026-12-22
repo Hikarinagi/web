@@ -1,36 +1,31 @@
 <script setup lang="ts">
-  import {
-    Button,
-    Collapsible,
-    CollapsibleContent,
-    CollapsibleTrigger,
-    DisclosureIcon,
-    Inline,
-    NavLink,
-    ScrollArea,
-    SearchInput,
-    Stack,
-    Text,
-  } from '@hina-ui/vue'
+  import { NavLink, ScrollArea, SearchInput, SegmentedControl, Stack, Text } from '@hina-ui/vue'
   import { NuxtLink } from '#components'
   import type { ComponentPublicInstance } from 'vue'
   import type { GuideNavItem } from '~/features/developer/useGuide'
+  import {
+    isReferenceVersion,
+    REFERENCE_VERSIONS,
+    referencePath,
+    type ReferenceVersion,
+  } from '~/features/developer/versions'
   import type { ReferenceNavGroup } from '~~/server/features/developer/reference'
-  import { referenceTagTitle } from '~/features/developer/referenceLabels'
 
   defineOptions({ name: 'DeveloperDocsNav' })
 
   const props = defineProps<{
+    version: ReferenceVersion
     groups: ReferenceNavGroup[]
     sections: GuideNavItem[]
     scrollClass: string
   }>()
-  const emit = defineEmits<{ navigate: [] }>()
+  const emit = defineEmits<{ navigate: []; change: [version: ReferenceVersion] }>()
 
   const { t } = useLocaleText()
+  const route = useRoute()
   const keyword = ref('')
-  const collapsed = ref(new Set<string>())
   const needle = computed(() => keyword.value.trim().toLowerCase())
+  const versions = REFERENCE_VERSIONS.map(value => ({ value, label: value }))
 
   const sections = computed(() =>
     needle.value
@@ -44,7 +39,7 @@
         ...group,
         operations: needle.value
           ? group.operations.filter(operation =>
-              [operation.path, operation.summary ?? '', operation.method, ...operation.scopes]
+              [operation.path, operation.summary, operation.method, ...operation.scopes]
                 .join(' ')
                 .toLowerCase()
                 .includes(needle.value),
@@ -53,22 +48,23 @@
       }))
       .filter(group => group.operations.length > 0),
   )
-
-  const route = useRoute()
   const empty = computed(() => !sections.value.length && !matched.value.length)
-  const isOpen = (tag: string) => needle.value !== '' || !collapsed.value.has(tag)
 
-  function toggle(tag: string) {
-    const next = new Set(collapsed.value)
-    if (next.has(tag)) next.delete(tag)
-    else next.add(tag)
-    collapsed.value = next
-  }
+  const toggled = ref<Record<string, boolean>>({})
+  const current = computed(
+    () =>
+      props.groups.find(group =>
+        group.operations.some(operation => operation.id === route.params.id),
+      )?.tag,
+  )
+  const isOpen = (tag: string) =>
+    needle.value !== '' || (toggled.value[tag] ?? tag === current.value)
+  watch(current, tag => {
+    if (tag) toggled.value = { ...toggled.value, [tag]: true }
+  })
 
-  const methodClass = (method: string) => {
-    if (method === 'GET') return 'text-accent-text'
-    if (method === 'DELETE') return 'text-danger-text'
-    return 'text-warning-text'
+  function change(value: unknown) {
+    if (isReferenceVersion(value) && value !== props.version) emit('change', value)
   }
 
   const field = useTemplateRef<ComponentPublicInstance>('field')
@@ -80,16 +76,12 @@
   })
 
   const list = useTemplateRef<ComponentPublicInstance>('list')
-  watch(
-    () => route.path,
-    async () => {
-      await nextTick()
-      unrefElement(list)
-        ?.querySelector('[aria-current="page"]')
-        ?.scrollIntoView({ block: 'nearest' })
-    },
-    { immediate: true },
-  )
+  async function reveal() {
+    await nextTick()
+    unrefElement(list)?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest' })
+  }
+  onMounted(reveal)
+  watch([() => route.path, () => props.groups], reveal)
 </script>
 
 <template>
@@ -135,69 +127,37 @@
           </Stack>
         </Stack>
 
-        <Stack v-if="matched.length" gap="md">
-          <NavLink
-            :as="NuxtLink"
-            to="/developers/api"
-            :active="route.path === '/developers/api'"
-            class="font-mono text-xs font-semibold tracking-widest uppercase"
-            @click="emit('navigate')"
-          >
-            {{ t('developer.docs.reference') }}
-          </NavLink>
+        <Stack gap="md">
+          <Stack gap="sm">
+            <NavLink
+              :as="NuxtLink"
+              :to="referencePath(version)"
+              :active="route.path === referencePath(version)"
+              class="font-mono text-xs font-semibold tracking-widest uppercase"
+              @click="emit('navigate')"
+            >
+              {{ t('developer.docs.reference') }}
+            </NavLink>
+            <SegmentedControl
+              :model-value="version"
+              :options="versions"
+              size="sm"
+              block
+              :aria-label="t('developer.docs.version')"
+              class="font-mono"
+              @update:model-value="change"
+            />
+          </Stack>
 
-          <Collapsible
+          <DeveloperDocsNavGroup
             v-for="group in matched"
-            :key="group.tag"
+            :key="`${version}-${group.tag}`"
+            :group
+            :version
             :open="isOpen(group.tag)"
-            @update:open="toggle(group.tag)"
-          >
-            <Stack gap="xs">
-              <Inline gap="xs" align="center" :wrap="false" class="pe-2">
-                <CollapsibleTrigger as-child>
-                  <Button
-                    variant="ghost"
-                    tone="neutral"
-                    size="sm"
-                    class="min-w-0 flex-1 justify-start"
-                  >
-                    <template #icon><DisclosureIcon direction="end" /></template>
-                    {{ referenceTagTitle(group.tag) }}
-                  </Button>
-                </CollapsibleTrigger>
-                <Text as="span" size="xs" tone="muted" class="shrink-0 font-mono tabular-nums">
-                  {{ group.operations.length }}
-                </Text>
-              </Inline>
-
-              <CollapsibleContent>
-                <Stack gap="xs">
-                  <NavLink
-                    v-for="operation in group.operations"
-                    :key="operation.id"
-                    :as="NuxtLink"
-                    :to="`/developers/api/${operation.id}`"
-                    :active="route.path === `/developers/api/${operation.id}`"
-                    class="min-w-0 [&_[data-hn-label]]:min-w-0 [&_[data-hn-label]]:truncate"
-                    @click="emit('navigate')"
-                  >
-                    <template #icon>
-                      <Text
-                        as="span"
-                        size="xs"
-                        weight="semibold"
-                        class="w-11 shrink-0 font-mono"
-                        :class="methodClass(operation.method)"
-                      >
-                        {{ operation.method }}
-                      </Text>
-                    </template>
-                    {{ operation.summary }}
-                  </NavLink>
-                </Stack>
-              </CollapsibleContent>
-            </Stack>
-          </Collapsible>
+            @update:open="toggled = { ...toggled, [group.tag]: $event }"
+            @navigate="emit('navigate')"
+          />
         </Stack>
       </Stack>
     </ScrollArea>

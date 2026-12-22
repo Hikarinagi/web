@@ -34,7 +34,7 @@
   <FormField
     :name="param.name"
     :label="param.name"
-    :description="param.description ?? param.type"
+    :description="param.description?.text ?? param.type"
     :required="required"
   >
     <MultiSelect

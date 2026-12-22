@@ -1,6 +1,6 @@
 ---
 section: brand
-order: 7
+order: 8
 title: 品牌与署名
 description: 名称写法、标识用法与数据署名要求。
 ---

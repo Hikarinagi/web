@@ -1,11 +1,9 @@
 <script setup lang="ts">
   import {
+    Center,
     Collapsible,
     CollapsibleContent,
     CollapsibleTrigger,
-    DescriptionDetails,
-    DescriptionList,
-    DescriptionTerm,
     DisclosureIcon,
     Grid,
     IconButton,
@@ -16,7 +14,7 @@
   import type { ReferenceField } from '~~/server/features/developer/reference'
 
   defineOptions({ name: 'DeveloperReferenceSchemaFields' })
-  defineProps<{ fields: ReferenceField[] }>()
+  defineProps<{ fields: ReferenceField[]; response?: boolean }>()
   const { t } = useLocaleText()
 </script>
 
@@ -24,52 +22,48 @@
   <Stack gap="none" class="divide-y divide-line">
     <Collapsible v-for="field in fields" :key="field.name">
       <Stack gap="none" class="py-2">
-        <Grid :cols="1" class="gap-1 sm:grid-cols-3 sm:gap-3">
-          <Inline as="span" gap="xs" align="center" :wrap="false" class="min-w-0 font-mono text-sm">
-            <CollapsibleTrigger v-if="field.children?.length" as-child>
-              <IconButton
-                size="sm"
-                :tooltip="false"
-                :label="t('developer.reference.children', { name: field.name })"
-                class="-ms-1.5 shrink-0"
-              >
-                <DisclosureIcon direction="end" />
-              </IconButton>
-            </CollapsibleTrigger>
+        <Grid :cols="1" class="gap-1 sm:grid-cols-7 sm:gap-3">
+          <Inline as="span" gap="xs" align="start" :wrap="false" class="min-w-0 sm:col-span-2">
+            <Center
+              v-if="field.children?.length"
+              class="-ms-1.5 h-(--text-sm--line-height) shrink-0"
+            >
+              <CollapsibleTrigger as-child>
+                <IconButton
+                  size="sm"
+                  :tooltip="false"
+                  :label="t('developer.reference.children', { name: field.name })"
+                >
+                  <DisclosureIcon direction="end" />
+                </IconButton>
+              </CollapsibleTrigger>
+            </Center>
             <Text as="span" size="sm" class="min-w-0 font-mono break-words">
               {{ field.name }}
-              <Text v-if="field.required" as="span" size="sm" tone="danger">*</Text>
+              <Text v-if="field.required && !response" as="span" size="sm" tone="danger">*</Text>
             </Text>
           </Inline>
-          <Text as="span" size="xs" tone="muted" class="font-mono break-words">
+          <Text
+            as="span"
+            size="xs"
+            tone="muted"
+            class="font-mono leading-5 break-words sm:col-span-2"
+          >
             {{ field.type }}
           </Text>
-          <Text as="span" size="sm" tone="muted">{{ field.description }}</Text>
+          <DeveloperReferenceMarkdown
+            v-if="field.description"
+            inline
+            :html="field.description.html"
+            class="sm:col-span-3"
+          />
         </Grid>
 
-        <DescriptionList
-          v-if="field.enumValues?.length"
-          class="mt-1.5 flex flex-col gap-1 rounded bg-subtle px-3 py-2"
-        >
-          <Inline
-            v-for="item in field.enumValues"
-            :key="item.value"
-            gap="md"
-            align="start"
-            :wrap="false"
-          >
-            <DescriptionTerm class="w-44 shrink-0 font-mono text-xs">
-              {{ item.value }}
-            </DescriptionTerm>
-            <DescriptionDetails class="min-w-0 text-xs text-muted">
-              {{ item.label }}
-            </DescriptionDetails>
-          </Inline>
-        </DescriptionList>
+        <DeveloperReferenceEnumValues v-if="field.enumValues?.length" :values="field.enumValues" />
 
         <CollapsibleContent v-if="field.children?.length">
           <Stack gap="none" class="mt-2 border-s-2 border-line ps-4">
-            <DeveloperReferenceSchemaFields :fields="field.children" />
+            <DeveloperReferenceSchemaFields :fields="field.children" :response />
           </Stack>
         </CollapsibleContent>
       </Stack>

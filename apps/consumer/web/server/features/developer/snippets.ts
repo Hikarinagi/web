@@ -104,7 +104,7 @@ function appTokenCurl(tokenEndpoint: string): string {
 }
 
 function appCallCurl(apiBase: string): string {
-  return [`curl "${apiBase}/v3/galgames/1" \\`, '  -H "Authorization: Bearer $ACCESS_TOKEN"'].join(
+  return [`curl "${apiBase}/v4/galgames/1" \\`, '  -H "Authorization: Bearer $ACCESS_TOKEN"'].join(
     '\n',
   )
 }
@@ -118,10 +118,10 @@ export async function buildGuideSnippets(
   const appCall = appCallCurl(apiBase)
 
   const userCall = [
-    `curl -X PUT "${apiBase}/v3/user/me/rates/galgames/1" \\`,
+    `curl -X PATCH "${apiBase}/v4/me/records/galgames/1" \\`,
     '  -H "Authorization: Bearer $ACCESS_TOKEN" \\',
     '  -H "Content-Type: application/json" \\',
-    `  -d '{"status":"COMPLETED","rate":9}'`,
+    `  -d '{"status":"COMPLETED","score":9}'`,
   ].join('\n')
 
   const refresh = [

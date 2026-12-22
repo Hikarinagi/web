@@ -5,17 +5,31 @@ export type GuideNavItem = Pick<
   'section' | 'title' | 'path' | 'description'
 >
 
+const localePrefix = (locale: string) => `/${locale.toLowerCase()}`
+
 export function useGuideNav() {
-  return useAsyncData('developer-guide-nav', () =>
-    queryCollection('developerGuide')
-      .order('order', 'ASC')
-      .select('section', 'title', 'path', 'description')
-      .all(),
+  const { locale } = useLocaleText()
+  return useAsyncData(
+    () => `developer-guide-nav-${locale.value}`,
+    async (): Promise<GuideNavItem[]> => {
+      const prefix = localePrefix(locale.value)
+      const items = await queryCollection('developerGuide')
+        .where('path', 'LIKE', `${prefix}/%`)
+        .order('order', 'ASC')
+        .select('section', 'title', 'path', 'description')
+        .all()
+      return items.map(item => ({ ...item, path: item.path.slice(prefix.length) }))
+    },
   )
 }
 
 export function useGuideDoc(path: string) {
-  return useAsyncData(`developer-guide-${path}`, () =>
-    queryCollection('developerGuide').path(path).first(),
+  const { locale } = useLocaleText()
+  return useAsyncData(
+    () => `developer-guide-${locale.value}-${path}`,
+    () =>
+      queryCollection('developerGuide')
+        .path(`${localePrefix(locale.value)}${path}`)
+        .first(),
   )
 }

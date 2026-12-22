@@ -13879,6 +13879,812 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/open/v4/catalog/changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Changes since a position */
+        get: operations["sync.changes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/catalog/snapshot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Latest daily snapshot of the whole catalog */
+        get: operations["sync.snapshot"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/characters/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Character detail */
+        get: operations["catalog.character.get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/characters/{id}/appearances": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Works a character appears in
+         * @description Latest work first. An appearance in a Galgame also says whether the character is a protagonist or has a route, and names the voice actors.
+         */
+        get: operations["catalog.character.appearances"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/galgames/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Galgame detail */
+        get: operations["catalog.galgame.get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/galgames/{id}/characters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Characters of a Galgame */
+        get: operations["catalog.galgame.characters"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/galgames/{id}/credits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Credits of a Galgame
+         * @description Developers, publishers of the original release, staff and unofficial translators, including names that have no entry. When the Galgame records no staff for a role, the earliest release that does provides it.
+         */
+        get: operations["catalog.galgame.credits"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/galgames/{id}/relations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Works related to a Galgame */
+        get: operations["catalog.galgame.relations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/galgames/{id}/releases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Releases of a Galgame */
+        get: operations["catalog.galgame.releases"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/light-novel-volumes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Light novel volume detail */
+        get: operations["catalog.light-novel-volume.get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/light-novels/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Light novel detail */
+        get: operations["catalog.light-novel.get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/light-novels/{id}/characters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Characters of a light novel */
+        get: operations["catalog.light-novel.characters"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/light-novels/{id}/credits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Credits of a light novel
+         * @description Credits printed on the series and on any of its books, each name once for a role, including names that have no entry.
+         */
+        get: operations["catalog.light-novel.credits"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/light-novels/{id}/relations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Works related to a light novel */
+        get: operations["catalog.light-novel.relations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/light-novels/{id}/volumes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Volumes of a light novel */
+        get: operations["catalog.light-novel.volumes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Find entries by an ID or code from elsewhere
+         * @description Up to 50 values per call. A sales channel code or a JAN leads to a release, an ISBN to a volume. One value may belong to several entries, so do not take only the first match.
+         */
+        get: operations["catalog.lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/manga-volumes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Manga volume detail */
+        get: operations["catalog.manga-volume.get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/mangas/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Manga detail */
+        get: operations["catalog.manga.get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/mangas/{id}/characters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Characters of a manga */
+        get: operations["catalog.manga.characters"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/mangas/{id}/credits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Credits of a manga
+         * @description Credits printed on the series and on any of its books, each name once for a role, including names that have no entry.
+         */
+        get: operations["catalog.manga.credits"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/mangas/{id}/relations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Works related to a manga */
+        get: operations["catalog.manga.relations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/mangas/{id}/volumes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Volumes of a manga */
+        get: operations["catalog.manga.volumes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Profile of the user */
+        get: operations["me.get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/me/collections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Collections of the user */
+        get: operations["me.collections.list"];
+        put?: never;
+        /** Create a collection */
+        post: operations["me.collections.create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/me/collections/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Collection detail */
+        get: operations["me.collections.get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete a collection
+         * @description The default collection cannot be deleted.
+         */
+        delete: operations["me.collections.remove"];
+        options?: never;
+        head?: never;
+        /** Update a collection */
+        patch: operations["me.collections.update"];
+        trace?: never;
+    };
+    "/api/v3/open/v4/me/collections/{id}/galgames/{work_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Add a Galgame to a collection */
+        put: operations["me.collections.galgame.add"];
+        post?: never;
+        /** Remove a Galgame from a collection */
+        delete: operations["me.collections.galgame.remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/me/collections/{id}/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Works in a collection
+         * @description Latest added first. Works the caller may not see are left out.
+         */
+        get: operations["me.collections.items.list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/me/collections/{id}/light-novels/{work_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Add a light novel to a collection */
+        put: operations["me.collections.light-novel.add"];
+        post?: never;
+        /** Remove a light novel from a collection */
+        delete: operations["me.collections.light-novel.remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/me/collections/{id}/mangas/{work_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Add a manga to a collection */
+        put: operations["me.collections.manga.add"];
+        post?: never;
+        /** Remove a manga from a collection */
+        delete: operations["me.collections.manga.remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/me/records": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Status and score records
+         * @description Latest change first. Records of works the caller may not see are left out; read those one by one.
+         */
+        get: operations["me.records.list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/me/records/galgames/batch": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Save the records of Galgames in bulk
+         * @description 1 to 100 items per call, with no work repeated. Items are written one by one under the same rules as a single write; one that fails does not affect the others.
+         */
+        post: operations["me.records.galgame.batch"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/me/records/galgames/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Record of a Galgame
+         * @description null when there is none.
+         */
+        get: operations["me.records.galgame.get"];
+        put?: never;
+        post?: never;
+        /** Remove the record of a Galgame */
+        delete: operations["me.records.galgame.remove"];
+        options?: never;
+        head?: never;
+        /**
+         * Save the record of a Galgame
+         * @description Creates the record when there is none. Fields left out keep their values and null clears one. No score is allowed while the status is PLAN.
+         */
+        patch: operations["me.records.galgame.save"];
+        trace?: never;
+    };
+    "/api/v3/open/v4/me/records/light-novels/batch": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Save the records of light novels in bulk
+         * @description 1 to 100 items per call, with no work repeated. Items are written one by one under the same rules as a single write; one that fails does not affect the others.
+         */
+        post: operations["me.records.light-novel.batch"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/me/records/light-novels/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Record of a light novel
+         * @description null when there is none.
+         */
+        get: operations["me.records.light-novel.get"];
+        put?: never;
+        post?: never;
+        /** Remove the record of a light novel */
+        delete: operations["me.records.light-novel.remove"];
+        options?: never;
+        head?: never;
+        /**
+         * Save the record of a light novel
+         * @description Creates the record when there is none. Fields left out keep their values and null clears one. No score is allowed while the status is PLAN.
+         */
+        patch: operations["me.records.light-novel.save"];
+        trace?: never;
+    };
+    "/api/v3/open/v4/me/records/mangas/batch": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Save the records of mangas in bulk
+         * @description 1 to 100 items per call, with no work repeated. Items are written one by one under the same rules as a single write; one that fails does not affect the others.
+         */
+        post: operations["me.records.manga.batch"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/me/records/mangas/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Record of a manga
+         * @description null when there is none.
+         */
+        get: operations["me.records.manga.get"];
+        put?: never;
+        post?: never;
+        /** Remove the record of a manga */
+        delete: operations["me.records.manga.remove"];
+        options?: never;
+        head?: never;
+        /**
+         * Save the record of a manga
+         * @description Creates the record when there is none. Fields left out keep their values and null clears one. No score is allowed while the status is PLAN.
+         */
+        patch: operations["me.records.manga.save"];
+        trace?: never;
+    };
+    "/api/v3/open/v4/people/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Person detail */
+        get: operations["catalog.person.get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/people/{id}/voices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Characters a person voices
+         * @description Characters of the latest works first.
+         */
+        get: operations["catalog.person.voices"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/people/{id}/works": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Works a person is credited on
+         * @description Latest work first. Voice roles are listed separately.
+         */
+        get: operations["catalog.person.works"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/producers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Producer detail */
+        get: operations["catalog.producer.get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/producers/{id}/works": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Works a producer is credited on
+         * @description Latest work first.
+         */
+        get: operations["catalog.producer.works"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/releases/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Release detail */
+        get: operations["catalog.release.get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/open/v4/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Search entries by keyword
+         * @description Each item has the shape of its type. A page may hold fewer items than page_size when some matches are characters the caller may not see.
+         */
+        get: operations["catalog.search"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/people": {
         parameters: {
             query?: never;
@@ -21119,6 +21925,309 @@ export interface components {
         CancelLotteryDto: {
             reason: string;
         };
+        CatalogAppearanceDto: {
+            /** @description ID of the appearance */
+            appearance_id: number;
+            /**
+             * @description Standing in the work; null when not recorded
+             * @enum {string|null}
+             */
+            cast_role: "MAIN" | "SUPPORTING" | "CAMEO" | null;
+            /** @description ID of the character */
+            character_id: number;
+            /** @description Standing art in this work, or of the character when this work has none */
+            image: components["schemas"]["CatalogImageDto"] | null;
+            /** @description Name in this work */
+            name: components["schemas"]["CatalogNameDto"];
+            /** @description Page of the character on Hikarinagi */
+            url: string;
+            /** @description Work */
+            work: components["schemas"]["CatalogWorkSummaryDto"];
+        };
+        CatalogBirthdayDto: {
+            /** @description Day, when it can be read */
+            day: number | null;
+            /** @description Month, when it can be read */
+            month: number | null;
+            /** @description Birthday as recorded */
+            text: string;
+        };
+        CatalogBookDto: {
+            /** @description Cover */
+            cover: components["schemas"]["CatalogImageDto"] | null;
+            /**
+             * @description Book format
+             * @enum {string|null}
+             */
+            format: "TANKOBON" | "BUNKO" | "SPECIAL" | "DIGITAL" | "REVISED" | "EXPANDED" | "OMNIBUS" | "BOXED_SET" | "TRANSLATION" | null;
+            /** @description Book ID */
+            id: number;
+            /** @description ISBN-13 */
+            isbn: string | null;
+            /** @description Pages */
+            pages: number | null;
+            /** @description List price */
+            price: components["schemas"]["CatalogPriceDto"] | null;
+            /** @description Publishers */
+            publishers: components["schemas"]["CatalogMakerDto"][];
+            /** @description Publication date */
+            release: components["schemas"]["CatalogDateDto"];
+            /** @description Title */
+            title: string;
+        };
+        CatalogCastDto: {
+            /** @description ID of the appearance */
+            appearance_id: number;
+            /**
+             * @description Standing in the work; null when not recorded
+             * @enum {string|null}
+             */
+            cast_role: "MAIN" | "SUPPORTING" | "CAMEO" | null;
+            /** @description ID of the character */
+            character_id: number;
+            /** @description Standing art in this work, or of the character when this work has none */
+            image: components["schemas"]["CatalogImageDto"] | null;
+            /** @description Name in this work */
+            name: components["schemas"]["CatalogNameDto"];
+            /** @description Page of the character on Hikarinagi */
+            url: string;
+        };
+        CatalogCastListDto: {
+            /** @description Characters, main ones first */
+            items: components["schemas"]["CatalogCastDto"][];
+        };
+        CatalogChangeDto: {
+            /**
+             * Format: date-time
+             * @description When the event happened
+             */
+            created_at: string;
+            /** @description Event number; events come in commit order, so it is not a position */
+            id: number;
+            /**
+             * @description What happened to the entry
+             * @enum {string}
+             */
+            kind: "UPSERT" | "DELETE" | "MERGE";
+            /** @description ID it was merged into, for MERGE */
+            merged_into: number | null;
+            /** @description ID of the changed entry */
+            resource_id: number;
+            /** @description Series of a volume */
+            series_id: number | null;
+            /**
+             * @description Type of the changed entry
+             * @enum {string}
+             */
+            type: "GALGAME" | "LIGHT_NOVEL" | "LIGHT_NOVEL_VOLUME" | "MANGA" | "MANGA_VOLUME" | "CHARACTER" | "PERSON" | "PRODUCER";
+        };
+        CatalogChangesDto: {
+            /** @description Position to pass as cursor next time */
+            cursor: string;
+            /** @description Whether more events follow */
+            has_more: boolean;
+            /** @description Events in commit order; there may be fewer than limit, or none, while has_more is true */
+            items: components["schemas"]["CatalogChangeDto"][];
+        };
+        CatalogCharacterDto: {
+            /** @description Age */
+            age: components["schemas"]["CatalogFactDto"] | null;
+            /** @description Other names, in any of the works */
+            aliases: string[];
+            /** @description Birthday */
+            birthday: components["schemas"]["CatalogBirthdayDto"] | null;
+            /** @description Blood type as recorded */
+            blood_type: string | null;
+            /**
+             * Format: date-time
+             * @description When the entry was created
+             */
+            created_at: string;
+            /** @description IDs on other sites */
+            external_ids: components["schemas"]["CatalogExternalIdDto"][];
+            /** @description Gender */
+            gender: components["schemas"]["CatalogGenderDto"] | null;
+            /** @description Whether something was left out because the requested spoiler level hides it */
+            has_hidden: boolean;
+            /** @description Height; the value is in centimeters */
+            height: components["schemas"]["CatalogFactDto"] | null;
+            /** @description Character ID */
+            id: number;
+            /** @description Standing art */
+            image: components["schemas"]["CatalogImageDto"] | null;
+            /** @description Official introduction */
+            intro: components["schemas"]["CatalogEntityIntroDto"];
+            /** @description Measurements */
+            measurements: components["schemas"]["CatalogMeasurementsDto"] | null;
+            /** @description Name */
+            name: components["schemas"]["CatalogReadNameDto"];
+            /**
+             * Format: date-time
+             * @description When its content last changed
+             */
+            revised_at: string;
+            /**
+             * @description Type of the entry
+             * @enum {string}
+             */
+            type: "CHARACTER";
+            /** @description Page on Hikarinagi */
+            url: string;
+            /** @description Weight; the value is in kilograms */
+            weight: components["schemas"]["CatalogFactDto"] | null;
+        };
+        CatalogCharacterLineDto: {
+            /** @description Age */
+            age: components["schemas"]["CatalogFactDto"] | null;
+            /** @description Other names, in any of the works */
+            aliases: string[];
+            /** @description Items of its appearances */
+            appearances: (components["schemas"]["CatalogGameAppearanceDto"] | components["schemas"]["CatalogAppearanceDto"])[];
+            /** @description Birthday */
+            birthday: components["schemas"]["CatalogBirthdayDto"] | null;
+            /** @description Blood type as recorded */
+            blood_type: string | null;
+            /**
+             * Format: date-time
+             * @description When the entry was created
+             */
+            created_at: string;
+            /** @description IDs on other sites */
+            external_ids: components["schemas"]["CatalogExternalIdDto"][];
+            /** @description Gender */
+            gender: components["schemas"]["CatalogGenderDto"] | null;
+            /** @description Whether something was left out because the requested spoiler level hides it */
+            has_hidden: boolean;
+            /** @description Height; the value is in centimeters */
+            height: components["schemas"]["CatalogFactDto"] | null;
+            /** @description Character ID */
+            id: number;
+            /** @description Standing art */
+            image: components["schemas"]["CatalogImageDto"] | null;
+            /** @description Official introduction */
+            intro: components["schemas"]["CatalogEntityIntroDto"];
+            /** @description Measurements */
+            measurements: components["schemas"]["CatalogMeasurementsDto"] | null;
+            /** @description Name */
+            name: components["schemas"]["CatalogReadNameDto"];
+            /**
+             * Format: date-time
+             * @description When its content last changed
+             */
+            revised_at: string;
+            /**
+             * @description Type of the entry
+             * @enum {string}
+             */
+            type: "CHARACTER";
+            /** @description Page on Hikarinagi */
+            url: string;
+            /** @description Weight; the value is in kilograms */
+            weight: components["schemas"]["CatalogFactDto"] | null;
+        };
+        CatalogCharacterSummaryDto: {
+            /** @description Character ID */
+            id: number;
+            /** @description Standing art */
+            image: components["schemas"]["CatalogImageDto"] | null;
+            /** @description Name */
+            name: components["schemas"]["CatalogNameDto"];
+            /**
+             * @description Type of the entry
+             * @enum {string}
+             */
+            type: "CHARACTER";
+            /** @description Page on Hikarinagi */
+            url: string;
+            /** @description Work of the first appearance; null when the caller may not see that work */
+            work: components["schemas"]["CatalogWorkRefDto"] | null;
+        };
+        CatalogCollectionDto: {
+            /** @description Description */
+            description: string | null;
+            /** @description Collection ID */
+            id: number;
+            /** @description Whether it is the default collection */
+            is_default: boolean;
+            /** @description Whether only the user sees it */
+            is_private: boolean;
+            /** @description Items by type, as many as the items endpoint returns */
+            item_counts: components["schemas"]["CatalogItemCountsDto"];
+            /** @description Name */
+            name: string;
+        };
+        CatalogCollectionItemDto: {
+            /**
+             * Format: date-time
+             * @description When it was added
+             */
+            added_at: string;
+            /** @description Note */
+            note: string | null;
+            /** @description The work */
+            work: components["schemas"]["CatalogWorkSummaryDto"];
+        };
+        CatalogCollectionListDto: {
+            /** @description Default collection first */
+            items: components["schemas"]["CatalogCollectionDto"][];
+        };
+        CatalogCreditDto: {
+            /** @description Chinese name of the person; null without an entry */
+            chinese_name: string | null;
+            /**
+             * @description Credit code
+             * @enum {string}
+             */
+            code: "MAGAZINE" | "AUTHOR" | "ILLUSTRATION" | "ORIGINAL_WORK" | "ORIGINAL_CONCEPT" | "ART_BY" | "STORY" | "CHARACTER_DESIGN" | "EDITOR" | "TRANSLATION" | "PUBLISHER" | "LABEL" | "CHINESE_PUBLISHER" | "OTHER";
+            /** @description Portrait of the person or logo of the producer; null without an entry */
+            image: components["schemas"]["CatalogImageDto"] | null;
+            /** @description Name */
+            name: string;
+            /** @description ID of the person, when it is one */
+            person_id: number | null;
+            /** @description ID of the producer, when it is one; both IDs are null for a name without an entry */
+            producer_id: number | null;
+            /** @description Role as printed */
+            role: string | null;
+        };
+        CatalogCreditListDto: {
+            /** @description Credits, organizations first and then people by role */
+            items: components["schemas"]["CatalogCreditDto"][];
+        };
+        CatalogCreditedWorkDto: {
+            /** @description Credit codes held on the work */
+            codes: string[];
+            /** @description Work */
+            work: components["schemas"]["CatalogWorkSummaryDto"];
+        };
+        CatalogDateDto: {
+            /** @description Date cut to its precision: YYYY, YYYY-MM or YYYY-MM-DD; null when not recorded */
+            date: string | null;
+            /**
+             * @description Precision of the date; null when there is no date
+             * @enum {string|null}
+             */
+            precision: "YEAR" | "MONTH" | "DAY" | null;
+        };
+        CatalogEditionDto: {
+            /**
+             * @description Kind of edition
+             * @enum {string|null}
+             */
+            code: "TANKOBON" | "COMPLETE" | "REVISED" | "BUNKO" | "DELUXE" | "DIGITAL" | "SPLIT" | "WIDE" | "REPRINT" | "COLOR" | "OMNIBUS" | null;
+            /** @description Edition ID */
+            id: number;
+            /** @description Whether it is the original edition */
+            original: boolean;
+        };
+        CatalogEntityIntroDto: {
+            /** @description Chinese introduction, simplified when recorded and traditional otherwise */
+            chinese: string | null;
+            /** @description English introduction */
+            english: string | null;
+            /** @description Introduction in the original language, as plain text */
+            original: string | null;
+        };
         CatalogEventDto: {
             fields: string[];
             label: string;
@@ -21130,9 +22239,953 @@ export interface components {
          * @enum {string}
          */
         CatalogEventKind: "UPSERT" | "DELETE" | "MERGE";
+        CatalogExternalIdDto: {
+            /**
+             * @description Site the ID belongs to
+             * @enum {string}
+             */
+            site: "VNDB" | "BANGUMI";
+            /** @description Page on the site */
+            url: string;
+            /** @description ID on the site; a VNDB ID keeps its type prefix: v for a work, c for a character, s for a person, p for a producer */
+            value: string;
+        };
+        CatalogFactDto: {
+            /** @description Value as recorded */
+            text: string;
+            /** @description The number, only when the text is a single number with its unit */
+            value: number | null;
+        };
+        CatalogFieldErrorDto: {
+            /** @description Validation rule code */
+            code?: string;
+            /** @description Field in error */
+            field: string;
+            /** @description Error message */
+            message: string;
+        };
+        CatalogGalgameDto: {
+            /**
+             * @description Highest age rating among the releases
+             * @enum {string|null}
+             */
+            age_rating: "ALL_AGES" | "R15" | "R18" | null;
+            /** @description Aliases */
+            aliases: string[];
+            /** @description Covers, most voted first */
+            covers: components["schemas"]["CatalogGameCoverDto"][];
+            /**
+             * Format: date-time
+             * @description When the entry was created
+             */
+            created_at: string;
+            /** @description Developers */
+            developers: components["schemas"]["CatalogMakerDto"][];
+            /** @description IDs on other sites */
+            external_ids: components["schemas"]["CatalogExternalIdDto"][];
+            /** @description ID of the first release */
+            first_release_id: number | null;
+            /** @description Genre as the publisher words it */
+            genre: string | null;
+            /** @description Galgame ID */
+            id: number;
+            /** @description Introduction */
+            intro: components["schemas"]["CatalogWorkIntroDto"];
+            /** @description Languages of all releases, as BCP 47 tags */
+            languages: string[];
+            /** @description Title logos, one per language */
+            logos: components["schemas"]["CatalogGameLogoDto"][];
+            /** @description Whether it is NSFW content */
+            nsfw: boolean;
+            /** @description Language of the first release, as a BCP 47 tag */
+            original_language: string | null;
+            /** @description Whether it is an otome work */
+            otome: boolean;
+            /** @description Platform codes of all releases */
+            platforms: string[];
+            /** @description Publishers of the original release; each release names its own */
+            publishers: components["schemas"]["CatalogMakerDto"][];
+            /** @description Ratings on Hikarinagi */
+            rating: components["schemas"]["CatalogRatingDto"];
+            /** @description First release */
+            release: components["schemas"]["CatalogReleaseDateDto"];
+            /**
+             * Format: date-time
+             * @description When its content last changed
+             */
+            revised_at: string;
+            /** @description Screenshots */
+            screenshots: components["schemas"]["CatalogImageDto"][];
+            /** @description Tags, most agreed first */
+            tags: components["schemas"]["CatalogTagDto"][];
+            /** @description Title */
+            title: components["schemas"]["CatalogGameTitleDto"];
+            /**
+             * @description Type of the entry
+             * @enum {string}
+             */
+            type: "GALGAME";
+            /** @description Page on Hikarinagi */
+            url: string;
+            /** @description Official website */
+            website: string | null;
+        };
+        CatalogGalgameLineDto: {
+            /**
+             * @description Highest age rating among the releases
+             * @enum {string|null}
+             */
+            age_rating: "ALL_AGES" | "R15" | "R18" | null;
+            /** @description Aliases */
+            aliases: string[];
+            /** @description Items of its characters */
+            characters: components["schemas"]["CatalogGameCastDto"][];
+            /** @description Covers, most voted first */
+            covers: components["schemas"]["CatalogGameCoverDto"][];
+            /**
+             * Format: date-time
+             * @description When the entry was created
+             */
+            created_at: string;
+            /** @description Items of its credits */
+            credits: components["schemas"]["CatalogGameCreditDto"][];
+            /** @description Developers */
+            developers: components["schemas"]["CatalogMakerDto"][];
+            /** @description IDs on other sites */
+            external_ids: components["schemas"]["CatalogExternalIdDto"][];
+            /** @description ID of the first release */
+            first_release_id: number | null;
+            /** @description Genre as the publisher words it */
+            genre: string | null;
+            /** @description Galgame ID */
+            id: number;
+            /** @description Introduction */
+            intro: components["schemas"]["CatalogWorkIntroDto"];
+            /** @description Languages of all releases, as BCP 47 tags */
+            languages: string[];
+            /** @description Title logos, one per language */
+            logos: components["schemas"]["CatalogGameLogoDto"][];
+            /** @description Whether it is NSFW content */
+            nsfw: boolean;
+            /** @description Language of the first release, as a BCP 47 tag */
+            original_language: string | null;
+            /** @description Whether it is an otome work */
+            otome: boolean;
+            /** @description Platform codes of all releases */
+            platforms: string[];
+            /** @description Publishers of the original release; each release names its own */
+            publishers: components["schemas"]["CatalogMakerDto"][];
+            /** @description Ratings on Hikarinagi */
+            rating: components["schemas"]["CatalogRatingDto"];
+            /** @description Items of its relations */
+            relations: components["schemas"]["CatalogRelationDto"][];
+            /** @description First release */
+            release: components["schemas"]["CatalogReleaseDateDto"];
+            /** @description Its releases in full */
+            releases: components["schemas"]["CatalogReleaseDto"][];
+            /**
+             * Format: date-time
+             * @description When its content last changed
+             */
+            revised_at: string;
+            /** @description Screenshots */
+            screenshots: components["schemas"]["CatalogImageDto"][];
+            /** @description Tags, most agreed first */
+            tags: components["schemas"]["CatalogTagDto"][];
+            /** @description Title */
+            title: components["schemas"]["CatalogGameTitleDto"];
+            /**
+             * @description Type of the entry
+             * @enum {string}
+             */
+            type: "GALGAME";
+            /** @description Page on Hikarinagi */
+            url: string;
+            /** @description Official website */
+            website: string | null;
+        };
+        CatalogGameAppearanceDto: {
+            /** @description ID of the appearance */
+            appearance_id: number;
+            /** @description Recorded as having a route */
+            capturable: boolean;
+            /**
+             * @description Standing in the work; null when not recorded
+             * @enum {string|null}
+             */
+            cast_role: "MAIN" | "SUPPORTING" | "CAMEO" | null;
+            /** @description ID of the character */
+            character_id: number;
+            /** @description Standing art in this work, or of the character when this work has none */
+            image: components["schemas"]["CatalogImageDto"] | null;
+            /** @description Name in this work */
+            name: components["schemas"]["CatalogNameDto"];
+            /** @description Recorded as a protagonist */
+            protagonist: boolean;
+            /** @description Page of the character on Hikarinagi */
+            url: string;
+            /** @description Voice actors */
+            voices: components["schemas"]["CatalogVoiceDto"][];
+            /** @description Galgame */
+            work: components["schemas"]["CatalogWorkSummaryDto"];
+        };
+        CatalogGameCastDto: {
+            /** @description ID of the appearance */
+            appearance_id: number;
+            /** @description Recorded as having a route */
+            capturable: boolean;
+            /**
+             * @description Standing in the work; null when not recorded
+             * @enum {string|null}
+             */
+            cast_role: "MAIN" | "SUPPORTING" | "CAMEO" | null;
+            /** @description ID of the character */
+            character_id: number;
+            /** @description Standing art in this work, or of the character when this work has none */
+            image: components["schemas"]["CatalogImageDto"] | null;
+            /** @description Name in this work */
+            name: components["schemas"]["CatalogNameDto"];
+            /** @description Recorded as a protagonist */
+            protagonist: boolean;
+            /** @description Page of the character on Hikarinagi */
+            url: string;
+            /** @description Voice actors */
+            voices: components["schemas"]["CatalogVoiceDto"][];
+        };
+        CatalogGameCastListDto: {
+            /** @description Characters: those with a route first, then protagonists, then by standing */
+            items: components["schemas"]["CatalogGameCastDto"][];
+        };
+        CatalogGameCoverDto: {
+            /** @description Height in pixels */
+            height: number | null;
+            /**
+             * @description Kind of cover
+             * @enum {string|null}
+             */
+            kind: "DIG" | "PKGFRONT" | null;
+            /** @description Language of its release */
+            language: string | null;
+            /** @description ID of the release it comes from */
+            release_id: number;
+            /** @description Sexual content: 0 safe, 1 mild, 2 explicit; null when the image is unrated */
+            sexual: number | null;
+            /** @description ThumbHash placeholder in base64, to draw a blurred preview before the image loads */
+            thumb_hash: string | null;
+            /** @description Full image URL */
+            url: string;
+            /** @description Violence: 0 safe, 1 mild, 2 graphic; null when the image is unrated */
+            violence: number | null;
+            /** @description Votes for the cover */
+            votes: number;
+            /** @description Width in pixels */
+            width: number | null;
+        };
+        CatalogGameCreditDto: {
+            /** @description Chinese name of the person; null without an entry */
+            chinese_name: string | null;
+            /**
+             * @description Credit code
+             * @enum {string}
+             */
+            code: "ORIGINAL_WORK" | "ORIGINAL_CONCEPT" | "PLANNING" | "DIRECTOR" | "PRODUCER" | "SCENARIO" | "ORIGINAL_ART" | "CHARACTER_DESIGN" | "SD_ART" | "BACKGROUND" | "ART" | "PROGRAM" | "STAGING" | "MOVIE" | "MUSIC" | "LYRICS" | "COMPOSITION" | "ARRANGEMENT" | "VOCALS" | "SOUND" | "SUPERVISION" | "COOPERATION" | "TRANSLATION" | "DEVELOPER" | "PUBLISHER" | "LOCALIZER" | "OTHER" | "UNOFFICIAL_TRANSLATOR";
+            /** @description Portrait of the person or logo of the producer; null without an entry */
+            image: components["schemas"]["CatalogImageDto"] | null;
+            /** @description Name */
+            name: string;
+            /** @description Part of the work it applies to */
+            part: string | null;
+            /** @description ID of the person, when it is one */
+            person_id: number | null;
+            /** @description ID of the producer, when it is one; both IDs are null for a name without an entry */
+            producer_id: number | null;
+            /** @description Role as printed */
+            role: string | null;
+            /** @description Song title of a song credit */
+            song: string | null;
+            /**
+             * @description Kind of song of a song credit
+             * @enum {string|null}
+             */
+            song_kind: "THEME" | "INSERT" | null;
+        };
+        CatalogGameCreditListDto: {
+            /** @description Credits, organizations first and then people by role */
+            items: components["schemas"]["CatalogGameCreditDto"][];
+        };
+        CatalogGameLogoDto: {
+            /** @description Title image on a transparent background */
+            image: components["schemas"]["CatalogImageDto"];
+            /** @description Language of its text; null for the original language of the work */
+            language: string | null;
+        };
+        CatalogGameRecordBatchDto: {
+            /** @description Records to save, 1 to 100 */
+            items: components["schemas"]["CatalogGameRecordBatchItemDto"][];
+        };
+        CatalogGameRecordBatchItemDto: {
+            /** @description Galgame ID */
+            id: number;
+            /** @description Short review; null removes it */
+            review?: components["schemas"]["CatalogReviewPatchDto"] | null;
+            /** @description Overall score */
+            score?: number | null;
+            /** @description Scores by aspect; null clears all of them */
+            scores?: components["schemas"]["CatalogGameScoresPatchDto"] | null;
+            /**
+             * @description Status
+             * @enum {string|null}
+             */
+            status?: "GOING" | "COMPLETED" | "ON_HOLD" | "DROPPED" | "PLAN" | null;
+            /** @description Whether only the user sees the status */
+            status_private?: boolean;
+            /** @description Time to finish, in minutes */
+            time_to_finish_minutes?: number | null;
+        };
+        CatalogGameRecordBatchResultDto: {
+            /** @description In request order */
+            items: components["schemas"]["CatalogGameRecordResultDto"][];
+        };
+        CatalogGameRecordDto: {
+            /**
+             * Format: date-time
+             * @description When the record was created
+             */
+            created_at: string;
+            /** @description Short review */
+            review: components["schemas"]["CatalogReviewDto"] | null;
+            /** @description Overall score, 1 to 10 */
+            score: number | null;
+            /**
+             * Format: date-time
+             * @description When the scores or the short review last changed; null while there is no overall score
+             */
+            scored_at: string | null;
+            /** @description Scores by aspect, 1 to 10 */
+            scores: components["schemas"]["CatalogGameScoresDto"];
+            /**
+             * @description Status
+             * @enum {string|null}
+             */
+            status: "GOING" | "COMPLETED" | "ON_HOLD" | "DROPPED" | "PLAN" | null;
+            /**
+             * Format: date-time
+             * @description When the status last changed
+             */
+            status_changed_at: string | null;
+            /** @description Whether only the user sees the status */
+            status_private: boolean;
+            /** @description Time to finish, in minutes */
+            time_to_finish_minutes: number | null;
+        };
+        CatalogGameRecordPatchDto: {
+            /** @description Short review; null removes it */
+            review?: components["schemas"]["CatalogReviewPatchDto"] | null;
+            /** @description Overall score */
+            score?: number | null;
+            /** @description Scores by aspect; null clears all of them */
+            scores?: components["schemas"]["CatalogGameScoresPatchDto"] | null;
+            /**
+             * @description Status
+             * @enum {string|null}
+             */
+            status?: "GOING" | "COMPLETED" | "ON_HOLD" | "DROPPED" | "PLAN" | null;
+            /** @description Whether only the user sees the status */
+            status_private?: boolean;
+            /** @description Time to finish, in minutes */
+            time_to_finish_minutes?: number | null;
+        };
+        CatalogGameRecordResultDto: {
+            /** @description Why it failed; null on success */
+            error: components["schemas"]["CatalogItemErrorDto"] | null;
+            /** @description ID of the work */
+            id: number;
+            /** @description Whether the write succeeded */
+            ok: boolean;
+            /** @description Record after the write; null on failure */
+            record: components["schemas"]["CatalogGameRecordDto"] | null;
+        };
+        CatalogGameScoresDto: {
+            /** @description Characters */
+            character: number | null;
+            /** @description Direction */
+            direction: number | null;
+            /** @description Music */
+            music: number | null;
+            /** @description Scenario */
+            scenario: number | null;
+            /** @description System */
+            system: number | null;
+            /** @description Art */
+            visual: number | null;
+        };
+        CatalogGameScoresPatchDto: {
+            /** @description Characters */
+            character?: number | null;
+            /** @description Direction */
+            direction?: number | null;
+            /** @description Music */
+            music?: number | null;
+            /** @description Scenario */
+            scenario?: number | null;
+            /** @description System */
+            system?: number | null;
+            /** @description Art */
+            visual?: number | null;
+        };
+        CatalogGameTitleDto: {
+            /** @description Chinese name, simplified when recorded and traditional otherwise */
+            chinese: string | null;
+            /** @description English title */
+            english: string | null;
+            /** @description Name in the original language */
+            original: string;
+            /** @description Reading of the original name */
+            reading: string | null;
+        };
+        CatalogGenderDto: {
+            /**
+             * @description Gender code; for OTHER the text decides
+             * @enum {string}
+             */
+            code: "FEMALE" | "MALE" | "OTHER";
+            /** @description Gender as recorded */
+            text: string;
+        };
+        CatalogImageDto: {
+            /** @description Height in pixels */
+            height: number | null;
+            /** @description Sexual content: 0 safe, 1 mild, 2 explicit; null when the image is unrated */
+            sexual: number | null;
+            /** @description ThumbHash placeholder in base64, to draw a blurred preview before the image loads */
+            thumb_hash: string | null;
+            /** @description Full image URL */
+            url: string;
+            /** @description Violence: 0 safe, 1 mild, 2 graphic; null when the image is unrated */
+            violence: number | null;
+            /** @description Width in pixels */
+            width: number | null;
+        };
+        CatalogIntroDto: {
+            /** @description Chinese introduction, simplified when recorded and traditional otherwise */
+            chinese: string | null;
+            /** @description Introduction in the original language, as plain text */
+            original: string | null;
+        };
+        CatalogItemCountsDto: {
+            /** @description Galgames */
+            GALGAME: number;
+            /** @description Light novels */
+            LIGHT_NOVEL: number;
+            /** @description Mangas */
+            MANGA: number;
+        };
+        CatalogItemErrorDto: {
+            /** @description Error code, the same one a single write returns */
+            code: string;
+            /** @description Field errors */
+            field_errors: components["schemas"]["CatalogFieldErrorDto"][];
+            /** @description Error message */
+            message: string;
+        };
+        CatalogLightNovelDto: {
+            /** @description Aliases */
+            aliases: string[];
+            /** @description Authors */
+            authors: components["schemas"]["CatalogMakerDto"][];
+            /** @description Cover */
+            cover: components["schemas"]["CatalogImageDto"] | null;
+            /**
+             * Format: date-time
+             * @description When the entry was created
+             */
+            created_at: string;
+            /** @description IDs on other sites */
+            external_ids: components["schemas"]["CatalogExternalIdDto"][];
+            /** @description ID of the series, unique within its type */
+            id: number;
+            /** @description Introduction */
+            intro: components["schemas"]["CatalogWorkIntroDto"];
+            /** @description Labels */
+            labels: components["schemas"]["CatalogMakerDto"][];
+            /** @description Whether it is NSFW content */
+            nsfw: boolean;
+            /** @description Whether it is an otome work */
+            otome: boolean;
+            /**
+             * @description Publication status
+             * @enum {string|null}
+             */
+            publication_status: "ONGOING" | "COMPLETED" | "HIATUS" | null;
+            /** @description Publishers */
+            publishers: components["schemas"]["CatalogMakerDto"][];
+            /** @description Ratings on Hikarinagi */
+            rating: components["schemas"]["CatalogRatingDto"];
+            /**
+             * Format: date-time
+             * @description When its content last changed
+             */
+            revised_at: string;
+            /** @description Publication of the first volume */
+            start: components["schemas"]["CatalogDateDto"];
+            /** @description Tags, most agreed first */
+            tags: components["schemas"]["CatalogTagDto"][];
+            /** @description Title */
+            title: components["schemas"]["CatalogReadNameDto"];
+            /**
+             * @description Type of the entry
+             * @enum {string}
+             */
+            type: "LIGHT_NOVEL";
+            /** @description Page on Hikarinagi */
+            url: string;
+            /** @description Volumes of the original edition */
+            volume_count: number;
+            /** @description Official website */
+            website: string | null;
+        };
+        CatalogLightNovelLineDto: {
+            /** @description Aliases */
+            aliases: string[];
+            /** @description Authors */
+            authors: components["schemas"]["CatalogMakerDto"][];
+            /** @description Items of its characters */
+            characters: components["schemas"]["CatalogCastDto"][];
+            /** @description Cover */
+            cover: components["schemas"]["CatalogImageDto"] | null;
+            /**
+             * Format: date-time
+             * @description When the entry was created
+             */
+            created_at: string;
+            /** @description Items of its credits */
+            credits: components["schemas"]["CatalogCreditDto"][];
+            /** @description IDs on other sites */
+            external_ids: components["schemas"]["CatalogExternalIdDto"][];
+            /** @description ID of the series, unique within its type */
+            id: number;
+            /** @description Introduction */
+            intro: components["schemas"]["CatalogWorkIntroDto"];
+            /** @description Labels */
+            labels: components["schemas"]["CatalogMakerDto"][];
+            /** @description Whether it is NSFW content */
+            nsfw: boolean;
+            /** @description Whether it is an otome work */
+            otome: boolean;
+            /**
+             * @description Publication status
+             * @enum {string|null}
+             */
+            publication_status: "ONGOING" | "COMPLETED" | "HIATUS" | null;
+            /** @description Publishers */
+            publishers: components["schemas"]["CatalogMakerDto"][];
+            /** @description Ratings on Hikarinagi */
+            rating: components["schemas"]["CatalogRatingDto"];
+            /** @description Items of its relations */
+            relations: components["schemas"]["CatalogRelationDto"][];
+            /**
+             * Format: date-time
+             * @description When its content last changed
+             */
+            revised_at: string;
+            /** @description Publication of the first volume */
+            start: components["schemas"]["CatalogDateDto"];
+            /** @description Tags, most agreed first */
+            tags: components["schemas"]["CatalogTagDto"][];
+            /** @description Title */
+            title: components["schemas"]["CatalogReadNameDto"];
+            /**
+             * @description Type of the entry
+             * @enum {string}
+             */
+            type: "LIGHT_NOVEL";
+            /** @description Page on Hikarinagi */
+            url: string;
+            /** @description Volumes of the original edition */
+            volume_count: number;
+            /** @description Its volumes in full */
+            volumes: components["schemas"]["CatalogVolumeContentDto"][];
+            /** @description Official website */
+            website: string | null;
+        };
         CatalogListingPolicyDto: {
             origins: string[];
             unknown_listed: boolean;
+        };
+        CatalogLookupDto: {
+            /** @description One item for each requested value, in request order */
+            items: components["schemas"]["CatalogLookupItemDto"][];
+        };
+        CatalogLookupItemDto: {
+            /** @description Entries that carry the value; there may be several, and none is an empty array */
+            matches: components["schemas"]["CatalogLookupMatchDto"][];
+            /** @description The value as requested */
+            value: string;
+        };
+        CatalogLookupMatchDto: {
+            /** @description ID of the entry, unique within its type */
+            id: number;
+            /** @description Galgames a release holds, or the series of a volume; empty for anything else */
+            parents: components["schemas"]["CatalogTypedRefDto"][];
+            /**
+             * @description Type of the entry
+             * @enum {string}
+             */
+            type: "GALGAME" | "LIGHT_NOVEL" | "LIGHT_NOVEL_VOLUME" | "MANGA" | "MANGA_VOLUME" | "CHARACTER" | "PERSON" | "PRODUCER" | "RELEASE";
+        };
+        CatalogMakerDto: {
+            /** @description Name */
+            name: string;
+            /** @description ID of the person, when it is one */
+            person_id: number | null;
+            /** @description ID of the producer, when it is one; both IDs are null for a name without an entry */
+            producer_id: number | null;
+        };
+        CatalogMangaDto: {
+            /** @description Aliases */
+            aliases: string[];
+            /**
+             * @description Audience category
+             * @enum {string|null}
+             */
+            audience: "SHONEN" | "SEINEN" | "SHOJO" | "JOSEI" | null;
+            /** @description Authors */
+            authors: components["schemas"]["CatalogMakerDto"][];
+            /** @description Cover */
+            cover: components["schemas"]["CatalogImageDto"] | null;
+            /**
+             * Format: date-time
+             * @description When the entry was created
+             */
+            created_at: string;
+            /** @description IDs on other sites */
+            external_ids: components["schemas"]["CatalogExternalIdDto"][];
+            /** @description ID of the series, unique within its type */
+            id: number;
+            /** @description Introduction */
+            intro: components["schemas"]["CatalogWorkIntroDto"];
+            /** @description Labels */
+            labels: components["schemas"]["CatalogMakerDto"][];
+            /**
+             * Format: date-time
+             * @description When the latest chapter arrived on Hikarinagi; null without chapters
+             */
+            latest_chapter_at: string | null;
+            /** @description Whether it is NSFW content */
+            nsfw: boolean;
+            /** @description Whether it is an otome work */
+            otome: boolean;
+            /**
+             * @description Publication status
+             * @enum {string|null}
+             */
+            publication_status: "ONGOING" | "COMPLETED" | "HIATUS" | null;
+            /** @description Publishers */
+            publishers: components["schemas"]["CatalogMakerDto"][];
+            /** @description Ratings on Hikarinagi */
+            rating: components["schemas"]["CatalogRatingDto"];
+            /**
+             * Format: date-time
+             * @description When its content last changed
+             */
+            revised_at: string;
+            /** @description Publication of the first volume */
+            start: components["schemas"]["CatalogDateDto"];
+            /** @description Tags, most agreed first */
+            tags: components["schemas"]["CatalogTagDto"][];
+            /** @description Title */
+            title: components["schemas"]["CatalogReadNameDto"];
+            /**
+             * @description Type of the entry
+             * @enum {string}
+             */
+            type: "MANGA";
+            /** @description Page on Hikarinagi */
+            url: string;
+            /** @description Volumes of the original edition */
+            volume_count: number;
+            /** @description Official website */
+            website: string | null;
+        };
+        CatalogMangaLineDto: {
+            /** @description Aliases */
+            aliases: string[];
+            /**
+             * @description Audience category
+             * @enum {string|null}
+             */
+            audience: "SHONEN" | "SEINEN" | "SHOJO" | "JOSEI" | null;
+            /** @description Authors */
+            authors: components["schemas"]["CatalogMakerDto"][];
+            /** @description Items of its characters */
+            characters: components["schemas"]["CatalogCastDto"][];
+            /** @description Cover */
+            cover: components["schemas"]["CatalogImageDto"] | null;
+            /**
+             * Format: date-time
+             * @description When the entry was created
+             */
+            created_at: string;
+            /** @description Items of its credits */
+            credits: components["schemas"]["CatalogCreditDto"][];
+            /** @description IDs on other sites */
+            external_ids: components["schemas"]["CatalogExternalIdDto"][];
+            /** @description ID of the series, unique within its type */
+            id: number;
+            /** @description Introduction */
+            intro: components["schemas"]["CatalogWorkIntroDto"];
+            /** @description Labels */
+            labels: components["schemas"]["CatalogMakerDto"][];
+            /**
+             * Format: date-time
+             * @description When the latest chapter arrived on Hikarinagi; null without chapters
+             */
+            latest_chapter_at: string | null;
+            /** @description Whether it is NSFW content */
+            nsfw: boolean;
+            /** @description Whether it is an otome work */
+            otome: boolean;
+            /**
+             * @description Publication status
+             * @enum {string|null}
+             */
+            publication_status: "ONGOING" | "COMPLETED" | "HIATUS" | null;
+            /** @description Publishers */
+            publishers: components["schemas"]["CatalogMakerDto"][];
+            /** @description Ratings on Hikarinagi */
+            rating: components["schemas"]["CatalogRatingDto"];
+            /** @description Items of its relations */
+            relations: components["schemas"]["CatalogRelationDto"][];
+            /**
+             * Format: date-time
+             * @description When its content last changed
+             */
+            revised_at: string;
+            /** @description Publication of the first volume */
+            start: components["schemas"]["CatalogDateDto"];
+            /** @description Tags, most agreed first */
+            tags: components["schemas"]["CatalogTagDto"][];
+            /** @description Title */
+            title: components["schemas"]["CatalogReadNameDto"];
+            /**
+             * @description Type of the entry
+             * @enum {string}
+             */
+            type: "MANGA";
+            /** @description Page on Hikarinagi */
+            url: string;
+            /** @description Volumes of the original edition */
+            volume_count: number;
+            /** @description Its volumes in full */
+            volumes: components["schemas"]["CatalogVolumeContentDto"][];
+            /** @description Official website */
+            website: string | null;
+        };
+        CatalogMangaRecordBatchDto: {
+            /** @description Records to save, 1 to 100 */
+            items: components["schemas"]["CatalogMangaRecordBatchItemDto"][];
+        };
+        CatalogMangaRecordBatchItemDto: {
+            /** @description Manga ID */
+            id: number;
+            /** @description Short review; null removes it */
+            review?: components["schemas"]["CatalogReviewPatchDto"] | null;
+            /** @description Overall score */
+            score?: number | null;
+            /**
+             * @description Status
+             * @enum {string|null}
+             */
+            status?: "GOING" | "COMPLETED" | "ON_HOLD" | "DROPPED" | "PLAN" | null;
+            /** @description Whether only the user sees the status */
+            status_private?: boolean;
+        };
+        CatalogMangaRecordBatchResultDto: {
+            /** @description In request order */
+            items: components["schemas"]["CatalogMangaRecordResultDto"][];
+        };
+        CatalogMangaRecordDto: {
+            /**
+             * Format: date-time
+             * @description When the record was created
+             */
+            created_at: string;
+            /** @description Short review */
+            review: components["schemas"]["CatalogReviewDto"] | null;
+            /** @description Overall score, 1 to 10 */
+            score: number | null;
+            /**
+             * Format: date-time
+             * @description When the scores or the short review last changed; null while there is no overall score
+             */
+            scored_at: string | null;
+            /**
+             * @description Status
+             * @enum {string|null}
+             */
+            status: "GOING" | "COMPLETED" | "ON_HOLD" | "DROPPED" | "PLAN" | null;
+            /**
+             * Format: date-time
+             * @description When the status last changed
+             */
+            status_changed_at: string | null;
+            /** @description Whether only the user sees the status */
+            status_private: boolean;
+        };
+        CatalogMangaRecordPatchDto: {
+            /** @description Short review; null removes it */
+            review?: components["schemas"]["CatalogReviewPatchDto"] | null;
+            /** @description Overall score */
+            score?: number | null;
+            /**
+             * @description Status
+             * @enum {string|null}
+             */
+            status?: "GOING" | "COMPLETED" | "ON_HOLD" | "DROPPED" | "PLAN" | null;
+            /** @description Whether only the user sees the status */
+            status_private?: boolean;
+        };
+        CatalogMangaRecordResultDto: {
+            /** @description Why it failed; null on success */
+            error: components["schemas"]["CatalogItemErrorDto"] | null;
+            /** @description ID of the work */
+            id: number;
+            /** @description Whether the write succeeded */
+            ok: boolean;
+            /** @description Record after the write; null on failure */
+            record: components["schemas"]["CatalogMangaRecordDto"] | null;
+        };
+        CatalogMeasurementsDto: {
+            /** @description Bust in centimeters */
+            bust: number | null;
+            /** @description Cup size */
+            cup: string | null;
+            /** @description Hips in centimeters */
+            hips: number | null;
+            /** @description Measurements as recorded */
+            text: string;
+            /** @description Waist in centimeters */
+            waist: number | null;
+        };
+        CatalogNameDto: {
+            /** @description Chinese name, simplified when recorded and traditional otherwise */
+            chinese: string | null;
+            /** @description Name in the original language */
+            original: string;
+        };
+        CatalogNovelRecordBatchDto: {
+            /** @description Records to save, 1 to 100 */
+            items: components["schemas"]["CatalogNovelRecordBatchItemDto"][];
+        };
+        CatalogNovelRecordBatchItemDto: {
+            /** @description Light novel ID */
+            id: number;
+            /** @description Short review; null removes it */
+            review?: components["schemas"]["CatalogReviewPatchDto"] | null;
+            /** @description Overall score */
+            score?: number | null;
+            /** @description Scores by aspect; null clears all of them */
+            scores?: components["schemas"]["CatalogNovelScoresPatchDto"] | null;
+            /**
+             * @description Status
+             * @enum {string|null}
+             */
+            status?: "GOING" | "COMPLETED" | "ON_HOLD" | "DROPPED" | "PLAN" | null;
+            /** @description Whether only the user sees the status */
+            status_private?: boolean;
+            /** @description Reading time, in minutes */
+            time_to_finish_minutes?: number | null;
+        };
+        CatalogNovelRecordBatchResultDto: {
+            /** @description In request order */
+            items: components["schemas"]["CatalogNovelRecordResultDto"][];
+        };
+        CatalogNovelRecordDto: {
+            /**
+             * Format: date-time
+             * @description When the record was created
+             */
+            created_at: string;
+            /** @description Short review */
+            review: components["schemas"]["CatalogReviewDto"] | null;
+            /** @description Overall score, 1 to 10 */
+            score: number | null;
+            /**
+             * Format: date-time
+             * @description When the scores or the short review last changed; null while there is no overall score
+             */
+            scored_at: string | null;
+            /** @description Scores by aspect, 1 to 10 */
+            scores: components["schemas"]["CatalogNovelScoresDto"];
+            /**
+             * @description Status
+             * @enum {string|null}
+             */
+            status: "GOING" | "COMPLETED" | "ON_HOLD" | "DROPPED" | "PLAN" | null;
+            /**
+             * Format: date-time
+             * @description When the status last changed
+             */
+            status_changed_at: string | null;
+            /** @description Whether only the user sees the status */
+            status_private: boolean;
+            /** @description Reading time, in minutes */
+            time_to_finish_minutes: number | null;
+        };
+        CatalogNovelRecordPatchDto: {
+            /** @description Short review; null removes it */
+            review?: components["schemas"]["CatalogReviewPatchDto"] | null;
+            /** @description Overall score */
+            score?: number | null;
+            /** @description Scores by aspect; null clears all of them */
+            scores?: components["schemas"]["CatalogNovelScoresPatchDto"] | null;
+            /**
+             * @description Status
+             * @enum {string|null}
+             */
+            status?: "GOING" | "COMPLETED" | "ON_HOLD" | "DROPPED" | "PLAN" | null;
+            /** @description Whether only the user sees the status */
+            status_private?: boolean;
+            /** @description Reading time, in minutes */
+            time_to_finish_minutes?: number | null;
+        };
+        CatalogNovelRecordResultDto: {
+            /** @description Why it failed; null on success */
+            error: components["schemas"]["CatalogItemErrorDto"] | null;
+            /** @description ID of the work */
+            id: number;
+            /** @description Whether the write succeeded */
+            ok: boolean;
+            /** @description Record after the write; null on failure */
+            record: components["schemas"]["CatalogNovelRecordDto"] | null;
+        };
+        CatalogNovelScoresDto: {
+            /** @description Characters */
+            character: number | null;
+            /** @description Illustrations */
+            illustration: number | null;
+            /** @description Pacing */
+            pacing: number | null;
+            /** @description Plot */
+            plot: number | null;
+            /** @description Worldbuilding */
+            worldview: number | null;
+            /** @description Writing */
+            writing: number | null;
+        };
+        CatalogNovelScoresPatchDto: {
+            /** @description Characters */
+            character?: number | null;
+            /** @description Illustrations */
+            illustration?: number | null;
+            /** @description Pacing */
+            pacing?: number | null;
+            /** @description Plot */
+            plot?: number | null;
+            /** @description Worldbuilding */
+            worldview?: number | null;
+            /** @description Writing */
+            writing?: number | null;
         };
         CatalogOptionDto: {
             label: string;
@@ -21147,6 +23200,164 @@ export interface components {
             /** @description Entries not deleted */
             total: number;
         };
+        CatalogOriginalNameDto: {
+            /** @description Name in the original language */
+            original: string;
+        };
+        CatalogPersonDto: {
+            /** @description Aliases and pen names */
+            aliases: string[];
+            /**
+             * Format: date-time
+             * @description When the entry was created
+             */
+            created_at: string;
+            /** @description IDs on other sites */
+            external_ids: components["schemas"]["CatalogExternalIdDto"][];
+            /** @description Gender */
+            gender: components["schemas"]["CatalogGenderDto"] | null;
+            /** @description Person ID */
+            id: number;
+            /** @description Portrait */
+            image: components["schemas"]["CatalogImageDto"] | null;
+            /** @description Introduction */
+            intro: components["schemas"]["CatalogEntityIntroDto"];
+            /** @description Name */
+            name: components["schemas"]["CatalogReadNameDto"];
+            /**
+             * Format: date-time
+             * @description When its content last changed
+             */
+            revised_at: string;
+            /**
+             * @description Type of the entry
+             * @enum {string}
+             */
+            type: "PERSON";
+            /** @description Page on Hikarinagi */
+            url: string;
+            /** @description Sites and accounts */
+            websites: components["schemas"]["CatalogWebsiteDto"][];
+        };
+        CatalogPersonSummaryDto: {
+            /** @description Person ID */
+            id: number;
+            /** @description Portrait */
+            image: components["schemas"]["CatalogImageDto"] | null;
+            /** @description Name */
+            name: components["schemas"]["CatalogNameDto"];
+            /**
+             * @description Type of the entry
+             * @enum {string}
+             */
+            type: "PERSON";
+            /** @description Page on Hikarinagi */
+            url: string;
+        };
+        CatalogPlainImageDto: {
+            /** @description Height in pixels */
+            height: number | null;
+            /** @description ThumbHash placeholder in base64, to draw a blurred preview before the image loads */
+            thumb_hash: string | null;
+            /** @description Full image URL */
+            url: string;
+            /** @description Width in pixels */
+            width: number | null;
+        };
+        CatalogPriceDto: {
+            /** @description Amount as a decimal string; 0.00 when free */
+            amount: string;
+            /** @description ISO 4217 currency code; null only for something free */
+            currency: string | null;
+            /** @description Whether the amount includes tax */
+            tax_included: boolean | null;
+        };
+        CatalogProducerDto: {
+            /** @description Aliases and former names */
+            aliases: string[];
+            /** @description Child organizations */
+            children: components["schemas"]["CatalogProducerSummaryDto"][];
+            /**
+             * Format: date-time
+             * @description When the entry was created
+             */
+            created_at: string;
+            /** @description End of activity */
+            ended: components["schemas"]["CatalogDateDto"];
+            /** @description IDs on other sites */
+            external_ids: components["schemas"]["CatalogExternalIdDto"][];
+            /** @description Founding date */
+            founded: components["schemas"]["CatalogDateDto"];
+            /** @description Producer ID */
+            id: number;
+            /** @description Logo */
+            image: components["schemas"]["CatalogImageDto"] | null;
+            /** @description Introduction */
+            intro: components["schemas"]["CatalogEntityIntroDto"];
+            /** @description Location as recorded: mostly a country, sometimes a full address */
+            location: string | null;
+            /** @description Name */
+            name: components["schemas"]["CatalogOriginalNameDto"];
+            /**
+             * @description Type of the organization
+             * @enum {string|null}
+             */
+            organization_type: "COMPANY" | "BRAND" | "LABEL" | "MAGAZINE" | "PLATFORM" | "CIRCLE" | "TRANSLATION_GROUP" | null;
+            /** @description Parent organizations */
+            parents: components["schemas"]["CatalogProducerSummaryDto"][];
+            /**
+             * Format: date-time
+             * @description When its content last changed
+             */
+            revised_at: string;
+            /**
+             * @description Type of the entry
+             * @enum {string}
+             */
+            type: "PRODUCER";
+            /** @description Page on Hikarinagi */
+            url: string;
+            /** @description Sites and accounts */
+            websites: components["schemas"]["CatalogWebsiteDto"][];
+        };
+        CatalogProducerSummaryDto: {
+            /** @description Producer ID */
+            id: number;
+            /** @description Logo */
+            image: components["schemas"]["CatalogImageDto"] | null;
+            /** @description Name */
+            name: components["schemas"]["CatalogOriginalNameDto"];
+            /**
+             * @description Type of the organization
+             * @enum {string|null}
+             */
+            organization_type: "COMPANY" | "BRAND" | "LABEL" | "MAGAZINE" | "PLATFORM" | "CIRCLE" | "TRANSLATION_GROUP" | null;
+            /**
+             * @description Type of the entry
+             * @enum {string}
+             */
+            type: "PRODUCER";
+            /** @description Page on Hikarinagi */
+            url: string;
+        };
+        CatalogRatingDto: {
+            /** @description Average score to one decimal place; null when nobody has rated */
+            average: number | null;
+            /** @description Number of ratings; for a light novel, ratings of its volumes count too */
+            count: number;
+            /** @description Number of ratings for each score, from 10 down to 1 */
+            distribution: components["schemas"]["CatalogScoreCountDto"][];
+            /** @description People who marked the work with each status */
+            statuses: components["schemas"]["CatalogStatusCountsDto"];
+        };
+        CatalogReadNameDto: {
+            /** @description Chinese name, simplified when recorded and traditional otherwise */
+            chinese: string | null;
+            /** @description Name in the original language */
+            original: string;
+            /** @description Reading of the original name */
+            reading: string | null;
+        };
         CatalogRecomputeResultDto: {
             changed: number;
             dry_run: boolean;
@@ -21156,9 +23367,204 @@ export interface components {
             to_hidden: number;
             to_listed: number;
         };
+        CatalogRecordItemDto: {
+            /** @description Record of the user, in the shape of the type of the work */
+            record: components["schemas"]["CatalogGameRecordDto"] | components["schemas"]["CatalogNovelRecordDto"] | components["schemas"]["CatalogMangaRecordDto"];
+            /** @description The work */
+            work: components["schemas"]["CatalogWorkSummaryDto"];
+        };
+        CatalogRelationDto: {
+            /**
+             * @description What the other work is to this one: SEQUEL means it is the sequel of this work
+             * @enum {string}
+             */
+            relation: "SEQUEL" | "PREQUEL" | "SIDE_STORY" | "MAIN_STORY" | "FAN_DISC" | "MAIN_GAME" | "REMAKE" | "ADAPTATION" | "ORIGINAL" | "SETTING_BOOK" | "SETTING_SOURCE" | "ANTHOLOGY" | "ANTHOLOGY_SOURCE" | "SAME_SERIES";
+            /** @description The other work */
+            work: components["schemas"]["CatalogWorkSummaryDto"];
+        };
+        CatalogRelationListDto: {
+            /** @description Related works */
+            items: components["schemas"]["CatalogRelationDto"][];
+        };
+        CatalogReleaseDateDto: {
+            /** @description Date cut to its precision: YYYY, YYYY-MM or YYYY-MM-DD; null when not recorded */
+            date: string | null;
+            /**
+             * @description Precision of the date; null when there is no date
+             * @enum {string|null}
+             */
+            precision: "YEAR" | "MONTH" | "DAY" | null;
+            /**
+             * @description Release status; a release that is not out yet is PLANNED
+             * @enum {string|null}
+             */
+            status: "PLANNED" | "RELEASED" | "CANCELLED" | null;
+        };
+        CatalogReleaseDto: {
+            /**
+             * @description Age rating
+             * @enum {string|null}
+             */
+            age_rating: "ALL_AGES" | "R15" | "R18" | null;
+            /** @description Whether the release holds several Galgames */
+            bundle: boolean;
+            /** @description Cover of this release */
+            cover: components["schemas"]["CatalogImageDto"] | null;
+            /** @description Credits of this release */
+            credits: components["schemas"]["CatalogGameCreditDto"][];
+            /** @description Galgames it holds */
+            galgames: components["schemas"]["CatalogWorkSummaryDto"][];
+            /** @description Release ID */
+            id: number;
+            /** @description JAN code */
+            jan: string | null;
+            /**
+             * @description Kind of release, seen from this Galgame
+             * @enum {string|null}
+             */
+            kind: "REGULAR" | "LIMITED" | "DOWNLOAD" | "BUDGET" | "PORT" | "ENHANCED" | "BUNDLE" | "ADDON" | "BONUS" | "FREE" | "SUBSCRIPTION" | null;
+            /** @description Languages, as BCP 47 tags */
+            languages: string[];
+            /** @description Platform codes */
+            platforms: string[];
+            /** @description List price */
+            price: components["schemas"]["CatalogPriceDto"] | null;
+            /** @description Product code of the publisher */
+            product_code: string | null;
+            /** @description Publishers */
+            publishers: components["schemas"]["CatalogMakerDto"][];
+            /** @description Release date and status */
+            release: components["schemas"]["CatalogReleaseDateDto"];
+            /** @description System requirements and other specifications, as printed */
+            specification: string | null;
+            /** @description Where it is sold */
+            stores: components["schemas"]["CatalogStoreDto"][];
+            /** @description Release title */
+            title: string;
+            /**
+             * @description Type of the entry
+             * @enum {string}
+             */
+            type: "RELEASE";
+        };
+        CatalogReleaseListDto: {
+            /** @description Releases, oldest first */
+            items: components["schemas"]["CatalogReleaseSummaryDto"][];
+        };
+        CatalogReleaseSummaryDto: {
+            /**
+             * @description Age rating
+             * @enum {string|null}
+             */
+            age_rating: "ALL_AGES" | "R15" | "R18" | null;
+            /** @description Whether the release holds several Galgames */
+            bundle: boolean;
+            /** @description Release ID */
+            id: number;
+            /** @description JAN code */
+            jan: string | null;
+            /**
+             * @description Kind of release, seen from this Galgame
+             * @enum {string|null}
+             */
+            kind: "REGULAR" | "LIMITED" | "DOWNLOAD" | "BUDGET" | "PORT" | "ENHANCED" | "BUNDLE" | "ADDON" | "BONUS" | "FREE" | "SUBSCRIPTION" | null;
+            /** @description Languages, as BCP 47 tags */
+            languages: string[];
+            /** @description Platform codes */
+            platforms: string[];
+            /** @description List price */
+            price: components["schemas"]["CatalogPriceDto"] | null;
+            /** @description Product code of the publisher */
+            product_code: string | null;
+            /** @description Publishers */
+            publishers: components["schemas"]["CatalogMakerDto"][];
+            /** @description Release date and status */
+            release: components["schemas"]["CatalogReleaseDateDto"];
+            /** @description Where it is sold */
+            stores: components["schemas"]["CatalogStoreDto"][];
+            /** @description Release title */
+            title: string;
+            /**
+             * @description Type of the entry
+             * @enum {string}
+             */
+            type: "RELEASE";
+        };
+        CatalogReviewDto: {
+            /** @description Dislikes */
+            dislike_count: number;
+            /** @description Likes */
+            like_count: number;
+            /** @description Whether it has spoilers */
+            spoiler: boolean;
+            /** @description Text of the short review */
+            text: string;
+        };
+        CatalogReviewPatchDto: {
+            /** @description Whether the short review has spoilers */
+            spoiler?: boolean;
+            /** @description Text of the short review */
+            text?: string;
+        };
         CatalogScalarDto: {
             field: string;
             label: string;
+        };
+        CatalogScoreCountDto: {
+            /** @description Ratings with this score */
+            count: number;
+            /** @description Score, 1 to 10 */
+            score: number;
+        };
+        CatalogSnapshotDto: {
+            /**
+             * Format: date-time
+             * @description When the snapshot was taken
+             */
+            created_at: string;
+            /** @description Position of the change stream the snapshot reflects; after loading the files, read changes from it */
+            cursor: string;
+            /** @description One file for each type. Without catalog:full they hold no NSFW or otome work and no character that appears only in those */
+            files: components["schemas"]["CatalogSnapshotFileDto"][];
+        };
+        CatalogSnapshotFileDto: {
+            /** @description Compressed size in bytes */
+            bytes: number;
+            /** @description Number of lines */
+            count: number;
+            /**
+             * @description Type of the entries in the file
+             * @enum {string}
+             */
+            type: "GALGAME" | "LIGHT_NOVEL" | "MANGA" | "CHARACTER" | "PERSON" | "PRODUCER";
+            /**
+             * @description Signed address of a gzip compressed NDJSON file, valid for an hour. It holds one entry per line in ascending ID order, in the shape x-snapshot-line gives for the type: the detail of the entry with its sub-resources. Characters are given at spoiler level NONE
+             * @example https://example.com/galgame.ndjson.gz
+             */
+            url: string;
+        };
+        CatalogStatusCountsDto: {
+            /** @description Finished */
+            COMPLETED: number;
+            /** @description Dropped */
+            DROPPED: number;
+            /** @description Playing or reading */
+            GOING: number;
+            /** @description On hold */
+            ON_HOLD: number;
+            /** @description Want to play or read */
+            PLAN: number;
+        };
+        CatalogStoreDto: {
+            /**
+             * @description Sales channel
+             * @enum {string}
+             */
+            channel: "STEAM" | "DLSITE" | "FANZA" | "GETCHU" | "DIGIKET" | "GYUTTO" | "TORANOANA" | "PLAYSTATION_STORE" | "NINTENDO_ESHOP" | "GOOGLE_PLAY" | "APP_STORE" | "MELONBOOKS" | "BOOTH" | "FREEM" | "NOVELGAME" | "FREEGAME_MUGEN" | "ITCH" | "GOG" | "MANGAGAMER" | "DENPASOFT" | "ANIMATE_GAMES" | "NUTAKU" | "JOHREN" | "FAKKU" | "KAGURA_GAMES";
+            /** @description Product number on the channel */
+            code: string;
+            /** @description Store page */
+            url: string | null;
         };
         /** @enum {string} */
         CatalogSyncDecision: "CREATED" | "VOLUMES_ADDED" | "SKIPPED_EXISTING" | "REJECTED_NO_ISBN" | "REJECTED_LOOKUP" | "REJECTED_NO_LABEL" | "REJECTED_LABEL" | "LISTED" | "HIDDEN" | "FAILED" | "SERIES_LINKED" | "HELD_DUPLICATE";
@@ -21166,6 +23572,269 @@ export interface components {
         CatalogSyncStatus: "RUNNING" | "SUCCEEDED" | "FAILED";
         /** @enum {string} */
         CatalogSyncTrigger: "CRON" | "MANUAL";
+        CatalogTagDto: {
+            /** @description Tag ID */
+            id: number;
+            /** @description Agreements the tag has received on this work */
+            likes: number;
+            /** @description Tag name */
+            name: string;
+        };
+        CatalogTypedRefDto: {
+            /** @description ID of the entry, unique within its type */
+            id: number;
+            /**
+             * @description Type of the entry
+             * @enum {string}
+             */
+            type: "GALGAME" | "LIGHT_NOVEL" | "LIGHT_NOVEL_VOLUME" | "MANGA" | "MANGA_VOLUME" | "CHARACTER" | "PERSON" | "PRODUCER" | "RELEASE";
+        };
+        CatalogUserDto: {
+            /** @description Avatar */
+            avatar: components["schemas"]["CatalogPlainImageDto"] | null;
+            /** @description Bio */
+            bio: string | null;
+            /** @description Users who follow this user */
+            follower_count: number;
+            /** @description Users this user follows */
+            following_count: number;
+            /** @description Header image of the page */
+            header_image: components["schemas"]["CatalogPlainImageDto"] | null;
+            /** @description User ID */
+            id: number;
+            /** @description Username */
+            name: string;
+            /** @description Nickname */
+            nickname: string | null;
+            /** @description Signature */
+            signature: string | null;
+            /** @description Page on Hikarinagi */
+            url: string;
+        };
+        CatalogVoiceDto: {
+            /** @description Chinese name of the person */
+            chinese_name: string | null;
+            /** @description Portrait */
+            image: components["schemas"]["CatalogImageDto"] | null;
+            /** @description Name as credited */
+            name: string;
+            /** @description ID of the person */
+            person_id: number | null;
+            /** @description Releases the voice applies to; empty when it applies to all of them */
+            release_ids: number[];
+        };
+        CatalogVoicedCharacterDto: {
+            /** @description Character */
+            character: components["schemas"]["CatalogCharacterSummaryDto"];
+            /** @description Works in which the person voices the character */
+            works: components["schemas"]["CatalogWorkSummaryDto"][];
+        };
+        CatalogVolumeContentDto: {
+            /** @description Every book of this volume, the original first; the ISBN, price and pages of the volume are those of the original */
+            books: components["schemas"]["CatalogBookDto"][];
+            /** @description Cover */
+            cover: components["schemas"]["CatalogImageDto"] | null;
+            /** @description Edition the volume belongs to */
+            edition: components["schemas"]["CatalogEditionDto"] | null;
+            /** @description IDs on other sites */
+            external_ids: components["schemas"]["CatalogExternalIdDto"][];
+            /**
+             * @description Book format
+             * @enum {string|null}
+             */
+            format: "TANKOBON" | "BUNKO" | "SPECIAL" | "DIGITAL" | "REVISED" | "EXPANDED" | "OMNIBUS" | "BOXED_SET" | "TRANSLATION" | null;
+            /** @description ID of the volume, unique within its type */
+            id: number;
+            /** @description Introduction of this volume */
+            intro: components["schemas"]["CatalogIntroDto"];
+            /** @description ISBN-13 */
+            isbn: string | null;
+            /** @description Labels */
+            labels: components["schemas"]["CatalogMakerDto"][];
+            /** @description Volume number as printed; not always a whole number */
+            number: string | null;
+            /** @description Pages */
+            pages: number | null;
+            /** @description Place within its edition, starting at 1 */
+            position: number | null;
+            /** @description List price */
+            price: components["schemas"]["CatalogPriceDto"] | null;
+            /** @description Publishers */
+            publishers: components["schemas"]["CatalogMakerDto"][];
+            /** @description Publication date */
+            release: components["schemas"]["CatalogDateDto"];
+            /** @description Title */
+            title: components["schemas"]["CatalogVolumeTitleDto"];
+            /**
+             * @description Type of the volume
+             * @enum {string}
+             */
+            type: "LIGHT_NOVEL_VOLUME" | "MANGA_VOLUME";
+            /** @description Page on Hikarinagi */
+            url: string;
+        };
+        CatalogVolumeDto: {
+            /** @description Every book of this volume, the original first; the ISBN, price and pages of the volume are those of the original */
+            books: components["schemas"]["CatalogBookDto"][];
+            /** @description Cover */
+            cover: components["schemas"]["CatalogImageDto"] | null;
+            /** @description Edition the volume belongs to */
+            edition: components["schemas"]["CatalogEditionDto"] | null;
+            /** @description IDs on other sites */
+            external_ids: components["schemas"]["CatalogExternalIdDto"][];
+            /**
+             * @description Book format
+             * @enum {string|null}
+             */
+            format: "TANKOBON" | "BUNKO" | "SPECIAL" | "DIGITAL" | "REVISED" | "EXPANDED" | "OMNIBUS" | "BOXED_SET" | "TRANSLATION" | null;
+            /** @description ID of the volume, unique within its type */
+            id: number;
+            /** @description Introduction of this volume */
+            intro: components["schemas"]["CatalogIntroDto"];
+            /** @description ISBN-13 */
+            isbn: string | null;
+            /** @description Labels */
+            labels: components["schemas"]["CatalogMakerDto"][];
+            /** @description Volume number as printed; not always a whole number */
+            number: string | null;
+            /** @description Pages */
+            pages: number | null;
+            /** @description Place within its edition, starting at 1 */
+            position: number | null;
+            /** @description List price */
+            price: components["schemas"]["CatalogPriceDto"] | null;
+            /** @description Publishers */
+            publishers: components["schemas"]["CatalogMakerDto"][];
+            /** @description Publication date */
+            release: components["schemas"]["CatalogDateDto"];
+            /** @description Series of the volume */
+            series: components["schemas"]["CatalogWorkSummaryDto"];
+            /** @description Title */
+            title: components["schemas"]["CatalogVolumeTitleDto"];
+            /**
+             * @description Type of the volume
+             * @enum {string}
+             */
+            type: "LIGHT_NOVEL_VOLUME" | "MANGA_VOLUME";
+            /** @description Page on Hikarinagi */
+            url: string;
+        };
+        CatalogVolumeItemDto: {
+            /** @description Cover */
+            cover: components["schemas"]["CatalogImageDto"] | null;
+            /** @description Edition the volume belongs to */
+            edition: components["schemas"]["CatalogEditionDto"] | null;
+            /**
+             * @description Book format
+             * @enum {string|null}
+             */
+            format: "TANKOBON" | "BUNKO" | "SPECIAL" | "DIGITAL" | "REVISED" | "EXPANDED" | "OMNIBUS" | "BOXED_SET" | "TRANSLATION" | null;
+            /** @description ID of the volume, unique within its type */
+            id: number;
+            /** @description ISBN-13 */
+            isbn: string | null;
+            /** @description Volume number as printed; not always a whole number */
+            number: string | null;
+            /** @description Pages */
+            pages: number | null;
+            /** @description Place within its edition, starting at 1 */
+            position: number | null;
+            /** @description List price */
+            price: components["schemas"]["CatalogPriceDto"] | null;
+            /** @description Publication date */
+            release: components["schemas"]["CatalogDateDto"];
+            /** @description Title */
+            title: components["schemas"]["CatalogVolumeTitleDto"];
+            /**
+             * @description Type of the volume
+             * @enum {string}
+             */
+            type: "LIGHT_NOVEL_VOLUME" | "MANGA_VOLUME";
+            /** @description Page on Hikarinagi */
+            url: string;
+        };
+        CatalogVolumeListDto: {
+            /** @description Volumes in order, those of the original edition first */
+            items: components["schemas"]["CatalogVolumeItemDto"][];
+        };
+        CatalogVolumeSummaryDto: {
+            /** @description Cover */
+            cover: components["schemas"]["CatalogImageDto"] | null;
+            /** @description ID of the volume, unique within its type */
+            id: number;
+            /** @description Volume number as printed; not always a whole number */
+            number: string | null;
+            /** @description Publication date */
+            release: components["schemas"]["CatalogDateDto"];
+            /** @description Series of the volume */
+            series: components["schemas"]["CatalogWorkRefDto"];
+            /** @description Title */
+            title: components["schemas"]["CatalogVolumeTitleDto"];
+            /**
+             * @description Type of the volume
+             * @enum {string}
+             */
+            type: "LIGHT_NOVEL_VOLUME" | "MANGA_VOLUME";
+            /** @description Page on Hikarinagi */
+            url: string;
+        };
+        CatalogVolumeTitleDto: {
+            /** @description Chinese title, simplified when recorded and traditional otherwise */
+            chinese: string | null;
+            /** @description Title in the original language */
+            original: string | null;
+        };
+        CatalogWebsiteDto: {
+            /**
+             * @description Kind of site
+             * @enum {string}
+             */
+            kind: "OFFICIAL_SITE" | "OFFICIAL_ACCOUNT" | "AGENCY_PAGE";
+            /** @description URL */
+            url: string;
+        };
+        CatalogWorkIntroDto: {
+            /** @description Chinese introduction, simplified when recorded and traditional otherwise */
+            chinese: string | null;
+            /** @description Whether the Chinese introduction is a machine translation */
+            chinese_machine_translated: boolean;
+            /** @description Introduction in the original language, as plain text */
+            original: string | null;
+        };
+        CatalogWorkRefDto: {
+            /** @description ID of the work, unique within its type */
+            id: number;
+            /** @description Title */
+            title: components["schemas"]["CatalogNameDto"];
+            /**
+             * @description Type of the work
+             * @enum {string}
+             */
+            type: "GALGAME" | "LIGHT_NOVEL" | "MANGA";
+        };
+        CatalogWorkSummaryDto: {
+            /** @description Main cover */
+            cover: components["schemas"]["CatalogImageDto"] | null;
+            /** @description First release of a Galgame; first volume of a light novel or manga */
+            date: components["schemas"]["CatalogDateDto"];
+            /** @description ID of the work, unique within its type */
+            id: number;
+            /** @description Developers of a Galgame; authors of a light novel or manga */
+            makers: components["schemas"]["CatalogMakerDto"][];
+            /** @description Whether it is NSFW content */
+            nsfw: boolean;
+            /** @description Whether it is an otome work */
+            otome: boolean;
+            /** @description Title */
+            title: components["schemas"]["CatalogNameDto"];
+            /**
+             * @description Type of the work
+             * @enum {string}
+             */
+            type: "GALGAME" | "LIGHT_NOVEL" | "MANGA";
+            /** @description Page on Hikarinagi */
+            url: string;
+        };
         ChangeOperationDto: {
             /** @description One of add, remove or set */
             citations?: components["schemas"]["AddCitationsDto"] | components["schemas"]["RemoveCitationsDto"] | components["schemas"]["SetCitationsDto"];
@@ -25228,6 +27897,8 @@ export interface components {
             languages: string[];
             /** @description Publisher of the release the game takes its publisher from (rule A.4.5.6) */
             original: boolean;
+            /** @description Part of the work it applies to */
+            part: string | null;
             person_id: number | null;
             /** @description Platforms of the other releases it published; empty for the original publisher */
             platforms: string[];
@@ -26952,6 +29623,7 @@ export interface components {
             status: "PENDING" | "PUBLISHED" | "REJECTED" | "DRAFT";
             summary: string | null;
             summary_cn: string | null;
+            summary_cn_machine: boolean;
             /** @description English summary */
             summary_en: string | null;
             /** Format: date-time */
@@ -30798,6 +33470,8 @@ export interface components {
         };
         ProductCreditDto: {
             code: string;
+            /** @description Part of the work it applies to */
+            part: string | null;
             person_id: number | null;
             producer_id: number | null;
             /** @description Role as printed */
@@ -60763,6 +63437,1275 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    "sync.changes": {
+        parameters: {
+            query?: {
+                /** @description Opaque position returned as cursor by the previous page or by the snapshot manifest; omit it to read from the oldest kept event */
+                cursor?: string;
+                /** @description Maximum events per response, 1 to 500 */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogChangesDto"];
+                };
+            };
+        };
+    };
+    "sync.snapshot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogSnapshotDto"];
+                };
+            };
+        };
+    };
+    "catalog.character.get": {
+        parameters: {
+            query?: {
+                /** @description Highest spoiler level to return; anything above it is left out */
+                spoiler?: "NONE" | "MINOR" | "MAJOR";
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogCharacterDto"];
+                };
+            };
+        };
+    };
+    "catalog.character.appearances": {
+        parameters: {
+            query?: {
+                /** @description Page number */
+                page?: number;
+                /** @description Items per page, up to 100 */
+                page_size?: number;
+                /** @description Highest spoiler level to return; anything above it is left out */
+                spoiler?: "NONE" | "MINOR" | "MAJOR";
+                /** @description Only this type */
+                type?: "GALGAME" | "LIGHT_NOVEL" | "MANGA";
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: (components["schemas"]["CatalogGameAppearanceDto"] | components["schemas"]["CatalogAppearanceDto"])[];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    "catalog.galgame.get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogGalgameDto"];
+                };
+            };
+        };
+    };
+    "catalog.galgame.characters": {
+        parameters: {
+            query?: {
+                /** @description Highest spoiler level to return; anything above it is left out */
+                spoiler?: "NONE" | "MINOR" | "MAJOR";
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogGameCastListDto"];
+                };
+            };
+        };
+    };
+    "catalog.galgame.credits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogGameCreditListDto"];
+                };
+            };
+        };
+    };
+    "catalog.galgame.relations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogRelationListDto"];
+                };
+            };
+        };
+    };
+    "catalog.galgame.releases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogReleaseListDto"];
+                };
+            };
+        };
+    };
+    "catalog.light-novel-volume.get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogVolumeDto"];
+                };
+            };
+        };
+    };
+    "catalog.light-novel.get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogLightNovelDto"];
+                };
+            };
+        };
+    };
+    "catalog.light-novel.characters": {
+        parameters: {
+            query?: {
+                /** @description Highest spoiler level to return; anything above it is left out */
+                spoiler?: "NONE" | "MINOR" | "MAJOR";
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogCastListDto"];
+                };
+            };
+        };
+    };
+    "catalog.light-novel.credits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogCreditListDto"];
+                };
+            };
+        };
+    };
+    "catalog.light-novel.relations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogRelationListDto"];
+                };
+            };
+        };
+    };
+    "catalog.light-novel.volumes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogVolumeListDto"];
+                };
+            };
+        };
+    };
+    "catalog.lookup": {
+        parameters: {
+            query: {
+                /** @description Where the values come from */
+                site: "VNDB" | "BANGUMI" | "ISBN" | "JAN" | "STEAM" | "DLSITE" | "FANZA" | "GETCHU" | "DIGIKET" | "GYUTTO" | "TORANOANA" | "PLAYSTATION_STORE" | "NINTENDO_ESHOP" | "GOOGLE_PLAY" | "APP_STORE" | "MELONBOOKS" | "BOOTH" | "FREEM" | "NOVELGAME" | "FREEGAME_MUGEN" | "ITCH" | "GOG" | "MANGAGAMER" | "DENPASOFT" | "ANIMATE_GAMES" | "NUTAKU" | "JOHREN" | "FAKKU" | "KAGURA_GAMES";
+                /** @description IDs or codes to look up, separated by commas, 1 to 50 */
+                values: string[];
+                /** @description Only matches of this type; Bangumi numbers its subjects, persons and characters separately */
+                type?: "GALGAME" | "LIGHT_NOVEL" | "LIGHT_NOVEL_VOLUME" | "MANGA" | "MANGA_VOLUME" | "CHARACTER" | "PERSON" | "PRODUCER" | "RELEASE";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogLookupDto"];
+                };
+            };
+        };
+    };
+    "catalog.manga-volume.get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogVolumeDto"];
+                };
+            };
+        };
+    };
+    "catalog.manga.get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogMangaDto"];
+                };
+            };
+        };
+    };
+    "catalog.manga.characters": {
+        parameters: {
+            query?: {
+                /** @description Highest spoiler level to return; anything above it is left out */
+                spoiler?: "NONE" | "MINOR" | "MAJOR";
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogCastListDto"];
+                };
+            };
+        };
+    };
+    "catalog.manga.credits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogCreditListDto"];
+                };
+            };
+        };
+    };
+    "catalog.manga.relations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogRelationListDto"];
+                };
+            };
+        };
+    };
+    "catalog.manga.volumes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogVolumeListDto"];
+                };
+            };
+        };
+    };
+    "me.get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogUserDto"];
+                };
+            };
+        };
+    };
+    "me.collections.list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogCollectionListDto"];
+                };
+            };
+        };
+    };
+    "me.collections.create": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateFavoriteCollectionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogCollectionDto"];
+                };
+            };
+        };
+    };
+    "me.collections.get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogCollectionDto"];
+                };
+            };
+        };
+    };
+    "me.collections.remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "me.collections.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateFavoriteCollectionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogCollectionDto"];
+                };
+            };
+        };
+    };
+    "me.collections.galgame.add": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                work_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertFavoriteItemDto"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "me.collections.galgame.remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                work_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "me.collections.items.list": {
+        parameters: {
+            query?: {
+                /** @description Page number */
+                page?: number;
+                /** @description Items per page, up to 100 */
+                page_size?: number;
+                /** @description Only this type */
+                type?: "GALGAME" | "LIGHT_NOVEL" | "MANGA";
+                /** @description Only works whose titles match */
+                keyword?: string;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["CatalogCollectionItemDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    "me.collections.light-novel.add": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                work_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertFavoriteItemDto"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "me.collections.light-novel.remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                work_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "me.collections.manga.add": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                work_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertFavoriteItemDto"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "me.collections.manga.remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                work_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "me.records.list": {
+        parameters: {
+            query?: {
+                /** @description Page number */
+                page?: number;
+                /** @description Items per page, up to 100 */
+                page_size?: number;
+                /** @description Only this type */
+                type?: "GALGAME" | "LIGHT_NOVEL" | "MANGA";
+                /** @description Only records with this status */
+                status?: "GOING" | "COMPLETED" | "ON_HOLD" | "DROPPED" | "PLAN";
+                /** @description true for records with an overall score, false for those without one */
+                scored?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["CatalogRecordItemDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    "me.records.galgame.batch": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CatalogGameRecordBatchDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogGameRecordBatchResultDto"];
+                };
+            };
+        };
+    };
+    "me.records.galgame.get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogGameRecordDto"];
+                };
+            };
+        };
+    };
+    "me.records.galgame.remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "me.records.galgame.save": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CatalogGameRecordPatchDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogGameRecordDto"];
+                };
+            };
+        };
+    };
+    "me.records.light-novel.batch": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CatalogNovelRecordBatchDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogNovelRecordBatchResultDto"];
+                };
+            };
+        };
+    };
+    "me.records.light-novel.get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogNovelRecordDto"];
+                };
+            };
+        };
+    };
+    "me.records.light-novel.remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "me.records.light-novel.save": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CatalogNovelRecordPatchDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogNovelRecordDto"];
+                };
+            };
+        };
+    };
+    "me.records.manga.batch": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CatalogMangaRecordBatchDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogMangaRecordBatchResultDto"];
+                };
+            };
+        };
+    };
+    "me.records.manga.get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogMangaRecordDto"];
+                };
+            };
+        };
+    };
+    "me.records.manga.remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    "me.records.manga.save": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CatalogMangaRecordPatchDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogMangaRecordDto"];
+                };
+            };
+        };
+    };
+    "catalog.person.get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogPersonDto"];
+                };
+            };
+        };
+    };
+    "catalog.person.voices": {
+        parameters: {
+            query?: {
+                /** @description Page number */
+                page?: number;
+                /** @description Items per page, up to 100 */
+                page_size?: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["CatalogVoicedCharacterDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    "catalog.person.works": {
+        parameters: {
+            query?: {
+                /** @description Page number */
+                page?: number;
+                /** @description Items per page, up to 100 */
+                page_size?: number;
+                /** @description Only this type */
+                type?: "GALGAME" | "LIGHT_NOVEL" | "MANGA";
+                /** @description Only works credited with this code */
+                code?: "ORIGINAL_WORK" | "ORIGINAL_CONCEPT" | "PLANNING" | "DIRECTOR" | "PRODUCER" | "SCENARIO" | "ORIGINAL_ART" | "CHARACTER_DESIGN" | "SD_ART" | "BACKGROUND" | "ART" | "PROGRAM" | "STAGING" | "MOVIE" | "MUSIC" | "LYRICS" | "COMPOSITION" | "ARRANGEMENT" | "VOCALS" | "SOUND" | "SUPERVISION" | "COOPERATION" | "TRANSLATION" | "DEVELOPER" | "PUBLISHER" | "LOCALIZER" | "OTHER" | "UNOFFICIAL_TRANSLATOR" | "MAGAZINE" | "AUTHOR" | "ILLUSTRATION" | "ART_BY" | "STORY" | "EDITOR" | "LABEL" | "CHINESE_PUBLISHER";
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["CatalogCreditedWorkDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    "catalog.producer.get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogProducerDto"];
+                };
+            };
+        };
+    };
+    "catalog.producer.works": {
+        parameters: {
+            query?: {
+                /** @description Page number */
+                page?: number;
+                /** @description Items per page, up to 100 */
+                page_size?: number;
+                /** @description Only this type */
+                type?: "GALGAME" | "LIGHT_NOVEL" | "MANGA";
+                /** @description Only works credited with this code */
+                code?: "ORIGINAL_WORK" | "ORIGINAL_CONCEPT" | "PLANNING" | "DIRECTOR" | "PRODUCER" | "SCENARIO" | "ORIGINAL_ART" | "CHARACTER_DESIGN" | "SD_ART" | "BACKGROUND" | "ART" | "PROGRAM" | "STAGING" | "MOVIE" | "MUSIC" | "LYRICS" | "COMPOSITION" | "ARRANGEMENT" | "VOCALS" | "SOUND" | "SUPERVISION" | "COOPERATION" | "TRANSLATION" | "DEVELOPER" | "PUBLISHER" | "LOCALIZER" | "OTHER" | "UNOFFICIAL_TRANSLATOR" | "MAGAZINE" | "AUTHOR" | "ILLUSTRATION" | "ART_BY" | "STORY" | "EDITOR" | "LABEL" | "CHINESE_PUBLISHER";
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["CatalogCreditedWorkDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    "catalog.release.get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogReleaseDto"];
+                };
+            };
+        };
+    };
+    "catalog.search": {
+        parameters: {
+            query: {
+                /** @description Page number */
+                page?: number;
+                /** @description Items per page, up to 100 */
+                page_size?: number;
+                /** @description Search keywords */
+                q: string;
+                /** @description Types to search, separated by commas; all of them when left out */
+                types?: ("GALGAME" | "LIGHT_NOVEL" | "LIGHT_NOVEL_VOLUME" | "MANGA" | "CHARACTER" | "PERSON" | "PRODUCER")[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: (components["schemas"]["CatalogWorkSummaryDto"] | components["schemas"]["CatalogVolumeSummaryDto"] | components["schemas"]["CatalogCharacterSummaryDto"] | components["schemas"]["CatalogPersonSummaryDto"] | components["schemas"]["CatalogProducerSummaryDto"])[];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
             };
         };
     };

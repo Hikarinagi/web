@@ -3,10 +3,16 @@
   import { ListTree } from '@lucide/vue'
   import { breakpointsTailwind } from '@vueuse/core'
   import type { GuideNavItem } from '~/features/developer/useGuide'
+  import type { ReferenceVersion } from '~/features/developer/versions'
   import type { ReferenceNavGroup } from '~~/server/features/developer/reference'
 
   defineOptions({ name: 'DeveloperDocsShell' })
-  defineProps<{ groups: ReferenceNavGroup[]; sections: GuideNavItem[] }>()
+  defineProps<{
+    version: ReferenceVersion
+    groups: ReferenceNavGroup[]
+    sections: GuideNavItem[]
+  }>()
+  const emit = defineEmits<{ change: [version: ReferenceVersion] }>()
 
   const breakpoints = useBreakpoints(breakpointsTailwind)
   const belowLg = breakpoints.smaller('lg')
@@ -35,9 +41,11 @@
       class="sticky top-(--app-header-height) hidden w-64 shrink-0 py-8 ps-4 sm:ps-6 lg:block"
     >
       <DeveloperDocsNav
+        :version
         :groups
         :sections
         scroll-class="max-h-[calc(100vh-var(--app-header-height)-8rem)]"
+        @change="emit('change', $event)"
       />
     </Stack>
 
@@ -47,7 +55,14 @@
 
     <Sheet v-model:open="open" :title="t('developer.docs.toc')" class="h-[60dvh]">
       <template #content>
-        <DeveloperDocsNav :groups :sections scroll-class="max-h-none" @navigate="open = false" />
+        <DeveloperDocsNav
+          :version
+          :groups
+          :sections
+          scroll-class="max-h-none"
+          @change="emit('change', $event)"
+          @navigate="open = false"
+        />
       </template>
     </Sheet>
   </Inline>

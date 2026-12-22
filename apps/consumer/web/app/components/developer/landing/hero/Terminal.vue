@@ -10,7 +10,7 @@
       segments: [
         { text: '$ ', accent: true },
         {
-          text: `curl --get "${openApiBase}/v3/search" \\`,
+          text: `curl --get "${openApiBase}/v4/search" \\`,
           accent: false,
         },
       ],
