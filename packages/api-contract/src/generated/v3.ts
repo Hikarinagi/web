@@ -22038,7 +22038,7 @@ export interface components {
             revoked_at: string | null;
             target_id: string | null;
             /** @description Type of the content it applies to; null when it applies to the account */
-            target_type: string | null;
+            target_type: components["schemas"]["RiskObjectType"] | null;
         };
         AppealEnforcementRefDto: {
             action: components["schemas"]["RiskEnforcementAction"];
@@ -22069,7 +22069,7 @@ export interface components {
             /** @enum {string} */
             status: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED" | "HELD";
             target_id: number;
-            target_type: string;
+            target_type: components["schemas"]["RiskObjectType"];
         };
         /** @enum {string} */
         AppealStatus: "PENDING" | "UPHELD" | "DENIED";
@@ -28808,7 +28808,7 @@ export interface components {
             appeal: components["schemas"]["AppealAdminItemDto"] | null;
             /** @description How it was decided; null while it is open */
             closed: components["schemas"]["IntegrityCaseClosedDto"] | null;
-            /** @description The content itself with its surroundings; null when the case is about none */
+            /** @description The content itself with its surroundings; null when the case is about none or the content no longer exists */
             content: components["schemas"]["IntegrityContentBodyDto"] | null;
             /** @description The reported file and the current one, for reports of an EPUB file */
             epub: components["schemas"]["EpubReportVersionsDto"] | null;
@@ -28898,7 +28898,7 @@ export interface components {
         /** @enum {string} */
         IntegrityCaseOutcome: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED" | "HELD" | "RESOLVED" | "UPHELD" | "DENIED" | "OPEN" | "CONFIRMED" | "DISMISSED";
         IntegrityCasePersonDto: {
-            /** @description Author of the content, person appealing, or the account a hit names; the first of them when it names several */
+            /** @description Author of the content, uploader of a reported file, person appealing, or the account a hit names; the first of them when it names several */
             account: components["schemas"]["UserRefDto"];
             principal_id: number | null;
             /** @description Where the person stands for the capability: new, registered lately and without any evidence; normal; watch and restricted, by the score or because an account of the person is banned or an admin restricted it; banned, the account itself is banned */
@@ -28959,6 +28959,8 @@ export interface components {
             /** @description What a submitted change of a profile or a collection would replace; empty for any other content */
             changes: components["schemas"]["IntegrityContentChangeDto"][];
             context: components["schemas"]["ContentContextDto"] | null;
+            /** @description Whether the author or an admin deleted it */
+            deleted: boolean;
             /** @description Comments around a comment, in reading order; empty for any other content */
             discussion: components["schemas"]["IntegrityDiscussionItemDto"][];
             /** @description Formatted text of a post, an article or a comment */
@@ -28998,6 +29000,8 @@ export interface components {
             /** @description Enforcements on the content, latest first, at most 50 */
             enforcements: components["schemas"]["RiskEnforcementDto"][];
             id: number;
+            /** @description First picture of a comment, a post or an emoji set, or the cover of an article; null for any other kind or without one */
+            image: string | null;
             link: components["schemas"]["IntegrityLinkDto"] | null;
             pinned: boolean;
             /** @description Reports of the content, latest first, at most 50 */
@@ -29017,6 +29021,8 @@ export interface components {
             deleted: boolean;
             effect: components["schemas"]["RiskEffect"] | null;
             id: number;
+            /** @description First picture of a comment, a post or an emoji set, or the cover of an article; null for any other kind or without one */
+            image: string | null;
             link: components["schemas"]["IntegrityLinkDto"] | null;
             pinned: boolean;
             /** @description Title or start of the text; null for a rating without text */
@@ -29238,7 +29244,7 @@ export interface components {
             /** @description Identifiers held by the accounts that are marked as shared and link no accounts */
             shared: components["schemas"]["RiskSharedIdentifierDto"][];
             standing: components["schemas"]["RiskPrincipalStanding"];
-            /** @description Warnings, restrictions and bans of the person in force */
+            /** @description Restrictions and bans of the person in force; a warning takes nothing away, so it is only counted and kept in the records */
             standing_enforcements: components["schemas"]["IntegrityRecordItemDto"][];
             /** @description MEMBER_BANNED lasts while a linked account is banned; MANUAL lasts until an admin lifts it */
             standing_reason: components["schemas"]["RiskPrincipalReason"] | null;
@@ -29339,7 +29345,7 @@ export interface components {
             notified_at: string | null;
             /** @description Reasons the system decided, rendered, followed by the reason an admin wrote */
             reasons: string[];
-            /** @description Whether the enforcement is in force and can be taken back by hand; the right to do so still depends on the permission */
+            /** @description Whether the enforcement is in force and the reader may take it back by hand; false for a warning, restriction or ban of the reader or of whoever stands above them, and the right to do so still depends on the permission */
             revocable: boolean;
             /** @description Why the enforcement was revoked; SUPERSEDED means a later enforcement of the same kind on the same account or content took its place, AUTHOR_CLEARED that content held for its author was released once the author was back to normal */
             revoke_cause: components["schemas"]["RiskRevokeCause"] | null;
@@ -29355,7 +29361,7 @@ export interface components {
             /** @description Title or start of the content the enforcement applies to; null when it applies to the account or the content is gone */
             target_text: string | null;
             /** @description Type of the content the enforcement applies to, whose author the account is; null when it applies to the account itself */
-            target_type: string | null;
+            target_type: components["schemas"]["RiskObjectType"] | null;
         };
         IntegrityRecordItemDto: {
             /** @description Account the enforcement applies to; null once that account is deleted */
@@ -29392,7 +29398,7 @@ export interface components {
             notified_at: string | null;
             /** @description Reasons the system decided, rendered, followed by the reason an admin wrote */
             reasons: string[];
-            /** @description Whether the enforcement is in force and can be taken back by hand; the right to do so still depends on the permission */
+            /** @description Whether the enforcement is in force and the reader may take it back by hand; false for a warning, restriction or ban of the reader or of whoever stands above them, and the right to do so still depends on the permission */
             revocable: boolean;
             /** @description Why the enforcement was revoked; SUPERSEDED means a later enforcement of the same kind on the same account or content took its place, AUTHOR_CLEARED that content held for its author was released once the author was back to normal */
             revoke_cause: components["schemas"]["RiskRevokeCause"] | null;
@@ -29408,7 +29414,7 @@ export interface components {
             /** @description Title or start of the content the enforcement applies to; null when it applies to the account or the content is gone */
             target_text: string | null;
             /** @description Type of the content the enforcement applies to, whose author the account is; null when it applies to the account itself */
-            target_type: string | null;
+            target_type: components["schemas"]["RiskObjectType"] | null;
         };
         IntegrityRecordRevokeDto: {
             /** @description Why the enforcement is taken back; kept on the record */
@@ -29441,6 +29447,8 @@ export interface components {
             requeued: number;
         };
         IntegrityRuleDto: {
+            /** @description Whether the rule, once it enforces, bans the accounts it hits, besides leaving evidence on them */
+            bans: boolean;
             /** @description Kind of wrongdoing the rule detects, which sets the false rate it may have */
             category: components["schemas"]["RiskCategory"];
             /** @description Of them, those an admin confirmed */
@@ -32742,7 +32750,7 @@ export interface components {
             /** @enum {string} */
             status: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED" | "HELD";
             target_id: number;
-            target_type: string;
+            target_type: components["schemas"]["RiskObjectType"];
             verdict: {
                 [key: string]: unknown;
             } | null;
@@ -32767,7 +32775,7 @@ export interface components {
             /** @enum {string} */
             status: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED" | "HELD";
             target_id: number;
-            target_type: string;
+            target_type: components["schemas"]["RiskObjectType"];
         };
         ModerationRejectDto: {
             /** @description Kind of the violation; null for any other kind, omitted to keep the kind the record already has */
@@ -36330,7 +36338,7 @@ export interface components {
             rule: string | null;
             target_id: string | null;
             /** @description Type of the content the enforcement applies to, whose author the account is; null when it applies to the account itself */
-            target_type: string | null;
+            target_type: components["schemas"]["RiskObjectType"] | null;
         };
         /** @enum {string} */
         RiskEntry: "WEB" | "APP" | "OPEN" | "BOT" | "IDENTITY" | "TASK";
@@ -36590,6 +36598,11 @@ export interface components {
             ttl_days: number;
         };
         /**
+         * @description Type of the content it applies to; null when it applies to the account
+         * @enum {string}
+         */
+        RiskObjectType: "comment" | "post" | "article" | "galgame_rate" | "light_novel_rate" | "light_novel_volume_rate" | "manga_rate" | "topic" | "emoji_set" | "favorite_collection" | "user_profile" | "user_image" | "manga_project" | "novel_project" | "epub_correction" | "light_novel_volume_epub" | "lottery_winner";
+        /**
          * @description The outcome so far; a refused action is already recorded, an allowed one is handed back with the result
          * @enum {string}
          */
@@ -36697,6 +36710,8 @@ export interface components {
             };
             /** @description Whether the rule may be switched to enforce */
             ready: boolean;
+            /** @description Whole days the longest completed replay with these parameters that ends within fresh_days spans; 0 without one */
+            replay_days: number;
             /** @description The latest replay that qualifies by parameters, span and age */
             replay_id: number | null;
             /** @description Of them, those reviewed */
@@ -36782,6 +36797,8 @@ export interface components {
         RiskReplayHitDto: {
             /** @description Accounts the hits of this subject involved */
             account_ids: number[];
+            /** @description First few of those accounts */
+            accounts: components["schemas"]["UserRefDto"][];
             /** @description What the rule observed when it would first have hit the subject */
             evidence: {
                 [key: string]: unknown;
@@ -44561,6 +44578,8 @@ export interface operations {
                 account_id?: number;
                 /** @description Admin who applied the enforcement */
                 actor_id?: number;
+                /** @description true lists only enforcements the system applied without an admin, whatever actor_id says */
+                system?: boolean;
                 /** @description Key of the rule that applied or proposed it */
                 rule?: string;
                 action?: components["schemas"]["RiskEnforcementAction"];

@@ -12009,9 +12009,13 @@
             "type": "string"
           },
           "target_type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskObjectType"
+              }
+            ],
             "description": "Type of the content it applies to; null when it applies to the account",
-            "nullable": true,
-            "type": "string"
+            "nullable": true
           }
         },
         "required": [
@@ -12155,7 +12159,11 @@
             "type": "number"
           },
           "target_type": {
-            "type": "string"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskObjectType"
+              }
+            ]
           }
         },
         "required": [
@@ -37357,7 +37365,7 @@
                 "$ref": "#/components/schemas/IntegrityContentBodyDto"
               }
             ],
-            "description": "The content itself with its surroundings; null when the case is about none",
+            "description": "The content itself with its surroundings; null when the case is about none or the content no longer exists",
             "nullable": true,
             "type": "object"
           },
@@ -37724,7 +37732,7 @@
                 "$ref": "#/components/schemas/UserRefDto"
               }
             ],
-            "description": "Author of the content, person appealing, or the account a hit names; the first of them when it names several"
+            "description": "Author of the content, uploader of a reported file, person appealing, or the account a hit names; the first of them when it names several"
           },
           "principal_id": {
             "nullable": true,
@@ -37961,6 +37969,10 @@
             "nullable": true,
             "type": "object"
           },
+          "deleted": {
+            "description": "Whether the author or an admin deleted it",
+            "type": "boolean"
+          },
           "discussion": {
             "description": "Comments around a comment, in reading order; empty for any other content",
             "items": {
@@ -37998,6 +38010,7 @@
           "text",
           "document",
           "score",
+          "deleted",
           "changes",
           "context",
           "discussion"
@@ -38109,6 +38122,11 @@
           "id": {
             "type": "number"
           },
+          "image": {
+            "description": "First picture of a comment, a post or an emoji set, or the cover of an article; null for any other kind or without one",
+            "nullable": true,
+            "type": "string"
+          },
           "link": {
             "allOf": [
               {
@@ -38161,6 +38179,7 @@
           "type",
           "id",
           "text",
+          "image",
           "author",
           "effect",
           "text_effect",
@@ -38204,6 +38223,11 @@
           "id": {
             "type": "number"
           },
+          "image": {
+            "description": "First picture of a comment, a post or an emoji set, or the cover of an article; null for any other kind or without one",
+            "nullable": true,
+            "type": "string"
+          },
           "link": {
             "allOf": [
               {
@@ -38242,6 +38266,7 @@
           "type",
           "id",
           "text",
+          "image",
           "author",
           "effect",
           "text_effect",
@@ -39279,7 +39304,7 @@
             ]
           },
           "standing_enforcements": {
-            "description": "Warnings, restrictions and bans of the person in force",
+            "description": "Restrictions and bans of the person in force; a warning takes nothing away, so it is only counted and kept in the records",
             "items": {
               "$ref": "#/components/schemas/IntegrityRecordItemDto"
             },
@@ -39670,7 +39695,7 @@
             "type": "array"
           },
           "revocable": {
-            "description": "Whether the enforcement is in force and can be taken back by hand; the right to do so still depends on the permission",
+            "description": "Whether the enforcement is in force and the reader may take it back by hand; false for a warning, restriction or ban of the reader or of whoever stands above them, and the right to do so still depends on the permission",
             "type": "boolean"
           },
           "revoke_cause": {
@@ -39717,9 +39742,13 @@
             "type": "string"
           },
           "target_type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskObjectType"
+              }
+            ],
             "description": "Type of the content the enforcement applies to, whose author the account is; null when it applies to the account itself",
-            "nullable": true,
-            "type": "string"
+            "nullable": true
           }
         },
         "required": [
@@ -39850,7 +39879,7 @@
             "type": "array"
           },
           "revocable": {
-            "description": "Whether the enforcement is in force and can be taken back by hand; the right to do so still depends on the permission",
+            "description": "Whether the enforcement is in force and the reader may take it back by hand; false for a warning, restriction or ban of the reader or of whoever stands above them, and the right to do so still depends on the permission",
             "type": "boolean"
           },
           "revoke_cause": {
@@ -39897,9 +39926,13 @@
             "type": "string"
           },
           "target_type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskObjectType"
+              }
+            ],
             "description": "Type of the content the enforcement applies to, whose author the account is; null when it applies to the account itself",
-            "nullable": true,
-            "type": "string"
+            "nullable": true
           }
         },
         "required": [
@@ -40022,6 +40055,10 @@
       },
       "IntegrityRuleDto": {
         "properties": {
+          "bans": {
+            "description": "Whether the rule, once it enforces, bans the accounts it hits, besides leaving evidence on them",
+            "type": "boolean"
+          },
           "category": {
             "allOf": [
               {
@@ -40097,6 +40134,7 @@
           "default_params",
           "mode",
           "params",
+          "bans",
           "hits",
           "confirmed",
           "dismissed",
@@ -52892,7 +52930,11 @@
             "type": "number"
           },
           "target_type": {
-            "type": "string"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskObjectType"
+              }
+            ]
           },
           "verdict": {
             "additionalProperties": true,
@@ -53016,7 +53058,11 @@
             "type": "number"
           },
           "target_type": {
-            "type": "string"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskObjectType"
+              }
+            ]
           }
         },
         "required": [
@@ -66695,9 +66741,13 @@
             "type": "string"
           },
           "target_type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RiskObjectType"
+              }
+            ],
             "description": "Type of the content the enforcement applies to, whose author the account is; null when it applies to the account itself",
-            "nullable": true,
-            "type": "string"
+            "nullable": true
           }
         },
         "required": [
@@ -67608,6 +67658,29 @@
         ],
         "type": "object"
       },
+      "RiskObjectType": {
+        "description": "Type of the content it applies to; null when it applies to the account",
+        "enum": [
+          "comment",
+          "post",
+          "article",
+          "galgame_rate",
+          "light_novel_rate",
+          "light_novel_volume_rate",
+          "manga_rate",
+          "topic",
+          "emoji_set",
+          "favorite_collection",
+          "user_profile",
+          "user_image",
+          "manga_project",
+          "novel_project",
+          "epub_correction",
+          "light_novel_volume_epub",
+          "lottery_winner"
+        ],
+        "type": "string"
+      },
       "RiskOutcome": {
         "description": "The outcome so far; a refused action is already recorded, an allowed one is handed back with the result",
         "enum": [
@@ -67964,6 +68037,10 @@
             "description": "Whether the rule may be switched to enforce",
             "type": "boolean"
           },
+          "replay_days": {
+            "description": "Whole days the longest completed replay with these parameters that ends within fresh_days spans; 0 without one",
+            "type": "number"
+          },
           "replay_id": {
             "description": "The latest replay that qualifies by parameters, span and age",
             "nullable": true,
@@ -67989,6 +68066,7 @@
           "ready",
           "missing",
           "replay_id",
+          "replay_days",
           "min_days",
           "fresh_days",
           "hits",
@@ -68202,6 +68280,13 @@
             },
             "type": "array"
           },
+          "accounts": {
+            "description": "First few of those accounts",
+            "items": {
+              "$ref": "#/components/schemas/UserRefDto"
+            },
+            "type": "array"
+          },
           "evidence": {
             "additionalProperties": true,
             "description": "What the rule observed when it would first have hit the subject",
@@ -68267,6 +68352,7 @@
           "subject_kind",
           "subject_key",
           "account_ids",
+          "accounts",
           "first_at",
           "times",
           "evidence",
@@ -90331,6 +90417,16 @@
             "schema": {
               "minimum": 1,
               "type": "number"
+            }
+          },
+          {
+            "description": "true lists only enforcements the system applied without an admin, whatever actor_id says",
+            "in": "query",
+            "name": "system",
+            "required": false,
+            "schema": {
+              "default": false,
+              "type": "boolean"
             }
           },
           {
