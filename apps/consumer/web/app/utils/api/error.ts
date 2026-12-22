@@ -2,6 +2,7 @@ import {
   DEFAULT_LOCALE,
   HIKARI_BIZ_CODE,
   HIKARI_BIZ_CODE_STATUS,
+  RETRY_AFTER_HEADER,
   SHARED_MESSAGES,
   type ApiChallenge,
   type ApiFailure,
@@ -33,6 +34,7 @@ interface HikariApiErrorInput {
   field_errors?: ApiFieldError[]
   details?: Record<string, unknown>
   retryable?: boolean
+  retry_after?: number
   challenge?: ApiChallenge
   fallback?: 'network' | 'challenge' | 'unexpected'
   cause?: unknown
@@ -45,6 +47,7 @@ export class HikariApiError extends Error {
   readonly field_errors?: ApiFieldError[]
   readonly details?: Record<string, unknown>
   readonly retryable: boolean
+  readonly retry_after?: number
   readonly challenge?: ApiChallenge
   readonly fallback?: 'network' | 'challenge' | 'unexpected'
 
@@ -57,6 +60,7 @@ export class HikariApiError extends Error {
     this.field_errors = input.field_errors
     this.details = input.details
     this.retryable = input.retryable ?? false
+    this.retry_after = input.retry_after
     this.challenge = input.challenge
     this.fallback = input.fallback
   }
@@ -189,7 +193,9 @@ export function normalizeApiError(error: unknown) {
   if (isRecord(error) && isApiError(error.cause)) return error.cause
 
   const data = getErrorData(error)
+  const headers = isRecord(error) && isRecord(error.response) ? error.response.headers : null
   if (isApiFailure(data)) {
+    const wait = headers instanceof Headers ? Number(headers.get(RETRY_AFTER_HEADER)) : 0
     return new HikariApiError({
       status: getErrorStatus(error, data.error.code),
       code: data.error.code,
@@ -198,13 +204,13 @@ export function normalizeApiError(error: unknown) {
       field_errors: data.error.field_errors,
       details: data.error.details,
       retryable: data.error.retryable,
+      retry_after: wait > 0 ? wait : undefined,
       challenge: data.error.challenge,
       cause: error,
     })
   }
 
   if (isFetchErrorLike(error)) {
-    const headers = isRecord(error) && isRecord(error.response) ? error.response.headers : null
     const challenged = headers instanceof Headers && headers.get('cf-mitigated') === 'challenge'
     return new HikariApiError({
       status: getErrorStatus(error, HIKARI_BIZ_CODE.COMMON_SERVICE_UNAVAILABLE),

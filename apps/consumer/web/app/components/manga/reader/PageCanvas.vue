@@ -11,6 +11,7 @@
   const props = defineProps<{
     page: ReaderPage
     status: PageLoadStatus
+    limitedUntil: number | null
     image: HTMLImageElement | null
     fit: MangaReaderFit
     double: boolean
@@ -66,9 +67,17 @@
 <template>
   <canvas v-if="status === 'ready'" ref="canvas" :class="sizeClass" />
   <Center v-else :class="cn(placeholderClass)" :style="ratioStyle">
-    <Skeleton v-if="status !== 'error'" class="size-full rounded-none bg-neutral-0/5" />
+    <Skeleton
+      v-if="status !== 'error' && status !== 'limited'"
+      class="size-full rounded-none bg-neutral-0/5"
+    />
     <Stack v-else align="center" gap="sm" class="px-6 text-center">
-      <Text size="sm" class="text-neutral-400">{{ t('manga.reader.loadFailed') }}</Text>
+      <Text size="sm" class="text-neutral-400">
+        {{ status === 'limited' ? t('manga.reader.limited') : t('manga.reader.loadFailed') }}
+      </Text>
+      <Text v-if="status === 'limited' && limitedUntil" size="sm" class="text-neutral-400">
+        {{ t('manga.reader.limitedUntil', { time: formatUpcoming(limitedUntil) }) }}
+      </Text>
       <Button
         variant="outline"
         tone="neutral"

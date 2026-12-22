@@ -9,6 +9,7 @@
   const props = defineProps<{
     pages: ReaderPage[]
     startPage: number
+    limitedUntil: number | null
     statusOf: (page: number) => PageLoadStatus
     imageOf: (page: number) => HTMLImageElement | null
   }>()
@@ -70,6 +71,7 @@
         :data-page="page.page_number"
         :page="page"
         :status="statusOf(page.page_number)"
+        :limited-until="limitedUntil"
         :image="imageOf(page.page_number)"
         fit="width"
         :double="false"

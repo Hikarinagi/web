@@ -16,6 +16,7 @@
     canGoPrevious: boolean
     animate: boolean
     direction: MangaReaderDirection
+    limitedUntil: number | null
     statusOf: (page: number) => PageLoadStatus
     imageOf: (page: number) => HTMLImageElement | null
   }>()
@@ -190,6 +191,7 @@
                 :key="page.page_number"
                 :page="page"
                 :status="statusOf(page.page_number)"
+                :limited-until="limitedUntil"
                 :image="imageOf(page.page_number)"
                 :fit="fit"
                 :double="spread.pages.length > 1"

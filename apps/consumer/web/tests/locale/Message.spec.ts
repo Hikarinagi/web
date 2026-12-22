@@ -20,11 +20,11 @@ describe('LocaleMessage', () => {
     const wrapper = render(() =>
       h(
         Message,
-        { keypath: 'error.maintenance.eta', params: { date: '12 月 1 日' } },
+        { keypath: 'time.monthDayTime', params: { month: 12, day: 1 } },
         { time: () => h('time', '10:00') },
       ),
     )
-    expect(wrapper.html()).toBe('<p>预计 12 月 1 日 <time>10:00</time> 恢复</p>')
+    expect(wrapper.html()).toBe('<p>12 月 1 日 <time>10:00</time></p>')
   })
 
   it('keeps the spacing a caller puts inside a slot', () => {

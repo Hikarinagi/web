@@ -5,4 +5,5 @@ export default {
   year: '{year} 年',
   yearRange: '{from} 年至 {to} 年',
   monthDay: '{month} 月 {day} 日',
+  monthDayTime: '{month} 月 {day} 日 {time}',
 }

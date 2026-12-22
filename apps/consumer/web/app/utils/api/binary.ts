@@ -15,7 +15,7 @@ export async function readApiBinary(
   if (response.headers.get('content-type')?.includes('application/json')) {
     const body = await new Response(stream).json()
     if (response.status >= 400) {
-      throw normalizeApiError({ statusCode: response.status, data: body })
+      throw normalizeApiError({ statusCode: response.status, data: body, response })
     }
     unwrapApiResponse(body)
     throw new Error(translate('error.badFile'))

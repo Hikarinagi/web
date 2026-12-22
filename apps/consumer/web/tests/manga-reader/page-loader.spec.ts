@@ -14,12 +14,14 @@ describe('encrypted manga page loading', () => {
   const decode = vi.fn()
   const chapter = ref(2)
   const mime = ref<string | null>('image/webp')
+  const total = ref(1)
   let scope: EffectScope
   let loader: ReturnType<typeof usePageLoader>
 
   beforeEach(() => {
     chapter.value = 2
     mime.value = 'image/webp'
+    total.value = 1
     vi.useFakeTimers()
     vi.stubGlobal('crypto', webcrypto)
     decode.mockReset().mockResolvedValue(undefined)
@@ -51,10 +53,28 @@ describe('encrypted manga page loading', () => {
       usePageLoader({
         manga: () => 1,
         chapter: () => chapter.value,
-        pages: () => [{ id: 7, page_number: 1, width: 800, height: 1200, mime_type: mime.value }],
+        pages: () =>
+          Array.from({ length: total.value }, (_, index) => ({
+            id: 7 + index,
+            page_number: index + 1,
+            width: 800,
+            height: 1200,
+            mime_type: mime.value,
+          })),
       }),
     )!
   })
+
+  function refuse(retry_after?: number) {
+    return Promise.reject(
+      new apiErrors.HikariApiError({
+        status: 429,
+        code: 'READER_TRANSFER_LIMITED',
+        message: '',
+        retry_after,
+      }),
+    )
+  }
 
   afterEach(() => {
     scope.stop()
@@ -131,6 +151,61 @@ describe('encrypted manga page loading', () => {
     await loader.retry(1)
     expect(URL.createObjectURL).not.toHaveBeenCalled()
     expect(loader.imageOf(1)).toBeNull()
+    scope.stop()
+    await vi.runAllTimersAsync()
+    expect(request).toHaveBeenCalledTimes(1)
+  })
+
+  it('stops loading once the reading limit is reached and resumes from the page being read when it lifts', async () => {
+    total.value = 10
+    const serve = request.getMockImplementation()!
+    request.mockImplementation(() => refuse(90))
+    const now = Date.now()
+
+    loader.ensureAround([3])
+    expect(request).toHaveBeenCalledTimes(7)
+    await vi.advanceTimersByTimeAsync(0)
+    expect(loader.limitedUntil.value).toBe(now + 90_000)
+    expect(loader.statusOf(3)).toBe('limited')
+    expect(loader.statusOf(10)).toBe('limited')
+
+    loader.ensureAround([4])
+    loader.peek([9])
+    await vi.advanceTimersByTimeAsync(89_000)
+    expect(request).toHaveBeenCalledTimes(7)
+
+    request.mockClear()
+    request.mockImplementation(serve)
+    await vi.advanceTimersByTimeAsync(1_000)
+    expect(loader.limitedUntil.value).toBeNull()
+    expect(request.mock.calls[0][1].path.id).toBe(10)
+    expect(request).toHaveBeenCalledTimes(7)
+    await vi.waitFor(() => expect(loader.statusOf(4)).toBe('ready'))
+  })
+
+  it('keeps loaded pages readable while limited and lifts the limit when a manual retry succeeds', async () => {
+    total.value = 3
+    await loader.retry(1)
+    request.mockImplementationOnce(() => refuse())
+    const now = Date.now()
+    await loader.retry(2)
+    expect(loader.limitedUntil.value).toBe(now + 60_000)
+    expect(loader.statusOf(1)).toBe('ready')
+    expect(loader.statusOf(2)).toBe('limited')
+
+    loader.ensureAround([2])
+    expect(request).toHaveBeenCalledTimes(2)
+
+    await loader.retry(2)
+    expect(loader.limitedUntil.value).toBeNull()
+    await vi.waitFor(() => expect(loader.statusOf(3)).toBe('ready'))
+    expect(request).toHaveBeenCalledTimes(4)
+  })
+
+  it('drops the pending resume when the reader is left', async () => {
+    request.mockImplementation(() => refuse(90))
+    loader.ensureAround([1])
+    await vi.advanceTimersByTimeAsync(0)
     scope.stop()
     await vi.runAllTimersAsync()
     expect(request).toHaveBeenCalledTimes(1)

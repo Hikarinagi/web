@@ -81,6 +81,18 @@ export function timeFormat(
   })
 }
 
+export function formatUpcoming(value: TimeValue, now: number = Date.now()) {
+  const date = parseTimeValue(value)
+  if (!date) return ''
+  const time = timeFormat(date, TimeFormatEnum.HH_MM)
+  if (date.toDateString() === new Date(now).toDateString()) return time
+  return translate('time.monthDayTime', {
+    month: date.getMonth() + 1,
+    day: date.getDate(),
+    time,
+  })
+}
+
 export function timeBrief(value: TimeValue) {
   const date = parseTimeValue(value)
   if (!date) return ''

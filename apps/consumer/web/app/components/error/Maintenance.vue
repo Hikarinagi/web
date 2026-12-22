@@ -12,7 +12,7 @@
     error: NuxtError | Error
   }>()
 
-  const { t, d } = useLocaleText()
+  const { t } = useLocaleText()
   const checking = ref(false)
   const nowMs = ref(Date.now())
 
@@ -34,19 +34,8 @@
     if (!raw) return ''
     const targetMs = new Date(raw).getTime()
     if (Number.isNaN(targetMs)) return ''
-    const diffMs = targetMs - nowMs.value
-    if (diffMs <= 0) return t('error.maintenance.soon')
-
-    const target = new Date(targetMs)
-    const now = new Date(nowMs.value)
-    const time = d(target, 'time')
-    const sameDay =
-      target.getFullYear() === now.getFullYear() &&
-      target.getMonth() === now.getMonth() &&
-      target.getDate() === now.getDate()
-    return sameDay
-      ? t('error.maintenance.etaToday', { time })
-      : t('error.maintenance.eta', { date: formatDate(target, 'monthDay'), time })
+    if (targetMs <= nowMs.value) return t('error.maintenance.soon')
+    return t('error.maintenance.eta', { time: formatUpcoming(targetMs, nowMs.value) })
   })
 
   async function retryConnection() {

@@ -1,7 +1,9 @@
+import { HIKARI_BIZ_CODE } from '@hikarinagi/shared'
 import type { ReaderPage } from './useMangaReader'
+import { isApiError } from '~/utils/api/error'
 import { createFileKey, decryptFile } from '~/utils/media/file-crypto'
 
-export type PageLoadStatus = 'idle' | 'loading' | 'ready' | 'error'
+export type PageLoadStatus = 'idle' | 'loading' | 'ready' | 'error' | 'limited'
 
 interface UsePageLoaderOptions {
   pages: () => ReaderPage[]
@@ -13,10 +15,13 @@ const AHEAD_PAGES = 4
 const BEHIND_PAGES = 2
 const KEEP_PAGES = 12
 const SILENT_RETRY_DELAY_MS = 900
+const LIMIT_WAIT_SECONDS = 60
 
 export function usePageLoader(options: UsePageLoaderOptions) {
+  const limitedUntil = ref<number | null>(null)
   if (import.meta.server) {
     return {
+      limitedUntil,
       statusOf: (): PageLoadStatus => 'loading',
       imageOf: () => null,
       ensureAround: () => {},
@@ -30,6 +35,8 @@ export function usePageLoader(options: UsePageLoaderOptions) {
   const retried = new Set<number>()
   const pending = new Map<number, AbortController>()
   const retries = new Map<number, ReturnType<typeof setTimeout>>()
+  let around: number[] = []
+  let resume: ReturnType<typeof setTimeout> | undefined
   let disposed = false
 
   function imageOf(pageNumber: number) {
@@ -37,7 +44,23 @@ export function usePageLoader(options: UsePageLoaderOptions) {
   }
 
   function statusOf(pageNumber: number): PageLoadStatus {
-    return status.get(pageNumber) ?? 'idle'
+    const current = status.get(pageNumber) ?? 'idle'
+    if (limitedUntil.value === null || current === 'loading' || current === 'ready') return current
+    return 'limited'
+  }
+
+  function limit(seconds: number) {
+    limitedUntil.value = Date.now() + seconds * 1000
+    for (const timer of retries.values()) clearTimeout(timer)
+    retries.clear()
+    clearTimeout(resume)
+    resume = setTimeout(lift, seconds * 1000)
+  }
+
+  function lift() {
+    clearTimeout(resume)
+    limitedUntil.value = null
+    ensureAround(around)
   }
 
   async function load(pageNumber: number) {
@@ -48,6 +71,7 @@ export function usePageLoader(options: UsePageLoaderOptions) {
     const manga = options.manga()
     const chapter = options.chapter()
     const controller = new AbortController()
+    const limited = limitedUntil.value !== null
     pending.set(pageNumber, controller)
     status.set(pageNumber, 'loading')
     let url = ''
@@ -77,8 +101,14 @@ export function usePageLoader(options: UsePageLoaderOptions) {
       url = ''
       status.set(pageNumber, 'ready')
       retried.delete(pageNumber)
-    } catch {
+      if (limited) lift()
+    } catch (error) {
       if (controller.signal.aborted) return
+      if (isApiError(error) && error.code === HIKARI_BIZ_CODE.READER_TRANSFER_LIMITED) {
+        status.set(pageNumber, 'idle')
+        limit(error.retry_after ?? LIMIT_WAIT_SECONDS)
+        return
+      }
       if (retried.has(pageNumber)) {
         status.set(pageNumber, 'error')
         return
@@ -109,6 +139,7 @@ export function usePageLoader(options: UsePageLoaderOptions) {
 
   function ensureAround(pageNumbers: number[]) {
     if (!pageNumbers.length) return
+    around = pageNumbers
     const all = options.pages().map(page => page.page_number)
     const min = Math.min(...pageNumbers)
     const max = Math.max(...pageNumbers)
@@ -124,7 +155,7 @@ export function usePageLoader(options: UsePageLoaderOptions) {
       clearTimeout(timer)
       retries.delete(pageNumber)
     }
-    for (const pageNumber of wanted) void load(pageNumber)
+    peek([...pageNumbers, ...wanted])
     if (images.size <= KEEP_PAGES) return
     const anchor = (min + max) / 2
     const evictable = [...images.keys()]
@@ -151,12 +182,14 @@ export function usePageLoader(options: UsePageLoaderOptions) {
   watch(() => `${options.manga()}:${options.chapter()}`, clear)
   onScopeDispose(() => {
     disposed = true
+    clearTimeout(resume)
     clear()
   })
 
   function peek(pageNumbers: number[]) {
+    if (limitedUntil.value !== null) return
     for (const pageNumber of pageNumbers) void load(pageNumber)
   }
 
-  return { statusOf, imageOf, ensureAround, peek, retry }
+  return { limitedUntil, statusOf, imageOf, ensureAround, peek, retry }
 }

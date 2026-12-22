@@ -54,6 +54,25 @@ describe('binary API requests', () => {
     ).rejects.toMatchObject({ code: 'DOWNLOAD_CARD_UNAVAILABLE', status: 409 })
   })
 
+  it('keeps the wait a refused request was answered with', async () => {
+    const response = new Response(
+      JSON.stringify({
+        success: false,
+        error: { code: 'READER_TRANSFER_LIMITED', message: '' },
+        request_id: 'binary-test',
+        timestamp: '2026-12-22T00:00:00.000Z',
+      }),
+      { headers: { 'content-type': 'application/json', 'retry-after': '2704' }, status: 429 },
+    )
+    await expect(
+      readApiBinary({
+        status: response.status,
+        headers: response.headers,
+        _data: response.body!,
+      }),
+    ).rejects.toMatchObject({ code: 'READER_TRANSFER_LIMITED', retry_after: 2704 })
+  })
+
   it('does not produce a partial file after a network failure', async () => {
     const stream = new ReadableStream<Uint8Array>({
       pull(controller) {

@@ -112,6 +112,8 @@ export default {
     next: '下一{noun}',
     scroll: '条漫',
     loadFailed: '这一页加载失败了',
+    limited: '已达到漫画阅读上限',
+    limitedUntil: '预计 {time} 恢复',
     marked: '已标记在看',
     opening: '正在打开 {label}',
     loginGate: '登录后继续阅读',
