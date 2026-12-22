@@ -333,7 +333,8 @@ export default {
     'Publication status': '出版状态',
     'Publication of the first volume': '首卷的出版日期',
     'Volumes of the original edition': '原版的卷数',
-    Authors: '作者',
+    'Authors; when the work names none, those credited for the original work, the story and the art':
+      '作者；作品未署「作者」时，为原作、脚本与作画的署名者',
     Labels: '文库或书系',
     'Audience category': '受众分类',
     'When the latest chapter arrived on Hikarinagi; null without chapters':

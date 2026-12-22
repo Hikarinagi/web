@@ -22691,7 +22691,7 @@ export interface components {
         CatalogLightNovelDto: {
             /** @description Aliases */
             aliases: string[];
-            /** @description Authors */
+            /** @description Authors; when the work names none, those credited for the original work, the story and the art */
             authors: components["schemas"]["CatalogMakerDto"][];
             /** @description Cover */
             cover: components["schemas"]["CatalogImageDto"] | null;
@@ -22747,7 +22747,7 @@ export interface components {
         CatalogLightNovelLineDto: {
             /** @description Aliases */
             aliases: string[];
-            /** @description Authors */
+            /** @description Authors; when the work names none, those credited for the original work, the story and the art */
             authors: components["schemas"]["CatalogMakerDto"][];
             /** @description Items of its characters */
             characters: components["schemas"]["CatalogCastDto"][];
@@ -22849,7 +22849,7 @@ export interface components {
              * @enum {string|null}
              */
             audience: "SHONEN" | "SEINEN" | "SHOJO" | "JOSEI" | null;
-            /** @description Authors */
+            /** @description Authors; when the work names none, those credited for the original work, the story and the art */
             authors: components["schemas"]["CatalogMakerDto"][];
             /** @description Cover */
             cover: components["schemas"]["CatalogImageDto"] | null;
@@ -22915,7 +22915,7 @@ export interface components {
              * @enum {string|null}
              */
             audience: "SHONEN" | "SEINEN" | "SHOJO" | "JOSEI" | null;
-            /** @description Authors */
+            /** @description Authors; when the work names none, those credited for the original work, the story and the art */
             authors: components["schemas"]["CatalogMakerDto"][];
             /** @description Items of its characters */
             characters: components["schemas"]["CatalogCastDto"][];

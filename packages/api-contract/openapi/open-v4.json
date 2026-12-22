@@ -2408,7 +2408,7 @@
             "type": "array"
           },
           "authors": {
-            "description": "Authors",
+            "description": "Authors; when the work names none, those credited for the original work, the story and the art",
             "items": {
               "$ref": "#/components/schemas/CatalogMakerDto"
             },
@@ -2573,7 +2573,7 @@
             "type": "array"
           },
           "authors": {
-            "description": "Authors",
+            "description": "Authors; when the work names none, those credited for the original work, the story and the art",
             "items": {
               "$ref": "#/components/schemas/CatalogMakerDto"
             },
@@ -2878,7 +2878,7 @@
             "x-hikari-codes": "mangaAudience"
           },
           "authors": {
-            "description": "Authors",
+            "description": "Authors; when the work names none, those credited for the original work, the story and the art",
             "items": {
               "$ref": "#/components/schemas/CatalogMakerDto"
             },
@@ -3063,7 +3063,7 @@
             "x-hikari-codes": "mangaAudience"
           },
           "authors": {
-            "description": "Authors",
+            "description": "Authors; when the work names none, those credited for the original work, the story and the art",
             "items": {
               "$ref": "#/components/schemas/CatalogMakerDto"
             },

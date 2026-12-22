@@ -8,6 +8,7 @@ import {
   CF_CONNECTING_IP_HEADER,
   CONTENT_TYPE_HEADER,
   COOKIE_HEADER,
+  DEPRECATION_HEADER,
   HIKARI_APP_VERSION_HEADER,
   HIKARI_AUTH_STALE_HEADER,
   HIKARI_CHALLENGE_CAPABLE_HEADER,
@@ -18,10 +19,12 @@ import {
   HIKARI_SEARCH_ENGINE_HEADER,
   IF_MODIFIED_SINCE_HEADER,
   IF_NONE_MATCH_HEADER,
+  LINK_HEADER,
   RATE_LIMIT_LIMIT_HEADER,
   RATE_LIMIT_REMAINING_HEADER,
   RATE_LIMIT_RESET_HEADER,
   RETRY_AFTER_HEADER,
+  SUNSET_HEADER,
   TRACEPARENT_HEADER,
   TRACESTATE_HEADER,
   USER_AGENT_HEADER,
@@ -120,16 +123,19 @@ const RESPONSE_HEADER_ALLOW_LIST = [
   'x-content-type-options',
   'cache-control',
   'content-type',
+  DEPRECATION_HEADER,
   'etag',
   HIKARI_APP_VERSION_HEADER,
   HIKARI_AUTH_STALE_HEADER,
   HIKARI_REQUEST_ID_HEADER,
   HIKARI_SEARCH_ENGINE_HEADER,
   'last-modified',
+  LINK_HEADER,
   RATE_LIMIT_LIMIT_HEADER,
   RATE_LIMIT_REMAINING_HEADER,
   RATE_LIMIT_RESET_HEADER,
   RETRY_AFTER_HEADER,
+  SUNSET_HEADER,
 ]
 
 export async function requestBackendWithAuthRefresh<TData = unknown>(
@@ -354,7 +360,7 @@ export function getProxyHeaders(requestHeaders: Record<string, string | undefine
   }, new Headers())
 }
 
-function copyBackendResponseHeaders(event: H3Event, headers: Headers) {
+export function copyBackendResponseHeaders(event: H3Event, headers: Headers) {
   for (const name of RESPONSE_HEADER_ALLOW_LIST) {
     const value = headers.get(name)
     if (value) setResponseHeader(event, name, value)
