@@ -12,25 +12,6 @@ export const COMMUNITY_PERMISSIONS = {
   SECTION_MANAGE: 'governance.community.section.manage',
 } as const
 
-export const MODERATION_PERMISSIONS = {
-  OVERVIEW_READ: 'moderation.overview.read',
-  STATS_READ: 'moderation.stats.read',
-  AUDIT_READ: 'moderation.audit.read',
-  QUEUE_READ: 'moderation.queue.read',
-  QUEUE_WRITE: 'moderation.queue.write',
-  REPORTS_READ: 'moderation.reports.read',
-  REPORTS_WRITE: 'moderation.reports.write',
-  APPEALS_READ: 'moderation.appeals.read',
-  APPEALS_WRITE: 'moderation.appeals.write',
-  EPUB_READ: 'moderation.epub.read',
-  EPUB_WRITE: 'moderation.epub.write',
-  CONTENT_READ: 'moderation.content.read',
-  CONTENT_WRITE: 'moderation.content.write',
-  CONTENT_DELETE: 'moderation.content.delete',
-  SETTINGS_READ: 'moderation.settings.read',
-  SETTINGS_WRITE: 'moderation.settings.write',
-} as const
-
 export const INTEGRITY_PERMISSIONS = {
   CASES_HANDLE: 'integrity.cases.handle',
   PEOPLE_READ: 'integrity.people.read',
@@ -44,7 +25,6 @@ export const INTEGRITY_PERMISSIONS = {
 export const USERS_PERMISSIONS = {
   LIST_READ: 'users.list.read',
   DETAIL_READ: 'users.detail.read',
-  BAN_WRITE: 'users.ban.write',
   ROLE_WRITE: 'users.role.write',
   PROFILE_WRITE: 'users.profile.write',
 } as const
@@ -184,19 +164,9 @@ export const WORKBENCH_PERMISSIONS = {
   REVIEW_MANGA: 'workbench.review.manga',
 } as const
 
-export const RISK_PERMISSIONS = {
-  HITS_READ: 'risk.hits.read',
-  HITS_WRITE: 'risk.hits.write',
-  LISTS_READ: 'risk.lists.read',
-  LISTS_WRITE: 'risk.lists.write',
-  POLICY_READ: 'risk.policy.read',
-  POLICY_WRITE: 'risk.policy.write',
-} as const
-
 export const DOMAIN_PERMISSION_KEYS: readonly string[] = [
   ...Object.values(GOVERNANCE_PERMISSIONS),
   ...Object.values(COMMUNITY_PERMISSIONS),
-  ...Object.values(MODERATION_PERMISSIONS),
   ...Object.values(INTEGRITY_PERMISSIONS),
   ...Object.values(USERS_PERMISSIONS),
   ...Object.values(IDP_PERMISSIONS),
@@ -205,6 +175,7 @@ export const DOMAIN_PERMISSION_KEYS: readonly string[] = [
   ...Object.values(MEDIA_PERMISSIONS),
   ...Object.values(READER_PERMISSIONS),
   ...Object.values(PROMOTIONS_PERMISSIONS),
+  ...Object.values(RELEASE_NOTES_PERMISSIONS),
   ...Object.values(DECORATIONS_PERMISSIONS),
   ...Object.values(LOTTERY_PERMISSIONS),
   ...Object.values(SEARCH_PERMISSIONS),
@@ -215,7 +186,6 @@ export const DOMAIN_PERMISSION_KEYS: readonly string[] = [
   ...Object.values(AI_PERMISSIONS),
   ...Object.values(GALGAME_DOWNLOAD_PERMISSIONS),
   ...Object.values(WORKBENCH_PERMISSIONS),
-  ...Object.values(RISK_PERMISSIONS),
 ]
 
 type ValueOf<T> = T[keyof T]
@@ -226,7 +196,6 @@ export type PermissionKey =
   | ValueOf<typeof ACCESS_PERMISSIONS>
   | ValueOf<typeof GOVERNANCE_PERMISSIONS>
   | ValueOf<typeof COMMUNITY_PERMISSIONS>
-  | ValueOf<typeof MODERATION_PERMISSIONS>
   | ValueOf<typeof INTEGRITY_PERMISSIONS>
   | ValueOf<typeof USERS_PERMISSIONS>
   | ValueOf<typeof IDP_PERMISSIONS>
@@ -246,6 +215,5 @@ export type PermissionKey =
   | ValueOf<typeof AI_PERMISSIONS>
   | ValueOf<typeof GALGAME_DOWNLOAD_PERMISSIONS>
   | ValueOf<typeof WORKBENCH_PERMISSIONS>
-  | ValueOf<typeof RISK_PERMISSIONS>
 
 export type PermissionCheck = PermissionKey | `${PermissionKey}.${string}`
