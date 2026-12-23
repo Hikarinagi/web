@@ -31,6 +31,7 @@ describe('space/enforcements', () => {
   it('tells account enforcements from content, and names each action the page lists', () => {
     expect(enforcementTarget(null)).toBe('account')
     expect(enforcementTarget('manga_rate')).toBe('manga_rate')
+    expect(enforcementTarget('manga_project')).toBe('manga_project')
     expect(enforcementAction('REMOVE')).toBe('REMOVE')
   })
 
@@ -53,6 +54,8 @@ describe('space/enforcements', () => {
     expect(own('topic')).toBe('/topics/7')
     expect(own('favorite_collection')).toBe('/space/4/favorites/7')
     expect(own('user_profile')).toBe('/space/4')
+    expect(own('manga_project')).toBe('/create/manga/7')
+    expect(own('novel_project')).toBe('/create/projects/7')
     expect(own(null)).toBeNull()
   })
 

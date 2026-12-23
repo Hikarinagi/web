@@ -19,6 +19,8 @@ export const ENFORCEMENT_TARGETS = [
   'favorite_collection',
   'user_profile',
   'user_image',
+  'manga_project',
+  'novel_project',
 ] as const
 
 export const ENFORCEMENT_ACTIONS = ['VOID', 'REMOVE', 'RESTRICT', 'BAN'] as const
@@ -104,6 +106,10 @@ export function enforcementLink(
     case 'user_profile':
     case 'user_image':
       return `/space/${userId}`
+    case 'manga_project':
+      return `/create/manga/${item.target_id}`
+    case 'novel_project':
+      return `/create/projects/${item.target_id}`
     default:
       return null
   }

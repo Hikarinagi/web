@@ -200,6 +200,8 @@ export default {
         favorite_collection: '收藏夹',
         user_profile: '个人资料',
         user_image: '头像或头图',
+        manga_project: '漫画项目',
+        novel_project: '小说项目',
         account: '账号',
       },
       rate: '你给《{work}》的评分',

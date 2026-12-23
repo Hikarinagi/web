@@ -26827,12 +26827,12 @@ export interface components {
             shared: components["schemas"]["IntegrityWhySharedDto"] | null;
         };
         /**
-         * @description remove takes the content down and restore puts it back; delete marks it deleted and undelete takes the mark off; pin and unpin apply to posts and articles; purge erases it for good and needs integrity.contents.purge
+         * @description remove takes the content down and restore puts it back; delete marks it deleted and undelete takes the mark off; pin and unpin apply to posts and articles; purge erases it for good and needs integrity.contents.purge. A project takes only remove and restore
          * @enum {string}
          */
         IntegrityContentAction: "remove" | "restore" | "delete" | "undelete" | "pin" | "unpin" | "purge";
         IntegrityContentActionDto: {
-            /** @description remove takes the content down and restore puts it back; delete marks it deleted and undelete takes the mark off; pin and unpin apply to posts and articles; purge erases it for good and needs integrity.contents.purge */
+            /** @description remove takes the content down and restore puts it back; delete marks it deleted and undelete takes the mark off; pin and unpin apply to posts and articles; purge erases it for good and needs integrity.contents.purge. A project takes only remove and restore */
             action: components["schemas"]["IntegrityContentAction"];
             /** @description Up to 100 contents */
             items: components["schemas"]["IntegrityContentRefDto"][];
@@ -26884,7 +26884,7 @@ export interface components {
             /** @description Enforcements on the content, latest first, at most 50 */
             enforcements: components["schemas"]["RiskEnforcementDto"][];
             id: number;
-            /** @description First picture of a comment, a post or an emoji set, or the cover of an article; null for any other kind or without one */
+            /** @description First picture of a comment, a post or an emoji set, or the cover of an article or of the work a project is for; null for any other kind or without one */
             image: string | null;
             link: components["schemas"]["IntegrityLinkDto"] | null;
             pinned: boolean;
@@ -26905,7 +26905,7 @@ export interface components {
             deleted: boolean;
             effect: components["schemas"]["RiskEffect"] | null;
             id: number;
-            /** @description First picture of a comment, a post or an emoji set, or the cover of an article; null for any other kind or without one */
+            /** @description First picture of a comment, a post or an emoji set, or the cover of an article or of the work a project is for; null for any other kind or without one */
             image: string | null;
             link: components["schemas"]["IntegrityLinkDto"] | null;
             pinned: boolean;
@@ -26934,7 +26934,7 @@ export interface components {
             results: components["schemas"]["IntegrityContentResultDto"][];
         };
         /** @enum {string} */
-        IntegrityContentType: "comment" | "post" | "article" | "galgame_rate" | "light_novel_rate" | "light_novel_volume_rate" | "manga_rate" | "topic" | "emoji_set" | "favorite_collection";
+        IntegrityContentType: "comment" | "post" | "article" | "galgame_rate" | "light_novel_rate" | "light_novel_volume_rate" | "manga_rate" | "topic" | "emoji_set" | "favorite_collection" | "manga_project" | "novel_project";
         IntegrityDiscussionItemDto: {
             author: components["schemas"]["UserRefDto"] | null;
             /** Format: date-time */
@@ -30599,7 +30599,6 @@ export interface components {
             rate: string;
         };
         ModerationRecordItemDto: {
-            assigned_to: components["schemas"]["UserRefDto"] | null;
             attempts: number;
             category: components["schemas"]["RiskCategory"] | null;
             confidence: number | null;
@@ -41730,7 +41729,7 @@ export interface operations {
     IntegrityContentController_list: {
         parameters: {
             query: {
-                /** @description Kinds of content to list, comma-separated; left out lists every kind */
+                /** @description Kinds of content to list, comma-separated; left out lists every kind. A project is listed once it has been published */
                 type?: components["schemas"]["IntegrityContentType"][];
                 /** @description Account that wrote the content */
                 author_id?: number;
@@ -41740,7 +41739,7 @@ export interface operations {
                 deleted?: boolean;
                 created_from?: string;
                 created_to?: string;
-                /** @description Text to look for in the title or the body */
+                /** @description Text to look for in the title or the body, or in the names of the work, volume and chapter of a project */
                 q?: string;
                 page: number;
                 page_size: number;
@@ -65749,7 +65748,7 @@ export interface operations {
             query: {
                 /** @description Still in effect, or lifted, expired or settled by an appeal */
                 state?: "active" | "ended";
-                /** @description What it applies to: rate covers every kind of rating, account the account itself, other topics, sticker sets, favorite collections and the profile */
+                /** @description What it applies to: rate covers every kind of rating, account the account itself, other topics, sticker sets, favorite collections, the profile and projects */
                 kind?: "post" | "article" | "comment" | "rate" | "account" | "other";
                 page: number;
                 page_size: number;

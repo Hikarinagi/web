@@ -152,6 +152,8 @@ export const notification = {
       favorite_collection: '收藏夹',
       user_profile: '个人资料',
       user_image: '头像或头图',
+      manga_project: '漫画项目',
+      novel_project: '小说项目',
     },
     action: {
       WARN: '账号警告',
@@ -248,6 +250,9 @@ export const notification = {
     remounted: {
       title: '你的项目《{work}》所在的卷已改正',
       body: '项目所在的卷已改正，已发布的内容照常可读。',
+    },
+    removed: {
+      title: '你的项目《{work}》已被撤下',
     },
   },
   ai: {
@@ -465,5 +470,18 @@ export const notification = {
     },
     restricted: { title: '你的账号已被管理员限制' },
     warned: { title: '你的账号收到管理员的警告', reason: '原因：{reason}' },
+  },
+  case: {
+    pending: {
+      title: '有 {count} 件待办需要处理',
+      kind: {
+        content: '内容：{count} 件',
+        report: '举报：{count} 件',
+        appeal: '申诉：{count} 件',
+        hit: '自动处置：{count} 件',
+        shared: '共用标识：{count} 件',
+      },
+      link: '查看：{url}',
+    },
   },
 } as const

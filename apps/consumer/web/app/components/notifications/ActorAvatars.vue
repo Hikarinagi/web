@@ -67,6 +67,7 @@
       case 'workbench.held':
       case 'workbench.resumed':
       case 'workbench.remounted':
+      case 'workbench.removed':
         return BookUp
       case 'achievement.unlock':
         return Shirt

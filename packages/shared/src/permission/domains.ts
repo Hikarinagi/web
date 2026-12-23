@@ -4,12 +4,6 @@ export const GOVERNANCE_PERMISSIONS = {
   READ: 'governance.read',
   WRITE: 'governance.write',
   DELETE: 'governance.delete',
-  ROLLBACK: 'governance.rollback',
-  CHANGE_REQUEST: 'governance.change-request',
-} as const
-
-export const COMMUNITY_PERMISSIONS = {
-  SECTION_MANAGE: 'governance.community.section.manage',
 } as const
 
 export const INTEGRITY_PERMISSIONS = {
@@ -132,8 +126,6 @@ export const NOVEL_SOURCE_PERMISSIONS = {
 export const CATALOG_PERMISSIONS = {
   RUNS_READ: 'catalog.runs.read',
   SYNC_RUN: 'catalog.sync.run',
-  REVIEW_READ: 'catalog.review.read',
-  REVIEW_WRITE: 'catalog.review.write',
   LISTING_WRITE: 'catalog.listing.write',
   SETTINGS_READ: 'catalog.settings.read',
   SETTINGS_WRITE: 'catalog.settings.write',
@@ -166,7 +158,6 @@ export const WORKBENCH_PERMISSIONS = {
 
 export const DOMAIN_PERMISSION_KEYS: readonly string[] = [
   ...Object.values(GOVERNANCE_PERMISSIONS),
-  ...Object.values(COMMUNITY_PERMISSIONS),
   ...Object.values(INTEGRITY_PERMISSIONS),
   ...Object.values(USERS_PERMISSIONS),
   ...Object.values(IDP_PERMISSIONS),
@@ -195,7 +186,6 @@ export type PermissionKey =
   | ValueOf<typeof WIKI_PERMISSIONS>
   | ValueOf<typeof ACCESS_PERMISSIONS>
   | ValueOf<typeof GOVERNANCE_PERMISSIONS>
-  | ValueOf<typeof COMMUNITY_PERMISSIONS>
   | ValueOf<typeof INTEGRITY_PERMISSIONS>
   | ValueOf<typeof USERS_PERMISSIONS>
   | ValueOf<typeof IDP_PERMISSIONS>

@@ -37473,7 +37473,7 @@
         "type": "object"
       },
       "IntegrityContentAction": {
-        "description": "remove takes the content down and restore puts it back; delete marks it deleted and undelete takes the mark off; pin and unpin apply to posts and articles; purge erases it for good and needs integrity.contents.purge",
+        "description": "remove takes the content down and restore puts it back; delete marks it deleted and undelete takes the mark off; pin and unpin apply to posts and articles; purge erases it for good and needs integrity.contents.purge. A project takes only remove and restore",
         "enum": [
           "remove",
           "restore",
@@ -37493,7 +37493,7 @@
                 "$ref": "#/components/schemas/IntegrityContentAction"
               }
             ],
-            "description": "remove takes the content down and restore puts it back; delete marks it deleted and undelete takes the mark off; pin and unpin apply to posts and articles; purge erases it for good and needs integrity.contents.purge"
+            "description": "remove takes the content down and restore puts it back; delete marks it deleted and undelete takes the mark off; pin and unpin apply to posts and articles; purge erases it for good and needs integrity.contents.purge. A project takes only remove and restore"
           },
           "items": {
             "description": "Up to 100 contents",
@@ -37689,7 +37689,7 @@
             "type": "number"
           },
           "image": {
-            "description": "First picture of a comment, a post or an emoji set, or the cover of an article; null for any other kind or without one",
+            "description": "First picture of a comment, a post or an emoji set, or the cover of an article or of the work a project is for; null for any other kind or without one",
             "nullable": true,
             "type": "string"
           },
@@ -37790,7 +37790,7 @@
             "type": "number"
           },
           "image": {
-            "description": "First picture of a comment, a post or an emoji set, or the cover of an article; null for any other kind or without one",
+            "description": "First picture of a comment, a post or an emoji set, or the cover of an article or of the work a project is for; null for any other kind or without one",
             "nullable": true,
             "type": "string"
           },
@@ -38177,7 +38177,9 @@
           "manga_rate",
           "topic",
           "emoji_set",
-          "favorite_collection"
+          "favorite_collection",
+          "manga_project",
+          "novel_project"
         ],
         "type": "string"
       },
@@ -52328,15 +52330,6 @@
       },
       "ModerationRecordItemDto": {
         "properties": {
-          "assigned_to": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UserRefDto"
-              }
-            ],
-            "nullable": true,
-            "type": "object"
-          },
           "attempts": {
             "type": "number"
           },
@@ -52436,7 +52429,6 @@
           "model_name",
           "attempts",
           "reviewed_by",
-          "assigned_to",
           "started_at",
           "decided_at",
           "created_at"
@@ -87601,7 +87593,7 @@
         "operationId": "IntegrityContentController_list",
         "parameters": [
           {
-            "description": "Kinds of content to list, comma-separated; left out lists every kind",
+            "description": "Kinds of content to list, comma-separated; left out lists every kind. A project is listed once it has been published",
             "in": "query",
             "name": "type",
             "required": false,
@@ -87662,7 +87654,7 @@
             }
           },
           {
-            "description": "Text to look for in the title or the body",
+            "description": "Text to look for in the title or the body, or in the names of the work, volume and chapter of a project",
             "in": "query",
             "name": "q",
             "required": false,
@@ -129855,7 +129847,7 @@
             }
           },
           {
-            "description": "What it applies to: rate covers every kind of rating, account the account itself, other topics, sticker sets, favorite collections and the profile",
+            "description": "What it applies to: rate covers every kind of rating, account the account itself, other topics, sticker sets, favorite collections, the profile and projects",
             "in": "query",
             "name": "kind",
             "required": false,
