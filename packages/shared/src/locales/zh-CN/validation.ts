@@ -108,6 +108,8 @@ export const validation = {
     original_set: '原版版本套的出版状态即系列的出版状态，记在系列上，版本套不另记',
     song_in_part: '主题曲类职务需要写明曲名，曲名不写在部分里',
     machine_original: '机器翻译的中文简介需要同时记有原文简介',
+    machine_automatic:
+      '机器翻译由系统在原文简介写入后自动完成，机器人不要自己翻译；中文简介只填官方中文版的简介',
     image_smaller: '替换后的图片不能比原图小',
     version_alias: '别名不记发行版本的标题',
     merge_mismatch:

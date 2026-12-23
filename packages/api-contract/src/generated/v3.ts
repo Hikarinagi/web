@@ -21259,12 +21259,6 @@ export interface components {
             /** @description Width in pixels */
             width: number | null;
         };
-        CatalogIntroDto: {
-            /** @description Chinese introduction, simplified when recorded and traditional otherwise */
-            chinese: string | null;
-            /** @description Introduction in the original language, as plain text */
-            original: string | null;
-        };
         CatalogItemCountsDto: {
             /** @description Galgames */
             GALGAME: number;
@@ -22239,7 +22233,7 @@ export interface components {
             /** @description ID of the volume, unique within its type */
             id: number;
             /** @description Introduction of this volume */
-            intro: components["schemas"]["CatalogIntroDto"];
+            intro: components["schemas"]["CatalogWorkIntroDto"];
             /** @description ISBN-13 */
             isbn: string | null;
             /** @description Labels */
@@ -22283,7 +22277,7 @@ export interface components {
             /** @description ID of the volume, unique within its type */
             id: number;
             /** @description Introduction of this volume */
-            intro: components["schemas"]["CatalogIntroDto"];
+            intro: components["schemas"]["CatalogWorkIntroDto"];
             /** @description ISBN-13 */
             isbn: string | null;
             /** @description Labels */
@@ -28358,6 +28352,7 @@ export interface components {
             status: "PENDING" | "PUBLISHED" | "REJECTED" | "DRAFT";
             summary: string | null;
             summary_cn: string | null;
+            summary_cn_machine: boolean;
             /** Format: date-time */
             updated_at: string;
             views: number;
@@ -30256,6 +30251,7 @@ export interface components {
             status: "PENDING" | "PUBLISHED" | "REJECTED" | "DRAFT";
             summary: string | null;
             summary_cn: string | null;
+            summary_cn_machine: boolean;
             /** Format: date-time */
             updated_at: string;
             views: number;

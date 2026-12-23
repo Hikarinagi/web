@@ -2332,25 +2332,6 @@
         ],
         "type": "object"
       },
-      "CatalogIntroDto": {
-        "properties": {
-          "chinese": {
-            "description": "Chinese introduction, simplified when recorded and traditional otherwise",
-            "nullable": true,
-            "type": "string"
-          },
-          "original": {
-            "description": "Introduction in the original language, as plain text",
-            "nullable": true,
-            "type": "string"
-          }
-        },
-        "required": [
-          "original",
-          "chinese"
-        ],
-        "type": "object"
-      },
       "CatalogItemCountsDto": {
         "properties": {
           "GALGAME": {
@@ -5248,7 +5229,7 @@
           "intro": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/CatalogIntroDto"
+                "$ref": "#/components/schemas/CatalogWorkIntroDto"
               }
             ],
             "description": "Introduction of this volume"
@@ -5409,7 +5390,7 @@
           "intro": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/CatalogIntroDto"
+                "$ref": "#/components/schemas/CatalogWorkIntroDto"
               }
             ],
             "description": "Introduction of this volume"

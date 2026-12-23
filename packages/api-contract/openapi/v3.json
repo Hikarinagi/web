@@ -16229,25 +16229,6 @@
         ],
         "type": "object"
       },
-      "CatalogIntroDto": {
-        "properties": {
-          "chinese": {
-            "description": "Chinese introduction, simplified when recorded and traditional otherwise",
-            "nullable": true,
-            "type": "string"
-          },
-          "original": {
-            "description": "Introduction in the original language, as plain text",
-            "nullable": true,
-            "type": "string"
-          }
-        },
-        "required": [
-          "original",
-          "chinese"
-        ],
-        "type": "object"
-      },
       "CatalogItemCountsDto": {
         "properties": {
           "GALGAME": {
@@ -19287,7 +19268,7 @@
           "intro": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/CatalogIntroDto"
+                "$ref": "#/components/schemas/CatalogWorkIntroDto"
               }
             ],
             "description": "Introduction of this volume"
@@ -19448,7 +19429,7 @@
           "intro": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/CatalogIntroDto"
+                "$ref": "#/components/schemas/CatalogWorkIntroDto"
               }
             ],
             "description": "Introduction of this volume"
@@ -43483,6 +43464,9 @@
             "nullable": true,
             "type": "string"
           },
+          "summary_cn_machine": {
+            "type": "boolean"
+          },
           "updated_at": {
             "format": "date-time",
             "type": "string"
@@ -43539,6 +43523,7 @@
           "pages",
           "summary",
           "summary_cn",
+          "summary_cn_machine",
           "relation",
           "status",
           "online_reading_available",
@@ -50969,6 +50954,9 @@
             "nullable": true,
             "type": "string"
           },
+          "summary_cn_machine": {
+            "type": "boolean"
+          },
           "updated_at": {
             "format": "date-time",
             "type": "string"
@@ -51007,6 +50995,7 @@
           "chapter_count",
           "summary",
           "summary_cn",
+          "summary_cn_machine",
           "publication_date",
           "publication_date_precision",
           "page_count",
