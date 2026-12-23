@@ -80,9 +80,10 @@
             <Text
               :lang="original ? 'ja' : undefined"
               class="leading-relaxed wrap-anywhere whitespace-pre-line"
+              ><EntryMachineTag v-if="data.volume.summary_cn && data.volume.summary_cn_machine" />{{
+                summary
+              }}</Text
             >
-              {{ summary }}
-            </Text>
           </LineClamp>
           <WorkIntro v-else :edit-to="getRevisionEditPath('manga-volume', volumeId)" />
         </Stack>

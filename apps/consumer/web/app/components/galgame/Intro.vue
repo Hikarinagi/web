@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { Center, LineClamp, SegmentedControl, Tag, Text } from '@hina-ui/vue'
+  import { LineClamp, SegmentedControl, Text } from '@hina-ui/vue'
   import type { GalgamePageData } from '~~/server/api/pages/galgames/[id].get'
   import { getRevisionEditPath } from '~/features/revision/resources'
 
@@ -44,15 +44,7 @@
     :collapse-label="t('common.collapse')"
   >
     <Text :lang="lang" class="leading-relaxed wrap-anywhere whitespace-pre-line"
-      ><Center
-        v-if="machine"
-        inline
-        as="span"
-        data-nosnippet
-        lang="zh-CN"
-        class="me-2 h-lh align-top"
-        ><Tag>{{ t('common.machineTranslation') }}</Tag></Center
-      >{{ current.text }}</Text
+      ><EntryMachineTag v-if="machine" lang="zh-CN" />{{ current.text }}</Text
     >
   </LineClamp>
   <WorkIntro v-else :edit-to="getRevisionEditPath('galgame', galgame.id)" />

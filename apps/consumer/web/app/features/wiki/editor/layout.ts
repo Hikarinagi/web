@@ -30,6 +30,7 @@ export const WIDE_PROPERTIES: readonly Property[] = [
   'BONUS',
   'SPECIFICATION',
   'INTRO',
+  'CHINESE_INTRO',
   'EXTERNAL_LINK',
 ]
 
@@ -82,7 +83,15 @@ export const ENTRY_GROUPS: Record<EntryType, PropertyGroup[]> = {
   VOLUME: [
     {
       title: 'wiki.group.volume',
-      properties: ['TITLE', 'VOLUME_NUMBER', 'ORDER', 'INTRO', 'SERIES', 'VOLUME_SET'],
+      properties: [
+        'TITLE',
+        'VOLUME_NUMBER',
+        'ORDER',
+        'INTRO',
+        'CHINESE_INTRO',
+        'SERIES',
+        'VOLUME_SET',
+      ],
     },
   ],
   VOLUME_SET: [

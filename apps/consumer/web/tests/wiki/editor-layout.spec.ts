@@ -18,6 +18,15 @@ describe('groupsOf', () => {
     ])
   })
 
+  it('puts the Chinese introduction of a volume right after the original one', () => {
+    expect(groupsOf('VOLUME', ['CHINESE_INTRO', 'SERIES', 'INTRO', 'TITLE'])).toEqual([
+      {
+        title: 'wiki.group.volume',
+        properties: ['TITLE', 'INTRO', 'CHINESE_INTRO', 'SERIES'],
+      },
+    ])
+  })
+
   it('keeps the properties the system maintains out of the form', () => {
     const groups = groupsOf('APPEARANCE', ['WORK', 'CHARACTER', 'NAME'])
     expect(groups.flatMap(group => group.properties)).toEqual(['WORK', 'NAME'])

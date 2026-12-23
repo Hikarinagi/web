@@ -90,7 +90,11 @@
             :expand-label="t('common.expand')"
             :collapse-label="t('common.collapse')"
           >
-            <Text class="leading-relaxed wrap-anywhere whitespace-pre-line">{{ summary }}</Text>
+            <Text class="leading-relaxed wrap-anywhere whitespace-pre-line"
+              ><EntryMachineTag v-if="data.manga.summary_cn && data.manga.summary_cn_machine" />{{
+                summary
+              }}</Text
+            >
           </LineClamp>
         </Stack>
         <MangaContentsPanel
