@@ -26282,7 +26282,6 @@ export interface components {
             memory_fallback_max_bytes: number;
             novel_band_size: number;
             parallel_connections: number;
-            watch_factor: number;
         };
         DownloadQuoteDto: {
             /** @enum {string|null} */
@@ -29082,6 +29081,8 @@ export interface components {
             settings: components["schemas"]["IntegritySettingsDto"];
             /** @description Bans for these void the ratings, favourites, likes and other signals of the account; other bans stop counting them */
             signals_voided_by: components["schemas"]["RiskCategory"][];
+            /** @description What the limits of a person under watch are multiplied by until it passes a challenge */
+            watch_factors: components["schemas"]["IntegrityWatchFactorsDto"];
             watch_score: number;
         };
         IntegrityHitDecisionDto: {
@@ -29531,6 +29532,8 @@ export interface components {
             newcomer_pool_novel_volumes: number;
             /** @description Score of a capability from which a person is restricted for it: refused, and its content and signals held back; must exceed watch_score */
             restrict_score: number;
+            /** @description What the limits of a person under watch are multiplied by until it passes a challenge */
+            watch_factors: components["schemas"]["IntegrityWatchFactorsInputDto"];
             /** @description Score of a capability from which a person is watched for it: asked to pass a challenge, and its content and signals shown but not counted */
             watch_score: number;
         };
@@ -29538,6 +29541,22 @@ export interface components {
             /** @description Effect of the content and signals of a person standing there */
             effect: components["schemas"]["RiskEffect"];
             tier: components["schemas"]["RiskTier"];
+        };
+        IntegrityWatchFactorsDto: {
+            /** @description For the bytes that can be downloaded in a day */
+            download_bytes: number;
+            /** @description For the page and chapter limits of reading manga, online and offline */
+            manga_pages: number;
+            /** @description For the volume limits of reading light novels */
+            novel_volumes: number;
+        };
+        IntegrityWatchFactorsInputDto: {
+            /** @description For the bytes that can be downloaded in a day */
+            download_bytes: number;
+            /** @description For the page and chapter limits of reading manga, online and offline */
+            manga_pages: number;
+            /** @description For the volume limits of reading light novels */
+            novel_volumes: number;
         };
         IntegrityWhyAppealDto: {
             enforcement: components["schemas"]["AppealEnforcementDto"] | null;
@@ -31922,7 +31941,6 @@ export interface components {
             offline_daily_chapter_limit: number;
             offline_daily_page_limit: number;
             offline_hourly_page_limit: number;
-            watch_factor: number;
         };
         MangaReaderSeriesDto: {
             id: number;
@@ -33085,7 +33103,6 @@ export interface components {
             publication_grace_hours: number;
             session_ttl_seconds: number;
             transfer_timeout_seconds: number;
-            watch_factor: number;
         };
         NovelReleaseDto: {
             /** Format: date-time */
@@ -39492,7 +39509,6 @@ export interface components {
             memory_fallback_max_bytes: number;
             novel_band_size: number;
             parallel_connections: number;
-            watch_factor: number;
         };
         UpdateEntryFlagsDto: {
             audience?: components["schemas"]["MangaAudience"] | null;
@@ -39672,7 +39688,6 @@ export interface components {
             offline_daily_chapter_limit: number;
             offline_daily_page_limit: number;
             offline_hourly_page_limit: number;
-            watch_factor: number;
         };
         UpdateMangaSourcePolicyDto: {
             ingestion: components["schemas"]["MangaIngestionSettingDto"];
@@ -39779,7 +39794,6 @@ export interface components {
             publication_grace_hours: number;
             session_ttl_seconds: number;
             transfer_timeout_seconds: number;
-            watch_factor: number;
         };
         UpdateNovelSourceAccountDto: {
             /** @description Daily download limit; empty when unknown or unlimited */

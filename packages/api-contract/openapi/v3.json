@@ -27216,11 +27216,6 @@
             "maximum": 16,
             "minimum": 1,
             "type": "number"
-          },
-          "watch_factor": {
-            "maximum": 1,
-            "minimum": 0.01,
-            "type": "number"
           }
         },
         "required": [
@@ -27231,7 +27226,6 @@
           "file_max_bytes",
           "manifest_ttl_seconds",
           "daily_bytes_limit",
-          "watch_factor",
           "memory_fallback_max_bytes"
         ],
         "type": "object"
@@ -38724,6 +38718,14 @@
             },
             "type": "array"
           },
+          "watch_factors": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IntegrityWatchFactorsDto"
+              }
+            ],
+            "description": "What the limits of a person under watch are multiplied by until it passes a challenge"
+          },
           "watch_score": {
             "type": "number"
           }
@@ -38739,6 +38741,7 @@
           "newcomer_pool_manga_pages",
           "newcomer_pool_novel_volumes",
           "newcomer_pool_download_bytes",
+          "watch_factors",
           "pool_days",
           "limits",
           "settings"
@@ -40366,6 +40369,14 @@
             "minimum": 1,
             "type": "number"
           },
+          "watch_factors": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IntegrityWatchFactorsInputDto"
+              }
+            ],
+            "description": "What the limits of a person under watch are multiplied by until it passes a challenge"
+          },
           "watch_score": {
             "description": "Score of a capability from which a person is watched for it: asked to pass a challenge, and its content and signals shown but not counted",
             "maximum": 1000,
@@ -40378,7 +40389,8 @@
           "restrict_score",
           "newcomer_pool_manga_pages",
           "newcomer_pool_novel_volumes",
-          "newcomer_pool_download_bytes"
+          "newcomer_pool_download_bytes",
+          "watch_factors"
         ],
         "type": "object"
       },
@@ -40403,6 +40415,56 @@
         "required": [
           "tier",
           "effect"
+        ],
+        "type": "object"
+      },
+      "IntegrityWatchFactorsDto": {
+        "properties": {
+          "download_bytes": {
+            "description": "For the bytes that can be downloaded in a day",
+            "type": "number"
+          },
+          "manga_pages": {
+            "description": "For the page and chapter limits of reading manga, online and offline",
+            "type": "number"
+          },
+          "novel_volumes": {
+            "description": "For the volume limits of reading light novels",
+            "type": "number"
+          }
+        },
+        "required": [
+          "manga_pages",
+          "novel_volumes",
+          "download_bytes"
+        ],
+        "type": "object"
+      },
+      "IntegrityWatchFactorsInputDto": {
+        "properties": {
+          "download_bytes": {
+            "description": "For the bytes that can be downloaded in a day",
+            "maximum": 1,
+            "minimum": 0.01,
+            "type": "number"
+          },
+          "manga_pages": {
+            "description": "For the page and chapter limits of reading manga, online and offline",
+            "maximum": 1,
+            "minimum": 0.01,
+            "type": "number"
+          },
+          "novel_volumes": {
+            "description": "For the volume limits of reading light novels",
+            "maximum": 1,
+            "minimum": 0.01,
+            "type": "number"
+          }
+        },
+        "required": [
+          "manga_pages",
+          "novel_volumes",
+          "download_bytes"
         ],
         "type": "object"
       },
@@ -49676,9 +49738,6 @@
           },
           "offline_hourly_page_limit": {
             "type": "number"
-          },
-          "watch_factor": {
-            "type": "number"
           }
         },
         "required": [
@@ -49688,7 +49747,6 @@
           "new_account_days",
           "new_account_daily_page_limit",
           "new_account_daily_chapter_limit",
-          "watch_factor",
           "guest_hourly_page_limit",
           "offline_hourly_page_limit",
           "offline_daily_page_limit",
@@ -54240,9 +54298,6 @@
           },
           "transfer_timeout_seconds": {
             "type": "number"
-          },
-          "watch_factor": {
-            "type": "number"
           }
         },
         "required": [
@@ -54256,8 +54311,7 @@
           "daily_bytes_limit",
           "publication_grace_hours",
           "new_account_days",
-          "new_account_daily_volume_limit",
-          "watch_factor"
+          "new_account_daily_volume_limit"
         ],
         "type": "object"
       },
@@ -78867,11 +78921,6 @@
             "maximum": 16,
             "minimum": 1,
             "type": "number"
-          },
-          "watch_factor": {
-            "maximum": 1,
-            "minimum": 0.01,
-            "type": "number"
           }
         },
         "required": [
@@ -78882,7 +78931,6 @@
           "file_max_bytes",
           "manifest_ttl_seconds",
           "daily_bytes_limit",
-          "watch_factor",
           "memory_fallback_max_bytes"
         ],
         "type": "object"
@@ -79513,11 +79561,6 @@
             "maximum": 1000000,
             "minimum": 1,
             "type": "number"
-          },
-          "watch_factor": {
-            "maximum": 1,
-            "minimum": 0.01,
-            "type": "number"
           }
         },
         "required": [
@@ -79527,7 +79570,6 @@
           "new_account_days",
           "new_account_daily_page_limit",
           "new_account_daily_chapter_limit",
-          "watch_factor",
           "guest_hourly_page_limit",
           "offline_hourly_page_limit",
           "offline_daily_page_limit",
@@ -79887,11 +79929,6 @@
             "maximum": 300,
             "minimum": 30,
             "type": "number"
-          },
-          "watch_factor": {
-            "maximum": 1,
-            "minimum": 0.01,
-            "type": "number"
           }
         },
         "required": [
@@ -79905,8 +79942,7 @@
           "daily_bytes_limit",
           "publication_grace_hours",
           "new_account_days",
-          "new_account_daily_volume_limit",
-          "watch_factor"
+          "new_account_daily_volume_limit"
         ],
         "type": "object"
       },
