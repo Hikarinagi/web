@@ -332,6 +332,7 @@ export default {
   file: '文件',
   size: '大小',
   shelf: '书架',
+  releaseCalendar: '发售日历',
   supplementNote: '补充说明',
   volumeUnit: '卷',
   volumeCoverAlt: '{label}封面',

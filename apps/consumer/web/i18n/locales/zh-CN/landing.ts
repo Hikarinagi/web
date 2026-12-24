@@ -51,7 +51,6 @@ export default {
     viewDetail: '查看详情',
   },
   calendar: {
-    title: '发售日历',
     full: '完整日历',
   },
 }

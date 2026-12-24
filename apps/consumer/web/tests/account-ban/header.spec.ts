@@ -32,6 +32,8 @@ describe('the page header', () => {
     vi.stubGlobal('useState', () => ref('处理与申诉'))
     vi.stubGlobal('usePromoPreview', () => ref(null))
     vi.stubGlobal('useHikariApiData', () => ({ data: ref(null) }))
+    vi.stubGlobal('useHeaderNav', () => ref([]))
+    vi.stubGlobal('onNuxtReady', () => undefined)
     openLogout.mockClear()
     setActivePinia(createPinia())
   })

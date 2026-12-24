@@ -1,7 +1,16 @@
 import type { MessageKey } from '~~/i18n/keys'
 
 export type HeaderNavIcon =
-  'gamepad' | 'bookOpen' | 'bookImage' | 'bookUp' | 'messagesSquare' | 'smartphone'
+  | 'gamepad'
+  | 'bookOpen'
+  | 'bookImage'
+  | 'bookUp'
+  | 'messagesSquare'
+  | 'smartphone'
+  | 'house'
+  | 'layoutGrid'
+  | 'calendarDays'
+  | 'trophy'
 
 export type FeatureFlagKey = 'manga_section' | 'app_download'
 
@@ -12,6 +21,19 @@ export interface HeaderNavBadge {
   tone?: HeaderNavBadgeTone
 }
 
+export interface HeaderNavLink {
+  label: MessageKey
+  note: MessageKey
+  to: string
+  icon: HeaderNavIcon
+}
+
+export interface HeaderNavCustom {
+  custom: 'novelShelf' | 'mangaShelf'
+}
+
+export type HeaderNavPage = HeaderNavLink | HeaderNavCustom
+
 export interface HeaderNavItem {
   label: MessageKey
   to: string
@@ -20,6 +42,8 @@ export interface HeaderNavItem {
   flag?: FeatureFlagKey
   desktopOnly?: boolean
   badge?: HeaderNavBadge
+  also?: readonly string[]
+  pages?: readonly HeaderNavPage[]
 }
 
 export type FooterSocialIcon = 'telegram' | 'github'
@@ -50,12 +74,54 @@ export const SITE_CONFIG = {
       to: '/galgames',
       icon: 'gamepad',
       match: 'prefix',
+      pages: [
+        {
+          label: 'layout.nav.page.home',
+          note: 'layout.nav.note.galgame.home',
+          to: '/galgames',
+          icon: 'house',
+        },
+        {
+          label: 'layout.nav.page.browse',
+          note: 'layout.nav.note.galgame.browse',
+          to: '/galgames/browse',
+          icon: 'layoutGrid',
+        },
+        {
+          label: 'common.releaseCalendar',
+          note: 'layout.nav.note.galgame.calendar',
+          to: '/galgames/calendar',
+          icon: 'calendarDays',
+        },
+      ],
     },
     {
       label: 'layout.nav.lightNovel',
       to: '/light-novels',
       icon: 'bookOpen',
       match: 'prefix',
+      also: ['/light-novel-volumes'],
+      pages: [
+        {
+          label: 'layout.nav.page.home',
+          note: 'layout.nav.note.lightNovel.home',
+          to: '/light-novels',
+          icon: 'house',
+        },
+        {
+          label: 'layout.nav.page.browse',
+          note: 'layout.nav.note.lightNovel.browse',
+          to: '/light-novels/browse',
+          icon: 'layoutGrid',
+        },
+        {
+          label: 'layout.nav.page.ranking',
+          note: 'layout.nav.note.lightNovel.ranking',
+          to: '/light-novels/ranking',
+          icon: 'trophy',
+        },
+        { custom: 'novelShelf' },
+      ],
     },
     {
       label: 'layout.nav.manga',
@@ -63,6 +129,28 @@ export const SITE_CONFIG = {
       icon: 'bookImage',
       match: 'prefix',
       flag: 'manga_section',
+      also: ['/manga-volumes'],
+      pages: [
+        {
+          label: 'layout.nav.page.home',
+          note: 'layout.nav.note.manga.home',
+          to: '/mangas',
+          icon: 'house',
+        },
+        {
+          label: 'layout.nav.page.browse',
+          note: 'layout.nav.note.manga.browse',
+          to: '/mangas/browse',
+          icon: 'layoutGrid',
+        },
+        {
+          label: 'layout.nav.page.ranking',
+          note: 'layout.nav.note.manga.ranking',
+          to: '/mangas/ranking',
+          icon: 'trophy',
+        },
+        { custom: 'mangaShelf' },
+      ],
     },
     {
       label: 'common.contribute',

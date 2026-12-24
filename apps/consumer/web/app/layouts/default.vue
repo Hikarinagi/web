@@ -22,6 +22,7 @@
 <template>
   <Stack gap="none" :class="shellClass">
     <LayoutAppHeader :flush="route.meta.headerFlush === true" />
+    <LayoutNavTabs v-if="!auth.banned" />
     <Container as="main" :class="mainClass">
       <slot />
     </Container>

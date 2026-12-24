@@ -28,7 +28,10 @@
 </script>
 
 <template>
-  <Stack gap="lg" class="mx-auto w-full max-w-(--entry-container) px-4 pt-6 pb-16 lg:px-6">
+  <Stack
+    gap="lg"
+    class="mx-auto w-full max-w-(--entry-container) px-4 pt-6 pb-16 max-lg:pt-(--section-page-top) lg:px-6"
+  >
     <Inline gap="md" align="center" justify="between">
       <Heading :level="1" class="text-3xl leading-tight font-bold max-sm:text-2xl">
         {{ t('galgame.calendar.title') }}

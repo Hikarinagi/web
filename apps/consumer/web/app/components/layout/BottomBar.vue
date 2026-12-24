@@ -1,18 +1,8 @@
 <script setup lang="ts">
   import { Card, Center, Flex, Ripple, Stack, Text } from '@hina-ui/vue'
   import { AnimatePresence, motion } from 'motion-v'
-  import {
-    BookImage,
-    BookOpen,
-    BookUp,
-    FileText,
-    GamepadDirectional,
-    Image as ImageIcon,
-    MessagesSquare,
-    Plus,
-    Smartphone,
-  } from '@lucide/vue'
-  import type { HeaderNavIcon, HeaderNavItem } from '~/config/site'
+  import { FileText, Image as ImageIcon, Plus } from '@lucide/vue'
+  import { isNavActive, NAV_ICONS } from '~/features/layout/nav'
   import { TRANSITION } from '~/lib/motion'
   import { cn } from '~/utils/cn'
 
@@ -32,24 +22,10 @@
     },
   )
 
-  const navIconMap = {
-    gamepad: GamepadDirectional,
-    bookOpen: BookOpen,
-    bookImage: BookImage,
-    bookUp: BookUp,
-    messagesSquare: MessagesSquare,
-    smartphone: Smartphone,
-  } satisfies Record<HeaderNavIcon, Component>
-
   const navItems = useHeaderNav()
   const barItems = computed(() => navItems.value.filter(item => !item.desktopOnly))
   const leadingItems = computed(() => barItems.value.slice(0, 2))
   const trailingItems = computed(() => barItems.value.slice(2))
-
-  function isActive(item: HeaderNavItem) {
-    if (item.match === 'exact') return route.path === item.to
-    return route.path === item.to || route.path.startsWith(`${item.to}/`)
-  }
 
   function tabClass(active: boolean) {
     return cn(
@@ -87,11 +63,11 @@
           v-for="item in leadingItems"
           :key="item.to"
           :to="item.to"
-          :class="tabClass(isActive(item))"
-          :aria-current="isActive(item) ? 'page' : undefined"
+          :class="tabClass(isNavActive(item, route.path))"
+          :aria-current="isNavActive(item, route.path) ? 'page' : undefined"
         >
           <LayoutHeaderNavBadge :badge="item.badge">
-            <component :is="navIconMap[item.icon]" class="size-5.5" aria-hidden="true" />
+            <component :is="NAV_ICONS[item.icon]" class="size-5.5" aria-hidden="true" />
           </LayoutHeaderNavBadge>
           <Text as="span" size="xs" class="leading-none font-medium text-inherit">
             {{ t(item.label) }}
@@ -127,11 +103,11 @@
           v-for="item in trailingItems"
           :key="item.to"
           :to="item.to"
-          :class="tabClass(isActive(item))"
-          :aria-current="isActive(item) ? 'page' : undefined"
+          :class="tabClass(isNavActive(item, route.path))"
+          :aria-current="isNavActive(item, route.path) ? 'page' : undefined"
         >
           <LayoutHeaderNavBadge :badge="item.badge">
-            <component :is="navIconMap[item.icon]" class="size-5.5" aria-hidden="true" />
+            <component :is="NAV_ICONS[item.icon]" class="size-5.5" aria-hidden="true" />
           </LayoutHeaderNavBadge>
           <Text as="span" size="xs" class="leading-none font-medium text-inherit">
             {{ t(item.label) }}

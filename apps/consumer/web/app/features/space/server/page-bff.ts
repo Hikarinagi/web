@@ -10,6 +10,7 @@ import {
   SPACE_CONTRIBUTION_PAGE_SIZE,
   SPACE_FOLLOW_PAGE_SIZE,
   SPACE_RATE_PAGE_SIZE,
+  type BookshelfShelfKey,
   type ManagedContentPage,
   type SpaceBookshelfTabData,
   type SpaceCollectionCard,
@@ -123,27 +124,36 @@ export async function fetchTab(event: H3Event, id: number, tab: SpaceTabKey, is_
     tabData.following = following
     tabData.followers = followers
   } else if (tab === 'bookshelf' && is_self) {
-    const shelf = readSpaceRouteQuery(getQuery(event)).shelf
-    if (shelf === 'manga') {
-      const [list, stats] = await Promise.all([
-        fetchBackendData(event, '/api/v3/reader/me/manga/reading', {
-          query: { page, page_size: SPACE_BOOKSHELF_PAGE_SIZE },
-        }),
-        fetchBackendData(event, '/api/v3/reader/me/manga/stats'),
-      ])
-      tabData.bookshelf = { shelf, list, stats }
-    } else {
-      const [list, stats] = await Promise.all([
-        fetchBackendData(event, '/api/v3/reader/me/reading', {
-          query: { page, page_size: SPACE_BOOKSHELF_PAGE_SIZE },
-        }),
-        fetchBackendData(event, '/api/v3/reader/me/stats'),
-      ])
-      tabData.bookshelf = { shelf, list, stats }
-    }
+    tabData.bookshelf = await fetchBookshelf(event, page)
   }
 
   return { active_tab: tab, ...tabData }
+}
+
+async function fetchBookshelf(event: H3Event, page: number): Promise<SpaceBookshelfTabData> {
+  const shelf = readSpaceRouteQuery(getQuery(event)).shelf ?? (await latestShelf(event))
+  const query = { page, page_size: SPACE_BOOKSHELF_PAGE_SIZE }
+  if (shelf === 'manga') {
+    const [list, stats] = await Promise.all([
+      fetchBackendData(event, '/api/v3/reader/me/manga/reading', { query }),
+      fetchBackendData(event, '/api/v3/reader/me/manga/stats'),
+    ])
+    return { shelf, list, stats }
+  }
+  const [list, stats] = await Promise.all([
+    fetchBackendData(event, '/api/v3/reader/me/reading', { query }),
+    fetchBackendData(event, '/api/v3/reader/me/stats'),
+  ])
+  return { shelf, list, stats }
+}
+
+async function latestShelf(event: H3Event): Promise<BookshelfShelfKey> {
+  const query = { page: 1, page_size: 1 }
+  const [novels, mangas] = await Promise.all([
+    fetchBackendData(event, '/api/v3/reader/me/reading', { query }),
+    fetchBackendData(event, '/api/v3/reader/me/manga/reading', { query }),
+  ])
+  return (novels.items[0]?.last_read ?? '') > (mangas.items[0]?.last_read ?? '') ? 'novel' : 'manga'
 }
 
 export function collectionItemCover(item: SpaceCollectionItem): HikariImageSource | null {

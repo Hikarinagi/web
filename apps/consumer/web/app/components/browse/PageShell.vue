@@ -61,7 +61,10 @@
 </script>
 
 <template>
-  <Stack gap="md" class="mx-auto w-full max-w-app px-4 pt-5 pb-16 lg:px-6">
+  <Stack
+    gap="md"
+    class="mx-auto w-full max-w-app px-4 pt-5 pb-16 max-lg:pt-(--section-page-top) lg:px-6"
+  >
     <Heading :level="1" class="sr-only">{{ title }}</Heading>
     <Stack
       gap="sm"

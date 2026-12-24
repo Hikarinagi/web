@@ -310,6 +310,8 @@ html.dark {
   --card-review: 20rem;
   --tag-rows-height: 18rem;
   --landing-stage-top: calc(var(--app-header-height) + 1.5rem);
+  --section-tabs-height: 2.75rem;
+  --section-page-top: calc(var(--section-tabs-height) + 0.5rem);
   --landing-banner-basis: calc(100% - 2rem + var(--landing-banner-gap));
   --landing-banner-gap: 0.75rem;
   --landing-banner-height: 34rem;
@@ -524,6 +526,12 @@ html.dark {
 
 .hikari-hero-veil-soft::after {
   background-image: var(--hikari-veil-soft);
+}
+
+@media (width < 64rem) {
+  :root {
+    --landing-stage-top: calc(var(--app-header-height) + var(--section-tabs-height) + 0.25rem);
+  }
 }
 
 @media (width >= 40rem) {

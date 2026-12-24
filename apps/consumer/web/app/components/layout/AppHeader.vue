@@ -5,7 +5,10 @@
   import { AnimatePresence, motion } from 'motion-v'
   import { NuxtLink } from '#components'
   import logoUrl from '~/assets/images/wordmark.svg'
+  import { prepareNav } from '~/components/layout/nav/custom'
   import { HEADER_NAV_ITEMS, SITE_CONFIG } from '~/config/site'
+  import { navSection } from '~/features/layout/nav'
+  import { useNavCards } from '~/features/layout/useNavCards'
   import { useHeaderPromoNav } from '~/features/promotion/useHeaderPromoNav'
   import { usePromoNavReveal } from '~/features/promotion/usePromoNavReveal'
   import { TRANSITION_FAST } from '~/lib/motion'
@@ -24,11 +27,29 @@
   const mounted = useMounted()
   const transparent = computed(() => !props.flush && y.value <= 8)
   const menuOpen = ref(false)
+  const navItems = useHeaderNav()
+  const { load: loadCards } = useNavCards()
+  const reader = computed(() => (auth.banned ? undefined : auth.user?.id))
+  const settled = ref(false)
+  const warm = () => {
+    void loadCards()
+    void prepareNav(navItems.value, reader.value)
+  }
+  onNuxtReady(() => {
+    settled.value = true
+  })
+  watch([settled, reader], ([ready, user]) => {
+    if (ready) void prepareNav(navItems.value, user, true)
+  })
   const { fills: promoFills, token: promoToken } = useHeaderPromoNav()
   usePromoNavReveal(menuOpen)
 
   const headerTitle = useState<string>('hikari:header-title', () => '')
-  const isTopLevel = computed(() => HEADER_NAV_ITEMS.some(item => item.to === route.path))
+  const isTopLevel = computed(
+    () =>
+      HEADER_NAV_ITEMS.some(item => item.to === route.path) ||
+      Boolean(navSection(HEADER_NAV_ITEMS, route.path)),
+  )
   const showMobileTitle = computed(
     () => mounted.value && !auth.banned && !isTopLevel.value && Boolean(headerTitle.value),
   )
@@ -75,6 +96,8 @@
             aria-haspopup="dialog"
             :aria-expanded="menuOpen"
             class="-ml-1.5 lg:hidden"
+            @pointerdown="warm"
+            @focus="warm"
             @click="menuOpen = true"
           >
             <Menu aria-hidden="true" />

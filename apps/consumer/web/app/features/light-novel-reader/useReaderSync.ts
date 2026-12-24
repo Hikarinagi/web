@@ -1,4 +1,5 @@
 import type { ReadingPosition } from '@ritojs/kit'
+import { outdateRecent } from '~/features/shelf/recent'
 import { positionOf } from './payload'
 
 export const IDLE_MS = 5 * 60 * 1000
@@ -51,10 +52,13 @@ export function useReaderSync(options: {
       },
       keepalive,
       toast: false,
-    }).catch(() => {
-      active += duration
-      staged ??= progress
-    })
+    }).then(
+      () => outdateRecent('novel'),
+      () => {
+        active += duration
+        staged ??= progress
+      },
+    )
   }
 
   watch(options.position, position => {

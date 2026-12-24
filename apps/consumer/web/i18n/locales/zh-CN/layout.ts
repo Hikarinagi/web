@@ -11,6 +11,47 @@ export default {
     beta: 'Beta',
     desktop: '主导航',
     mobile: '移动端主导航',
+    section: '{name}分区导航',
+    page: {
+      home: '首页',
+      browse: '图鉴',
+      ranking: '排行榜',
+    },
+    note: {
+      galgame: {
+        home: '近期发售、本周热门与推荐作品',
+        browse: '按标签、年份、平台与品牌筛选',
+        calendar: '按月查看作品的发售日期',
+      },
+      lightNovel: {
+        home: '新刊、完结作品与推荐作品',
+        browse: '按标签、年份与文库筛选',
+        ranking: '日榜、周榜与月榜',
+      },
+      manga: {
+        home: '每日更新、新连载与推荐作品',
+        browse: '按标签、连载状态与年份筛选',
+        ranking: '日榜、周榜与月榜',
+      },
+    },
+    card: {
+      hot: '本周热门：{title}',
+      volume: '新卷：{title}',
+      updated: '{day}更新 {count} 部',
+      works: '共 {count} 部作品',
+      release: '{day}发售 {count} 部',
+      first: '本周第一：{title}',
+    },
+    shelf: {
+      reading: '在读 {count} 部',
+      guest: '登录后保存阅读进度',
+      empty: {
+        novel: '读过的轻小说会自动加入书架',
+        manga: '读过的漫画会自动加入书架',
+      },
+      total: '共 {count} {unit}',
+      percent: '已读 {percent}%',
+    },
   },
   header: {
     menu: '菜单',

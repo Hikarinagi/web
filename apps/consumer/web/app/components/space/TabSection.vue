@@ -44,9 +44,9 @@
     },
   )
 
-  function sameShelf(tab: SpaceTabKey, shelf: string) {
-    if (tab !== 'bookshelf') return true
-    return shelf === (tabPage.value.bookshelf?.shelf ?? 'novel')
+  function sameShelf(tab: SpaceTabKey, shelf: string | null) {
+    if (tab !== 'bookshelf' || !shelf) return true
+    return shelf === tabPage.value.bookshelf?.shelf
   }
 
   async function loadTab(next: SpaceTabKey, syncRoute: boolean) {

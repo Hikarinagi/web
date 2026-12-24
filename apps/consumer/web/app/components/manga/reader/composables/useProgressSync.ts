@@ -1,3 +1,5 @@
+import { outdateRecent } from '~/features/shelf/recent'
+
 interface UseProgressSyncOptions {
   mangaId: number
   chapterId: number
@@ -28,6 +30,7 @@ export function useProgressSync(options: UseProgressSyncOptions) {
           toast: false,
         },
       )
+      outdateRecent('manga')
     } catch {
       /* empty */
     }

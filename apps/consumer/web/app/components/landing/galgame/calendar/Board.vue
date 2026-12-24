@@ -22,7 +22,7 @@
 </script>
 
 <template>
-  <LandingSection :title="t('landing.calendar.title')">
+  <LandingSection :title="t('common.releaseCalendar')">
     <template #actions>
       <ViewAllLink to="/galgames/calendar">{{ t('landing.calendar.full') }}</ViewAllLink>
     </template>

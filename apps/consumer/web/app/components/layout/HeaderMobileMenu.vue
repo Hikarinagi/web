@@ -1,16 +1,9 @@
 <script setup lang="ts">
   import { Drawer, NavLink, Stack, Tag } from '@hina-ui/vue'
   import { NuxtLink } from '#components'
-  import {
-    BookImage,
-    BookOpen,
-    BookUp,
-    GamepadDirectional,
-    MessagesSquare,
-    Smartphone,
-  } from '@lucide/vue'
   import type { ComponentPublicInstance } from 'vue'
-  import type { HeaderNavIcon, HeaderNavItem } from '~/config/site'
+  import { isNavActive, NAV_ICONS } from '~/features/layout/nav'
+  import { useNavCards } from '~/features/layout/useNavCards'
   import { usePromoView } from '~/features/promotion/composables/usePromoView'
   import type { PromoFill } from '~/features/promotion/placement'
 
@@ -23,26 +16,19 @@
     active: open,
   })
 
+  const { data: cards } = useNavCards()
+
   const route = useRoute()
+  const router = useRouter()
   const navItems = useHeaderNav()
   const { t } = useLocaleText()
 
-  const navIconMap = {
-    gamepad: GamepadDirectional,
-    bookOpen: BookOpen,
-    bookImage: BookImage,
-    bookUp: BookUp,
-    messagesSquare: MessagesSquare,
-    smartphone: Smartphone,
-  } satisfies Record<HeaderNavIcon, Component>
-
-  function isActive(item: HeaderNavItem) {
-    if (item.match === 'exact') return route.path === item.to
-    return route.path === item.to || route.path.startsWith(`${item.to}/`)
+  function leave(event: MouseEvent) {
+    if (event.target instanceof Element && event.target.closest('a')) open.value = false
   }
 
   watch(
-    () => route.fullPath,
+    () => router.currentRoute.value.fullPath,
     () => {
       open.value = false
     },
@@ -58,23 +44,26 @@
     :header="false"
   >
     <template #content>
-      <Stack ref="nav" as="nav" gap="xs" :aria-label="t('layout.header.mobileMenu')">
-        <NavLink
-          v-for="item in navItems"
-          :key="item.to"
-          :as="NuxtLink"
-          :to="item.to"
-          :active="isActive(item)"
-          :class="isActive(item) ? 'text-accent-text' : undefined"
-        >
-          <template #icon>
-            <component :is="navIconMap[item.icon]" aria-hidden="true" />
-          </template>
-          {{ t(item.label) }}
-          <Tag v-if="item.badge" size="sm" :tone="item.badge.tone ?? 'accent'" class="ms-1.5">
-            {{ t(item.badge.label) }}
-          </Tag>
-        </NavLink>
+      <Stack ref="nav" as="nav" gap="xs" :aria-label="t('layout.header.mobileMenu')" @click="leave">
+        <template v-for="item in navItems" :key="item.to">
+          <NavLink
+            :as="NuxtLink"
+            :to="item.to"
+            :active="route.path === item.to"
+            :class="
+              cn('font-semibold', isNavActive(item, route.path) ? 'text-accent-text' : 'text-fg')
+            "
+          >
+            <template #icon>
+              <component :is="NAV_ICONS[item.icon]" aria-hidden="true" />
+            </template>
+            {{ t(item.label) }}
+            <template v-if="item.badge" #trailing>
+              <Tag size="sm" :tone="item.badge.tone ?? 'accent'">{{ t(item.badge.label) }}</Tag>
+            </template>
+          </NavLink>
+          <LayoutNavPages v-if="item.pages" :item="item" :data="cards" />
+        </template>
 
         <PromotionNavItem
           v-for="(fill, index) in fills"
@@ -86,7 +75,7 @@
       </Stack>
     </template>
     <template #footer>
-      <LayoutSidebarFooter class="min-w-0 flex-1" />
+      <LayoutSidebarFooter class="min-w-0 flex-1 ps-2.5 pe-2" />
     </template>
   </Drawer>
 </template>

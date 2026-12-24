@@ -23,7 +23,7 @@
         ...route.query,
         page: undefined,
         page_size: undefined,
-        shelf: key === 'novel' ? undefined : key,
+        shelf: key,
       },
     })
   }
