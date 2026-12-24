@@ -23,7 +23,7 @@ export const review = {
     deleted: '内容已被管理员删除',
     reported: '内容因举报被下架',
     manual_review: '自动审核已通过，按规则转人工复核',
-    risk_hit: '命中风控规则「{rule}」',
+    risk_hit: '检测到异常行为：{rule}',
     risk_denied: '账号未通过风险判定',
   },
   discovery: {

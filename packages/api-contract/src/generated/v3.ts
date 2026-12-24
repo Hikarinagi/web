@@ -1637,22 +1637,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v3/admin/integrity/cases": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["IntegrityCaseController_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v3/admin/integrity/cases/appeal/{id}/decide": {
         parameters: {
             query?: never;
@@ -1663,86 +1647,6 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["IntegrityCaseController_appeal"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/integrity/cases/content/retry-failed": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["IntegrityCaseController_retryFailed"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/integrity/cases/content/{id}/decide": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["IntegrityCaseController_content"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/integrity/cases/counts": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["IntegrityCaseController_counts"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/integrity/cases/hit/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["IntegrityCaseController_hitDetail"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/integrity/cases/hit/{id}/accounts": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["IntegrityCaseController_hitAccounts"];
-        put?: never;
-        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1765,22 +1669,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v3/admin/integrity/cases/next": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["IntegrityCaseController_next"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v3/admin/integrity/cases/report/{id}/decide": {
         parameters: {
             query?: never;
@@ -1797,22 +1685,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v3/admin/integrity/cases/report/{id}/epub-version": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["IntegrityCaseController_epubVersion"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v3/admin/integrity/cases/shared/{id}/decide": {
         parameters: {
             query?: never;
@@ -1823,22 +1695,6 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["IntegrityCaseController_shared"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/integrity/cases/{kind}/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["IntegrityCaseController_detail"];
-        put?: never;
-        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1877,6 +1733,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/integrity/contents/counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityContentController_counts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/integrity/contents/{type}/{id}": {
         parameters: {
             query?: never;
@@ -1893,6 +1765,246 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/admin/integrity/files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityFileController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/files/counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityFileController_counts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/files/epub/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityFileController_epub"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/files/epub/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["IntegrityFileController_approveEpub"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/files/epub/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["IntegrityFileController_rejectEpub"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/files/epub/{id}/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["IntegrityFileController_removeEpub"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/files/epub/{id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["IntegrityFileController_reviewEpub"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/files/manga/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityFileController_manga"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/files/manga/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["IntegrityFileController_approveManga"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/files/manga/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["IntegrityFileController_rejectManga"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/files/manga/{id}/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["IntegrityFileController_removeManga"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/files/manga/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["IntegrityFileController_restoreManga"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/files/manga/{id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["IntegrityFileController_reviewManga"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/files/report/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityFileController_report"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/files/report/{id}/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["IntegrityFileController_decideReport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/admin/integrity/people": {
         parameters: {
             query?: never;
@@ -1900,7 +2012,23 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["IntegrityPersonController_search"];
+        get: operations["IntegrityPersonController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/people/counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityPersonController_counts"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1957,54 +2085,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v3/admin/integrity/people/{accountId}/contents": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["IntegrityPersonController_contents"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/integrity/people/{accountId}/events": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["IntegrityPersonController_events"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/integrity/people/{accountId}/hits": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["IntegrityPersonController_hits"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v3/admin/integrity/people/{accountId}/records": {
         parameters: {
             query?: never;
@@ -2013,38 +2093,6 @@ export interface paths {
             cookie?: never;
         };
         get: operations["IntegrityPersonController_records"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/integrity/records": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["IntegrityRecordController_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/integrity/records/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["IntegrityRecordController_detail"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2094,6 +2142,22 @@ export interface paths {
         };
         get: operations["IntegrityRuleController_disposition"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/rules/limits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityRuleController_limits"];
+        put: operations["IntegrityRuleController_setLimits"];
         post?: never;
         delete?: never;
         options?: never;
@@ -2285,6 +2349,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["IntegrityRuleController_promotion"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/integrity/todo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IntegrityTodoController_counts"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3573,70 +3653,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v3/admin/novel-source/epub-reviews": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminEpubReviewController_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/novel-source/epub-reviews/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminEpubReviewController_detail"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/novel-source/epub-reviews/{id}/approve": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminEpubReviewController_approve"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/novel-source/epub-reviews/{id}/reject": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminEpubReviewController_reject"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v3/admin/novel-source/epubs": {
         parameters: {
             query?: never;
@@ -4613,22 +4629,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v3/admin/reader/manga/policy": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminMangaReaderController_get"];
-        put: operations["AdminMangaReaderController_update"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v3/admin/reader/novel/policy": {
         parameters: {
             query?: never;
@@ -5055,22 +5055,6 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["AdminUploadController_upload"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/users": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminUserController_list"];
-        put?: never;
-        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -18691,29 +18675,6 @@ export interface components {
             /** @enum {string} */
             status: "ACTIVE" | "INACTIVE" | "BANNED";
         };
-        AdminUserItemDto: {
-            /** @description Avatar */
-            avatar: components["schemas"]["MediaAssetDto"] | null;
-            /** Format: date-time */
-            created_at: string;
-            /** @description Badges worn now */
-            equipped_badges: components["schemas"]["EquippedBadgeDto"][];
-            /** @description Avatar frame worn now */
-            equipped_frame: components["schemas"]["EquippedFrameDto"] | null;
-            /** @description User ID */
-            id: number;
-            /** @description Username */
-            name: string;
-            /** @description Nickname */
-            nickname: string | null;
-            /**
-             * @description User role
-             * @enum {string}
-             */
-            role: "USER" | "ADMIN" | "SUPER_ADMIN";
-            /** @enum {string} */
-            status: "ACTIVE" | "INACTIVE" | "BANNED";
-        };
         AgentDefaultDto: {
             /** @enum {string} */
             action: "CHANGE" | "WITHDRAW" | "CREATE" | "MERGE" | "DELETE" | "WITHDRAW_INCLUSION" | "MOVE_WORK" | "FETCH";
@@ -24157,7 +24118,6 @@ export interface components {
         };
         DownloadPolicyDto: {
             card_price: number;
-            daily_bytes_limit: number;
             file_max_bytes: number;
             manga_band_size: number;
             manifest_ttl_seconds: number;
@@ -24968,15 +24928,8 @@ export interface components {
             /** @description File sha256 */
             epub_sha: string | null;
         };
-        EpubReportVersionDto: {
-            /**
-             * @description Which version to keep: current keeps the current file and rejects the report; reported rolls back to the reported file; none keeps neither and takes it down
-             * @enum {string}
-             */
-            keep: "current" | "reported" | "none";
-            /** @description Handling note */
-            process_comments?: string;
-        };
+        /** @enum {string} */
+        EpubReportReason: "MISSING" | "WRONG_VOLUME" | "BUNDLE" | "JAPANESE_ORIGINAL" | "MACHINE_TRANSLATION" | "CORRUPT" | "OTHER";
         EpubReportVersionsDto: {
             /** @description Current file of the volume */
             current: components["schemas"]["EpubReportCurrentFileDto"];
@@ -25060,44 +25013,6 @@ export interface components {
             series: components["schemas"]["EpubResourceSeriesDto"];
             volume_number: number | null;
         };
-        EpubReviewDetailDto: {
-            /** @description Temporary download address of the candidate EPUB (valid for 15 minutes) for the reviewer to inspect */
-            candidate_url: string | null;
-            confidence: number | null;
-            /** Format: date-time */
-            created_at: string;
-            /** @description Temporary download address of the live EPUB */
-            current_url: string | null;
-            /** Format: date-time */
-            decided_at: string | null;
-            failure: string | null;
-            id: number;
-            reasons: string[];
-            reviewer: components["schemas"]["UserRefDto"] | null;
-            /** @enum {string} */
-            status: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED" | "HELD";
-            submitter: components["schemas"]["UserRefDto"];
-            volume: components["schemas"]["EpubReviewDetailVolumeDto"];
-        };
-        EpubReviewDetailVolumeDto: {
-            id: number;
-            title: string;
-            volume_number: number | null;
-        };
-        EpubReviewItemDto: {
-            confidence: number | null;
-            /** Format: date-time */
-            created_at: string;
-            /** Format: date-time */
-            decided_at: string | null;
-            id: number;
-            reasons: string[];
-            reviewer: components["schemas"]["UserRefDto"] | null;
-            /** @enum {string} */
-            status: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED" | "HELD";
-            submitter: components["schemas"]["UserRefDto"];
-            volume: components["schemas"]["EpubReviewVolumeDto"];
-        };
         EpubReviewSummaryDto: {
             /** Format: date-time */
             created_at: string;
@@ -25105,10 +25020,6 @@ export interface components {
             reasons: string[];
             /** @enum {string} */
             status: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED";
-        };
-        EpubReviewVolumeDto: {
-            id: number;
-            title: string;
         };
         EpubUploadLimitsDto: {
             /** @description Max epub upload size in bytes (server-enforced) */
@@ -26591,31 +26502,6 @@ export interface components {
         InstantResponseDto: {
             groups: components["schemas"]["InstantGroupDto"][];
         };
-        IntegrityAccountDto: {
-            /** @description Avatar */
-            avatar: components["schemas"]["MediaAssetDto"] | null;
-            /**
-             * Format: date-time
-             * @description When the account registered
-             */
-            created_at: string;
-            /** @description Badges worn now */
-            equipped_badges: components["schemas"]["EquippedBadgeDto"][];
-            /** @description Avatar frame worn now */
-            equipped_frame: components["schemas"]["EquippedFrameDto"] | null;
-            /** @description User ID */
-            id: number;
-            /** @description Username */
-            name: string;
-            /** @description Nickname */
-            nickname: string | null;
-            /**
-             * @description User role
-             * @enum {string}
-             */
-            role: "USER" | "ADMIN" | "SUPER_ADMIN";
-            status: components["schemas"]["UserStatus"];
-        };
         IntegrityActionCountDto: {
             action: components["schemas"]["RiskEnforcementAction"];
             count: number;
@@ -26627,92 +26513,23 @@ export interface components {
             upheld: boolean;
         };
         /**
-         * @description Kind of wrongdoing; required to ban, and settles what becomes of what the accounts left behind: SPAM voids their content; MULTI_ACCOUNT, RING and MASS_SIGNUP void their ratings, favourites, likes and other signals; under any other kind content stays and signals stop counting
+         * @description Kind of wrongdoing; required to ban, and settles what becomes of what the accounts left behind: SPAM voids their content; MULTI_ACCOUNT, RING and MASS_SIGNUP void their ratings, favourites, likes and other signals; under any other kind content stays unless remove_contents is set, and signals stop counting
          * @enum {string}
          */
         IntegrityBanCategory: "SPAM" | "MULTI_ACCOUNT" | "RING" | "MASS_SIGNUP" | "SCRAPING" | "AUTOMATION" | "SEXUAL" | "ABUSE" | "VANDALISM" | "MANUAL";
-        IntegrityCaseBriefDto: {
-            /** @description Number of accounts of the person */
-            account_count: number;
-            /** @description Account of the person the case is about */
-            account_id: number;
-            /** @description Accounts of the person, oldest first, at most 200 */
-            accounts: components["schemas"]["IntegrityPersonAccountDto"][];
-            /** @description Where the person stands for every capability: the worst any of its accounts has */
-            capabilities: components["schemas"]["RiskCapabilityDto"][];
-            /** @description Scores of the unexpired evidence of the person by category, counted or not */
-            categories: components["schemas"]["RiskCategoryScoreDto"][];
-            /** @description Past enforcements on the person and its content by action, superseded ones aside */
-            enforced: components["schemas"]["IntegrityActionCountDto"][];
-            /** @description Unexpired evidence on every account of the person, latest first */
-            evidence: components["schemas"]["RiskEvidenceDto"][];
-            principal_id: number | null;
-            /** @description Reports filed against the person or its content */
-            reported: number;
-            standing: components["schemas"]["RiskPrincipalStanding"];
-            /** @description MEMBER_BANNED lasts while a linked account is banned; MANUAL lasts until an admin lifts it */
-            standing_reason: components["schemas"]["RiskPrincipalReason"] | null;
-        };
-        IntegrityCaseClosedDto: {
-            /** Format: date-time */
-            at: string | null;
-            /** @description Admin who decided it; null when the system did */
-            by: components["schemas"]["UserRefDto"] | null;
-            /** @description Note left with the decision */
-            note: string | null;
-            outcome: components["schemas"]["IntegrityCaseOutcome"];
-        };
-        IntegrityCaseCountsDto: {
-            appeal: number;
-            content: number;
-            /** @description Reviews that failed and were followed by no other; a fault of the system, so not listed as cases */
-            failed: number;
-            hit: number;
-            report: number;
-            shared: number;
-        };
         IntegrityCaseDecidedDto: {
             /** @description Accounts of a hit the decision could not be carried out on */
             failed: number[];
-            /** @description Id within its kind: a review, an appeal, a hit, a person for a shared identifier, and for reports the earliest one of the case, written epub-<id> when it is about an EPUB file */
+            /** @description Id it was decided by: of a report, written epub-<id> when it is about an EPUB file, of an appeal, of a hit, or of the person for a shared identifier */
             id: string;
-            kind: components["schemas"]["IntegrityCaseKind"];
-            /** @description Case to open next; null when none is left */
-            next: components["schemas"]["IntegrityCaseRefDto"] | null;
+            kind: components["schemas"]["IntegrityPersonMatterKind"];
             /** @description Accounts a dismissed hit had banned; dismissing does not lift a ban, so they stay banned until unbanned */
             still_banned: number[];
-        };
-        IntegrityCaseDetailDto: {
-            appeal: components["schemas"]["AppealAdminItemDto"] | null;
-            /** @description How it was decided; null while it is open */
-            closed: components["schemas"]["IntegrityCaseClosedDto"] | null;
-            /** @description The content itself with its surroundings; null when the case is about none or the content no longer exists */
-            content: components["schemas"]["IntegrityContentBodyDto"] | null;
-            /** @description The reported file and the current one, for reports of an EPUB file */
-            epub: components["schemas"]["EpubReportVersionsDto"] | null;
-            hit: components["schemas"]["IntegrityCaseHitDto"] | null;
-            /** @description Id within its kind: a review, an appeal, a hit, a person for a shared identifier, and for reports the earliest one of the case, written epub-<id> when it is about an EPUB file */
-            id: string;
-            kind: components["schemas"]["IntegrityCaseKind"];
-            /** @description Whether the case still waits for a decision */
-            open: boolean;
-            person: components["schemas"]["IntegrityCaseBriefDto"] | null;
-            /** @description Reports of the same object, latest first, at most 50 */
-            reports: components["schemas"]["ReportItemDto"][];
-            /** @description The review waiting for a decision, for a content case */
-            review: components["schemas"]["ModerationRecordItemDto"] | null;
-            /** @description Other reviews of the same content, latest first, at most 50 */
-            reviews: components["schemas"]["ModerationRecordItemDto"][];
-            shared: components["schemas"]["IntegrityCaseSharedDto"] | null;
-            subject: components["schemas"]["IntegrityCaseSubjectDto"];
-            /** Format: date-time */
-            waiting_since: string;
-            why: components["schemas"]["IntegrityCaseWhyDto"];
         };
         IntegrityCaseHitDto: {
             /** @description Number of accounts linked to the hit */
             account_count: number;
-            /** @description First 50 accounts; the rest are served by the accounts of the hit */
+            /** @description First 50 accounts of the hit */
             accounts: components["schemas"]["RiskHitAccountDto"][];
             /** @description Consequences currently in force; null if none were ever applied */
             applied: components["schemas"]["RiskAppliedDto"] | null;
@@ -26755,38 +26572,6 @@ export interface components {
             /** Format: date-time */
             updated_at: string;
         };
-        IntegrityCaseItemDto: {
-            /** @description Id within its kind: a review, an appeal, a hit, a person for a shared identifier, and for reports the earliest one of the case, written epub-<id> when it is about an EPUB file */
-            id: string;
-            kind: components["schemas"]["IntegrityCaseKind"];
-            /** @description Null when the case names no account, or the account is gone */
-            person: components["schemas"]["IntegrityCasePersonDto"] | null;
-            subject: components["schemas"]["IntegrityCaseSubjectDto"];
-            /** Format: date-time */
-            waiting_since: string;
-            /** @description Why somebody has to look: the field of the kind of the case, the others null */
-            why: components["schemas"]["IntegrityCaseWhyDto"];
-        };
-        /** @enum {string} */
-        IntegrityCaseKind: "content" | "report" | "appeal" | "hit" | "shared";
-        IntegrityCaseNextDto: {
-            /** @description First case after the given one, from the top again past the last; null when none */
-            next: components["schemas"]["IntegrityCaseRefDto"] | null;
-        };
-        /** @enum {string} */
-        IntegrityCaseOutcome: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED" | "HELD" | "RESOLVED" | "UPHELD" | "DENIED" | "OPEN" | "CONFIRMED" | "DISMISSED";
-        IntegrityCasePersonDto: {
-            /** @description Author of the content, uploader of a reported file, person appealing, or the account a hit names; the first of them when it names several */
-            account: components["schemas"]["UserRefDto"];
-            principal_id: number | null;
-            /** @description Where the person stands for the capability: new, registered lately and without any evidence; normal; watch and restricted, by the score or because an account of the person is banned or an admin restricted it; banned, the account itself is banned */
-            publish_tier: components["schemas"]["RiskTier"];
-        };
-        IntegrityCaseRefDto: {
-            /** @description Id within its kind: a review, an appeal, a hit, a person for a shared identifier, and for reports the earliest one of the case, written epub-<id> when it is about an EPUB file */
-            id: string;
-            kind: components["schemas"]["IntegrityCaseKind"];
-        };
         IntegrityCaseSharedDto: {
             /** @description Accounts of the person altogether */
             accounts: number;
@@ -26805,36 +26590,28 @@ export interface components {
             last_seen_at: string | null;
             value: string;
         };
-        IntegrityCaseSubjectDto: {
-            id: string;
-            link: components["schemas"]["IntegrityLinkDto"] | null;
-            /** @description Title or start of the text */
-            text: string | null;
-            /** @description What the case is about: a kind of content, user, epub, the subject kind of a hit, or the kind of an identifier */
-            type: string;
-        };
-        IntegrityCaseWhyDto: {
-            appeal: components["schemas"]["IntegrityWhyAppealDto"] | null;
-            content: components["schemas"]["IntegrityWhyContentDto"] | null;
-            hit: components["schemas"]["IntegrityWhyHitDto"] | null;
-            report: components["schemas"]["IntegrityWhyReportDto"] | null;
-            shared: components["schemas"]["IntegrityWhySharedDto"] | null;
-        };
         /**
-         * @description remove takes the content down and restore puts it back; delete marks it deleted and undelete takes the mark off; pin and unpin apply to posts and articles; purge erases it for good and needs integrity.contents.purge. A project takes only remove and restore
+         * @description approve makes the content public and remove takes it down, and both settle everything open about it: approve finds the reports wrong and the appeals right, passes the latest review and puts back what was taken down; remove finds the reports right and the appeals wrong, and rejects a review without a verdict. For a public user_profile or user_image, remove clears the fields that still hold what was submitted. review sends the content to the automatic review again; delete marks it deleted and undelete takes the mark off; pin and unpin apply to posts and articles; purge erases it for good and needs integrity.contents.purge. A project takes only approve and remove
          * @enum {string}
          */
-        IntegrityContentAction: "remove" | "restore" | "delete" | "undelete" | "pin" | "unpin" | "purge";
+        IntegrityContentAction: "approve" | "remove" | "review" | "delete" | "undelete" | "pin" | "unpin" | "purge";
         IntegrityContentActionDto: {
-            /** @description remove takes the content down and restore puts it back; delete marks it deleted and undelete takes the mark off; pin and unpin apply to posts and articles; purge erases it for good and needs integrity.contents.purge. A project takes only remove and restore */
+            /** @description approve makes the content public and remove takes it down, and both settle everything open about it: approve finds the reports wrong and the appeals right, passes the latest review and puts back what was taken down; remove finds the reports right and the appeals wrong, and rejects a review without a verdict. For a public user_profile or user_image, remove clears the fields that still hold what was submitted. review sends the content to the automatic review again; delete marks it deleted and undelete takes the mark off; pin and unpin apply to posts and articles; purge erases it for good and needs integrity.contents.purge. A project takes only approve and remove */
             action: components["schemas"]["IntegrityContentAction"];
+            /** @description Kind of wrongdoing to file a removal under; left out takes it from the reports or the review when there is one */
+            category?: components["schemas"]["ModerationCategory"] | null;
             /** @description Up to 100 contents */
             items: components["schemas"]["IntegrityContentRefDto"][];
-            /** @description Why; kept on the record, and sent to the author when the content is removed or deleted */
+            /** @description Why; kept on the record, sent to the author when the content is removed or deleted, and to whoever appealed when an appeal is settled */
             reason?: string | null;
         };
+        IntegrityContentAppealDto: {
+            id: number;
+            /** @description What the person wrote */
+            reason: string;
+        };
         IntegrityContentBodyDto: {
-            /** @description What a submitted change of a profile or a collection would replace; empty for any other content */
+            /** @description What the latest submission of a profile, or an undecided change of a collection, puts in place of what; both values are the same once it is in place, and it is empty for any other content */
             changes: components["schemas"]["IntegrityContentChangeDto"][];
             context: components["schemas"]["ContentContextDto"] | null;
             /** @description Whether the author or an admin deleted it */
@@ -26849,6 +26626,8 @@ export interface components {
             text: string | null;
             title: string | null;
         };
+        /** @enum {string} */
+        IntegrityContentCategoryFilter: "SPAM" | "SEXUAL" | "ABUSE" | "LOW_QUALITY" | "none";
         IntegrityContentChangeDto: {
             /** @description Value submitted */
             after: string | null;
@@ -26859,68 +26638,97 @@ export interface components {
             /** @description Whether both values are image addresses */
             image: boolean;
         };
-        IntegrityContentDecisionDto: {
-            category?: components["schemas"]["ModerationCategory"] | null;
-            /** @enum {string} */
-            decision: "pass" | "reject";
-            /** @description Reason sent to the author as written when rejecting; omitted sends the reasons of the model */
-            reason?: string | null;
-            /** @description Severity when rejecting; omitted keeps what the model said, or minor */
-            severity?: components["schemas"]["ModerationSeverity"];
+        /** @enum {string} */
+        IntegrityContentConfidence: "low" | "high";
+        IntegrityContentCountDto: {
+            /** @description A kind and state without any content is left out */
+            count: number;
+            state: components["schemas"]["IntegrityContentState"];
+            type: components["schemas"]["IntegrityContentType"];
         };
         IntegrityContentDetailDto: {
+            /** @description Appeals about the content, latest first, at most 50 */
+            appeals: components["schemas"]["AppealAdminItemDto"][];
+            /**
+             * Format: date-time
+             * @description When the earliest open report, appeal or undecided review came for todo; when it was decided for rejected and removed; when it was published or submitted for any other state
+             */
+            at: string;
             author: components["schemas"]["UserRefDto"] | null;
             body: components["schemas"]["IntegrityContentBodyDto"];
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When it was published, or submitted for a profile
+             */
             created_at: string;
             deleted: boolean;
             effect: components["schemas"]["RiskEffect"] | null;
             /** @description Enforcements on the content, latest first, at most 50 */
             enforcements: components["schemas"]["RiskEnforcementDto"][];
+            /** @description Id of the content; the account for user_profile and user_image */
             id: number;
-            /** @description First picture of a comment, a post or an emoji set, or the cover of an article or of the work a project is for; null for any other kind or without one */
-            image: string | null;
+            /** @description Pictures of the content with their ratings: those of a comment, a post or an emoji set, the cover of an article or of the work a project is for, or the submitted avatar and banners of user_image. A list carries only the first, a detail all of them */
+            images: components["schemas"]["ScoredMediaAssetDto"][];
             link: components["schemas"]["IntegrityLinkDto"] | null;
             pinned: boolean;
             /** @description Reports of the content, latest first, at most 50 */
-            reports: components["schemas"]["ReportItemDto"][];
+            reports: components["schemas"]["IntegrityReportItemDto"][];
             /** @description Reviews of the content, latest first, at most 50 */
             reviews: components["schemas"]["ModerationRecordItemDto"][];
-            /** @description Title or start of the text; null for a rating without text */
+            /** @description todo, waiting for a decision; reviewing, in the automatic review; rejected, turned down by it; public; removed, taken down; deleted */
+            state: components["schemas"]["IntegrityContentState"];
+            /** @description Start of the text; for user_profile, the submitted nickname, bio and signature; null without any */
             text: string | null;
             /** @description Effect of the text of a rating, judged apart from its score; null for any other kind */
             text_effect: components["schemas"]["RiskEffect"] | null;
+            /** @description Title or name, shortened; null for a kind without one */
+            title: string | null;
             type: components["schemas"]["IntegrityContentType"];
+            why: components["schemas"]["IntegrityContentWhyDto"];
         };
         IntegrityContentItemDto: {
+            /**
+             * Format: date-time
+             * @description When the earliest open report, appeal or undecided review came for todo; when it was decided for rejected and removed; when it was published or submitted for any other state
+             */
+            at: string;
             author: components["schemas"]["UserRefDto"] | null;
-            /** Format: date-time */
-            created_at: string;
-            deleted: boolean;
-            effect: components["schemas"]["RiskEffect"] | null;
+            /** @description Id of the content; the account for user_profile and user_image */
             id: number;
-            /** @description First picture of a comment, a post or an emoji set, or the cover of an article or of the work a project is for; null for any other kind or without one */
-            image: string | null;
+            /** @description Pictures of the content with their ratings: those of a comment, a post or an emoji set, the cover of an article or of the work a project is for, or the submitted avatar and banners of user_image. A list carries only the first, a detail all of them */
+            images: components["schemas"]["ScoredMediaAssetDto"][];
             link: components["schemas"]["IntegrityLinkDto"] | null;
             pinned: boolean;
-            /** @description Title or start of the text; null for a rating without text */
+            /** @description todo, waiting for a decision; reviewing, in the automatic review; rejected, turned down by it; public; removed, taken down; deleted */
+            state: components["schemas"]["IntegrityContentState"];
+            /** @description Start of the text; for user_profile, the submitted nickname, bio and signature; null without any */
             text: string | null;
-            /** @description Effect of the text of a rating, judged apart from its score; null for any other kind */
-            text_effect: components["schemas"]["RiskEffect"] | null;
+            /** @description Title or name, shortened; null for a kind without one */
+            title: string | null;
             type: components["schemas"]["IntegrityContentType"];
+            why: components["schemas"]["IntegrityContentWhyDto"];
         };
         IntegrityContentRefDto: {
+            /** @description Id of the content; the account for user_profile and user_image */
             id: number;
             type: components["schemas"]["IntegrityContentType"];
+        };
+        IntegrityContentReportsDto: {
+            /** @description People with an open report of it; several accounts of one person count once */
+            people: number;
+            /** @description Reasons they gave, the most given first */
+            reasons: components["schemas"]["ReportReason"][];
         };
         IntegrityContentResultDto: {
             /**
-             * @description Business code of the failure; null when the action was done
+             * @description Business code of the failure; null when the action was done. COMMON_CONFLICT says the content already is as the action would leave it, or is in a state the action does not apply to
              * @enum {string|null}
              */
             code: "COMMON_BAD_REQUEST" | "COMMON_VALIDATION_FAILED" | "COMMON_UNEXPECTED_ERROR" | "COMMON_NOT_FOUND" | "COMMON_CONFLICT" | "COMMON_RATE_LIMITED" | "COMMON_SERVICE_UNAVAILABLE" | "SITE_MAINTENANCE" | "COMMON_NOT_IMPLEMENTED" | "AUTH_UNAUTHENTICATED" | "AUTH_FORBIDDEN" | "AUTH_ADMIN_ONLY" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_INVALID_CREDENTIALS" | "AUTH_REFRESH_TOKEN_EXPIRED" | "AUTH_REFRESH_TOKEN_INVALID" | "AUTH_REFRESH_TOKEN_REUSED" | "AUTH_FAMILY_BLOCKED" | "AUTH_VERIFICATION_CODE_EXPIRED" | "AUTH_VERIFICATION_CODE_INVALID" | "AUTH_VERIFICATION_CODE_TOO_FREQUENT" | "AUTH_VERIFICATION_TOKEN_EXPIRED" | "AUTH_VERIFICATION_TOKEN_INVALID" | "USER_NOT_FOUND" | "USER_EMAIL_ALREADY_USED" | "USER_EMAIL_DOMAIN_NOT_ALLOWED" | "USER_NAME_ALREADY_USED" | "USER_NAME_CHANGED_ONCE" | "USER_INVALID_PASSWORD" | "USER_NOT_VERIFIED" | "USER_BANNED" | "USER_REGISTER_CLOSED" | "REVIEW_GROUP_APPLICATION_NOT_FOUND" | "REVIEW_GROUP_APPLICATION_PENDING_EXISTS" | "REVIEW_GROUP_APPLICATION_ALREADY_MEMBER" | "REVIEW_GROUP_APPLICATION_NOT_PENDING" | "CHECK_IN_ALREADY_DONE" | "CHECK_IN_MAKE_UP_LIMIT_REACHED" | "CHECK_IN_INSUFFICIENT_POINTS" | "CHECK_IN_MAKE_UP_OUT_OF_WINDOW" | "CHECK_IN_MAKE_UP_CARD_UNAVAILABLE" | "CHECK_IN_MAKE_UP_CARD_PURCHASE_LIMIT_REACHED" | "TELEGRAM_NOT_LINKED" | "TELEGRAM_ALREADY_LINKED" | "TELEGRAM_CODE_INVALID" | "TELEGRAM_CODE_EXPIRED" | "TELEGRAM_CODE_TOO_FREQUENT" | "FAVORITE_COLLECTION_NOT_FOUND" | "FAVORITE_COLLECTION_ALREADY_EXISTS" | "FAVORITE_COLLECTION_NOT_OWNER" | "FAVORITE_COLLECTION_DEFAULT_NOT_ALLOW_DELETE" | "FAVORITE_ITEM_NOT_FOUND" | "DECORATION_NOT_FOUND" | "DECORATION_UNAVAILABLE" | "DECORATION_NOT_PURCHASABLE" | "DECORATION_ALREADY_OWNED" | "DECORATION_NOT_OWNED" | "DECORATION_INSUFFICIENT_POINTS" | "CONDITION_PRESET_NOT_FOUND" | "CONDITION_PRESET_IN_USE" | "GALGAME_NOT_FOUND" | "GALGAME_DOWNLOAD_SOURCE_UNAVAILABLE" | "LIGHT_NOVEL_NOT_FOUND" | "MANGA_NOT_FOUND" | "MANGA_CHAPTER_NOT_FOUND" | "VOLUME_NOT_FOUND" | "TAG_NOT_FOUND" | "TAG_NOT_ALLOWED" | "PERSON_NOT_FOUND" | "PRODUCER_NOT_FOUND" | "CHARACTER_NOT_FOUND" | "WIKI_RESOURCE_MERGED" | "WIKI_MERGE_UNDO_NOT_FOUND" | "WIKI_MERGE_UNDO_UNAVAILABLE" | "WIKI_ENTRY_NOT_FOUND" | "WIKI_STATEMENT_NOT_FOUND" | "WIKI_EDIT_CONFLICT" | "WIKI_CONSTRAINT_VIOLATED" | "WIKI_ENTRY_PROTECTED" | "WIKI_REVERT_UNAVAILABLE" | "WIKI_TASK_NOT_FOUND" | "WIKI_TASK_STOPPED" | "WIKI_TASK_SCOPE" | "WIKI_TASK_IN_USE" | "WIKI_BASIS_REQUIRED" | "WIKI_BOT_NOT_FOUND" | "WIKI_BOT_AMBIGUOUS" | "WIKI_BOT_BUSY" | "WIKI_BOT_BUDGET_SPENT" | "WIKI_TASK_IDLE" | "WIKI_RUN_NOT_FOUND" | "WIKI_RUN_ENDED" | "WIKI_RUN_MESSAGE_DELIVERED" | "WIKI_RUN_ATTACHMENT_GONE" | "WIKI_RUN_TITLE_FIXED" | "WIKI_RUN_REQUEST_NOT_FOUND" | "WIKI_RUN_REQUEST_SETTLED" | "WIKI_PERMISSION_NOT_FOUND" | "WIKI_MEMORY_NOT_FOUND" | "WIKI_MEMORY_EXISTS" | "WIKI_MEMORY_QUOTE_NOT_FOUND" | "WIKI_PERMISSION_INVALID" | "WIKI_RUN_RUNNING" | "WIKI_NOTE_NOT_FOUND" | "WIKI_LEAD_NOT_FOUND" | "WIKI_LEAD_SETTLED" | "ARTICLE_NOT_FOUND" | "POST_NOT_FOUND" | "POLL_NOT_FOUND" | "POLL_CLOSED" | "POLL_OPTION_INVALID" | "POLL_MULTIPLE_NOT_ALLOWED" | "POLL_LOCKED" | "POLL_VOTE_LOCKED" | "POLL_MAX_CHOICES" | "LOTTERY_NOT_FOUND" | "LOTTERY_NOT_OPEN" | "LOTTERY_CONDITION_UNMET" | "LOTTERY_LOCKED" | "LOTTERY_PUBLISH_BLOCKED" | "LOTTERY_STATE_INVALID" | "LOTTERY_PRIZE_NOT_FOUND" | "LOTTERY_CLAIM_CLOSED" | "LOTTERY_ACCOUNT_CHANGED" | "LOTTERY_INELIGIBLE" | "LOTTERY_POST_TAKEN" | "LOTTERY_ARTICLE_TAKEN" | "LOTTERY_REFERENCE_INVALID" | "LOTTERY_HOME_LOCKED" | "LOTTERY_BEACON_UNAVAILABLE" | "PROMOTION_SLOT_TAKEN" | "PROMOTION_IN_USE" | "PROMOTION_REFERENCE_INVALID" | "PROMOTION_RENDER_UNAVAILABLE" | "COMMENT_NOT_FOUND" | "COMMENT_THREAD_NOT_FOUND" | "COMMENT_EDIT_WINDOW_CLOSED" | "COMMENT_ATTACHMENT_LIMIT_EXCEEDED" | "COMMENT_PARENT_INVALID" | "REPORT_ALREADY_PENDING" | "APPEAL_ALREADY_SUBMITTED" | "APPEAL_SELF_REVIEW" | "APPEAL_ALREADY_DECIDED" | "SECTION_NOT_FOUND" | "TOPIC_NOT_FOUND" | "EMOJI_SET_NOT_FOUND" | "EMOJI_SET_NAME_TAKEN" | "EMOJI_SET_LIMIT_EXCEEDED" | "EMOJI_SET_NOT_SUBSCRIBABLE" | "EMOJI_LIMIT_EXCEEDED" | "EMOJI_NAME_TAKEN" | "MEDIA_NOT_FOUND" | "MEDIA_IN_USE" | "MEDIA_SCAN_ALREADY_RUNNING" | "MANGA_DOWNLOAD_CHANGED" | "MANGA_DOWNLOAD_UNAVAILABLE" | "DOWNLOAD_TASK_NOT_FOUND" | "DOWNLOAD_CONTENT_CHANGED" | "DOWNLOAD_FILE_TOO_LARGE" | "DOWNLOAD_DAILY_LIMITED" | "DOWNLOAD_UNAVAILABLE" | "READER_SESSION_EXPIRED" | "READER_FILE_CHANGED" | "READER_TRANSFER_LIMITED" | "READER_SESSION_LIMITED" | "READER_FILE_UNAVAILABLE" | "READER_FILE_UNREADABLE" | "DOWNLOAD_CARD_UNAVAILABLE" | "DOWNLOAD_COST_CHANGED" | "DOWNLOAD_INSUFFICIENT_POINTS" | "READER_EPUB_NOT_AVAILABLE" | "READER_BOOKMARK_NOT_FOUND" | "READER_ANNOTATION_NOT_FOUND" | "MODERATION_UNAVAILABLE" | "MODERATION_MALFORMED" | "MODERATION_IN_PROGRESS" | "EPUB_REVIEW_INVALID_FILE" | "EPUB_REVIEW_NOT_FOUND" | "EPUB_REPORT_FILE_SUPERSEDED" | "EPUB_REPORT_VERSION_UNAVAILABLE" | "CHANGE_REQUEST_NOT_FOUND" | "CHANGE_REQUEST_RESOURCE_NOT_FOUND" | "CHANGE_REQUEST_RESOURCE_UNSUPPORTED" | "CHANGE_REQUEST_RESOURCE_LOCKED" | "CHANGE_REQUEST_ALREADY_OPEN" | "CHANGE_REQUEST_INVALID_CHANGESET" | "CHANGE_REQUEST_NOT_OPEN" | "CHANGE_REQUEST_DUPLICATE_SUSPECTED" | "CHANGE_REQUEST_NOTHING_TO_CORRECT" | "REVISION_NOT_FOUND" | "REVISION_NOT_ROLLBACKABLE" | "REVISION_ROLLBACK_NOOP" | "PERMISSION_GROUP_NOT_FOUND" | "PERMISSION_GROUP_NAME_TAKEN" | "PERMISSION_GROUP_SYSTEM_READONLY" | "PERMISSION_KEY_INVALID" | "PERMISSION_ESCALATION_DENIED" | "PERMISSION_GROUP_MEMBER_EXISTS" | "PERMISSION_GROUP_MEMBER_NOT_FOUND" | "DEVELOPER_APP_LIMIT_EXCEEDED" | "TRANSLATION_TEAM_NOT_FOUND" | "TRANSLATION_TEAM_NAME_TAKEN" | "TRANSLATION_TEAM_MEMBER_EXISTS" | "TRANSLATION_TEAM_MEMBER_NOT_FOUND" | "TRANSLATION_TEAM_OWNER_LOCKED" | "NOVEL_PROJECT_NOT_FOUND" | "NOVEL_PROJECT_ALREADY_ACTIVE" | "NOVEL_PROJECT_NOT_EDITABLE" | "NOVEL_PROJECT_MEMBER_EXISTS" | "NOVEL_PROJECT_MEMBER_NOT_FOUND" | "NOVEL_PROJECT_EMPTY" | "NOVEL_PROJECT_UNFINISHED" | "NOVEL_PROJECT_IMPORT_INVALID" | "NOVEL_PROJECT_NOT_IN_REVIEW" | "NOVEL_CHAPTER_NOT_FOUND" | "NOVEL_SEGMENT_NOT_FOUND" | "NOVEL_SEGMENT_CONFLICT" | "NOVEL_SEGMENT_LOCKED" | "NOVEL_TRANSLATION_NOT_FOUND" | "NOVEL_TERM_NOT_FOUND" | "NOVEL_TERM_EXISTS" | "NOVEL_TRANSLATION_QA_FAILED" | "NOVEL_PROJECT_NOT_TRANSLATION" | "MANGA_PROJECT_NOT_FOUND" | "MANGA_PROJECT_ALREADY_ACTIVE" | "MANGA_PROJECT_NOT_EDITABLE" | "MANGA_PROJECT_MEMBER_EXISTS" | "MANGA_PROJECT_MEMBER_NOT_FOUND" | "MANGA_PROJECT_EMPTY" | "MANGA_PROJECT_UNFINISHED" | "MANGA_PROJECT_IMPORT_INVALID" | "MANGA_PROJECT_NOT_IN_REVIEW" | "MANGA_PROJECT_NOT_TRANSLATION" | "MANGA_PROJECT_TASKS_PENDING" | "MANGA_PROJECT_WITHDRAWN" | "MANGA_PROJECT_CONTENT_TAKEN" | "MANGA_PROJECT_NOT_HELD" | "MANGA_PROJECT_UNPLACED" | "MANGA_PAGE_TASK_NOT_FOUND" | "MANGA_PAGE_TASK_NOT_PENDING" | "MANGA_PROJECT_PAGE_NOT_FOUND" | "MANGA_TEXT_REGION_NOT_FOUND" | "MANGA_TEXT_REGION_CONFLICT" | "MANGA_TEXT_REGION_LOCKED" | "MANGA_REGION_TRANSLATION_NOT_FOUND" | "MANGA_PAGE_TASK_UNAVAILABLE" | "AI_CREDITS_INSUFFICIENT" | "AI_POINTS_INSUFFICIENT" | "AI_MODEL_UNAVAILABLE" | "AI_DEFAULT_MODEL_DELETE" | "CATALOG_CURSOR_EXPIRED" | "RISK_DENIED" | "RISK_CHALLENGE_REQUIRED" | "RISK_UNAVAILABLE" | "RISK_RULE_UNPROVEN" | "RISK_RULE_RETIRED" | null;
             done: boolean;
             id: number;
+            /** @description State the action left the content in, which after approve is still removed while its author may not publish; null when the action failed or erased the content */
+            state: components["schemas"]["IntegrityContentState"] | null;
             type: components["schemas"]["IntegrityContentType"];
         };
         IntegrityContentResultsDto: {
@@ -26928,7 +26736,33 @@ export interface components {
             results: components["schemas"]["IntegrityContentResultDto"][];
         };
         /** @enum {string} */
-        IntegrityContentType: "comment" | "post" | "article" | "galgame_rate" | "light_novel_rate" | "light_novel_volume_rate" | "manga_rate" | "topic" | "emoji_set" | "favorite_collection" | "manga_project" | "novel_project";
+        IntegrityContentSort: "new" | "confidence";
+        /**
+         * @description todo, waiting for a decision; reviewing, in the automatic review; rejected, turned down by it; public; removed, taken down; deleted
+         * @enum {string}
+         */
+        IntegrityContentState: "todo" | "reviewing" | "rejected" | "public" | "removed" | "deleted";
+        /** @enum {string} */
+        IntegrityContentType: "comment" | "post" | "article" | "galgame_rate" | "light_novel_rate" | "light_novel_volume_rate" | "manga_rate" | "topic" | "emoji_set" | "favorite_collection" | "user_profile" | "user_image" | "manga_project" | "novel_project";
+        IntegrityContentWhyDto: {
+            /** @description The earliest appeal still open; null without any */
+            appeal: components["schemas"]["IntegrityContentAppealDto"] | null;
+            /** @description Kind of wrongdoing the removal, or else the latest review, was filed under; null when under none */
+            category: components["schemas"]["ModerationCategory"] | null;
+            /** @description How sure the latest automatic review was, from 0 to 1; null when never reviewed or decided by an admin */
+            confidence: number | null;
+            /** @description Why the content is in its state: reported, somebody reported it and nobody has settled it; appealed, an appeal about it is open; undecided, the review could not decide; failed, the review broke down; rejected, the automatic review rejected it; rejected_by_admin, an admin rejected it in review; removed_by_admin, an admin took it down; removed_by_report, it was taken down on a report found right; author_limited, its author may not publish and it shows once the limit is lifted; author_banned, the ban of its author voids it. Null for content that is public, under review or deleted */
+            kind: components["schemas"]["IntegrityContentWhyKind"] | null;
+            /** @description Reasons of the removal, or else of the latest review; empty when the author, not the content, is the reason */
+            reasons: string[];
+            /** @description Reports still open; null without any */
+            reports: components["schemas"]["IntegrityContentReportsDto"] | null;
+        };
+        /**
+         * @description Why the content is in its state: reported, somebody reported it and nobody has settled it; appealed, an appeal about it is open; undecided, the review could not decide; failed, the review broke down; rejected, the automatic review rejected it; rejected_by_admin, an admin rejected it in review; removed_by_admin, an admin took it down; removed_by_report, it was taken down on a report found right; author_limited, its author may not publish and it shows once the limit is lifted; author_banned, the ban of its author voids it. Null for content that is public, under review or deleted
+         * @enum {string}
+         */
+        IntegrityContentWhyKind: "reported" | "appealed" | "undecided" | "failed" | "rejected" | "rejected_by_admin" | "removed_by_admin" | "removed_by_report" | "author_limited" | "author_banned";
         IntegrityDiscussionItemDto: {
             author: components["schemas"]["UserRefDto"] | null;
             /** Format: date-time */
@@ -26943,26 +26777,209 @@ export interface components {
             text: string;
         };
         IntegrityDispositionDto: {
-            /** @description Bans for these void the content of the account; other bans leave it up */
-            content_voided_by: components["schemas"]["RiskCategory"][];
-            effects: components["schemas"]["IntegrityTierEffectDto"][];
-            limits: components["schemas"]["IntegrityLimitDto"][];
-            /** @description What becomes of an action, by capability and by where the person stands for it */
-            matrix: components["schemas"]["IntegrityMatrixRowDto"][];
-            newcomer_pool_download_bytes: number;
-            newcomer_pool_manga_pages: number;
-            newcomer_pool_novel_volumes: number;
-            /** @description Days after sign-up a person draws on the newcomer pools */
-            pool_days: number;
+            /** @description Score of a capability from which a person is restricted for it: refused, and its content and signals held back */
             restrict_score: number;
-            scopes: components["schemas"]["IntegrityScopeDto"][];
             /** @description The rest of the policy, saved apart from the thresholds */
             settings: components["schemas"]["IntegritySettingsDto"];
-            /** @description Bans for these void the ratings, favourites, likes and other signals of the account; other bans stop counting them */
-            signals_voided_by: components["schemas"]["RiskCategory"][];
-            /** @description What the limits of a person under watch are multiplied by until it passes a challenge */
-            watch_factors: components["schemas"]["IntegrityWatchFactorsDto"];
+            /** @description Score of a capability from which a person is watched for it: asked to pass a challenge, and its content and signals shown but not counted */
             watch_score: number;
+        };
+        IntegrityDownloadLimitsDto: {
+            daily_bytes_limit: number;
+        };
+        IntegrityDownloadLimitsInputDto: {
+            daily_bytes_limit: number;
+        };
+        IntegrityEpubChecksDto: {
+            detected_language: components["schemas"]["IntegrityEpubLanguage"];
+            is_machine_translation: boolean | null;
+            /** @description Whether the text is that of the volume it was submitted for */
+            matches_target_volume: boolean | null;
+        };
+        IntegrityEpubComparisonDto: {
+            /** @description Table of contents of the other volume */
+            chapters: components["schemas"]["EpubChapterDto"][];
+            /** @description index of the shared chapters in the other volume */
+            other: number[];
+            /** @description index of the shared chapters in the current file */
+            own: number[];
+        };
+        IntegrityEpubFileDto: {
+            /**
+             * Format: date-time
+             * @description When it was submitted for a manga in todo or reviewing and an epub in reviewing; when the earliest open report came for a report in todo; when it was decided, published or taken down for anything else
+             */
+            at: string;
+            /** @description The submitted file; gone for a bundle turned down on submission and for files rejected before rejected files were kept, which can no longer be approved */
+            candidate: components["schemas"]["IntegrityStoredEpubDto"];
+            checks: components["schemas"]["IntegrityEpubChecksDto"] | null;
+            /** @description How sure the automatic review was, from 0 to 1 */
+            confidence: number | null;
+            /** @description Cover of the volume, or else of the work */
+            cover: components["schemas"]["ScoredMediaAssetDto"] | null;
+            /** Format: date-time */
+            created_at: string;
+            /** @description The file readers get now */
+            current: components["schemas"]["IntegrityStoredEpubDto"];
+            /** Format: date-time */
+            decided_at: string | null;
+            /** @description Error that broke the review down; null unless it failed */
+            failure: string | null;
+            /** @description Id of the submission; for report, of the earliest report of the file. The endpoints of a report take the id of any of them */
+            id: number;
+            /** @description Whether the submitted file is the one readers get now; only then can it be removed */
+            in_use: boolean;
+            /** @description manga, a submitted manga; epub, a submitted light novel file; report, the reports of one light novel file, gathered into one */
+            kind: components["schemas"]["IntegrityFileKind"];
+            /** @description Original title of the work for manga, of the volume for a light novel file */
+            original_title: string | null;
+            /** @description Pages submitted; null unless manga */
+            pages: number | null;
+            /** @description Where in the work it belongs: where it is filed, or else what the automatic check made of it; null when undetermined */
+            position: components["schemas"]["IntegrityFilePositionDto"] | null;
+            /** @description Reasons the review gave, whatever the state */
+            reasons: string[];
+            /** @enum {string} */
+            review: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED" | "HELD";
+            /** @description Admin who decided it */
+            reviewer: components["schemas"]["UserRefDto"] | null;
+            /** @description todo, waiting for a decision; reviewing, in the automatic review; rejected, turned down; passed, readable, or for report settled with a file in place; removed, taken down, or for report settled without a file in place */
+            state: components["schemas"]["IntegrityFileState"];
+            /** @description Title of the work, the Chinese one first */
+            title: string | null;
+            /** @description Who submitted it; for report, who reported it first */
+            user: components["schemas"]["UserRefDto"] | null;
+            volume: components["schemas"]["IntegrityNovelVolumeDto"];
+            why: components["schemas"]["IntegrityFileWhyDto"];
+        };
+        IntegrityEpubFindingDto: {
+            /** @description Chapter titles shared with volume; 0 without one */
+            common: number;
+            /** @description Chapters of the current file; null without a file or a known table of contents */
+            count: number | null;
+            /** @description What comparing the chapters of the current file with the other volumes of its set says: replaced, the file is no longer the reported one; bundle, it holds far more chapters than the others; duplicate, it shares its chapters with another volume; short, it holds far fewer; none, nothing stands out. The first that applies, in this order */
+            kind: components["schemas"]["IntegrityEpubFindingKind"];
+            /** @description Median number of chapters of the other volumes; null without any to compare */
+            median: number | null;
+            /** @description Other volumes whose table of contents is known */
+            siblings: number;
+            /** @description The volume that shares the most chapter titles, given whatever the kind; null when none shares enough. Titles of up to five characters and those found in three or more volumes are left out */
+            volume: components["schemas"]["IntegrityEpubVolumeRefDto"] | null;
+        };
+        /**
+         * @description What comparing the chapters of the current file with the other volumes of its set says: replaced, the file is no longer the reported one; bundle, it holds far more chapters than the others; duplicate, it shares its chapters with another volume; short, it holds far fewer; none, nothing stands out. The first that applies, in this order
+         * @enum {string}
+         */
+        IntegrityEpubFindingKind: "replaced" | "bundle" | "duplicate" | "short" | "none";
+        /** @enum {string} */
+        IntegrityEpubLanguage: "chinese" | "japanese" | "mixed" | "other";
+        IntegrityEpubVolumeRefDto: {
+            chinese_title: string | null;
+            id: number;
+            /** @description Number recorded on the wiki, which need not be a figure */
+            number: string | null;
+            title: string | null;
+        };
+        IntegrityEpubWhyDto: {
+            /** @description The three checks of the automatic review; null when it reached no verdict */
+            checks: components["schemas"]["IntegrityEpubChecksDto"] | null;
+            /** @description Reasons of the removal for removed, or else of the review */
+            reasons: string[];
+            /**
+             * @description Status of the review; tells an undecided one from one that broke down
+             * @enum {string}
+             */
+            review: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED" | "HELD";
+        };
+        IntegrityFileCountDto: {
+            /** @description A kind and state without any file is left out */
+            count: number;
+            kind: components["schemas"]["IntegrityFileKind"];
+            state: components["schemas"]["IntegrityFileState"];
+        };
+        IntegrityFileItemDto: {
+            /**
+             * Format: date-time
+             * @description When it was submitted for a manga in todo or reviewing and an epub in reviewing; when the earliest open report came for a report in todo; when it was decided, published or taken down for anything else
+             */
+            at: string;
+            /** @description Cover of the volume, or else of the work */
+            cover: components["schemas"]["ScoredMediaAssetDto"] | null;
+            /** @description Id of the submission; for report, of the earliest report of the file. The endpoints of a report take the id of any of them */
+            id: number;
+            /** @description manga, a submitted manga; epub, a submitted light novel file; report, the reports of one light novel file, gathered into one */
+            kind: components["schemas"]["IntegrityFileKind"];
+            /** @description Original title of the work for manga, of the volume for a light novel file */
+            original_title: string | null;
+            /** @description Pages submitted; null unless manga */
+            pages: number | null;
+            /** @description Where in the work it belongs: where it is filed, or else what the automatic check made of it; null when undetermined */
+            position: components["schemas"]["IntegrityFilePositionDto"] | null;
+            /** @description todo, waiting for a decision; reviewing, in the automatic review; rejected, turned down; passed, readable, or for report settled with a file in place; removed, taken down, or for report settled without a file in place */
+            state: components["schemas"]["IntegrityFileState"];
+            /** @description Title of the work, the Chinese one first */
+            title: string | null;
+            /** @description Who submitted it; for report, who reported it first */
+            user: components["schemas"]["UserRefDto"] | null;
+            why: components["schemas"]["IntegrityFileWhyDto"];
+        };
+        /**
+         * @description manga, a submitted manga; epub, a submitted light novel file; report, the reports of one light novel file, gathered into one
+         * @enum {string}
+         */
+        IntegrityFileKind: "manga" | "epub" | "report";
+        IntegrityFilePositionDto: {
+            /** @description One whole volume, one chapter or a run of them, or an extra */
+            kind: components["schemas"]["IntegrityFilePositionKind"];
+            /** @description Number of the last chapter; null unless there are several */
+            last: string | null;
+            /** @description Number of the volume, or of the first chapter; null for an extra and for a volume without a number */
+            number: string | null;
+            /** @description Title of the extra, or of a volume without a number */
+            title: string | null;
+        };
+        /**
+         * @description One whole volume, one chapter or a run of them, or an extra
+         * @enum {string}
+         */
+        IntegrityFilePositionKind: "volume" | "chapters" | "extra";
+        IntegrityFileReasonCountDto: {
+            count: number;
+            reason: components["schemas"]["EpubReportReason"];
+        };
+        IntegrityFileReasonDto: {
+            /** @description Why; kept on the record and, where the submitter is told, sent to them */
+            reason?: string | null;
+        };
+        IntegrityFileReportDecisionDto: {
+            /** @description Handling note kept on the reports */
+            note?: string | null;
+            /** @description Settles every open report of the file at once. remove finds them right and takes the current file down; keep finds them wrong and leaves the file; solved finds them right and leaves the current file, which has replaced the reported one; restore finds them right and puts the reported file back in place of the current one */
+            outcome: components["schemas"]["IntegrityFileReportOutcome"];
+        };
+        /**
+         * @description Settles every open report of the file at once. remove finds them right and takes the current file down; keep finds them wrong and leaves the file; solved finds them right and leaves the current file, which has replaced the reported one; restore finds them right and puts the reported file back in place of the current one
+         * @enum {string}
+         */
+        IntegrityFileReportOutcome: "remove" | "keep" | "solved" | "restore";
+        IntegrityFileResultDto: {
+            id: number;
+            kind: components["schemas"]["IntegrityFileKind"];
+            /** @description State the action left the file in, which after approve is still removed while an earlier removal stands; null when the file is no longer listed */
+            state: components["schemas"]["IntegrityFileState"] | null;
+        };
+        /**
+         * @description todo, waiting for a decision; reviewing, in the automatic review; rejected, turned down; passed, readable, or for report settled with a file in place; removed, taken down, or for report settled without a file in place
+         * @enum {string}
+         */
+        IntegrityFileState: "todo" | "reviewing" | "rejected" | "passed" | "removed";
+        IntegrityFileWhyDto: {
+            /** @description Set for epub only */
+            epub: components["schemas"]["IntegrityEpubWhyDto"] | null;
+            /** @description Set for manga only */
+            manga: components["schemas"]["IntegrityMangaWhyDto"] | null;
+            /** @description Set for report only */
+            report: components["schemas"]["IntegrityReportWhyDto"] | null;
         };
         IntegrityHitDecisionDto: {
             /** @description Account to spare; required to clear */
@@ -26978,7 +26995,7 @@ export interface components {
         IntegrityHitDto: {
             /** @description Number of accounts linked to the hit */
             account_count: number;
-            /** @description First few accounts of the hit; among the hits of a person, the accounts of that person */
+            /** @description First few accounts of the hit */
             accounts: components["schemas"]["UserRefDto"][];
             /**
              * Format: date-time
@@ -27013,16 +27030,36 @@ export interface components {
             /** Format: date-time */
             updated_at: string;
         };
-        IntegrityLimitDto: {
-            /** @description Most a newcomer nothing was found against can take in a day; manga pages add up reading online and caching offline */
-            newcomer: number;
-            /** @description Days after sign-up the newcomer limit holds for a person; 0 when newcomers have no limit of their own */
-            newcomer_days: number;
-            /** @description Most all newcomers can take together in a day; null when unlimited */
-            newcomers_total: number | null;
-            /** @description The same for a person past those days */
-            regular: number;
-            resource: components["schemas"]["RiskPool"];
+        IntegrityLimitsDto: {
+            download: components["schemas"]["IntegrityDownloadLimitsDto"];
+            manga: components["schemas"]["IntegrityMangaLimitsDto"];
+            newcomer_pool_download_bytes: number;
+            /** @description 0 when there is no limit, like the other two pools */
+            newcomer_pool_manga_pages: number;
+            newcomer_pool_novel_volumes: number;
+            novel: components["schemas"]["IntegrityNovelLimitsDto"];
+            /** @description Days since the first registration of a person in which it draws on the newcomer pools and its ratings and favourites do not count */
+            signal_min_account_days: number;
+            /** @description What the limits of a person under watch are multiplied by until it passes a challenge */
+            watch_factors: components["schemas"]["IntegrityWatchFactorsDto"];
+        };
+        IntegrityLimitsUpdateDto: {
+            /** @description What one person may download */
+            download: components["schemas"]["IntegrityDownloadLimitsInputDto"];
+            /** @description What one person may read of manga, online and cached offline */
+            manga: components["schemas"]["IntegrityMangaLimitsInputDto"];
+            /** @description The same limit for the bytes newly granted for download; 0 sets no limit */
+            newcomer_pool_download_bytes: number;
+            /** @description Most manga pages, read online or cached offline, that all persons younger than signal_min_account_days may take together in one Beijing day; past half of it their own daily limits shrink with what is left, down to none; 0 sets no limit */
+            newcomer_pool_manga_pages: number;
+            /** @description The same limit for light novel volumes opened, a volume counting once a day per person; 0 sets no limit */
+            newcomer_pool_novel_volumes: number;
+            /** @description What one person may open of light novels */
+            novel: components["schemas"]["IntegrityNovelLimitsInputDto"];
+            /** @description Days that must have passed since the earliest registration among the accounts of a person before its ratings and favourites count toward public numbers and it no longer draws on the newcomer pools; 0 counts them at once and leaves nobody to the pools */
+            signal_min_account_days: number;
+            /** @description What the limits of a person under watch are multiplied by until it passes a challenge */
+            watch_factors: components["schemas"]["IntegrityWatchFactorsInputDto"];
         };
         IntegrityLinkDto: {
             /** @description Comment to go to on that page */
@@ -27033,13 +27070,135 @@ export interface components {
             /** @description Work, or volume, a rating page belongs to */
             parent_id: number | null;
         };
-        IntegrityMatrixRowDto: {
-            banned: components["schemas"]["RiskDisposition"];
-            capability: components["schemas"]["RiskCapability"];
-            new: components["schemas"]["RiskDisposition"];
-            normal: components["schemas"]["RiskDisposition"];
-            restricted: components["schemas"]["RiskDisposition"];
-            watch: components["schemas"]["RiskDisposition"];
+        IntegrityMangaFileDto: {
+            /**
+             * Format: date-time
+             * @description When it was submitted for a manga in todo or reviewing and an epub in reviewing; when the earliest open report came for a report in todo; when it was decided, published or taken down for anything else
+             */
+            at: string;
+            /** @description Latest check for repeated, blank and odd-sized pages */
+            check: components["schemas"]["MangaProjectCheckDto"] | null;
+            /** @description Cover of the volume, or else of the work */
+            cover: components["schemas"]["ScoredMediaAssetDto"] | null;
+            /** @description Where the submission is filed now, as its owner or a decision set it */
+            filing: components["schemas"]["IntegrityMangaFilingDto"];
+            /** @description Volume or chapter the submitter wrote down, as written */
+            hint: string | null;
+            /** @description Id of the submission; for report, of the earliest report of the file. The endpoints of a report take the id of any of them */
+            id: number;
+            /** @description manga, a submitted manga; epub, a submitted light novel file; report, the reports of one light novel file, gathered into one */
+            kind: components["schemas"]["IntegrityFileKind"];
+            /** @enum {string} */
+            mode: "UPLOAD" | "TRANSLATION";
+            /** @description Original title of the work for manga, of the volume for a light novel file */
+            original_title: string | null;
+            /** @description Every page, in reading order */
+            page_images: components["schemas"]["IntegrityMangaPageDto"][];
+            /** @description Pages submitted; null unless manga */
+            pages: number | null;
+            /** @description What the automatic check made of the file; null until it has run */
+            placement: components["schemas"]["MangaProjectPlacementDto"] | null;
+            /** @description Where in the work it belongs: where it is filed, or else what the automatic check made of it; null when undetermined */
+            position: components["schemas"]["IntegrityFilePositionDto"] | null;
+            /** Format: date-time */
+            published_at: string | null;
+            /** @description Reviews of the submission, latest first, at most 50 */
+            reviews: components["schemas"]["ModerationRecordItemDto"][];
+            series_id: number;
+            source_lang: string;
+            /** @description todo, waiting for a decision; reviewing, in the automatic review; rejected, turned down; passed, readable, or for report settled with a file in place; removed, taken down, or for report settled without a file in place */
+            state: components["schemas"]["IntegrityFileState"];
+            submissions: components["schemas"]["IntegritySubmissionsDto"];
+            /** Format: date-time */
+            submitted_at: string | null;
+            target_lang: string | null;
+            /** @description Title of the work, the Chinese one first */
+            title: string | null;
+            /** @description Who submitted it; for report, who reported it first */
+            user: components["schemas"]["UserRefDto"] | null;
+            /** @description Volumes of the work on the wiki */
+            volumes: components["schemas"]["IntegrityMangaVolumeDto"][];
+            why: components["schemas"]["IntegrityFileWhyDto"];
+        };
+        IntegrityMangaFilingDto: {
+            /** @description Whether it may stand beside other submissions of the same volume or chapter */
+            alternate: boolean;
+            chapter_name: string | null;
+            chapter_number: string | null;
+            chapter_type: components["schemas"]["MangaChapterType"];
+            /** @enum {string} */
+            scope: "CHAPTER" | "VOLUME";
+            volume_id: number | null;
+        };
+        IntegrityMangaLimitsDto: {
+            daily_chapter_limit: number;
+            daily_page_limit: number;
+            guest_hourly_page_limit: number;
+            hourly_page_limit: number;
+            new_account_daily_chapter_limit: number;
+            new_account_daily_page_limit: number;
+            new_account_days: number;
+            offline_daily_chapter_limit: number;
+            offline_daily_page_limit: number;
+            offline_hourly_page_limit: number;
+        };
+        IntegrityMangaLimitsInputDto: {
+            daily_chapter_limit: number;
+            daily_page_limit: number;
+            guest_hourly_page_limit: number;
+            hourly_page_limit: number;
+            new_account_daily_chapter_limit: number;
+            new_account_daily_page_limit: number;
+            new_account_days: number;
+            offline_daily_chapter_limit: number;
+            offline_daily_page_limit: number;
+            offline_hourly_page_limit: number;
+        };
+        IntegrityMangaPageDto: {
+            height: number;
+            /** @description Page number, from 1 */
+            page: number;
+            /** @description Time-limited address of the image readers would get */
+            url: string;
+            width: number;
+        };
+        /**
+         * @description What took a removed manga down: admin, a removal still in force, which restore lifts; ban, no removal but the submission is void because its submitter is banned, which restore cannot lift. Null unless removed
+         * @enum {string}
+         */
+        IntegrityMangaRemovedBy: "admin" | "ban";
+        IntegrityMangaVolumeDto: {
+            chinese_title: string | null;
+            cover: components["schemas"]["ScoredMediaAssetDto"] | null;
+            /** @description Number a file of this volume is filed under; null when the wiki has none, and approving for the volume is refused until it does */
+            filed_number: number | null;
+            id: number;
+            /** @description Whether another submission is filed under it, one taken down included; approving for the volume then takes alternate, or fails with MANGA_PROJECT_CONTENT_TAKEN */
+            needs_alternate: boolean;
+            /** @description Number recorded on the wiki */
+            number: string | null;
+            /** @description Pages recorded on the wiki */
+            pages: number | null;
+            /**
+             * Format: date
+             * @description Release date, precise to release_precision
+             */
+            release_date: string | null;
+            release_precision: components["schemas"]["DatePrecision"] | null;
+            title: string | null;
+            /** @description Whether it already has a file besides this submission: pages collected from a source, or a published submission that is not void */
+            used: boolean;
+            volume_set: components["schemas"]["VolumeSetRefDto"] | null;
+        };
+        IntegrityMangaWhyDto: {
+            /** @description Problems the automatic check found on the pages */
+            flaws: components["schemas"]["MangaPlaceFlawDto"][];
+            /** @description Why the automatic check could not file it under a volume or chapter */
+            problem: components["schemas"]["MangaPlaceProblem"] | null;
+            /** @description Reasons of the removal for removed, or else of the latest review of this submission; empty for passed */
+            reasons: string[];
+            /** @description What took a removed manga down: admin, a removal still in force, which restore lifts; ban, no removal but the submission is void because its submitter is banned, which restore cannot lift. Null unless removed */
+            removed_by: components["schemas"]["IntegrityMangaRemovedBy"] | null;
         };
         IntegrityModerationDto: {
             prompts: components["schemas"]["ModerationPromptsResDto"];
@@ -27048,6 +27207,32 @@ export interface components {
             queue_concurrency: number;
             queue_remove_on_complete: number;
             queue_remove_on_fail: number;
+            /** @description One entry for every prompt */
+            recent: components["schemas"]["IntegrityModerationRecentDto"][];
+            /** @description Evidence rejections leave on their authors */
+            weights: components["schemas"]["RiskModerationPolicyDto"];
+        };
+        IntegrityModerationRecentDto: {
+            /** @description Of them, those an admin passed after the automatic review rejected or could not decide */
+            approved: number;
+            /** @description Prompt the contents were reviewed with */
+            kind: components["schemas"]["ModerationPromptKey"];
+            /** @description Of them, those the automatic review rejected and no admin changed */
+            rejected: number;
+            /** @description Reviews that reached a conclusion within the last 90 days */
+            reviewed: number;
+        };
+        IntegrityModerationSavedDto: {
+            prompts: components["schemas"]["ModerationPromptsResDto"];
+            queue_attempts: number;
+            queue_backoff_ms: number;
+            queue_concurrency: number;
+            queue_remove_on_complete: number;
+            queue_remove_on_fail: number;
+            /** @description Contents put back in line for the automatic review */
+            queued: number;
+            /** @description One entry for every prompt */
+            recent: components["schemas"]["IntegrityModerationRecentDto"][];
             /** @description Evidence rejections leave on their authors */
             weights: components["schemas"]["RiskModerationPolicyDto"];
         };
@@ -27058,8 +27243,39 @@ export interface components {
             queue_concurrency?: number;
             queue_remove_on_complete?: number;
             queue_remove_on_fail?: number;
+            /** @description Prompts whose contents rejected by the automatic review within the last 30 days are reviewed again once the settings are saved, the 500 rejected last at most */
+            review?: components["schemas"]["ModerationPromptKey"][];
             /** @description Evidence rejections leave on their authors; omitted keeps the values in force */
             weights?: components["schemas"]["RiskModerationInputDto"];
+        };
+        IntegrityNovelLimitsDto: {
+            daily_bytes_limit: number;
+            daily_volume_limit: number;
+            hourly_transfer_limit: number;
+            hourly_volume_limit: number;
+            new_account_daily_volume_limit: number;
+            new_account_days: number;
+        };
+        IntegrityNovelLimitsInputDto: {
+            daily_bytes_limit: number;
+            daily_volume_limit: number;
+            hourly_transfer_limit: number;
+            hourly_volume_limit: number;
+            new_account_daily_volume_limit: number;
+            new_account_days: number;
+        };
+        IntegrityNovelSeriesRefDto: {
+            chinese_title: string | null;
+            id: number | null;
+            title: string;
+        };
+        IntegrityNovelVolumeDto: {
+            chinese_title: string | null;
+            id: number;
+            /** @description Number recorded on the wiki, which need not be a figure */
+            number: string | null;
+            series: components["schemas"]["IntegrityNovelSeriesRefDto"] | null;
+            title: string | null;
         };
         IntegrityPersonAccountDto: {
             /** @description Avatar */
@@ -27091,19 +27307,35 @@ export interface components {
             status: components["schemas"]["UserStatus"];
         };
         /**
-         * @description warn sends every account not banned a message; restrict and lift set and take off a restriction by hand; ban and unban act on every account of the person
+         * @description restrict and lift set and take off a restriction of the person by hand; ban and unban act on every account of the person, ban on the one account when linked is false
          * @enum {string}
          */
-        IntegrityPersonAction: "warn" | "restrict" | "ban" | "lift" | "unban";
+        IntegrityPersonAction: "restrict" | "ban" | "lift" | "unban";
         IntegrityPersonActionDto: {
-            /** @description warn sends every account not banned a message; restrict and lift set and take off a restriction by hand; ban and unban act on every account of the person */
+            /** @description restrict and lift set and take off a restriction of the person by hand; ban and unban act on every account of the person, ban on the one account when linked is false */
             action: components["schemas"]["IntegrityPersonAction"];
-            /** @description Kind of wrongdoing; required to ban, and settles what becomes of what the accounts left behind: SPAM voids their content; MULTI_ACCOUNT, RING and MASS_SIGNUP void their ratings, favourites, likes and other signals; under any other kind content stays and signals stop counting */
+            /** @description Kind of wrongdoing; required to ban, and settles what becomes of what the accounts left behind: SPAM voids their content; MULTI_ACCOUNT, RING and MASS_SIGNUP void their ratings, favourites, likes and other signals; under any other kind content stays unless remove_contents is set, and signals stop counting */
             category?: components["schemas"]["IntegrityBanCategory"];
-            /** @description Why; required to warn, restrict or ban. A warning quotes it to the person, for anything else only admins see it */
-            reason?: string;
+            /** @description For ban: days until it is lifted by itself, within ten minutes of the time; left out bans until somebody lifts it */
+            days?: number;
+            /** @description For ban: true, as when left out, bans every account of the person; false bans only the account asked for, and the others are then restricted while it is banned */
+            linked?: boolean;
+            /** @description Why; for ban and restrict the person reads it in the settings, next to when it ends and where to appeal, for lift and unban it only goes to the records */
+            reason?: string | null;
+            /** @description For ban: true voids everything the banned accounts published for as long as they are banned, whatever the category, and it comes back once the ban ends; topics and emoji sets, which everybody uses, stay. False, as when left out, leaves that to the category */
+            remove_contents?: boolean;
+        };
+        IntegrityPersonCountsDto: {
+            /** @description Every account, in whichever state */
+            all: number;
+            banned: number;
+            odd: number;
+            restricted: number;
+            todo: number;
         };
         IntegrityPersonDetailDto: {
+            /** @description The account asked for; the rest of the answer is about its whole person */
+            account: components["schemas"]["IntegrityPersonSelfDto"];
             /** @description Number of accounts of the person */
             account_count: number;
             /** @description Accounts of the person, oldest first, at most 200 */
@@ -27124,53 +27356,83 @@ export interface components {
             /** @description Identifiers held by the accounts that are marked as shared and link no accounts */
             shared: components["schemas"]["RiskSharedIdentifierDto"][];
             standing: components["schemas"]["RiskPrincipalStanding"];
-            /** @description Restrictions and bans of the person in force; a warning takes nothing away, so it is only counted and kept in the records */
+            /** @description Restrictions and bans of the person in force; an old warning took nothing away, so it is only counted and kept in the records */
             standing_enforcements: components["schemas"]["IntegrityRecordItemDto"][];
             /** @description MEMBER_BANNED lasts while a linked account is banned; MANUAL lasts until an admin lifts it */
             standing_reason: components["schemas"]["RiskPrincipalReason"] | null;
-        };
-        IntegrityPersonEventDto: {
-            /** @description Account of the person that acted */
-            account_id: number;
-            action: string;
-            action_class: components["schemas"]["RiskActionClass"];
-            decision: components["schemas"]["RiskDecision"];
-            /** @description Verified device of the request */
-            device_id: string | null;
-            entry: components["schemas"]["RiskEntry"];
-            /** @description Event id; a string because the column is a 64-bit integer */
-            id: string;
-            ip: string | null;
-            /** Format: date-time */
-            occurred_at: string;
-            outcome: components["schemas"]["RiskOutcome"];
-            /** @description Actions the row stands for; above one for an action tallied over a five-minute window */
-            quantity: number;
-            /** @description Id of that object */
-            target_id: string | null;
-            /** @description Type of the object the action produced or acted on */
-            target_type: string | null;
-            user_agent: string | null;
+            /** @description What waits for a decision about the account, longest waiting first; there is some if and only if its state is todo */
+            todo: components["schemas"]["IntegrityPersonMatterDto"][];
+            /** @description What the list says of it */
+            why: components["schemas"]["IntegrityPersonReasonDto"][];
         };
         IntegrityPersonItemDto: {
-            /** @description Account the search matched; the best match when several of the person did */
-            account: components["schemas"]["IntegrityAccountDto"];
-            /** @description Accounts of the person, this one included */
-            account_count: number;
-            /** @description How many of them are banned */
-            banned_count: number;
+            account: components["schemas"]["UserRefDto"];
             /**
              * Format: date-time
-             * @description When a device or network of any of its accounts was last seen
+             * @description For todo, when the first matter came up; for odd, when a hit or evidence was last found; for restricted and banned, when that took effect; for normal, when the account registered
              */
-            last_seen_at: string | null;
-            /** @description Id of the person; null for an account not assigned to one yet */
-            principal_id: number | null;
-            /** @description RESTRICTED by hand, or because an account of the person is banned */
-            standing: components["schemas"]["RiskPrincipalStanding"];
-            /** @description The capability the person stands worst for */
-            worst: components["schemas"]["RiskCapabilityDto"];
+            at: string;
+            /** @description Posts, articles, comments and ratings with text the account published, removed and deleted ones included */
+            contents: number;
+            /**
+             * Format: date-time
+             * @description When the account registered
+             */
+            created_at: string;
+            /** @description Other accounts of the same person */
+            linked: number;
+            role: components["schemas"]["UserRole"];
+            /** @description todo, somebody has to decide a hit that was enforced, an appeal against a ban or restriction, a report of the user, or whether an identifier is shared by many people; else banned; else restricted, because an account of the person is banned, by hand, or by the score for some capability; else odd, with an open hit or unexpired evidence; else normal */
+            state: components["schemas"]["IntegrityPersonState"];
+            status: components["schemas"]["UserStatus"];
+            /** @description Everything that speaks to the state, what waits for a decision first; empty for normal */
+            why: components["schemas"]["IntegrityPersonReasonDto"][];
         };
+        /** @enum {string} */
+        IntegrityPersonList: "todo" | "odd" | "restricted" | "banned" | "all";
+        IntegrityPersonMatterDto: {
+            appeal: components["schemas"]["AppealAdminItemDto"] | null;
+            hit: components["schemas"]["IntegrityCaseHitDto"] | null;
+            /** @description Id to decide it by, at cases/{kind}/{id}/decide; for report, the earliest one, which stands for all of them */
+            id: string;
+            kind: components["schemas"]["IntegrityPersonMatterKind"];
+            /** @description Every open report of the user, oldest first; empty for another kind */
+            reports: components["schemas"]["ReportItemDto"][];
+            shared: components["schemas"]["IntegrityCaseSharedDto"] | null;
+            /**
+             * Format: date-time
+             * @description Since when it waits
+             */
+            since: string;
+        };
+        /** @enum {string} */
+        IntegrityPersonMatterKind: "hit" | "appeal" | "report" | "shared";
+        IntegrityPersonReasonDto: {
+            /**
+             * Format: date-time
+             * @description When it came up: last for a hit or evidence, first for reports, the ban for member_banned
+             */
+            at: string;
+            /** @description Category of the hit, the evidence, the ban or restriction; for an appeal, of what it is against */
+            category: components["schemas"]["RiskCategory"] | null;
+            /** @description What the rule observed, for a hit and for evidence a hit left: its numbers and names, with the address or device where the rule goes by one; ids of the person, records and edits are left out */
+            evidence: {
+                [key: string]: unknown;
+            } | null;
+            /** @description hit, an open hit of a rule on the account; appeal, a pending appeal against a ban or restriction of it; report, open reports of the user; shared, more accounts are linked to it than one person holds; evidence, unexpired evidence a decided hit, a rejected content or upheld reports left; member_banned, restricted while another account of the person is banned; limited, restricted by hand; banned */
+            kind: components["schemas"]["IntegrityPersonReasonKind"];
+            /** @description What the person wrote in an appeal, or the admin with a ban or restriction */
+            reason: string | null;
+            report: components["schemas"]["IntegrityWhyReportDto"] | null;
+            /** @description Key of the rule of a hit or of the hit a ban rests on; for evidence, what left it, content.review for a rejected content */
+            rule: string | null;
+            shared: components["schemas"]["IntegrityWhySharedDto"] | null;
+        };
+        /**
+         * @description hit, an open hit of a rule on the account; appeal, a pending appeal against a ban or restriction of it; report, open reports of the user; shared, more accounts are linked to it than one person holds; evidence, unexpired evidence a decided hit, a rejected content or upheld reports left; member_banned, restricted while another account of the person is banned; limited, restricted by hand; banned
+         * @enum {string}
+         */
+        IntegrityPersonReasonKind: "hit" | "appeal" | "report" | "shared" | "evidence" | "member_banned" | "limited" | "banned";
         IntegrityPersonRecordDto: {
             appeal: components["schemas"]["AppealAdminItemDto"] | null;
             /** Format: date-time */
@@ -27182,67 +27444,38 @@ export interface components {
             /** @description Report filed against the person or its content */
             report: components["schemas"]["ReportItemDto"] | null;
         };
-        IntegrityRecordBasisDto: {
-            appeal: components["schemas"]["AppealAdminItemDto"] | null;
-            hit: components["schemas"]["RiskHitDetailDto"] | null;
-            report: components["schemas"]["ReportItemDto"] | null;
-            review: components["schemas"]["ModerationRecordItemDto"] | null;
-        };
-        IntegrityRecordDetailDto: {
-            /** @description Account the enforcement applies to; null once that account is deleted */
-            account: components["schemas"]["UserRefDto"] | null;
-            action: components["schemas"]["RiskEnforcementAction"];
-            /** @description Whether the enforcement is in force: neither revoked nor expired */
-            active: boolean;
-            /** @description Admin who applied the enforcement; null when a rule applied it on its own */
-            actor: components["schemas"]["UserRefDto"] | null;
-            /** @description What the enforcement rests on: a risk hit, a review, a report, an appeal, an admin, or a risk judgement that refused the action */
-            basis: components["schemas"]["RiskEnforcementBasis"];
-            /** @description Id of the record the enforcement rests on, such as the risk hit id */
-            basis_id: string | null;
-            /** @description Shared by every enforcement one operation applied to several accounts at once */
-            batch: string;
-            category: components["schemas"]["RiskCategory"] | null;
-            /** Format: date-time */
+        IntegrityPersonSelfDto: {
+            /** @description Avatar */
+            avatar: components["schemas"]["MediaAssetDto"] | null;
+            /**
+             * Format: date-time
+             * @description When the account registered
+             */
             created_at: string;
-            /** @description What the enforcement set, such as the weight of the evidence a hit left on an account or the standing of its person */
-            detail: {
-                [key: string]: unknown;
-            };
-            /** @description What the enforcement rests on: the field its basis names, the others null; all null when an admin decided it or what it rested on is gone */
-            evidence: components["schemas"]["IntegrityRecordBasisDto"];
-            /**
-             * Format: date-time
-             * @description When the enforcement lapses on its own; null when it lasts until revoked
-             */
-            expires_at: string | null;
+            /** @description Badges worn now */
+            equipped_badges: components["schemas"]["EquippedBadgeDto"][];
+            /** @description Avatar frame worn now */
+            equipped_frame: components["schemas"]["EquippedFrameDto"] | null;
+            /** @description User ID */
             id: number;
-            link: components["schemas"]["IntegrityLinkDto"] | null;
+            /** @description Username */
+            name: string;
+            /** @description Nickname */
+            nickname: string | null;
             /**
-             * Format: date-time
-             * @description When the account was sent a system message about the enforcement; null when not
+             * @description User role
+             * @enum {string}
              */
-            notified_at: string | null;
-            /** @description Reasons the system decided, rendered, followed by the reason an admin wrote */
-            reasons: string[];
-            /** @description Whether the enforcement is in force and the reader may take it back by hand; false for a warning, restriction or ban of the reader or of whoever stands above them, and the right to do so still depends on the permission */
-            revocable: boolean;
-            /** @description Why the enforcement was revoked; SUPERSEDED means a later enforcement of the same kind on the same account or content took its place, AUTHOR_CLEARED that content held for its author was released once the author was back to normal */
-            revoke_cause: components["schemas"]["RiskRevokeCause"] | null;
-            /** @description Reason the revoking admin wrote */
-            revoke_reason: string | null;
-            /** Format: date-time */
-            revoked_at: string | null;
-            /** @description Admin who revoked the enforcement; null when the system revoked it */
-            revoked_by: components["schemas"]["UserRefDto"] | null;
-            /** @description Key of the rule that applied or proposed the enforcement */
-            rule: string | null;
-            target_id: string | null;
-            /** @description Title or start of the content the enforcement applies to; null when it applies to the account or the content is gone */
-            target_text: string | null;
-            /** @description Type of the content the enforcement applies to, whose author the account is; null when it applies to the account itself */
-            target_type: components["schemas"]["RiskObjectType"] | null;
+            role: "USER" | "ADMIN" | "SUPER_ADMIN";
+            /** @description todo, somebody has to decide a hit that was enforced, an appeal against a ban or restriction, a report of the user, or whether an identifier is shared by many people; else banned; else restricted, because an account of the person is banned, by hand, or by the score for some capability; else odd, with an open hit or unexpired evidence; else normal */
+            state: components["schemas"]["IntegrityPersonState"];
+            status: components["schemas"]["UserStatus"];
         };
+        /**
+         * @description todo, somebody has to decide a hit that was enforced, an appeal against a ban or restriction, a report of the user, or whether an identifier is shared by many people; else banned; else restricted, because an account of the person is banned, by hand, or by the score for some capability; else odd, with an open hit or unexpired evidence; else normal
+         * @enum {string}
+         */
+        IntegrityPersonState: "todo" | "odd" | "restricted" | "banned" | "normal";
         IntegrityRecordItemDto: {
             /** @description Account the enforcement applies to; null once that account is deleted */
             account: components["schemas"]["UserRefDto"] | null;
@@ -27278,7 +27511,7 @@ export interface components {
             notified_at: string | null;
             /** @description Reasons the system decided, rendered, followed by the reason an admin wrote */
             reasons: string[];
-            /** @description Whether the enforcement is in force and the reader may take it back by hand; false for a warning, restriction or ban of the reader or of whoever stands above them, and the right to do so still depends on the permission */
+            /** @description Whether the enforcement is in force and the reader may take it back by hand; false for an old warning, which took nothing away, and for a restriction or ban of the reader or of whoever stands above them, and the right to do so still depends on the permission */
             revocable: boolean;
             /** @description Why the enforcement was revoked; SUPERSEDED means a later enforcement of the same kind on the same account or content took its place, AUTHOR_CLEARED that content held for its author was released once the author was back to normal */
             revoke_cause: components["schemas"]["RiskRevokeCause"] | null;
@@ -27307,9 +27540,78 @@ export interface components {
             /** @description Whether the reports are right */
             upheld: boolean;
         };
+        IntegrityReportFileDto: {
+            /**
+             * Format: date-time
+             * @description When it was submitted for a manga in todo or reviewing and an epub in reviewing; when the earliest open report came for a report in todo; when it was decided, published or taken down for anything else
+             */
+            at: string;
+            /** @description Table of contents of the current file; empty when it is not known */
+            chapters: components["schemas"]["EpubChapterDto"][];
+            /** @description Chapters shared with the volume named in finding; null without one */
+            comparison: components["schemas"]["IntegrityEpubComparisonDto"] | null;
+            /** @description Cover of the volume, or else of the work */
+            cover: components["schemas"]["ScoredMediaAssetDto"] | null;
+            finding: components["schemas"]["IntegrityEpubFindingDto"];
+            /** @description Id of the submission; for report, of the earliest report of the file. The endpoints of a report take the id of any of them */
+            id: number;
+            /** @description manga, a submitted manga; epub, a submitted light novel file; report, the reports of one light novel file, gathered into one */
+            kind: components["schemas"]["IntegrityFileKind"];
+            /** @description Original title of the work for manga, of the volume for a light novel file */
+            original_title: string | null;
+            /** @description Pages submitted; null unless manga */
+            pages: number | null;
+            /** @description Where in the work it belongs: where it is filed, or else what the automatic check made of it; null when undetermined */
+            position: components["schemas"]["IntegrityFilePositionDto"] | null;
+            /** @description Every report of the file, latest first, at most 50 */
+            reports: components["schemas"]["IntegrityReportItemDto"][];
+            /** @description todo, waiting for a decision; reviewing, in the automatic review; rejected, turned down; passed, readable, or for report settled with a file in place; removed, taken down, or for report settled without a file in place */
+            state: components["schemas"]["IntegrityFileState"];
+            /** @description Title of the work, the Chinese one first */
+            title: string | null;
+            /** @description Who submitted it; for report, who reported it first */
+            user: components["schemas"]["UserRefDto"] | null;
+            versions: components["schemas"]["EpubReportVersionsDto"];
+            volume: components["schemas"]["IntegrityNovelVolumeDto"];
+            why: components["schemas"]["IntegrityFileWhyDto"];
+        };
+        IntegrityReportHistoryDto: {
+            /** @description Reports of any kind this account has sent, this one included */
+            sent: number;
+            /** @description Those among them that were found right */
+            upheld: number;
+        };
+        IntegrityReportItemDto: {
+            content: components["schemas"]["ReportContentDto"] | null;
+            /** Format: date-time */
+            created_at: string;
+            description: string | null;
+            history: components["schemas"]["IntegrityReportHistoryDto"];
+            id: number;
+            /** @description Queue priority; negative when most reports of this reporter were not upheld */
+            priority: number;
+            process_comments: string | null;
+            /** Format: date-time */
+            processed_at: string | null;
+            processor: components["schemas"]["UserRefDto"] | null;
+            reason: string;
+            reporter: components["schemas"]["UserRefDto"];
+            /** @enum {string} */
+            status: "PENDING" | "RESOLVED" | "REJECTED";
+            type: string;
+        };
         IntegrityReportReasonDto: {
             count: number;
             reason: string;
+        };
+        IntegrityReportWhyDto: {
+            /** @description The earliest description anybody wrote */
+            description: string | null;
+            finding: components["schemas"]["IntegrityEpubFindingDto"];
+            /** @description People who reported the file; several accounts of one person count once */
+            people: number;
+            /** @description Reasons they gave, the most given first */
+            reasons: components["schemas"]["IntegrityFileReasonCountDto"][];
         };
         IntegrityRetiredRuleDto: {
             /** @description Hits it left */
@@ -27321,10 +27623,6 @@ export interface components {
              * @description When the latest of them was touched
              */
             last_at: string | null;
-        };
-        IntegrityRetryDto: {
-            /** @description Failed reviews put back in the queue */
-            requeued: number;
         };
         IntegrityRuleDto: {
             /** @description Whether the rule, once it enforces, bans the accounts it hits, besides leaving evidence on them */
@@ -27364,11 +27662,6 @@ export interface components {
             /** @description Every registered rule, in order */
             rules: components["schemas"]["IntegrityRuleDto"][];
         };
-        IntegrityScopeDto: {
-            /** @description Capabilities evidence of the category bears on; empty when it bears on none */
-            capabilities: components["schemas"]["RiskCapability"][];
-            category: components["schemas"]["RiskCategory"];
-        };
         IntegritySettingsDto: {
             connection_limit: number;
             hit_quiet_days: number;
@@ -27376,7 +27669,6 @@ export interface components {
             major_email_domains: string[];
             promotion: components["schemas"]["RiskPromotionPolicyDto"];
             retention_days: number;
-            signal_min_account_days: number;
         };
         IntegritySettingsUpdateDto: {
             /** @description Most live connections a person may hold at once, across all of its accounts and every realtime and workbench channel; a connection over it is refused */
@@ -27391,35 +27683,42 @@ export interface components {
             promotion?: components["schemas"]["RiskPromotionInputDto"];
             /** @description Days risk events are kept before they are pruned */
             retention_days: number;
-            /** @description Days that must have passed since the earliest registration among the accounts of a person before its ratings and favourites count toward public numbers and it no longer draws on the newcomer pools; 0 counts them at once and leaves nobody to the pools */
-            signal_min_account_days: number;
         };
         IntegritySharedDecisionDto: {
-            /** @description Identifier the decision was made on, as the case showed it */
+            /** @description Identifier the decision was made on, as the detail of the person showed it */
             kind: components["schemas"]["RiskIdentifierKind"];
             note?: string | null;
             /** @description true marks the identifier as shared by strangers, so it joins nobody any more; false keeps the accounts together and asks no more */
             shared: boolean;
             value: string;
         };
+        IntegrityStoredEpubDto: {
+            /** @description Whether the file is still in storage */
+            available: boolean;
+            /** @description Download address valid for 15 minutes; null when the file is gone */
+            download_url: string | null;
+        };
+        IntegritySubmissionsDto: {
+            /** @description Those among them that were published at least once */
+            passed: number;
+            /** @description Manga this person has submitted, this one included */
+            sent: number;
+        };
         IntegrityThresholdsDto: {
-            /** @description The same limit for the bytes newly granted for download; 0 sets no limit */
-            newcomer_pool_download_bytes: number;
-            /** @description Most manga pages, read online or cached offline, that all persons younger than signal_min_account_days may take together in one Beijing day; past half of it their own daily limits shrink with what is left, down to none; 0 sets no limit */
-            newcomer_pool_manga_pages: number;
-            /** @description The same limit for light novel volumes opened, a volume counting once a day per person; 0 sets no limit */
-            newcomer_pool_novel_volumes: number;
             /** @description Score of a capability from which a person is restricted for it: refused, and its content and signals held back; must exceed watch_score */
             restrict_score: number;
-            /** @description What the limits of a person under watch are multiplied by until it passes a challenge */
-            watch_factors: components["schemas"]["IntegrityWatchFactorsInputDto"];
             /** @description Score of a capability from which a person is watched for it: asked to pass a challenge, and its content and signals shown but not counted */
             watch_score: number;
         };
-        IntegrityTierEffectDto: {
-            /** @description Effect of the content and signals of a person standing there */
-            effect: components["schemas"]["RiskEffect"];
-            tier: components["schemas"]["RiskTier"];
+        IntegrityTodoDto: {
+            /** @description Contents the list shows in the state todo; like the other two, 0 for whoever may not open the list */
+            contents: number;
+            /** @description Submitted and reported files the list shows in the state todo */
+            files: number;
+            /** @description Accounts the list shows in the state todo */
+            people: number;
+            /** @description The three added up */
+            total: number;
         };
         IntegrityWatchFactorsDto: {
             /** @description For the bytes that can be downloaded in a day */
@@ -27436,29 +27735,6 @@ export interface components {
             manga_pages: number;
             /** @description For the volume limits of reading light novels */
             novel_volumes: number;
-        };
-        IntegrityWhyAppealDto: {
-            enforcement: components["schemas"]["AppealEnforcementDto"] | null;
-            /** @description What the person wrote */
-            reason: string;
-            /** @description Review an old appeal was filed against */
-            review: components["schemas"]["AppealRecordRefDto"] | null;
-        };
-        IntegrityWhyContentDto: {
-            category: components["schemas"]["RiskCategory"] | null;
-            /** @description How sure the model was, from 0 to 1 */
-            confidence: number | null;
-            reasons: string[];
-            severity: components["schemas"]["ModerationSeverity"] | null;
-        };
-        IntegrityWhyHitDto: {
-            account_count: number;
-            category: components["schemas"]["RiskCategory"] | null;
-            evidence: {
-                [key: string]: unknown;
-            };
-            rule: string;
-            score: number;
         };
         IntegrityWhyReportDto: {
             /** @description What the earliest reporter to write anything wrote */
@@ -29330,6 +29606,11 @@ export interface components {
             /** @description Page number in the submitted file */
             page: number;
         };
+        /**
+         * @description Why the automatic check could not file it under a volume or chapter
+         * @enum {string}
+         */
+        MangaPlaceProblem: "unknown" | "mismatch" | "unsure" | "no_volume" | "several" | "extra" | "taken" | "refused" | "moved" | "failed" | "unsettled" | "unreadable" | "awaiting" | "unnumbered";
         MangaProducerRelationDto: {
             /** @description New role or relation code */
             code: string;
@@ -29809,18 +30090,6 @@ export interface components {
             mime_type: string | null;
             page_number: number;
             width: number | null;
-        };
-        MangaReaderPolicyDto: {
-            daily_chapter_limit: number;
-            daily_page_limit: number;
-            guest_hourly_page_limit: number;
-            hourly_page_limit: number;
-            new_account_daily_chapter_limit: number;
-            new_account_daily_page_limit: number;
-            new_account_days: number;
-            offline_daily_chapter_limit: number;
-            offline_daily_page_limit: number;
-            offline_hourly_page_limit: number;
         };
         MangaReaderSeriesDto: {
             id: number;
@@ -30578,6 +30847,11 @@ export interface components {
         };
         /** @enum {string} */
         ModerationCategory: "SPAM" | "SEXUAL" | "ABUSE" | "LOW_QUALITY";
+        /**
+         * @description Prompt the contents were reviewed with
+         * @enum {string}
+         */
+        ModerationPromptKey: "comment" | "post" | "article" | "rate" | "label" | "image";
         ModerationPromptsDto: {
             article?: string;
             comment?: string;
@@ -30603,6 +30877,8 @@ export interface components {
             /** Format: date-time */
             decided_at: string | null;
             decision: string | null;
+            /** @description Error that broke the review down; null unless it failed */
+            failure: string | null;
             id: number;
             model_name: string | null;
             reasons: string[];
@@ -30617,8 +30893,6 @@ export interface components {
         };
         /** @enum {string} */
         ModerationSeverity: "MINOR" | "MAJOR";
-        /** @enum {string} */
-        ModerationStatus: "PENDING" | "RUNNING" | "PASSED" | "REJECTED" | "NEEDS_HUMAN" | "FAILED" | "HELD";
         MyEditSummaryDto: {
             /** Format: date-time */
             applied_at: string | null;
@@ -30888,14 +31162,8 @@ export interface components {
             message: string;
         };
         NovelReaderPolicyDto: {
-            daily_bytes_limit: number;
-            daily_volume_limit: number;
-            hourly_transfer_limit: number;
-            hourly_volume_limit: number;
             max_active_sessions: number;
             max_concurrent_transfers: number;
-            new_account_daily_volume_limit: number;
-            new_account_days: number;
             publication_grace_hours: number;
             session_ttl_seconds: number;
             transfer_timeout_seconds: number;
@@ -33767,6 +34035,11 @@ export interface components {
             status: "PENDING" | "RESOLVED" | "REJECTED";
             type: string;
         };
+        /**
+         * @description Reasons they gave, the most given first
+         * @enum {string}
+         */
+        ReportReason: "SPAM" | "INAPPROPRIATE" | "HARASSMENT" | "VIOLENCE" | "SCAM" | "DISCRIMINATION" | "OTHER";
         RequestGoalDto: {
             properties: components["schemas"]["EntryProperty"][];
             type: components["schemas"]["EntryType"];
@@ -33961,8 +34234,6 @@ export interface components {
         RevokeLotteryWinnerDto: {
             note: string;
         };
-        /** @enum {string} */
-        RiskActionClass: "ACCOUNT" | "CONSUME" | "BENEFIT" | "PUBLISH" | "SIGNAL" | "COLLAB" | "REPORT" | "READ" | "SELF";
         RiskAppliedDto: {
             /** @description Accounts banned through the identity service */
             banned: number[];
@@ -33996,7 +34267,10 @@ export interface components {
             /** @description Where the person stands for the capability: new, registered lately and without any evidence; normal; watch and restricted, by the score or because an account of the person is banned or an admin restricted it; banned, the account itself is banned */
             tier: components["schemas"]["RiskTier"];
         };
-        /** @enum {string} */
+        /**
+         * @description Category of the hit, the evidence, the ban or restriction; for an appeal, of what it is against
+         * @enum {string}
+         */
         RiskCategory: "MULTI_ACCOUNT" | "RING" | "MASS_SIGNUP" | "SCRAPING" | "AUTOMATION" | "ANOMALY" | "SPAM" | "SEXUAL" | "ABUSE" | "LOW_QUALITY" | "VANDALISM" | "CREDENTIAL_STUFFING" | "REPORT_ABUSE" | "LIST" | "MANUAL" | "GLOBAL";
         RiskCategoryScoreDto: {
             category: components["schemas"]["RiskCategory"];
@@ -34012,8 +34286,6 @@ export interface components {
          * @enum {string}
          */
         RiskDecision: "ALLOW" | "CHALLENGE" | "REVIEW" | "DENY";
-        /** @enum {string} */
-        RiskDisposition: "allow" | "challenge" | "withhold" | "deny";
         /** @enum {string} */
         RiskEffect: "PENDING" | "HELD" | "SHOWN" | "EFFECTIVE" | "VOID";
         /** @enum {string} */
@@ -34072,8 +34344,6 @@ export interface components {
             target_type: components["schemas"]["RiskObjectType"] | null;
         };
         /** @enum {string} */
-        RiskEntry: "WEB" | "APP" | "OPEN" | "BOT" | "IDENTITY" | "TASK";
-        /** @enum {string} */
         RiskEntrySource: "MANUAL" | "RULE";
         /** @enum {string} */
         RiskEvidenceBasis: "HIT" | "MODERATION" | "REPORT" | "MANUAL";
@@ -34126,48 +34396,6 @@ export interface components {
             role: "USER" | "ADMIN" | "SUPER_ADMIN";
             status: components["schemas"]["UserStatus"];
         };
-        RiskHitDetailDto: {
-            /** @description Number of accounts linked to the hit */
-            account_count: number;
-            /** @description Consequences currently in force; null if none were ever applied */
-            applied: components["schemas"]["RiskAppliedDto"] | null;
-            /**
-             * Format: date-time
-             * @description When consequences were last applied; null if none were ever applied
-             */
-            applied_at: string | null;
-            /** @description Whether applying the hit bans its accounts, besides leaving evidence on them */
-            bans: boolean;
-            /** @description Category of the rule that produced the hit; null for hits found before categories */
-            category: components["schemas"]["RiskCategory"] | null;
-            /** Format: date-time */
-            created_at: string;
-            /** @description What the rule decided about the request it judged; null for a rule that runs on a schedule */
-            decision: components["schemas"]["RiskDecision"] | null;
-            /** @description What the rule observed when it produced the hit */
-            evidence: {
-                [key: string]: unknown;
-            };
-            id: number;
-            /** @description List entries the hit created; dismissing the hit removes them */
-            list_entries: components["schemas"]["RiskListEntryDto"][];
-            /** @description OBSERVE only records the hit; ENFORCE applied consequences when it was found */
-            mode: components["schemas"]["RiskHitMode"];
-            /** Format: date-time */
-            resolved_at: string | null;
-            /** @description Admin who confirmed or dismissed */
-            resolved_by: components["schemas"]["UserRefDto"] | null;
-            /** @description Key of the rule that produced the hit */
-            rule: string;
-            /** @description Weight of the evidence the hit leaves on each of its accounts */
-            score: number;
-            status: components["schemas"]["RiskHitStatus"];
-            /** @description Account id, address, e-mail domain or cohort key the hit is about */
-            subject_key: string;
-            subject_kind: components["schemas"]["RiskSubjectKind"];
-            /** Format: date-time */
-            updated_at: string;
-        };
         /**
          * @description OBSERVE only records the hit; ENFORCE applied consequences when it was found
          * @enum {string}
@@ -34175,7 +34403,10 @@ export interface components {
         RiskHitMode: "OBSERVE" | "ENFORCE";
         /** @enum {string} */
         RiskHitStatus: "OPEN" | "CONFIRMED" | "DISMISSED";
-        /** @enum {string} */
+        /**
+         * @description Identifier the decision was made on, as the detail of the person showed it
+         * @enum {string}
+         */
         RiskIdentifierKind: "DEVICE" | "INSTALL" | "ENV" | "IP6_NET" | "IP4";
         RiskIdentifierRefDto: {
             kind: components["schemas"]["RiskIdentifierKind"];
@@ -34251,8 +34482,6 @@ export interface components {
          * @enum {string}
          */
         RiskOutcome: "ALLOWED" | "CHALLENGE_REQUIRED" | "CHALLENGE_PASSED" | "CHALLENGE_FAILED" | "LIMITED" | "DENIED" | "FAILED";
-        /** @enum {string} */
-        RiskPool: "manga_pages" | "novel_volumes" | "download_bytes";
         RiskPrincipalLinkDto: {
             /** @description Linked accounts that hold every one of them */
             accounts: number[];
@@ -36995,7 +37224,6 @@ export interface components {
         };
         UpdateDownloadPolicyDto: {
             card_price: number;
-            daily_bytes_limit: number;
             file_max_bytes: number;
             manga_band_size: number;
             manifest_ttl_seconds: number;
@@ -37166,18 +37394,6 @@ export interface components {
             /** @enum {string} */
             role: "MANAGER" | "TRANSLATOR" | "PROOFREADER" | "TYPESETTER" | "REDRAWER" | "REVIEWER";
         };
-        UpdateMangaReaderDto: {
-            daily_chapter_limit: number;
-            daily_page_limit: number;
-            guest_hourly_page_limit: number;
-            hourly_page_limit: number;
-            new_account_daily_chapter_limit: number;
-            new_account_daily_page_limit: number;
-            new_account_days: number;
-            offline_daily_chapter_limit: number;
-            offline_daily_page_limit: number;
-            offline_hourly_page_limit: number;
-        };
         UpdateMangaSourcePolicyDto: {
             ingestion: components["schemas"]["MangaIngestionSettingDto"];
             layout: components["schemas"]["MangaLayoutSettingDto"];
@@ -37264,14 +37480,8 @@ export interface components {
             role: "MANAGER" | "TRANSLATOR" | "PROOFREADER" | "REVIEWER";
         };
         UpdateNovelReaderDto: {
-            daily_bytes_limit: number;
-            daily_volume_limit: number;
-            hourly_transfer_limit: number;
-            hourly_volume_limit: number;
             max_active_sessions: number;
             max_concurrent_transfers: number;
-            new_account_daily_volume_limit: number;
-            new_account_days: number;
             publication_grace_hours: number;
             session_ttl_seconds: number;
             transfer_timeout_seconds: number;
@@ -41414,32 +41624,6 @@ export interface operations {
             };
         };
     };
-    IntegrityCaseController_list: {
-        parameters: {
-            query: {
-                kind?: components["schemas"]["IntegrityCaseKind"];
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["IntegrityCaseItemDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
-                };
-            };
-        };
-    };
     IntegrityCaseController_appeal: {
         parameters: {
             query?: never;
@@ -41461,117 +41645,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["IntegrityCaseDecidedDto"];
-                };
-            };
-        };
-    };
-    IntegrityCaseController_retryFailed: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["IntegrityRetryDto"];
-                };
-            };
-        };
-    };
-    IntegrityCaseController_content: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["IntegrityContentDecisionDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["IntegrityCaseDecidedDto"];
-                };
-            };
-        };
-    };
-    IntegrityCaseController_counts: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["IntegrityCaseCountsDto"];
-                };
-            };
-        };
-    };
-    IntegrityCaseController_hitDetail: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["IntegrityCaseDetailDto"];
-                };
-            };
-        };
-    };
-    IntegrityCaseController_hitAccounts: {
-        parameters: {
-            query: {
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["RiskHitAccountDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
                 };
             };
         };
@@ -41601,30 +41674,6 @@ export interface operations {
             };
         };
     };
-    IntegrityCaseController_next: {
-        parameters: {
-            query?: {
-                /** @description Kind of the case on screen; left out together with id asks for the first case */
-                kind?: components["schemas"]["IntegrityCaseKind"];
-                /** @description Id of the case on screen */
-                id?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["IntegrityCaseNextDto"];
-                };
-            };
-        };
-    };
     IntegrityCaseController_report: {
         parameters: {
             query?: never;
@@ -41637,31 +41686,6 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["IntegrityReportDecisionDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["IntegrityCaseDecidedDto"];
-                };
-            };
-        };
-    };
-    IntegrityCaseController_epubVersion: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["EpubReportVersionDto"];
             };
         };
         responses: {
@@ -41700,43 +41724,27 @@ export interface operations {
             };
         };
     };
-    IntegrityCaseController_detail: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                kind: string;
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["IntegrityCaseDetailDto"];
-                };
-            };
-        };
-    };
     IntegrityContentController_list: {
         parameters: {
             query: {
-                /** @description Kinds of content to list, comma-separated; left out lists every kind. A project is listed once it has been published */
-                type?: components["schemas"]["IntegrityContentType"][];
                 /** @description Account that wrote the content */
                 author_id?: number;
-                /** @description Effects to list, comma-separated; a rating matches by the effect of its score or by that of its text */
-                effect?: components["schemas"]["RiskEffect"][];
-                /** @description true lists only deleted content, false only content not deleted; left out lists both */
-                deleted?: boolean;
-                created_from?: string;
-                created_to?: string;
-                /** @description Text to look for in the title or the body, or in the names of the work, volume and chapter of a project */
+                /** @description Text to look for in the title, the body, the names of the author and the reasons given for the content, or in the names of the work, volume and chapter of a project */
                 q?: string;
+                /** @description Kinds of wrongdoing the content was taken down or rejected for, comma-separated; none asks for content filed under no kind */
+                category?: components["schemas"]["IntegrityContentCategoryFilter"][];
+                /** @description How sure the latest review was: low is under 0.8, high is 0.8 and above; content never reviewed matches neither */
+                confidence?: components["schemas"]["IntegrityContentConfidence"];
+                /** @description Earliest time to list, compared with the at of each content */
+                from?: string;
+                /** @description Latest time to list, compared with the at of each content */
+                to?: string;
+                /** @description State to list; left out lists every state */
+                state?: components["schemas"]["IntegrityContentState"];
+                /** @description Kinds of content to list, comma-separated; left out lists every kind, manga_project and novel_project only while an appeal about one is open */
+                type?: components["schemas"]["IntegrityContentType"][];
+                /** @description new, the default, puts the latest at first; confidence puts the least sure review first and content never reviewed last */
+                sort?: components["schemas"]["IntegrityContentSort"];
                 page: number;
                 page_size: number;
             };
@@ -41782,6 +41790,38 @@ export interface operations {
             };
         };
     };
+    IntegrityContentController_counts: {
+        parameters: {
+            query?: {
+                /** @description Account that wrote the content */
+                author_id?: number;
+                /** @description Text to look for in the title, the body, the names of the author and the reasons given for the content, or in the names of the work, volume and chapter of a project */
+                q?: string;
+                /** @description Kinds of wrongdoing the content was taken down or rejected for, comma-separated; none asks for content filed under no kind */
+                category?: components["schemas"]["IntegrityContentCategoryFilter"][];
+                /** @description How sure the latest review was: low is under 0.8, high is 0.8 and above; content never reviewed matches neither */
+                confidence?: components["schemas"]["IntegrityContentConfidence"];
+                /** @description Earliest time to list, compared with the at of each content */
+                from?: string;
+                /** @description Latest time to list, compared with the at of each content */
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityContentCountDto"][];
+                };
+            };
+        };
+    };
     IntegrityContentController_detail: {
         parameters: {
             query?: never;
@@ -41804,11 +41844,368 @@ export interface operations {
             };
         };
     };
-    IntegrityPersonController_search: {
+    IntegrityFileController_list: {
         parameters: {
             query: {
-                /** @description Account id, IP address, device id, user name or nickname; an e-mail address finds something only for a super admin; left out lists the people acted on lately */
+                /** @description Text to look for in the titles of the work and the volume and in the names of whoever submitted or reported the file */
                 q?: string;
+                /** @description State to list; left out lists every state */
+                state?: components["schemas"]["IntegrityFileState"];
+                /** @description Kinds of files to list, comma-separated; left out lists every kind */
+                kind?: components["schemas"]["IntegrityFileKind"][];
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["IntegrityFileItemDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    IntegrityFileController_counts: {
+        parameters: {
+            query?: {
+                /** @description Text to look for in the titles of the work and the volume and in the names of whoever submitted or reported the file */
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityFileCountDto"][];
+                };
+            };
+        };
+    };
+    IntegrityFileController_epub: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityEpubFileDto"];
+                };
+            };
+        };
+    };
+    IntegrityFileController_approveEpub: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityFileResultDto"];
+                };
+            };
+        };
+    };
+    IntegrityFileController_rejectEpub: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IntegrityFileReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityFileResultDto"];
+                };
+            };
+        };
+    };
+    IntegrityFileController_removeEpub: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IntegrityFileReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityFileResultDto"];
+                };
+            };
+        };
+    };
+    IntegrityFileController_reviewEpub: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityFileResultDto"];
+                };
+            };
+        };
+    };
+    IntegrityFileController_manga: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityMangaFileDto"];
+                };
+            };
+        };
+    };
+    IntegrityFileController_approveManga: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApproveMangaProjectDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityFileResultDto"];
+                };
+            };
+        };
+    };
+    IntegrityFileController_rejectManga: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RejectMangaProjectDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityFileResultDto"];
+                };
+            };
+        };
+    };
+    IntegrityFileController_removeManga: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IntegrityFileReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityFileResultDto"];
+                };
+            };
+        };
+    };
+    IntegrityFileController_restoreManga: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IntegrityFileReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityFileResultDto"];
+                };
+            };
+        };
+    };
+    IntegrityFileController_reviewManga: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityFileResultDto"];
+                };
+            };
+        };
+    };
+    IntegrityFileController_report: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityReportFileDto"];
+                };
+            };
+        };
+    };
+    IntegrityFileController_decideReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IntegrityFileReportDecisionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityFileResultDto"];
+                };
+            };
+        };
+    };
+    IntegrityPersonController_list: {
+        parameters: {
+            query: {
+                role?: components["schemas"]["UserRole"];
+                /** @description Account id, IP address, device id, user name or nickname; an e-mail address finds something only for a super admin */
+                q?: string;
+                /** @description State to list, latest first; all lists every account, latest registered first. With q the closest matches come first */
+                state?: components["schemas"]["IntegrityPersonList"];
                 page: number;
                 page_size: number;
             };
@@ -41827,6 +42224,29 @@ export interface operations {
                         items: components["schemas"]["IntegrityPersonItemDto"][];
                         meta: components["schemas"]["PageMetaDto"];
                     };
+                };
+            };
+        };
+    };
+    IntegrityPersonController_counts: {
+        parameters: {
+            query?: {
+                role?: components["schemas"]["UserRole"];
+                /** @description Account id, IP address, device id, user name or nickname; an e-mail address finds something only for a super admin */
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityPersonCountsDto"];
                 };
             };
         };
@@ -41923,87 +42343,6 @@ export interface operations {
             };
         };
     };
-    IntegrityPersonController_contents: {
-        parameters: {
-            query: {
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path: {
-                accountId: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["IntegrityContentItemDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
-                };
-            };
-        };
-    };
-    IntegrityPersonController_events: {
-        parameters: {
-            query: {
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path: {
-                accountId: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["IntegrityPersonEventDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
-                };
-            };
-        };
-    };
-    IntegrityPersonController_hits: {
-        parameters: {
-            query: {
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path: {
-                accountId: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["IntegrityHitDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
-                };
-            };
-        };
-    };
     IntegrityPersonController_records: {
         parameters: {
             query: {
@@ -42033,68 +42372,6 @@ export interface operations {
             };
         };
     };
-    IntegrityRecordController_list: {
-        parameters: {
-            query: {
-                /** @description Any account of a person; lists the enforcements on all of its accounts */
-                account_id?: number;
-                /** @description Admin who applied the enforcement */
-                actor_id?: number;
-                /** @description true lists only enforcements the system applied without an admin, whatever actor_id says */
-                system?: boolean;
-                /** @description Key of the rule that applied or proposed it */
-                rule?: string;
-                action?: components["schemas"]["RiskEnforcementAction"];
-                basis?: components["schemas"]["RiskEnforcementBasis"];
-                from?: string;
-                to?: string;
-                /** @description true also lists enforcements a later one of the same kind took the place of; left out hides them */
-                superseded?: boolean;
-                /** @description true lists only enforcements in force */
-                standing?: boolean;
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["IntegrityRecordItemDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
-                };
-            };
-        };
-    };
-    IntegrityRecordController_detail: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["IntegrityRecordDetailDto"];
-                };
-            };
-        };
-    };
     IntegrityRecordController_revoke: {
         parameters: {
             query?: never;
@@ -42115,7 +42392,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["IntegrityRecordDetailDto"];
+                    "application/json": components["schemas"]["IntegrityRecordItemDto"];
                 };
             };
         };
@@ -42154,6 +42431,48 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["IntegrityDispositionDto"];
+                };
+            };
+        };
+    };
+    IntegrityRuleController_limits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityLimitsDto"];
+                };
+            };
+        };
+    };
+    IntegrityRuleController_setLimits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IntegrityLimitsUpdateDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityLimitsDto"];
                 };
             };
         };
@@ -42268,7 +42587,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["IntegrityModerationDto"];
+                    "application/json": components["schemas"]["IntegrityModerationSavedDto"];
                 };
             };
         };
@@ -42475,6 +42794,8 @@ export interface operations {
             query: {
                 mode?: components["schemas"]["RiskHitMode"];
                 status?: components["schemas"]["RiskHitStatus"];
+                /** @description Earliest time a hit was first found; omitted lists them all */
+                from?: string;
                 page: number;
                 page_size: number;
             };
@@ -42516,6 +42837,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RiskPromotionDto"];
+                };
+            };
+        };
+    };
+    IntegrityTodoController_counts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityTodoDto"];
                 };
             };
         };
@@ -44666,91 +45006,6 @@ export interface operations {
             };
         };
     };
-    AdminEpubReviewController_list: {
-        parameters: {
-            query: {
-                status?: components["schemas"]["ModerationStatus"];
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["EpubReviewItemDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
-                };
-            };
-        };
-    };
-    AdminEpubReviewController_detail: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EpubReviewDetailDto"];
-                };
-            };
-        };
-    };
-    AdminEpubReviewController_approve: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AdminEpubReviewController_reject: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
     AdminEpubResourceController_list: {
         parameters: {
             query: {
@@ -46651,48 +46906,6 @@ export interface operations {
             };
         };
     };
-    AdminMangaReaderController_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MangaReaderPolicyDto"];
-                };
-            };
-        };
-    };
-    AdminMangaReaderController_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateMangaReaderDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MangaReaderPolicyDto"];
-                };
-            };
-        };
-    };
     AdminNovelReaderController_get: {
         parameters: {
             query?: never;
@@ -47472,35 +47685,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AdminUploadResultDto"];
-                };
-            };
-        };
-    };
-    AdminUserController_list: {
-        parameters: {
-            query: {
-                status?: components["schemas"]["UserStatus"];
-                role?: components["schemas"]["UserRole"];
-                /** @description Search by name, nickname, email, or id */
-                q?: string;
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["AdminUserItemDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
                 };
             };
         };

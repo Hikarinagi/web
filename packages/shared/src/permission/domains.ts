@@ -17,7 +17,6 @@ export const INTEGRITY_PERMISSIONS = {
 } as const
 
 export const USERS_PERMISSIONS = {
-  LIST_READ: 'users.list.read',
   DETAIL_READ: 'users.detail.read',
   ROLE_WRITE: 'users.role.write',
   PROFILE_WRITE: 'users.profile.write',
