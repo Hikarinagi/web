@@ -72,14 +72,7 @@
           {{ t('wiki.frame.undoDelete') }}
         </Button>
       </Inline>
-      <Stack
-        v-if="group.id in editor.draft.value.deleted"
-        gap="xs"
-        class="rounded-md border border-line px-4 py-3"
-      >
-        <WikiSaveSource :entry="group.id" />
-      </Stack>
-      <Stack v-else gap="none" class="rounded-md border border-line">
+      <Stack v-if="group.rows.length" gap="none" class="rounded-md border border-line">
         <WikiSaveRow v-for="row in group.rows" :key="row.id" :row="row" :type="group.type" />
       </Stack>
     </Stack>

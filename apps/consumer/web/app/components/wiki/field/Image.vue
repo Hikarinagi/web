@@ -1,9 +1,11 @@
 <script setup lang="ts">
   import { AspectRatio, FileUpload, Inline, Select, Stack, Tag, Text } from '@hina-ui/vue'
+  import { ImageUp } from '@lucide/vue'
   import { IMAGE_TYPES, uploadImage } from '~/components/media-library/lib/upload'
   import type { ValueDraft } from '~/features/wiki/editor/draft'
   import { mediaDraft } from '~/features/wiki/editor/inputs'
   import { spoilerLabel } from '~/features/wiki/spoiler'
+  import { cn } from '~/utils/cn'
   import { RATING_KEYS } from '~/utils/media/image'
 
   defineOptions({ name: 'WikiFieldImage' })
@@ -47,7 +49,7 @@
 </script>
 
 <template>
-  <Stack v-if="card" gap="sm">
+  <Stack v-if="card" gap="sm" class="group/image">
     <AspectRatio :ratio="ratio ?? 3 / 4" class="relative overflow-hidden rounded-sm bg-inset">
       <HikariImage
         v-if="model.media"
@@ -62,6 +64,22 @@
       <Tag v-if="model.spoiler !== 'NONE'" tone="warning" size="sm" class="absolute top-1 left-1">
         {{ spoilerLabel(model.spoiler) }}
       </Tag>
+      <FileUpload
+        variant="button"
+        :accept="IMAGE_TYPES.join(',')"
+        :loading="uploading"
+        :list="false"
+        :class="
+          cn(
+            'absolute right-2 bottom-2 w-auto rounded-md bg-surface shadow-sm hn-transition group-focus-within/image:opacity-100 group-hover/image:opacity-100 max-md:opacity-100',
+            !uploading && 'opacity-0',
+          )
+        "
+        @update:model-value="upload"
+      >
+        <template #icon><ImageUp /></template>
+        {{ t('wiki.field.replaceImage') }}
+      </FileUpload>
     </AspectRatio>
     <Inline gap="xs" align="end" :wrap="false">
       <Stack gap="none" class="min-w-0 flex-1">

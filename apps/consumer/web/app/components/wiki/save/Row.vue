@@ -1,11 +1,11 @@
 <script setup lang="ts">
-  import { Button, Inline, Select, Stack, Text } from '@hina-ui/vue'
+  import { Button, Inline, Stack, Text } from '@hina-ui/vue'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
-  import type { DeprecationReason, EditableEntry, ValueDraft } from '~/features/wiki/editor/draft'
+  import type { EditableEntry, ValueDraft } from '~/features/wiki/editor/draft'
   import type { ReviewRow } from '~/features/wiki/editor/review'
   import { RATING_KEYS } from '~/utils/media/image'
-  import { qualifierText, reasonLabel, valueText } from '~/features/wiki/value-text'
-  import { CHOSEN_REASONS, LONG_PROPERTIES } from '~/features/wiki/values'
+  import { qualifierText, valueText } from '~/features/wiki/value-text'
+  import { LONG_PROPERTIES } from '~/features/wiki/values'
   import type { MessageKey } from '~~/i18n/keys'
 
   defineOptions({ name: 'WikiSaveRow' })
@@ -42,10 +42,6 @@
       ? t('wiki.compose.creditNote', { name: target.label })
       : null
   })
-  const reasons = CHOSEN_REASONS.map(value => ({ value, label: reasonLabel(value) }))
-  function choose(value: string | number | null | undefined) {
-    if (value) editor.reason(props.row.id, String(value) as DeprecationReason)
-  }
   const level = (field: keyof typeof RATING_KEYS, value: number | null) => {
     if (value === null) return t('wiki.field.rating.unrated')
     const key = RATING_KEYS[field][value]
@@ -97,22 +93,6 @@
           })
         }}
       </Text>
-      <Select
-        v-if="row.state === 'removed'"
-        :model-value="row.reason"
-        :options="reasons"
-        :aria-label="t('wiki.save.reason')"
-        :placeholder="t('wiki.save.reason')"
-        :invalid="!row.reason"
-        class="w-48"
-        @update:model-value="choose"
-      />
-      <WikiSaveSource
-        v-if="
-          row.state === 'removed' && (row.reason === 'CONTRADICTED' || row.reason === 'WRONG_ENTRY')
-        "
-        :id="row.id"
-      />
     </Stack>
     <Button
       variant="link"

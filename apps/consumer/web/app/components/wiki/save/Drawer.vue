@@ -16,13 +16,8 @@
   import type { ComponentPublicInstance } from 'vue'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
   import { useSaveFlow, type EditResult } from '~/features/wiki/composables/useSaveFlow'
-  import { evidenceErrors } from '~/features/wiki/editor/issues'
   import { problemsOf } from '~/features/wiki/editor/problems'
-  import {
-    evidenceSchema,
-    saveSchema,
-    type EvidenceValues,
-  } from '~/features/wiki/schemas/save.schema'
+  import { saveSchema } from '~/features/wiki/schemas/save.schema'
 
   defineOptions({ name: 'WikiSaveDrawer' })
 
@@ -32,7 +27,6 @@
   const { t } = useLocaleText()
   const flow = useSaveFlow(editor, result => emit('saved', result))
   const form = useTemplateRef<InstanceType<typeof Form>>('form')
-  const sources = useTemplateRef<InstanceType<typeof Form>>('sources')
   const list = useTemplateRef<ComponentPublicInstance>('list')
   const conflicting = ref(false)
 
@@ -58,30 +52,13 @@
     note: editor.draft.value.note,
     url: editor.draft.value.basis.url,
   }))
-  const evidence = computed<EvidenceValues>(() => {
-    const draft = editor.draft.value
-    return Object.fromEntries([
-      ...Object.entries(draft.removed).flatMap(
-        ([id, reason]): [string, EvidenceValues[string]][] =>
-          reason === 'CONTRADICTED' || reason === 'WRONG_ENTRY'
-            ? [[id, { reason, ...(draft.contradicting[Number(id)] ?? { url: '', excerpt: '' }) }]]
-            : [],
-      ),
-      ...Object.entries(draft.deleted).map(([id, source]): [string, EvidenceValues[string]] => [
-        `entry-${id}`,
-        { reason: 'DELETED', ...source },
-      ]),
-    ])
+  const stated = computed(() => {
+    const { created, added, changed } = editor.draft.value
+    return created.length > 0 || added.length > 0 || Object.keys(changed).length > 0
   })
   const blocked = computed(
     () => problems.value.length > 0 || editor.issues.value.length > 0 || !editor.count.value,
   )
-  watch([editor.issues, open], async ([issues]) => {
-    const errors = evidenceErrors(issues)
-    if (!Object.keys(errors).length) return
-    await nextTick()
-    sources.value?.setErrors(errors)
-  })
 
   function refresh() {
     if ((open.value || editor.checked.value) && editor.count.value) void flow.inspect()
@@ -92,8 +69,6 @@
 
   async function submit() {
     if (blocked.value) return
-    await sources.value?.submit()
-    if (sources.value?.invalid) return
     if (flow.check.value?.conflicts.length) {
       conflicting.value = true
       return
@@ -130,14 +105,7 @@
         </Inline>
         <WikiSaveProblems ref="list" :problems="problems" />
         <WikiSaveEffects v-if="flow.check.value" :preview="flow.check.value" />
-        <Form
-          ref="sources"
-          :values="evidence"
-          :rules="evidenceSchema"
-          :disabled="flow.saving.value"
-        >
-          <WikiSaveChanges />
-        </Form>
+        <WikiSaveChanges />
       </Stack>
     </template>
     <template #footer>
@@ -158,7 +126,7 @@
                 @update:model-value="value => editor.note(String(value))"
               />
             </FormField>
-            <FormField name="url" :label="t('common.basis')">
+            <FormField v-if="stated" name="url" :label="t('common.basis')">
               <Stack gap="sm">
                 <Callout>{{ t('wiki.save.basisHint') }}</Callout>
                 <WikiSaveBasis />

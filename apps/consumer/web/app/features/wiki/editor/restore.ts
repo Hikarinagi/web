@@ -20,5 +20,5 @@ export function restoreInto(
   }
   for (const now of current.statements)
     if (now.status !== 'DEPRECATED' && !kept.has(now.id) && !(now.id in draft.removed))
-      draft.removed[now.id] = null
+      draft.removed[now.id] = true
 }

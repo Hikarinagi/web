@@ -19,7 +19,6 @@ const credit = (
   value: { ...emptyValue(), code, text },
   before: null,
   state,
-  reason: null,
   moved: null,
 })
 

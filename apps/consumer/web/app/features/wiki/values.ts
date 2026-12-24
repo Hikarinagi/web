@@ -3,7 +3,6 @@ import type { components } from '@hikarinagi/api-contract/v3'
 import { codeText, translate } from '~/utils/i18n'
 
 export type WikiProperty = components['schemas']['PropertyDefinitionDto']['property']
-type DeprecationReason = components['schemas']['WithdrawOperationDto']['reason']
 export type ComparedStatement = components['schemas']['ComparedStatementDto']
 
 export const DEPRECATION_REASONS = [
@@ -15,14 +14,6 @@ export const DEPRECATION_REASONS = [
   'BAD_SOURCE',
   'REVERTED',
 ] as const
-
-export const CHOSEN_REASONS: readonly DeprecationReason[] = [
-  'CONTRADICTED',
-  'WRONG_ENTRY',
-  'DUPLICATE',
-  'RESCHEDULED',
-  'MALFORMED',
-]
 
 export const LONG_PROPERTIES: readonly WikiProperty[] = [
   'ORIGINAL_INTRO',

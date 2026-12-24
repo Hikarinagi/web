@@ -36,6 +36,6 @@ describe('restoreInto', () => {
     expect(Object.keys(draft.changed)).toEqual(['1'])
     expect(draft.changed[1]?.text).toBe('つり乙')
     expect(draft.restored).toEqual([2])
-    expect(draft.removed).toEqual({ 3: null })
+    expect(draft.removed).toEqual({ 3: true })
   })
 })

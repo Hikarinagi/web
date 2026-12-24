@@ -82164,6 +82164,7 @@
             "type": "string"
           },
           "reason": {
+            "description": "Why the value is wrong; left out when a person just removes it",
             "enum": [
               "CONTRADICTED",
               "WRONG_ENTRY",
@@ -82181,8 +82182,7 @@
         },
         "required": [
           "op",
-          "statement",
-          "reason"
+          "statement"
         ],
         "type": "object"
       },
@@ -82278,6 +82278,7 @@
             "type": "number"
           },
           "reason": {
+            "description": "Null when a person removed the value without giving one",
             "enum": [
               "CONTRADICTED",
               "WRONG_ENTRY",
@@ -82287,6 +82288,7 @@
               "BAD_SOURCE",
               "REVERTED"
             ],
+            "nullable": true,
             "type": "string"
           },
           "statement_id": {

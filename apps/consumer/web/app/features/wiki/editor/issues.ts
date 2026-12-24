@@ -10,12 +10,10 @@ export interface Issue {
   property: Property | null
   value: number | null
   field: string | null
-  evidence: string | null
 }
 
 export type Checked = Pick<EditPreview, 'violations' | 'entries' | 'locked'>
 
-const EVIDENCE = /^operations\.\d+\.evidence(?:\.\d+\.(url|excerpt))?/
 const FIELD = /^operations\.\d+\.(value(?:\.\w+)?)/
 
 export function issuesOf(preview: Checked, trace: Trace[]): Issue[] {
@@ -32,7 +30,6 @@ export function issuesOf(preview: Checked, trace: Trace[]): Issue[] {
       .filter(violation => violation.reason !== 'conflict')
       .map(violation => {
         const at = violation.operation === undefined ? undefined : trace[violation.operation]
-        const field = violation.field?.match(EVIDENCE)
         const own = violation.statement_id !== undefined && violation.statement_id > 0
         return {
           reason: violation.reason,
@@ -40,7 +37,6 @@ export function issuesOf(preview: Checked, trace: Trace[]): Issue[] {
           property: violation.property ?? at?.property ?? null,
           value: at?.value ?? (own ? violation.statement_id! : null),
           field: violation.field?.match(FIELD)?.[1] ?? null,
-          evidence: field && at?.evidence ? `${at.evidence}.${field[1] ?? 'url'}` : null,
         }
       }),
     ...preview.locked.map(entry => ({
@@ -49,7 +45,6 @@ export function issuesOf(preview: Checked, trace: Trace[]): Issue[] {
       property: null,
       value: null,
       field: null,
-      evidence: null,
     })),
   ]
 }
@@ -59,10 +54,4 @@ export const uncovered = (checked: Set<number>) => (issue: Issue) =>
 
 export function refusalText(reason: string): string {
   return tryTranslate(`validation.wikiWrite.${reason}`) ?? translate('wiki.check.unknown')
-}
-
-export function evidenceErrors(issues: Issue[]): Record<string, string> {
-  return Object.fromEntries(
-    issues.flatMap(issue => (issue.evidence ? [[issue.evidence, refusalText(issue.reason)]] : [])),
-  )
 }

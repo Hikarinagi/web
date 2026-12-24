@@ -134,11 +134,8 @@ export function problemsOf(
       const add = (message: string, item: number) =>
         problems.push({ entry: id, property: definition.property, id: item, message })
       for (const item of view.values) {
-        if (item.state === 'removed') {
-          if (!item.reason) add(translate('wiki.problem.reason'), item.id)
+        if (item.state === 'same' || item.state === 'removed' || item.state === 'moved_out')
           continue
-        }
-        if (item.state === 'same' || item.state === 'moved_out') continue
         if (item.state === 'added' && !filled(definition.shape, item.value))
           add(translate('wiki.problem.blank'), item.id)
         const check = valueCheck(definition, item.value, definitions)

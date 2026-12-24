@@ -1,7 +1,6 @@
 import {
   sameValue,
   valueOf,
-  type DeprecationReason,
   type EditableEntry,
   type EditorDraft,
   type EntryStatement,
@@ -19,7 +18,6 @@ export interface WorkingValue {
   value: ValueDraft
   before: ValueDraft | null
   state: ValueState
-  reason: DeprecationReason | null
   moved: number | null
 }
 
@@ -53,25 +51,24 @@ export function propertyOf(
     const base = valueOf(statement)
     const value = draft.changed[statement.id] ?? base
     const moved = draft.moved[statement.id] ?? null
-    const removed = statement.id in draft.removed
-    const state: ValueState = removed
-      ? 'removed'
-      : moved !== null
-        ? moved === entryId
-          ? 'moved_in'
-          : 'moved_out'
-        : draft.restored.includes(statement.id)
-          ? 'restored'
-          : sameValue(base, value)
-            ? 'same'
-            : 'changed'
+    const state: ValueState =
+      statement.id in draft.removed
+        ? 'removed'
+        : moved !== null
+          ? moved === entryId
+            ? 'moved_in'
+            : 'moved_out'
+          : draft.restored.includes(statement.id)
+            ? 'restored'
+            : sameValue(base, value)
+              ? 'same'
+              : 'changed'
     return {
       id: statement.id,
       property,
       value,
       before: state === 'same' ? null : base,
       state,
-      reason: removed ? (draft.removed[statement.id] ?? null) : null,
       moved,
     }
   })
@@ -83,7 +80,6 @@ export function propertyOf(
         value: item.value,
         before: null,
         state: 'added',
-        reason: null,
         moved: null,
       })
   return {

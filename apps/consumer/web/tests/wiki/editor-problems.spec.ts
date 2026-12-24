@@ -35,11 +35,9 @@ const messages = (draft: ReturnType<typeof emptyDraft>) =>
   )
 
 describe('problemsOf', () => {
-  it('stops a save that leaves a deleted value without a reason, and leaves required values to the write layer', () => {
+  it('asks nothing of a deleted value, and leaves required values to the write layer', () => {
     const draft = emptyDraft()
-    draft.removed[11] = null
-    expect(messages(draft)).toEqual(['请选择删除原因'])
-    draft.removed[11] = 'MALFORMED'
+    draft.removed[11] = true
     expect(messages(draft)).toEqual([])
   })
 

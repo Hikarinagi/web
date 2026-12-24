@@ -62,7 +62,7 @@ export function useWorkRelations(work: () => Pick<EditableEntry, 'id' | 'type' |
     const value = valueOf(row)
     if (!value) return
     if (row.id > 0) editor.revert(row.id)
-    editor.remove(row.id, row.id > 0 ? 'WRONG_ENTRY' : null)
+    editor.remove(row.id)
     editor.add(holder, 'GAME_RELATION', { ...emptyValue(), target, code: value.code })
   }
 

@@ -48,7 +48,8 @@ export function effectsOf(preview: EditPreview) {
       fromLabel: labelOf(item.from),
       intoLabel: labelOf(item.into),
     })),
-    withdrawn: preview.withdrawn.map(item => {
+    withdrawn: preview.withdrawn.flatMap(item => {
+      if (!item.reason) return []
       const value = stateOf(item.statement_id)
       return {
         statement: item.statement_id,

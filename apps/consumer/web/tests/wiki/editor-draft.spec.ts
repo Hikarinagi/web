@@ -99,8 +99,7 @@ describe('toOperations', () => {
     })
     const draft = emptyDraft()
     draft.added.push({ id: -1, entry: 5, property: 'CREDIT', value: valueOf(developer) })
-    draft.removed[31] = 'WRONG_ENTRY'
-    draft.contradicting[31] = { url: ' https://navel.example/ ', excerpt: ' 開発 ' }
+    draft.removed[31] = true
     expect(written(draft, new Map([[31, { entry: 7, statement: developer }]]))).toEqual([
       {
         op: 'add',
@@ -108,12 +107,7 @@ describe('toOperations', () => {
         property: 'CREDIT',
         value: { text: 'Navel', code: 'DEVELOPER', target: 400 },
       },
-      {
-        op: 'withdraw',
-        statement: 31,
-        reason: 'WRONG_ENTRY',
-        evidence: [{ method: 'EXCERPT', url: 'https://navel.example/', excerpt: '開発' }],
-      },
+      { op: 'withdraw', statement: 31 },
     ])
   })
 
@@ -149,10 +143,10 @@ describe('toOperations', () => {
       { op: 'relocate', statement: 11, entry: 7 },
     ])
     draft.changed = {}
-    draft.removed[11] = 'DUPLICATE'
+    draft.removed[11] = true
     expect(written(draft)).toEqual([
       { op: 'relocate', statement: 11, entry: 7 },
-      { op: 'withdraw', statement: 11, reason: 'DUPLICATE' },
+      { op: 'withdraw', statement: 11 },
     ])
   })
 
@@ -215,42 +209,63 @@ describe('toOperations', () => {
     draft.restored.push(12)
     draft.changed[12] = { ...valueOf(old), text: '月に寄りそう乙女の作法' }
     draft.changed[11] = { ...valueOf(alias), text: 'つりおつ' }
-    draft.removed[11] = 'DUPLICATE'
+    draft.removed[11] = true
     expect(written(draft)).toEqual([
       { op: 'reinstate', statement: 12 },
       { op: 'change', statement: 12, value: { text: '月に寄りそう乙女の作法' } },
-      { op: 'withdraw', statement: 11, reason: 'DUPLICATE' },
+      { op: 'withdraw', statement: 11 },
     ])
   })
 
-  it('withdraws a value as malformed without a source and leaves one without a reason out', () => {
-    const draft = emptyDraft()
-    draft.removed[11] = 'MALFORMED'
-    draft.removed[12] = null
-    expect(written(draft)).toEqual([{ op: 'withdraw', statement: 11, reason: 'MALFORMED' }])
+  it('withdraws what an older draft marked as deleted, whatever reason or source it kept', () => {
+    const draft = {
+      ...emptyDraft(),
+      removed: { 11: 'MALFORMED', 12: null },
+      deleted: { 8: { url: 'https://a.example/', excerpt: '発売中止' } },
+    } as unknown as ReturnType<typeof emptyDraft>
+    expect(written(draft)).toEqual([
+      { op: 'withdraw', statement: 11 },
+      { op: 'withdraw', statement: 12 },
+      { op: 'delete', entry: 8 },
+    ])
   })
 
-  it('rates an image, deletes an entry with its source and deletes one without', () => {
+  it('replaces an image in its place, keeping its order and spoiler level', () => {
+    const media = { id: 70, src: 'images/a.webp', width: 1, height: 1, sexual: 0, violence: 0 }
+    const cg = statement({
+      id: 41,
+      property: 'SAMPLE_IMAGE',
+      position: 3,
+      spoiler: 'MINOR',
+      media,
+    } as Partial<EntryStatement>)
+    const draft = emptyDraft()
+    draft.changed[41] = {
+      ...valueOf(cg),
+      media: { ...media, id: 71, src: 'images/b.webp', thumb_hash: null },
+    }
+    expect(written(draft, new Map([[41, { entry: 5, statement: cg }]]))).toEqual([
+      { op: 'change', statement: 41, value: { media_id: 71 } },
+    ])
+  })
+
+  it('rates an image and deletes entries', () => {
     const media = { id: 70, src: 'images/a.webp', width: 1, height: 1, sexual: 0, violence: 0 }
     const cover = statement({ id: 41, property: 'COVER', media } as Partial<EntryStatement>)
     const draft = emptyDraft()
     draft.rated[70] = { sexual: 2, violence: 0 }
-    draft.deleted[8] = { url: ' https://a.example/ ', excerpt: ' 発売中止 ' }
-    draft.deleted[9] = { url: '', excerpt: '' }
+    draft.deleted[8] = true
+    draft.deleted[9] = true
     expect(toOperations(draft, new Map([[41, { entry: 8, statement: cover }]]))).toEqual({
       operations: [
         { op: 'rate', media: 70, sexual: 2, violence: 0 },
-        {
-          op: 'delete',
-          entry: 8,
-          evidence: [{ method: 'EXCERPT', url: 'https://a.example/', excerpt: '発売中止' }],
-        },
+        { op: 'delete', entry: 8 },
         { op: 'delete', entry: 9 },
       ],
       trace: [
-        { entry: 8, property: null, value: null, evidence: null },
-        { entry: 8, property: null, value: null, evidence: 'entry-8' },
-        { entry: 9, property: null, value: null, evidence: 'entry-9' },
+        { entry: 8, property: null, value: null },
+        { entry: 8, property: null, value: null },
+        { entry: 9, property: null, value: null },
       ],
     })
   })
@@ -263,10 +278,10 @@ describe('toOperations', () => {
       property: 'ALIAS',
       value: { ...emptyValue(), text: '甲' },
     })
-    draft.removed[11] = 'CONTRADICTED'
+    draft.removed[11] = true
     expect(toOperations(draft, index).trace).toEqual([
-      { entry: 5, property: 'ALIAS', value: -3, evidence: null },
-      { entry: 5, property: 'ALIAS', value: 11, evidence: '11' },
+      { entry: 5, property: 'ALIAS', value: -3 },
+      { entry: 5, property: 'ALIAS', value: 11 },
     ])
   })
 })
@@ -336,7 +351,7 @@ describe('propertyOf', () => {
     expect(view.values[0]?.before?.text).toBe('つり乙')
     expect(view.deprecated.map(item => item.id)).toEqual([12])
 
-    draft.removed[11] = 'DUPLICATE'
+    draft.removed[11] = true
     draft.restored.push(12)
     view = propertyOf(game, 5, 'ALIAS', draft, index)
     expect(view.values.map(item => [item.id, item.state])).toEqual([

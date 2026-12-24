@@ -38614,8 +38614,11 @@ export interface components {
             note?: string;
             /** @enum {string} */
             op: "withdraw";
-            /** @enum {string} */
-            reason: "CONTRADICTED" | "WRONG_ENTRY" | "DUPLICATE" | "RESCHEDULED" | "MALFORMED" | "REVERTED";
+            /**
+             * @description Why the value is wrong; left out when a person just removes it
+             * @enum {string}
+             */
+            reason?: "CONTRADICTED" | "WRONG_ENTRY" | "DUPLICATE" | "RESCHEDULED" | "MALFORMED" | "REVERTED";
             statement: number;
         };
         WithdrawalDto: {
@@ -38647,8 +38650,11 @@ export interface components {
             kept: number | null;
             /** @description Position of the operation it follows from */
             operation: number;
-            /** @enum {string} */
-            reason: "CONTRADICTED" | "WRONG_ENTRY" | "DUPLICATE" | "RESCHEDULED" | "MALFORMED" | "BAD_SOURCE" | "REVERTED";
+            /**
+             * @description Null when a person removed the value without giving one
+             * @enum {string|null}
+             */
+            reason: "CONTRADICTED" | "WRONG_ENTRY" | "DUPLICATE" | "RESCHEDULED" | "MALFORMED" | "BAD_SOURCE" | "REVERTED" | null;
             statement_id: number;
         };
         WorkCardDto: {

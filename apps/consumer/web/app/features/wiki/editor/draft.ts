@@ -3,8 +3,6 @@ import type { ApiData, components } from '@hikarinagi/api-contract/v3'
 export type EditableEntry = ApiData<'/api/v3/wiki/entries/{id}', 'get'>
 export type EntryStatement = EditableEntry['statements'][number]
 export type EditOperation = components['schemas']['SaveEditDto']['operations'][number]
-export type CitationInput = components['schemas']['CitationInputDto']
-export type DeprecationReason = components['schemas']['WithdrawOperationDto']['reason']
 export type EditPreview = components['schemas']['EditPreviewDto']
 export type PropertyDefinition = components['schemas']['PropertyDefinitionDto']
 export type EntryDefinition = components['schemas']['EntryDefinitionDto']
@@ -59,13 +57,12 @@ export interface EditorDraft {
   created: { id: number; type: EntryType }[]
   added: AddedValue[]
   changed: Record<number, ValueDraft>
-  removed: Record<number, DeprecationReason | null>
-  contradicting: Record<number, { url: string; excerpt: string }>
+  removed: Record<number, true>
   restored: number[]
   moved: Record<number, number>
   positions: Record<number, number>
   rated: Record<number, { sexual: number; violence: number }>
-  deleted: Record<number, { url: string; excerpt: string }>
+  deleted: Record<number, true>
   borrowed?: number[]
   note: string
   basis: { url: string; media: NonNullable<ValueDraft['media']>[] }
@@ -80,7 +77,6 @@ export function emptyDraft(): EditorDraft {
     added: [],
     changed: {},
     removed: {},
-    contradicting: {},
     restored: [],
     moved: {},
     positions: {},

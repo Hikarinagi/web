@@ -19,7 +19,6 @@ const value = (
   value: { ...emptyValue(), target, code },
   before: null,
   state,
-  reason: null,
   moved: null,
 })
 const incoming = (statement_id: number, entry: typeof sequel, code: string) => ({

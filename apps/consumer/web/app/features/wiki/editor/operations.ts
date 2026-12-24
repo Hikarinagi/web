@@ -6,7 +6,6 @@ import {
   trimmed,
   VALUE_FIELDS,
   valueOf,
-  type CitationInput,
   type EditOperation,
   type EditorDraft,
   type EntryStatement,
@@ -24,7 +23,6 @@ export interface Trace {
   entry: number
   property: Property | null
   value: number | null
-  evidence: string | null
 }
 
 export interface DraftOperations {
@@ -83,11 +81,6 @@ function qualifierPatch(before: ValueDraft, after: ValueDraft): QualifierPatch {
   return patch as QualifierPatch
 }
 
-function excerptOf(source: { url: string; excerpt: string } | undefined): CitationInput[] {
-  if (!source || (blank(source.url) && blank(source.excerpt))) return []
-  return [{ method: 'EXCERPT', url: source.url.trim(), excerpt: source.excerpt.trim() }]
-}
-
 const filled = (record: object) => Object.keys(record).length > 0
 
 export function toOperations(draft: EditorDraft, statements: Statements): DraftOperations {
@@ -103,7 +96,7 @@ export function toOperations(draft: EditorDraft, statements: Statements): DraftO
   for (const entry of draft.created)
     push(
       { op: 'create', ref: refOf(entry.id).ref, type: entry.type },
-      { entry: entry.id, property: null, value: null, evidence: null },
+      { entry: entry.id, property: null, value: null },
     )
   for (const item of draft.added) {
     const qualifiers = qualifierInput(item.value)
@@ -116,13 +109,13 @@ export function toOperations(draft: EditorDraft, statements: Statements): DraftO
         ...(filled(qualifiers) ? { qualifiers } : {}),
         ...(item.value.spoiler === 'NONE' ? {} : { spoiler: item.value.spoiler }),
       },
-      { entry: item.entry, property: item.property, value: item.id, evidence: null },
+      { entry: item.entry, property: item.property, value: item.id },
     )
   }
   for (const id of draft.restored)
     push(
       { op: 'reinstate', statement: id },
-      { entry: ownerOf(id), property: propertyOf(id), value: id, evidence: null },
+      { entry: ownerOf(id), property: propertyOf(id), value: id },
     )
   const touched = new Set([...Object.keys(draft.changed), ...Object.keys(draft.positions)])
   for (const key of touched) {
@@ -145,33 +138,21 @@ export function toOperations(draft: EditorDraft, statements: Statements): DraftO
         ...(moved ? { position } : {}),
         ...(spoiler ? { spoiler: after.spoiler } : {}),
       },
-      {
-        entry: ownerOf(statement.id),
-        property: statement.property,
-        value: statement.id,
-        evidence: null,
-      },
+      { entry: ownerOf(statement.id), property: statement.property, value: statement.id },
     )
   }
   for (const [key, target] of Object.entries(draft.moved)) {
     const id = Number(key)
     push(
       { op: 'relocate', statement: id, entry: pointer(target) },
-      { entry: ownerOf(id), property: propertyOf(id), value: id, evidence: null },
+      { entry: ownerOf(id), property: propertyOf(id), value: id },
     )
   }
-  for (const [key, reason] of Object.entries(draft.removed)) {
-    const id = Number(key)
-    if (!reason) continue
-    const evidence =
-      reason === 'CONTRADICTED' || reason === 'WRONG_ENTRY'
-        ? excerptOf(draft.contradicting[id])
-        : []
+  for (const id of Object.keys(draft.removed).map(Number))
     push(
-      { op: 'withdraw', statement: id, reason, ...(evidence.length ? { evidence } : {}) },
-      { entry: ownerOf(id), property: propertyOf(id), value: id, evidence: key },
+      { op: 'withdraw', statement: id },
+      { entry: ownerOf(id), property: propertyOf(id), value: id },
     )
-  }
   for (const [key, rating] of Object.entries(draft.rated)) {
     const media = Number(key)
     const entry =
@@ -185,15 +166,10 @@ export function toOperations(draft: EditorDraft, statements: Statements): DraftO
         sexual: rating.sexual as 0 | 1 | 2,
         violence: rating.violence as 0 | 1 | 2,
       },
-      { entry, property: null, value: null, evidence: null },
+      { entry, property: null, value: null },
     )
   }
-  for (const [key, source] of Object.entries(draft.deleted)) {
-    const evidence = excerptOf(source)
-    push(
-      { op: 'delete', entry: Number(key), ...(evidence.length ? { evidence } : {}) },
-      { entry: Number(key), property: null, value: null, evidence: `entry-${key}` },
-    )
-  }
+  for (const entry of Object.keys(draft.deleted).map(Number))
+    push({ op: 'delete', entry }, { entry, property: null, value: null })
   return { operations, trace }
 }

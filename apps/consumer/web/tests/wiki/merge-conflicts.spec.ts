@@ -112,6 +112,15 @@ describe('values a merge has to choose between', () => {
     expect(effects.withdrawn[0]?.kept?.text).toBe('女')
   })
 
+  it('leaves out a value the person removes, which the list of changes already shows', () => {
+    const effects = effectsOf(
+      preview({
+        withdrawn: [{ statement_id: 20, entry_id: 1, reason: null, kept: null, operation: 0 }],
+      }),
+    )
+    expect(effects.withdrawn).toEqual([])
+  })
+
   it('says which layer a merge is on when a character and its appearance share a name', () => {
     vi.stubGlobal('useWikiDefinitions', () => ({ definitions: ref([]) }))
     const named = (entry_id: number, type: string, label: string) => ({
