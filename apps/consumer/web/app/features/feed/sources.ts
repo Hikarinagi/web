@@ -10,6 +10,7 @@ export interface FeedSource {
   fetch: FeedFetch
   emptyText: string
   guard?: () => boolean
+  singleAuthor?: boolean
 }
 
 const HOME_EMPTY_TEXT = {
@@ -67,5 +68,28 @@ export function sectionFeedSource(id: number, seed: () => FeedResponse | undefin
         query: { limit: FEED_PAGE_SIZE, ...(cursor ? { cursor } : {}) },
       }),
     emptyText: translate('feed.empty.section'),
+  }
+}
+
+export function spaceStoreId(userId: number): string {
+  return `feed:space:${userId}`
+}
+
+export function spaceFeedSource(
+  userId: number,
+  isSelf: boolean,
+  seed: () => FeedResponse | undefined,
+): FeedSource {
+  return {
+    key: 'main',
+    storeId: spaceStoreId(userId),
+    seed,
+    fetch: cursor =>
+      hikariRequest('/api/v3/user/{id}/feed', {
+        path: { id: userId },
+        query: { limit: FEED_PAGE_SIZE, ...(cursor ? { cursor } : {}) },
+      }),
+    emptyText: translate(isSelf ? 'space.feed.empty.self' : 'space.feed.empty.other'),
+    singleAuthor: true,
   }
 }

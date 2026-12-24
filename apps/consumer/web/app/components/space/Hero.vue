@@ -21,7 +21,7 @@
   <Stack as="section" gap="none" class="border-b border-line bg-surface">
     <SpaceHeroBanner :cover="profile.head_cover" />
 
-    <Stack gap="none" class="mx-auto w-full max-w-app px-5 pb-7 sm:px-6">
+    <Stack gap="none" class="mx-auto w-full px-5 pb-7 sm:px-6 lg:max-w-202 lg:px-0 xl:max-w-300">
       <Stack gap="md" class="sm:flex-row sm:items-start sm:gap-6">
         <Flex class="relative z-10 -mt-14 shrink-0 sm:-mt-18">
           <Avatar

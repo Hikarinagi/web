@@ -17,6 +17,11 @@ export default {
     OLD_NAME: '曾用名',
     NEW_NAME: '现用名',
   },
+  follow: {
+    done: '已关注{name}',
+    hint: '默认会在公布新作和发售当天通知你，可在设置的「消息提醒」中调整',
+    unfollow: '取消后不再收到{name}的新作通知。',
+  },
   characterCount: '{count} 个角色',
   voice: {
     from: '出自 {preview}',

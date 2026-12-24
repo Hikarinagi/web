@@ -54,13 +54,19 @@ export async function handler(event: H3Event) {
     loadPlacements(event, ['GALGAME_DETAIL_RAIL']),
   ])
 
-  const brandId = display.brands.find(brand => brand.producer_id)?.producer_id
-  const brandWorks = brandId
-    ? await fetchBackendData(event, '/api/v3/producers/{id}/galgames', {
-        path: { id: brandId },
-        query: { page: 1, page_size: 100, sort: 'publication' },
-      }).catch(() => null)
-    : null
+  const brand = display.brands.find(item => item.producer_id)
+  const brandId = brand?.producer_id
+  const [brandWorks, brandFollow] = brandId
+    ? await Promise.all([
+        fetchBackendData(event, '/api/v3/producers/{id}/galgames', {
+          path: { id: brandId },
+          query: { page: 1, page_size: 100, sort: 'publication' },
+        }).catch(() => null),
+        fetchBackendData(event, '/api/v3/producers/{id}/follow', { path: { id: brandId } }).catch(
+          () => null,
+        ),
+      ])
+    : [null, null]
 
   return {
     galgame,
@@ -80,7 +86,15 @@ export async function handler(event: H3Event) {
     my_cover_vote,
     dlsite,
     rail: placements.GALGAME_DETAIL_RAIL,
-    brand_works: brandId && brandWorks ? { id: brandId, list: brandWorks } : null,
+    brand_works:
+      brandId && brandWorks
+        ? {
+            id: brandId,
+            name: brand.text,
+            following: brandFollow?.following ?? false,
+            list: brandWorks,
+          }
+        : null,
   }
 }
 

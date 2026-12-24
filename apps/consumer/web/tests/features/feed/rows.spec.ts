@@ -132,6 +132,12 @@ describe('clusterFeed', () => {
     expect(clusters[0]!.rows.map(r => r.kind)).toEqual(['group', 'item'])
   })
 
+  it('keeps one cluster per row where every row has the same author', () => {
+    const clusters = clusterFeed([row(post(1, 7)), row(post(2, 7))], false)
+    expect(clusters.map(c => c.rows.length)).toEqual([1, 1])
+    expect(new Set(clusters.map(c => c.key)).size).toBe(2)
+  })
+
   it('never clusters null-author rows together', () => {
     const clusters = clusterFeed([
       row(batch(1, null, [{ id: 10 }])),

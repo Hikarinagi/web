@@ -26,16 +26,7 @@ export default {
     favorites: '收藏作品',
     wikiEdits: 'Wiki 编辑',
   },
-  checkIn: {
-    go: '去签到',
-    streak: '当前连续签到 {streak} 天，',
-    longest: '历史最长连续签到 {longest} 天',
-  },
   feed: {
-    published: '发布{type}',
-    review: '写了长评',
-    article: '发布文章',
-    rated: '评分 {type}',
     empty: {
       self: '你还没有任何动态',
       other: 'TA 还没有任何动态',
@@ -54,10 +45,16 @@ export default {
   follows: {
     following: '关注 {count}',
     followers: '粉丝 {count}',
-    loading: '加载中',
+    users: '用户 {count}',
+    producers: '厂商 {count}',
+    people: '人物 {count}',
+    releaseOn: '{date}发售',
+    noRelease: '站内还没有登记发售日期的作品',
     empty: {
       following: '还没有关注任何人',
       followers: '还没有粉丝',
+      producers: '还没有关注厂商，在厂商页面关注后，这里会列出最近的新作',
+      people: '还没有关注人物，在人物页面关注后，这里会列出最近的新作',
     },
   },
   rate: {
@@ -315,6 +312,17 @@ export default {
       statusHint:
         '只有被标成所选状态的作品才会触发提醒。连载中的作品被标为「看过」通常意味着已追平，所以默认也会提醒。',
       saved: '已更新追更提醒',
+    },
+    releaseNotify: {
+      title: '新作通知',
+      description: '关注的厂商和人物有新作时发站内通知，每天最多汇总成一条',
+      enabled: '接收新作通知',
+      off: '关闭后不再收到任何新作通知',
+      stages: {
+        on_announced: { label: '公布新作时', description: '站内登记了尚未发售的新作' },
+        on_released: { label: '发售当天', description: '只登记了年份或月份的作品不会提醒' },
+      },
+      saved: '已更新新作通知',
     },
   },
 }

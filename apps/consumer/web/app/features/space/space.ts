@@ -9,6 +9,7 @@ export type SpaceContributionPage = ApiData<'/api/v3/user/{id}/contributions', '
 export type SpaceContent = ApiData<'/api/v3/user/{id}/contents', 'get'>['items'][number]
 export type SpaceContentPage = ApiData<'/api/v3/user/{id}/contents', 'get'>
 export type SpaceFollowPage = ApiData<'/api/v3/user/{id}/following', 'get'>
+export type SpaceFollowedPage = ApiData<'/api/v3/user/me/following/people', 'get'>
 export type SpaceGalgameFavoritePage = ApiData<'/api/v3/user/{id}/favorite/galgames', 'get'>
 export type SpaceLightNovelFavoritePage = ApiData<'/api/v3/user/{id}/favorite/lightnovels', 'get'>
 export type SpaceBookshelfPage = ApiData<'/api/v3/reader/me/reading', 'get'>
@@ -100,6 +101,16 @@ export const SPACE_TABS = [
 }[]
 
 export type SpaceTabKey = (typeof SPACE_TABS)[number]['key']
+
+export const SPACE_FOLLOW_LISTS = ['following', 'producers', 'people', 'followers'] as const
+
+export type SpaceFollowListKey = (typeof SPACE_FOLLOW_LISTS)[number]
+
+export const SPACE_WIDE_TABS: ReadonlySet<SpaceTabKey> = new Set([
+  'my-posts',
+  'my-articles',
+  'bookshelf',
+])
 
 export const BOOKSHELF_SHELVES = [
   { key: 'novel', label: 'common.kind.lightNovel' },

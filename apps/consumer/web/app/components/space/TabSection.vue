@@ -3,7 +3,7 @@
   import type { SpacePageData } from '~~/server/api/pages/space/[id].get'
   import type { SpaceTabPageData } from '~~/server/api/pages/space/[id]/tab.get'
   import { readSpaceRouteQuery, spaceTabBffPath } from '~/features/space/route'
-  import type { SpaceTabKey } from '~/features/space/space'
+  import { SPACE_WIDE_TABS, type SpaceTabKey } from '~/features/space/space'
 
   defineOptions({ name: 'SpaceTabSection' })
 
@@ -58,7 +58,7 @@
     const seq = ++requestSeq
     const current = readRouteState()
     pendingRoute.value = syncRoute
-      ? { ...current, page: 1, tab: next, work: 'all', status: 'all' }
+      ? { ...current, page: 1, tab: next, list: 'following', work: 'all', status: 'all' }
       : { ...current, tab: next }
     await nuxtApp.callHook('page:loading:start')
     try {
@@ -86,6 +86,7 @@
           ...route.query,
           page: undefined,
           page_size: undefined,
+          list: undefined,
           work: undefined,
           status: undefined,
           tab: tab === 'feed' ? undefined : tab,
@@ -109,68 +110,32 @@
       contributions: data.contributions,
       following: data.following,
       followers: data.followers,
+      producers: data.producers,
+      people: data.people,
       bookshelf: data.bookshelf,
     }
   }
 </script>
 
 <template>
-  <Stack gap="none" class="min-w-0 flex-1">
-    <SpaceTabs v-model="selectedTab" :is-self="initial.is_self" />
-    <Stack gap="none" class="pt-2">
-      <SpaceTabsFeed
-        v-if="selectedTab === 'feed' && tabPage.feed"
-        :user-id="userId"
-        :is-self="initial.is_self"
-        :feed="tabPage.feed"
-      />
-      <SpaceTabsArticles
-        v-else-if="selectedTab === 'articles' && tabPage.contents"
-        :user-id="userId"
-        :contents="tabPage.contents"
-      />
-      <SpaceTabsContentManage
-        v-else-if="selectedTab === 'my-posts' && tabPage.managed"
-        :managed="tabPage.managed"
-        type="post"
-      />
-      <SpaceTabsContentManage
-        v-else-if="selectedTab === 'my-articles' && tabPage.managed"
-        :managed="tabPage.managed"
-        type="article"
-      />
-      <SpaceTabsRates
-        v-else-if="selectedTab === 'rates' && tabPage.rates"
-        :user-id="userId"
-        :is-self="initial.is_self"
-        :rates="tabPage.rates"
-        :counts="initial.statistics.rate_status_counts"
-      />
-      <SpaceTabsCollections
-        v-else-if="selectedTab === 'collections' && tabPage.collections"
-        :user-id="userId"
-        :is-self="initial.is_self"
-        :collections="tabPage.collections"
-      />
-      <SpaceTabsContributions
-        v-else-if="selectedTab === 'contributions' && tabPage.contributions"
-        :user-id="userId"
-        :contributions="tabPage.contributions"
+  <FeedPageShell :wide="SPACE_WIDE_TABS.has(selectedTab)">
+    <template #top>
+      <Stack gap="none" class="w-full lg:hidden">
+        <SpaceTabs v-model="selectedTab" :is-self="initial.is_self" />
+      </Stack>
+    </template>
+    <template #nav>
+      <SpaceTabs v-model="selectedTab" :is-self="initial.is_self" orientation="vertical" />
+    </template>
+
+    <SpaceTabContent :user-id="userId" :shell="initial" :page="tabPage" />
+
+    <template #sidebar>
+      <SpaceSidebar
         :statistics="initial.statistics"
+        :going="initial.going"
+        :check-in="initial.check_in"
       />
-      <SpaceTabsFollows
-        v-else-if="selectedTab === 'follows' && tabPage.following && tabPage.followers"
-        :user-id="userId"
-        :following-count="initial.profile.following_count"
-        :follower-count="initial.profile.follower_count"
-        :following="tabPage.following"
-        :followers="tabPage.followers"
-      />
-      <SpaceTabsBookshelf
-        v-else-if="selectedTab === 'bookshelf' && initial.is_self && tabPage.bookshelf"
-        :user-id="userId"
-        :bookshelf="tabPage.bookshelf"
-      />
-    </Stack>
-  </Stack>
+    </template>
+  </FeedPageShell>
 </template>

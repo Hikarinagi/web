@@ -20949,6 +20949,21 @@
           "config": {
             "$ref": "#/components/schemas/CheckInConfigDto"
           },
+          "earning": {
+            "description": "Whether a check-in pays points now: NEW_ACCOUNT and PAUSED still count the day but pay nothing, RESTRICTED refuses the check-in",
+            "enum": [
+              "OPEN",
+              "NEW_ACCOUNT",
+              "PAUSED",
+              "RESTRICTED"
+            ],
+            "type": "string"
+          },
+          "earning_after_days": {
+            "description": "Days after registration from which points are paid; null unless NEW_ACCOUNT",
+            "nullable": true,
+            "type": "number"
+          },
           "longest_streak": {
             "type": "number"
           },
@@ -20960,15 +20975,45 @@
           },
           "streak": {
             "type": "number"
+          },
+          "week": {
+            "description": "The seven days of this week, from Monday",
+            "items": {
+              "$ref": "#/components/schemas/CheckInWeekDayDto"
+            },
+            "type": "array"
           }
         },
         "required": [
           "checked_in_today",
+          "week",
           "streak",
           "longest_streak",
           "points",
+          "earning",
+          "earning_after_days",
           "make_up",
           "config"
+        ],
+        "type": "object"
+      },
+      "CheckInWeekDayDto": {
+        "properties": {
+          "checked_in": {
+            "type": "boolean"
+          },
+          "date": {
+            "description": "YYYY-MM-DD",
+            "type": "string"
+          },
+          "is_today": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "date",
+          "checked_in",
+          "is_today"
         ],
         "type": "object"
       },
@@ -21233,6 +21278,63 @@
           "UNCONFIRMED_MATCH"
         ],
         "type": "string"
+      },
+      "CollectorCollectionDto": {
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "is_default": {
+            "description": "Whether this is the default collection",
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "is_default"
+        ],
+        "type": "object"
+      },
+      "CollectorFolderDto": {
+        "properties": {
+          "collected_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "covers": {
+            "description": "Covers of the other works collected most recently, three at most",
+            "items": {
+              "$ref": "#/components/schemas/RatedMediaAssetDto"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "Collection ID",
+            "type": "number"
+          },
+          "item_count": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/UserRefDto"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "item_count",
+          "owner",
+          "covers",
+          "collected_at"
+        ],
+        "type": "object"
       },
       "CommentAttachmentInputDto": {
         "properties": {
@@ -28158,6 +28260,17 @@
         ],
         "type": "object"
       },
+      "EntityFollowStateDto": {
+        "properties": {
+          "following": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "following"
+        ],
+        "type": "object"
+      },
       "EntityLabelDto": {
         "properties": {
           "key": {
@@ -32211,6 +32324,120 @@
           "comment",
           "translation",
           "epub"
+        ],
+        "type": "object"
+      },
+      "FollowedEntityDto": {
+        "properties": {
+          "chinese_name": {
+            "nullable": true,
+            "type": "string"
+          },
+          "followed_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "description": "Person or producer ID",
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "release": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FollowedReleaseDto"
+              }
+            ],
+            "description": "The nearest release to come, or else the latest one",
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "chinese_name",
+          "followed_at",
+          "release"
+        ],
+        "type": "object"
+      },
+      "FollowedReleaseDto": {
+        "properties": {
+          "codes": {
+            "description": "What the followed person or company does on it",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "cover": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RatedMediaAssetDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "id": {
+            "description": "ID of the work or of the volume, by kind",
+            "type": "number"
+          },
+          "kind": {
+            "description": "What was or will be released; volumes are listed for people only",
+            "enum": [
+              "GALGAME",
+              "LIGHT_NOVEL",
+              "MANGA",
+              "LIGHT_NOVEL_VOLUME",
+              "MANGA_VOLUME"
+            ],
+            "type": "string"
+          },
+          "number": {
+            "description": "Volume number",
+            "nullable": true,
+            "type": "string"
+          },
+          "precision": {
+            "enum": [
+              "YEAR",
+              "MONTH",
+              "DAY",
+              "MONTH_DAY"
+            ],
+            "type": "string"
+          },
+          "released_on": {
+            "description": "Release date, YYYY-MM-DD",
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "upcoming": {
+            "description": "Whether the release is today or later",
+            "type": "boolean"
+          },
+          "work_id": {
+            "description": "ID of the work itself",
+            "type": "number"
+          }
+        },
+        "required": [
+          "kind",
+          "id",
+          "work_id",
+          "title",
+          "number",
+          "released_on",
+          "precision",
+          "upcoming",
+          "codes",
+          "cover"
         ],
         "type": "object"
       },
@@ -65101,6 +65328,27 @@
         ],
         "type": "object"
       },
+      "ReleaseNotifySettingDto": {
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "on_announced": {
+            "description": "Notify once a new work with a coming date is listed",
+            "type": "boolean"
+          },
+          "on_released": {
+            "description": "Notify on the release day",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled",
+          "on_announced",
+          "on_released"
+        ],
+        "type": "object"
+      },
       "RelocateOperationDto": {
         "properties": {
           "entry": {
@@ -79568,6 +79816,20 @@
         },
         "type": "object"
       },
+      "UpdateReleaseNotifyDto": {
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "on_announced": {
+            "type": "boolean"
+          },
+          "on_released": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
       "UpdateRenderReportDto": {
         "properties": {
           "process_comments": {
@@ -82111,6 +82373,59 @@
           "average_rate",
           "rated_count",
           "nsfw"
+        ],
+        "type": "object"
+      },
+      "WorkCollectorDto": {
+        "properties": {
+          "collected_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "collection": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CollectorCollectionDto"
+              }
+            ],
+            "description": "The public collection of this user that holds the work; one they named themselves comes before the default one"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserRefDto"
+          }
+        },
+        "required": [
+          "user",
+          "collection",
+          "collected_at"
+        ],
+        "type": "object"
+      },
+      "WorkCollectorSummaryDto": {
+        "properties": {
+          "folders": {
+            "description": "Collections their owners named themselves, four at most, one per person",
+            "items": {
+              "$ref": "#/components/schemas/CollectorFolderDto"
+            },
+            "type": "array"
+          },
+          "people": {
+            "description": "People not already shown by a folder, six at most",
+            "items": {
+              "$ref": "#/components/schemas/WorkCollectorDto"
+            },
+            "type": "array"
+          },
+          "total": {
+            "description": "People who hold the work in a public collection; private collections, banned users and hidden favorites are not counted",
+            "type": "number"
+          }
+        },
+        "required": [
+          "total",
+          "folders",
+          "people"
         ],
         "type": "object"
       },
@@ -107042,6 +107357,102 @@
         ]
       }
     },
+    "/api/v3/galgames/{id}/collectors": {
+      "get": {
+        "operationId": "GalgameCollectorController_getSummary",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkCollectorSummaryDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "GalgameCollector"
+        ]
+      }
+    },
+    "/api/v3/galgames/{id}/collectors/people": {
+      "get": {
+        "operationId": "GalgameCollectorController_getList",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "$ref": "#/components/schemas/WorkCollectorDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageMetaDto"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "meta"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "GalgameCollector"
+        ]
+      }
+    },
     "/api/v3/galgames/{id}/comparison": {
       "get": {
         "operationId": "GalgameEntryController_compare",
@@ -111251,6 +111662,102 @@
         ]
       }
     },
+    "/api/v3/light-novels/{id}/collectors": {
+      "get": {
+        "operationId": "LightNovelCollectorController_getSummary",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkCollectorSummaryDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "LightNovelCollector"
+        ]
+      }
+    },
+    "/api/v3/light-novels/{id}/collectors/people": {
+      "get": {
+        "operationId": "LightNovelCollectorController_getList",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "$ref": "#/components/schemas/WorkCollectorDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageMetaDto"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "meta"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "LightNovelCollector"
+        ]
+      }
+    },
     "/api/v3/light-novels/{id}/comparison": {
       "get": {
         "operationId": "LightNovelController_compare",
@@ -115318,6 +115825,102 @@
         },
         "tags": [
           "Manga"
+        ]
+      }
+    },
+    "/api/v3/mangas/{id}/collectors": {
+      "get": {
+        "operationId": "MangaCollectorController_getSummary",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkCollectorSummaryDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "MangaCollector"
+        ]
+      }
+    },
+    "/api/v3/mangas/{id}/collectors/people": {
+      "get": {
+        "operationId": "MangaCollectorController_getList",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "$ref": "#/components/schemas/WorkCollectorDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageMetaDto"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "meta"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "MangaCollector"
         ]
       }
     },
@@ -123182,6 +123785,92 @@
         ]
       }
     },
+    "/api/v3/people/{id}/follow": {
+      "delete": {
+        "operationId": "PersonFollowController_unfollow",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntityFollowStateDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "PersonFollow"
+        ]
+      },
+      "get": {
+        "operationId": "PersonFollowController_getById",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntityFollowStateDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "PersonFollow"
+        ]
+      },
+      "put": {
+        "operationId": "PersonFollowController_follow",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntityFollowStateDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "PersonFollow"
+        ]
+      }
+    },
     "/api/v3/people/{id}/galgames": {
       "get": {
         "operationId": "PersonController_getGalgames",
@@ -124772,6 +125461,92 @@
         },
         "tags": [
           "Producer"
+        ]
+      }
+    },
+    "/api/v3/producers/{id}/follow": {
+      "delete": {
+        "operationId": "ProducerFollowController_unfollow",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntityFollowStateDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "ProducerFollow"
+        ]
+      },
+      "get": {
+        "operationId": "ProducerFollowController_getById",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntityFollowStateDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "ProducerFollow"
+        ]
+      },
+      "put": {
+        "operationId": "ProducerFollowController_follow",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntityFollowStateDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "ProducerFollow"
         ]
       }
     },
@@ -131732,6 +132507,172 @@
         },
         "tags": [
           "CurrentUserTopicFavorite"
+        ]
+      }
+    },
+    "/api/v3/user/me/following/notification": {
+      "get": {
+        "operationId": "ReleaseNotifyController_get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseNotifySettingDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "ReleaseNotify"
+        ]
+      },
+      "patch": {
+        "operationId": "ReleaseNotifyController_update",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateReleaseNotifyDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseNotifySettingDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "ReleaseNotify"
+        ]
+      }
+    },
+    "/api/v3/user/me/following/people": {
+      "get": {
+        "operationId": "FollowedPersonController_getList",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "$ref": "#/components/schemas/FollowedEntityDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageMetaDto"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "meta"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "FollowedPerson"
+        ]
+      }
+    },
+    "/api/v3/user/me/following/producers": {
+      "get": {
+        "operationId": "FollowedProducerController_getList",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "$ref": "#/components/schemas/FollowedEntityDto"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageMetaDto"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "meta"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "FollowedProducer"
         ]
       }
     },

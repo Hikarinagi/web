@@ -10,5 +10,6 @@
   <Stack v-if="data" gap="lg">
     <SpaceSettingUpdateNotifyPanel kind="novel" :initial="data.novel" />
     <SpaceSettingUpdateNotifyPanel kind="manga" :initial="data.manga" />
+    <SpaceSettingReleaseNotifyPanel :initial="data.release" />
   </Stack>
 </template>

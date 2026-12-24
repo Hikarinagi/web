@@ -7,8 +7,7 @@
   const props = defineProps<{
     statistics: SpacePageData['statistics']
     going: SpacePageData['going']
-    status: SpacePageData['status']
-    isSelf: boolean
+    checkIn: SpacePageData['check_in']
   }>()
 
   const favoriteTotal = computed(
@@ -44,7 +43,7 @@
 
 <template>
   <Stack gap="lg">
-    <SpaceSidebarCheckIn v-if="isSelf && status" :status="status" />
+    <CheckinCard v-if="checkIn" :initial="checkIn" />
 
     <Panel :title="t('common.profile')" :padded="false">
       <DescriptionList

@@ -108,12 +108,12 @@ export function rowId(row: FeedRow): string {
     : `${row.item.type}:${row.item.id}`
 }
 
-export function clusterFeed(rows: FeedRow[]): FeedCluster[] {
+export function clusterFeed(rows: FeedRow[], merge = true): FeedCluster[] {
   const clusters: FeedCluster[] = []
   for (const row of rows) {
     const author = rowAuthor(row)
     const last = clusters[clusters.length - 1]
-    if (last && author && author.id != null && last.author?.id === author.id) {
+    if (merge && last && author && author.id != null && last.author?.id === author.id) {
       last.rows.push(row)
     } else {
       clusters.push({ key: `cluster:${rowId(row)}`, author, rows: [row] })

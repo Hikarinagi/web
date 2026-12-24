@@ -5,6 +5,7 @@
     Bell,
     BookOpen,
     BookUp,
+    CalendarClock,
     CopyCheck,
     GitPullRequest,
     Heart,
@@ -60,6 +61,8 @@
       case 'epub.result':
       case 'novel.update':
         return BookOpen
+      case 'release.digest':
+        return CalendarClock
       case 'workbench.submitted':
       case 'workbench.approved':
       case 'workbench.rejected':

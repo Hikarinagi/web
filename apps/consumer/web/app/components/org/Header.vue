@@ -22,6 +22,7 @@
   defineOptions({ name: 'OrgHeader' })
   const props = defineProps<{
     producer: ProducerPageData['producer']
+    following: boolean
     newest: OrgWork | null
     score: number | null
     kind: string
@@ -120,6 +121,13 @@
       </Stack>
 
       <Inline gap="sm" align="center" class="lg:justify-end lg:self-start">
+        <EntityFollowButton
+          kind="producer"
+          :entity-id="producer.id"
+          :name="producer.name"
+          :initial="following"
+        />
+        <ShareButton :to="`/producers/${producer.id}`" :tooltip="t('common.share')" size="sm" />
         <HnButton
           v-if="producer.website"
           as="a"
@@ -133,7 +141,6 @@
           <template #icon><ExternalLink /></template>
           {{ t('common.facts.website') }}
         </HnButton>
-        <ShareButton :to="`/producers/${producer.id}`" :tooltip="t('common.share')" size="sm" />
       </Inline>
     </Stack>
   </Section>

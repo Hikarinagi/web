@@ -6,6 +6,7 @@ export default {
     hotTopics: '热门话题',
     suggestions: '你可能感兴趣',
     loginTitle: '登录，看你的专属动态',
+    loginCheckin: '登录后每日签到可领取光点，用于兑换装扮和购买道具。',
     mutual: '{count} 个共同关注',
   },
   type: {

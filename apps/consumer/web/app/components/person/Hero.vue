@@ -17,6 +17,7 @@
   defineOptions({ name: 'PersonHero' })
   const props = defineProps<{
     person: PeoplePageData['person']
+    following: boolean
     roles: { code: string; label: string; count: number }[]
     known: KnownItem[]
   }>()
@@ -87,6 +88,13 @@
         </LineClamp>
 
         <Inline gap="sm" align="center">
+          <EntityFollowButton
+            kind="person"
+            :entity-id="person.id"
+            :name="person.name"
+            :initial="following"
+          />
+          <ShareButton :to="`/people/${person.id}`" :tooltip="t('common.share')" size="sm" />
           <HnButton
             v-for="site in person.websites"
             :key="site.url"
@@ -102,7 +110,6 @@
             <template #icon><ExternalLink /></template>
             {{ site.name }}
           </HnButton>
-          <ShareButton :to="`/people/${person.id}`" :tooltip="t('common.share')" size="sm" />
         </Inline>
       </Stack>
 

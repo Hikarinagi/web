@@ -127,6 +127,7 @@
           />
         </Stack>
         <WorkLongReviews :articles="data.articles" />
+        <EntryCollectors resource="light-novels" :work-id="lightNovelId" />
       </Stack>
       <Stack as="aside" gap="xl" class="lg:sticky lg:top-[calc(var(--app-header-height)+1.5rem)]">
         <LightNovelFacts

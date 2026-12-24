@@ -7,11 +7,14 @@
       lockOverscroll?: boolean
       /** Drop the phone-width vertical padding, for a page whose own top slot hugs the header. */
       flush?: boolean
+      /** Give the sidebar's column to the content, for a page that works on its rows. */
+      wide?: boolean
     }>(),
     {
       follow: true,
       lockOverscroll: false,
       flush: false,
+      wide: false,
     },
   )
 
@@ -30,10 +33,10 @@
             </slot>
           </Stack>
         </Stack>
-        <Stack gap="none" class="w-150 max-w-full min-w-0">
+        <Stack gap="none" :class="cn('w-150 max-w-full min-w-0', wide && 'xl:w-248')">
           <slot />
         </Stack>
-        <CommunitySidebar :follow="follow" footer class="xl:block">
+        <CommunitySidebar v-if="!wide" :follow="follow" footer class="xl:block">
           <slot name="sidebar" />
         </CommunitySidebar>
       </Inline>

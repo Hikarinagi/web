@@ -7893,6 +7893,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/galgames/{id}/collectors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GalgameCollectorController_getSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/galgames/{id}/collectors/people": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GalgameCollectorController_getList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/galgames/{id}/comparison": {
         parameters: {
             query?: never;
@@ -9557,6 +9589,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/light-novels/{id}/collectors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["LightNovelCollectorController_getSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/light-novels/{id}/collectors/people": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["LightNovelCollectorController_getList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/light-novels/{id}/comparison": {
         parameters: {
             query?: never;
@@ -10861,6 +10925,38 @@ export interface paths {
             cookie?: never;
         };
         get: operations["MangaController_getCharacters"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/mangas/{id}/collectors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["MangaCollectorController_getSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/mangas/{id}/collectors/people": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["MangaCollectorController_getList"];
         put?: never;
         post?: never;
         delete?: never;
@@ -13389,6 +13485,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/people/{id}/follow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PersonFollowController_getById"];
+        put: operations["PersonFollowController_follow"];
+        post?: never;
+        delete: operations["PersonFollowController_unfollow"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/people/{id}/galgames": {
         parameters: {
             query?: never;
@@ -13832,6 +13944,22 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/producers/{id}/follow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ProducerFollowController_getById"];
+        put: operations["ProducerFollowController_follow"];
+        post?: never;
+        delete: operations["ProducerFollowController_unfollow"];
         options?: never;
         head?: never;
         patch?: never;
@@ -15927,6 +16055,54 @@ export interface paths {
             cookie?: never;
         };
         get: operations["CurrentUserTopicFavoriteController_getCollections"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/user/me/following/notification": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ReleaseNotifyController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["ReleaseNotifyController_update"];
+        trace?: never;
+    };
+    "/api/v3/user/me/following/people": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["FollowedPersonController_getList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/user/me/following/producers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["FollowedProducerController_getList"];
         put?: never;
         post?: never;
         delete?: never;
@@ -22643,10 +22819,25 @@ export interface components {
         CheckInStatusDto: {
             checked_in_today: boolean;
             config: components["schemas"]["CheckInConfigDto"];
+            /**
+             * @description Whether a check-in pays points now: NEW_ACCOUNT and PAUSED still count the day but pay nothing, RESTRICTED refuses the check-in
+             * @enum {string}
+             */
+            earning: "OPEN" | "NEW_ACCOUNT" | "PAUSED" | "RESTRICTED";
+            /** @description Days after registration from which points are paid; null unless NEW_ACCOUNT */
+            earning_after_days: number | null;
             longest_streak: number;
             make_up: components["schemas"]["MakeUpStatusDto"];
             points: number;
             streak: number;
+            /** @description The seven days of this week, from Monday */
+            week: components["schemas"]["CheckInWeekDayDto"][];
+        };
+        CheckInWeekDayDto: {
+            checked_in: boolean;
+            /** @description YYYY-MM-DD */
+            date: string;
+            is_today: boolean;
         };
         CitationInputDto: {
             archive_url?: string | null;
@@ -22700,6 +22891,23 @@ export interface components {
         };
         /** @enum {string} */
         CitationVerification: "UNCHECKED" | "PASSED" | "EXCERPT_NOT_FOUND" | "SOURCE_NOT_ALLOWED" | "VALUE_MISMATCH" | "UNREACHABLE" | "UNCONFIRMED_MATCH";
+        CollectorCollectionDto: {
+            id: number;
+            /** @description Whether this is the default collection */
+            is_default: boolean;
+            name: string;
+        };
+        CollectorFolderDto: {
+            /** Format: date-time */
+            collected_at: string;
+            /** @description Covers of the other works collected most recently, three at most */
+            covers: components["schemas"]["RatedMediaAssetDto"][];
+            /** @description Collection ID */
+            id: number;
+            item_count: number;
+            name: string;
+            owner: components["schemas"]["UserRefDto"];
+        };
         CommentAttachmentInputDto: {
             media_asset_id: number;
             order?: number;
@@ -24501,6 +24709,9 @@ export interface components {
             date: string;
             precision: components["schemas"]["DatePrecision"];
         };
+        EntityFollowStateDto: {
+            following: boolean;
+        };
         EntityLabelDto: {
             key: string;
             order: number;
@@ -25451,6 +25662,39 @@ export interface components {
             reading: number;
             review: number;
             translation: number;
+        };
+        FollowedEntityDto: {
+            chinese_name: string | null;
+            /** Format: date-time */
+            followed_at: string;
+            /** @description Person or producer ID */
+            id: number;
+            name: string;
+            /** @description The nearest release to come, or else the latest one */
+            release: components["schemas"]["FollowedReleaseDto"] | null;
+        };
+        FollowedReleaseDto: {
+            /** @description What the followed person or company does on it */
+            codes: string[];
+            cover: components["schemas"]["RatedMediaAssetDto"] | null;
+            /** @description ID of the work or of the volume, by kind */
+            id: number;
+            /**
+             * @description What was or will be released; volumes are listed for people only
+             * @enum {string}
+             */
+            kind: "GALGAME" | "LIGHT_NOVEL" | "MANGA" | "LIGHT_NOVEL_VOLUME" | "MANGA_VOLUME";
+            /** @description Volume number */
+            number: string | null;
+            /** @enum {string} */
+            precision: "YEAR" | "MONTH" | "DAY" | "MONTH_DAY";
+            /** @description Release date, YYYY-MM-DD */
+            released_on: string;
+            title: string;
+            /** @description Whether the release is today or later */
+            upcoming: boolean;
+            /** @description ID of the work itself */
+            work_id: number;
         };
         GalgameCalendarDto: {
             /** @description Earliest year with a release */
@@ -33971,6 +34215,13 @@ export interface components {
             items: components["schemas"]["ReleaseNoteItemInputDto"][];
             type: string;
         };
+        ReleaseNotifySettingDto: {
+            enabled: boolean;
+            /** @description Notify once a new work with a coming date is listed */
+            on_announced: boolean;
+            /** @description Notify on the release day */
+            on_released: boolean;
+        };
         RelocateOperationDto: {
             entry: number | components["schemas"]["CreatedRefDto"];
             /** @enum {string} */
@@ -37764,6 +38015,11 @@ export interface components {
             sections?: components["schemas"]["AdminReleaseNoteSectionDto"][];
             title?: string;
         };
+        UpdateReleaseNotifyDto: {
+            enabled?: boolean;
+            on_announced?: boolean;
+            on_released?: boolean;
+        };
         UpdateRenderReportDto: {
             process_comments?: string | null;
             /** @enum {string} */
@@ -38409,6 +38665,21 @@ export interface components {
             /** @enum {string} */
             work_type: "GALGAME" | "LIGHT_NOVEL" | "MANGA";
             year: number | null;
+        };
+        WorkCollectorDto: {
+            /** Format: date-time */
+            collected_at: string;
+            /** @description The public collection of this user that holds the work; one they named themselves comes before the default one */
+            collection: components["schemas"]["CollectorCollectionDto"];
+            user: components["schemas"]["UserRefDto"];
+        };
+        WorkCollectorSummaryDto: {
+            /** @description Collections their owners named themselves, four at most, one per person */
+            folders: components["schemas"]["CollectorFolderDto"][];
+            /** @description People not already shown by a folder, six at most */
+            people: components["schemas"]["WorkCollectorDto"][];
+            /** @description People who hold the work in a public collection; private collections, banned users and hidden favorites are not counted */
+            total: number;
         };
         WorkCreditNameDto: {
             /** @description Role code of the credit */
@@ -52935,6 +53206,54 @@ export interface operations {
             };
         };
     };
+    GalgameCollectorController_getSummary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkCollectorSummaryDto"];
+                };
+            };
+        };
+    };
+    GalgameCollectorController_getList: {
+        parameters: {
+            query: {
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["WorkCollectorDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
     GalgameEntryController_compare: {
         parameters: {
             query: {
@@ -55462,6 +55781,54 @@ export interface operations {
             };
         };
     };
+    LightNovelCollectorController_getSummary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkCollectorSummaryDto"];
+                };
+            };
+        };
+    };
+    LightNovelCollectorController_getList: {
+        parameters: {
+            query: {
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["WorkCollectorDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
     LightNovelController_compare: {
         parameters: {
             query: {
@@ -57717,6 +58084,54 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MangaCharacterRelationDto"][];
+                };
+            };
+        };
+    };
+    MangaCollectorController_getSummary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkCollectorSummaryDto"];
+                };
+            };
+        };
+    };
+    MangaCollectorController_getList: {
+        parameters: {
+            query: {
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["WorkCollectorDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
                 };
             };
         };
@@ -61991,6 +62406,69 @@ export interface operations {
             };
         };
     };
+    PersonFollowController_getById: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntityFollowStateDto"];
+                };
+            };
+        };
+    };
+    PersonFollowController_follow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntityFollowStateDto"];
+                };
+            };
+        };
+    };
+    PersonFollowController_unfollow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntityFollowStateDto"];
+                };
+            };
+        };
+    };
     PersonController_getGalgames: {
         parameters: {
             query: {
@@ -62841,6 +63319,69 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ContributorsDto"];
+                };
+            };
+        };
+    };
+    ProducerFollowController_getById: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntityFollowStateDto"];
+                };
+            };
+        };
+    };
+    ProducerFollowController_follow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntityFollowStateDto"];
+                };
+            };
+        };
+    };
+    ProducerFollowController_unfollow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntityFollowStateDto"];
                 };
             };
         };
@@ -66903,6 +67444,98 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FavoriteCollectionMembershipDto"][];
+                };
+            };
+        };
+    };
+    ReleaseNotifyController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReleaseNotifySettingDto"];
+                };
+            };
+        };
+    };
+    ReleaseNotifyController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateReleaseNotifyDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReleaseNotifySettingDto"];
+                };
+            };
+        };
+    };
+    FollowedPersonController_getList: {
+        parameters: {
+            query: {
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["FollowedEntityDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    FollowedProducerController_getList: {
+        parameters: {
+            query: {
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["FollowedEntityDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
                 };
             };
         };

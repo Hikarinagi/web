@@ -1,5 +1,10 @@
 import type { ApiData, ApiPath } from '@hikarinagi/api-contract/v3'
-import { FAVORITE_SEG, type FavoriteEntityType, favoriteStateKey } from '~/features/favorite/entity'
+import {
+  FAVORITE_SEG,
+  type FavoriteEntityType,
+  favoriteSavedKey,
+  favoriteStateKey,
+} from '~/features/favorite/entity'
 import type { CollectionValues } from '~/features/favorite/schemas/collection.schema'
 
 export type FavoriteCollectionRow = ApiData<
@@ -18,6 +23,7 @@ export function useFavoriteCollections(type: FavoriteEntityType, id: number) {
   const pending = ref(false)
   const failed = ref(false)
   const savingIds = ref(new Set<number>())
+  const saved = useState(favoriteSavedKey(type, id), () => 0)
 
   function syncToggleState() {
     const anyMember = rows.value.some(row => row.contains)
@@ -57,6 +63,7 @@ export function useFavoriteCollections(type: FavoriteEntityType, id: number) {
         path: { collection_id: collectionId, [`${type}_id`]: id },
         ...(next ? { body: {} } : {}),
       } as never)
+      saved.value += 1
     } catch (error) {
       row.contains = !next
       row.item_count += next ? -1 : 1
@@ -99,6 +106,7 @@ export function useFavoriteCollections(type: FavoriteEntityType, id: number) {
       ...rows.value,
     ]
     syncToggleState()
+    saved.value += 1
   }
 
   return { rows, pending, failed, savingIds, load, toggleIn, create }

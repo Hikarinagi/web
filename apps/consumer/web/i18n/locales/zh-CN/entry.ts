@@ -31,6 +31,14 @@ export default {
     all: '全部短评',
     empty: '暂无短评',
   },
+  collectors: {
+    people: '收藏了这部作品的人',
+    you: '你',
+    one: '{name} 收藏了这部作品',
+    many: '{name} 和另外 {count} 人收藏了这部作品',
+    other: '{name} 也收藏了这部作品',
+    others: '{name} 和另外 {count} 人也收藏了这部作品',
+  },
   recommend: {
     title: '你可能也会喜欢',
   },

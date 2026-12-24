@@ -38,6 +38,7 @@
   <Stack gap="none" class="min-h-screen bg-canvas pt-(--app-header-height)">
     <OrgHeader
       :producer="data.producer"
+      :following="data.following"
       :newest="newest"
       :score="data.stats.rating.average"
       :kind="kind"

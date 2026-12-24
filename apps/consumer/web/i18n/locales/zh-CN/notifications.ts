@@ -11,6 +11,7 @@ export default {
   checkIn: {
     done: '签到成功：{date}',
     gained: '获得',
+    counted: '已计入连续签到天数',
     streak: '连续签到{days}天达成，',
     madeUp: '补签成功：{date}',
     spent: '消耗',

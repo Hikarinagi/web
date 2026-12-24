@@ -2,10 +2,12 @@ import { readPageQuery } from '#shared/utils/query'
 import {
   RATE_STATUS_FILTERS,
   RATE_WORK_FILTERS,
+  SPACE_FOLLOW_LISTS,
   SPACE_TABS,
   type BookshelfShelfKey,
   type RateStatusFilterKey,
   type RateWorkFilterKey,
+  type SpaceFollowListKey,
   type SpaceTabKey,
 } from './space'
 
@@ -15,6 +17,7 @@ interface SpaceRouteState {
   page: number
   tab: SpaceTabKey
   shelf: BookshelfShelfKey | null
+  list: SpaceFollowListKey
   work: RateWorkFilterKey
   status: RateStatusFilterKey
 }
@@ -38,6 +41,7 @@ export function readSpaceRouteQuery(query: Record<string, unknown>): SpaceRouteS
     page: readPageQuery(query),
     tab: SPACE_TAB_KEYS.includes(value as SpaceTabKey) ? (value as SpaceTabKey) : 'feed',
     shelf: shelfValue === 'manga' || shelfValue === 'novel' ? shelfValue : null,
+    list: SPACE_FOLLOW_LISTS.find(key => key === readSingle(query.list)) ?? 'following',
     work: RATE_WORK_KEYS.includes(workValue as RateWorkFilterKey)
       ? (workValue as RateWorkFilterKey)
       : 'all',
@@ -59,6 +63,7 @@ function buildSpaceBffPath(base: string, state: SpaceRouteState): PageBffPath {
   const query = new URLSearchParams()
   if (state.tab !== 'feed') query.set('tab', state.tab)
   if (state.tab === 'bookshelf' && state.shelf) query.set('shelf', state.shelf)
+  if (state.tab === 'follows' && state.list !== 'following') query.set('list', state.list)
   if (state.tab === 'rates' && state.work !== 'all') query.set('work', state.work)
   if (state.tab === 'rates' && state.status !== 'all') query.set('status', state.status)
   if (state.tab !== 'feed' && state.page > 1) query.set('page', String(state.page))

@@ -10,7 +10,7 @@ async function handler(event: H3Event) {
   const query = readOrgQuery(getQuery(event))
 
   const producer = await fetchBackendData(event, '/api/v3/producers/{id}', { path: { id } })
-  const [stats, relations, contributors, collaborators, newest] = await Promise.all([
+  const [stats, relations, contributors, collaborators, newest, follow] = await Promise.all([
     fetchBackendData(event, '/api/v3/producers/{id}/stats', { path: { id } }),
     fetchBackendData(event, '/api/v3/producers/{id}/relations', { path: { id } }).catch(() => null),
     fetchBackendData(event, '/api/v3/producers/{id}/contributors', { path: { id } }),
@@ -21,6 +21,7 @@ async function handler(event: H3Event) {
       path: { id },
       query: { released: true, sort: 'recent', page: 1, page_size: 1 },
     }).catch(() => null),
+    fetchBackendData(event, '/api/v3/producers/{id}/follow', { path: { id } }).catch(() => null),
   ])
   const mode = orgMode(producer.organization_type, stats)
   const novels = stats.groups.some(group => group.kind === 'light_novel')
@@ -36,6 +37,7 @@ async function handler(event: H3Event) {
     relations,
     contributors,
     collaborators,
+    following: follow?.following ?? false,
     newest: newest?.items[0] ?? null,
     mode,
     list,

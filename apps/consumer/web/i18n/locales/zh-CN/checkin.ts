@@ -1,5 +1,16 @@
 export default {
   checking: '签到中…',
+  card: {
+    streak: '已连续签到 {days} 天',
+    next: '再连续签到 {days} 天，额外获得 {bonus} 光点',
+    today: '今天签到，额外获得 {bonus} 光点',
+    reward: '连续签到满 {days} 天，额外获得 {bonus} 光点',
+    daily: '每日签到可获得 {min} 至 {max} 光点',
+    newAccount: '注册满 {days} 天后开始发放光点，签到仍计入连续天数',
+    paused: '光点暂停发放，签到仍计入连续天数',
+    restricted: '你的账号已被限制，限制期间不能签到和领取光点。',
+    reason: '查看原因',
+  },
   legend: {
     signed: '已签到',
     missed: '漏签',

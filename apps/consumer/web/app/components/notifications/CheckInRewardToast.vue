@@ -12,7 +12,10 @@
   <Stack gap="none" class="min-w-64 gap-0.5">
     <Text as="p" size="sm" weight="semibold">{{ t('notifications.checkIn.done', { date }) }}</Text>
 
-    <Inline gap="none" align="center" :wrap="false" class="gap-1">
+    <Text v-if="!points" as="p" size="xs" tone="muted">
+      {{ t('notifications.checkIn.counted') }}
+    </Text>
+    <Inline v-else gap="none" align="center" :wrap="false" class="gap-1">
       <Text as="span" size="xs" tone="muted">{{ t('notifications.checkIn.gained') }}</Text>
       <HikariPoint class="size-3.5" aria-hidden="true" />
       <Text as="span" size="xs" weight="medium">{{ points }}</Text>

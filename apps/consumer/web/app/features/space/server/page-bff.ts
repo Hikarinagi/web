@@ -17,6 +17,8 @@ import {
   type SpaceCollectionItem,
   type SpaceContentPage,
   type SpaceContributionPage,
+  type SpaceFollowedPage,
+  type SpaceFollowListKey,
   type SpaceFollowPage,
   type SpaceRatePage,
   type SpaceTabKey,
@@ -41,11 +43,11 @@ export async function fetchShell(event: H3Event, id: number) {
   ])
 
   const is_self = me?.id === id
-  const status = is_self
-    ? await fetchBackendData(event, '/api/v3/user/me/status').catch(() => null)
+  const check_in = is_self
+    ? await fetchBackendData(event, '/api/v3/user/me/check-ins/status').catch(() => null)
     : null
 
-  return { is_self, profile, statistics, going, status }
+  return { is_self, profile, statistics, going, check_in }
 }
 
 export async function fetchTab(event: H3Event, id: number, tab: SpaceTabKey, is_self: boolean) {
@@ -59,6 +61,8 @@ export async function fetchTab(event: H3Event, id: number, tab: SpaceTabKey, is_
     contributions: SpaceContributionPage | null
     following: SpaceFollowPage | null
     followers: SpaceFollowPage | null
+    producers: SpaceFollowedPage | null
+    people: SpaceFollowedPage | null
     bookshelf: SpaceBookshelfTabData | null
   } = {
     feed: null,
@@ -69,6 +73,8 @@ export async function fetchTab(event: H3Event, id: number, tab: SpaceTabKey, is_
     contributions: null,
     following: null,
     followers: null,
+    producers: null,
+    people: null,
     bookshelf: null,
   }
 
@@ -111,18 +117,35 @@ export async function fetchTab(event: H3Event, id: number, tab: SpaceTabKey, is_
       query: { page, page_size: SPACE_CONTRIBUTION_PAGE_SIZE },
     })
   } else if (tab === 'follows') {
-    const [following, followers] = await Promise.all([
+    const { list } = readSpaceRouteQuery(getQuery(event))
+    const queryOf = (key: SpaceFollowListKey) => ({
+      page: key === list ? page : 1,
+      page_size: SPACE_FOLLOW_PAGE_SIZE,
+    })
+    const [following, followers, producers, people] = await Promise.all([
       fetchBackendData(event, '/api/v3/user/{id}/following', {
         path: { id },
-        query: { page, page_size: SPACE_FOLLOW_PAGE_SIZE },
+        query: queryOf('following'),
       }),
       fetchBackendData(event, '/api/v3/user/{id}/followers', {
         path: { id },
-        query: { page, page_size: SPACE_FOLLOW_PAGE_SIZE },
+        query: queryOf('followers'),
       }),
+      is_self
+        ? fetchBackendData(event, '/api/v3/user/me/following/producers', {
+            query: queryOf('producers'),
+          }).catch(() => null)
+        : null,
+      is_self
+        ? fetchBackendData(event, '/api/v3/user/me/following/people', {
+            query: queryOf('people'),
+          }).catch(() => null)
+        : null,
     ])
     tabData.following = following
     tabData.followers = followers
+    tabData.producers = producers
+    tabData.people = people
   } else if (tab === 'bookshelf' && is_self) {
     tabData.bookshelf = await fetchBookshelf(event, page)
   }

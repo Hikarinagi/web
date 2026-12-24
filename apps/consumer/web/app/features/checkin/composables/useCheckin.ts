@@ -87,6 +87,7 @@ export function useCheckin() {
       return result
     } catch {
       toast.dismiss(id)
+      await loadStatus().catch(() => {})
     } finally {
       checking.value = false
     }

@@ -24,11 +24,20 @@
 
 <template>
   <Stack v-if="nearby.length > 1" gap="sm">
-    <Inline justify="between" align="baseline">
+    <Inline justify="between" align="center" :wrap="false">
       <Text size="sm" tone="muted">{{ t('galgame.brandWorks.title') }}</Text>
-      <Link :as="NuxtLink" :to="`/producers/${works.id}`" class="text-sm">
-        {{ t('common.allCount', { count: works.list.meta.total_items }) }}
-      </Link>
+      <Inline gap="sm" align="center" :wrap="false">
+        <Link :as="NuxtLink" :to="`/producers/${works.id}`" class="text-sm">
+          {{ t('common.allCount', { count: works.list.meta.total_items }) }}
+        </Link>
+        <EntityFollowButton
+          kind="producer"
+          :entity-id="works.id"
+          :name="works.name"
+          :initial="works.following"
+          quiet
+        />
+      </Inline>
     </Inline>
     <Stack gap="none">
       <Inline

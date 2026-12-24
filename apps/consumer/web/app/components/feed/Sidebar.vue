@@ -1,8 +1,9 @@
 <script setup lang="ts">
   import { Panel, Stack } from '@hina-ui/vue'
   import type { FeedSidebarData } from '~~/server/features/feed/sidebar'
+  import type { CheckInStatus } from '~/features/checkin/checkin'
 
-  defineProps<{ data: FeedSidebarData }>()
+  defineProps<{ data: FeedSidebarData; checkIn?: CheckInStatus | null }>()
 
   const { t } = useLocaleText()
 </script>
@@ -12,6 +13,8 @@
     <FeedSidebarCarousel v-if="data.carousel" :carousel="data.carousel" />
 
     <template v-if="data.authenticated">
+      <CheckinCard v-if="checkIn" :initial="checkIn" />
+
       <Panel
         v-if="data.going.items.length"
         :title="t('common.playingReading')"

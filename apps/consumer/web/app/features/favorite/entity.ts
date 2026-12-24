@@ -16,3 +16,7 @@ export const FAVORITE_SEG: Record<FavoriteEntityType, string> = {
 export function favoriteStateKey(type: FavoriteEntityType, id: number) {
   return `fav:${type}:${id}`
 }
+
+export function favoriteSavedKey(type: FavoriteEntityType, id: number) {
+  return `fav:saved:${type}:${id}`
+}

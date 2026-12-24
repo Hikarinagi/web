@@ -101,8 +101,8 @@ export function useFeedRefreshSignal(storeId = 'feed:stream') {
   }
 }
 
-export function useFeedReset() {
-  const buckets = useState<Record<string, FeedBucket>>('feed:stream')
+export function useFeedReset(storeId = 'feed:stream') {
+  const buckets = useState<Record<string, FeedBucket>>(storeId)
   return () => {
     if (!buckets.value) return
     for (const key of Object.keys(buckets.value)) buckets.value[key] = emptyBucket()

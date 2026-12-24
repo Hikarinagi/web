@@ -11,7 +11,7 @@ async function handler(event: H3Event) {
   const known = { page: 1, page_size: 4, sort: 'popular' } as const
 
   const person = await fetchBackendData(event, '/api/v3/people/{id}', { path: { id } })
-  const [stats, contributors, works, voices] = await Promise.all([
+  const [stats, contributors, works, voices, follow] = await Promise.all([
     fetchBackendData(event, '/api/v3/people/{id}/stats', { path: { id } }),
     fetchBackendData(event, '/api/v3/people/{id}/contributors', { path: { id } }),
     fetchBackendData(event, '/api/v3/people/{id}/works', { path: { id }, query: known }).catch(
@@ -21,6 +21,7 @@ async function handler(event: H3Event) {
       path: { id },
       query: known,
     }).catch(() => null),
+    fetchBackendData(event, '/api/v3/people/{id}/follow', { path: { id } }).catch(() => null),
   ])
   const state = { ...query, tab: query.tab ?? defaultPersonTab(stats) }
   const list = await fetchPersonList(event, id, state)
@@ -29,6 +30,7 @@ async function handler(event: H3Event) {
     person,
     stats,
     contributors,
+    following: follow?.following ?? false,
     known: { works: works?.items ?? [], voices: voices?.items ?? [] },
     list,
     state,

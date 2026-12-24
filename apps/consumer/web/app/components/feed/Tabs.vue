@@ -57,34 +57,5 @@
     </motion.button>
   </Inline>
 
-  <Stack v-else role="tablist" aria-orientation="vertical" gap="xs">
-    <motion.button
-      v-for="tab in tabs"
-      :key="tab.key"
-      type="button"
-      role="tab"
-      :aria-selected="active === tab.key"
-      :class="
-        cn(
-          'group hn-state-layer relative flex hn-interactive items-center gap-3 hn-press-none',
-          'rounded-lg py-2.5 ps-4 pe-3 transition-colors duration-150',
-          '[--hn-state-selected-opacity:0]',
-          active === tab.key ? 'text-fg' : 'text-muted',
-        )
-      "
-      :while-press="{ opacity: 0.7 }"
-      @click="select(tab.key)"
-    >
-      <Highlight
-        v-if="active === tab.key"
-        :id="indicatorId"
-        axis="y"
-        class="absolute top-1/2 left-0 h-5 w-0.5 -translate-y-1/2 rounded-full bg-accent"
-      />
-      <component :is="tab.icon" class="size-4 shrink-0" aria-hidden="true" />
-      <Text as="span" size="sm" :class="active === tab.key ? 'font-bold' : 'font-medium'">
-        {{ t(tab.label) }}
-      </Text>
-    </motion.button>
-  </Stack>
+  <CommunitySideTabs v-else :tabs="tabs" :active="active" @select="select" />
 </template>

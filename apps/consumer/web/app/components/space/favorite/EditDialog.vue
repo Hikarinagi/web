@@ -94,7 +94,11 @@
           />
         </FormField>
 
-        <FormField name="is_private">
+        <FormField
+          name="is_private"
+          :description="t('common.collection.privateHint')"
+          description-placement="control"
+        >
           <Switch v-model="values.is_private" control-placement="end" block>
             {{ t('common.collection.private') }}
           </Switch>

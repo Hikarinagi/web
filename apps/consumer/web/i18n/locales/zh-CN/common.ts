@@ -162,6 +162,7 @@ export default {
     create: '新建收藏夹',
     namePlaceholder: '例如：今年最爱',
     private: '设为私密',
+    privateHint: '不设为私密时，收藏夹会显示在你的个人空间，收录的作品页也会显示你的收藏。',
   },
   decoration: {
     exchange: '兑换',

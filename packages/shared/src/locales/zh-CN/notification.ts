@@ -219,6 +219,32 @@ export const notification = {
       untitled: '新发布了新的一卷',
     },
   },
+  release: {
+    work: '《{title}》',
+    volume: '《{title}》第 {number} 卷',
+    only: {
+      ANNOUNCED: '你关注的 {name} 公布了新作{work}',
+      RELEASED: '你关注的 {name} 有新作发售：{work}',
+    },
+    title: {
+      one: '你关注的 {name} {event}',
+      people: '你关注的 {count} 位人物{event}',
+      producers: '你关注的 {count} 家厂商{event}',
+      both: '你关注的厂商和人物{event}',
+    },
+    event: {
+      ANNOUNCED: '公布了新作',
+      RELEASED: '有新作发售',
+      both: '有新作公布和发售',
+    },
+    line: {
+      DAY: '{name}：{work}，{on, date, date}发售',
+      MONTH_DAY: '{name}：{work}，{on, date, month_day}发售',
+      MONTH: '{name}：{work}，{on, date, year_month}发售',
+      YEAR: '{name}：{work}，{on, date, year}发售',
+    },
+    more: '另有 {count} 部新作，可以在个人空间的关注页查看',
+  },
   workbench: {
     project: {
       novel: '小说项目：《{work}》',

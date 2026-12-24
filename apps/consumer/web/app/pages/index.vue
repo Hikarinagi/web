@@ -81,7 +81,7 @@
     </Stack>
 
     <template #sidebar>
-      <FeedSidebar :data="data.sidebar" />
+      <FeedSidebar :data="data.sidebar" :check-in="data.check_in" />
     </template>
   </FeedPageShell>
 </template>
