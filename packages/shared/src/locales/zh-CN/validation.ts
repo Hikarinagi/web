@@ -69,6 +69,7 @@ export const validation = {
     archive_url_not_allowed: '这一项不记存档网址',
     text_required: '需要填写文字',
     text_pattern: '写法不合这一项的格式',
+    machine_mark: '正文只写译文，不写「机器翻译」字样；机器翻译的中文简介以类别标明',
     code_required: '需要选择类别',
     code_pattern: '代码的写法不合格式',
     identifier_format:
