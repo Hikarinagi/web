@@ -2,6 +2,7 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import Follows from '../../app/components/space/tabs/Follows.vue'
 import EntityRow from '../../app/components/space/tabs/follows/EntityRow.vue'
+import UserRow from '../../app/components/space/tabs/follows/UserRow.vue'
 import { readSpaceRouteQuery, spaceTabBffPath } from '../../app/features/space/route'
 import { i18n } from '../stubs/i18n'
 
@@ -114,6 +115,36 @@ describe('space route', () => {
     expect(spaceTabBffPath(1, readSpaceRouteQuery({ tab: 'rates', list: 'people' }))).toBe(
       '/api/pages/space/1/tab?tab=rates',
     )
+  })
+})
+
+describe('SpaceTabsFollowsUserRow', () => {
+  const row = (item: object, reader: object | null = { id: 1 }) => {
+    Object.assign(globalThis, { useAuthStore: () => ({ user: reader }) })
+    return mount(UserRow, {
+      props: { user: item } as never,
+      global: {
+        plugins: [i18n],
+        stubs: {
+          Avatar: true,
+          CommunityFollowButton: {
+            props: ['userId', 'initialFollowing'],
+            template: '<b>{{ userId }} {{ initialFollowing }}</b>',
+          },
+        },
+      },
+    })
+  }
+
+  it('starts the button from whether the reader follows the person', () => {
+    expect(row({ id: 7, name: 'user7', is_following: true }).find('b').text()).toBe('7 true')
+    expect(row({ id: 8, name: 'user8', is_following: false }, null).find('b').text()).toBe(
+      '8 false',
+    )
+  })
+
+  it('offers nobody to follow themselves', () => {
+    expect(row({ id: 1, name: 'user1', is_following: false }).find('b').exists()).toBe(false)
   })
 })
 

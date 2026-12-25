@@ -223,6 +223,10 @@ export function isFocusRoute(layout: unknown, path: string): boolean {
   return false
 }
 
+export function startsCollapsed(layout: unknown, path: string): boolean {
+  return isFocusRoute(layout, path) || /^\/space\/[^/]+\/?$/.test(path)
+}
+
 export function resolveLighting(isDark: boolean, isReader: boolean): MascotThemeLighting {
   if (isDark) {
     return {
@@ -439,8 +443,8 @@ export function useMascotContext(options?: MascotContextOptions) {
   }
 
   function syncRoute(path: string, layout: unknown) {
-    const focus = isFocusRoute(layout, path)
-    store.applyLayoutMode(focus)
+    const collapsed = startsCollapsed(layout, path)
+    store.applyLayoutMode(collapsed)
     if (!path || path === lastVisitedPath) return
     const isInitialVisit = lastVisitedPath === ''
     lastVisitedPath = path
@@ -449,7 +453,7 @@ export function useMascotContext(options?: MascotContextOptions) {
       lastRouteSpeakAt = now
       return
     }
-    if (!focus && now - lastRouteSpeakAt >= ROUTE_SPEAK_COOLDOWN_MS) {
+    if (!collapsed && now - lastRouteSpeakAt >= ROUTE_SPEAK_COOLDOWN_MS) {
       const reaction = routeReaction(store.character, path)
       if (reaction) {
         lastRouteSpeakAt = now
@@ -541,7 +545,7 @@ export function useMascotContext(options?: MascotContextOptions) {
   )
 
   watch(
-    () => [route.path, route.meta.layout] as const,
+    [() => route.path, () => route.meta.layout],
     ([path, layout]) => {
       clearHoverHintTimer()
       syncRoute(path, layout)

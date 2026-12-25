@@ -67,6 +67,7 @@ import {
   isFocusRoute,
   isWeatherCooldownActive,
   resolveLighting,
+  startsCollapsed,
   useMascotContext,
 } from '~/features/mascot/useMascotContext'
 import {
@@ -234,6 +235,23 @@ describe('mascot store persistence and state', () => {
     store.setMode('hidden')
     store.applyLayoutMode(true)
     expect(store.displayMode).toBe('hidden')
+  })
+
+  it('starts collapsed on a personal space, whose tabs stand where she does, and nowhere beside it', () => {
+    expect(startsCollapsed('default', '/space/1')).toBe(true)
+    expect(startsCollapsed('default', '/space/1/')).toBe(true)
+    expect(startsCollapsed('reader', '/light-novels/1/read')).toBe(true)
+    expect(startsCollapsed('default', '/space/1/favorites/2')).toBe(false)
+    expect(startsCollapsed('default', '/')).toBe(false)
+    expect(isFocusRoute('default', '/space/1')).toBe(false)
+  })
+
+  it('stays open once a person opens her where she starts collapsed', () => {
+    const store = useMascotStore()
+    store.setMode('expanded')
+    store.applyLayoutMode(true)
+    store.restore()
+    expect(store.displayMode).toBe('expanded')
   })
 
   it('toggles cleanly across manifest-ordered characters', () => {
@@ -506,6 +524,45 @@ describe('mascot dialogue, reactions, and event bus', () => {
     wrapper.unmount()
     vi.unstubAllGlobals()
     vi.useRealTimers()
+  })
+
+  it('leaves her open through the tabs of one space, and collapses her again on the next visit', async () => {
+    localStorage.clear()
+    setActivePinia(createPinia())
+    const store = useMascotStore()
+    const route = reactive({ path: '/space/1', meta: { layout: 'default' } })
+    vi.stubGlobal('useMascotStore', () => store)
+    vi.stubGlobal('useAuthStore', () => ({ user: null }))
+    vi.stubGlobal('useRoute', () => route)
+    vi.stubGlobal('useColorMode', () => reactive({ value: 'light' }))
+
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          useMascotContext()
+          return () => null
+        },
+      }),
+    )
+    store.setMode('expanded')
+    store.applyLayoutMode(true)
+    store.restore()
+
+    route.meta = { layout: 'default' }
+    await nextTick()
+    expect(store.displayMode).toBe('expanded')
+
+    route.path = '/'
+    await nextTick()
+    expect(store.displayMode).toBe('expanded')
+
+    route.path = '/space/1'
+    await nextTick()
+    expect(store.displayMode).toBe('bookmark')
+    expect(store.mode).toBe('expanded')
+
+    wrapper.unmount()
+    vi.unstubAllGlobals()
   })
 
   it('returns reaction expression to default on clearSpeech or fallback timeout when speech is disabled', () => {

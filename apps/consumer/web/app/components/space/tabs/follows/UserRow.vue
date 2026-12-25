@@ -5,6 +5,8 @@
 
   defineOptions({ name: 'SpaceTabsFollowsUserRow' })
   defineProps<{ user: SpaceFollowPage['items'][number] }>()
+
+  const auth = useAuthStore()
 </script>
 
 <template>
@@ -23,6 +25,10 @@
         </Text>
       </Stack>
     </NuxtLink>
-    <CommunityFollowButton :user-id="user.id" />
+    <CommunityFollowButton
+      v-if="user.id !== auth.user?.id"
+      :user-id="user.id"
+      :initial-following="user.is_following"
+    />
   </Inline>
 </template>

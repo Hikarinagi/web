@@ -25663,6 +25663,27 @@ export interface components {
             review: number;
             translation: number;
         };
+        FollowUserDto: {
+            /** @description Avatar */
+            avatar: components["schemas"]["MediaAssetDto"] | null;
+            /** @description Badges worn now */
+            equipped_badges: components["schemas"]["EquippedBadgeDto"][];
+            /** @description Avatar frame worn now */
+            equipped_frame: components["schemas"]["EquippedFrameDto"] | null;
+            /** @description User ID */
+            id: number;
+            /** @description Whether the reader follows this user */
+            is_following: boolean;
+            /** @description Username */
+            name: string;
+            /** @description Nickname */
+            nickname: string | null;
+            /**
+             * @description User role
+             * @enum {string}
+             */
+            role: "USER" | "ADMIN" | "SUPER_ADMIN";
+        };
         FollowedEntityDto: {
             chinese_name: string | null;
             /** Format: date-time */
@@ -68473,7 +68494,7 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
-                        items: components["schemas"]["UserRefDto"][];
+                        items: components["schemas"]["FollowUserDto"][];
                         meta: components["schemas"]["PageMetaDto"];
                     };
                 };
@@ -68500,7 +68521,7 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
-                        items: components["schemas"]["UserRefDto"][];
+                        items: components["schemas"]["FollowUserDto"][];
                         meta: components["schemas"]["PageMetaDto"];
                     };
                 };

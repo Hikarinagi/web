@@ -32327,6 +32327,74 @@
         ],
         "type": "object"
       },
+      "FollowUserDto": {
+        "properties": {
+          "avatar": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssetDto"
+              }
+            ],
+            "description": "Avatar",
+            "nullable": true,
+            "type": "object"
+          },
+          "equipped_badges": {
+            "description": "Badges worn now",
+            "items": {
+              "$ref": "#/components/schemas/EquippedBadgeDto"
+            },
+            "type": "array"
+          },
+          "equipped_frame": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EquippedFrameDto"
+              }
+            ],
+            "description": "Avatar frame worn now",
+            "nullable": true,
+            "type": "object"
+          },
+          "id": {
+            "description": "User ID",
+            "type": "number"
+          },
+          "is_following": {
+            "description": "Whether the reader follows this user",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Username",
+            "type": "string"
+          },
+          "nickname": {
+            "description": "Nickname",
+            "nullable": true,
+            "type": "string"
+          },
+          "role": {
+            "description": "User role",
+            "enum": [
+              "USER",
+              "ADMIN",
+              "SUPER_ADMIN"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "nickname",
+          "avatar",
+          "role",
+          "equipped_frame",
+          "equipped_badges",
+          "is_following"
+        ],
+        "type": "object"
+      },
       "FollowedEntityDto": {
         "properties": {
           "chinese_name": {
@@ -134720,7 +134788,7 @@
                   "properties": {
                     "items": {
                       "items": {
-                        "$ref": "#/components/schemas/UserRefDto"
+                        "$ref": "#/components/schemas/FollowUserDto"
                       },
                       "type": "array"
                     },
@@ -134786,7 +134854,7 @@
                   "properties": {
                     "items": {
                       "items": {
-                        "$ref": "#/components/schemas/UserRefDto"
+                        "$ref": "#/components/schemas/FollowUserDto"
                       },
                       "type": "array"
                     },
