@@ -7,7 +7,7 @@
   defineOptions({ name: 'CreatorOverviewChanges' })
   defineProps<{
     title: string
-    list: ApiData<'/api/v3/wiki/changes', 'get'>
+    list: ApiData<'/api/v3/user/me/wiki/watchlist', 'get'>
     emptyText: string
     editor?: boolean
   }>()

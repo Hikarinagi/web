@@ -549,6 +549,17 @@ export default {
     withdrawn: '其中 {count} 个值已被删除',
     markPatrolled: '将 {count} 条标记为已检查',
     markOne: '标记已检查',
+    markFine: '确认没有问题的 {count} 条',
+    fineConfirm: {
+      title: '将 {count} 条修改标记为已检查？',
+      description: '机器人已核对这些修改，没有发现问题。标记后，修改者将获得相应的贡献积分。',
+      submit: '标记为已检查',
+    },
+    opinion: {
+      FINE: '机器人核对：没有问题',
+      WRONG: '机器人核对：存在问题',
+      UNSURE: '机器人核对：无法判断',
+    },
     patrolledAt: '已检查，{time}',
     revertedAt: '已于 {time} 撤销',
     partReverted: '这一部分已于 {time} 撤销',

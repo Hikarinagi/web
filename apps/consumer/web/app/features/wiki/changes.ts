@@ -1,9 +1,10 @@
-import type { ApiData, components } from '@hikarinagi/api-contract/v3'
+import type { components } from '@hikarinagi/api-contract/v3'
 import type { MessageKey } from '~~/i18n/keys'
 
-export type WikiChange = ApiData<'/api/v3/wiki/changes', 'get'>['items'][number]
+export type WikiChange = components['schemas']['EditSummaryDto']
 export type RevisionComparison = components['schemas']['RevisionComparisonDto']
 export type EditBasis = components['schemas']['EditBasisDto']
+export type EditOpinion = components['schemas']['EditOpinionDto']
 export type Withdrawal = components['schemas']['WithdrawalDto']
 
 export function changeLines(change: {

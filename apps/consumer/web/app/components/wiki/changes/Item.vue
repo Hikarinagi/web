@@ -10,7 +10,9 @@
   defineOptions({ name: 'WikiChangesItem' })
 
   const props = defineProps<{
-    change: WikiChange | ApiData<'/api/v3/user/me/wiki/edits', 'get'>['items'][number]
+    change:
+      | WikiChange
+      | ApiData<'/api/v3/wiki/changes' | '/api/v3/user/me/wiki/edits', 'get'>['items'][number]
     to: string
     active?: boolean
     selectable?: boolean
@@ -20,6 +22,7 @@
 
   const title = computed(() => changeTitle(props.change))
   const withdrawn = computed(() => ('withdrawn' in props.change ? props.change.withdrawn : 0))
+  const opinion = computed(() => ('opinion' in props.change ? props.change.opinion : null))
   const summary = computed(
     () =>
       props.change.note ??
@@ -62,6 +65,7 @@
       </Inline>
       <Text size="sm" lang="ja" truncate>{{ title }}</Text>
       <Text size="xs" tone="muted" class="line-clamp-2">{{ summary }}</Text>
+      <WikiChangesOpinion v-if="opinion" :opinion="opinion" brief />
       <Tag v-if="withdrawn" tone="warning" class="self-start">
         {{ t('wiki.changes.withdrawn', { count: withdrawn }) }}
       </Tag>

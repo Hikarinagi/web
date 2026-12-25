@@ -7177,7 +7177,9 @@
               {
                 "$ref": "#/components/schemas/WikiAgentKind"
               }
-            ]
+            ],
+            "description": "The kind of an older session; null for one a job or a person started",
+            "nullable": true
           }
         },
         "required": [
@@ -7575,11 +7577,11 @@
       "AiBudgetTodayDto": {
         "properties": {
           "online": {
-            "description": "Calls not started by wiki tasks, in USD",
+            "description": "Calls made for anything but the wiki bot, in USD",
             "type": "number"
           },
           "wiki": {
-            "description": "Calls started by wiki tasks, in USD",
+            "description": "Calls made for the wiki bot, in USD",
             "type": "number"
           }
         },
@@ -12442,160 +12444,6 @@
         ],
         "type": "object"
       },
-      "AutomationLeadsDto": {
-        "properties": {
-          "items": {
-            "items": {
-              "$ref": "#/components/schemas/LeadDto"
-            },
-            "type": "array"
-          },
-          "total": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "items",
-          "total"
-        ],
-        "type": "object"
-      },
-      "AutomationPageDto": {
-        "properties": {
-          "bot": {
-            "$ref": "#/components/schemas/BotSettingsDto"
-          },
-          "cases": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/TaskCasePageDto"
-              }
-            ],
-            "description": "List automations only: the first page of every case, with the counts by verdict",
-            "nullable": true,
-            "type": "object"
-          },
-          "kind": {
-            "$ref": "#/components/schemas/TaskKindDto"
-          },
-          "leads": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AutomationLeadsDto"
-              }
-            ],
-            "description": "Lead checking and scouting only",
-            "nullable": true,
-            "type": "object"
-          },
-          "problems": {
-            "description": "Over the last seven days",
-            "items": {
-              "$ref": "#/components/schemas/TaskProblemDto"
-            },
-            "type": "array"
-          },
-          "queue": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AutomationQueueDto"
-              }
-            ],
-            "description": "Entry upkeep only",
-            "nullable": true,
-            "type": "object"
-          },
-          "route": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/BotRouteDto"
-              }
-            ],
-            "nullable": true,
-            "type": "object"
-          },
-          "sessions": {
-            "$ref": "#/components/schemas/BotRunRefListDto"
-          },
-          "task": {
-            "$ref": "#/components/schemas/TaskDetailDto"
-          },
-          "writable": {
-            "items": {
-              "$ref": "#/components/schemas/TaskPropertiesDto"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "task",
-          "kind",
-          "writable",
-          "bot",
-          "route",
-          "queue",
-          "leads",
-          "cases",
-          "problems",
-          "sessions"
-        ],
-        "type": "object"
-      },
-      "AutomationQueueDto": {
-        "properties": {
-          "due": {
-            "description": "First page of the first entry type",
-            "items": {
-              "$ref": "#/components/schemas/LookupQueueItemDto"
-            },
-            "type": "array"
-          },
-          "due_total": {
-            "type": "number"
-          },
-          "requested": {
-            "items": {
-              "$ref": "#/components/schemas/LookupQueueItemDto"
-            },
-            "type": "array"
-          },
-          "requested_total": {
-            "type": "number"
-          },
-          "types": {
-            "items": {
-              "$ref": "#/components/schemas/EntryType"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "types",
-          "requested",
-          "requested_total",
-          "due",
-          "due_total"
-        ],
-        "type": "object"
-      },
-      "AutomationsPageDto": {
-        "properties": {
-          "items": {
-            "items": {
-              "$ref": "#/components/schemas/TaskItemDto"
-            },
-            "type": "array"
-          },
-          "today": {
-            "$ref": "#/components/schemas/BotTodayDto"
-          }
-        },
-        "required": [
-          "today",
-          "items"
-        ],
-        "type": "object"
-      },
       "BackfillResultDto": {
         "properties": {
           "enqueued": {
@@ -13192,22 +13040,25 @@
                 "$ref": "#/components/schemas/AgentRuleDto"
               }
             ],
-            "description": "The rule that denies writing to this entry alone, which every automation skips",
+            "description": "The rule that denies writing to this entry alone, whose jobs the bot skips",
             "nullable": true,
             "type": "object"
           },
-          "queues": {
-            "description": "Where the entry stands in each automation that maintains entries of its type",
-            "items": {
-              "$ref": "#/components/schemas/EntryQueueDto"
-            },
-            "type": "array"
+          "job": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/JobItemDto"
+              }
+            ],
+            "description": "What the bot has to do about the entry; null when there is nothing",
+            "nullable": true,
+            "type": "object"
           }
         },
         "required": [
           "entry",
           "held",
-          "queues"
+          "job"
         ],
         "type": "object"
       },
@@ -13306,20 +13157,6 @@
             "nullable": true,
             "type": "string"
           },
-          "recent": {
-            "description": "Applied edits counted for reverts, at most the stop window",
-            "type": "number"
-          },
-          "reverted": {
-            "description": "Reverted edits among the recent ones",
-            "type": "number"
-          },
-          "tasks": {
-            "type": "number"
-          },
-          "tasks_enabled": {
-            "type": "number"
-          },
           "user": {
             "$ref": "#/components/schemas/UserRefDto"
           }
@@ -13330,11 +13167,7 @@
           "disabled_at",
           "disabled_by",
           "disabled_reason",
-          "tasks",
-          "tasks_enabled",
           "edits",
-          "recent",
-          "reverted",
           "last_edit_at"
         ],
         "type": "object"
@@ -13368,7 +13201,7 @@
             "type": "string"
           },
           "models": {
-            "description": "The primary model of the scene and its alternates, first the primary: what a task of a bot on this scene may run on",
+            "description": "The primary model of the scene and its alternates, first the primary: what a session of a bot on this scene may run on",
             "items": {
               "$ref": "#/components/schemas/BotRouteModelDto"
             },
@@ -13447,127 +13280,6 @@
         ],
         "type": "object"
       },
-      "BotRunRefDto": {
-        "properties": {
-          "adoptions": {
-            "description": "Times another process took the session over after its own process was lost",
-            "type": "number"
-          },
-          "ended_at": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "entry": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/LookupEntryCardDto"
-              }
-            ],
-            "nullable": true,
-            "type": "object"
-          },
-          "id": {
-            "type": "number"
-          },
-          "kind": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/WikiAgentKind"
-              }
-            ]
-          },
-          "lead": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/RunLeadDto"
-              }
-            ],
-            "nullable": true,
-            "type": "object"
-          },
-          "renamed": {
-            "description": "Whether a person gave the session its title",
-            "type": "boolean"
-          },
-          "started_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "started_by": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/RunUserDto"
-              }
-            ],
-            "description": "Who started it, if a person did",
-            "nullable": true,
-            "type": "object"
-          },
-          "status": {
-            "enum": [
-              "RUNNING",
-              "WAITING",
-              "IDLE",
-              "ERROR"
-            ],
-            "type": "string"
-          },
-          "task": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/RunTaskDto"
-              }
-            ],
-            "description": "The automation the session belongs to; null for a session a person started",
-            "nullable": true,
-            "type": "object"
-          },
-          "title": {
-            "description": "The title of a session a person started, given as for the list of sessions and for a session, so all three name it alike",
-            "nullable": true,
-            "type": "string"
-          },
-          "values": {
-            "description": "Values the session changed",
-            "type": "number"
-          }
-        },
-        "required": [
-          "id",
-          "kind",
-          "status",
-          "entry",
-          "lead",
-          "task",
-          "title",
-          "renamed",
-          "started_by",
-          "started_at",
-          "ended_at",
-          "values",
-          "adoptions"
-        ],
-        "type": "object"
-      },
-      "BotRunRefListDto": {
-        "properties": {
-          "items": {
-            "items": {
-              "$ref": "#/components/schemas/BotRunRefDto"
-            },
-            "type": "array"
-          },
-          "total": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "items",
-          "total"
-        ],
-        "type": "object"
-      },
       "BotSceneDto": {
         "properties": {
           "key": {
@@ -13634,7 +13346,7 @@
             "type": "array"
           },
           "routes": {
-            "description": "The scenes the bots run on, the image check scene and the scenes a bot may switch to",
+            "description": "The scenes the bots run on, the image check and page check scenes and the scenes a bot may switch to",
             "items": {
               "$ref": "#/components/schemas/BotRouteDto"
             },
@@ -19902,6 +19614,96 @@
         ],
         "type": "object"
       },
+      "ChangeSummaryDto": {
+        "properties": {
+          "applied_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "basis": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EditBasisDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "batch": {
+            "$ref": "#/components/schemas/EditBatchRefDto"
+          },
+          "clause": {
+            "nullable": true,
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "editor": {
+            "$ref": "#/components/schemas/UserRefDto"
+          },
+          "entries": {
+            "description": "The first entries the edit touched, and those within the entry asked for",
+            "items": {
+              "$ref": "#/components/schemas/EditPartDto"
+            },
+            "type": "array"
+          },
+          "entry_count": {
+            "description": "Entries the edit touched",
+            "type": "number"
+          },
+          "id": {
+            "type": "number"
+          },
+          "note": {
+            "nullable": true,
+            "type": "string"
+          },
+          "opinion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EditOpinionDto"
+              }
+            ],
+            "description": "What the wiki bot thinks of the edit; null for a reader who may not check edits",
+            "nullable": true,
+            "type": "object"
+          },
+          "patrolled_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "reverted_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "editor",
+          "batch",
+          "summary",
+          "note",
+          "basis",
+          "clause",
+          "created_at",
+          "applied_at",
+          "patrolled_at",
+          "reverted_at",
+          "entry_count",
+          "entries",
+          "opinion"
+        ],
+        "type": "object"
+      },
       "ChangeUsernameDto": {
         "properties": {
           "username": {
@@ -23426,6 +23228,40 @@
         ],
         "type": "object"
       },
+      "CreateJobsDto": {
+        "properties": {
+          "entries": {
+            "description": "Numbers of entries on the site; with the titles, 1 to 200 in all",
+            "items": {
+              "minimum": 1,
+              "type": "number"
+            },
+            "maxItems": 200,
+            "type": "array"
+          },
+          "note": {
+            "description": "What the bot is to do for all of them",
+            "maxLength": 2000,
+            "nullable": true,
+            "type": "string"
+          },
+          "titles": {
+            "description": "Titles of works that may not be on the site yet, as their sources write them",
+            "items": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 200,
+            "type": "array"
+          }
+        },
+        "required": [
+          "entries",
+          "titles"
+        ],
+        "type": "object"
+      },
       "CreateLandingSlideDto": {
         "properties": {
           "action_label": {
@@ -23507,40 +23343,6 @@
         },
         "required": [
           "kind"
-        ],
-        "type": "object"
-      },
-      "CreateLeadDto": {
-        "properties": {
-          "brand": {
-            "maxLength": 200,
-            "type": "string"
-          },
-          "note": {
-            "maxLength": 600,
-            "type": "string"
-          },
-          "release": {
-            "description": "Release date as the source states it",
-            "maxLength": 100,
-            "type": "string"
-          },
-          "title": {
-            "description": "Title of the work as its source writes it",
-            "maxLength": 300,
-            "minLength": 1,
-            "type": "string"
-          },
-          "url": {
-            "description": "Address of the page that tells of the work",
-            "format": "uri",
-            "maxLength": 2000,
-            "type": "string"
-          }
-        },
-        "required": [
-          "title",
-          "url"
         ],
         "type": "object"
       },
@@ -24725,37 +24527,6 @@
         },
         "type": "object"
       },
-      "CreateTaskDto": {
-        "properties": {
-          "bot_id": {
-            "minimum": 1,
-            "type": "number"
-          },
-          "description": {
-            "maxLength": 500,
-            "type": "string"
-          },
-          "kind": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/WikiAgentKind"
-              }
-            ],
-            "description": "Any kind but CHAT, which is for sessions a person starts"
-          },
-          "name": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": "string"
-          }
-        },
-        "required": [
-          "kind",
-          "bot_id",
-          "name"
-        ],
-        "type": "object"
-      },
       "CreateTelegramScheduleDto": {
         "properties": {
           "chat_id": {
@@ -25034,34 +24805,6 @@
           "image",
           "scale",
           "price"
-        ],
-        "type": "object"
-      },
-      "DeferLookupsDto": {
-        "properties": {
-          "due_at": {
-            "description": "Not looked up before this time",
-            "format": "date-time",
-            "type": "string"
-          },
-          "entry_ids": {
-            "items": {
-              "minimum": 1,
-              "type": "number"
-            },
-            "maxItems": 500,
-            "minItems": 1,
-            "type": "array"
-          },
-          "task_id": {
-            "minimum": 1,
-            "type": "number"
-          }
-        },
-        "required": [
-          "task_id",
-          "entry_ids",
-          "due_at"
         ],
         "type": "object"
       },
@@ -25577,7 +25320,7 @@
             "type": "number"
           },
           "leads": {
-            "description": "Leads newly recorded",
+            "description": "Jobs of the wiki bot the records were taken into",
             "type": "number"
           },
           "new": {
@@ -27235,6 +26978,16 @@
             },
             "type": "array"
           },
+          "opinion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EditOpinionDto"
+              }
+            ],
+            "description": "What the wiki bot thinks of the edit; null for a reader who may not check edits",
+            "nullable": true,
+            "type": "object"
+          },
           "patrolled_at": {
             "format": "date-time",
             "nullable": true,
@@ -27254,6 +27007,7 @@
           }
         },
         "required": [
+          "opinion",
           "id",
           "editor",
           "batch",
@@ -27355,6 +27109,36 @@
         },
         "required": [
           "chapter_type"
+        ],
+        "type": "object"
+      },
+      "EditOpinion": {
+        "description": "Whether the wiki bot found the edit right, wrong, or could not tell",
+        "enum": [
+          "FINE",
+          "WRONG",
+          "UNSURE"
+        ],
+        "type": "string"
+      },
+      "EditOpinionDto": {
+        "properties": {
+          "note": {
+            "nullable": true,
+            "type": "string"
+          },
+          "verdict": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EditOpinion"
+              }
+            ],
+            "description": "Whether the wiki bot found the edit right, wrong, or could not tell"
+          }
+        },
+        "required": [
+          "verdict",
+          "note"
         ],
         "type": "object"
       },
@@ -27996,19 +27780,6 @@
         },
         "required": [
           "emoji_id"
-        ],
-        "type": "object"
-      },
-      "EnableTaskDto": {
-        "properties": {
-          "reason": {
-            "maxLength": 1000,
-            "minLength": 1,
-            "type": "string"
-          }
-        },
-        "required": [
-          "reason"
         ],
         "type": "object"
       },
@@ -28881,72 +28652,6 @@
         ],
         "type": "object"
       },
-      "EntryPartDto": {
-        "properties": {
-          "caption": {
-            "description": "What tells it from the others: release date and kind of a release, voice and role of a character",
-            "type": "string"
-          },
-          "id": {
-            "type": "number"
-          },
-          "image": {
-            "description": "Object key of its cover, or of the picture of a character",
-            "nullable": true,
-            "type": "string"
-          },
-          "label": {
-            "type": "string"
-          },
-          "missing": {
-            "description": "Properties the task covers that it has no value for",
-            "type": "number"
-          },
-          "type": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EntryType"
-              }
-            ]
-          }
-        },
-        "required": [
-          "id",
-          "type",
-          "label",
-          "image",
-          "caption",
-          "missing"
-        ],
-        "type": "object"
-      },
-      "EntryPropertiesDto": {
-        "properties": {
-          "entry": {
-            "$ref": "#/components/schemas/LookupEntryDto"
-          },
-          "parts": {
-            "description": "Entries the bot works on together with it: releases and appearances, volumes and books",
-            "items": {
-              "$ref": "#/components/schemas/EntryPartDto"
-            },
-            "type": "array"
-          },
-          "properties": {
-            "description": "The properties of the entry the task covers",
-            "items": {
-              "$ref": "#/components/schemas/EntryPropertyDto"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "entry",
-          "properties",
-          "parts"
-        ],
-        "type": "object"
-      },
       "EntryProperty": {
         "enum": [
           "TITLE",
@@ -29025,74 +28730,6 @@
         ],
         "type": "string"
       },
-      "EntryPropertyDto": {
-        "properties": {
-          "label": {
-            "description": "Name of the property as shown to people",
-            "type": "string"
-          },
-          "property": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EntryProperty"
-              }
-            ]
-          },
-          "report": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EntryPropertyReportDto"
-              }
-            ],
-            "description": "What the latest run that reported on the property concluded",
-            "nullable": true,
-            "type": "object"
-          },
-          "values": {
-            "description": "Values the entry has now",
-            "items": {
-              "$ref": "#/components/schemas/EntryValueDto"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "property",
-          "label",
-          "values",
-          "report"
-        ],
-        "type": "object"
-      },
-      "EntryPropertyReportDto": {
-        "properties": {
-          "ended_at": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "note": {
-            "type": "string"
-          },
-          "outcome": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/WikiAgentOutcome"
-              }
-            ]
-          },
-          "run_id": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "outcome",
-          "note",
-          "run_id",
-          "ended_at"
-        ],
-        "type": "object"
-      },
       "EntryProtection": {
         "enum": [
           "LOCKED"
@@ -29131,167 +28768,6 @@
           "reason",
           "by",
           "at"
-        ],
-        "type": "object"
-      },
-      "EntryQueueDto": {
-        "properties": {
-          "due_at": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "event": {
-            "description": "What brings a work in for its release: a game coming out or just out, a series with a volume just out or only volumes still to come; null for any other reason",
-            "enum": [
-              "upcoming",
-              "released",
-              "volume",
-              "volume_upcoming"
-            ],
-            "nullable": true,
-            "type": "string"
-          },
-          "last": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/LookupQueueLastDto"
-              }
-            ],
-            "nullable": true,
-            "type": "object"
-          },
-          "missing": {
-            "description": "Basic facts the work lacks: of a game its cover, introduction, platforms or release date; of a series the cover or the release date of some volume",
-            "items": {
-              "enum": [
-                "cover",
-                "intro",
-                "platform",
-                "release_date",
-                "volume_cover",
-                "volume_release_date"
-              ],
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "never": {
-            "description": "The bot has never run on it",
-            "type": "boolean"
-          },
-          "position": {
-            "description": "Place among the entries asked to be run on first when REQUESTED, among the queued entries of its type when DUE, counted from 1",
-            "nullable": true,
-            "type": "number"
-          },
-          "reason": {
-            "description": "Why the bot looks this entry up: a work released within the recent period, an entry made lately and not imported, an entry with member edits not yet checked, a work among the most viewed, or a work lacking basic facts; null when it is in none of these",
-            "enum": [
-              "fresh",
-              "new",
-              "edited",
-              "hot",
-              "gap"
-            ],
-            "nullable": true,
-            "type": "string"
-          },
-          "requested_at": {
-            "description": "Asked to be run on first at",
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "requester": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UserRefDto"
-              }
-            ],
-            "description": "Operator who asked for it",
-            "nullable": true,
-            "type": "object"
-          },
-          "run_id": {
-            "description": "The session of this automation on it",
-            "nullable": true,
-            "type": "number"
-          },
-          "running": {
-            "description": "A run on the entry is going on",
-            "type": "boolean"
-          },
-          "status": {
-            "description": "Where the entry stands in this automation: skipped because writing to it is denied, a session of this automation is on it, asked to be run on first, waiting in the queue, not to be looked at again before due_at, or out of the queue as nothing calls for a look at the moment",
-            "enum": [
-              "HELD",
-              "RUNNING",
-              "REQUESTED",
-              "DUE",
-              "LATER",
-              "IDLE"
-            ],
-            "type": "string"
-          },
-          "task": {
-            "$ref": "#/components/schemas/EntryQueueTaskDto"
-          },
-          "total": {
-            "description": "How many entries that list holds when position is given",
-            "nullable": true,
-            "type": "number"
-          },
-          "views": {
-            "nullable": true,
-            "type": "number"
-          }
-        },
-        "required": [
-          "views",
-          "reason",
-          "event",
-          "missing",
-          "never",
-          "due_at",
-          "requested_at",
-          "requester",
-          "running",
-          "last",
-          "task",
-          "status",
-          "position",
-          "total",
-          "run_id"
-        ],
-        "type": "object"
-      },
-      "EntryQueueTaskDto": {
-        "properties": {
-          "enabled": {
-            "type": "boolean"
-          },
-          "fresh_days": {
-            "description": "Days after release a work counts as fresh",
-            "type": "number"
-          },
-          "hot_count": {
-            "description": "How many of the most viewed works count as hot",
-            "type": "number"
-          },
-          "id": {
-            "type": "number"
-          },
-          "name": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "enabled",
-          "fresh_days",
-          "hot_count"
         ],
         "type": "object"
       },
@@ -29716,37 +29192,6 @@
           "FORM"
         ],
         "type": "string"
-      },
-      "EntryValueDto": {
-        "properties": {
-          "image": {
-            "description": "Object key of an image value",
-            "nullable": true,
-            "type": "string"
-          },
-          "sources": {
-            "description": "Addresses or record keys of its sources",
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "statement": {
-            "description": "Id of the statement",
-            "type": "number"
-          },
-          "text": {
-            "description": "The value as one line of text",
-            "type": "string"
-          }
-        },
-        "required": [
-          "statement",
-          "text",
-          "image",
-          "sources"
-        ],
-        "type": "object"
       },
       "EpubBulkDto": {
         "properties": {
@@ -32269,6 +31714,21 @@
         },
         "required": [
           "p"
+        ],
+        "type": "object"
+      },
+      "FineEditsDto": {
+        "properties": {
+          "edit_ids": {
+            "description": "Unchecked edits the wiki bot found right, earliest first, at most 500",
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "edit_ids"
         ],
         "type": "object"
       },
@@ -37422,17 +36882,11 @@
               "WIKI_CONSTRAINT_VIOLATED",
               "WIKI_ENTRY_PROTECTED",
               "WIKI_REVERT_UNAVAILABLE",
-              "WIKI_TASK_NOT_FOUND",
-              "WIKI_TASK_STOPPED",
-              "WIKI_TASK_SCOPE",
-              "WIKI_TASK_IN_USE",
               "WIKI_BASIS_REQUIRED",
               "WIKI_BOT_NOT_FOUND",
               "WIKI_BOT_AMBIGUOUS",
-              "WIKI_BOT_BUSY",
-              "WIKI_BOT_BUDGET_SPENT",
-              "WIKI_TASK_IDLE",
               "WIKI_RUN_NOT_FOUND",
+              "WIKI_RUN_READ_ONLY",
               "WIKI_RUN_ENDED",
               "WIKI_RUN_MESSAGE_DELIVERED",
               "WIKI_RUN_ATTACHMENT_GONE",
@@ -37446,8 +36900,6 @@
               "WIKI_PERMISSION_INVALID",
               "WIKI_RUN_RUNNING",
               "WIKI_NOTE_NOT_FOUND",
-              "WIKI_LEAD_NOT_FOUND",
-              "WIKI_LEAD_SETTLED",
               "ARTICLE_NOT_FOUND",
               "POST_NOT_FOUND",
               "POLL_NOT_FOUND",
@@ -41550,6 +41002,666 @@
         ],
         "type": "object"
       },
+      "JobCountDto": {
+        "properties": {
+          "count": {
+            "type": "number"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiJobState"
+              }
+            ]
+          }
+        },
+        "required": [
+          "state",
+          "count"
+        ],
+        "type": "object"
+      },
+      "JobDetailDto": {
+        "properties": {
+          "asked_by": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserRefDto"
+              }
+            ],
+            "description": "Who asked for it",
+            "nullable": true,
+            "type": "object"
+          },
+          "attempts": {
+            "description": "Failures in a row",
+            "type": "number"
+          },
+          "causes": {
+            "items": {
+              "$ref": "#/components/schemas/WikiJobCause"
+            },
+            "type": "array"
+          },
+          "due_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "entry": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LookupEntryCardDto"
+              }
+            ],
+            "description": "The entry it is for, or the game or series its part belongs to, with the cover of the part when it has one; null when the site has none yet",
+            "nullable": true,
+            "type": "object"
+          },
+          "front": {
+            "description": "Put before all others by a person",
+            "type": "boolean"
+          },
+          "id": {
+            "type": "number"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiJobKind"
+              }
+            ]
+          },
+          "maker": {
+            "description": "Brand or publisher",
+            "nullable": true,
+            "type": "string"
+          },
+          "missing": {
+            "description": "What the entry lacks and nobody looked for yet",
+            "items": {
+              "$ref": "#/components/schemas/WikiJobItem"
+            },
+            "type": "array"
+          },
+          "news": {
+            "description": "What brought it up, latest first",
+            "items": {
+              "$ref": "#/components/schemas/JobNewsDto"
+            },
+            "type": "array"
+          },
+          "note": {
+            "description": "What a person asked for",
+            "nullable": true,
+            "type": "string"
+          },
+          "part": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LookupEntryDto"
+              }
+            ],
+            "description": "The release or the volume",
+            "nullable": true,
+            "type": "object"
+          },
+          "postponed_until": {
+            "description": "Put off by a person until this time",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "reason": {
+            "description": "Code or words saying why it was excluded, why a volume is in no series, or how it failed: failed:<error> or halted",
+            "nullable": true,
+            "type": "string"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/JobRecordDto"
+            },
+            "type": "array"
+          },
+          "release": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/JobReleaseDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "screen": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/JobScreenDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "session": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/JobSessionDto"
+              }
+            ],
+            "description": "The latest session",
+            "nullable": true,
+            "type": "object"
+          },
+          "sessions": {
+            "description": "The latest 20, latest first",
+            "items": {
+              "$ref": "#/components/schemas/JobSessionItemDto"
+            },
+            "type": "array"
+          },
+          "settled_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "stage": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiJobStage"
+              }
+            ],
+            "description": "How far the work is from its release; null for entries and memory upkeep",
+            "nullable": true
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiJobState"
+              }
+            ],
+            "description": "todo: due, being worked on, or stopped after repeated failures; waiting: followed and not due yet; done: nothing more to do; excluded: not taken by the site"
+          },
+          "title": {
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "waited": {
+            "description": "What was looked for and is not published yet",
+            "items": {
+              "$ref": "#/components/schemas/WikiJobItem"
+            },
+            "type": "array"
+          },
+          "waiting": {
+            "items": {
+              "$ref": "#/components/schemas/JobWaitingDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "kind",
+          "stage",
+          "title",
+          "maker",
+          "entry",
+          "part",
+          "release",
+          "causes",
+          "missing",
+          "waited",
+          "note",
+          "reason",
+          "front",
+          "postponed_until",
+          "due_at",
+          "settled_at",
+          "attempts",
+          "session",
+          "updated_at",
+          "news",
+          "waiting",
+          "screen",
+          "records",
+          "asked_by",
+          "sessions"
+        ],
+        "type": "object"
+      },
+      "JobIdsDto": {
+        "properties": {
+          "ids": {
+            "items": {
+              "minimum": 1,
+              "type": "number"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "type": "object"
+      },
+      "JobItemDto": {
+        "properties": {
+          "attempts": {
+            "description": "Failures in a row",
+            "type": "number"
+          },
+          "causes": {
+            "items": {
+              "$ref": "#/components/schemas/WikiJobCause"
+            },
+            "type": "array"
+          },
+          "due_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "entry": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LookupEntryCardDto"
+              }
+            ],
+            "description": "The entry it is for, or the game or series its part belongs to, with the cover of the part when it has one; null when the site has none yet",
+            "nullable": true,
+            "type": "object"
+          },
+          "front": {
+            "description": "Put before all others by a person",
+            "type": "boolean"
+          },
+          "id": {
+            "type": "number"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiJobKind"
+              }
+            ]
+          },
+          "maker": {
+            "description": "Brand or publisher",
+            "nullable": true,
+            "type": "string"
+          },
+          "missing": {
+            "description": "What the entry lacks and nobody looked for yet",
+            "items": {
+              "$ref": "#/components/schemas/WikiJobItem"
+            },
+            "type": "array"
+          },
+          "note": {
+            "description": "What a person asked for",
+            "nullable": true,
+            "type": "string"
+          },
+          "part": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LookupEntryDto"
+              }
+            ],
+            "description": "The release or the volume",
+            "nullable": true,
+            "type": "object"
+          },
+          "postponed_until": {
+            "description": "Put off by a person until this time",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "reason": {
+            "description": "Code or words saying why it was excluded, why a volume is in no series, or how it failed: failed:<error> or halted",
+            "nullable": true,
+            "type": "string"
+          },
+          "release": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/JobReleaseDto"
+              }
+            ],
+            "nullable": true,
+            "type": "object"
+          },
+          "session": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/JobSessionDto"
+              }
+            ],
+            "description": "The latest session",
+            "nullable": true,
+            "type": "object"
+          },
+          "settled_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "stage": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiJobStage"
+              }
+            ],
+            "description": "How far the work is from its release; null for entries and memory upkeep",
+            "nullable": true
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiJobState"
+              }
+            ],
+            "description": "todo: due, being worked on, or stopped after repeated failures; waiting: followed and not due yet; done: nothing more to do; excluded: not taken by the site"
+          },
+          "title": {
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "waited": {
+            "description": "What was looked for and is not published yet",
+            "items": {
+              "$ref": "#/components/schemas/WikiJobItem"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "kind",
+          "stage",
+          "title",
+          "maker",
+          "entry",
+          "part",
+          "release",
+          "causes",
+          "missing",
+          "waited",
+          "note",
+          "reason",
+          "front",
+          "postponed_until",
+          "due_at",
+          "settled_at",
+          "attempts",
+          "session",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "JobNewsDto": {
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "cause": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiJobCause"
+              }
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "url": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "at",
+          "cause",
+          "url",
+          "text"
+        ],
+        "type": "object"
+      },
+      "JobRecordDto": {
+        "properties": {
+          "name": {
+            "description": "Name of the source",
+            "type": "string"
+          },
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DiscoverySourceKey"
+              }
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "name",
+          "title",
+          "url"
+        ],
+        "type": "object"
+      },
+      "JobReleaseDto": {
+        "properties": {
+          "date": {
+            "description": "YYYY-MM-DD; only the part the precision covers is known",
+            "type": "string"
+          },
+          "precision": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DatePrecision"
+              }
+            ]
+          }
+        },
+        "required": [
+          "date",
+          "precision"
+        ],
+        "type": "object"
+      },
+      "JobScreenDto": {
+        "properties": {
+          "seen": {
+            "description": "What the pictures show",
+            "type": "string"
+          },
+          "users": {
+            "description": "Members who searched for the work by one of its names in the last 90 days; 0 when fewer than 5 did",
+            "type": "number"
+          },
+          "verdict": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiJobScreenVerdict"
+              }
+            ],
+            "description": "Whether its pictures show a galgame; none when it had no pictures"
+          }
+        },
+        "required": [
+          "verdict",
+          "seen",
+          "users"
+        ],
+        "type": "object"
+      },
+      "JobSessionDto": {
+        "properties": {
+          "ended_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "ended_by": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentEnd"
+              }
+            ],
+            "nullable": true
+          },
+          "id": {
+            "type": "number"
+          },
+          "started_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentState"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "ended_by",
+          "started_at",
+          "ended_at"
+        ],
+        "type": "object"
+      },
+      "JobSessionItemDto": {
+        "properties": {
+          "changes": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunChangeCountDto"
+              }
+            ],
+            "description": "What the session saved and is still in place"
+          },
+          "cost_usd": {
+            "type": "number"
+          },
+          "ended_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "ended_by": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentEnd"
+              }
+            ],
+            "nullable": true
+          },
+          "id": {
+            "type": "number"
+          },
+          "omissions": {
+            "description": "Facts and images found left out before it ended",
+            "type": "number"
+          },
+          "started_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiAgentState"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "ended_by",
+          "started_at",
+          "ended_at",
+          "cost_usd",
+          "changes",
+          "omissions"
+        ],
+        "type": "object"
+      },
+      "JobStateDto": {
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiJobState"
+              }
+            ],
+            "description": "todo: due, being worked on, or stopped after repeated failures; waiting: followed and not due yet; done: nothing more to do; excluded: not taken by the site"
+          }
+        },
+        "required": [
+          "id",
+          "state"
+        ],
+        "type": "object"
+      },
+      "JobWaitingDto": {
+        "properties": {
+          "at": {
+            "description": "When it was looked for",
+            "format": "date-time",
+            "type": "string"
+          },
+          "item": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiJobItem"
+              }
+            ]
+          },
+          "note": {
+            "description": "What the bot said about it",
+            "type": "string"
+          },
+          "until": {
+            "description": "When it is looked for again",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "item",
+          "note",
+          "at",
+          "until"
+        ],
+        "type": "object"
+      },
       "KeptValueDto": {
         "properties": {
           "entry_id": {
@@ -41695,272 +41807,6 @@
           "DLSITE"
         ],
         "type": "string"
-      },
-      "LeadCountsDto": {
-        "properties": {
-          "created": {
-            "description": "Leads an entry was made from since the given time",
-            "type": "number"
-          },
-          "existing": {
-            "description": "Leads found to be covered by an entry since the given time",
-            "type": "number"
-          },
-          "open": {
-            "description": "Leads not settled yet",
-            "type": "number"
-          },
-          "rejected": {
-            "description": "Leads rejected since the given time",
-            "type": "number"
-          },
-          "reported": {
-            "description": "Leads reported since the given time",
-            "type": "number"
-          }
-        },
-        "required": [
-          "reported",
-          "created",
-          "existing",
-          "rejected",
-          "open"
-        ],
-        "type": "object"
-      },
-      "LeadDetailDto": {
-        "properties": {
-          "brand": {
-            "nullable": true,
-            "type": "string"
-          },
-          "created_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "entry": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/LookupEntryDto"
-              }
-            ],
-            "description": "Entry made from the lead, or the entry that already covers the work",
-            "nullable": true,
-            "type": "object"
-          },
-          "excerpt": {
-            "description": "Lines of that page that carry the title",
-            "type": "string"
-          },
-          "id": {
-            "type": "number"
-          },
-          "note": {
-            "type": "string"
-          },
-          "reason": {
-            "description": "Why it was settled this way",
-            "nullable": true,
-            "type": "string"
-          },
-          "release": {
-            "description": "Release date as the source states it",
-            "nullable": true,
-            "type": "string"
-          },
-          "run_id": {
-            "description": "Latest run that checked it",
-            "nullable": true,
-            "type": "number"
-          },
-          "running": {
-            "description": "Whether it is being checked at the moment",
-            "type": "boolean"
-          },
-          "runs": {
-            "description": "Runs that checked the lead, latest first",
-            "items": {
-              "$ref": "#/components/schemas/RunListItemDto"
-            },
-            "type": "array"
-          },
-          "scout_run_id": {
-            "description": "Scouting run that reported it",
-            "nullable": true,
-            "type": "number"
-          },
-          "settled_at": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "state": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/WikiLeadState"
-              }
-            ]
-          },
-          "title": {
-            "type": "string"
-          },
-          "type": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EntryType"
-              }
-            ],
-            "description": "Kind of work it tells of"
-          },
-          "url": {
-            "description": "Address of the page that tells of the work",
-            "type": "string"
-          },
-          "user": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UserRefDto"
-              }
-            ],
-            "description": "Operator who added it by hand",
-            "nullable": true,
-            "type": "object"
-          }
-        },
-        "required": [
-          "id",
-          "type",
-          "title",
-          "brand",
-          "release",
-          "url",
-          "excerpt",
-          "note",
-          "state",
-          "reason",
-          "entry",
-          "scout_run_id",
-          "user",
-          "running",
-          "run_id",
-          "created_at",
-          "settled_at",
-          "runs"
-        ],
-        "type": "object"
-      },
-      "LeadDto": {
-        "properties": {
-          "brand": {
-            "nullable": true,
-            "type": "string"
-          },
-          "created_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "entry": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/LookupEntryDto"
-              }
-            ],
-            "description": "Entry made from the lead, or the entry that already covers the work",
-            "nullable": true,
-            "type": "object"
-          },
-          "excerpt": {
-            "description": "Lines of that page that carry the title",
-            "type": "string"
-          },
-          "id": {
-            "type": "number"
-          },
-          "note": {
-            "type": "string"
-          },
-          "reason": {
-            "description": "Why it was settled this way",
-            "nullable": true,
-            "type": "string"
-          },
-          "release": {
-            "description": "Release date as the source states it",
-            "nullable": true,
-            "type": "string"
-          },
-          "run_id": {
-            "description": "Latest run that checked it",
-            "nullable": true,
-            "type": "number"
-          },
-          "running": {
-            "description": "Whether it is being checked at the moment",
-            "type": "boolean"
-          },
-          "scout_run_id": {
-            "description": "Scouting run that reported it",
-            "nullable": true,
-            "type": "number"
-          },
-          "settled_at": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "state": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/WikiLeadState"
-              }
-            ]
-          },
-          "title": {
-            "type": "string"
-          },
-          "type": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EntryType"
-              }
-            ],
-            "description": "Kind of work it tells of"
-          },
-          "url": {
-            "description": "Address of the page that tells of the work",
-            "type": "string"
-          },
-          "user": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UserRefDto"
-              }
-            ],
-            "description": "Operator who added it by hand",
-            "nullable": true,
-            "type": "object"
-          }
-        },
-        "required": [
-          "id",
-          "type",
-          "title",
-          "brand",
-          "release",
-          "url",
-          "excerpt",
-          "note",
-          "state",
-          "reason",
-          "entry",
-          "scout_run_id",
-          "user",
-          "running",
-          "run_id",
-          "created_at",
-          "settled_at"
-        ],
-        "type": "object"
       },
       "LegacyTagAdminDto": {
         "properties": {
@@ -45592,194 +45438,6 @@
           "id",
           "type",
           "label"
-        ],
-        "type": "object"
-      },
-      "LookupOutcomesDto": {
-        "properties": {
-          "not_found": {
-            "type": "number"
-          },
-          "present": {
-            "type": "number"
-          },
-          "unsure": {
-            "type": "number"
-          },
-          "written": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "written",
-          "present",
-          "not_found",
-          "unsure"
-        ],
-        "type": "object"
-      },
-      "LookupQueueDto": {
-        "properties": {
-          "items": {
-            "items": {
-              "$ref": "#/components/schemas/LookupQueueItemDto"
-            },
-            "type": "array"
-          },
-          "meta": {
-            "$ref": "#/components/schemas/PageMetaDto"
-          },
-          "types": {
-            "description": "Entry types the task claims",
-            "items": {
-              "$ref": "#/components/schemas/EntryType"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "types",
-          "items",
-          "meta"
-        ],
-        "type": "object"
-      },
-      "LookupQueueItemDto": {
-        "properties": {
-          "due_at": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "entry": {
-            "$ref": "#/components/schemas/LookupEntryCardDto"
-          },
-          "event": {
-            "description": "What brings a work in for its release: a game coming out or just out, a series with a volume just out or only volumes still to come; null for any other reason",
-            "enum": [
-              "upcoming",
-              "released",
-              "volume",
-              "volume_upcoming"
-            ],
-            "nullable": true,
-            "type": "string"
-          },
-          "last": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/LookupQueueLastDto"
-              }
-            ],
-            "nullable": true,
-            "type": "object"
-          },
-          "missing": {
-            "description": "Basic facts the work lacks: of a game its cover, introduction, platforms or release date; of a series the cover or the release date of some volume",
-            "items": {
-              "enum": [
-                "cover",
-                "intro",
-                "platform",
-                "release_date",
-                "volume_cover",
-                "volume_release_date"
-              ],
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "never": {
-            "description": "The bot has never run on it",
-            "type": "boolean"
-          },
-          "reason": {
-            "description": "Why the bot looks this entry up: a work released within the recent period, an entry made lately and not imported, an entry with member edits not yet checked, a work among the most viewed, or a work lacking basic facts; null when it is in none of these",
-            "enum": [
-              "fresh",
-              "new",
-              "edited",
-              "hot",
-              "gap"
-            ],
-            "nullable": true,
-            "type": "string"
-          },
-          "requested_at": {
-            "description": "Asked to be run on first at",
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "requester": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UserRefDto"
-              }
-            ],
-            "description": "Operator who asked for it",
-            "nullable": true,
-            "type": "object"
-          },
-          "running": {
-            "description": "A run on the entry is going on",
-            "type": "boolean"
-          },
-          "views": {
-            "nullable": true,
-            "type": "number"
-          }
-        },
-        "required": [
-          "entry",
-          "views",
-          "reason",
-          "event",
-          "missing",
-          "never",
-          "due_at",
-          "requested_at",
-          "requester",
-          "running",
-          "last"
-        ],
-        "type": "object"
-      },
-      "LookupQueueLastDto": {
-        "properties": {
-          "ended_at": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "ended_by": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/WikiAgentEnd"
-              }
-            ],
-            "nullable": true
-          },
-          "id": {
-            "type": "number"
-          },
-          "outcomes": {
-            "$ref": "#/components/schemas/LookupOutcomesDto"
-          },
-          "state": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/WikiAgentState"
-              }
-            ]
-          }
-        },
-        "required": [
-          "id",
-          "state",
-          "ended_by",
-          "ended_at",
-          "outcomes"
         ],
         "type": "object"
       },
@@ -58696,22 +58354,11 @@
               "$ref": "#/components/schemas/TypeCountDto"
             },
             "type": "array"
-          },
-          "task_edits": {
-            "items": {
-              "$ref": "#/components/schemas/TaskEditsDto"
-            },
-            "type": "array"
-          },
-          "tasks": {
-            "$ref": "#/components/schemas/OverviewTasksDto"
           }
         },
         "required": [
           "entries",
-          "edits",
-          "tasks",
-          "task_edits"
+          "edits"
         ],
         "type": "object"
       },
@@ -58739,29 +58386,6 @@
           "week",
           "week_bots",
           "unpatrolled"
-        ],
-        "type": "object"
-      },
-      "OverviewTasksDto": {
-        "properties": {
-          "auto_stopped": {
-            "type": "number"
-          },
-          "enabled": {
-            "type": "number"
-          },
-          "stopped": {
-            "type": "number"
-          },
-          "total": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "total",
-          "enabled",
-          "stopped",
-          "auto_stopped"
         ],
         "type": "object"
       },
@@ -60409,6 +60033,29 @@
         "required": [
           "work_type",
           "id"
+        ],
+        "type": "object"
+      },
+      "PostponeJobsDto": {
+        "properties": {
+          "ids": {
+            "items": {
+              "minimum": 1,
+              "type": "number"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array"
+          },
+          "until": {
+            "description": "Nothing is done about them before this time",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ids",
+          "until"
         ],
         "type": "object"
       },
@@ -63223,197 +62870,6 @@
         },
         "type": "object"
       },
-      "QueueCountDto": {
-        "properties": {
-          "count": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "count"
-        ],
-        "type": "object"
-      },
-      "QueueEntryDto": {
-        "properties": {
-          "due_at": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "entry": {
-            "$ref": "#/components/schemas/LookupEntryCardDto"
-          },
-          "event": {
-            "description": "What brings a work in for its release: a game coming out or just out, a series with a volume just out or only volumes still to come; null for any other reason",
-            "enum": [
-              "upcoming",
-              "released",
-              "volume",
-              "volume_upcoming"
-            ],
-            "nullable": true,
-            "type": "string"
-          },
-          "last": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/LookupQueueLastDto"
-              }
-            ],
-            "nullable": true,
-            "type": "object"
-          },
-          "missing": {
-            "description": "Basic facts the work lacks: of a game its cover, introduction, platforms or release date; of a series the cover or the release date of some volume",
-            "items": {
-              "enum": [
-                "cover",
-                "intro",
-                "platform",
-                "release_date",
-                "volume_cover",
-                "volume_release_date"
-              ],
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "never": {
-            "description": "The bot has never run on it",
-            "type": "boolean"
-          },
-          "reason": {
-            "description": "Why the bot looks this entry up: a work released within the recent period, an entry made lately and not imported, an entry with member edits not yet checked, a work among the most viewed, or a work lacking basic facts; null when it is in none of these",
-            "enum": [
-              "fresh",
-              "new",
-              "edited",
-              "hot",
-              "gap"
-            ],
-            "nullable": true,
-            "type": "string"
-          },
-          "requested_at": {
-            "description": "Asked to be run on first at",
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "requested_goal": {
-            "description": "Properties the pending request is limited to; null when it covers everything",
-            "items": {
-              "$ref": "#/components/schemas/TaskPropertiesDto"
-            },
-            "nullable": true,
-            "type": "array"
-          },
-          "requested_note": {
-            "description": "Message that goes with the request",
-            "nullable": true,
-            "type": "string"
-          },
-          "requester": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UserRefDto"
-              }
-            ],
-            "description": "Operator who asked for it",
-            "nullable": true,
-            "type": "object"
-          },
-          "run_id": {
-            "description": "The run going on for the entry",
-            "nullable": true,
-            "type": "number"
-          },
-          "running": {
-            "description": "A run on the entry is going on",
-            "type": "boolean"
-          },
-          "views": {
-            "nullable": true,
-            "type": "number"
-          }
-        },
-        "required": [
-          "entry",
-          "views",
-          "reason",
-          "event",
-          "missing",
-          "never",
-          "due_at",
-          "requested_at",
-          "requester",
-          "running",
-          "last",
-          "requested_goal",
-          "requested_note",
-          "run_id"
-        ],
-        "type": "object"
-      },
-      "QueueMatchDto": {
-        "properties": {
-          "maker_id": {
-            "description": "An organization entry among the brands, labels or publishers",
-            "minimum": 1,
-            "type": "number"
-          },
-          "missing": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EntryProperty"
-              }
-            ],
-            "description": "Only entries with no value of this property"
-          },
-          "task_id": {
-            "minimum": 1,
-            "type": "number"
-          },
-          "type": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EntryType"
-              }
-            ]
-          },
-          "year": {
-            "description": "Year of release, or of the first volume",
-            "maximum": 2100,
-            "minimum": 1970,
-            "type": "number"
-          }
-        },
-        "required": [
-          "task_id",
-          "type"
-        ],
-        "type": "object"
-      },
-      "QueueRequestDto": {
-        "properties": {
-          "count": {
-            "type": "number"
-          },
-          "unresolved": {
-            "description": "The submitted entry ids and links that were not added",
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "count",
-          "unresolved"
-        ],
-        "type": "object"
-      },
       "RateBatchErrorDto": {
         "properties": {
           "code": {
@@ -65117,6 +64573,29 @@
         },
         "type": "object"
       },
+      "RefuseJobsDto": {
+        "properties": {
+          "ids": {
+            "items": {
+              "minimum": 1,
+              "type": "number"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array"
+          },
+          "reason": {
+            "description": "Why the site does not take the work: not_galgame, out_of_scope, duplicate, or the words of the person",
+            "maxLength": 600,
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "type": "object"
+      },
       "RegistrationContextDto": {
         "properties": {
           "device": {
@@ -65184,19 +64663,6 @@
         "required": [
           "op",
           "statement"
-        ],
-        "type": "object"
-      },
-      "RejectLeadDto": {
-        "properties": {
-          "reason": {
-            "maxLength": 600,
-            "minLength": 1,
-            "type": "string"
-          }
-        },
-        "required": [
-          "reason"
         ],
         "type": "object"
       },
@@ -65682,72 +65148,6 @@
           "OTHER"
         ],
         "type": "string"
-      },
-      "RequestGoalDto": {
-        "properties": {
-          "properties": {
-            "items": {
-              "$ref": "#/components/schemas/EntryProperty"
-            },
-            "maxItems": 100,
-            "minItems": 1,
-            "type": "array"
-          },
-          "type": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EntryType"
-              }
-            ]
-          }
-        },
-        "required": [
-          "type",
-          "properties"
-        ],
-        "type": "object"
-      },
-      "RequestLookupsDto": {
-        "properties": {
-          "entry_ids": {
-            "items": {
-              "minimum": 1,
-              "type": "number"
-            },
-            "maxItems": 500,
-            "type": "array"
-          },
-          "goal": {
-            "description": "Look up only these properties this time; omitted, everything the task covers is looked up",
-            "items": {
-              "$ref": "#/components/schemas/RequestGoalDto"
-            },
-            "maxItems": 20,
-            "type": "array"
-          },
-          "links": {
-            "description": "Links to entry pages or to the reader pages of games, series, people and organizations",
-            "items": {
-              "maxLength": 2000,
-              "type": "string"
-            },
-            "maxItems": 500,
-            "type": "array"
-          },
-          "note": {
-            "description": "Handed to the bot as a message from the operator when the lookup starts",
-            "maxLength": 2000,
-            "type": "string"
-          },
-          "task_id": {
-            "minimum": 1,
-            "type": "number"
-          }
-        },
-        "required": [
-          "task_id"
-        ],
-        "type": "object"
       },
       "RequestNovelPretranslationDto": {
         "properties": {
@@ -68530,12 +67930,24 @@
           "input_tokens": {
             "type": "number"
           },
+          "job": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunJobDto"
+              }
+            ],
+            "description": "The job the session works on, whose title names it while the site has no entry",
+            "nullable": true,
+            "type": "object"
+          },
           "kind": {
             "allOf": [
               {
                 "$ref": "#/components/schemas/WikiAgentKind"
               }
-            ]
+            ],
+            "description": "The kind of an older session; null for one a job or a person started",
+            "nullable": true
           },
           "lead": {
             "allOf": [
@@ -68545,10 +67957,6 @@
             ],
             "nullable": true,
             "type": "object"
-          },
-          "leads_reported": {
-            "description": "Leads the run reported",
-            "type": "number"
           },
           "metrics": {
             "allOf": [
@@ -68569,6 +67977,10 @@
             "description": "What the person asked when starting the session, given in the list of sessions for a session a person started",
             "nullable": true,
             "type": "string"
+          },
+          "read_only": {
+            "description": "Whether the session belongs to an earlier version of the bot and can only be read: no messages, answers or stop",
+            "type": "boolean"
           },
           "renamed": {
             "description": "Whether a person gave the session its title, given in the list of sessions and for a session",
@@ -68601,7 +68013,7 @@
                 "$ref": "#/components/schemas/RunUserDto"
               }
             ],
-            "description": "Who started the session; null for a session an automation started",
+            "description": "Who started the session; null for a session of a job",
             "nullable": true,
             "type": "object"
           },
@@ -68626,7 +68038,7 @@
                 "$ref": "#/components/schemas/RunTaskDto"
               }
             ],
-            "description": "The automation the session belongs to; null for a session a person started",
+            "description": "The automation an older session belongs to; null for one a job or a person started",
             "nullable": true,
             "type": "object"
           },
@@ -68648,6 +68060,7 @@
           "ended_by",
           "entry",
           "lead",
+          "job",
           "task",
           "started_by",
           "model",
@@ -68661,7 +68074,7 @@
           "conclusion",
           "error",
           "sources",
-          "leads_reported",
+          "read_only",
           "halted_by",
           "edits",
           "reports",
@@ -69185,6 +68598,29 @@
         ],
         "type": "object"
       },
+      "RunJobDto": {
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WikiJobKind"
+              }
+            ]
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title"
+        ],
+        "type": "object"
+      },
       "RunLeadDto": {
         "properties": {
           "id": {
@@ -69329,12 +68765,24 @@
           "input_tokens": {
             "type": "number"
           },
+          "job": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunJobDto"
+              }
+            ],
+            "description": "The job the session works on, whose title names it while the site has no entry",
+            "nullable": true,
+            "type": "object"
+          },
           "kind": {
             "allOf": [
               {
                 "$ref": "#/components/schemas/WikiAgentKind"
               }
-            ]
+            ],
+            "description": "The kind of an older session; null for one a job or a person started",
+            "nullable": true
           },
           "lead": {
             "allOf": [
@@ -69344,10 +68792,6 @@
             ],
             "nullable": true,
             "type": "object"
-          },
-          "leads_reported": {
-            "description": "Leads the run reported",
-            "type": "number"
           },
           "metrics": {
             "allOf": [
@@ -69387,7 +68831,7 @@
                 "$ref": "#/components/schemas/RunUserDto"
               }
             ],
-            "description": "Who started the session; null for a session an automation started",
+            "description": "Who started the session; null for a session of a job",
             "nullable": true,
             "type": "object"
           },
@@ -69412,7 +68856,7 @@
                 "$ref": "#/components/schemas/RunTaskDto"
               }
             ],
-            "description": "The automation the session belongs to; null for a session a person started",
+            "description": "The automation an older session belongs to; null for one a job or a person started",
             "nullable": true,
             "type": "object"
           },
@@ -69434,6 +68878,7 @@
           "ended_by",
           "entry",
           "lead",
+          "job",
           "task",
           "started_by",
           "model",
@@ -69446,8 +68891,7 @@
           "metrics",
           "conclusion",
           "error",
-          "sources",
-          "leads_reported"
+          "sources"
         ],
         "type": "object"
       },
@@ -69776,14 +69220,6 @@
             "description": "Position of the operation among the operations of the edit",
             "type": "number"
           },
-          "outside": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/RunPermissionOutsideDto"
-              }
-            ],
-            "description": "Set when the operation lies outside the scope of the task: the entry type and the property it writes, the property null for creating, merging or an image whose value is unknown"
-          },
           "rule": {
             "allOf": [
               {
@@ -69827,31 +69263,6 @@
           "asks",
           "operations",
           "note"
-        ],
-        "type": "object"
-      },
-      "RunPermissionOutsideDto": {
-        "properties": {
-          "property": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EntryProperty"
-              }
-            ],
-            "nullable": true
-          },
-          "type": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EntryType"
-              }
-            ],
-            "nullable": true
-          }
-        },
-        "required": [
-          "type",
-          "property"
         ],
         "type": "object"
       },
@@ -70126,7 +69537,9 @@
               {
                 "$ref": "#/components/schemas/WikiAgentKind"
               }
-            ]
+            ],
+            "description": "The kind of an older session; null for one a job or a person started",
+            "nullable": true
           },
           "lead": {
             "allOf": [
@@ -73467,957 +72880,6 @@
         ],
         "type": "string"
       },
-      "TaskBatchDto": {
-        "properties": {
-          "created_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "edits": {
-            "type": "number"
-          },
-          "entry": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/TaskBatchEntryDto"
-              }
-            ],
-            "nullable": true,
-            "type": "object"
-          },
-          "id": {
-            "type": "number"
-          },
-          "summary": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "summary",
-          "entry",
-          "edits",
-          "created_at"
-        ],
-        "type": "object"
-      },
-      "TaskBatchEntryDto": {
-        "properties": {
-          "id": {
-            "type": "number"
-          },
-          "label": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "label"
-        ],
-        "type": "object"
-      },
-      "TaskBotDto": {
-        "properties": {
-          "disabled": {
-            "type": "boolean"
-          },
-          "id": {
-            "type": "number"
-          },
-          "user": {
-            "$ref": "#/components/schemas/UserRefDto"
-          }
-        },
-        "required": [
-          "id",
-          "user",
-          "disabled"
-        ],
-        "type": "object"
-      },
-      "TaskCaseCountsDto": {
-        "properties": {
-          "changed": {
-            "type": "number"
-          },
-          "kept": {
-            "type": "number"
-          },
-          "open": {
-            "type": "number"
-          },
-          "unsure": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "open",
-          "changed",
-          "kept",
-          "unsure"
-        ],
-        "type": "object"
-      },
-      "TaskCaseDto": {
-        "properties": {
-          "entry": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/LookupEntryDto"
-              }
-            ],
-            "description": "The entry the case is judged on"
-          },
-          "id": {
-            "type": "number"
-          },
-          "note": {
-            "description": "Why the bot gave the verdict",
-            "nullable": true,
-            "type": "string"
-          },
-          "run_id": {
-            "description": "The session that gave the verdict",
-            "nullable": true,
-            "type": "number"
-          },
-          "text": {
-            "description": "The case as the list gave it to the bot",
-            "type": "string"
-          },
-          "updated_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "verdict": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/WikiCaseVerdict"
-              }
-            ],
-            "description": "Null while no session has judged the case",
-            "nullable": true
-          }
-        },
-        "required": [
-          "id",
-          "entry",
-          "text",
-          "verdict",
-          "note",
-          "run_id",
-          "updated_at"
-        ],
-        "type": "object"
-      },
-      "TaskCasePageDto": {
-        "properties": {
-          "counts": {
-            "$ref": "#/components/schemas/TaskCaseCountsDto"
-          },
-          "items": {
-            "items": {
-              "$ref": "#/components/schemas/TaskCaseDto"
-            },
-            "type": "array"
-          },
-          "meta": {
-            "$ref": "#/components/schemas/PageMetaDto"
-          }
-        },
-        "required": [
-          "counts",
-          "items",
-          "meta"
-        ],
-        "type": "object"
-      },
-      "TaskCaseState": {
-        "enum": [
-          "OPEN",
-          "CHANGED",
-          "KEPT",
-          "UNSURE"
-        ],
-        "type": "string"
-      },
-      "TaskChangeDto": {
-        "properties": {
-          "action": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/WikiLogAction"
-              }
-            ]
-          },
-          "actor": {
-            "$ref": "#/components/schemas/UserRefDto"
-          },
-          "created_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "data": {
-            "additionalProperties": true,
-            "nullable": true,
-            "type": "object"
-          },
-          "id": {
-            "type": "number"
-          },
-          "reason": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "action",
-          "actor",
-          "reason",
-          "data",
-          "created_at"
-        ],
-        "type": "object"
-      },
-      "TaskCreatedDto": {
-        "properties": {
-          "id": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "id"
-        ],
-        "type": "object"
-      },
-      "TaskDetailDto": {
-        "properties": {
-          "batches": {
-            "items": {
-              "$ref": "#/components/schemas/TaskBatchDto"
-            },
-            "type": "array"
-          },
-          "bot": {
-            "$ref": "#/components/schemas/TaskBotDto"
-          },
-          "changes": {
-            "items": {
-              "$ref": "#/components/schemas/TaskChangeDto"
-            },
-            "type": "array"
-          },
-          "description": {
-            "type": "string"
-          },
-          "enabled": {
-            "type": "boolean"
-          },
-          "enabled_at": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "enabled_by": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UserRefDto"
-              }
-            ],
-            "nullable": true,
-            "type": "object"
-          },
-          "id": {
-            "type": "number"
-          },
-          "instructions": {
-            "description": "Told to the bot after the brief of every session of this task; empty for none",
-            "type": "string"
-          },
-          "kind": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/WikiAgentKind"
-              }
-            ]
-          },
-          "last_edit_at": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "model": {
-            "description": "Key of the model the task runs on, one of the primary and alternate models of the scene of its bot; null to run on the model of that scene",
-            "nullable": true,
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "paused": {
-            "description": "Why the bot starts nothing at the moment, such as a fault of the page rendering service",
-            "nullable": true,
-            "type": "string"
-          },
-          "priority": {
-            "type": "number"
-          },
-          "quota": {
-            "$ref": "#/components/schemas/TaskQuotaViewDto"
-          },
-          "schedule": {
-            "description": "Collecting and image tasks: a six-field cron expression. Other tasks: a HH:MM-HH:MM window, or null for any time",
-            "nullable": true,
-            "type": "string"
-          },
-          "scope": {
-            "$ref": "#/components/schemas/TaskScopeViewDto"
-          },
-          "stopped_reason": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/WikiTaskStop"
-              }
-            ],
-            "nullable": true
-          },
-          "usage": {
-            "$ref": "#/components/schemas/TaskUsageDto"
-          }
-        },
-        "required": [
-          "id",
-          "kind",
-          "name",
-          "description",
-          "instructions",
-          "model",
-          "bot",
-          "scope",
-          "schedule",
-          "priority",
-          "quota",
-          "enabled",
-          "stopped_reason",
-          "enabled_by",
-          "enabled_at",
-          "paused",
-          "last_edit_at",
-          "usage",
-          "batches",
-          "changes"
-        ],
-        "type": "object"
-      },
-      "TaskEditsDto": {
-        "properties": {
-          "edits": {
-            "description": "Edits in the last 24 hours",
-            "type": "number"
-          },
-          "id": {
-            "type": "number"
-          },
-          "name": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "edits"
-        ],
-        "type": "object"
-      },
-      "TaskFilterDto": {
-        "properties": {
-          "batch": {
-            "maximum": 1000,
-            "minimum": 1,
-            "type": "number"
-          },
-          "fresh_days": {
-            "maximum": 365,
-            "minimum": 1,
-            "type": "number"
-          },
-          "gap_recheck_days": {
-            "maximum": 730,
-            "minimum": 1,
-            "type": "number"
-          },
-          "hot_count": {
-            "maximum": 100000,
-            "minimum": 0,
-            "type": "number"
-          },
-          "lead_days": {
-            "maximum": 365,
-            "minimum": 1,
-            "type": "number"
-          },
-          "manga_with_chapters": {
-            "description": "Whether release, gap and popularity rounds take only manga series with a published chapter on the site",
-            "type": "boolean"
-          },
-          "new_days": {
-            "maximum": 365,
-            "minimum": 1,
-            "type": "number"
-          },
-          "not_found_days": {
-            "description": "Days the bot leaves alone a property it last looked for and could not find, outside requests and checks of member edits",
-            "maximum": 730,
-            "minimum": 1,
-            "type": "number"
-          },
-          "reasons": {
-            "items": {
-              "enum": [
-                "fresh",
-                "new",
-                "edited",
-                "hot",
-                "gap"
-              ],
-              "type": "string"
-            },
-            "type": "array",
-            "uniqueItems": true
-          },
-          "recheck_days": {
-            "maximum": 365,
-            "minimum": 1,
-            "type": "number"
-          },
-          "release_after_days": {
-            "description": "Days after a game in the release window, or the next volume of a series, comes out when the bot checks it again",
-            "maximum": 60,
-            "minimum": 1,
-            "type": "number"
-          },
-          "release_before_days": {
-            "description": "Days before a game in the release window comes out when the bot checks it again",
-            "maximum": 60,
-            "minimum": 0,
-            "type": "number"
-          }
-        },
-        "type": "object"
-      },
-      "TaskFilterViewDto": {
-        "properties": {
-          "batch": {
-            "type": "number"
-          },
-          "fresh_days": {
-            "type": "number"
-          },
-          "gap_recheck_days": {
-            "type": "number"
-          },
-          "hot_count": {
-            "type": "number"
-          },
-          "lead_days": {
-            "type": "number"
-          },
-          "manga_with_chapters": {
-            "type": "boolean"
-          },
-          "new_days": {
-            "type": "number"
-          },
-          "not_found_days": {
-            "type": "number"
-          },
-          "reasons": {
-            "items": {
-              "enum": [
-                "fresh",
-                "new",
-                "edited",
-                "hot",
-                "gap"
-              ],
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "recheck_days": {
-            "type": "number"
-          },
-          "release_after_days": {
-            "type": "number"
-          },
-          "release_before_days": {
-            "type": "number"
-          }
-        },
-        "type": "object"
-      },
-      "TaskItemDto": {
-        "properties": {
-          "bot": {
-            "$ref": "#/components/schemas/TaskBotDto"
-          },
-          "description": {
-            "type": "string"
-          },
-          "enabled": {
-            "type": "boolean"
-          },
-          "enabled_at": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "enabled_by": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UserRefDto"
-              }
-            ],
-            "nullable": true,
-            "type": "object"
-          },
-          "id": {
-            "type": "number"
-          },
-          "instructions": {
-            "description": "Told to the bot after the brief of every session of this task; empty for none",
-            "type": "string"
-          },
-          "kind": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/WikiAgentKind"
-              }
-            ]
-          },
-          "last_edit_at": {
-            "format": "date-time",
-            "nullable": true,
-            "type": "string"
-          },
-          "model": {
-            "description": "Key of the model the task runs on, one of the primary and alternate models of the scene of its bot; null to run on the model of that scene",
-            "nullable": true,
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "paused": {
-            "description": "Why the bot starts nothing at the moment, such as a fault of the page rendering service",
-            "nullable": true,
-            "type": "string"
-          },
-          "priority": {
-            "type": "number"
-          },
-          "quota": {
-            "$ref": "#/components/schemas/TaskQuotaViewDto"
-          },
-          "schedule": {
-            "description": "Collecting and image tasks: a six-field cron expression. Other tasks: a HH:MM-HH:MM window, or null for any time",
-            "nullable": true,
-            "type": "string"
-          },
-          "scope": {
-            "$ref": "#/components/schemas/TaskScopeViewDto"
-          },
-          "stopped_reason": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/WikiTaskStop"
-              }
-            ],
-            "nullable": true
-          },
-          "usage": {
-            "$ref": "#/components/schemas/TaskUsageDto"
-          }
-        },
-        "required": [
-          "id",
-          "kind",
-          "name",
-          "description",
-          "instructions",
-          "model",
-          "bot",
-          "scope",
-          "schedule",
-          "priority",
-          "quota",
-          "enabled",
-          "stopped_reason",
-          "enabled_by",
-          "enabled_at",
-          "paused",
-          "last_edit_at",
-          "usage"
-        ],
-        "type": "object"
-      },
-      "TaskKindDto": {
-        "properties": {
-          "filters": {
-            "description": "Filters this kind of task reads",
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "kind": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/WikiAgentKind"
-              }
-            ]
-          },
-          "schedule": {
-            "enum": [
-              "cron",
-              "window"
-            ],
-            "type": "string"
-          },
-          "scope": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/TaskScopeViewDto"
-              }
-            ],
-            "description": "Scope a new task of this kind starts with"
-          }
-        },
-        "required": [
-          "kind",
-          "filters",
-          "schedule",
-          "scope"
-        ],
-        "type": "object"
-      },
-      "TaskKindListDto": {
-        "properties": {
-          "items": {
-            "items": {
-              "$ref": "#/components/schemas/TaskKindDto"
-            },
-            "type": "array"
-          },
-          "writable": {
-            "description": "Properties of each entry type a task can be given",
-            "items": {
-              "$ref": "#/components/schemas/TaskPropertiesDto"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "items",
-          "writable"
-        ],
-        "type": "object"
-      },
-      "TaskProblemDto": {
-        "properties": {
-          "problem": {
-            "description": "website: the official site of the work was reported not found; unreachable: a page could not be opened; refused: an edit could not be saved or its citation failed the check; unsure: some fact was reported unsure; adopted: its process was lost and another took the session over three times or more; failed: the model or the program failed",
-            "enum": [
-              "website",
-              "unreachable",
-              "refused",
-              "unsure",
-              "adopted",
-              "failed"
-            ],
-            "type": "string"
-          },
-          "runs": {
-            "description": "Sessions of the task in the window that met it",
-            "type": "number"
-          }
-        },
-        "required": [
-          "problem",
-          "runs"
-        ],
-        "type": "object"
-      },
-      "TaskPropertiesDto": {
-        "properties": {
-          "properties": {
-            "items": {
-              "$ref": "#/components/schemas/EntryProperty"
-            },
-            "type": "array"
-          },
-          "type": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EntryType"
-              }
-            ]
-          }
-        },
-        "required": [
-          "type",
-          "properties"
-        ],
-        "type": "object"
-      },
-      "TaskQuotaDto": {
-        "properties": {
-          "runs": {
-            "description": "Runs allowed per day",
-            "maximum": 100000,
-            "minimum": 1,
-            "nullable": true,
-            "type": "number"
-          },
-          "usd": {
-            "description": "Model spend allowed per day, in USD",
-            "maximum": 100000,
-            "minimum": 0.01,
-            "nullable": true,
-            "type": "number"
-          }
-        },
-        "type": "object"
-      },
-      "TaskQuotaViewDto": {
-        "properties": {
-          "runs": {
-            "nullable": true,
-            "type": "number"
-          },
-          "usd": {
-            "nullable": true,
-            "type": "number"
-          }
-        },
-        "required": [
-          "runs",
-          "usd"
-        ],
-        "type": "object"
-      },
-      "TaskReviewDto": {
-        "properties": {
-          "recent": {
-            "description": "Applied edits counted for reverts, at most the stop window",
-            "type": "number"
-          },
-          "reverted": {
-            "description": "Reverted or corrected edits among the recent ones",
-            "type": "number"
-          }
-        },
-        "required": [
-          "recent",
-          "reverted"
-        ],
-        "type": "object"
-      },
-      "TaskScopeDto": {
-        "properties": {
-          "creates": {
-            "items": {
-              "$ref": "#/components/schemas/EntryType"
-            },
-            "type": "array"
-          },
-          "filter": {
-            "$ref": "#/components/schemas/TaskFilterDto"
-          },
-          "merges": {
-            "type": "boolean"
-          },
-          "properties": {
-            "additionalProperties": {
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
-            },
-            "description": "Properties the task fills and may write, by entry type",
-            "type": "object"
-          }
-        },
-        "type": "object"
-      },
-      "TaskScopeViewDto": {
-        "properties": {
-          "creates": {
-            "items": {
-              "$ref": "#/components/schemas/EntryType"
-            },
-            "type": "array"
-          },
-          "filter": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/TaskFilterViewDto"
-              }
-            ],
-            "description": "The filters of the task's kind and no others, with the defaults filled in; the scope can be sent back to the update as it is"
-          },
-          "merges": {
-            "type": "boolean"
-          },
-          "properties": {
-            "additionalProperties": {
-              "items": {
-                "enum": [
-                  "TITLE",
-                  "READING",
-                  "CHINESE_TITLE",
-                  "ENGLISH_TITLE",
-                  "ALIAS",
-                  "ORIGINAL_INTRO",
-                  "CHINESE_INTRO",
-                  "INTRO",
-                  "GENRE_TEXT",
-                  "SAMPLE_IMAGE",
-                  "TITLE_LOGO",
-                  "WEBSITE",
-                  "JAN",
-                  "ISBN",
-                  "PRODUCT_CODE",
-                  "CHANNEL_CODE",
-                  "PLATFORM",
-                  "LANGUAGE",
-                  "PRICE",
-                  "RELEASE_DATE",
-                  "RELEASE_STATUS",
-                  "AGE_RATING",
-                  "BONUS",
-                  "SPECIFICATION",
-                  "COVER",
-                  "MEDIUM",
-                  "PUBLICATION_STATUS",
-                  "VOLUME_NUMBER",
-                  "VOLUME_COUNT",
-                  "ORDER",
-                  "BOOK_FORMAT",
-                  "EDITION",
-                  "PAGE_COUNT",
-                  "TRIM_SIZE",
-                  "NAME",
-                  "IDENTIFIER",
-                  "GENDER",
-                  "ORGANIZATION_TYPE",
-                  "LOCATION",
-                  "END_DATE",
-                  "FOUNDED_DATE",
-                  "BIRTH_DATE",
-                  "DEATH_DATE",
-                  "LABEL",
-                  "LABEL_NUMBER",
-                  "OFFICIAL_INTRO",
-                  "IMAGE",
-                  "AGE",
-                  "BIRTHDAY",
-                  "HEIGHT",
-                  "WEIGHT",
-                  "MEASUREMENTS",
-                  "BLOOD_TYPE",
-                  "SITE_GROUP",
-                  "CAST_ROLE",
-                  "PROTAGONIST",
-                  "CAPTURABLE",
-                  "SERIES",
-                  "VOLUME_SET",
-                  "INCLUDED_VOLUME",
-                  "INCLUDED_GAME",
-                  "WORK",
-                  "CHARACTER",
-                  "APPEARANCE",
-                  "CREDIT",
-                  "PARENT",
-                  "MEMBER",
-                  "GAME_RELATION",
-                  "SERIES_RELATION",
-                  "ADAPTATION",
-                  "APPEARANCE_RELATION",
-                  "CHARACTER_RELATION",
-                  "EXTERNAL_LINK"
-                ],
-                "type": "string"
-              },
-              "type": "array"
-            },
-            "description": "Properties the task fills and may write, by entry type",
-            "type": "object"
-          }
-        },
-        "required": [
-          "creates",
-          "properties",
-          "merges",
-          "filter"
-        ],
-        "type": "object"
-      },
-      "TaskUsageDto": {
-        "properties": {
-          "pending": {
-            "description": "Items of the task that are requested or due now; entries not yet taken up by the task are not counted",
-            "type": "number"
-          },
-          "running": {
-            "description": "Sessions of the task running a turn now",
-            "type": "number"
-          },
-          "runs_today": {
-            "description": "Runs started today, Beijing time",
-            "type": "number"
-          },
-          "spent_today": {
-            "description": "USD spent on runs today, Beijing time",
-            "type": "number"
-          }
-        },
-        "required": [
-          "runs_today",
-          "spent_today",
-          "running",
-          "pending"
-        ],
-        "type": "object"
-      },
-      "TaskWriteDto": {
-        "properties": {
-          "count": {
-            "description": "Write operations of this task in the last 30 days",
-            "type": "number"
-          },
-          "property": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EntryProperty"
-              }
-            ]
-          },
-          "type": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EntryType"
-              }
-            ]
-          }
-        },
-        "required": [
-          "type",
-          "property",
-          "count"
-        ],
-        "type": "object"
-      },
       "TelegramAccountDto": {
         "properties": {
           "created_at": {
@@ -77419,7 +75881,7 @@
       "UpdateBotSettingsDto": {
         "properties": {
           "concurrency": {
-            "description": "Runs at the same time across all tasks of the bot",
+            "description": "How many jobs the bot may work on at the same time",
             "maximum": 64,
             "minimum": 1,
             "type": "number"
@@ -77468,6 +75930,7 @@
               "manga_chapter_plan",
               "manga_place",
               "wiki_image_check",
+              "wiki_page_check",
               "entry_check",
               "wiki_agent"
             ],
@@ -78178,6 +76641,20 @@
             "type": "number"
           }
         },
+        "type": "object"
+      },
+      "UpdateJobDto": {
+        "properties": {
+          "note": {
+            "description": "What the bot is to do; null clears it",
+            "maxLength": 2000,
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "note"
+        ],
         "type": "object"
       },
       "UpdateLandingSlideDto": {
@@ -80008,51 +78485,6 @@
         },
         "type": "object"
       },
-      "UpdateTaskDto": {
-        "properties": {
-          "description": {
-            "maxLength": 500,
-            "type": "string"
-          },
-          "instructions": {
-            "description": "Told to the bot after the brief of every session of this task, as written; empty for none",
-            "maxLength": 20000,
-            "type": "string"
-          },
-          "model": {
-            "description": "Key of the model the task runs on, one of the primary and alternate models of the scene of its bot; null to run on the model of that scene",
-            "maxLength": 200,
-            "minLength": 1,
-            "nullable": true,
-            "type": "string"
-          },
-          "name": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": "string"
-          },
-          "priority": {
-            "description": "Higher runs first when tasks compete for the bot",
-            "maximum": 1000,
-            "minimum": -1000,
-            "type": "number"
-          },
-          "quota": {
-            "$ref": "#/components/schemas/TaskQuotaDto"
-          },
-          "schedule": {
-            "description": "Collecting and image tasks: a six-field cron expression in Asia/Shanghai. Other tasks: a HH:MM-HH:MM window, or null for any time",
-            "maxLength": 100,
-            "minLength": 9,
-            "nullable": true,
-            "type": "string"
-          },
-          "scope": {
-            "$ref": "#/components/schemas/TaskScopeDto"
-          }
-        },
-        "type": "object"
-      },
       "UpdateTelegramGroupDto": {
         "properties": {
           "chat_enabled": {
@@ -80322,18 +78754,6 @@
           },
           "rate_window_seconds": {
             "maximum": 86400,
-            "minimum": 10,
-            "nullable": true,
-            "type": "number"
-          },
-          "task_stop_reverts": {
-            "maximum": 10000,
-            "minimum": 0,
-            "nullable": true,
-            "type": "number"
-          },
-          "task_stop_window": {
-            "maximum": 10000,
             "minimum": 10,
             "nullable": true,
             "type": "number"
@@ -81942,6 +80362,7 @@
         "type": "string"
       },
       "WikiAgentKind": {
+        "description": "The kind of an older session; null for one a job or a person started",
         "enum": [
           "ENTRY",
           "LEAD",
@@ -82016,21 +80437,87 @@
         ],
         "type": "string"
       },
-      "WikiCaseVerdict": {
-        "description": "Null while no session has judged the case",
+      "WikiJobCause": {
         "enum": [
-          "CHANGED",
-          "KEPT",
-          "UNSURE"
+          "SOURCE",
+          "DATE",
+          "MENTION",
+          "STAGE",
+          "PAGE",
+          "EDIT",
+          "ASKED",
+          "SEARCH"
         ],
         "type": "string"
       },
-      "WikiLeadState": {
+      "WikiJobItem": {
+        "description": "What the entry lacks and nobody looked for yet",
         "enum": [
-          "OPEN",
-          "CREATED",
-          "EXISTING",
-          "REJECTED"
+          "title",
+          "reading",
+          "maker",
+          "author",
+          "staff",
+          "cover",
+          "intro",
+          "website",
+          "platform",
+          "language",
+          "version",
+          "price",
+          "age_rating",
+          "code",
+          "sample",
+          "character",
+          "release_status",
+          "release_date",
+          "series",
+          "number",
+          "book",
+          "isbn"
+        ],
+        "type": "string"
+      },
+      "WikiJobKind": {
+        "enum": [
+          "GAME",
+          "VERSION",
+          "VOLUME",
+          "ENTRY",
+          "MEMORY"
+        ],
+        "type": "string"
+      },
+      "WikiJobScreenVerdict": {
+        "description": "Whether its pictures show a galgame; none when it had no pictures",
+        "enum": [
+          "yes",
+          "no",
+          "unsure",
+          "none"
+        ],
+        "type": "string"
+      },
+      "WikiJobStage": {
+        "description": "How far the work is from its release; null for entries and memory upkeep",
+        "enum": [
+          "UNCONFIRMED",
+          "ANNOUNCED",
+          "DATED",
+          "NEAR",
+          "RELEASED",
+          "SETTLED",
+          "EXCLUDED"
+        ],
+        "type": "string"
+      },
+      "WikiJobState": {
+        "description": "todo: due, being worked on, or stopped after repeated failures; waiting: followed and not due yet; done: nothing more to do; excluded: not taken by the site",
+        "enum": [
+          "todo",
+          "waiting",
+          "done",
+          "excluded"
         ],
         "type": "string"
       },
@@ -82053,7 +80540,9 @@
           "BOT_UPDATE",
           "MERGE",
           "DELETE",
-          "RESTORE"
+          "RESTORE",
+          "JOB_CREATE",
+          "JOB_UPDATE"
         ],
         "type": "string"
       },
@@ -82140,7 +80629,7 @@
       "WikiSettingsDto": {
         "properties": {
           "bot_structural_edits_per_window": {
-            "description": "Structural edits a task may write in one window",
+            "description": "Structural edits a bot session may write in one window",
             "type": "number"
           },
           "member_edits_per_window": {
@@ -82166,14 +80655,6 @@
           "rate_window_seconds": {
             "description": "Length of the rate window in seconds",
             "type": "number"
-          },
-          "task_stop_reverts": {
-            "description": "Reverted or corrected edits within the window above which a task stops",
-            "type": "number"
-          },
-          "task_stop_window": {
-            "description": "Recent edits of a task counted for the automatic stop",
-            "type": "number"
           }
         },
         "required": [
@@ -82183,9 +80664,7 @@
           "new_member_edits_per_window",
           "new_member_moves_per_window",
           "member_edits_per_window",
-          "bot_structural_edits_per_window",
-          "task_stop_window",
-          "task_stop_reverts"
+          "bot_structural_edits_per_window"
         ],
         "type": "object"
       },
@@ -82201,15 +80680,6 @@
           "snapshot"
         ],
         "type": "object"
-      },
-      "WikiTaskStop": {
-        "enum": [
-          "MANUAL",
-          "TRIAL",
-          "AUTO",
-          "SUGGESTED"
-        ],
-        "type": "string"
       },
       "WithdrawOperationDto": {
         "properties": {
@@ -99337,65 +97807,34 @@
         ]
       }
     },
-    "/api/v3/admin/wiki/entries/{id}/properties": {
+    "/api/v3/admin/wiki/jobs": {
       "get": {
-        "operationId": "AdminEntryPropertyController_getList",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "task_id",
-            "required": true,
-            "schema": {
-              "minimum": 1,
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/EntryPropertiesDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/leads": {
-      "get": {
-        "operationId": "AdminLeadController_getList",
+        "operationId": "AdminJobController_getList",
         "parameters": [
           {
             "in": "query",
             "name": "state",
             "required": false,
             "schema": {
-              "$ref": "#/components/schemas/WikiLeadState"
+              "$ref": "#/components/schemas/WikiJobState"
             }
           },
           {
-            "description": "Only leads reported by this scouting run",
             "in": "query",
-            "name": "scout_run_id",
+            "name": "kind",
             "required": false,
             "schema": {
-              "minimum": 1,
-              "type": "number"
+              "$ref": "#/components/schemas/WikiJobKind"
+            }
+          },
+          {
+            "description": "Words in the title or the maker, or the number of a job or an entry",
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "maxLength": 200,
+              "type": "string"
             }
           },
           {
@@ -99428,7 +97867,7 @@
                   "properties": {
                     "items": {
                       "items": {
-                        "$ref": "#/components/schemas/LeadDto"
+                        "$ref": "#/components/schemas/JobItemDto"
                       },
                       "type": "array"
                     },
@@ -99452,13 +97891,13 @@
         ]
       },
       "post": {
-        "operationId": "AdminLeadController_create",
+        "operationId": "AdminJobController_create",
         "parameters": [],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateLeadDto"
+                "$ref": "#/components/schemas/CreateJobsDto"
               }
             }
           },
@@ -99469,11 +97908,14 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LeadDto"
+                  "items": {
+                    "$ref": "#/components/schemas/JobStateDto"
+                  },
+                  "type": "array"
                 }
               }
             },
-            "description": ""
+            "description": "The jobs the entries and titles went into, of which several may share one"
           }
         },
         "tags": [
@@ -99481,17 +97923,59 @@
         ]
       }
     },
-    "/api/v3/admin/wiki/leads/counts": {
+    "/api/v3/admin/wiki/jobs/advance": {
+      "post": {
+        "operationId": "AdminJobController_advance",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobIdsDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/JobStateDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Puts the jobs before all others; one that is done or excluded is taken up again"
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/jobs/counts": {
       "get": {
-        "operationId": "AdminLeadController_getCounts",
+        "operationId": "AdminJobController_getCounts",
         "parameters": [
           {
-            "description": "Count leads reported and settled since this time",
             "in": "query",
-            "name": "from",
-            "required": true,
+            "name": "kind",
+            "required": false,
             "schema": {
-              "format": "date-time",
+              "$ref": "#/components/schemas/WikiJobKind"
+            }
+          },
+          {
+            "description": "Words in the title or the maker, or the number of a job or an entry",
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "maxLength": 200,
               "type": "string"
             }
           }
@@ -99501,7 +97985,10 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LeadCountsDto"
+                  "items": {
+                    "$ref": "#/components/schemas/JobCountDto"
+                  },
+                  "type": "array"
                 }
               }
             },
@@ -99513,9 +98000,77 @@
         ]
       }
     },
-    "/api/v3/admin/wiki/leads/{id}": {
+    "/api/v3/admin/wiki/jobs/postpone": {
+      "post": {
+        "operationId": "AdminJobController_postpone",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostponeJobsDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/JobStateDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "One being worked on is left as it is, and stays in todo"
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/jobs/refuse": {
+      "post": {
+        "operationId": "AdminJobController_refuse",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefuseJobsDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/JobStateDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "One being worked on is left as it is, and stays in todo"
+          }
+        },
+        "tags": [
+          "Admin Wiki"
+        ]
+      }
+    },
+    "/api/v3/admin/wiki/jobs/{id}": {
       "get": {
-        "operationId": "AdminLeadController_getById",
+        "operationId": "AdminJobController_getById",
         "parameters": [
           {
             "in": "path",
@@ -99531,7 +98086,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LeadDetailDto"
+                  "$ref": "#/components/schemas/JobDetailDto"
                 }
               }
             },
@@ -99541,11 +98096,9 @@
         "tags": [
           "Admin Wiki"
         ]
-      }
-    },
-    "/api/v3/admin/wiki/leads/{id}/reject": {
-      "post": {
-        "operationId": "AdminLeadController_reject",
+      },
+      "patch": {
+        "operationId": "AdminJobController_update",
         "parameters": [
           {
             "in": "path",
@@ -99560,14 +98113,21 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/RejectLeadDto"
+                "$ref": "#/components/schemas/UpdateJobDto"
               }
             }
           },
           "required": true
         },
         "responses": {
-          "204": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobDetailDto"
+                }
+              }
+            },
             "description": ""
           }
         },
@@ -99823,57 +98383,6 @@
         ]
       }
     },
-    "/api/v3/admin/wiki/pages/bots/automations": {
-      "get": {
-        "operationId": "AdminBotPageController_getAutomations",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AutomationsPageDto"
-                }
-              }
-            },
-            "description": "Everything the automations page shows at first, in one read"
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/pages/bots/automations/{id}": {
-      "get": {
-        "operationId": "AdminBotPageController_getAutomation",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AutomationPageDto"
-                }
-              }
-            },
-            "description": "Everything the page of one automation shows at first, in one read"
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
     "/api/v3/admin/wiki/pages/bots/entries/{id}": {
       "get": {
         "operationId": "AdminBotPageController_getEntry",
@@ -99896,7 +98405,7 @@
                 }
               }
             },
-            "description": "What the page of one entry shows besides its sessions, memories and rules: whether the bot is kept off it and where it stands in each automation"
+            "description": "What the page of one entry shows besides its sessions, memories and rules: whether the bot is kept off it and what it has to do about it"
           }
         },
         "tags": [
@@ -100041,385 +98550,6 @@
         ]
       }
     },
-    "/api/v3/admin/wiki/queue": {
-      "get": {
-        "operationId": "AdminQueueController_getDue",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "task_id",
-            "required": true,
-            "schema": {
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "type",
-            "required": true,
-            "schema": {
-              "$ref": "#/components/schemas/EntryType"
-            }
-          },
-          {
-            "description": "Only entries the bot looks up for this reason",
-            "in": "query",
-            "name": "reason",
-            "required": false,
-            "schema": {
-              "enum": [
-                "fresh",
-                "new",
-                "edited",
-                "hot",
-                "gap"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page",
-            "required": true,
-            "schema": {
-              "default": 1,
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page_size",
-            "required": true,
-            "schema": {
-              "default": 10,
-              "maximum": 100,
-              "minimum": 1,
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LookupQueueDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/queue/deferrals": {
-      "post": {
-        "operationId": "AdminQueueController_defer",
-        "parameters": [],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/DeferLookupsDto"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/QueueCountDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/queue/entries/{id}": {
-      "get": {
-        "operationId": "AdminQueueController_getEntry",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "task_id",
-            "required": true,
-            "schema": {
-              "minimum": 1,
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/QueueEntryDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/queue/matches": {
-      "get": {
-        "operationId": "AdminQueueController_countMatches",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "task_id",
-            "required": true,
-            "schema": {
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "type",
-            "required": true,
-            "schema": {
-              "$ref": "#/components/schemas/EntryType"
-            }
-          },
-          {
-            "description": "An organization entry among the brands, labels or publishers",
-            "in": "query",
-            "name": "maker_id",
-            "required": false,
-            "schema": {
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "description": "Year of release, or of the first volume",
-            "in": "query",
-            "name": "year",
-            "required": false,
-            "schema": {
-              "maximum": 2100,
-              "minimum": 1970,
-              "type": "number"
-            }
-          },
-          {
-            "description": "Only entries with no value of this property",
-            "in": "query",
-            "name": "missing",
-            "required": false,
-            "schema": {
-              "$ref": "#/components/schemas/EntryProperty"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/QueueCountDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/queue/requests": {
-      "delete": {
-        "operationId": "AdminQueueController_withdraw",
-        "parameters": [
-          {
-            "description": "Withdraws every request of this task when no entry ids are given",
-            "in": "query",
-            "name": "task_id",
-            "required": true,
-            "schema": {
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "description": "Entry ids; repeat the parameter or separate with commas",
-            "in": "query",
-            "name": "entry_ids",
-            "required": false,
-            "schema": {
-              "items": {
-                "type": "number"
-              },
-              "maxItems": 500,
-              "minItems": 1,
-              "type": "array"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      },
-      "get": {
-        "operationId": "AdminQueueController_getRequests",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "task_id",
-            "required": true,
-            "schema": {
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page",
-            "required": true,
-            "schema": {
-              "default": 1,
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page_size",
-            "required": true,
-            "schema": {
-              "default": 10,
-              "maximum": 100,
-              "minimum": 1,
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "properties": {
-                    "items": {
-                      "items": {
-                        "$ref": "#/components/schemas/LookupQueueItemDto"
-                      },
-                      "type": "array"
-                    },
-                    "meta": {
-                      "$ref": "#/components/schemas/PageMetaDto"
-                    }
-                  },
-                  "required": [
-                    "items",
-                    "meta"
-                  ],
-                  "type": "object"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      },
-      "post": {
-        "operationId": "AdminQueueController_request",
-        "parameters": [],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RequestLookupsDto"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/QueueRequestDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/queue/requests/matches": {
-      "post": {
-        "operationId": "AdminQueueController_requestMatches",
-        "parameters": [],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/QueueMatchDto"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/QueueCountDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
     "/api/v3/admin/wiki/refs": {
       "get": {
         "operationId": "AdminRefController_getList",
@@ -100463,14 +98593,6 @@
         "parameters": [
           {
             "in": "query",
-            "name": "kind",
-            "required": false,
-            "schema": {
-              "$ref": "#/components/schemas/WikiAgentKind"
-            }
-          },
-          {
-            "in": "query",
             "name": "state",
             "required": false,
             "schema": {
@@ -100496,7 +98618,7 @@
             }
           },
           {
-            "description": "Only sessions the person asking started, or only sessions an automation started; memory upkeep sessions are left out unless they wait for a person or are asked for by automation, kind or words",
+            "description": "Only sessions the person asking started, or only sessions the program started; memory upkeep sessions are left out unless they wait for a person or are asked for by job, source or words",
             "in": "query",
             "name": "source",
             "required": false,
@@ -100533,8 +98655,9 @@
             }
           },
           {
+            "description": "Only sessions that worked on this job",
             "in": "query",
-            "name": "task_id",
+            "name": "job_id",
             "required": false,
             "schema": {
               "minimum": 1,
@@ -100713,15 +98836,6 @@
         "operationId": "AdminRunController_getIssues",
         "parameters": [
           {
-            "in": "query",
-            "name": "task_id",
-            "required": false,
-            "schema": {
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
             "description": "Count what happened at or after this time; omit for all time",
             "in": "query",
             "name": "from",
@@ -100822,15 +98936,6 @@
       "get": {
         "operationId": "AdminRunController_getOverview",
         "parameters": [
-          {
-            "in": "query",
-            "name": "task_id",
-            "required": false,
-            "schema": {
-              "minimum": 1,
-              "type": "number"
-            }
-          },
           {
             "description": "Count what happened at or after this time",
             "in": "query",
@@ -102415,491 +100520,6 @@
         ]
       }
     },
-    "/api/v3/admin/wiki/task-kinds": {
-      "get": {
-        "operationId": "AdminTaskController_getKinds",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TaskKindListDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/tasks": {
-      "get": {
-        "operationId": "AdminTaskController_getList",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "bot_id",
-            "required": false,
-            "schema": {
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "kind",
-            "required": false,
-            "schema": {
-              "$ref": "#/components/schemas/WikiAgentKind"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/TaskItemDto"
-                  },
-                  "type": "array"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      },
-      "post": {
-        "operationId": "AdminTaskController_create",
-        "parameters": [],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateTaskDto"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "201": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TaskCreatedDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/tasks/{id}": {
-      "delete": {
-        "operationId": "AdminTaskController_remove",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      },
-      "get": {
-        "operationId": "AdminTaskController_getById",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TaskDetailDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      },
-      "patch": {
-        "operationId": "AdminTaskController_update",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateTaskDto"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/tasks/{id}/activation": {
-      "delete": {
-        "operationId": "AdminTaskController_stop",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "reason",
-            "required": true,
-            "schema": {
-              "maxLength": 1000,
-              "minLength": 1,
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      },
-      "put": {
-        "operationId": "AdminTaskController_enable",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/EnableTaskDto"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/tasks/{id}/cases": {
-      "get": {
-        "operationId": "AdminTaskController_getCases",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "description": "OPEN lists the cases without a verdict; a verdict lists the cases given it",
-            "in": "query",
-            "name": "state",
-            "required": false,
-            "schema": {
-              "$ref": "#/components/schemas/TaskCaseState"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page",
-            "required": true,
-            "schema": {
-              "default": 1,
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page_size",
-            "required": true,
-            "schema": {
-              "default": 10,
-              "maximum": 100,
-              "minimum": 1,
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TaskCasePageDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/tasks/{id}/problems": {
-      "get": {
-        "operationId": "AdminTaskController_getProblems",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/TaskProblemDto"
-                  },
-                  "type": "array"
-                }
-              }
-            },
-            "description": "Sessions of the task over the last seven days, counted by the problem they met"
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/tasks/{id}/problems/{problem}": {
-      "get": {
-        "operationId": "AdminTaskController_getProblemRuns",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "path",
-            "name": "problem",
-            "required": true,
-            "schema": {
-              "enum": [
-                "website",
-                "unreachable",
-                "refused",
-                "unsure",
-                "adopted",
-                "failed"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page",
-            "required": true,
-            "schema": {
-              "default": 1,
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page_size",
-            "required": true,
-            "schema": {
-              "default": 10,
-              "maximum": 100,
-              "minimum": 1,
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/BotRunRefListDto"
-                }
-              }
-            },
-            "description": "Sessions of the task over the last seven days that met the problem, newest first"
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/tasks/{id}/review": {
-      "get": {
-        "operationId": "AdminTaskController_getReview",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TaskReviewDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/tasks/{id}/runs": {
-      "post": {
-        "operationId": "AdminTaskController_run",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "202": {
-            "description": "Starts one session of the task at once on a free slot of its bot, outside its time window and daily limit; the session shows among the running ones"
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
-    "/api/v3/admin/wiki/tasks/{id}/writes": {
-      "get": {
-        "operationId": "AdminTaskController_getWrites",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/TaskWriteDto"
-                  },
-                  "type": "array"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "Admin Wiki"
-        ]
-      }
-    },
     "/api/v3/ai/models": {
       "get": {
         "operationId": "AiModelController_getList",
@@ -102929,6 +100549,7 @@
                 "manga_chapter_plan",
                 "manga_place",
                 "wiki_image_check",
+                "wiki_page_check",
                 "entry_check",
                 "wiki_agent"
               ],
@@ -133896,15 +131517,6 @@
           },
           {
             "in": "query",
-            "name": "task_id",
-            "required": false,
-            "schema": {
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
             "name": "page",
             "required": true,
             "schema": {
@@ -135177,15 +132789,6 @@
           },
           {
             "in": "query",
-            "name": "task_id",
-            "required": false,
-            "schema": {
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
             "name": "page",
             "required": true,
             "schema": {
@@ -135214,7 +132817,7 @@
                   "properties": {
                     "items": {
                       "items": {
-                        "$ref": "#/components/schemas/EditSummaryDto"
+                        "$ref": "#/components/schemas/ChangeSummaryDto"
                       },
                       "type": "array"
                     },
@@ -135227,6 +132830,27 @@
                     "meta"
                   ],
                   "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "WikiPatrol"
+        ]
+      }
+    },
+    "/api/v3/wiki/changes/fine": {
+      "get": {
+        "operationId": "WikiPatrolController_getFine",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FineEditsDto"
                 }
               }
             },

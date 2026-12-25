@@ -34,15 +34,6 @@ export const validation = {
   nestedValidation: '要是对象或列表',
   unknownValue: '无法识别',
   isEntryRef: '要是条目编号，或本次修改中新建条目的 ref',
-  wikiTask: {
-    unknownType: '没有这种条目类型',
-    unknownProperty: '没有属性 {property}',
-    cron: '运行时间的写法不正确',
-    window: '时间段应写成 HH:MM-HH:MM',
-    cronRequired: '这种任务要写明运行时间',
-    filter: '这种任务没有这项筛选',
-    model: '只能选机器人账号所在场景的主模型或备选模型',
-  },
   wikiMemory: {
     host: '应填写网站域名，如 dlsite.com',
   },
@@ -157,8 +148,8 @@ export const validation = {
     edited_by_others: '这个条目已有他人修改，无法直接删除',
     rated: '这张图片的分级由他人设定，无法更改',
     overrides_human: '这项改动会改回成员此前作废或删除的内容，无法提交',
-    task_scope: '这次修改与任务不符',
-    task_stopped: '任务已停用',
+    task_scope: '这次修改不属于维基机器人的会话',
+    task_stopped: '维基机器人已停用',
     not_deletable: '无权删除这种条目',
     not_ratable: '这张图片不在任何图片值里，无法定分级',
     not_allowed: '无法进行这项操作',
@@ -382,6 +373,7 @@ export const validation = {
     },
     wiki: {
       dueAt: '时间应晚于现在',
+      jobCount: '每次应添加 1 到 200 项',
       mergeSelf: '合并目标与被合并项不能相同',
     },
     risk: {

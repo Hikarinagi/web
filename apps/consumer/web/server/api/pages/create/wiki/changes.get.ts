@@ -6,15 +6,17 @@ import { definePageBffHandler } from '~~/server/utils/page-bff'
 async function handler(event: H3Event) {
   const state = readChangesQuery(getQuery(event))
   const query = { page: state.page, page_size: state.page_size }
-  const list =
+  const [list, fine] = await Promise.all([
     state.f === 'mine'
-      ? await fetchBackendData(event, '/api/v3/user/me/wiki/edits', { query })
+      ? fetchBackendData(event, '/api/v3/user/me/wiki/edits', { query })
       : state.f === 'watched'
-        ? await fetchBackendData(event, '/api/v3/user/me/wiki/watchlist', { query })
-        : await fetchBackendData(event, '/api/v3/wiki/changes', {
+        ? fetchBackendData(event, '/api/v3/user/me/wiki/watchlist', { query })
+        : fetchBackendData(event, '/api/v3/wiki/changes', {
             query: state.f === 'unchecked' ? { ...query, unpatrolled: true } : query,
-          })
-  return { list, state }
+          }),
+    state.f === 'unchecked' ? fetchBackendData(event, '/api/v3/wiki/changes/fine') : null,
+  ])
+  return { list, state, fine: fine?.edit_ids ?? [] }
 }
 
 export type ChangesPageData = Awaited<ReturnType<typeof handler>>

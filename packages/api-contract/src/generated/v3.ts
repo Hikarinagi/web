@@ -5429,71 +5429,23 @@ export interface paths {
         patch: operations["AdminEntryController_setFlags"];
         trace?: never;
     };
-    "/api/v3/admin/wiki/entries/{id}/properties": {
+    "/api/v3/admin/wiki/jobs": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["AdminEntryPropertyController_getList"];
+        get: operations["AdminJobController_getList"];
         put?: never;
-        post?: never;
+        post: operations["AdminJobController_create"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v3/admin/wiki/leads": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminLeadController_getList"];
-        put?: never;
-        post: operations["AdminLeadController_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/leads/counts": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminLeadController_getCounts"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/leads/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminLeadController_getById"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/leads/{id}/reject": {
+    "/api/v3/admin/wiki/jobs/advance": {
         parameters: {
             query?: never;
             header?: never;
@@ -5502,11 +5454,75 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["AdminLeadController_reject"];
+        post: operations["AdminJobController_advance"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/jobs/counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminJobController_getCounts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/jobs/postpone": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminJobController_postpone"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/jobs/refuse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminJobController_refuse"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/admin/wiki/jobs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminJobController_getById"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["AdminJobController_update"];
         trace?: never;
     };
     "/api/v3/admin/wiki/logos": {
@@ -5589,38 +5605,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v3/admin/wiki/pages/bots/automations": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminBotPageController_getAutomations"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/pages/bots/automations/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminBotPageController_getAutomation"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v3/admin/wiki/pages/bots/entries/{id}": {
         parameters: {
             query?: never;
@@ -5695,102 +5679,6 @@ export interface paths {
         get: operations["AdminPatrolController_getList"];
         put?: never;
         post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/queue": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminQueueController_getDue"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/queue/deferrals": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminQueueController_defer"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/queue/entries/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminQueueController_getEntry"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/queue/matches": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminQueueController_countMatches"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/queue/requests": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminQueueController_getRequests"];
-        put?: never;
-        post: operations["AdminQueueController_request"];
-        delete: operations["AdminQueueController_withdraw"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/queue/requests/matches": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminQueueController_requestMatches"];
         delete?: never;
         options?: never;
         head?: never;
@@ -6515,166 +6403,6 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["AdminTagController_setStatus"];
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/task-kinds": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminTaskController_getKinds"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/tasks": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminTaskController_getList"];
-        put?: never;
-        post: operations["AdminTaskController_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/tasks/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminTaskController_getById"];
-        put?: never;
-        post?: never;
-        delete: operations["AdminTaskController_remove"];
-        options?: never;
-        head?: never;
-        patch: operations["AdminTaskController_update"];
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/tasks/{id}/activation": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminTaskController_enable"];
-        post?: never;
-        delete: operations["AdminTaskController_stop"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/tasks/{id}/cases": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminTaskController_getCases"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/tasks/{id}/problems": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminTaskController_getProblems"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/tasks/{id}/problems/{problem}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminTaskController_getProblemRuns"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/tasks/{id}/review": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminTaskController_getReview"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/tasks/{id}/runs": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminTaskController_run"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v3/admin/wiki/tasks/{id}/writes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminTaskController_getWrites"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
         trace?: never;
     };
     "/api/v3/ai/models": {
@@ -16783,6 +16511,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/wiki/changes/fine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["WikiPatrolController_getFine"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/wiki/definitions": {
         parameters: {
             query?: never;
@@ -18960,7 +18704,8 @@ export interface components {
         };
         AgentMemoryRunDto: {
             id: number;
-            kind: components["schemas"]["WikiAgentKind"];
+            /** @description The kind of an older session; null for one a job or a person started */
+            kind: components["schemas"]["WikiAgentKind"] | null;
         };
         AgentMemorySavedDto: {
             id: number;
@@ -19065,9 +18810,9 @@ export interface components {
             name: string;
         };
         AiBudgetTodayDto: {
-            /** @description Calls not started by wiki tasks, in USD */
+            /** @description Calls made for anything but the wiki bot, in USD */
             online: number;
-            /** @description Calls started by wiki tasks, in USD */
+            /** @description Calls made for the wiki bot, in USD */
             wiki: number;
         };
         AiCatalogModelDto: {
@@ -20289,38 +20034,6 @@ export interface components {
         AssignGroupDto: {
             group_id: number;
         };
-        AutomationLeadsDto: {
-            items: components["schemas"]["LeadDto"][];
-            total: number;
-        };
-        AutomationPageDto: {
-            bot: components["schemas"]["BotSettingsDto"];
-            /** @description List automations only: the first page of every case, with the counts by verdict */
-            cases: components["schemas"]["TaskCasePageDto"] | null;
-            kind: components["schemas"]["TaskKindDto"];
-            /** @description Lead checking and scouting only */
-            leads: components["schemas"]["AutomationLeadsDto"] | null;
-            /** @description Over the last seven days */
-            problems: components["schemas"]["TaskProblemDto"][];
-            /** @description Entry upkeep only */
-            queue: components["schemas"]["AutomationQueueDto"] | null;
-            route: components["schemas"]["BotRouteDto"] | null;
-            sessions: components["schemas"]["BotRunRefListDto"];
-            task: components["schemas"]["TaskDetailDto"];
-            writable: components["schemas"]["TaskPropertiesDto"][];
-        };
-        AutomationQueueDto: {
-            /** @description First page of the first entry type */
-            due: components["schemas"]["LookupQueueItemDto"][];
-            due_total: number;
-            requested: components["schemas"]["LookupQueueItemDto"][];
-            requested_total: number;
-            types: components["schemas"]["EntryType"][];
-        };
-        AutomationsPageDto: {
-            items: components["schemas"]["TaskItemDto"][];
-            today: components["schemas"]["BotTodayDto"];
-        };
         BackfillResultDto: {
             enqueued: number;
         };
@@ -20496,10 +20209,10 @@ export interface components {
         };
         BotEntryPageDto: {
             entry: components["schemas"]["BotEntryDto"];
-            /** @description The rule that denies writing to this entry alone, which every automation skips */
+            /** @description The rule that denies writing to this entry alone, whose jobs the bot skips */
             held: components["schemas"]["AgentRuleDto"] | null;
-            /** @description Where the entry stands in each automation that maintains entries of its type */
-            queues: components["schemas"]["EntryQueueDto"][];
+            /** @description What the bot has to do about the entry; null when there is nothing */
+            job: components["schemas"]["JobItemDto"] | null;
         };
         BotFaultDto: {
             /**
@@ -20534,12 +20247,6 @@ export interface components {
             id: number;
             /** Format: date-time */
             last_edit_at: string | null;
-            /** @description Applied edits counted for reverts, at most the stop window */
-            recent: number;
-            /** @description Reverted edits among the recent ones */
-            reverted: number;
-            tasks: number;
-            tasks_enabled: number;
             user: components["schemas"]["UserRefDto"];
         };
         BotRouteDto: {
@@ -20552,7 +20259,7 @@ export interface components {
             label: string;
             /** @description Model the scene runs on now */
             model: string | null;
-            /** @description The primary model of the scene and its alternates, first the primary: what a task of a bot on this scene may run on */
+            /** @description The primary model of the scene and its alternates, first the primary: what a session of a bot on this scene may run on */
             models: components["schemas"]["BotRouteModelDto"][];
             /** @description Why the scene cannot run on its model now */
             problem: string | null;
@@ -20572,34 +20279,6 @@ export interface components {
             key: string;
             name: string;
         };
-        BotRunRefDto: {
-            /** @description Times another process took the session over after its own process was lost */
-            adoptions: number;
-            /** Format: date-time */
-            ended_at: string | null;
-            entry: components["schemas"]["LookupEntryCardDto"] | null;
-            id: number;
-            kind: components["schemas"]["WikiAgentKind"];
-            lead: components["schemas"]["RunLeadDto"] | null;
-            /** @description Whether a person gave the session its title */
-            renamed: boolean;
-            /** Format: date-time */
-            started_at: string;
-            /** @description Who started it, if a person did */
-            started_by: components["schemas"]["RunUserDto"] | null;
-            /** @enum {string} */
-            status: "RUNNING" | "WAITING" | "IDLE" | "ERROR";
-            /** @description The automation the session belongs to; null for a session a person started */
-            task: components["schemas"]["RunTaskDto"] | null;
-            /** @description The title of a session a person started, given as for the list of sessions and for a session, so all three name it alike */
-            title: string | null;
-            /** @description Values the session changed */
-            values: number;
-        };
-        BotRunRefListDto: {
-            items: components["schemas"]["BotRunRefDto"][];
-            total: number;
-        };
         BotSceneDto: {
             key: string;
             label: string;
@@ -20616,7 +20295,7 @@ export interface components {
         };
         BotSettingsPageDto: {
             bots: components["schemas"]["BotItemDto"][];
-            /** @description The scenes the bots run on, the image check scene and the scenes a bot may switch to */
+            /** @description The scenes the bots run on, the image check and page check scenes and the scenes a bot may switch to */
             routes: components["schemas"]["BotRouteDto"][];
             sessions: components["schemas"]["SessionSettingsDto"];
             /** @description One per bot */
@@ -22573,6 +22252,29 @@ export interface components {
             /** @description Only the fields given change: a field left out keeps its value, target and media_id included, and a field given as null is cleared */
             value?: components["schemas"]["ValueInputDto"];
         };
+        ChangeSummaryDto: {
+            /** Format: date-time */
+            applied_at: string | null;
+            basis: components["schemas"]["EditBasisDto"] | null;
+            batch: components["schemas"]["EditBatchRefDto"];
+            clause: string | null;
+            /** Format: date-time */
+            created_at: string;
+            editor: components["schemas"]["UserRefDto"];
+            /** @description The first entries the edit touched, and those within the entry asked for */
+            entries: components["schemas"]["EditPartDto"][];
+            /** @description Entries the edit touched */
+            entry_count: number;
+            id: number;
+            note: string | null;
+            /** @description What the wiki bot thinks of the edit; null for a reader who may not check edits */
+            opinion: components["schemas"]["EditOpinionDto"] | null;
+            /** Format: date-time */
+            patrolled_at: string | null;
+            /** Format: date-time */
+            reverted_at: string | null;
+            summary: string;
+        };
         ChangeUsernameDto: {
             username: string;
         };
@@ -23399,6 +23101,14 @@ export interface components {
             start_at?: string | null;
             title: string;
         };
+        CreateJobsDto: {
+            /** @description Numbers of entries on the site; with the titles, 1 to 200 in all */
+            entries: number[];
+            /** @description What the bot is to do for all of them */
+            note?: string | null;
+            /** @description Titles of works that may not be on the site yet, as their sources write them */
+            titles: string[];
+        };
         CreateLandingSlideDto: {
             action_label?: string | null;
             /** @description Banner image */
@@ -23419,19 +23129,6 @@ export interface components {
             partner?: components["schemas"]["LandingSlidePartner"] | null;
             start_at?: string | null;
             title?: string | null;
-        };
-        CreateLeadDto: {
-            brand?: string;
-            note?: string;
-            /** @description Release date as the source states it */
-            release?: string;
-            /** @description Title of the work as its source writes it */
-            title: string;
-            /**
-             * Format: uri
-             * @description Address of the page that tells of the work
-             */
-            url: string;
         };
         CreateMangaNoteDto: {
             content: string;
@@ -23778,13 +23475,6 @@ export interface components {
              */
             alg: "RS256";
         };
-        CreateTaskDto: {
-            bot_id: number;
-            description?: string;
-            /** @description Any kind but CHAT, which is for sessions a person starts */
-            kind: components["schemas"]["WikiAgentKind"];
-            name: string;
-        };
         CreateTelegramScheduleDto: {
             chat_id: number;
             enabled: boolean;
@@ -23855,15 +23545,6 @@ export interface components {
             /** @enum {string} */
             type: "AVATAR_FRAME" | "BADGE";
             unlock_description: string | null;
-        };
-        DeferLookupsDto: {
-            /**
-             * Format: date-time
-             * @description Not looked up before this time
-             */
-            due_at: string;
-            entry_ids: number[];
-            task_id: number;
         };
         DeleteOperationDto: {
             entry: number;
@@ -24031,7 +23712,7 @@ export interface components {
             failed: number;
             /** @description Source records the source no longer lists */
             gone: number;
-            /** @description Leads newly recorded */
+            /** @description Jobs of the wiki bot the records were taken into */
             leads: number;
             new: number;
             new_volumes: number;
@@ -24446,6 +24127,8 @@ export interface components {
             id: number;
             note: string | null;
             operations: Record<string, never>[];
+            /** @description What the wiki bot thinks of the edit; null for a reader who may not check edits */
+            opinion: components["schemas"]["EditOpinionDto"] | null;
             /** Format: date-time */
             patrolled_at: string | null;
             /** Format: date-time */
@@ -24473,6 +24156,16 @@ export interface components {
             /** @description Actual title; required for extras, and a title that only repeats the number is not saved */
             title?: string | null;
             volume_id?: number | null;
+        };
+        /**
+         * @description Whether the wiki bot found the edit right, wrong, or could not tell
+         * @enum {string}
+         */
+        EditOpinion: "FINE" | "WRONG" | "UNSURE";
+        EditOpinionDto: {
+            note: string | null;
+            /** @description Whether the wiki bot found the edit right, wrong, or could not tell */
+            verdict: components["schemas"]["EditOpinion"];
         };
         EditPartDto: {
             id: number;
@@ -24637,9 +24330,6 @@ export interface components {
         };
         EmojiUsageReqDto: {
             emoji_id: number;
-        };
-        EnableTaskDto: {
-            reason: string;
         };
         EnforcementAppealDto: {
             /** Format: date-time */
@@ -24835,42 +24525,8 @@ export interface components {
             edit: components["schemas"]["EditPreviewDto"];
             moved: components["schemas"]["EntryMergeMovedDto"][];
         };
-        EntryPartDto: {
-            /** @description What tells it from the others: release date and kind of a release, voice and role of a character */
-            caption: string;
-            id: number;
-            /** @description Object key of its cover, or of the picture of a character */
-            image: string | null;
-            label: string;
-            /** @description Properties the task covers that it has no value for */
-            missing: number;
-            type: components["schemas"]["EntryType"];
-        };
-        EntryPropertiesDto: {
-            entry: components["schemas"]["LookupEntryDto"];
-            /** @description Entries the bot works on together with it: releases and appearances, volumes and books */
-            parts: components["schemas"]["EntryPartDto"][];
-            /** @description The properties of the entry the task covers */
-            properties: components["schemas"]["EntryPropertyDto"][];
-        };
         /** @enum {string} */
         EntryProperty: "TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK";
-        EntryPropertyDto: {
-            /** @description Name of the property as shown to people */
-            label: string;
-            property: components["schemas"]["EntryProperty"];
-            /** @description What the latest run that reported on the property concluded */
-            report: components["schemas"]["EntryPropertyReportDto"] | null;
-            /** @description Values the entry has now */
-            values: components["schemas"]["EntryValueDto"][];
-        };
-        EntryPropertyReportDto: {
-            /** Format: date-time */
-            ended_at: string | null;
-            note: string;
-            outcome: components["schemas"]["WikiAgentOutcome"];
-            run_id: number;
-        };
         /** @enum {string} */
         EntryProtection: "LOCKED";
         EntryProtectionDto: {
@@ -24881,56 +24537,6 @@ export interface components {
             /** @description Reason given when the entry was protected */
             reason: string | null;
             until: string | null;
-        };
-        EntryQueueDto: {
-            /** Format: date-time */
-            due_at: string | null;
-            /**
-             * @description What brings a work in for its release: a game coming out or just out, a series with a volume just out or only volumes still to come; null for any other reason
-             * @enum {string|null}
-             */
-            event: "upcoming" | "released" | "volume" | "volume_upcoming" | null;
-            last: components["schemas"]["LookupQueueLastDto"] | null;
-            /** @description Basic facts the work lacks: of a game its cover, introduction, platforms or release date; of a series the cover or the release date of some volume */
-            missing: ("cover" | "intro" | "platform" | "release_date" | "volume_cover" | "volume_release_date")[];
-            /** @description The bot has never run on it */
-            never: boolean;
-            /** @description Place among the entries asked to be run on first when REQUESTED, among the queued entries of its type when DUE, counted from 1 */
-            position: number | null;
-            /**
-             * @description Why the bot looks this entry up: a work released within the recent period, an entry made lately and not imported, an entry with member edits not yet checked, a work among the most viewed, or a work lacking basic facts; null when it is in none of these
-             * @enum {string|null}
-             */
-            reason: "fresh" | "new" | "edited" | "hot" | "gap" | null;
-            /**
-             * Format: date-time
-             * @description Asked to be run on first at
-             */
-            requested_at: string | null;
-            /** @description Operator who asked for it */
-            requester: components["schemas"]["UserRefDto"] | null;
-            /** @description The session of this automation on it */
-            run_id: number | null;
-            /** @description A run on the entry is going on */
-            running: boolean;
-            /**
-             * @description Where the entry stands in this automation: skipped because writing to it is denied, a session of this automation is on it, asked to be run on first, waiting in the queue, not to be looked at again before due_at, or out of the queue as nothing calls for a look at the moment
-             * @enum {string}
-             */
-            status: "HELD" | "RUNNING" | "REQUESTED" | "DUE" | "LATER" | "IDLE";
-            task: components["schemas"]["EntryQueueTaskDto"];
-            /** @description How many entries that list holds when position is given */
-            total: number | null;
-            views: number | null;
-        };
-        EntryQueueTaskDto: {
-            enabled: boolean;
-            /** @description Days after release a work counts as fresh */
-            fresh_days: number;
-            /** @description How many of the most viewed works count as hot */
-            hot_count: number;
-            id: number;
-            name: string;
         };
         EntryRefDto: {
             id: number;
@@ -25009,16 +24615,6 @@ export interface components {
         };
         /** @enum {string} */
         EntryType: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
-        EntryValueDto: {
-            /** @description Object key of an image value */
-            image: string | null;
-            /** @description Addresses or record keys of its sources */
-            sources: string[];
-            /** @description Id of the statement */
-            statement: number;
-            /** @description The value as one line of text */
-            text: string;
-        };
         EpubBulkDto: {
             /**
              * @description curate marks as curated; uncurate removes the mark; remove takes the files down and deletes them
@@ -25652,6 +25248,10 @@ export interface components {
         };
         FileTransferDto: {
             p: string;
+        };
+        FineEditsDto: {
+            /** @description Unchecked edits the wiki bot found right, earliest first, at most 500 */
+            edit_ids: number[];
         };
         FirstTimeBonusInputDto: {
             article: number;
@@ -26989,7 +26589,7 @@ export interface components {
              * @description Business code of the failure; null when the action was done. COMMON_CONFLICT says the content already is as the action would leave it, or is in a state the action does not apply to
              * @enum {string|null}
              */
-            code: "COMMON_BAD_REQUEST" | "COMMON_VALIDATION_FAILED" | "COMMON_UNEXPECTED_ERROR" | "COMMON_NOT_FOUND" | "COMMON_CONFLICT" | "COMMON_RATE_LIMITED" | "COMMON_SERVICE_UNAVAILABLE" | "SITE_MAINTENANCE" | "COMMON_NOT_IMPLEMENTED" | "AUTH_UNAUTHENTICATED" | "AUTH_FORBIDDEN" | "AUTH_ADMIN_ONLY" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_INVALID_CREDENTIALS" | "AUTH_REFRESH_TOKEN_EXPIRED" | "AUTH_REFRESH_TOKEN_INVALID" | "AUTH_REFRESH_TOKEN_REUSED" | "AUTH_FAMILY_BLOCKED" | "AUTH_VERIFICATION_CODE_EXPIRED" | "AUTH_VERIFICATION_CODE_INVALID" | "AUTH_VERIFICATION_CODE_TOO_FREQUENT" | "AUTH_VERIFICATION_TOKEN_EXPIRED" | "AUTH_VERIFICATION_TOKEN_INVALID" | "USER_NOT_FOUND" | "USER_EMAIL_ALREADY_USED" | "USER_EMAIL_DOMAIN_NOT_ALLOWED" | "USER_NAME_ALREADY_USED" | "USER_NAME_CHANGED_ONCE" | "USER_INVALID_PASSWORD" | "USER_NOT_VERIFIED" | "USER_BANNED" | "USER_REGISTER_CLOSED" | "REVIEW_GROUP_APPLICATION_NOT_FOUND" | "REVIEW_GROUP_APPLICATION_PENDING_EXISTS" | "REVIEW_GROUP_APPLICATION_ALREADY_MEMBER" | "REVIEW_GROUP_APPLICATION_NOT_PENDING" | "CHECK_IN_ALREADY_DONE" | "CHECK_IN_MAKE_UP_LIMIT_REACHED" | "CHECK_IN_INSUFFICIENT_POINTS" | "CHECK_IN_MAKE_UP_OUT_OF_WINDOW" | "CHECK_IN_MAKE_UP_CARD_UNAVAILABLE" | "CHECK_IN_MAKE_UP_CARD_PURCHASE_LIMIT_REACHED" | "TELEGRAM_NOT_LINKED" | "TELEGRAM_ALREADY_LINKED" | "TELEGRAM_CODE_INVALID" | "TELEGRAM_CODE_EXPIRED" | "TELEGRAM_CODE_TOO_FREQUENT" | "FAVORITE_COLLECTION_NOT_FOUND" | "FAVORITE_COLLECTION_ALREADY_EXISTS" | "FAVORITE_COLLECTION_NOT_OWNER" | "FAVORITE_COLLECTION_DEFAULT_NOT_ALLOW_DELETE" | "FAVORITE_ITEM_NOT_FOUND" | "DECORATION_NOT_FOUND" | "DECORATION_UNAVAILABLE" | "DECORATION_NOT_PURCHASABLE" | "DECORATION_ALREADY_OWNED" | "DECORATION_NOT_OWNED" | "DECORATION_INSUFFICIENT_POINTS" | "CONDITION_PRESET_NOT_FOUND" | "CONDITION_PRESET_IN_USE" | "GALGAME_NOT_FOUND" | "GALGAME_DOWNLOAD_SOURCE_UNAVAILABLE" | "LIGHT_NOVEL_NOT_FOUND" | "MANGA_NOT_FOUND" | "MANGA_CHAPTER_NOT_FOUND" | "VOLUME_NOT_FOUND" | "TAG_NOT_FOUND" | "TAG_NOT_ALLOWED" | "PERSON_NOT_FOUND" | "PRODUCER_NOT_FOUND" | "CHARACTER_NOT_FOUND" | "WIKI_RESOURCE_MERGED" | "WIKI_MERGE_UNDO_NOT_FOUND" | "WIKI_MERGE_UNDO_UNAVAILABLE" | "WIKI_ENTRY_NOT_FOUND" | "WIKI_STATEMENT_NOT_FOUND" | "WIKI_EDIT_CONFLICT" | "WIKI_CONSTRAINT_VIOLATED" | "WIKI_ENTRY_PROTECTED" | "WIKI_REVERT_UNAVAILABLE" | "WIKI_TASK_NOT_FOUND" | "WIKI_TASK_STOPPED" | "WIKI_TASK_SCOPE" | "WIKI_TASK_IN_USE" | "WIKI_BASIS_REQUIRED" | "WIKI_BOT_NOT_FOUND" | "WIKI_BOT_AMBIGUOUS" | "WIKI_BOT_BUSY" | "WIKI_BOT_BUDGET_SPENT" | "WIKI_TASK_IDLE" | "WIKI_RUN_NOT_FOUND" | "WIKI_RUN_ENDED" | "WIKI_RUN_MESSAGE_DELIVERED" | "WIKI_RUN_ATTACHMENT_GONE" | "WIKI_RUN_TITLE_FIXED" | "WIKI_RUN_REQUEST_NOT_FOUND" | "WIKI_RUN_REQUEST_SETTLED" | "WIKI_PERMISSION_NOT_FOUND" | "WIKI_MEMORY_NOT_FOUND" | "WIKI_MEMORY_EXISTS" | "WIKI_MEMORY_QUOTE_NOT_FOUND" | "WIKI_PERMISSION_INVALID" | "WIKI_RUN_RUNNING" | "WIKI_NOTE_NOT_FOUND" | "WIKI_LEAD_NOT_FOUND" | "WIKI_LEAD_SETTLED" | "ARTICLE_NOT_FOUND" | "POST_NOT_FOUND" | "POLL_NOT_FOUND" | "POLL_CLOSED" | "POLL_OPTION_INVALID" | "POLL_MULTIPLE_NOT_ALLOWED" | "POLL_LOCKED" | "POLL_VOTE_LOCKED" | "POLL_MAX_CHOICES" | "LOTTERY_NOT_FOUND" | "LOTTERY_NOT_OPEN" | "LOTTERY_CONDITION_UNMET" | "LOTTERY_LOCKED" | "LOTTERY_PUBLISH_BLOCKED" | "LOTTERY_STATE_INVALID" | "LOTTERY_PRIZE_NOT_FOUND" | "LOTTERY_CLAIM_CLOSED" | "LOTTERY_ACCOUNT_CHANGED" | "LOTTERY_INELIGIBLE" | "LOTTERY_POST_TAKEN" | "LOTTERY_ARTICLE_TAKEN" | "LOTTERY_REFERENCE_INVALID" | "LOTTERY_HOME_LOCKED" | "LOTTERY_BEACON_UNAVAILABLE" | "PROMOTION_SLOT_TAKEN" | "PROMOTION_IN_USE" | "PROMOTION_REFERENCE_INVALID" | "PROMOTION_RENDER_UNAVAILABLE" | "COMMENT_NOT_FOUND" | "COMMENT_THREAD_NOT_FOUND" | "COMMENT_EDIT_WINDOW_CLOSED" | "COMMENT_ATTACHMENT_LIMIT_EXCEEDED" | "COMMENT_PARENT_INVALID" | "REPORT_ALREADY_PENDING" | "APPEAL_ALREADY_SUBMITTED" | "APPEAL_SELF_REVIEW" | "APPEAL_ALREADY_DECIDED" | "SECTION_NOT_FOUND" | "TOPIC_NOT_FOUND" | "EMOJI_SET_NOT_FOUND" | "EMOJI_SET_NAME_TAKEN" | "EMOJI_SET_LIMIT_EXCEEDED" | "EMOJI_SET_NOT_SUBSCRIBABLE" | "EMOJI_LIMIT_EXCEEDED" | "EMOJI_NAME_TAKEN" | "MEDIA_NOT_FOUND" | "MEDIA_IN_USE" | "MEDIA_SCAN_ALREADY_RUNNING" | "MANGA_DOWNLOAD_CHANGED" | "MANGA_DOWNLOAD_UNAVAILABLE" | "DOWNLOAD_TASK_NOT_FOUND" | "DOWNLOAD_CONTENT_CHANGED" | "DOWNLOAD_FILE_TOO_LARGE" | "DOWNLOAD_DAILY_LIMITED" | "DOWNLOAD_UNAVAILABLE" | "READER_SESSION_EXPIRED" | "READER_FILE_CHANGED" | "READER_TRANSFER_LIMITED" | "READER_SESSION_LIMITED" | "READER_FILE_UNAVAILABLE" | "READER_FILE_UNREADABLE" | "DOWNLOAD_CARD_UNAVAILABLE" | "DOWNLOAD_COST_CHANGED" | "DOWNLOAD_INSUFFICIENT_POINTS" | "READER_EPUB_NOT_AVAILABLE" | "READER_BOOKMARK_NOT_FOUND" | "READER_ANNOTATION_NOT_FOUND" | "MODERATION_UNAVAILABLE" | "MODERATION_MALFORMED" | "MODERATION_IN_PROGRESS" | "EPUB_REVIEW_INVALID_FILE" | "EPUB_REVIEW_NOT_FOUND" | "EPUB_REPORT_FILE_SUPERSEDED" | "EPUB_REPORT_VERSION_UNAVAILABLE" | "CHANGE_REQUEST_NOT_FOUND" | "CHANGE_REQUEST_RESOURCE_NOT_FOUND" | "CHANGE_REQUEST_RESOURCE_UNSUPPORTED" | "CHANGE_REQUEST_RESOURCE_LOCKED" | "CHANGE_REQUEST_ALREADY_OPEN" | "CHANGE_REQUEST_INVALID_CHANGESET" | "CHANGE_REQUEST_NOT_OPEN" | "CHANGE_REQUEST_DUPLICATE_SUSPECTED" | "CHANGE_REQUEST_NOTHING_TO_CORRECT" | "REVISION_NOT_FOUND" | "REVISION_NOT_ROLLBACKABLE" | "REVISION_ROLLBACK_NOOP" | "PERMISSION_GROUP_NOT_FOUND" | "PERMISSION_GROUP_NAME_TAKEN" | "PERMISSION_GROUP_SYSTEM_READONLY" | "PERMISSION_KEY_INVALID" | "PERMISSION_ESCALATION_DENIED" | "PERMISSION_GROUP_MEMBER_EXISTS" | "PERMISSION_GROUP_MEMBER_NOT_FOUND" | "DEVELOPER_APP_LIMIT_EXCEEDED" | "TRANSLATION_TEAM_NOT_FOUND" | "TRANSLATION_TEAM_NAME_TAKEN" | "TRANSLATION_TEAM_MEMBER_EXISTS" | "TRANSLATION_TEAM_MEMBER_NOT_FOUND" | "TRANSLATION_TEAM_OWNER_LOCKED" | "NOVEL_PROJECT_NOT_FOUND" | "NOVEL_PROJECT_ALREADY_ACTIVE" | "NOVEL_PROJECT_NOT_EDITABLE" | "NOVEL_PROJECT_MEMBER_EXISTS" | "NOVEL_PROJECT_MEMBER_NOT_FOUND" | "NOVEL_PROJECT_EMPTY" | "NOVEL_PROJECT_UNFINISHED" | "NOVEL_PROJECT_IMPORT_INVALID" | "NOVEL_PROJECT_NOT_IN_REVIEW" | "NOVEL_CHAPTER_NOT_FOUND" | "NOVEL_SEGMENT_NOT_FOUND" | "NOVEL_SEGMENT_CONFLICT" | "NOVEL_SEGMENT_LOCKED" | "NOVEL_TRANSLATION_NOT_FOUND" | "NOVEL_TERM_NOT_FOUND" | "NOVEL_TERM_EXISTS" | "NOVEL_TRANSLATION_QA_FAILED" | "NOVEL_PROJECT_NOT_TRANSLATION" | "MANGA_PROJECT_NOT_FOUND" | "MANGA_PROJECT_ALREADY_ACTIVE" | "MANGA_PROJECT_NOT_EDITABLE" | "MANGA_PROJECT_MEMBER_EXISTS" | "MANGA_PROJECT_MEMBER_NOT_FOUND" | "MANGA_PROJECT_EMPTY" | "MANGA_PROJECT_UNFINISHED" | "MANGA_PROJECT_IMPORT_INVALID" | "MANGA_PROJECT_NOT_IN_REVIEW" | "MANGA_PROJECT_NOT_TRANSLATION" | "MANGA_PROJECT_TASKS_PENDING" | "MANGA_PROJECT_WITHDRAWN" | "MANGA_PROJECT_CONTENT_TAKEN" | "MANGA_PROJECT_NOT_HELD" | "MANGA_PROJECT_UNPLACED" | "MANGA_PAGE_TASK_NOT_FOUND" | "MANGA_PAGE_TASK_NOT_PENDING" | "MANGA_PROJECT_PAGE_NOT_FOUND" | "MANGA_TEXT_REGION_NOT_FOUND" | "MANGA_TEXT_REGION_CONFLICT" | "MANGA_TEXT_REGION_LOCKED" | "MANGA_REGION_TRANSLATION_NOT_FOUND" | "MANGA_PAGE_TASK_UNAVAILABLE" | "AI_CREDITS_INSUFFICIENT" | "AI_POINTS_INSUFFICIENT" | "AI_MODEL_UNAVAILABLE" | "AI_DEFAULT_MODEL_DELETE" | "CATALOG_CURSOR_EXPIRED" | "RISK_DENIED" | "RISK_CHALLENGE_REQUIRED" | "RISK_UNAVAILABLE" | "RISK_RULE_UNPROVEN" | "RISK_RULE_RETIRED" | null;
+            code: "COMMON_BAD_REQUEST" | "COMMON_VALIDATION_FAILED" | "COMMON_UNEXPECTED_ERROR" | "COMMON_NOT_FOUND" | "COMMON_CONFLICT" | "COMMON_RATE_LIMITED" | "COMMON_SERVICE_UNAVAILABLE" | "SITE_MAINTENANCE" | "COMMON_NOT_IMPLEMENTED" | "AUTH_UNAUTHENTICATED" | "AUTH_FORBIDDEN" | "AUTH_ADMIN_ONLY" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_INVALID_CREDENTIALS" | "AUTH_REFRESH_TOKEN_EXPIRED" | "AUTH_REFRESH_TOKEN_INVALID" | "AUTH_REFRESH_TOKEN_REUSED" | "AUTH_FAMILY_BLOCKED" | "AUTH_VERIFICATION_CODE_EXPIRED" | "AUTH_VERIFICATION_CODE_INVALID" | "AUTH_VERIFICATION_CODE_TOO_FREQUENT" | "AUTH_VERIFICATION_TOKEN_EXPIRED" | "AUTH_VERIFICATION_TOKEN_INVALID" | "USER_NOT_FOUND" | "USER_EMAIL_ALREADY_USED" | "USER_EMAIL_DOMAIN_NOT_ALLOWED" | "USER_NAME_ALREADY_USED" | "USER_NAME_CHANGED_ONCE" | "USER_INVALID_PASSWORD" | "USER_NOT_VERIFIED" | "USER_BANNED" | "USER_REGISTER_CLOSED" | "REVIEW_GROUP_APPLICATION_NOT_FOUND" | "REVIEW_GROUP_APPLICATION_PENDING_EXISTS" | "REVIEW_GROUP_APPLICATION_ALREADY_MEMBER" | "REVIEW_GROUP_APPLICATION_NOT_PENDING" | "CHECK_IN_ALREADY_DONE" | "CHECK_IN_MAKE_UP_LIMIT_REACHED" | "CHECK_IN_INSUFFICIENT_POINTS" | "CHECK_IN_MAKE_UP_OUT_OF_WINDOW" | "CHECK_IN_MAKE_UP_CARD_UNAVAILABLE" | "CHECK_IN_MAKE_UP_CARD_PURCHASE_LIMIT_REACHED" | "TELEGRAM_NOT_LINKED" | "TELEGRAM_ALREADY_LINKED" | "TELEGRAM_CODE_INVALID" | "TELEGRAM_CODE_EXPIRED" | "TELEGRAM_CODE_TOO_FREQUENT" | "FAVORITE_COLLECTION_NOT_FOUND" | "FAVORITE_COLLECTION_ALREADY_EXISTS" | "FAVORITE_COLLECTION_NOT_OWNER" | "FAVORITE_COLLECTION_DEFAULT_NOT_ALLOW_DELETE" | "FAVORITE_ITEM_NOT_FOUND" | "DECORATION_NOT_FOUND" | "DECORATION_UNAVAILABLE" | "DECORATION_NOT_PURCHASABLE" | "DECORATION_ALREADY_OWNED" | "DECORATION_NOT_OWNED" | "DECORATION_INSUFFICIENT_POINTS" | "CONDITION_PRESET_NOT_FOUND" | "CONDITION_PRESET_IN_USE" | "GALGAME_NOT_FOUND" | "GALGAME_DOWNLOAD_SOURCE_UNAVAILABLE" | "LIGHT_NOVEL_NOT_FOUND" | "MANGA_NOT_FOUND" | "MANGA_CHAPTER_NOT_FOUND" | "VOLUME_NOT_FOUND" | "TAG_NOT_FOUND" | "TAG_NOT_ALLOWED" | "PERSON_NOT_FOUND" | "PRODUCER_NOT_FOUND" | "CHARACTER_NOT_FOUND" | "WIKI_RESOURCE_MERGED" | "WIKI_MERGE_UNDO_NOT_FOUND" | "WIKI_MERGE_UNDO_UNAVAILABLE" | "WIKI_ENTRY_NOT_FOUND" | "WIKI_STATEMENT_NOT_FOUND" | "WIKI_EDIT_CONFLICT" | "WIKI_CONSTRAINT_VIOLATED" | "WIKI_ENTRY_PROTECTED" | "WIKI_REVERT_UNAVAILABLE" | "WIKI_BASIS_REQUIRED" | "WIKI_BOT_NOT_FOUND" | "WIKI_BOT_AMBIGUOUS" | "WIKI_RUN_NOT_FOUND" | "WIKI_RUN_READ_ONLY" | "WIKI_RUN_ENDED" | "WIKI_RUN_MESSAGE_DELIVERED" | "WIKI_RUN_ATTACHMENT_GONE" | "WIKI_RUN_TITLE_FIXED" | "WIKI_RUN_REQUEST_NOT_FOUND" | "WIKI_RUN_REQUEST_SETTLED" | "WIKI_PERMISSION_NOT_FOUND" | "WIKI_MEMORY_NOT_FOUND" | "WIKI_MEMORY_EXISTS" | "WIKI_MEMORY_QUOTE_NOT_FOUND" | "WIKI_PERMISSION_INVALID" | "WIKI_RUN_RUNNING" | "WIKI_NOTE_NOT_FOUND" | "ARTICLE_NOT_FOUND" | "POST_NOT_FOUND" | "POLL_NOT_FOUND" | "POLL_CLOSED" | "POLL_OPTION_INVALID" | "POLL_MULTIPLE_NOT_ALLOWED" | "POLL_LOCKED" | "POLL_VOTE_LOCKED" | "POLL_MAX_CHOICES" | "LOTTERY_NOT_FOUND" | "LOTTERY_NOT_OPEN" | "LOTTERY_CONDITION_UNMET" | "LOTTERY_LOCKED" | "LOTTERY_PUBLISH_BLOCKED" | "LOTTERY_STATE_INVALID" | "LOTTERY_PRIZE_NOT_FOUND" | "LOTTERY_CLAIM_CLOSED" | "LOTTERY_ACCOUNT_CHANGED" | "LOTTERY_INELIGIBLE" | "LOTTERY_POST_TAKEN" | "LOTTERY_ARTICLE_TAKEN" | "LOTTERY_REFERENCE_INVALID" | "LOTTERY_HOME_LOCKED" | "LOTTERY_BEACON_UNAVAILABLE" | "PROMOTION_SLOT_TAKEN" | "PROMOTION_IN_USE" | "PROMOTION_REFERENCE_INVALID" | "PROMOTION_RENDER_UNAVAILABLE" | "COMMENT_NOT_FOUND" | "COMMENT_THREAD_NOT_FOUND" | "COMMENT_EDIT_WINDOW_CLOSED" | "COMMENT_ATTACHMENT_LIMIT_EXCEEDED" | "COMMENT_PARENT_INVALID" | "REPORT_ALREADY_PENDING" | "APPEAL_ALREADY_SUBMITTED" | "APPEAL_SELF_REVIEW" | "APPEAL_ALREADY_DECIDED" | "SECTION_NOT_FOUND" | "TOPIC_NOT_FOUND" | "EMOJI_SET_NOT_FOUND" | "EMOJI_SET_NAME_TAKEN" | "EMOJI_SET_LIMIT_EXCEEDED" | "EMOJI_SET_NOT_SUBSCRIBABLE" | "EMOJI_LIMIT_EXCEEDED" | "EMOJI_NAME_TAKEN" | "MEDIA_NOT_FOUND" | "MEDIA_IN_USE" | "MEDIA_SCAN_ALREADY_RUNNING" | "MANGA_DOWNLOAD_CHANGED" | "MANGA_DOWNLOAD_UNAVAILABLE" | "DOWNLOAD_TASK_NOT_FOUND" | "DOWNLOAD_CONTENT_CHANGED" | "DOWNLOAD_FILE_TOO_LARGE" | "DOWNLOAD_DAILY_LIMITED" | "DOWNLOAD_UNAVAILABLE" | "READER_SESSION_EXPIRED" | "READER_FILE_CHANGED" | "READER_TRANSFER_LIMITED" | "READER_SESSION_LIMITED" | "READER_FILE_UNAVAILABLE" | "READER_FILE_UNREADABLE" | "DOWNLOAD_CARD_UNAVAILABLE" | "DOWNLOAD_COST_CHANGED" | "DOWNLOAD_INSUFFICIENT_POINTS" | "READER_EPUB_NOT_AVAILABLE" | "READER_BOOKMARK_NOT_FOUND" | "READER_ANNOTATION_NOT_FOUND" | "MODERATION_UNAVAILABLE" | "MODERATION_MALFORMED" | "MODERATION_IN_PROGRESS" | "EPUB_REVIEW_INVALID_FILE" | "EPUB_REVIEW_NOT_FOUND" | "EPUB_REPORT_FILE_SUPERSEDED" | "EPUB_REPORT_VERSION_UNAVAILABLE" | "CHANGE_REQUEST_NOT_FOUND" | "CHANGE_REQUEST_RESOURCE_NOT_FOUND" | "CHANGE_REQUEST_RESOURCE_UNSUPPORTED" | "CHANGE_REQUEST_RESOURCE_LOCKED" | "CHANGE_REQUEST_ALREADY_OPEN" | "CHANGE_REQUEST_INVALID_CHANGESET" | "CHANGE_REQUEST_NOT_OPEN" | "CHANGE_REQUEST_DUPLICATE_SUSPECTED" | "CHANGE_REQUEST_NOTHING_TO_CORRECT" | "REVISION_NOT_FOUND" | "REVISION_NOT_ROLLBACKABLE" | "REVISION_ROLLBACK_NOOP" | "PERMISSION_GROUP_NOT_FOUND" | "PERMISSION_GROUP_NAME_TAKEN" | "PERMISSION_GROUP_SYSTEM_READONLY" | "PERMISSION_KEY_INVALID" | "PERMISSION_ESCALATION_DENIED" | "PERMISSION_GROUP_MEMBER_EXISTS" | "PERMISSION_GROUP_MEMBER_NOT_FOUND" | "DEVELOPER_APP_LIMIT_EXCEEDED" | "TRANSLATION_TEAM_NOT_FOUND" | "TRANSLATION_TEAM_NAME_TAKEN" | "TRANSLATION_TEAM_MEMBER_EXISTS" | "TRANSLATION_TEAM_MEMBER_NOT_FOUND" | "TRANSLATION_TEAM_OWNER_LOCKED" | "NOVEL_PROJECT_NOT_FOUND" | "NOVEL_PROJECT_ALREADY_ACTIVE" | "NOVEL_PROJECT_NOT_EDITABLE" | "NOVEL_PROJECT_MEMBER_EXISTS" | "NOVEL_PROJECT_MEMBER_NOT_FOUND" | "NOVEL_PROJECT_EMPTY" | "NOVEL_PROJECT_UNFINISHED" | "NOVEL_PROJECT_IMPORT_INVALID" | "NOVEL_PROJECT_NOT_IN_REVIEW" | "NOVEL_CHAPTER_NOT_FOUND" | "NOVEL_SEGMENT_NOT_FOUND" | "NOVEL_SEGMENT_CONFLICT" | "NOVEL_SEGMENT_LOCKED" | "NOVEL_TRANSLATION_NOT_FOUND" | "NOVEL_TERM_NOT_FOUND" | "NOVEL_TERM_EXISTS" | "NOVEL_TRANSLATION_QA_FAILED" | "NOVEL_PROJECT_NOT_TRANSLATION" | "MANGA_PROJECT_NOT_FOUND" | "MANGA_PROJECT_ALREADY_ACTIVE" | "MANGA_PROJECT_NOT_EDITABLE" | "MANGA_PROJECT_MEMBER_EXISTS" | "MANGA_PROJECT_MEMBER_NOT_FOUND" | "MANGA_PROJECT_EMPTY" | "MANGA_PROJECT_UNFINISHED" | "MANGA_PROJECT_IMPORT_INVALID" | "MANGA_PROJECT_NOT_IN_REVIEW" | "MANGA_PROJECT_NOT_TRANSLATION" | "MANGA_PROJECT_TASKS_PENDING" | "MANGA_PROJECT_WITHDRAWN" | "MANGA_PROJECT_CONTENT_TAKEN" | "MANGA_PROJECT_NOT_HELD" | "MANGA_PROJECT_UNPLACED" | "MANGA_PAGE_TASK_NOT_FOUND" | "MANGA_PAGE_TASK_NOT_PENDING" | "MANGA_PROJECT_PAGE_NOT_FOUND" | "MANGA_TEXT_REGION_NOT_FOUND" | "MANGA_TEXT_REGION_CONFLICT" | "MANGA_TEXT_REGION_LOCKED" | "MANGA_REGION_TRANSLATION_NOT_FOUND" | "MANGA_PAGE_TASK_UNAVAILABLE" | "AI_CREDITS_INSUFFICIENT" | "AI_POINTS_INSUFFICIENT" | "AI_MODEL_UNAVAILABLE" | "AI_DEFAULT_MODEL_DELETE" | "CATALOG_CURSOR_EXPIRED" | "RISK_DENIED" | "RISK_CHALLENGE_REQUIRED" | "RISK_UNAVAILABLE" | "RISK_RULE_UNPROVEN" | "RISK_RULE_RETIRED" | null;
             done: boolean;
             id: number;
             /** @description State the action left the content in, which after approve is still removed while its author may not publish; null when the action failed or erased the content */
@@ -28062,6 +27662,176 @@ export interface components {
             /** @description The outcome so far; a refused action is already recorded, an allowed one is handed back with the result */
             outcome: components["schemas"]["RiskOutcome"];
         };
+        JobCountDto: {
+            count: number;
+            state: components["schemas"]["WikiJobState"];
+        };
+        JobDetailDto: {
+            /** @description Who asked for it */
+            asked_by: components["schemas"]["UserRefDto"] | null;
+            /** @description Failures in a row */
+            attempts: number;
+            causes: components["schemas"]["WikiJobCause"][];
+            /** Format: date-time */
+            due_at: string | null;
+            /** @description The entry it is for, or the game or series its part belongs to, with the cover of the part when it has one; null when the site has none yet */
+            entry: components["schemas"]["LookupEntryCardDto"] | null;
+            /** @description Put before all others by a person */
+            front: boolean;
+            id: number;
+            kind: components["schemas"]["WikiJobKind"];
+            /** @description Brand or publisher */
+            maker: string | null;
+            /** @description What the entry lacks and nobody looked for yet */
+            missing: components["schemas"]["WikiJobItem"][];
+            /** @description What brought it up, latest first */
+            news: components["schemas"]["JobNewsDto"][];
+            /** @description What a person asked for */
+            note: string | null;
+            /** @description The release or the volume */
+            part: components["schemas"]["LookupEntryDto"] | null;
+            /**
+             * Format: date-time
+             * @description Put off by a person until this time
+             */
+            postponed_until: string | null;
+            /** @description Code or words saying why it was excluded, why a volume is in no series, or how it failed: failed:<error> or halted */
+            reason: string | null;
+            records: components["schemas"]["JobRecordDto"][];
+            release: components["schemas"]["JobReleaseDto"] | null;
+            screen: components["schemas"]["JobScreenDto"] | null;
+            /** @description The latest session */
+            session: components["schemas"]["JobSessionDto"] | null;
+            /** @description The latest 20, latest first */
+            sessions: components["schemas"]["JobSessionItemDto"][];
+            /** Format: date-time */
+            settled_at: string | null;
+            /** @description How far the work is from its release; null for entries and memory upkeep */
+            stage: components["schemas"]["WikiJobStage"] | null;
+            /** @description todo: due, being worked on, or stopped after repeated failures; waiting: followed and not due yet; done: nothing more to do; excluded: not taken by the site */
+            state: components["schemas"]["WikiJobState"];
+            title: string;
+            /** Format: date-time */
+            updated_at: string;
+            /** @description What was looked for and is not published yet */
+            waited: components["schemas"]["WikiJobItem"][];
+            waiting: components["schemas"]["JobWaitingDto"][];
+        };
+        JobIdsDto: {
+            ids: number[];
+        };
+        JobItemDto: {
+            /** @description Failures in a row */
+            attempts: number;
+            causes: components["schemas"]["WikiJobCause"][];
+            /** Format: date-time */
+            due_at: string | null;
+            /** @description The entry it is for, or the game or series its part belongs to, with the cover of the part when it has one; null when the site has none yet */
+            entry: components["schemas"]["LookupEntryCardDto"] | null;
+            /** @description Put before all others by a person */
+            front: boolean;
+            id: number;
+            kind: components["schemas"]["WikiJobKind"];
+            /** @description Brand or publisher */
+            maker: string | null;
+            /** @description What the entry lacks and nobody looked for yet */
+            missing: components["schemas"]["WikiJobItem"][];
+            /** @description What a person asked for */
+            note: string | null;
+            /** @description The release or the volume */
+            part: components["schemas"]["LookupEntryDto"] | null;
+            /**
+             * Format: date-time
+             * @description Put off by a person until this time
+             */
+            postponed_until: string | null;
+            /** @description Code or words saying why it was excluded, why a volume is in no series, or how it failed: failed:<error> or halted */
+            reason: string | null;
+            release: components["schemas"]["JobReleaseDto"] | null;
+            /** @description The latest session */
+            session: components["schemas"]["JobSessionDto"] | null;
+            /** Format: date-time */
+            settled_at: string | null;
+            /** @description How far the work is from its release; null for entries and memory upkeep */
+            stage: components["schemas"]["WikiJobStage"] | null;
+            /** @description todo: due, being worked on, or stopped after repeated failures; waiting: followed and not due yet; done: nothing more to do; excluded: not taken by the site */
+            state: components["schemas"]["WikiJobState"];
+            title: string;
+            /** Format: date-time */
+            updated_at: string;
+            /** @description What was looked for and is not published yet */
+            waited: components["schemas"]["WikiJobItem"][];
+        };
+        JobNewsDto: {
+            /** Format: date-time */
+            at: string;
+            cause: components["schemas"]["WikiJobCause"];
+            text: string;
+            url: string | null;
+        };
+        JobRecordDto: {
+            /** @description Name of the source */
+            name: string;
+            source: components["schemas"]["DiscoverySourceKey"];
+            title: string;
+            url: string | null;
+        };
+        JobReleaseDto: {
+            /** @description YYYY-MM-DD; only the part the precision covers is known */
+            date: string;
+            precision: components["schemas"]["DatePrecision"];
+        };
+        JobScreenDto: {
+            /** @description What the pictures show */
+            seen: string;
+            /** @description Members who searched for the work by one of its names in the last 90 days; 0 when fewer than 5 did */
+            users: number;
+            /** @description Whether its pictures show a galgame; none when it had no pictures */
+            verdict: components["schemas"]["WikiJobScreenVerdict"];
+        };
+        JobSessionDto: {
+            /** Format: date-time */
+            ended_at: string | null;
+            ended_by: components["schemas"]["WikiAgentEnd"] | null;
+            id: number;
+            /** Format: date-time */
+            started_at: string;
+            state: components["schemas"]["WikiAgentState"];
+        };
+        JobSessionItemDto: {
+            /** @description What the session saved and is still in place */
+            changes: components["schemas"]["RunChangeCountDto"];
+            cost_usd: number;
+            /** Format: date-time */
+            ended_at: string | null;
+            ended_by: components["schemas"]["WikiAgentEnd"] | null;
+            id: number;
+            /** @description Facts and images found left out before it ended */
+            omissions: number;
+            /** Format: date-time */
+            started_at: string;
+            state: components["schemas"]["WikiAgentState"];
+        };
+        JobStateDto: {
+            id: number;
+            /** @description todo: due, being worked on, or stopped after repeated failures; waiting: followed and not due yet; done: nothing more to do; excluded: not taken by the site */
+            state: components["schemas"]["WikiJobState"];
+        };
+        JobWaitingDto: {
+            /**
+             * Format: date-time
+             * @description When it was looked for
+             */
+            at: string;
+            item: components["schemas"]["WikiJobItem"];
+            /** @description What the bot said about it */
+            note: string;
+            /**
+             * Format: date-time
+             * @description When it is looked for again
+             */
+            until: string | null;
+        };
         KeptValueDto: {
             entry_id: number | null;
             /** @description The image whose rating is kept */
@@ -28101,82 +27871,6 @@ export interface components {
         LandingSlideKind: "GALGAME" | "CUSTOM";
         /** @enum {string} */
         LandingSlidePartner: "DLSITE";
-        LeadCountsDto: {
-            /** @description Leads an entry was made from since the given time */
-            created: number;
-            /** @description Leads found to be covered by an entry since the given time */
-            existing: number;
-            /** @description Leads not settled yet */
-            open: number;
-            /** @description Leads rejected since the given time */
-            rejected: number;
-            /** @description Leads reported since the given time */
-            reported: number;
-        };
-        LeadDetailDto: {
-            brand: string | null;
-            /** Format: date-time */
-            created_at: string;
-            /** @description Entry made from the lead, or the entry that already covers the work */
-            entry: components["schemas"]["LookupEntryDto"] | null;
-            /** @description Lines of that page that carry the title */
-            excerpt: string;
-            id: number;
-            note: string;
-            /** @description Why it was settled this way */
-            reason: string | null;
-            /** @description Release date as the source states it */
-            release: string | null;
-            /** @description Latest run that checked it */
-            run_id: number | null;
-            /** @description Whether it is being checked at the moment */
-            running: boolean;
-            /** @description Runs that checked the lead, latest first */
-            runs: components["schemas"]["RunListItemDto"][];
-            /** @description Scouting run that reported it */
-            scout_run_id: number | null;
-            /** Format: date-time */
-            settled_at: string | null;
-            state: components["schemas"]["WikiLeadState"];
-            title: string;
-            /** @description Kind of work it tells of */
-            type: components["schemas"]["EntryType"];
-            /** @description Address of the page that tells of the work */
-            url: string;
-            /** @description Operator who added it by hand */
-            user: components["schemas"]["UserRefDto"] | null;
-        };
-        LeadDto: {
-            brand: string | null;
-            /** Format: date-time */
-            created_at: string;
-            /** @description Entry made from the lead, or the entry that already covers the work */
-            entry: components["schemas"]["LookupEntryDto"] | null;
-            /** @description Lines of that page that carry the title */
-            excerpt: string;
-            id: number;
-            note: string;
-            /** @description Why it was settled this way */
-            reason: string | null;
-            /** @description Release date as the source states it */
-            release: string | null;
-            /** @description Latest run that checked it */
-            run_id: number | null;
-            /** @description Whether it is being checked at the moment */
-            running: boolean;
-            /** @description Scouting run that reported it */
-            scout_run_id: number | null;
-            /** Format: date-time */
-            settled_at: string | null;
-            state: components["schemas"]["WikiLeadState"];
-            title: string;
-            /** @description Kind of work it tells of */
-            type: components["schemas"]["EntryType"];
-            /** @description Address of the page that tells of the work */
-            url: string;
-            /** @description Operator who added it by hand */
-            user: components["schemas"]["UserRefDto"] | null;
-        };
         LegacyTagAdminDto: {
             id: number;
             links: number;
@@ -29121,56 +28815,6 @@ export interface components {
             id: number;
             label: string;
             type: components["schemas"]["EntryType"];
-        };
-        LookupOutcomesDto: {
-            not_found: number;
-            present: number;
-            unsure: number;
-            written: number;
-        };
-        LookupQueueDto: {
-            items: components["schemas"]["LookupQueueItemDto"][];
-            meta: components["schemas"]["PageMetaDto"];
-            /** @description Entry types the task claims */
-            types: components["schemas"]["EntryType"][];
-        };
-        LookupQueueItemDto: {
-            /** Format: date-time */
-            due_at: string | null;
-            entry: components["schemas"]["LookupEntryCardDto"];
-            /**
-             * @description What brings a work in for its release: a game coming out or just out, a series with a volume just out or only volumes still to come; null for any other reason
-             * @enum {string|null}
-             */
-            event: "upcoming" | "released" | "volume" | "volume_upcoming" | null;
-            last: components["schemas"]["LookupQueueLastDto"] | null;
-            /** @description Basic facts the work lacks: of a game its cover, introduction, platforms or release date; of a series the cover or the release date of some volume */
-            missing: ("cover" | "intro" | "platform" | "release_date" | "volume_cover" | "volume_release_date")[];
-            /** @description The bot has never run on it */
-            never: boolean;
-            /**
-             * @description Why the bot looks this entry up: a work released within the recent period, an entry made lately and not imported, an entry with member edits not yet checked, a work among the most viewed, or a work lacking basic facts; null when it is in none of these
-             * @enum {string|null}
-             */
-            reason: "fresh" | "new" | "edited" | "hot" | "gap" | null;
-            /**
-             * Format: date-time
-             * @description Asked to be run on first at
-             */
-            requested_at: string | null;
-            /** @description Operator who asked for it */
-            requester: components["schemas"]["UserRefDto"] | null;
-            /** @description A run on the entry is going on */
-            running: boolean;
-            views: number | null;
-        };
-        LookupQueueLastDto: {
-            /** Format: date-time */
-            ended_at: string | null;
-            ended_by: components["schemas"]["WikiAgentEnd"] | null;
-            id: number;
-            outcomes: components["schemas"]["LookupOutcomesDto"];
-            state: components["schemas"]["WikiAgentState"];
         };
         LotteryBeaconDto: {
             /** Format: date-time */
@@ -32665,8 +32309,6 @@ export interface components {
         OverviewDto: {
             edits: components["schemas"]["OverviewEditsDto"];
             entries: components["schemas"]["TypeCountDto"][];
-            task_edits: components["schemas"]["TaskEditsDto"][];
-            tasks: components["schemas"]["OverviewTasksDto"];
         };
         OverviewEditsDto: {
             today: number;
@@ -32674,12 +32316,6 @@ export interface components {
             unpatrolled: number;
             week: number;
             week_bots: number;
-        };
-        OverviewTasksDto: {
-            auto_stopped: number;
-            enabled: number;
-            stopped: number;
-            total: number;
         };
         OwnedDecorationDto: {
             /** Format: date-time */
@@ -33079,6 +32715,14 @@ export interface components {
             id: number;
             /** @enum {string} */
             work_type: "GALGAME" | "LIGHT_NOVEL" | "MANGA";
+        };
+        PostponeJobsDto: {
+            ids: number[];
+            /**
+             * Format: date-time
+             * @description Nothing is done about them before this time
+             */
+            until: string;
         };
         PrefillValueDto: {
             /** @enum {string} */
@@ -33659,60 +33303,6 @@ export interface components {
             /** @description Null or an empty list clears the versions */
             versions?: (number | components["schemas"]["CreatedRefDto"])[] | null;
         };
-        QueueCountDto: {
-            count: number;
-        };
-        QueueEntryDto: {
-            /** Format: date-time */
-            due_at: string | null;
-            entry: components["schemas"]["LookupEntryCardDto"];
-            /**
-             * @description What brings a work in for its release: a game coming out or just out, a series with a volume just out or only volumes still to come; null for any other reason
-             * @enum {string|null}
-             */
-            event: "upcoming" | "released" | "volume" | "volume_upcoming" | null;
-            last: components["schemas"]["LookupQueueLastDto"] | null;
-            /** @description Basic facts the work lacks: of a game its cover, introduction, platforms or release date; of a series the cover or the release date of some volume */
-            missing: ("cover" | "intro" | "platform" | "release_date" | "volume_cover" | "volume_release_date")[];
-            /** @description The bot has never run on it */
-            never: boolean;
-            /**
-             * @description Why the bot looks this entry up: a work released within the recent period, an entry made lately and not imported, an entry with member edits not yet checked, a work among the most viewed, or a work lacking basic facts; null when it is in none of these
-             * @enum {string|null}
-             */
-            reason: "fresh" | "new" | "edited" | "hot" | "gap" | null;
-            /**
-             * Format: date-time
-             * @description Asked to be run on first at
-             */
-            requested_at: string | null;
-            /** @description Properties the pending request is limited to; null when it covers everything */
-            requested_goal: components["schemas"]["TaskPropertiesDto"][] | null;
-            /** @description Message that goes with the request */
-            requested_note: string | null;
-            /** @description Operator who asked for it */
-            requester: components["schemas"]["UserRefDto"] | null;
-            /** @description The run going on for the entry */
-            run_id: number | null;
-            /** @description A run on the entry is going on */
-            running: boolean;
-            views: number | null;
-        };
-        QueueMatchDto: {
-            /** @description An organization entry among the brands, labels or publishers */
-            maker_id?: number;
-            /** @description Only entries with no value of this property */
-            missing?: components["schemas"]["EntryProperty"];
-            task_id: number;
-            type: components["schemas"]["EntryType"];
-            /** @description Year of release, or of the first volume */
-            year?: number;
-        };
-        QueueRequestDto: {
-            count: number;
-            /** @description The submitted entry ids and links that were not added */
-            unresolved: string[];
-        };
         RateBatchErrorDto: {
             /** @description Error code, the same error.code a single failed write returns */
             code: string;
@@ -34166,6 +33756,11 @@ export interface components {
             post_ids?: number[];
             producer_ids?: number[];
         };
+        RefuseJobsDto: {
+            ids: number[];
+            /** @description Why the site does not take the work: not_galgame, out_of_scope, duplicate, or the words of the person */
+            reason?: string | null;
+        };
         RegistrationContextDto: {
             device?: string | null;
             ip?: string | null;
@@ -34184,9 +33779,6 @@ export interface components {
             /** @enum {string} */
             op: "reinstate";
             statement: number;
-        };
-        RejectLeadDto: {
-            reason: string;
         };
         RejectMangaProjectDto: {
             /** @description Reason for sending it back */
@@ -34312,20 +33904,6 @@ export interface components {
          * @enum {string}
          */
         ReportReason: "SPAM" | "INAPPROPRIATE" | "HARASSMENT" | "VIOLENCE" | "SCAM" | "DISCRIMINATION" | "OTHER";
-        RequestGoalDto: {
-            properties: components["schemas"]["EntryProperty"][];
-            type: components["schemas"]["EntryType"];
-        };
-        RequestLookupsDto: {
-            entry_ids?: number[];
-            /** @description Look up only these properties this time; omitted, everything the task covers is looked up */
-            goal?: components["schemas"]["RequestGoalDto"][];
-            /** @description Links to entry pages or to the reader pages of games, series, people and organizations */
-            links?: string[];
-            /** @description Handed to the bot as a message from the operator when the lookup starts */
-            note?: string;
-            task_id: number;
-        };
         RequestNovelPretranslationDto: {
             /** @description Model; the default model when omitted */
             model?: string;
@@ -35162,15 +34740,18 @@ export interface components {
             /** @description Messages sent to the session and not yet delivered to the bot, oldest first */
             inbox: components["schemas"]["RunInboxItemDto"][];
             input_tokens: number;
-            kind: components["schemas"]["WikiAgentKind"];
+            /** @description The job the session works on, whose title names it while the site has no entry */
+            job: components["schemas"]["RunJobDto"] | null;
+            /** @description The kind of an older session; null for one a job or a person started */
+            kind: components["schemas"]["WikiAgentKind"] | null;
             lead: components["schemas"]["RunLeadDto"] | null;
-            /** @description Leads the run reported */
-            leads_reported: number;
             metrics: components["schemas"]["RunMetricsDto"] | null;
             model: string;
             output_tokens: number;
             /** @description What the person asked when starting the session, given in the list of sessions for a session a person started */
             prompt?: string | null;
+            /** @description Whether the session belongs to an earlier version of the bot and can only be read: no messages, answers or stop */
+            read_only: boolean;
             /** @description Whether a person gave the session its title, given in the list of sessions and for a session */
             renamed?: boolean;
             reports: components["schemas"]["RunReportDto"][];
@@ -35180,12 +34761,12 @@ export interface components {
             sources: number;
             /** Format: date-time */
             started_at: string;
-            /** @description Who started the session; null for a session an automation started */
+            /** @description Who started the session; null for a session of a job */
             started_by: components["schemas"]["RunUserDto"] | null;
             state: components["schemas"]["WikiAgentState"];
             /** @description What the session is doing: running a turn, waiting on a person, idle, or failed */
             status: components["schemas"]["WikiRunStatus"];
-            /** @description The automation the session belongs to; null for a session a person started */
+            /** @description The automation an older session belongs to; null for one a job or a person started */
             task: components["schemas"]["RunTaskDto"] | null;
             /** @description The title of a session a person started: the name a person gave it, or else the whole first sentence of its first message, which a view cuts only at the width it has, with entry and session references and addresses shortened; given in the list of sessions and for a session, so both name it alike */
             title?: string | null;
@@ -35350,6 +34931,11 @@ export interface components {
             items: components["schemas"]["RunIssueDto"][];
             meta: components["schemas"]["PageMetaDto"];
         };
+        RunJobDto: {
+            id: number;
+            kind: components["schemas"]["WikiJobKind"];
+            title: string;
+        };
         RunLeadDto: {
             id: number;
             title: string;
@@ -35387,10 +34973,11 @@ export interface components {
             error_kind?: components["schemas"]["AiErrorKind"] | null;
             id: number;
             input_tokens: number;
-            kind: components["schemas"]["WikiAgentKind"];
+            /** @description The job the session works on, whose title names it while the site has no entry */
+            job: components["schemas"]["RunJobDto"] | null;
+            /** @description The kind of an older session; null for one a job or a person started */
+            kind: components["schemas"]["WikiAgentKind"] | null;
             lead: components["schemas"]["RunLeadDto"] | null;
-            /** @description Leads the run reported */
-            leads_reported: number;
             metrics: components["schemas"]["RunMetricsDto"] | null;
             model: string;
             output_tokens: number;
@@ -35402,12 +34989,12 @@ export interface components {
             sources: number;
             /** Format: date-time */
             started_at: string;
-            /** @description Who started the session; null for a session an automation started */
+            /** @description Who started the session; null for a session of a job */
             started_by: components["schemas"]["RunUserDto"] | null;
             state: components["schemas"]["WikiAgentState"];
             /** @description What the session is doing: running a turn, waiting on a person, idle, or failed */
             status: components["schemas"]["WikiRunStatus"];
-            /** @description The automation the session belongs to; null for a session a person started */
+            /** @description The automation an older session belongs to; null for one a job or a person started */
             task: components["schemas"]["RunTaskDto"] | null;
             /** @description The title of a session a person started: the name a person gave it, or else the whole first sentence of its first message, which a view cuts only at the width it has, with entry and session references and addresses shortened; given in the list of sessions and for a session, so both name it alike */
             title?: string | null;
@@ -35522,8 +35109,6 @@ export interface components {
             host: string | null;
             /** @description Position of the operation among the operations of the edit */
             operation: number;
-            /** @description Set when the operation lies outside the scope of the task: the entry type and the property it writes, the property null for creating, merging or an image whose value is unknown */
-            outside?: components["schemas"]["RunPermissionOutsideDto"];
             /** @description The rule of a person the operation goes against; set when a session a person started hands such an operation to the person instead of refusing it */
             rule?: components["schemas"]["RunDecidedRuleDto"];
         };
@@ -35535,10 +35120,6 @@ export interface components {
             operations: {
                 [key: string]: unknown;
             }[];
-        };
-        RunPermissionOutsideDto: {
-            property: components["schemas"]["EntryProperty"] | null;
-            type: components["schemas"]["EntryType"] | null;
         };
         RunPermissionPartDto: {
             /**
@@ -35618,7 +35199,8 @@ export interface components {
         RunRefDto: {
             entry: components["schemas"]["RunEntryDto"] | null;
             id: number;
-            kind: components["schemas"]["WikiAgentKind"];
+            /** @description The kind of an older session; null for one a job or a person started */
+            kind: components["schemas"]["WikiAgentKind"] | null;
             lead: components["schemas"]["RunLeadDto"] | null;
         };
         RunRefusalDto: {
@@ -36400,235 +35982,6 @@ export interface components {
         };
         /** @enum {string} */
         TagRefusalReason: "FIELD" | "PERSONAL" | "OPINION" | "COMMENT" | "RATING";
-        TaskBatchDto: {
-            /** Format: date-time */
-            created_at: string;
-            edits: number;
-            entry: components["schemas"]["TaskBatchEntryDto"] | null;
-            id: number;
-            summary: string;
-        };
-        TaskBatchEntryDto: {
-            id: number;
-            label: string;
-        };
-        TaskBotDto: {
-            disabled: boolean;
-            id: number;
-            user: components["schemas"]["UserRefDto"];
-        };
-        TaskCaseCountsDto: {
-            changed: number;
-            kept: number;
-            open: number;
-            unsure: number;
-        };
-        TaskCaseDto: {
-            /** @description The entry the case is judged on */
-            entry: components["schemas"]["LookupEntryDto"];
-            id: number;
-            /** @description Why the bot gave the verdict */
-            note: string | null;
-            /** @description The session that gave the verdict */
-            run_id: number | null;
-            /** @description The case as the list gave it to the bot */
-            text: string;
-            /** Format: date-time */
-            updated_at: string;
-            /** @description Null while no session has judged the case */
-            verdict: components["schemas"]["WikiCaseVerdict"] | null;
-        };
-        TaskCasePageDto: {
-            counts: components["schemas"]["TaskCaseCountsDto"];
-            items: components["schemas"]["TaskCaseDto"][];
-            meta: components["schemas"]["PageMetaDto"];
-        };
-        /** @enum {string} */
-        TaskCaseState: "OPEN" | "CHANGED" | "KEPT" | "UNSURE";
-        TaskChangeDto: {
-            action: components["schemas"]["WikiLogAction"];
-            actor: components["schemas"]["UserRefDto"];
-            /** Format: date-time */
-            created_at: string;
-            data: {
-                [key: string]: unknown;
-            } | null;
-            id: number;
-            reason: string;
-        };
-        TaskCreatedDto: {
-            id: number;
-        };
-        TaskDetailDto: {
-            batches: components["schemas"]["TaskBatchDto"][];
-            bot: components["schemas"]["TaskBotDto"];
-            changes: components["schemas"]["TaskChangeDto"][];
-            description: string;
-            enabled: boolean;
-            /** Format: date-time */
-            enabled_at: string | null;
-            enabled_by: components["schemas"]["UserRefDto"] | null;
-            id: number;
-            /** @description Told to the bot after the brief of every session of this task; empty for none */
-            instructions: string;
-            kind: components["schemas"]["WikiAgentKind"];
-            /** Format: date-time */
-            last_edit_at: string | null;
-            /** @description Key of the model the task runs on, one of the primary and alternate models of the scene of its bot; null to run on the model of that scene */
-            model: string | null;
-            name: string;
-            /** @description Why the bot starts nothing at the moment, such as a fault of the page rendering service */
-            paused: string | null;
-            priority: number;
-            quota: components["schemas"]["TaskQuotaViewDto"];
-            /** @description Collecting and image tasks: a six-field cron expression. Other tasks: a HH:MM-HH:MM window, or null for any time */
-            schedule: string | null;
-            scope: components["schemas"]["TaskScopeViewDto"];
-            stopped_reason: components["schemas"]["WikiTaskStop"] | null;
-            usage: components["schemas"]["TaskUsageDto"];
-        };
-        TaskEditsDto: {
-            /** @description Edits in the last 24 hours */
-            edits: number;
-            id: number;
-            name: string;
-        };
-        TaskFilterDto: {
-            batch?: number;
-            fresh_days?: number;
-            gap_recheck_days?: number;
-            hot_count?: number;
-            lead_days?: number;
-            /** @description Whether release, gap and popularity rounds take only manga series with a published chapter on the site */
-            manga_with_chapters?: boolean;
-            new_days?: number;
-            /** @description Days the bot leaves alone a property it last looked for and could not find, outside requests and checks of member edits */
-            not_found_days?: number;
-            reasons?: ("fresh" | "new" | "edited" | "hot" | "gap")[];
-            recheck_days?: number;
-            /** @description Days after a game in the release window, or the next volume of a series, comes out when the bot checks it again */
-            release_after_days?: number;
-            /** @description Days before a game in the release window comes out when the bot checks it again */
-            release_before_days?: number;
-        };
-        TaskFilterViewDto: {
-            batch?: number;
-            fresh_days?: number;
-            gap_recheck_days?: number;
-            hot_count?: number;
-            lead_days?: number;
-            manga_with_chapters?: boolean;
-            new_days?: number;
-            not_found_days?: number;
-            reasons?: ("fresh" | "new" | "edited" | "hot" | "gap")[];
-            recheck_days?: number;
-            release_after_days?: number;
-            release_before_days?: number;
-        };
-        TaskItemDto: {
-            bot: components["schemas"]["TaskBotDto"];
-            description: string;
-            enabled: boolean;
-            /** Format: date-time */
-            enabled_at: string | null;
-            enabled_by: components["schemas"]["UserRefDto"] | null;
-            id: number;
-            /** @description Told to the bot after the brief of every session of this task; empty for none */
-            instructions: string;
-            kind: components["schemas"]["WikiAgentKind"];
-            /** Format: date-time */
-            last_edit_at: string | null;
-            /** @description Key of the model the task runs on, one of the primary and alternate models of the scene of its bot; null to run on the model of that scene */
-            model: string | null;
-            name: string;
-            /** @description Why the bot starts nothing at the moment, such as a fault of the page rendering service */
-            paused: string | null;
-            priority: number;
-            quota: components["schemas"]["TaskQuotaViewDto"];
-            /** @description Collecting and image tasks: a six-field cron expression. Other tasks: a HH:MM-HH:MM window, or null for any time */
-            schedule: string | null;
-            scope: components["schemas"]["TaskScopeViewDto"];
-            stopped_reason: components["schemas"]["WikiTaskStop"] | null;
-            usage: components["schemas"]["TaskUsageDto"];
-        };
-        TaskKindDto: {
-            /** @description Filters this kind of task reads */
-            filters: string[];
-            kind: components["schemas"]["WikiAgentKind"];
-            /** @enum {string} */
-            schedule: "cron" | "window";
-            /** @description Scope a new task of this kind starts with */
-            scope: components["schemas"]["TaskScopeViewDto"];
-        };
-        TaskKindListDto: {
-            items: components["schemas"]["TaskKindDto"][];
-            /** @description Properties of each entry type a task can be given */
-            writable: components["schemas"]["TaskPropertiesDto"][];
-        };
-        TaskProblemDto: {
-            /**
-             * @description website: the official site of the work was reported not found; unreachable: a page could not be opened; refused: an edit could not be saved or its citation failed the check; unsure: some fact was reported unsure; adopted: its process was lost and another took the session over three times or more; failed: the model or the program failed
-             * @enum {string}
-             */
-            problem: "website" | "unreachable" | "refused" | "unsure" | "adopted" | "failed";
-            /** @description Sessions of the task in the window that met it */
-            runs: number;
-        };
-        TaskPropertiesDto: {
-            properties: components["schemas"]["EntryProperty"][];
-            type: components["schemas"]["EntryType"];
-        };
-        TaskQuotaDto: {
-            /** @description Runs allowed per day */
-            runs?: number | null;
-            /** @description Model spend allowed per day, in USD */
-            usd?: number | null;
-        };
-        TaskQuotaViewDto: {
-            runs: number | null;
-            usd: number | null;
-        };
-        TaskReviewDto: {
-            /** @description Applied edits counted for reverts, at most the stop window */
-            recent: number;
-            /** @description Reverted or corrected edits among the recent ones */
-            reverted: number;
-        };
-        TaskScopeDto: {
-            creates?: components["schemas"]["EntryType"][];
-            filter?: components["schemas"]["TaskFilterDto"];
-            merges?: boolean;
-            /** @description Properties the task fills and may write, by entry type */
-            properties?: {
-                [key: string]: string[];
-            };
-        };
-        TaskScopeViewDto: {
-            creates: components["schemas"]["EntryType"][];
-            /** @description The filters of the task's kind and no others, with the defaults filled in; the scope can be sent back to the update as it is */
-            filter: components["schemas"]["TaskFilterViewDto"];
-            merges: boolean;
-            /** @description Properties the task fills and may write, by entry type */
-            properties: {
-                [key: string]: ("TITLE" | "READING" | "CHINESE_TITLE" | "ENGLISH_TITLE" | "ALIAS" | "ORIGINAL_INTRO" | "CHINESE_INTRO" | "INTRO" | "GENRE_TEXT" | "SAMPLE_IMAGE" | "TITLE_LOGO" | "WEBSITE" | "JAN" | "ISBN" | "PRODUCT_CODE" | "CHANNEL_CODE" | "PLATFORM" | "LANGUAGE" | "PRICE" | "RELEASE_DATE" | "RELEASE_STATUS" | "AGE_RATING" | "BONUS" | "SPECIFICATION" | "COVER" | "MEDIUM" | "PUBLICATION_STATUS" | "VOLUME_NUMBER" | "VOLUME_COUNT" | "ORDER" | "BOOK_FORMAT" | "EDITION" | "PAGE_COUNT" | "TRIM_SIZE" | "NAME" | "IDENTIFIER" | "GENDER" | "ORGANIZATION_TYPE" | "LOCATION" | "END_DATE" | "FOUNDED_DATE" | "BIRTH_DATE" | "DEATH_DATE" | "LABEL" | "LABEL_NUMBER" | "OFFICIAL_INTRO" | "IMAGE" | "AGE" | "BIRTHDAY" | "HEIGHT" | "WEIGHT" | "MEASUREMENTS" | "BLOOD_TYPE" | "SITE_GROUP" | "CAST_ROLE" | "PROTAGONIST" | "CAPTURABLE" | "SERIES" | "VOLUME_SET" | "INCLUDED_VOLUME" | "INCLUDED_GAME" | "WORK" | "CHARACTER" | "APPEARANCE" | "CREDIT" | "PARENT" | "MEMBER" | "GAME_RELATION" | "SERIES_RELATION" | "ADAPTATION" | "APPEARANCE_RELATION" | "CHARACTER_RELATION" | "EXTERNAL_LINK")[];
-            };
-        };
-        TaskUsageDto: {
-            /** @description Items of the task that are requested or due now; entries not yet taken up by the task are not counted */
-            pending: number;
-            /** @description Sessions of the task running a turn now */
-            running: number;
-            /** @description Runs started today, Beijing time */
-            runs_today: number;
-            /** @description USD spent on runs today, Beijing time */
-            spent_today: number;
-        };
-        TaskWriteDto: {
-            /** @description Write operations of this task in the last 30 days */
-            count: number;
-            property: components["schemas"]["EntryProperty"];
-            type: components["schemas"]["EntryType"];
-        };
         TelegramAccountDto: {
             /** Format: date-time */
             created_at: string;
@@ -37381,7 +36734,7 @@ export interface components {
             client_secret: string;
         };
         UpdateBotSettingsDto: {
-            /** @description Runs at the same time across all tasks of the bot */
+            /** @description How many jobs the bot may work on at the same time */
             concurrency: number;
             /** @description Tokens of the latest steps kept as they are when condensing */
             context_tail: number;
@@ -37392,7 +36745,7 @@ export interface components {
             /** @description Lines a tool result shows at most */
             output_lines: number;
             /** @enum {string} */
-            scene: "novel_translate" | "manga_translate" | "manga_vision" | "moderation" | "image_moderation" | "epub_judge" | "wiki_intro_extract" | "wiki_intro_split" | "wiki_translate" | "telegram_chat" | "telegram_private" | "novel_volume_align" | "novel_content_gate" | "tag_judge" | "manga_credit_check" | "manga_chapter_plan" | "manga_place" | "wiki_image_check" | "entry_check" | "wiki_agent";
+            scene: "novel_translate" | "manga_translate" | "manga_vision" | "moderation" | "image_moderation" | "epub_judge" | "wiki_intro_extract" | "wiki_intro_split" | "wiki_translate" | "telegram_chat" | "telegram_private" | "novel_volume_align" | "novel_content_gate" | "tag_judge" | "manga_credit_check" | "manga_chapter_plan" | "manga_place" | "wiki_image_check" | "wiki_page_check" | "entry_check" | "wiki_agent";
         };
         UpdateCheckInSettingsDto: {
             check_in_daily_point_max?: number;
@@ -37593,6 +36946,10 @@ export interface components {
             verification_code_resend_cooldown_seconds?: number;
             verification_code_ttl_seconds?: number;
             verification_ticket_ttl_seconds?: number;
+        };
+        UpdateJobDto: {
+            /** @description What the bot is to do; null clears it */
+            note: string | null;
         };
         UpdateLandingSlideDto: {
             action_label?: string | null;
@@ -38069,20 +37426,6 @@ export interface components {
             name?: string;
             spoiler?: boolean;
         };
-        UpdateTaskDto: {
-            description?: string;
-            /** @description Told to the bot after the brief of every session of this task, as written; empty for none */
-            instructions?: string;
-            /** @description Key of the model the task runs on, one of the primary and alternate models of the scene of its bot; null to run on the model of that scene */
-            model?: string | null;
-            name?: string;
-            /** @description Higher runs first when tasks compete for the bot */
-            priority?: number;
-            quota?: components["schemas"]["TaskQuotaDto"];
-            /** @description Collecting and image tasks: a six-field cron expression in Asia/Shanghai. Other tasks: a HH:MM-HH:MM window, or null for any time */
-            schedule?: string | null;
-            scope?: components["schemas"]["TaskScopeDto"];
-        };
         UpdateTelegramGroupDto: {
             chat_enabled: boolean;
             context_messages: number;
@@ -38145,8 +37488,6 @@ export interface components {
             new_member_edits_per_window?: number | null;
             new_member_moves_per_window?: number | null;
             rate_window_seconds?: number | null;
-            task_stop_reverts?: number | null;
-            task_stop_window?: number | null;
         };
         UpdateWikiStatusDto: {
             /** @enum {string} */
@@ -38553,7 +37894,10 @@ export interface components {
         WikiAgentEnd: "SELF" | "IDLE" | "OPERATOR" | "TIME" | "CALLS" | "OUTAGE" | "ERROR" | "BUDGET";
         /** @enum {string} */
         WikiAgentEventType: "SYSTEM" | "BRIEF" | "TEXT" | "REASONING" | "CALL" | "RESULT" | "CONDENSE" | "STATE" | "DRAFT" | "SAVE" | "FINISH" | "REVIEW" | "MESSAGE" | "HALT" | "PAUSE" | "RESUME" | "ERROR";
-        /** @enum {string} */
+        /**
+         * @description The kind of an older session; null for one a job or a person started
+         * @enum {string}
+         */
         WikiAgentKind: "ENTRY" | "LEAD" | "SCOUT" | "IMAGE" | "PATROL" | "MEMORY" | "CHAT" | "LIST";
         /** @enum {string} */
         WikiAgentMemoryAction: "CREATE" | "UPDATE" | "RETIRE" | "RESTORE";
@@ -38572,15 +37916,32 @@ export interface components {
         WikiAgentSourceKind: "PAGE" | "RECORD" | "SITE" | "RESULT";
         /** @enum {string} */
         WikiAgentState: "RUNNING" | "PAUSED" | "FINISHED" | "HALTED" | "FAILED" | "IDLE" | "WAITING";
+        /** @enum {string} */
+        WikiJobCause: "SOURCE" | "DATE" | "MENTION" | "STAGE" | "PAGE" | "EDIT" | "ASKED" | "SEARCH";
         /**
-         * @description Null while no session has judged the case
+         * @description What the entry lacks and nobody looked for yet
          * @enum {string}
          */
-        WikiCaseVerdict: "CHANGED" | "KEPT" | "UNSURE";
+        WikiJobItem: "title" | "reading" | "maker" | "author" | "staff" | "cover" | "intro" | "website" | "platform" | "language" | "version" | "price" | "age_rating" | "code" | "sample" | "character" | "release_status" | "release_date" | "series" | "number" | "book" | "isbn";
         /** @enum {string} */
-        WikiLeadState: "OPEN" | "CREATED" | "EXISTING" | "REJECTED";
+        WikiJobKind: "GAME" | "VERSION" | "VOLUME" | "ENTRY" | "MEMORY";
+        /**
+         * @description Whether its pictures show a galgame; none when it had no pictures
+         * @enum {string}
+         */
+        WikiJobScreenVerdict: "yes" | "no" | "unsure" | "none";
+        /**
+         * @description How far the work is from its release; null for entries and memory upkeep
+         * @enum {string}
+         */
+        WikiJobStage: "UNCONFIRMED" | "ANNOUNCED" | "DATED" | "NEAR" | "RELEASED" | "SETTLED" | "EXCLUDED";
+        /**
+         * @description todo: due, being worked on, or stopped after repeated failures; waiting: followed and not due yet; done: nothing more to do; excluded: not taken by the site
+         * @enum {string}
+         */
+        WikiJobState: "todo" | "waiting" | "done" | "excluded";
         /** @enum {string} */
-        WikiLogAction: "LOCK" | "UNLOCK" | "GRANT" | "REVOKE" | "BAN" | "UNBAN" | "TASK_ENABLE" | "TASK_STOP" | "TASK_CREATE" | "TASK_UPDATE" | "TASK_DELETE" | "BOT_CREATE" | "BOT_DISABLE" | "BOT_ENABLE" | "BOT_UPDATE" | "MERGE" | "DELETE" | "RESTORE";
+        WikiLogAction: "LOCK" | "UNLOCK" | "GRANT" | "REVOKE" | "BAN" | "UNBAN" | "TASK_ENABLE" | "TASK_STOP" | "TASK_CREATE" | "TASK_UPDATE" | "TASK_DELETE" | "BOT_CREATE" | "BOT_DISABLE" | "BOT_ENABLE" | "BOT_UPDATE" | "MERGE" | "DELETE" | "RESTORE" | "JOB_CREATE" | "JOB_UPDATE";
         /** @enum {string} */
         WikiRefKind: "entry" | "value" | "media" | "source" | "rule" | "memory" | "session";
         WikiRulesDto: {
@@ -38602,7 +37963,7 @@ export interface components {
         /** @enum {string} */
         WikiSection: "GAME" | "LIGHT_NOVEL" | "MANGA" | "PERSON" | "ORGANIZATION" | "CHARACTER";
         WikiSettingsDto: {
-            /** @description Structural edits a task may write in one window */
+            /** @description Structural edits a bot session may write in one window */
             bot_structural_edits_per_window: number;
             /** @description Edits any other member may submit in one window */
             member_edits_per_window: number;
@@ -38616,10 +37977,6 @@ export interface components {
             new_member_moves_per_window: number;
             /** @description Length of the rate window in seconds */
             rate_window_seconds: number;
-            /** @description Reverted or corrected edits within the window above which a task stops */
-            task_stop_reverts: number;
-            /** @description Recent edits of a task counted for the automatic stop */
-            task_stop_window: number;
         };
         WikiSnapshotDto: {
             /** @description Full editable snapshot of the resource in contribution-registry shape. */
@@ -38627,8 +37984,6 @@ export interface components {
                 [key: string]: unknown;
             };
         };
-        /** @enum {string} */
-        WikiTaskStop: "MANUAL" | "TRIAL" | "AUTO" | "SUGGESTED";
         WithdrawOperationDto: {
             /** @description Sources that refute the value, for a value contradicted or on the wrong entry */
             evidence?: components["schemas"]["CitationInputDto"][];
@@ -48727,35 +48082,13 @@ export interface operations {
             };
         };
     };
-    AdminEntryPropertyController_getList: {
+    AdminJobController_getList: {
         parameters: {
             query: {
-                task_id: number;
-            };
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EntryPropertiesDto"];
-                };
-            };
-        };
-    };
-    AdminLeadController_getList: {
-        parameters: {
-            query: {
-                state?: components["schemas"]["WikiLeadState"];
-                /** @description Only leads reported by this scouting run */
-                scout_run_id?: number;
+                state?: components["schemas"]["WikiJobState"];
+                kind?: components["schemas"]["WikiJobKind"];
+                /** @description Words in the title or the maker, or the number of a job or an entry */
+                q?: string;
                 page: number;
                 page_size: number;
             };
@@ -48771,14 +48104,14 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
-                        items: components["schemas"]["LeadDto"][];
+                        items: components["schemas"]["JobItemDto"][];
                         meta: components["schemas"]["PageMetaDto"];
                     };
                 };
             };
         };
     };
-    AdminLeadController_create: {
+    AdminJobController_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -48787,25 +48120,51 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["CreateLeadDto"];
+                "application/json": components["schemas"]["CreateJobsDto"];
             };
         };
         responses: {
+            /** @description The jobs the entries and titles went into, of which several may share one */
             201: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["LeadDto"];
+                    "application/json": components["schemas"]["JobStateDto"][];
                 };
             };
         };
     };
-    AdminLeadController_getCounts: {
+    AdminJobController_advance: {
         parameters: {
-            query: {
-                /** @description Count leads reported and settled since this time */
-                from: string;
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["JobIdsDto"];
+            };
+        };
+        responses: {
+            /** @description Puts the jobs before all others; one that is done or excluded is taken up again */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobStateDto"][];
+                };
+            };
+        };
+    };
+    AdminJobController_getCounts: {
+        parameters: {
+            query?: {
+                kind?: components["schemas"]["WikiJobKind"];
+                /** @description Words in the title or the maker, or the number of a job or an entry */
+                q?: string;
             };
             header?: never;
             path?: never;
@@ -48818,12 +48177,60 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["LeadCountsDto"];
+                    "application/json": components["schemas"]["JobCountDto"][];
                 };
             };
         };
     };
-    AdminLeadController_getById: {
+    AdminJobController_postpone: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PostponeJobsDto"];
+            };
+        };
+        responses: {
+            /** @description One being worked on is left as it is, and stays in todo */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobStateDto"][];
+                };
+            };
+        };
+    };
+    AdminJobController_refuse: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RefuseJobsDto"];
+            };
+        };
+        responses: {
+            /** @description One being worked on is left as it is, and stays in todo */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobStateDto"][];
+                };
+            };
+        };
+    };
+    AdminJobController_getById: {
         parameters: {
             query?: never;
             header?: never;
@@ -48839,12 +48246,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["LeadDetailDto"];
+                    "application/json": components["schemas"]["JobDetailDto"];
                 };
             };
         };
     };
-    AdminLeadController_reject: {
+    AdminJobController_update: {
         parameters: {
             query?: never;
             header?: never;
@@ -48855,15 +48262,17 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["RejectLeadDto"];
+                "application/json": components["schemas"]["UpdateJobDto"];
             };
         };
         responses: {
-            204: {
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["JobDetailDto"];
+                };
             };
         };
     };
@@ -48988,48 +48397,6 @@ export interface operations {
             };
         };
     };
-    AdminBotPageController_getAutomations: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Everything the automations page shows at first, in one read */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AutomationsPageDto"];
-                };
-            };
-        };
-    };
-    AdminBotPageController_getAutomation: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Everything the page of one automation shows at first, in one read */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AutomationPageDto"];
-                };
-            };
-        };
-    };
     AdminBotPageController_getEntry: {
         parameters: {
             query?: never;
@@ -49041,7 +48408,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description What the page of one entry shows besides its sessions, memories and rules: whether the bot is kept off it and where it stands in each automation */
+            /** @description What the page of one entry shows besides its sessions, memories and rules: whether the bot is kept off it and what it has to do about it */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -49136,200 +48503,6 @@ export interface operations {
             };
         };
     };
-    AdminQueueController_getDue: {
-        parameters: {
-            query: {
-                task_id: number;
-                type: components["schemas"]["EntryType"];
-                /** @description Only entries the bot looks up for this reason */
-                reason?: "fresh" | "new" | "edited" | "hot" | "gap";
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LookupQueueDto"];
-                };
-            };
-        };
-    };
-    AdminQueueController_defer: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["DeferLookupsDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["QueueCountDto"];
-                };
-            };
-        };
-    };
-    AdminQueueController_getEntry: {
-        parameters: {
-            query: {
-                task_id: number;
-            };
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["QueueEntryDto"];
-                };
-            };
-        };
-    };
-    AdminQueueController_countMatches: {
-        parameters: {
-            query: {
-                task_id: number;
-                type: components["schemas"]["EntryType"];
-                /** @description An organization entry among the brands, labels or publishers */
-                maker_id?: number;
-                /** @description Year of release, or of the first volume */
-                year?: number;
-                /** @description Only entries with no value of this property */
-                missing?: components["schemas"]["EntryProperty"];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["QueueCountDto"];
-                };
-            };
-        };
-    };
-    AdminQueueController_getRequests: {
-        parameters: {
-            query: {
-                task_id: number;
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        items: components["schemas"]["LookupQueueItemDto"][];
-                        meta: components["schemas"]["PageMetaDto"];
-                    };
-                };
-            };
-        };
-    };
-    AdminQueueController_request: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RequestLookupsDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["QueueRequestDto"];
-                };
-            };
-        };
-    };
-    AdminQueueController_withdraw: {
-        parameters: {
-            query: {
-                /** @description Withdraws every request of this task when no entry ids are given */
-                task_id: number;
-                /** @description Entry ids; repeat the parameter or separate with commas */
-                entry_ids?: number[];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AdminQueueController_requestMatches: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["QueueMatchDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["QueueCountDto"];
-                };
-            };
-        };
-    };
     AdminRefController_getList: {
         parameters: {
             query: {
@@ -49356,20 +48529,20 @@ export interface operations {
     AdminRunController_getList: {
         parameters: {
             query: {
-                kind?: components["schemas"]["WikiAgentKind"];
                 state?: components["schemas"]["WikiAgentState"];
                 /** @description Only sessions in this status */
                 status?: components["schemas"]["WikiRunStatus"];
                 /** @description Only one group of the list: needing a person, today, yesterday, earlier this week, or before (Beijing time) */
                 group?: components["schemas"]["WikiRunGroup"];
-                /** @description Only sessions the person asking started, or only sessions an automation started; memory upkeep sessions are left out unless they wait for a person or are asked for by automation, kind or words */
+                /** @description Only sessions the person asking started, or only sessions the program started; memory upkeep sessions are left out unless they wait for a person or are asked for by job, source or words */
                 source?: components["schemas"]["WikiRunSource"];
                 /** @description Only sessions running now, needing a person, with changes saved, or failed */
                 show?: components["schemas"]["WikiRunShow"];
                 /** @description Words in the entry name, lead title, automation name, session title or first message, or a session or entry number */
                 q?: string;
                 entry_id?: number;
-                task_id?: number;
+                /** @description Only sessions that worked on this job */
+                job_id?: number;
                 page: number;
                 page_size: number;
             };
@@ -49483,7 +48656,6 @@ export interface operations {
     AdminRunController_getIssues: {
         parameters: {
             query: {
-                task_id?: number;
                 /** @description Count what happened at or after this time; omit for all time */
                 from?: string;
                 /** @description Only issues of this kind */
@@ -49532,7 +48704,6 @@ export interface operations {
     AdminRunController_getOverview: {
         parameters: {
             query: {
-                task_id?: number;
                 /** @description Count what happened at or after this time */
                 from: string;
             };
@@ -50539,318 +49710,11 @@ export interface operations {
             };
         };
     };
-    AdminTaskController_getKinds: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TaskKindListDto"];
-                };
-            };
-        };
-    };
-    AdminTaskController_getList: {
-        parameters: {
-            query?: {
-                bot_id?: number;
-                kind?: components["schemas"]["WikiAgentKind"];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TaskItemDto"][];
-                };
-            };
-        };
-    };
-    AdminTaskController_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateTaskDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TaskCreatedDto"];
-                };
-            };
-        };
-    };
-    AdminTaskController_getById: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TaskDetailDto"];
-                };
-            };
-        };
-    };
-    AdminTaskController_remove: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AdminTaskController_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateTaskDto"];
-            };
-        };
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AdminTaskController_enable: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["EnableTaskDto"];
-            };
-        };
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AdminTaskController_stop: {
-        parameters: {
-            query: {
-                reason: string;
-            };
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AdminTaskController_getCases: {
-        parameters: {
-            query: {
-                /** @description OPEN lists the cases without a verdict; a verdict lists the cases given it */
-                state?: components["schemas"]["TaskCaseState"];
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TaskCasePageDto"];
-                };
-            };
-        };
-    };
-    AdminTaskController_getProblems: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Sessions of the task over the last seven days, counted by the problem they met */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TaskProblemDto"][];
-                };
-            };
-        };
-    };
-    AdminTaskController_getProblemRuns: {
-        parameters: {
-            query: {
-                page: number;
-                page_size: number;
-            };
-            header?: never;
-            path: {
-                id: number;
-                problem: "website" | "unreachable" | "refused" | "unsure" | "adopted" | "failed";
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Sessions of the task over the last seven days that met the problem, newest first */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["BotRunRefListDto"];
-                };
-            };
-        };
-    };
-    AdminTaskController_getReview: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TaskReviewDto"];
-                };
-            };
-        };
-    };
-    AdminTaskController_run: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Starts one session of the task at once on a free slot of its bot, outside its time window and daily limit; the session shows among the running ones */
-            202: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AdminTaskController_getWrites: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TaskWriteDto"][];
-                };
-            };
-        };
-    };
     AiModelController_getList: {
         parameters: {
             query: {
                 /** @description AI scene */
-                scene: "novel_translate" | "manga_translate" | "manga_vision" | "moderation" | "image_moderation" | "epub_judge" | "wiki_intro_extract" | "wiki_intro_split" | "wiki_translate" | "telegram_chat" | "telegram_private" | "novel_volume_align" | "novel_content_gate" | "tag_judge" | "manga_credit_check" | "manga_chapter_plan" | "manga_place" | "wiki_image_check" | "entry_check" | "wiki_agent";
+                scene: "novel_translate" | "manga_translate" | "manga_vision" | "moderation" | "image_moderation" | "epub_judge" | "wiki_intro_extract" | "wiki_intro_split" | "wiki_translate" | "telegram_chat" | "telegram_private" | "novel_volume_align" | "novel_content_gate" | "tag_judge" | "manga_credit_check" | "manga_chapter_plan" | "manga_place" | "wiki_image_check" | "wiki_page_check" | "entry_check" | "wiki_agent";
                 /** @description List only models that can read images */
                 vision?: boolean;
             };
@@ -68114,7 +66978,6 @@ export interface operations {
                 entry_type?: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
                 entry_id?: number;
                 editor_id?: number;
-                task_id?: number;
                 page: number;
                 page_size: number;
             };
@@ -68640,7 +67503,6 @@ export interface operations {
                 entry_type?: "GAME" | "PRODUCT" | "SERIES" | "VOLUME" | "VOLUME_SET" | "BOOK" | "PERSON" | "ORGANIZATION" | "CHARACTER" | "APPEARANCE" | "FORM";
                 entry_id?: number;
                 editor_id?: number;
-                task_id?: number;
                 page: number;
                 page_size: number;
             };
@@ -68656,9 +67518,28 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
-                        items: components["schemas"]["EditSummaryDto"][];
+                        items: components["schemas"]["ChangeSummaryDto"][];
                         meta: components["schemas"]["PageMetaDto"];
                     };
+                };
+            };
+        };
+    };
+    WikiPatrolController_getFine: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FineEditsDto"];
                 };
             };
         };

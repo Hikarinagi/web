@@ -109,30 +109,20 @@ export const HIKARI_BIZ_CODE = {
   WIKI_CONSTRAINT_VIOLATED: 'WIKI_CONSTRAINT_VIOLATED',
   WIKI_ENTRY_PROTECTED: 'WIKI_ENTRY_PROTECTED',
   WIKI_REVERT_UNAVAILABLE: 'WIKI_REVERT_UNAVAILABLE',
-  WIKI_TASK_NOT_FOUND: 'WIKI_TASK_NOT_FOUND',
-  WIKI_TASK_STOPPED: 'WIKI_TASK_STOPPED',
-  WIKI_TASK_SCOPE: 'WIKI_TASK_SCOPE',
-  /** A task that has runs or edits can only be stopped, not deleted. */
-  WIKI_TASK_IN_USE: 'WIKI_TASK_IN_USE',
   /** A new work entry (a game or a series) is created without a basis: give the address or images it rests on. */
   WIKI_BASIS_REQUIRED: 'WIKI_BASIS_REQUIRED',
   WIKI_BOT_NOT_FOUND: 'WIKI_BOT_NOT_FOUND',
   /** More than one wiki bot is working: name the one that should take the session. */
   WIKI_BOT_AMBIGUOUS: 'WIKI_BOT_AMBIGUOUS',
-  /** Every slot of the wiki bot is taken by a session: nothing more can start until one is free. */
-  WIKI_BOT_BUSY: 'WIKI_BOT_BUSY',
-  /** The wiki bots have spent the daily cap today: no session starts until tomorrow or a higher cap. */
-  WIKI_BOT_BUDGET_SPENT: 'WIKI_BOT_BUDGET_SPENT',
-  /** The task has nothing to work on now: no entry, lead or run of it is due. */
-  WIKI_TASK_IDLE: 'WIKI_TASK_IDLE',
   WIKI_RUN_NOT_FOUND: 'WIKI_RUN_NOT_FOUND',
+  WIKI_RUN_READ_ONLY: 'WIKI_RUN_READ_ONLY',
   /** The bot session is not running a turn: there is nothing to stop. */
   WIKI_RUN_ENDED: 'WIKI_RUN_ENDED',
   /** The message has already been delivered to the bot: it can no longer be changed or withdrawn. */
   WIKI_RUN_MESSAGE_DELIVERED: 'WIKI_RUN_MESSAGE_DELIVERED',
   /** An attachment given with a message is not an unsent upload of the sender: it was sent, removed or never theirs. */
   WIKI_RUN_ATTACHMENT_GONE: 'WIKI_RUN_ATTACHMENT_GONE',
-  /** Only a session a person started takes a title of its own; an automation's session is named by its automation and object. */
+  /** Only a session a person started takes a title of its own; the session of a job is named by the job. */
   WIKI_RUN_TITLE_FIXED: 'WIKI_RUN_TITLE_FIXED',
   WIKI_RUN_REQUEST_NOT_FOUND: 'WIKI_RUN_REQUEST_NOT_FOUND',
   /** The question or permission request has already been answered, dismissed or withdrawn. */
@@ -148,9 +138,6 @@ export const HIKARI_BIZ_CODE = {
   /** The bot run is still running: what it wrote cannot be reverted as a whole yet. */
   WIKI_RUN_RUNNING: 'WIKI_RUN_RUNNING',
   WIKI_NOTE_NOT_FOUND: 'WIKI_NOTE_NOT_FOUND',
-  WIKI_LEAD_NOT_FOUND: 'WIKI_LEAD_NOT_FOUND',
-  /** The lead has been settled: it can no longer be rejected or checked again. */
-  WIKI_LEAD_SETTLED: 'WIKI_LEAD_SETTLED',
   ARTICLE_NOT_FOUND: 'ARTICLE_NOT_FOUND',
   POST_NOT_FOUND: 'POST_NOT_FOUND',
   POLL_NOT_FOUND: 'POLL_NOT_FOUND',

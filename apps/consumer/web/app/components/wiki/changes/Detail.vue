@@ -94,6 +94,7 @@
           </Inline>
           <Text v-if="edit.note" size="sm">{{ edit.note }}</Text>
           <Text v-if="lines.length === 1" size="sm" tone="muted">{{ lines[0]?.text }}</Text>
+          <WikiChangesOpinion v-if="edit.opinion" :opinion="edit.opinion" />
           <WikiBasis v-if="edit.basis" :basis="edit.basis" />
           <Text v-if="edit.patrolled_at" size="sm" tone="success">
             {{ t('wiki.changes.patrolledAt', { time: revisionTime(edit.patrolled_at) }) }}

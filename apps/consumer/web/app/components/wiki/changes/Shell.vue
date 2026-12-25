@@ -3,6 +3,7 @@
   import { WIKI_PERMISSIONS } from '@hikarinagi/shared'
   import { CHANGE_TITLES, changesRoute } from '~/features/wiki/changes'
   import { RELOAD_CHANGES, useChangesResults } from '~/features/wiki/composables/useChangesResults'
+  import { patrolEdits } from '~/features/wiki/patrol'
   import { cn } from '~/utils/cn'
   import type { ChangesPageData } from '~~/server/api/pages/create/wiki/changes.get'
 
@@ -12,6 +13,7 @@
   const route = useRoute()
   const { displayed, state, pending, reload } = useChangesResults(props.initial)
   const { canAny } = useCreatorPermissions()
+  const { confirm } = useHikariConfirm()
   const { t } = useLocaleText()
   provide(RELOAD_CHANGES, reload)
   useRefreshOnSaved(reload)
@@ -28,19 +30,37 @@
     selected.value = on ? [...selected.value, id] : selected.value.filter(item => item !== id)
   }
 
+  const fine = computed(() => (selectable.value ? displayed.value.fine : []))
+
+  const send = (ids: number[]) =>
+    hikariRequest('/api/v3/wiki/edits/patrols', { method: 'POST', body: { edit_ids: ids } })
+
+  function marked() {
+    selected.value = []
+    reload()
+    void refreshNuxtData('wiki-unchecked-count')
+  }
+
   async function mark() {
     marking.value = true
     try {
-      await hikariRequest('/api/v3/wiki/edits/patrols', {
-        method: 'POST',
-        body: { edit_ids: selected.value },
-      })
-      selected.value = []
-      reload()
-      void refreshNuxtData('wiki-unchecked-count')
+      await send(selected.value)
+      marked()
     } finally {
       marking.value = false
     }
+  }
+
+  function markFine() {
+    const ids = fine.value
+    confirm({
+      title: t('wiki.changes.fineConfirm.title', { count: ids.length }),
+      description: t('wiki.changes.fineConfirm.description'),
+      confirmText: t('wiki.changes.fineConfirm.submit'),
+      cancelText: t('common.cancel'),
+      tone: 'accent',
+      onConfirm: () => patrolEdits(ids, send).finally(marked),
+    })
   }
 </script>
 
@@ -68,6 +88,9 @@
         </Heading>
         <Button v-if="selected.length" size="sm" variant="soft" :loading="marking" @click="mark">
           {{ t('wiki.changes.markPatrolled', { count: selected.length }) }}
+        </Button>
+        <Button v-else-if="fine.length" size="sm" variant="soft" @click="markFine">
+          {{ t('wiki.changes.markFine', { count: fine.length }) }}
         </Button>
       </Inline>
       <Empty v-if="!displayed.list.items.length" :title="t('wiki.changes.empty')" class="py-12" />
