@@ -82406,7 +82406,7 @@
       "WorkCollectorSummaryDto": {
         "properties": {
           "folders": {
-            "description": "Collections their owners named themselves, four at most, one per person",
+            "description": "Collections their owners named themselves, two at most, one per person",
             "items": {
               "$ref": "#/components/schemas/CollectorFolderDto"
             },

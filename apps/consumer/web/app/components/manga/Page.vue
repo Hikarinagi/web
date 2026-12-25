@@ -119,7 +119,7 @@
             @write="rateOpen = true"
           />
         </Stack>
-        <EntryCollectors resource="mangas" :work-id="mangaId" />
+        <EntryCollectors resource="mangas" :work-id="mangaId" :initial="data.collectors" />
       </Stack>
       <Stack as="aside" gap="xl" class="lg:sticky lg:top-[calc(var(--app-header-height)+1.5rem)]">
         <MangaFacts

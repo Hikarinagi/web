@@ -1,6 +1,5 @@
 <script setup lang="ts">
   import { Button as HnButton, Inline, Link, Stack, Text } from '@hina-ui/vue'
-  import type { ComponentPublicInstance } from 'vue'
   import { NuxtLink } from '#components'
   import { timeFromNow } from '#imports'
   import {
@@ -14,32 +13,30 @@
   import { favoriteSavedKey } from '~/features/favorite/entity'
 
   defineOptions({ name: 'EntryCollectors' })
-  const props = defineProps<{ resource: CollectorResource; workId: number }>()
+  const props = defineProps<{
+    resource: CollectorResource
+    workId: number
+    initial: CollectorSummary | null
+  }>()
 
   const LISTED = 3
 
   const { t } = useLocaleText()
   const auth = useAuthStore()
-  const summary = ref<CollectorSummary | null>(null)
+  const summary = shallowRef(props.initial)
   const open = ref(false)
 
-  async function load() {
-    summary.value = await fetchCollectors(props.resource, props.workId).catch(() => summary.value)
-  }
-
-  const sentinel = ref<ComponentPublicInstance | null>(null)
-  const { stop } = useIntersectionObserver(
-    sentinel,
-    ([entry]) => {
-      if (!entry?.isIntersecting) return
-      stop()
-      void load()
+  watch(
+    () => props.initial,
+    next => {
+      summary.value = next
     },
-    { rootMargin: '600px' },
   )
 
   const saved = useState(favoriteSavedKey(COLLECTOR_ENTITY[props.resource], props.workId), () => 0)
-  watch(saved, load)
+  watch(saved, async () => {
+    summary.value = await fetchCollectors(props.resource, props.workId).catch(() => summary.value)
+  })
 
   const rest = computed(() =>
     summary.value ? summary.value.total - summary.value.folders.length : 0,
@@ -57,8 +54,7 @@
 </script>
 
 <template>
-  <Stack v-if="!summary" ref="sentinel" gap="none" aria-hidden="true" class="absolute h-px" />
-  <Stack v-else-if="summary.total" gap="md">
+  <Stack v-if="summary?.total" gap="md">
     <EntrySectionHead
       id="collectors"
       :title="t('common.favorite')"
@@ -71,13 +67,12 @@
       </template>
     </EntrySectionHead>
 
-    <Stack v-if="summary.folders.length" gap="sm" class="sm:grid sm:grid-cols-2">
-      <EntryCollectorsFolder
-        v-for="(folder, index) in summary.folders"
-        :key="folder.id"
-        :folder="folder"
-        :class="index > 1 && 'max-sm:hidden'"
-      />
+    <Stack
+      v-if="summary.folders.length"
+      gap="sm"
+      :class="summary.folders.length > 1 ? 'sm:grid sm:grid-cols-2' : undefined"
+    >
+      <EntryCollectorsFolder v-for="folder in summary.folders" :key="folder.id" :folder="folder" />
     </Stack>
 
     <Stack v-if="listed" gap="sm">
@@ -110,7 +105,13 @@
     </Stack>
     <Inline v-else-if="rest" gap="sm" align="center" :wrap="false">
       <AvatarStack :users="summary.people.map(person => person.user)" card />
-      <Link as="button" type="button" tone="neutral" class="text-sm" @click="open = true">
+      <Link
+        as="button"
+        type="button"
+        tone="neutral"
+        class="text-start text-sm"
+        @click="open = true"
+      >
         {{ line }}
       </Link>
     </Inline>

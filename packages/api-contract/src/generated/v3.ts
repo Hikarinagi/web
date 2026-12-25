@@ -38680,7 +38680,7 @@ export interface components {
             user: components["schemas"]["UserRefDto"];
         };
         WorkCollectorSummaryDto: {
-            /** @description Collections their owners named themselves, four at most, one per person */
+            /** @description Collections their owners named themselves, two at most, one per person */
             folders: components["schemas"]["CollectorFolderDto"][];
             /** @description People not already shown by a folder, six at most */
             people: components["schemas"]["WorkCollectorDto"][];

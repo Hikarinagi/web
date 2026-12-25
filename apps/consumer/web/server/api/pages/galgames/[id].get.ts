@@ -23,6 +23,7 @@ export async function handler(event: H3Event) {
     favorite,
     my_cover_vote,
     dlsite,
+    collectors,
     placements,
   ] = await Promise.all([
     fetchBackendData(event, '/api/v3/galgames/{id}', { path: { id } }),
@@ -51,6 +52,7 @@ export async function handler(event: H3Event) {
       () => null,
     ),
     fetchBackendData(event, '/api/v3/galgames/{id}/dlsite', { path: { id } }).catch(() => null),
+    fetchBackendData(event, '/api/v3/galgames/{id}/collectors', { path: { id } }).catch(() => null),
     loadPlacements(event, ['GALGAME_DETAIL_RAIL']),
   ])
 
@@ -85,6 +87,7 @@ export async function handler(event: H3Event) {
     favorite,
     my_cover_vote,
     dlsite,
+    collectors,
     rail: placements.GALGAME_DETAIL_RAIL,
     brand_works:
       brandId && brandWorks

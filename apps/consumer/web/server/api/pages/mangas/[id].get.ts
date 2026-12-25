@@ -21,6 +21,7 @@ async function handler(event: H3Event) {
     progress,
     favorite,
     contributors,
+    collectors,
   ] = await Promise.all([
     fetchBackendData(event, '/api/v3/mangas/{id}', { path: { id } }),
     fetchBackendData(event, '/api/v3/mangas/{id}/chapters', {
@@ -47,6 +48,7 @@ async function handler(event: H3Event) {
       path: { manga_id: id },
     }).catch(() => null),
     fetchBackendData(event, '/api/v3/mangas/{id}/contributors', { path: { id } }),
+    fetchBackendData(event, '/api/v3/mangas/{id}/collectors', { path: { id } }).catch(() => null),
   ])
 
   return {
@@ -65,6 +67,7 @@ async function handler(event: H3Event) {
     progress,
     favorite,
     contributors,
+    collectors,
   }
 }
 

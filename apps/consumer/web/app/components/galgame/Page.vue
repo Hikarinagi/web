@@ -187,7 +187,7 @@
             />
           </Stack>
           <WorkLongReviews :articles="data.articles" />
-          <EntryCollectors resource="galgames" :work-id="galgameId" />
+          <EntryCollectors resource="galgames" :work-id="galgameId" :initial="data.collectors" />
           <Stack gap="md">
             <GalgameProducts :products="data.products" :dlsite="data.dlsite" />
             <GalgameSteam
