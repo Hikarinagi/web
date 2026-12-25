@@ -48,8 +48,8 @@ describe('WikiDiffWithdrawal', () => {
     const lines = wrapper.findAll('p').map(line => line.text())
 
     expect(lines).toEqual([
-      `已于 ${revisionTime(withdrawal.withdrawn_at)} 在另一次修改中作废`,
-      '作废人：书音',
+      `已于 ${revisionTime(withdrawal.withdrawn_at)} 在另一次修改中删除`,
+      '删除人：书音',
       '理由：不属于此条目',
       '说明：新增中文简介逐句对应轻小说第一卷简介，而非漫画系列原文简介。',
       '与之矛盾的来源：https://www.kadokawa.co.jp/product/322306000868/',
@@ -68,8 +68,8 @@ describe('WikiDiffWithdrawal', () => {
     })
 
     expect(wrapper.findAll('p').map(line => line.text())).toEqual([
-      `已于 ${revisionTime(withdrawal.withdrawn_at)} 在另一次修改中作废`,
-      '作废人：书音',
+      `已于 ${revisionTime(withdrawal.withdrawn_at)} 在另一次修改中删除`,
+      '删除人：书音',
     ])
   })
 })
@@ -82,11 +82,11 @@ describe('WikiChangesItem', () => {
     })
 
   it('marks an edit of mine whose values were withdrawn later with how many', () => {
-    expect(render({ withdrawn: 2 }).text()).toContain('其中 2 个值已被作废')
+    expect(render({ withdrawn: 2 }).text()).toContain('其中 2 个值已被删除')
   })
 
   it('shows no mark when none of its values stays withdrawn or the list does not count them', () => {
-    expect(render({ withdrawn: 0 }).text()).not.toContain('已被作废')
-    expect(render({}).text()).not.toContain('已被作废')
+    expect(render({ withdrawn: 0 }).text()).not.toContain('已被删除')
+    expect(render({}).text()).not.toContain('已被删除')
   })
 })

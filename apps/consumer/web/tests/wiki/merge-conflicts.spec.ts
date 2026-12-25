@@ -182,7 +182,7 @@ describe('values a merge has to choose between', () => {
         }),
       },
     })
-    expect(wrapper.text()).toContain('佐藤梢的立绘作废')
+    expect(wrapper.text()).toContain('删除佐藤梢的立绘')
     expect(wrapper.text()).not.toContain('「」')
     wrapper.unmount()
   })

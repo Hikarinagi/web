@@ -4,8 +4,9 @@ import {
   emptyValue,
   type EntryDefinition,
   type EntryStatement,
+  type ValueDraft,
 } from '~/features/wiki/editor/draft'
-import { reviewCount, reviewOf } from '~/features/wiki/editor/review'
+import { reviewCount, reviewOf, statesFacts } from '~/features/wiki/editor/review'
 
 const statement = (fields: Partial<EntryStatement>): EntryStatement =>
   ({
@@ -61,5 +62,37 @@ describe('reviewOf', () => {
 
   it('shows nothing and counts nothing when the draft is back where it started', () => {
     expect(reviewCount(reviewOf(emptyDraft(), [game], definitions, index), emptyDraft())).toBe(0)
+  })
+})
+
+describe('statesFacts', () => {
+  const states = (change: (draft: ReturnType<typeof emptyDraft>) => void) => {
+    const draft = emptyDraft()
+    change(draft)
+    return statesFacts(reviewOf(draft, [game], definitions, index))
+  }
+  const picture = { ...emptyValue(), media } as unknown as ValueDraft
+
+  it('is about no fact when values are removed or images replaced, added or rated', () => {
+    expect(states(() => undefined)).toBe(false)
+    expect(states(draft => (draft.removed[1] = true))).toBe(false)
+    expect(states(draft => (draft.changed[9] = picture))).toBe(false)
+    expect(
+      states(draft =>
+        draft.added.push({ id: -1, entry: 5, property: 'SAMPLE_IMAGE', value: picture }),
+      ),
+    ).toBe(false)
+    expect(states(draft => (draft.rated[7] = { sexual: 2, violence: 0 }))).toBe(false)
+  })
+
+  it('is about a fact when any other value is added or changed', () => {
+    const site = { ...emptyValue(), text: 'https://example.com/new' }
+    expect(states(draft => (draft.changed[1] = site))).toBe(true)
+    expect(
+      states(draft => {
+        draft.changed[9] = picture
+        draft.added.push({ id: -1, entry: 5, property: 'WEBSITE', value: site })
+      }),
+    ).toBe(true)
   })
 })

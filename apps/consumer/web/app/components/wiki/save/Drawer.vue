@@ -1,7 +1,6 @@
 <script setup lang="ts">
   import {
     Button,
-    Callout,
     Checkbox,
     Drawer,
     Form,
@@ -17,6 +16,7 @@
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
   import { useSaveFlow, type EditResult } from '~/features/wiki/composables/useSaveFlow'
   import { problemsOf } from '~/features/wiki/editor/problems'
+  import { statesFacts } from '~/features/wiki/editor/review'
   import { saveSchema } from '~/features/wiki/schemas/save.schema'
 
   defineOptions({ name: 'WikiSaveDrawer' })
@@ -53,8 +53,8 @@
     url: editor.draft.value.basis.url,
   }))
   const stated = computed(() => {
-    const { created, added, changed } = editor.draft.value
-    return created.length > 0 || added.length > 0 || Object.keys(changed).length > 0
+    const { url, media } = editor.draft.value.basis
+    return url.length > 0 || media.length > 0 || statesFacts(editor.review.value)
   })
   const blocked = computed(
     () => problems.value.length > 0 || editor.issues.value.length > 0 || !editor.count.value,
@@ -126,11 +126,14 @@
                 @update:model-value="value => editor.note(String(value))"
               />
             </FormField>
-            <FormField v-if="stated" name="url" :label="t('common.basis')">
-              <Stack gap="sm">
-                <Callout>{{ t('wiki.save.basisHint') }}</Callout>
-                <WikiSaveBasis />
-              </Stack>
+            <FormField
+              v-if="stated"
+              name="url"
+              :label="t('common.basis')"
+              :description="t('wiki.save.basisHint')"
+              description-placement="control"
+            >
+              <WikiSaveBasis />
             </FormField>
           </Stack>
         </Form>

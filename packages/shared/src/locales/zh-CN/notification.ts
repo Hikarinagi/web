@@ -89,8 +89,8 @@ export const notification = {
       action: '如认为原修改无误，可在条目编辑页附上来源后重新填写。',
     },
     value_deprecated: {
-      one: '作废了你在条目「{entry}」添加的{count, plural, =1 {值} other { {count} 个值}}',
-      many: '作废了你在「{entry}」等 {entries} 个条目中添加的{count, plural, =1 {值} other { {count} 个值}}',
+      one: '删除了你在条目「{entry}」添加的{count, plural, =1 {值} other { {count} 个值}}',
+      many: '删除了你在「{entry}」等 {entries} 个条目中添加的{count, plural, =1 {值} other { {count} 个值}}',
       entry: '条目：{entry}',
       merged: '条目：{entry}（已并入「{merged_into}」）',
       value: '{property}「{value}」',
@@ -101,9 +101,9 @@ export const notification = {
       source: '与之矛盾的来源：{url}',
       excerpt: '摘录：「{excerpt}」',
       unlisted: '另有 {rest} 个值未列出，可在该次修改中查看。',
-      editor: '作废人：{editor}',
+      editor: '删除人：{editor}',
       note: '修改说明：{note}',
-      action: '如认为上述值无误，可在条目编辑页将其恢复，并附上来源。',
+      action: '如认为上述值无误，可在条目编辑页将其恢复。',
     },
   },
   epub: {

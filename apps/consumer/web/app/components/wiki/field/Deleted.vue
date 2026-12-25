@@ -37,8 +37,24 @@
       {{ t('wiki.field.deletedCount', { count: items.length }) }}
     </Button>
     <Stack v-if="open" gap="xs" class="border-l-2 border-line pl-3">
-      <Inline v-for="item in items" :key="item.id" gap="sm" align="baseline" :wrap="false">
-        <Text as="span" size="sm" tone="muted" class="min-w-0 line-through" truncate>
+      <Inline
+        v-for="item in items"
+        :key="item.id"
+        gap="sm"
+        :align="item.media ? 'center' : 'baseline'"
+        :wrap="false"
+      >
+        <HikariImage
+          v-if="item.media"
+          :src="item.media"
+          :alt="definition.label"
+          preset="small"
+          preview
+          :spoiler="false"
+          class="size-16 shrink-0 overflow-hidden rounded-sm opacity-60"
+          image-class="size-full object-cover"
+        />
+        <Text v-else as="span" size="sm" tone="muted" class="min-w-0 line-through" truncate>
           {{ describe(item) || t('wiki.field.blank') }}
         </Text>
         <Text v-if="item.deprecation_reason" as="span" size="xs" tone="faint" class="shrink-0">

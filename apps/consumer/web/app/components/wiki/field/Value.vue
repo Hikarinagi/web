@@ -1,6 +1,5 @@
 <script setup lang="ts">
-  import { Center, IconButton, Inline, Stack, Tag, Text } from '@hina-ui/vue'
-  import { Undo2 } from '@lucide/vue'
+  import { Center, Inline, Stack, Tag, Text } from '@hina-ui/vue'
   import type { ComponentPublicInstance } from 'vue'
   import { roleLabel } from '~/features/entry/role'
   import { ENTRY_EDITOR } from '~/features/wiki/composables/useEntryEditor'
@@ -14,7 +13,6 @@
   } from '~/features/wiki/editor/inputs'
   import type { WorkingValue } from '~/features/wiki/editor/working'
   import { spoilerLabel, type SpoilerLevel } from '~/features/wiki/spoiler'
-  import { valueText } from '~/features/wiki/value-text'
   import { LONG_PROPERTIES } from '~/features/wiki/values'
   import { cn } from '~/utils/cn'
 
@@ -148,25 +146,18 @@
       )
     "
   >
-    <Inline v-if="inactive" gap="sm" align="center" :wrap="false" class="min-h-9">
-      <Text size="sm" tone="muted" class="min-w-0 flex-1 truncate line-through">
-        {{
-          valueText({ ...item.value, property: definition.property }, type) || t('wiki.field.blank')
-        }}
-      </Text>
-      <Text v-if="item.state === 'moved_out' && moved" size="xs" tone="muted" class="shrink-0">
-        {{ t('wiki.field.movedTo', { name: moved }) }}
-      </Text>
-      <IconButton
-        :label="t('common.restore')"
-        variant="ghost"
-        tone="neutral"
-        size="sm"
-        @click="editor.revert(item.id)"
-      >
-        <Undo2 />
-      </IconButton>
-    </Inline>
+    <WikiFieldRemoved
+      v-if="inactive"
+      :item="item"
+      :definition="definition"
+      :type="type"
+      :label="label"
+      :moved="item.state === 'moved_out' ? moved : null"
+      :card="card"
+      :ratio="ratio"
+      :contain="contain"
+      @restore="editor.revert(item.id)"
+    />
     <Inline v-else gap="xs" align="start" :wrap="false">
       <Stack class="@container min-w-0 flex-1">
         <WikiFieldEntry

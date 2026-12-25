@@ -8,7 +8,7 @@ export const editSummary = {
   recite: '更改{subject}的来源',
   modify: '更改{subject}',
   qualify: '更改{subject}的限定',
-  withdraw: '作废{subject}',
+  withdraw: '删除{subject}',
   reinstate: '恢复{subject}',
   relocate: '将{property}移至另一条目',
   rate: '将图片的分级定为色情 {sexual}、暴力 {violence}',

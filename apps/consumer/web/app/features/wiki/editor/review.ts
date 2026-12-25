@@ -81,6 +81,15 @@ export function castOrderRows(groups: ReviewGroup[], root: EntryType | undefined
   )
 }
 
+export const statesFacts = (groups: ReviewGroup[]): boolean =>
+  groups.some(
+    group =>
+      group.created ||
+      group.rows.some(
+        row => (row.state === 'added' || row.state === 'changed') && row.shape !== 'image',
+      ),
+  )
+
 export function reviewCount(groups: ReviewGroup[], draft: EditorDraft, root?: EntryType): number {
   const orders = castOrderRows(groups, root).length
   return (

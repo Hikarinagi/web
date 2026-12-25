@@ -115,7 +115,7 @@ export const validation = {
     merge_mismatch:
       '这两个条目无法合并。只能合并同一类别的两个在用条目，或同一对象分别记成的人物与组织；注明了某一项的，先把两边这一项改为指向同一条目，再合并',
     merge_target:
-      '有值指向被并入的条目，而这一项只能指向另一类条目，合并后会指错类别；先改正或作废这个值，再合并',
+      '有值指向被并入的条目，而这一项只能指向另一类条目，合并后会指错类别；先改正或删除这个值，再合并',
     merge_conflict: '两个条目在这一项上的值不同，且都有核验通过的来源，需要选定保留其中一个',
     character_without_appearance: '新建的角色需要至少有一个出场角色',
     basis_required: '新建游戏或系列需要附上依据网址或截图',
@@ -139,9 +139,9 @@ export const validation = {
     contradicting_citation: '与之矛盾的来源只能在作废时附上',
     appearance_work_import: '这个出场角色的其他值带有导入的来源，需要逐项处理后才能改到另一部作品',
     import_citation: '无法添加导入来源',
-    deprecated: '这个值已作废，需要先恢复',
-    already_deprecated: '这个值已经作废',
-    not_deprecated: '这个值未作废，无需恢复',
+    deprecated: '这个值已删除，需要先恢复',
+    already_deprecated: '这个值已经删除',
+    not_deprecated: '这个值未删除，无需恢复',
     transfer_shape: '目标条目的这一项格式不同，无法挪过去',
     transfer_self: '无法挪到原来所在的条目',
     not_transferable: '结构性的值无法直接挪到其他条目',
