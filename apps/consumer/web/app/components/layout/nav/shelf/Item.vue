@@ -16,7 +16,7 @@
   <Stack
     v-if="placement === 'panel'"
     gap="none"
-    :class="cn('rounded-xl', active ? 'bg-accent-soft' : 'bg-subtle')"
+    :class="cn('rounded-xl contain-inline-size', active ? 'bg-accent-soft' : 'bg-subtle')"
   >
     <NavigationMenuLink as-child :active="active" class="rounded-xl px-3">
       <NuxtLink :to="to">

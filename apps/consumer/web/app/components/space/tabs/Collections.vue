@@ -23,7 +23,7 @@
 </script>
 
 <template>
-  <Stack gap="md" class="pt-2">
+  <Stack gap="md">
     <Inline v-if="collections.length || isSelf" gap="sm" justify="between">
       <Text size="sm" tone="muted">
         {{ t('space.collections.count', { count: collections.length }) }}

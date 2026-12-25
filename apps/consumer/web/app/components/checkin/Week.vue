@@ -31,7 +31,10 @@
       :key="run.start"
       gap="none"
       class="row-start-2 rounded-full bg-accent-soft"
-      :style="{ gridColumn: `${run.start + 1} / span ${run.length}` }"
+      :style="{
+        gridColumn: `${run.start + 1} / span ${run.length}`,
+        marginInline: `calc(${50 / run.length}% - var(--spacing) * 4)`,
+      }"
       aria-hidden="true"
     />
     <Center

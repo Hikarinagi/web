@@ -18,5 +18,5 @@
 </script>
 
 <template>
-  <FeedList :source="source" class="-mt-4.5" />
+  <FeedList :source="source" class="max-lg:-mt-4.5" />
 </template>

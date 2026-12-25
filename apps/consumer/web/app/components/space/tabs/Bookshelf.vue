@@ -30,7 +30,7 @@
 </script>
 
 <template>
-  <Stack gap="lg" class="pt-2">
+  <Stack gap="lg">
     <SegmentedControl
       :model-value="bookshelf.shelf"
       :options="SHELF_OPTIONS"

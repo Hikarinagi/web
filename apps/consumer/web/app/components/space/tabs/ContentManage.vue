@@ -31,7 +31,7 @@
 </script>
 
 <template>
-  <Stack gap="md" class="pt-2">
+  <Stack gap="md">
     <Inline gap="sm" justify="between" class="sm:flex-nowrap">
       <Inline gap="sm" class="min-w-0 sm:flex-1 sm:flex-nowrap">
         <Select

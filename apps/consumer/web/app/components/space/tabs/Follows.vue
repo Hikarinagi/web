@@ -93,7 +93,7 @@
 </script>
 
 <template>
-  <Stack gap="md" class="pt-2">
+  <Stack gap="md">
     <Inline gap="sm">
       <Chip
         v-for="tab in tabs"

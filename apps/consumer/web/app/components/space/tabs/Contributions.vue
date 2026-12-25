@@ -47,7 +47,7 @@
 </script>
 
 <template>
-  <Stack gap="md" class="pt-2">
+  <Stack gap="md">
     <Inline v-if="chips.length > 1" gap="sm">
       <Chip
         v-for="c in chips"
