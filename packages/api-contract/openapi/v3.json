@@ -5670,12 +5670,12 @@
             ]
           },
           "click_rate": {
-            "description": "Clicks per impression of all its flights, first visits left out; null without impressions",
+            "description": "Clicks per impression of all its flights, crawlers left out; null without impressions",
             "nullable": true,
             "type": "number"
           },
           "clicks": {
-            "description": "Clicks of all its flights, redirected and reported, first visits left out",
+            "description": "Clicks of all its flights, redirected and reported, crawlers left out",
             "type": "number"
           },
           "created_at": {
@@ -5731,7 +5731,7 @@
             "type": "string"
           },
           "viewables": {
-            "description": "Viewable impressions of all its flights, first visits left out",
+            "description": "Viewable impressions of all its flights, crawlers left out",
             "type": "number"
           }
         },
@@ -5965,14 +5965,14 @@
           "dismissals": {
             "type": "number"
           },
-          "first_clicks": {
+          "filtered_clicks": {
             "type": "number"
           },
-          "first_impressions": {
-            "description": "Impressions on the first page of a visit, kept out of billing",
+          "filtered_impressions": {
+            "description": "Impressions taken as crawler traffic and kept out of billing; days from before crawlers were told apart hold every impression on the first page of a visit",
             "type": "number"
           },
-          "first_viewables": {
+          "filtered_viewables": {
             "type": "number"
           },
           "impressions": {
@@ -6009,9 +6009,9 @@
           "clicks",
           "reported_clicks",
           "dismissals",
-          "first_impressions",
-          "first_viewables",
-          "first_clicks",
+          "filtered_impressions",
+          "filtered_viewables",
+          "filtered_clicks",
           "viewers"
         ],
         "type": "object"
@@ -6057,12 +6057,12 @@
             "type": "array"
           },
           "click_rate": {
-            "description": "Clicks per impression over the last 28 days; null without impressions",
+            "description": "Clicks per impression over the last 28 full days, crawlers left out; null without impressions",
             "nullable": true,
             "type": "number"
           },
           "daily_viewables": {
-            "description": "Times a day over the last 28 days that the place of the first ad of the slot was seen by a returning visitor, whether an ad was there or not, averaged over the days with data; null without data",
+            "description": "Times a day over the last 28 full days that the place of the first ad of the slot was seen, whether an ad was there or not, crawlers left out, averaged over the days with data; null without data",
             "nullable": true,
             "type": "number"
           },
@@ -6101,7 +6101,7 @@
             "type": "array"
           },
           "stat_days": {
-            "description": "Days of the last 28 that have data behind daily_viewables; null without data",
+            "description": "Days of the last 28 full ones that have data behind daily_viewables; null without data",
             "nullable": true,
             "type": "number"
           }
@@ -40486,6 +40486,15 @@
           "connection_limit": {
             "type": "number"
           },
+          "crowd_addresses": {
+            "type": "number"
+          },
+          "crowd_devices": {
+            "type": "number"
+          },
+          "crowd_known_percent": {
+            "type": "number"
+          },
           "hit_quiet_days": {
             "type": "number"
           },
@@ -40510,6 +40519,9 @@
           "identifier_ip4_days",
           "hit_quiet_days",
           "connection_limit",
+          "crowd_addresses",
+          "crowd_devices",
+          "crowd_known_percent",
           "major_email_domains",
           "promotion"
         ],
@@ -40521,6 +40533,24 @@
             "description": "Most live connections a person may hold at once, across all of its accounts and every realtime and workbench channel; a connection over it is refused",
             "maximum": 1000,
             "minimum": 1,
+            "type": "number"
+          },
+          "crowd_addresses": {
+            "description": "Addresses one browser fingerprint must come from within 7 days before it can be taken as a crawler",
+            "maximum": 100000,
+            "minimum": 2,
+            "type": "number"
+          },
+          "crowd_devices": {
+            "description": "Devices one network must hold within 7 days before it can be taken as a crawler; a network is a /16 of IPv4 or a /32 of IPv6",
+            "maximum": 100000,
+            "minimum": 2,
+            "type": "number"
+          },
+          "crowd_known_percent": {
+            "description": "Share, in percent from 0 to 100, of the devices of a fingerprint or network that have signed in or come on two days, below which it is taken as a crawler and the ads its guests see are filtered out of the counts; 0 takes none",
+            "maximum": 100,
+            "minimum": 0,
             "type": "number"
           },
           "hit_quiet_days": {
@@ -40565,6 +40595,9 @@
           "identifier_ip4_days",
           "hit_quiet_days",
           "connection_limit",
+          "crowd_addresses",
+          "crowd_devices",
+          "crowd_known_percent",
           "major_email_domains"
         ],
         "type": "object"
@@ -61692,7 +61725,7 @@
             "type": "array"
           },
           "visitor": {
-            "description": "Visitor ID of a guest, to remember a dismissal made on a first visit",
+            "description": "Visitor ID of a guest, taken as the viewer of an ad that was placed before the visitor had one",
             "type": "string"
           }
         },

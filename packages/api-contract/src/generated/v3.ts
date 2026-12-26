@@ -18294,9 +18294,9 @@ export interface components {
             /** @description Contract amount as a decimal string */
             amount: string | null;
             billing: components["schemas"]["PromoBilling"];
-            /** @description Clicks per impression of all its flights, first visits left out; null without impressions */
+            /** @description Clicks per impression of all its flights, crawlers left out; null without impressions */
             click_rate: number | null;
-            /** @description Clicks of all its flights, redirected and reported, first visits left out */
+            /** @description Clicks of all its flights, redirected and reported, crawlers left out */
             clicks: number;
             /** Format: date-time */
             created_at: string;
@@ -18319,7 +18319,7 @@ export interface components {
             status: components["schemas"]["PromoCampaignStatus"];
             /** Format: date-time */
             updated_at: string;
-            /** @description Viewable impressions of all its flights, first visits left out */
+            /** @description Viewable impressions of all its flights, crawlers left out */
             viewables: number;
         };
         AdminPromoCreativeDto: {
@@ -18378,10 +18378,10 @@ export interface components {
             clicks: number;
             decisions: number;
             dismissals: number;
-            first_clicks: number;
-            /** @description Impressions on the first page of a visit, kept out of billing */
-            first_impressions: number;
-            first_viewables: number;
+            filtered_clicks: number;
+            /** @description Impressions taken as crawler traffic and kept out of billing; days from before crawlers were told apart hold every impression on the first page of a visit */
+            filtered_impressions: number;
+            filtered_viewables: number;
             impressions: number;
             /** @description The day, flight id, creative id, slot or platform of the row */
             key: string;
@@ -18404,9 +18404,9 @@ export interface components {
         };
         AdminPromoSlotDto: {
             assets: components["schemas"]["AdminPromoSlotAssetDto"][];
-            /** @description Clicks per impression over the last 28 days; null without impressions */
+            /** @description Clicks per impression over the last 28 full days, crawlers left out; null without impressions */
             click_rate: number | null;
-            /** @description Times a day over the last 28 days that the place of the first ad of the slot was seen by a returning visitor, whether an ad was there or not, averaged over the days with data; null without data */
+            /** @description Times a day over the last 28 full days that the place of the first ad of the slot was seen, whether an ad was there or not, crawlers left out, averaged over the days with data; null without data */
             daily_viewables: number | null;
             format: components["schemas"]["PromoFormat"];
             key: components["schemas"]["PromoSlotKey"];
@@ -18416,7 +18416,7 @@ export interface components {
             /** @description Path of the page that carries it, with {id} for a work page */
             page: string;
             platforms: components["schemas"]["PromoPlatform"][];
-            /** @description Days of the last 28 that have data behind daily_viewables; null without data */
+            /** @description Days of the last 28 full ones that have data behind daily_viewables; null without data */
             stat_days: number | null;
         };
         AdminPromoSlotLinesDto: {
@@ -27529,6 +27529,9 @@ export interface components {
         };
         IntegritySettingsDto: {
             connection_limit: number;
+            crowd_addresses: number;
+            crowd_devices: number;
+            crowd_known_percent: number;
             hit_quiet_days: number;
             identifier_ip4_days: number;
             major_email_domains: string[];
@@ -27538,6 +27541,12 @@ export interface components {
         IntegritySettingsUpdateDto: {
             /** @description Most live connections a person may hold at once, across all of its accounts and every realtime and workbench channel; a connection over it is refused */
             connection_limit: number;
+            /** @description Addresses one browser fingerprint must come from within 7 days before it can be taken as a crawler */
+            crowd_addresses: number;
+            /** @description Devices one network must hold within 7 days before it can be taken as a crawler; a network is a /16 of IPv4 or a /32 of IPv6 */
+            crowd_devices: number;
+            /** @description Share, in percent from 0 to 100, of the devices of a fingerprint or network that have signed in or come on two days, below which it is taken as a crawler and the ads its guests see are filtered out of the counts; 0 takes none */
+            crowd_known_percent: number;
             /** @description Days during which a repeated finding of the same rule and subject folds into the latest hit instead of opening a new one */
             hit_quiet_days: number;
             /** @description Days a public IPv4 address stays recorded for an account after it was last seen */
@@ -33091,7 +33100,7 @@ export interface components {
         };
         PromoEventsDto: {
             events: components["schemas"]["PromoEventDto"][];
-            /** @description Visitor ID of a guest, to remember a dismissal made on a first visit */
+            /** @description Visitor ID of a guest, taken as the viewer of an ad that was placed before the visitor had one */
             visitor?: string;
         };
         PromoFillDto: {

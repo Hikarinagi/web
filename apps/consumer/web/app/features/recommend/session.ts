@@ -21,27 +21,13 @@ function write(storage: Storage, key: string, value: string) {
   }
 }
 
-let fresh = false
-
 export function visitorId(): string | undefined {
   const stored = read(localStorage, VISITOR_KEY)
-  if (!stored) {
-    write(localStorage, VISITOR_KEY, crypto.randomUUID())
-    fresh = true
-  }
+  if (!stored) write(localStorage, VISITOR_KEY, crypto.randomUUID())
   const id = stored ?? read(localStorage, VISITOR_KEY) ?? undefined
   if (id && !document.cookie.includes(`${VISITOR_COOKIE}=${id}`))
     document.cookie = `${VISITOR_COOKIE}=${id}; path=/; max-age=31536000; samesite=lax`
   return id
-}
-
-export function knownVisitor(): string | undefined {
-  const id = visitorId()
-  return fresh ? undefined : id
-}
-
-export function settleVisitor() {
-  fresh = false
 }
 
 function recentKey(kind: RecommendKind) {

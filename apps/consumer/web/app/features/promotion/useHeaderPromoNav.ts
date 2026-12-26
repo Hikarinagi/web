@@ -1,7 +1,7 @@
-import { knownVisitor } from '~/features/recommend/session'
+import { visitorId } from '~/features/recommend/session'
 
 export function useHeaderPromoNav() {
-  const visitor = import.meta.client ? knownVisitor() : undefined
+  const visitor = import.meta.client ? visitorId() : undefined
   const preview = usePromoPreview()
   const { data } = useHikariApiData('/api/v3/promotions/placements', {
     key: 'promo-nav',

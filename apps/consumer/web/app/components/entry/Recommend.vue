@@ -4,12 +4,7 @@
   import type { ComponentPublicInstance } from 'vue'
   import { usePromoView } from '~/features/promotion/composables/usePromoView'
   import { fillAt, type PromoFill } from '~/features/promotion/placement'
-  import {
-    knownVisitor,
-    markRecommended,
-    recentWorks,
-    visitorId,
-  } from '~/features/recommend/session'
+  import { markRecommended, recentWorks, visitorId } from '~/features/recommend/session'
   import type { RecommendKind } from '~/features/recommend/session'
   import type { HikariImageSource } from '~/utils/media/image'
 
@@ -64,7 +59,7 @@
     const placements = await hikariRequest('/api/v3/promotions/placements', {
       query: {
         slots: [slot],
-        visitor: knownVisitor(),
+        visitor: visitorId(),
         ...(preview.value ? { preview: preview.value } : {}),
       },
       toast: false,

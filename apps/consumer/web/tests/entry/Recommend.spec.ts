@@ -137,7 +137,7 @@ describe('EntryRecommend', () => {
     expect(reported()).toEqual([{ token: 's'.repeat(22), type: 'IMPRESSION' }])
   })
 
-  it('asks for the ads of a first visit without the visitor id its recommendations use', async () => {
+  it('asks for the ads of a first visit with the visitor id its recommendations use', async () => {
     localStorage.clear()
     pages = [batch(1, 3, null)]
     placement = { slot: 'GALGAME_DETAIL_FEED', token: 's'.repeat(22), fills: [] }
@@ -150,8 +150,9 @@ describe('EntryRecommend', () => {
           { query: { visitor?: string } },
         ]
       )[1].query
-    expect(query('/api/v3/galgames/{id}/recommendations').visitor).toMatch(/^[0-9a-f-]{36}$/)
-    expect(query('/api/v3/promotions/placements').visitor).toBeUndefined()
+    const { visitor } = query('/api/v3/galgames/{id}/recommendations')
+    expect(visitor).toMatch(/^[0-9a-f-]{36}$/)
+    expect(query('/api/v3/promotions/placements').visitor).toBe(visitor)
   })
 
   it('reports the place of the slot through the first banner when an ad takes it', async () => {
