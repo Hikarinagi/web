@@ -220,7 +220,7 @@ importers:
         version: 0.8.4
       markdown-it:
         specifier: ^15.0.2
-        version: 15.2.1
+        version: 15.2.2
       motion-v:
         specifier: ^2.2.1
         version: 2.15.0(@vueuse/core@12.8.2(typescript@6.0.3))(vue@3.5.48(typescript@6.0.3))
@@ -6586,8 +6586,8 @@ packages:
   makeerror@1.0.12:
     resolution: {integrity: sha512-JmqCvUhmt43madlpFzG4BQzG2Z3m6tvQDNKdClZnO3VbIudJYmxsT0FNJMeiB2+JTSlTQTSbU8QdesVmwJcmLg==}
 
-  markdown-it@15.2.1:
-    resolution: {integrity: sha512-PCYTS+RkUhupN3irJZ6xM2abuE0cBdG+Ppyxf+UTOd6t5m4zCS+iBcy2tkOSPmSxcpYRR7VvdIKP1HIf23GbrQ==}
+  markdown-it@15.2.2:
+    resolution: {integrity: sha512-pGN/uzpFJntXypDJ9SCeQaeDqppePXLyoXEjLWG1d0M5HEkMWCXyAG41SDoWZN80alIzb7HnbURo4ixRWiV32A==}
     hasBin: true
 
   markdown-table@3.1.0:
@@ -6786,8 +6786,8 @@ packages:
     resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
     engines: {node: 18 || 20 || >=22}
 
-  minimatch@11.0.27:
-    resolution: {integrity: sha512-HQaSFmoT5Cy7s1cXEk2XeYHHywac41rzs7TKboATQgUyaXmgEt+V+MEBknUdMkDTSaEdjUm4UPmOCrWUafR9/Q==}
+  minimatch@11.0.28:
+    resolution: {integrity: sha512-jtXG/cRrI1RoEbBqbbMYLA/+rXk52vFbsbo5wW4+YnBnUwhQHbVT0/mPgdfwTlKq2m2MGRrWKELY/UomAaL0VQ==}
     engines: {node: 20 || >=22}
 
   minimatch@3.1.5:
@@ -6921,8 +6921,8 @@ packages:
       encoding:
         optional: true
 
-  node-forge@1.4.5:
-    resolution: {integrity: sha512-z5BfO63F15VDXH2JaidFCClCyILPNIKoy1IewBTLXecAmQGNsSGbepQR+jOpam3QXvs94vj1VP6j6i4QtOojmA==}
+  node-forge@1.4.6:
+    resolution: {integrity: sha512-TfSckJ2cQVc0278DYavJwgd0CZPs7RJQa+2C4djhAgfkw7WFUnSN6XxappCOylq55VBJKKI+7sHM5IdolkXjDg==}
     engines: {node: '>= 6.13.0'}
 
   node-gyp-build-optional-packages@5.2.2:
@@ -8565,8 +8565,8 @@ packages:
   uqr@0.1.3:
     resolution: {integrity: sha512-0rjE8iEJe4YmT9TOhwsZtqCMRLc5DXZUI2UEYUUg63ikBkqqE5EYWaI0etFe/5KUcmcYwLih2RND1kq+hrUJXA==}
 
-  uri-js-replace@1.0.3:
-    resolution: {integrity: sha512-MMvVPvWo7I8nHX2Qn3+cji4YPAvEqBKjBoUqt7Z0RpE5hLdDpRLqaNfJtTwf56m40EQt2fJfptnrQdL2LXR99A==}
+  uri-js-replace@1.0.4:
+    resolution: {integrity: sha512-vSfC0WSGtFZHsdDHhBdJ3tACMsak+mu374Z4PKhgNvKPL+nxTcG7V6wwKfx1bRimd7NFRA4nJEypFgigdPq0YA==}
 
   uri-js@4.4.1:
     resolution: {integrity: sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg==}
@@ -9670,7 +9670,7 @@ snapshots:
       '@opentelemetry/core': 3.2.0(@opentelemetry/api@1.10.0)
       '@opentelemetry/instrumentation': 0.301.2(@opentelemetry/api@1.10.0)
       '@opentelemetry/semantic-conventions': 1.45.0
-      minimatch: 11.0.27
+      minimatch: 11.0.28
     transitivePeerDependencies:
       - supports-color
 
@@ -10442,7 +10442,7 @@ snapshots:
       micromark-util-sanitize-uri: 2.0.1
       micromatch: 4.0.8
       minimark: 0.2.0
-      minimatch: 11.0.27
+      minimatch: 11.0.28
       nuxt-component-meta: 0.19.0(@nuxt/schema@4.7.1)(@oxc-project/types@0.164.0)(confbox@0.3.2)(dotenv@17.4.2)(esbuild@0.27.7)(giget@3.3.2)(rolldown@1.3.4)(rollup@4.71.1)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.27.7)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       nypm: 0.6.12
       ohash: 2.0.12
@@ -12335,7 +12335,7 @@ snapshots:
       fast-deep-equal: 3.1.5
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
-      uri-js-replace: 1.0.3
+      uri-js-replace: 1.0.4
 
   '@redocly/config@0.22.0': {}
 
@@ -13277,7 +13277,7 @@ snapshots:
       '@typescript-eslint/types': 8.77.0
       '@typescript-eslint/visitor-keys': 8.77.0
       debug: 4.4.3(supports-color@10.2.2)
-      minimatch: 11.0.27
+      minimatch: 11.0.28
       semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@6.0.3)
@@ -14836,7 +14836,7 @@ snapshots:
       eslint: 9.39.5(jiti@2.7.0)
       eslint-import-context: 0.2.2(@typescript-eslint/utils@8.77.0(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3))(unrs-resolver@1.13.0)
       is-glob: 4.0.3
-      minimatch: 11.0.27
+      minimatch: 11.0.28
       semver: 7.8.6
       stable-hash-x: 0.2.0
       unrs-resolver: 1.13.0
@@ -15327,7 +15327,7 @@ snapshots:
 
   glob@14.0.9:
     dependencies:
-      minimatch: 11.0.27
+      minimatch: 11.0.28
       minipass: 7.1.3
       path-scurry: 3.0.3
 
@@ -16506,7 +16506,7 @@ snapshots:
       h3: 1.15.11
       http-shutdown: 1.2.2
       jiti: 2.7.0
-      node-forge: 1.4.5
+      node-forge: 1.4.6
       pathe: 2.0.3
       std-env: 4.3.0
       tinyclip: 0.1.15
@@ -16598,7 +16598,7 @@ snapshots:
     dependencies:
       tmpl: 1.0.5
 
-  markdown-it@15.2.1:
+  markdown-it@15.2.2:
     dependencies:
       argparse: 3.0.5
       entities: 8.1.0
@@ -16976,7 +16976,7 @@ snapshots:
     dependencies:
       brace-expansion: 5.1.6
 
-  minimatch@11.0.27:
+  minimatch@11.0.28:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.13
       brace-expansion: 5.1.6
@@ -17335,7 +17335,7 @@ snapshots:
     dependencies:
       whatwg-url: 5.0.0
 
-  node-forge@1.4.5: {}
+  node-forge@1.4.6: {}
 
   node-gyp-build-optional-packages@5.2.2:
     dependencies:
@@ -19802,7 +19802,7 @@ snapshots:
 
   uqr@0.1.3: {}
 
-  uri-js-replace@1.0.3: {}
+  uri-js-replace@1.0.4: {}
 
   uri-js@4.4.1:
     dependencies:

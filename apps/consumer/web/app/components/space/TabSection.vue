@@ -34,23 +34,25 @@
   })
 
   watch(
-    () => [route.query.tab, route.query.shelf],
+    () => [route.query.tab, route.query.shelf, route.query.view],
     () => {
       if (syncingTabRoute) return
       const next = readRouteState()
-      if (next.tab !== tabPage.value.active_tab || !sameShelf(next.tab, next.shelf)) {
+      if (next.tab !== tabPage.value.active_tab || !sameShelf(next)) {
         void loadTab(next.tab, false)
       }
     },
   )
 
-  function sameShelf(tab: SpaceTabKey, shelf: string | null) {
-    if (tab !== 'bookshelf' || !shelf) return true
-    return shelf === tabPage.value.bookshelf?.shelf
+  function sameShelf({ tab, shelf, view }: ReturnType<typeof readRouteState>) {
+    const { bookshelf, history } = tabPage.value
+    if (tab === 'history') return !shelf || shelf === history?.shelf
+    if (tab !== 'bookshelf') return true
+    return (!shelf || shelf === bookshelf?.shelf) && view === bookshelf?.view
   }
 
   async function loadTab(next: SpaceTabKey, syncRoute: boolean) {
-    if (next === tabPage.value.active_tab && sameShelf(next, readRouteState().shelf)) {
+    if (next === tabPage.value.active_tab && sameShelf({ ...readRouteState(), tab: next })) {
       if (syncRoute) await replaceTab(next)
       return
     }
@@ -58,7 +60,15 @@
     const seq = ++requestSeq
     const current = readRouteState()
     pendingRoute.value = syncRoute
-      ? { ...current, page: 1, tab: next, list: 'following', work: 'all', status: 'all' }
+      ? {
+          ...current,
+          page: 1,
+          tab: next,
+          view: 'going',
+          list: 'following',
+          work: 'all',
+          status: 'all',
+        }
       : { ...current, tab: next }
     await nuxtApp.callHook('page:loading:start')
     try {
@@ -89,6 +99,7 @@
           list: undefined,
           work: undefined,
           status: undefined,
+          view: undefined,
           tab: tab === 'feed' ? undefined : tab,
         },
       })
@@ -113,6 +124,7 @@
       producers: data.producers,
       people: data.people,
       bookshelf: data.bookshelf,
+      history: data.history,
     }
   }
 </script>

@@ -114,7 +114,6 @@ export default {
     loadFailed: '这一页加载失败了',
     limited: '已达到漫画阅读上限',
     limitedUntil: '预计 {time} 恢复',
-    marked: '已标记在看',
     opening: '正在打开 {label}',
     loginGate: '登录后继续阅读',
     pager: {
@@ -134,7 +133,6 @@ export default {
       turn: '翻页继续',
       loginNext: '登录后阅读下一{noun}',
       continueChapters: '在单话中继续',
-      mark: '在看这部？标记一下，更新你的状态',
     },
     settings: {
       direction: '翻页方向',

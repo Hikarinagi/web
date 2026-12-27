@@ -12,7 +12,7 @@
 
   const props = defineProps<{ data: LightNovelVolumeReaderPageData }>()
 
-  const { end } = useReader()
+  const { end, shelf } = useReader()
   const { open } = end
   const composer = usePostComposerDialog()
   const { t } = useLocaleText()
@@ -91,6 +91,7 @@
           <LightNovelReaderEndSummary :data="data" />
           <LightNovelReaderEndNext :data="data" />
           <Inline gap="sm">
+            <ShelfButton :shelf="shelf.shelf" />
             <Button variant="outline" tone="neutral" @click="discuss">
               <template #icon><MessageSquare aria-hidden="true" /></template>
               {{ t('lightNovelReader.end.discuss') }}

@@ -4,7 +4,7 @@ import { definePageBffHandler } from '../../../../utils/page-bff'
 
 async function readerState(event: H3Event, volumeId: number, seriesId: number) {
   try {
-    const [settings, state, progress] = await Promise.all([
+    const [settings, state, progress, my_rate] = await Promise.all([
       fetchBackendData(event, '/api/v3/reader/settings'),
       fetchBackendData(event, '/api/v3/reader/volumes/{volume_id}/state', {
         path: { volume_id: volumeId },
@@ -12,8 +12,9 @@ async function readerState(event: H3Event, volumeId: number, seriesId: number) {
       fetchBackendData(event, '/api/v3/reader/light-novels/{light_novel_id}/progress', {
         path: { light_novel_id: seriesId },
       }),
+      fetchBackendData(event, '/api/v3/light-novels/{id}/rate', { path: { id: seriesId } }),
     ])
-    return { settings, state, progress }
+    return { settings, state, progress, my_rate }
   } catch (error) {
     if (isBackendApiError(error) && error.status === 401) return null
     throw error

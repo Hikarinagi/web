@@ -12,15 +12,24 @@ export type SpaceFollowPage = ApiData<'/api/v3/user/{id}/following', 'get'>
 export type SpaceFollowedPage = ApiData<'/api/v3/user/me/following/people', 'get'>
 export type SpaceGalgameFavoritePage = ApiData<'/api/v3/user/{id}/favorite/galgames', 'get'>
 export type SpaceLightNovelFavoritePage = ApiData<'/api/v3/user/{id}/favorite/lightnovels', 'get'>
-export type SpaceBookshelfPage = ApiData<'/api/v3/reader/me/reading', 'get'>
-export type SpaceBookshelfItem = ApiData<'/api/v3/reader/me/reading', 'get'>['items'][number]
+export type SpaceBookshelfPage = ApiData<'/api/v3/reader/me/shelf', 'get'>
+export type SpaceBookshelfItem = ApiData<'/api/v3/reader/me/shelf', 'get'>['items'][number]
 export type SpaceReadingStats = ApiData<'/api/v3/reader/me/stats', 'get'>
-export type SpaceMangaShelfPage = ApiData<'/api/v3/reader/me/manga/reading', 'get'>
-export type SpaceMangaShelfItem = ApiData<'/api/v3/reader/me/manga/reading', 'get'>['items'][number]
-export type SpaceMangaReadingStats = ApiData<'/api/v3/reader/me/manga/stats', 'get'>
-export type SpaceBookshelfTabData =
-  | { shelf: 'novel'; list: SpaceBookshelfPage; stats: SpaceReadingStats }
-  | { shelf: 'manga'; list: SpaceMangaShelfPage; stats: SpaceMangaReadingStats }
+export type SpaceMangaShelfPage = ApiData<'/api/v3/reader/me/manga/shelf', 'get'>
+export type SpaceMangaShelfItem = ApiData<'/api/v3/reader/me/manga/shelf', 'get'>['items'][number]
+export type SpaceShelfCounts = ApiData<'/api/v3/reader/me/shelf/counts', 'get'>
+export interface SpaceBookshelfTabData {
+  shelf: BookshelfShelfKey
+  view: BookshelfViewKey
+  list: SpaceBookshelfPage | SpaceMangaShelfPage
+  counts: SpaceShelfCounts
+  loose: (SpaceBookshelfItem | SpaceMangaShelfItem)[]
+}
+export interface SpaceHistoryTabData {
+  shelf: BookshelfShelfKey
+  list: SpaceBookshelfPage | SpaceMangaShelfPage
+  stats: SpaceReadingStats | null
+}
 export type FavoriteCollectionListItem = ApiData<'/api/v3/favorite-collections', 'get'>[number]
 export type SpaceCollectionCard = FavoriteCollectionListItem & {
   cover_previews: HikariImageSource[]
@@ -55,7 +64,8 @@ export const SPACE_FAVORITE_PAGE_SIZE = 12
 export const SPACE_COLLECTION_ITEM_PAGE_SIZE = 24
 export const SPACE_CONTRIBUTION_PAGE_SIZE = 12
 export const SPACE_FOLLOW_PAGE_SIZE = 12
-export const SPACE_BOOKSHELF_PAGE_SIZE = 12
+export const SPACE_BOOKSHELF_PAGE_SIZE = 24
+export const SPACE_HISTORY_PAGE_SIZE = 20
 
 export const MANAGED_STATUS_FILTERS = [
   { key: 'all', label: 'common.all', tone: 'neutral' },
@@ -100,7 +110,8 @@ export const SPACE_TABS = [
   selfHidden?: boolean
 }[]
 
-export type SpaceTabKey = (typeof SPACE_TABS)[number]['key']
+export type SpaceMenuKey = (typeof SPACE_TABS)[number]['key']
+export type SpaceTabKey = SpaceMenuKey | 'history'
 
 export const SPACE_FOLLOW_LISTS = ['following', 'producers', 'people', 'followers'] as const
 
@@ -110,6 +121,7 @@ export const SPACE_WIDE_TABS: ReadonlySet<SpaceTabKey> = new Set([
   'my-posts',
   'my-articles',
   'bookshelf',
+  'history',
 ])
 
 export const BOOKSHELF_SHELVES = [
@@ -119,13 +131,18 @@ export const BOOKSHELF_SHELVES = [
 
 export type BookshelfShelfKey = (typeof BOOKSHELF_SHELVES)[number]['key']
 
-export const BOOKSHELF_STATUS_FILTERS = [
-  { key: 'all', label: 'common.all' },
-  { key: 'reading', label: 'common.reading' },
-  { key: 'finished', label: 'space.bookshelf.status.finished' },
-] as const satisfies readonly { key: string; label: MessageKey }[]
+export const BOOKSHELF_VIEWS = [
+  {
+    key: 'going',
+    label: { novel: 'code.lightNovelRateStatus.GOING', manga: 'code.mangaRateStatus.GOING' },
+  },
+  {
+    key: 'plan',
+    label: { novel: 'code.lightNovelRateStatus.PLAN', manga: 'code.mangaRateStatus.PLAN' },
+  },
+] as const satisfies readonly { key: string; label: Record<BookshelfShelfKey, MessageKey> }[]
 
-export type BookshelfStatusFilterKey = (typeof BOOKSHELF_STATUS_FILTERS)[number]['key']
+export type BookshelfViewKey = (typeof BOOKSHELF_VIEWS)[number]['key']
 
 export function readingTimeHours(ms: number): string {
   const hours = ms / 3_600_000

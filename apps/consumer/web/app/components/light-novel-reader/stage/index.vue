@@ -68,6 +68,7 @@
         </Center>
       </Transition>
       <LightNovelReaderEnd :data="data" />
+      <LightNovelReaderStageJoin />
       <LightNovelReaderStageResume />
       <LightNovelReaderStageReturn />
       <LightNovelReaderSearchBar />

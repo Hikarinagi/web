@@ -137,7 +137,8 @@ export function useStageGestures(options: UseStageGesturesOptions) {
     startedAt = lastT = performance.now()
     velocity = 0
     axis = null
-    tapSuppressed = false
+    tapSuppressed =
+      event.target instanceof Element && event.target.closest('button, a, label') !== null
     mode = 'idle'
   }
 

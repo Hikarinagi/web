@@ -1,30 +1,44 @@
-const SECTION_MARGIN = '-140px 0px -55% 0px'
+import { useScroll } from '@vueuse/core'
+
+const HEAD_SLACK = 24
+const SCROLL_IDLE = 300
 
 export function useActiveSection(ids: MaybeRefOrGetter<string[]>) {
   const active = ref(toValue(ids)[0] ?? '')
-  const targets = shallowRef<HTMLElement[]>([])
-  const seen = new Map<string, number>()
+  let target: string | null = null
 
-  function collect() {
-    targets.value = toValue(ids).flatMap(id => document.getElementById(id) ?? [])
+  function read() {
+    if (target) return
+    const heads = toValue(ids).flatMap(id => document.getElementById(id) ?? [])
+    const passed = heads.filter(
+      head =>
+        head.getBoundingClientRect().top <=
+        (parseFloat(getComputedStyle(head).scrollMarginTop) || 0) + HEAD_SLACK,
+    )
+    const root = document.documentElement
+    const ended = root.scrollTop > 0 && root.scrollTop + root.clientHeight >= root.scrollHeight - 1
+    active.value = (ended ? heads : passed).at(-1)?.id ?? heads[0]?.id ?? ''
   }
 
-  onMounted(collect)
-  watch(() => toValue(ids), collect, { flush: 'post' })
+  function release() {
+    target = null
+  }
 
-  useIntersectionObserver(
-    targets,
-    entries => {
-      for (const entry of entries)
-        seen.set(entry.target.id, entry.isIntersecting ? entry.boundingClientRect.top : Infinity)
-      const visible = toValue(ids).find(id => (seen.get(id) ?? Infinity) !== Infinity)
-      if (visible) active.value = visible
-    },
-    { rootMargin: SECTION_MARGIN },
-  )
+  useScroll(() => (import.meta.client ? window : null), {
+    idle: SCROLL_IDLE,
+    onScroll: read,
+    onStop: release,
+  })
+  useEventListener(['wheel', 'touchmove', 'pointerdown', 'keydown'], release, { passive: true })
+  onMounted(read)
+  watch(() => toValue(ids), read, { flush: 'post' })
 
   function go(id: string) {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    const head = document.getElementById(id)
+    if (!head) return
+    target = id
+    active.value = id
+    head.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   return { active, go }

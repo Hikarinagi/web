@@ -1,6 +1,8 @@
 <script setup lang="ts">
   import { Button, Center, Heading, Inline, Stack, Text } from '@hina-ui/vue'
   import type { MangaReadingUnit } from '@hikarinagi/shared'
+  import type { ShelfJoin } from '~/features/shelf/useJoin'
+  import type { useShelf } from '~/features/shelf/useShelf'
 
   defineOptions({ name: 'MangaReaderInterlude' })
 
@@ -15,18 +17,21 @@
     hasPrevious: boolean
     serializing: boolean
     continueChapters: boolean
-    showMarkCta: boolean
-    marking: boolean
+    shelf: ReturnType<typeof useShelf>
+    join: ShelfJoin
+    hidden: boolean
+    saving: boolean
   }>()
 
   const emit = defineEmits<{
     next: []
     previous: []
     continueChapters: []
-    mark: []
+    hide: [value: boolean]
   }>()
 
   const { t } = useLocaleText()
+  const { offer } = props.join
   const lastText = computed(() => {
     if (props.unit === 'volume') return t('manga.reader.interlude.lastVolume')
     if (props.unit === 'extra') return t('manga.reader.interlude.lastExtra')
@@ -67,17 +72,16 @@
         {{ t('manga.reader.previous', { noun }) }}
       </Button>
 
-      <Button
-        v-if="showMarkCta"
-        variant="ghost"
-        tone="neutral"
-        size="sm"
-        :disabled="marking"
-        @click="emit('mark')"
-      >
-        {{ t('manga.reader.interlude.mark') }}
-      </Button>
-
+      <ShelfJoinCard
+        v-if="offer"
+        kind="manga"
+        :shelf="shelf"
+        :join="join"
+        :hidden="hidden"
+        :saving="saving"
+        :ongoing="serializing"
+        @hide="value => emit('hide', value)"
+      />
       <Inline justify="center" :wrap="false">
         <FavoriteToggle
           :id="mangaId"
@@ -86,6 +90,7 @@
           pill
           :picker-title="t('common.favoritePicker', { title: mangaTitle })"
         />
+        <ShelfToggle v-if="!offer" :shelf="shelf" />
         <ShareButton :to="`/mangas/${mangaId}`" :tooltip="t('common.share')" pill />
       </Inline>
     </Stack>

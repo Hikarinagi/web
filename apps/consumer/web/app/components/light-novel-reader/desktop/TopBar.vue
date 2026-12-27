@@ -18,7 +18,7 @@
 
   const props = defineProps<{ data: LightNovelVolumeReaderPageData }>()
 
-  const { shell, settings, tour } = useReader()
+  const { shell, settings, shelf, tour } = useReader()
   const { medium, wide, stored, drawer, fullscreen } = shell
   const { t } = useLocaleText()
 
@@ -57,6 +57,7 @@
     <LightNovelReaderSearchField v-if="data.reader" />
     <Inline :wrap="false" align="center" gap="sm" justify="end" class="flex-1">
       <template v-if="data.reader">
+        <ShelfToggle :shelf="shelf.shelf" />
         <LightNovelReaderBookmarkToggle />
         <IconButton
           :label="t('lightNovelReader.navigation.label')"

@@ -63,4 +63,9 @@
     :user-id="userId"
     :bookshelf="page.bookshelf"
   />
+  <SpaceTabsHistory
+    v-else-if="page.active_tab === 'history' && shell.is_self && page.history"
+    :key="page.history.shelf"
+    :history="page.history"
+  />
 </template>

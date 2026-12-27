@@ -31,7 +31,6 @@
 
   const tools = useReaderTools(() => manga.value.id)
   const { settingsOpen, settingsAnchor, openSettings } = tools
-  const end = useReaderEnd(() => props.data, items)
 
   const chrome = useReaderChrome({
     panelOpen: () => settingsOpen.value || items.directoryOpen.value,
@@ -64,13 +63,14 @@
   })
 
   const auth = useAuthStore()
-  useProgressSync({
+  const sync = useProgressSync({
     mangaId: manga.value.id,
     chapterId: items.chapter.value.id,
     page: () => view.visiblePage.value,
     authenticated: () => auth.isAuthenticated,
     paused: () => tour.open.value,
   })
+  const end = useReaderEnd(() => props.data, items, sync.flush)
   whenever(
     () => auth.isAuthenticated,
     () => void props.refreshData(),
@@ -155,6 +155,7 @@
           :paged="paged"
           :double="view.double.value"
           :fullscreen="tools.isFullscreen.value"
+          :shelf="end.shelf"
           @back="back"
           @directory="items.directoryOpen.value = true"
           @toggle-double="view.toggleDouble"

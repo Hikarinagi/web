@@ -9,6 +9,7 @@ import {
   SPACE_CONTENT_PAGE_SIZE,
   SPACE_CONTRIBUTION_PAGE_SIZE,
   SPACE_FOLLOW_PAGE_SIZE,
+  SPACE_HISTORY_PAGE_SIZE,
   SPACE_RATE_PAGE_SIZE,
   type BookshelfShelfKey,
   type ManagedContentPage,
@@ -20,6 +21,7 @@ import {
   type SpaceFollowedPage,
   type SpaceFollowListKey,
   type SpaceFollowPage,
+  type SpaceHistoryTabData,
   type SpaceRatePage,
   type SpaceTabKey,
 } from '~/features/space/space'
@@ -64,6 +66,7 @@ export async function fetchTab(event: H3Event, id: number, tab: SpaceTabKey, is_
     producers: SpaceFollowedPage | null
     people: SpaceFollowedPage | null
     bookshelf: SpaceBookshelfTabData | null
+    history: SpaceHistoryTabData | null
   } = {
     feed: null,
     contents: null,
@@ -76,6 +79,7 @@ export async function fetchTab(event: H3Event, id: number, tab: SpaceTabKey, is_
     producers: null,
     people: null,
     bookshelf: null,
+    history: null,
   }
 
   if (tab === 'feed') {
@@ -148,23 +152,51 @@ export async function fetchTab(event: H3Event, id: number, tab: SpaceTabKey, is_
     tabData.people = people
   } else if (tab === 'bookshelf' && is_self) {
     tabData.bookshelf = await fetchBookshelf(event, page)
+  } else if (tab === 'history' && is_self) {
+    tabData.history = await fetchHistory(event, page)
   }
 
   return { active_tab: tab, ...tabData }
 }
 
 async function fetchBookshelf(event: H3Event, page: number): Promise<SpaceBookshelfTabData> {
+  const route = readSpaceRouteQuery(getQuery(event))
+  const { view } = route
+  const shelf = route.shelf ?? (await latestShelf(event))
+  const query = { page, page_size: SPACE_BOOKSHELF_PAGE_SIZE, status: view }
+  const recent = { page: 1, page_size: 12 }
+  const [list, counts, history] = await Promise.all(
+    shelf === 'manga'
+      ? ([
+          fetchBackendData(event, '/api/v3/reader/me/manga/shelf', { query }),
+          fetchBackendData(event, '/api/v3/reader/me/manga/shelf/counts'),
+          view === 'going'
+            ? fetchBackendData(event, '/api/v3/reader/me/manga/history', { query: recent })
+            : null,
+        ] as const)
+      : ([
+          fetchBackendData(event, '/api/v3/reader/me/shelf', { query }),
+          fetchBackendData(event, '/api/v3/reader/me/shelf/counts'),
+          view === 'going'
+            ? fetchBackendData(event, '/api/v3/reader/me/history', { query: recent })
+            : null,
+        ] as const),
+  )
+  const loose = (history?.items ?? [])
+    .filter(item => !item.on_shelf && item.my_status === null)
+    .slice(0, 3)
+  return { shelf, view, list, counts, loose }
+}
+
+async function fetchHistory(event: H3Event, page: number): Promise<SpaceHistoryTabData> {
   const shelf = readSpaceRouteQuery(getQuery(event)).shelf ?? (await latestShelf(event))
-  const query = { page, page_size: SPACE_BOOKSHELF_PAGE_SIZE }
+  const query = { page, page_size: SPACE_HISTORY_PAGE_SIZE }
   if (shelf === 'manga') {
-    const [list, stats] = await Promise.all([
-      fetchBackendData(event, '/api/v3/reader/me/manga/reading', { query }),
-      fetchBackendData(event, '/api/v3/reader/me/manga/stats'),
-    ])
-    return { shelf, list, stats }
+    const list = await fetchBackendData(event, '/api/v3/reader/me/manga/history', { query })
+    return { shelf, list, stats: null }
   }
   const [list, stats] = await Promise.all([
-    fetchBackendData(event, '/api/v3/reader/me/reading', { query }),
+    fetchBackendData(event, '/api/v3/reader/me/history', { query }),
     fetchBackendData(event, '/api/v3/reader/me/stats'),
   ])
   return { shelf, list, stats }
@@ -173,8 +205,8 @@ async function fetchBookshelf(event: H3Event, page: number): Promise<SpaceBooksh
 async function latestShelf(event: H3Event): Promise<BookshelfShelfKey> {
   const query = { page: 1, page_size: 1 }
   const [novels, mangas] = await Promise.all([
-    fetchBackendData(event, '/api/v3/reader/me/reading', { query }),
-    fetchBackendData(event, '/api/v3/reader/me/manga/reading', { query }),
+    fetchBackendData(event, '/api/v3/reader/me/history', { query }),
+    fetchBackendData(event, '/api/v3/reader/me/manga/history', { query }),
   ])
   return (novels.items[0]?.last_read ?? '') > (mangas.items[0]?.last_read ?? '') ? 'novel' : 'manga'
 }

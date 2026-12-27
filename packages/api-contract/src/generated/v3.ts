@@ -13997,6 +13997,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/reader/me/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["NovelShelfController_getHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/reader/me/history/{light_novel_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["NovelShelfController_forget"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/reader/me/manga/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["MangaShelfController_getHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/reader/me/manga/history/{manga_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["MangaShelfController_forget"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/reader/me/manga/notification": {
         parameters: {
             query?: never;
@@ -14045,6 +14109,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/reader/me/manga/shelf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["MangaShelfController_getShelf"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/reader/me/manga/shelf/counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["MangaShelfController_getCounts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/reader/me/manga/shelf/{manga_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["MangaShelfController_add"];
+        post?: never;
+        delete: operations["MangaShelfController_remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/reader/me/manga/stats": {
         parameters: {
             query?: never;
@@ -14084,7 +14196,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["ReaderController_getReadingShelf"];
+        get: operations["NovelShelfController_getReading"];
         put?: never;
         post?: never;
         delete?: never;
@@ -14103,7 +14215,55 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["ReaderController_hideFromShelf"];
+        delete: operations["NovelShelfController_hide"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/reader/me/shelf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["NovelShelfController_getShelf"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/reader/me/shelf/counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["NovelShelfController_getCounts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v3/reader/me/shelf/{light_novel_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["NovelShelfController_add"];
+        post?: never;
+        delete: operations["NovelShelfController_remove"];
         options?: never;
         head?: never;
         patch?: never;
@@ -14116,7 +14276,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["ReaderController_getReadingStats"];
+        get: operations["NovelShelfController_getStats"];
         put?: never;
         post?: never;
         delete?: never;
@@ -17007,6 +17167,10 @@ export interface components {
         };
         AddPermissionGroupMemberDto: {
             user_id: number;
+        };
+        AddToShelfDto: {
+            /** @description Status mark visible only to the user */
+            status_private?: boolean;
         };
         AddTranslationTeamMemberDto: {
             /** @enum {string} */
@@ -28154,6 +28318,8 @@ export interface components {
         };
         LightNovelProgressOverviewDto: {
             continue_volume_id: number | null;
+            /** @description Whether the work is kept on the shelf of the current user without a mark */
+            on_shelf: boolean;
             progresses: components["schemas"]["LightNovelProgressEntryDto"][];
         };
         LightNovelRankingDto: {
@@ -29556,6 +29722,8 @@ export interface components {
         };
         MangaProgressDto: {
             chapter: components["schemas"]["MangaProgressChapterDto"];
+            /** @description Whether the work is kept on the shelf of the current user without a mark */
+            on_shelf: boolean;
             page: number;
             /** @description Chapter IDs of this work the current user read to the last page */
             read_chapter_ids: number[];
@@ -30174,22 +30342,32 @@ export interface components {
         MangaShelfItemDto: {
             author: string | null;
             cover: components["schemas"]["RatedMediaAssetDto"] | null;
-            current_chapter_id: number;
-            /** @description Position of the current item in its unit, from 1 */
+            /** @description Where reading continues or starts; null when the work has nothing to read here */
+            current_chapter_id: number | null;
+            /** @description Position of the current item in its unit, from 1; 0 before the work is opened */
             current_chapter_index: number;
             current_chapter_number: string | null;
             current_chapter_ordinal: number;
             current_chapter_title: string | null;
-            current_chapter_type: components["schemas"]["MangaChapterType"];
+            current_chapter_type: components["schemas"]["MangaChapterType"] | null;
             current_volume_number: number | null;
             /** @description Volume set when the current item is a whole volume; null when it is not a whole volume or the volume is in no set */
             current_volume_set: components["schemas"]["VolumeSetRefDto"] | null;
             first_chapter_id: number | null;
             is_finished: boolean;
             is_latest: boolean;
+            /** @description False for a marked work that was never opened; the current item is its first one */
+            is_started: boolean;
             /** Format: date-time */
             last_read: string;
             manga_id: number;
+            /**
+             * @description Status the current user marked the work with; null when it is not marked
+             * @enum {string|null}
+             */
+            my_status: "GOING" | "COMPLETED" | "ON_HOLD" | "DROPPED" | "PLAN" | null;
+            /** @description Whether the work is on the shelf */
+            on_shelf: boolean;
             /** @description Empty string when the series has no publication status */
             serial_status: components["schemas"]["MangaSerialStatus"];
             title: string;
@@ -33588,15 +33766,25 @@ export interface components {
             current_chapter_title: string | null;
             /** @description Cover of the current volume, or of its series when the volume has none */
             current_volume_cover: components["schemas"]["RatedMediaAssetDto"] | null;
-            current_volume_id: number;
+            /** @description Where reading continues or starts; null when the work has nothing to read here */
+            current_volume_id: number | null;
             current_volume_number: number | null;
             /** @description Volume set of the current volume; null when it is in no set */
             current_volume_set: components["schemas"]["VolumeSetRefDto"] | null;
             current_volume_title: string | null;
             is_finished: boolean;
+            /** @description False for a marked work that was never opened; the current volume is its first readable one */
+            is_started: boolean;
             /** Format: date-time */
             last_read: string;
             light_novel_id: number;
+            /**
+             * @description Status the current user marked the work with; null when it is not marked
+             * @enum {string|null}
+             */
+            my_status: "GOING" | "COMPLETED" | "ON_HOLD" | "DROPPED" | "PLAN" | null;
+            /** @description Whether the work is on the shelf */
+            on_shelf: boolean;
             percentage: number;
             title: string;
             total_volumes: number;
@@ -35582,6 +35770,12 @@ export interface components {
         SetUserRoleDto: {
             /** @enum {string} */
             role: "USER" | "ADMIN" | "SUPER_ADMIN";
+        };
+        ShelfCountsDto: {
+            /** @description Works on the shelf marked as being read, or kept there without a mark */
+            going: number;
+            /** @description Works on the shelf marked as planned */
+            plan: number;
         };
         ShownTextDto: {
             /** @description Language of the text; empty for the original language */
@@ -62820,6 +63014,96 @@ export interface operations {
             };
         };
     };
+    NovelShelfController_getHistory: {
+        parameters: {
+            query: {
+                search?: string;
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["ReadingShelfItemDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    NovelShelfController_forget: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                light_novel_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MangaShelfController_getHistory: {
+        parameters: {
+            query: {
+                search?: string;
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["MangaShelfItemDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    MangaShelfController_forget: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                manga_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     MangaNotifyController_get: {
         parameters: {
             query?: never;
@@ -62908,6 +63192,97 @@ export interface operations {
             };
         };
     };
+    MangaShelfController_getShelf: {
+        parameters: {
+            query: {
+                search?: string;
+                /** @description going also returns works kept on the shelf without a mark */
+                status?: "going" | "plan";
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["MangaShelfItemDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    MangaShelfController_getCounts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShelfCountsDto"];
+                };
+            };
+        };
+    };
+    MangaShelfController_add: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                manga_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddToShelfDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MangaRateDetailDto"];
+                };
+            };
+        };
+    };
+    MangaShelfController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                manga_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     MangaShelfController_getStats: {
         parameters: {
             query?: never;
@@ -62969,7 +63344,7 @@ export interface operations {
             };
         };
     };
-    ReaderController_getReadingShelf: {
+    NovelShelfController_getReading: {
         parameters: {
             query: {
                 status?: "all" | "reading" | "finished";
@@ -62996,7 +63371,7 @@ export interface operations {
             };
         };
     };
-    ReaderController_hideFromShelf: {
+    NovelShelfController_hide: {
         parameters: {
             query?: never;
             header?: never;
@@ -63015,7 +63390,98 @@ export interface operations {
             };
         };
     };
-    ReaderController_getReadingStats: {
+    NovelShelfController_getShelf: {
+        parameters: {
+            query: {
+                search?: string;
+                /** @description going also returns works kept on the shelf without a mark */
+                status?: "going" | "plan";
+                page: number;
+                page_size: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["ReadingShelfItemDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    NovelShelfController_getCounts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShelfCountsDto"];
+                };
+            };
+        };
+    };
+    NovelShelfController_add: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                light_novel_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddToShelfDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LightNovelRateDetailDto"];
+                };
+            };
+        };
+    };
+    NovelShelfController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                light_novel_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    NovelShelfController_getStats: {
         parameters: {
             query?: never;
             header?: never;
