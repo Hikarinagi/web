@@ -11,7 +11,7 @@
     UserRound,
   } from '@lucide/vue'
   import type { Component } from 'vue'
-  import { SPACE_TABS, type SpaceMenuKey, type SpaceTabKey } from '~/features/space/space'
+  import { SPACE_TABS, type SpaceTabKey } from '~/features/space/space'
 
   defineOptions({ name: 'SpaceTabs' })
 
@@ -32,9 +32,8 @@
     contributions: GitPullRequest,
     follows: UserRound,
     bookshelf: BookOpen,
-  } satisfies Record<SpaceMenuKey, Component>
+  } satisfies Record<SpaceTabKey, Component>
 
-  const shown = computed(() => (active.value === 'history' ? 'bookshelf' : active.value))
   const visibleTabs = computed(() =>
     SPACE_TABS.filter(tab => {
       if ('selfOnly' in tab && tab.selfOnly) return props.isSelf
@@ -53,11 +52,11 @@
   <CommunitySideTabs
     v-if="orientation === 'vertical'"
     :tabs="visibleTabs"
-    :active="shown"
+    :active="active"
     :label="t('space.tabs.label')"
     @select="key => (active = key)"
   />
-  <Tabs v-else :model-value="shown" @update:model-value="onSelect">
+  <Tabs v-else :model-value="active" @update:model-value="onSelect">
     <TabsList :label="t('space.tabs.label')">
       <TabsTrigger v-for="tab in visibleTabs" :key="tab.key" :value="tab.key">
         {{ t(tab.label) }}

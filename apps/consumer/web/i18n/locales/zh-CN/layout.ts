@@ -43,14 +43,11 @@ export default {
       first: '本周第一：{title}',
     },
     shelf: {
-      going: {
-        novel: '在读 {count} 部',
-        manga: '在看 {count} 部',
-      },
+      reading: '在读 {count} 部',
       guest: '登录后保存阅读进度',
       empty: {
-        novel: '没有在读的轻小说',
-        manga: '没有在看的漫画',
+        novel: '读过的轻小说会自动加入书架',
+        manga: '读过的漫画会自动加入书架',
       },
       total: '共 {count} {unit}',
       percent: '已读 {percent}%',

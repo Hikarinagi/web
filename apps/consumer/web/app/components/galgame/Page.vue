@@ -3,6 +3,7 @@
   import type { GalgamePageData } from '~~/server/api/pages/galgames/[id].get'
   import { gameRating } from '~/features/entry/rating'
   import { blurUrl, stageTone } from '~/features/entry/tone'
+  import { useActiveSection } from '~/features/entry/useActiveSection'
   import { usePageTone } from '~/features/entry/usePageTone'
   import { nearbyBrandWorks } from '~/features/galgame/brand'
   import { tagRoute } from '~/features/galgame/explore'
@@ -95,6 +96,11 @@
       { id: 'recommend', label: t('common.recommended'), shown: recommendShown.value },
     ].filter(section => section.shown),
   )
+  const { active, go } = useActiveSection(() => sections.value.map(section => section.id))
+
+  const stage = useTemplateRef<HTMLElement>('stage')
+  const { bottom } = useElementBounding(stage)
+  const pinned = computed(() => !props.embedded && bottom.value < 64 && bottom.value !== 0)
 
   const rateCtl = useGalgameRate(props.galgameId, props.data.my_rate)
   const rateOpen = ref(false)
@@ -112,19 +118,28 @@
     :style="scope"
   >
     <GalgameAmbient :glow="glow" />
-    <GalgameStage
-      v-model:index="index"
+    <Stack ref="stage" gap="none">
+      <GalgameStage
+        v-model:index="index"
+        :data="data"
+        :title="title"
+        :website="website"
+        :languages="languages"
+        :zoomable="gallery.viewable(cover)"
+        :viewable="gallery.items.length"
+        @gallery="gallery.show"
+        @cover="gallery.show(images.length)"
+        @rate="rateOpen = true"
+      />
+    </Stack>
+    <GalgameStickyBar
       :data="data"
       :title="title"
-      :website="website"
-      :languages="languages"
-      :zoomable="gallery.viewable(cover)"
-      :viewable="gallery.items.length"
-      @gallery="gallery.show"
-      @cover="gallery.show(images.length)"
-      @rate="rateOpen = true"
+      :shown="pinned"
+      :sections="sections"
+      :active="active"
+      @go="go"
     />
-    <GalgameStickyBar v-if="!embedded" :data="data" :title="title" :sections="sections" />
 
     <Stack gap="none">
       <Stack

@@ -66,7 +66,6 @@ import search from './search'
 import sections from './sections'
 import seo from './seo'
 import setting from './setting'
-import shelf from './shelf'
 import space from './space'
 import time from './time'
 import topic from './topic'
@@ -148,7 +147,6 @@ export default {
   sections,
   seo,
   setting,
-  shelf,
   space,
   time,
   topic,

@@ -10,7 +10,7 @@
 
   const props = defineProps<{ data: LightNovelVolumeReaderPageData }>()
 
-  const { location, settings, shelf, tour } = useReader()
+  const { location, settings, tour } = useReader()
   const { title, current } = location
   const series = computed(() => getLightNovelTitle(props.data.light_novel))
   const { t } = useLocaleText()
@@ -41,7 +41,6 @@
       </Text>
     </Stack>
     <template v-if="data.reader">
-      <ShelfToggle :shelf="shelf.shelf" />
       <LightNovelReaderBookmarkToggle />
       <IconButton
         v-if="settings.device.value.showGuide && settings.device.value.flow === 'paged'"

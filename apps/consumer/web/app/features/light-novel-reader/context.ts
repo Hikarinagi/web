@@ -15,14 +15,12 @@ import type { ReaderSearch } from './useReaderSearch'
 import type { ReaderSelection } from './useReaderSelection'
 import type { ReaderSettings } from './useReaderSettings'
 import type { ReaderShell } from './useReaderShell'
-import type { ReaderShelf } from './useReaderShelf'
 import type { ReaderTour } from './useReaderTour'
 
 export interface ReaderContext {
   title: Readonly<Ref<string>>
   host: Ref<HTMLElement | null>
   settings: ReaderSettings
-  shelf: ReaderShelf
   shell: ReaderShell
   engine: ReaderEngine
   location: ReaderLocation

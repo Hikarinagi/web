@@ -39,13 +39,13 @@ function save<K extends BookshelfShelfKey>(kind: K, snapshot: Snapshot<K>) {
 }
 
 async function load(kind: BookshelfShelfKey, user: number, current: () => boolean) {
-  const query = { page: 1, page_size: RECENT_SIZE, status: 'going' as const }
+  const query = { page: 1, page_size: RECENT_SIZE, status: 'reading' as const }
   const at = Date.now()
   if (kind === 'manga') {
-    const page = await hikariRequest('/api/v3/reader/me/manga/shelf', { query, toast: false })
+    const page = await hikariRequest('/api/v3/reader/me/manga/reading', { query, toast: false })
     if (current()) save('manga', { user, at, page })
   } else {
-    const page = await hikariRequest('/api/v3/reader/me/shelf', { query, toast: false })
+    const page = await hikariRequest('/api/v3/reader/me/reading', { query, toast: false })
     if (current()) save('novel', { user, at, page })
   }
 }

@@ -266,15 +266,6 @@
         ],
         "type": "object"
       },
-      "AddToShelfDto": {
-        "properties": {
-          "status_private": {
-            "description": "Status mark visible only to the user",
-            "type": "boolean"
-          }
-        },
-        "type": "object"
-      },
       "AddTranslationTeamMemberDto": {
         "properties": {
           "role": {
@@ -5679,12 +5670,12 @@
             ]
           },
           "click_rate": {
-            "description": "Clicks per impression of all its flights, crawlers left out; null without impressions",
+            "description": "Clicks per impression of all its flights, first visits left out; null without impressions",
             "nullable": true,
             "type": "number"
           },
           "clicks": {
-            "description": "Clicks of all its flights, redirected and reported, crawlers left out",
+            "description": "Clicks of all its flights, redirected and reported, first visits left out",
             "type": "number"
           },
           "created_at": {
@@ -5740,7 +5731,7 @@
             "type": "string"
           },
           "viewables": {
-            "description": "Viewable impressions of all its flights, crawlers left out",
+            "description": "Viewable impressions of all its flights, first visits left out",
             "type": "number"
           }
         },
@@ -5974,14 +5965,14 @@
           "dismissals": {
             "type": "number"
           },
-          "filtered_clicks": {
+          "first_clicks": {
             "type": "number"
           },
-          "filtered_impressions": {
-            "description": "Impressions taken as crawler traffic and kept out of billing; days from before crawlers were told apart hold every impression on the first page of a visit",
+          "first_impressions": {
+            "description": "Impressions on the first page of a visit, kept out of billing",
             "type": "number"
           },
-          "filtered_viewables": {
+          "first_viewables": {
             "type": "number"
           },
           "impressions": {
@@ -6018,9 +6009,9 @@
           "clicks",
           "reported_clicks",
           "dismissals",
-          "filtered_impressions",
-          "filtered_viewables",
-          "filtered_clicks",
+          "first_impressions",
+          "first_viewables",
+          "first_clicks",
           "viewers"
         ],
         "type": "object"
@@ -6066,12 +6057,12 @@
             "type": "array"
           },
           "click_rate": {
-            "description": "Clicks per impression over the last 28 full days, crawlers left out; null without impressions",
+            "description": "Clicks per impression over the last 28 days; null without impressions",
             "nullable": true,
             "type": "number"
           },
           "daily_viewables": {
-            "description": "Times a day over the last 28 full days that the place of the first ad of the slot was seen, whether an ad was there or not, crawlers left out, averaged over the days with data; null without data",
+            "description": "Times a day over the last 28 days that the place of the first ad of the slot was seen by a returning visitor, whether an ad was there or not, averaged over the days with data; null without data",
             "nullable": true,
             "type": "number"
           },
@@ -6110,7 +6101,7 @@
             "type": "array"
           },
           "stat_days": {
-            "description": "Days of the last 28 full ones that have data behind daily_viewables; null without data",
+            "description": "Days of the last 28 that have data behind daily_viewables; null without data",
             "nullable": true,
             "type": "number"
           }
@@ -40495,15 +40486,6 @@
           "connection_limit": {
             "type": "number"
           },
-          "crowd_addresses": {
-            "type": "number"
-          },
-          "crowd_devices": {
-            "type": "number"
-          },
-          "crowd_known_percent": {
-            "type": "number"
-          },
           "hit_quiet_days": {
             "type": "number"
           },
@@ -40528,9 +40510,6 @@
           "identifier_ip4_days",
           "hit_quiet_days",
           "connection_limit",
-          "crowd_addresses",
-          "crowd_devices",
-          "crowd_known_percent",
           "major_email_domains",
           "promotion"
         ],
@@ -40542,24 +40521,6 @@
             "description": "Most live connections a person may hold at once, across all of its accounts and every realtime and workbench channel; a connection over it is refused",
             "maximum": 1000,
             "minimum": 1,
-            "type": "number"
-          },
-          "crowd_addresses": {
-            "description": "Addresses one browser fingerprint must come from within 7 days before it can be taken as a crawler",
-            "maximum": 100000,
-            "minimum": 2,
-            "type": "number"
-          },
-          "crowd_devices": {
-            "description": "Devices one network must hold within 7 days before it can be taken as a crawler; a network is a /16 of IPv4 or a /32 of IPv6",
-            "maximum": 100000,
-            "minimum": 2,
-            "type": "number"
-          },
-          "crowd_known_percent": {
-            "description": "Share, in percent from 0 to 100, of the devices of a fingerprint or network that have signed in or come on two days, below which it is taken as a crawler and the ads its guests see are filtered out of the counts; 0 takes none",
-            "maximum": 100,
-            "minimum": 0,
             "type": "number"
           },
           "hit_quiet_days": {
@@ -40604,9 +40565,6 @@
           "identifier_ip4_days",
           "hit_quiet_days",
           "connection_limit",
-          "crowd_addresses",
-          "crowd_devices",
-          "crowd_known_percent",
           "major_email_domains"
         ],
         "type": "object"
@@ -42838,10 +42796,6 @@
             "nullable": true,
             "type": "number"
           },
-          "on_shelf": {
-            "description": "Whether the work is kept on the shelf of the current user without a mark",
-            "type": "boolean"
-          },
           "progresses": {
             "items": {
               "$ref": "#/components/schemas/LightNovelProgressEntryDto"
@@ -42851,8 +42805,7 @@
         },
         "required": [
           "progresses",
-          "continue_volume_id",
-          "on_shelf"
+          "continue_volume_id"
         ],
         "type": "object"
       },
@@ -48446,10 +48399,6 @@
           "chapter": {
             "$ref": "#/components/schemas/MangaProgressChapterDto"
           },
-          "on_shelf": {
-            "description": "Whether the work is kept on the shelf of the current user without a mark",
-            "type": "boolean"
-          },
           "page": {
             "type": "number"
           },
@@ -48475,7 +48424,6 @@
           "chapter",
           "thumbnail",
           "read_chapter_ids",
-          "on_shelf",
           "updated_at"
         ],
         "type": "object"
@@ -50779,12 +50727,10 @@
             "type": "object"
           },
           "current_chapter_id": {
-            "description": "Where reading continues or starts; null when the work has nothing to read here",
-            "nullable": true,
             "type": "number"
           },
           "current_chapter_index": {
-            "description": "Position of the current item in its unit, from 1; 0 before the work is opened",
+            "description": "Position of the current item in its unit, from 1",
             "type": "number"
           },
           "current_chapter_number": {
@@ -50803,8 +50749,7 @@
               {
                 "$ref": "#/components/schemas/MangaChapterType"
               }
-            ],
-            "nullable": true
+            ]
           },
           "current_volume_number": {
             "nullable": true,
@@ -50830,32 +50775,12 @@
           "is_latest": {
             "type": "boolean"
           },
-          "is_started": {
-            "description": "False for a marked work that was never opened; the current item is its first one",
-            "type": "boolean"
-          },
           "last_read": {
             "format": "date-time",
             "type": "string"
           },
           "manga_id": {
             "type": "number"
-          },
-          "my_status": {
-            "description": "Status the current user marked the work with; null when it is not marked",
-            "enum": [
-              "GOING",
-              "COMPLETED",
-              "ON_HOLD",
-              "DROPPED",
-              "PLAN"
-            ],
-            "nullable": true,
-            "type": "string"
-          },
-          "on_shelf": {
-            "description": "Whether the work is on the shelf",
-            "type": "boolean"
           },
           "serial_status": {
             "allOf": [
@@ -50885,8 +50810,6 @@
           "cover",
           "author",
           "serial_status",
-          "my_status",
-          "on_shelf",
           "total_chapters",
           "current_chapter_id",
           "current_chapter_type",
@@ -50897,7 +50820,6 @@
           "current_chapter_ordinal",
           "current_chapter_index",
           "first_chapter_id",
-          "is_started",
           "is_latest",
           "is_finished",
           "last_read"
@@ -61770,7 +61692,7 @@
             "type": "array"
           },
           "visitor": {
-            "description": "Visitor ID of a guest, taken as the viewer of an ad that was placed before the visitor had one",
+            "description": "Visitor ID of a guest, to remember a dismissal made on a first visit",
             "type": "string"
           }
         },
@@ -63937,8 +63859,6 @@
             "type": "object"
           },
           "current_volume_id": {
-            "description": "Where reading continues or starts; null when the work has nothing to read here",
-            "nullable": true,
             "type": "number"
           },
           "current_volume_number": {
@@ -63962,32 +63882,12 @@
           "is_finished": {
             "type": "boolean"
           },
-          "is_started": {
-            "description": "False for a marked work that was never opened; the current volume is its first readable one",
-            "type": "boolean"
-          },
           "last_read": {
             "format": "date-time",
             "type": "string"
           },
           "light_novel_id": {
             "type": "number"
-          },
-          "my_status": {
-            "description": "Status the current user marked the work with; null when it is not marked",
-            "enum": [
-              "GOING",
-              "COMPLETED",
-              "ON_HOLD",
-              "DROPPED",
-              "PLAN"
-            ],
-            "nullable": true,
-            "type": "string"
-          },
-          "on_shelf": {
-            "description": "Whether the work is on the shelf",
-            "type": "boolean"
           },
           "percentage": {
             "type": "number"
@@ -64004,8 +63904,6 @@
           "title",
           "cover",
           "author",
-          "my_status",
-          "on_shelf",
           "total_volumes",
           "current_volume_id",
           "current_volume_number",
@@ -64014,7 +63912,6 @@
           "current_volume_cover",
           "percentage",
           "current_chapter_title",
-          "is_started",
           "is_finished",
           "last_read"
         ],
@@ -71030,23 +70927,6 @@
         },
         "required": [
           "role"
-        ],
-        "type": "object"
-      },
-      "ShelfCountsDto": {
-        "properties": {
-          "going": {
-            "description": "Works on the shelf marked as being read, or kept there without a mark",
-            "type": "number"
-          },
-          "plan": {
-            "description": "Works on the shelf marked as planned",
-            "type": "number"
-          }
-        },
-        "required": [
-          "going",
-          "plan"
         ],
         "type": "object"
       },
@@ -124438,186 +124318,6 @@
         ]
       }
     },
-    "/api/v3/reader/me/history": {
-      "get": {
-        "operationId": "NovelShelfController_getHistory",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "search",
-            "required": false,
-            "schema": {
-              "maxLength": 100,
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page",
-            "required": true,
-            "schema": {
-              "default": 1,
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page_size",
-            "required": true,
-            "schema": {
-              "default": 10,
-              "maximum": 100,
-              "minimum": 1,
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "properties": {
-                    "items": {
-                      "items": {
-                        "$ref": "#/components/schemas/ReadingShelfItemDto"
-                      },
-                      "type": "array"
-                    },
-                    "meta": {
-                      "$ref": "#/components/schemas/PageMetaDto"
-                    }
-                  },
-                  "required": [
-                    "items",
-                    "meta"
-                  ],
-                  "type": "object"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "reader"
-        ]
-      }
-    },
-    "/api/v3/reader/me/history/{light_novel_id}": {
-      "delete": {
-        "operationId": "NovelShelfController_forget",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "light_novel_id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "reader"
-        ]
-      }
-    },
-    "/api/v3/reader/me/manga/history": {
-      "get": {
-        "operationId": "MangaShelfController_getHistory",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "search",
-            "required": false,
-            "schema": {
-              "maxLength": 100,
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page",
-            "required": true,
-            "schema": {
-              "default": 1,
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page_size",
-            "required": true,
-            "schema": {
-              "default": 10,
-              "maximum": 100,
-              "minimum": 1,
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "properties": {
-                    "items": {
-                      "items": {
-                        "$ref": "#/components/schemas/MangaShelfItemDto"
-                      },
-                      "type": "array"
-                    },
-                    "meta": {
-                      "$ref": "#/components/schemas/PageMetaDto"
-                    }
-                  },
-                  "required": [
-                    "items",
-                    "meta"
-                  ],
-                  "type": "object"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "reader"
-        ]
-      }
-    },
-    "/api/v3/reader/me/manga/history/{manga_id}": {
-      "delete": {
-        "operationId": "MangaShelfController_forget",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "manga_id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "reader"
-        ]
-      }
-    },
     "/api/v3/reader/me/manga/notification": {
       "get": {
         "operationId": "MangaNotifyController_get",
@@ -124771,168 +124471,6 @@
         ]
       }
     },
-    "/api/v3/reader/me/manga/shelf": {
-      "get": {
-        "operationId": "MangaShelfController_getShelf",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "search",
-            "required": false,
-            "schema": {
-              "maxLength": 100,
-              "type": "string"
-            }
-          },
-          {
-            "description": "going also returns works kept on the shelf without a mark",
-            "in": "query",
-            "name": "status",
-            "required": false,
-            "schema": {
-              "enum": [
-                "going",
-                "plan"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page",
-            "required": true,
-            "schema": {
-              "default": 1,
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page_size",
-            "required": true,
-            "schema": {
-              "default": 10,
-              "maximum": 100,
-              "minimum": 1,
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "properties": {
-                    "items": {
-                      "items": {
-                        "$ref": "#/components/schemas/MangaShelfItemDto"
-                      },
-                      "type": "array"
-                    },
-                    "meta": {
-                      "$ref": "#/components/schemas/PageMetaDto"
-                    }
-                  },
-                  "required": [
-                    "items",
-                    "meta"
-                  ],
-                  "type": "object"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "reader"
-        ]
-      }
-    },
-    "/api/v3/reader/me/manga/shelf/counts": {
-      "get": {
-        "operationId": "MangaShelfController_getCounts",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ShelfCountsDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "reader"
-        ]
-      }
-    },
-    "/api/v3/reader/me/manga/shelf/{manga_id}": {
-      "delete": {
-        "operationId": "MangaShelfController_remove",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "manga_id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "reader"
-        ]
-      },
-      "put": {
-        "operationId": "MangaShelfController_add",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "manga_id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AddToShelfDto"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MangaRateDetailDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "reader"
-        ]
-      }
-    },
     "/api/v3/reader/me/manga/stats": {
       "get": {
         "operationId": "MangaShelfController_getStats",
@@ -125006,7 +124544,7 @@
     },
     "/api/v3/reader/me/reading": {
       "get": {
-        "operationId": "NovelShelfController_getReading",
+        "operationId": "ReaderController_getReadingShelf",
         "parameters": [
           {
             "in": "query",
@@ -125080,13 +124618,13 @@
           }
         },
         "tags": [
-          "reader"
+          "Reader"
         ]
       }
     },
     "/api/v3/reader/me/reading/{light_novel_id}": {
       "delete": {
-        "operationId": "NovelShelfController_hide",
+        "operationId": "ReaderController_hideFromShelf",
         "parameters": [
           {
             "in": "path",
@@ -125103,175 +124641,13 @@
           }
         },
         "tags": [
-          "reader"
-        ]
-      }
-    },
-    "/api/v3/reader/me/shelf": {
-      "get": {
-        "operationId": "NovelShelfController_getShelf",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "search",
-            "required": false,
-            "schema": {
-              "maxLength": 100,
-              "type": "string"
-            }
-          },
-          {
-            "description": "going also returns works kept on the shelf without a mark",
-            "in": "query",
-            "name": "status",
-            "required": false,
-            "schema": {
-              "enum": [
-                "going",
-                "plan"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page",
-            "required": true,
-            "schema": {
-              "default": 1,
-              "minimum": 1,
-              "type": "number"
-            }
-          },
-          {
-            "in": "query",
-            "name": "page_size",
-            "required": true,
-            "schema": {
-              "default": 10,
-              "maximum": 100,
-              "minimum": 1,
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "properties": {
-                    "items": {
-                      "items": {
-                        "$ref": "#/components/schemas/ReadingShelfItemDto"
-                      },
-                      "type": "array"
-                    },
-                    "meta": {
-                      "$ref": "#/components/schemas/PageMetaDto"
-                    }
-                  },
-                  "required": [
-                    "items",
-                    "meta"
-                  ],
-                  "type": "object"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "reader"
-        ]
-      }
-    },
-    "/api/v3/reader/me/shelf/counts": {
-      "get": {
-        "operationId": "NovelShelfController_getCounts",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ShelfCountsDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "reader"
-        ]
-      }
-    },
-    "/api/v3/reader/me/shelf/{light_novel_id}": {
-      "delete": {
-        "operationId": "NovelShelfController_remove",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "light_novel_id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "reader"
-        ]
-      },
-      "put": {
-        "operationId": "NovelShelfController_add",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "light_novel_id",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AddToShelfDto"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LightNovelRateDetailDto"
-                }
-              }
-            },
-            "description": ""
-          }
-        },
-        "tags": [
-          "reader"
+          "Reader"
         ]
       }
     },
     "/api/v3/reader/me/stats": {
       "get": {
-        "operationId": "NovelShelfController_getStats",
+        "operationId": "ReaderController_getReadingStats",
         "parameters": [],
         "responses": {
           "200": {
@@ -125286,7 +124662,7 @@
           }
         },
         "tags": [
-          "reader"
+          "Reader"
         ]
       }
     },

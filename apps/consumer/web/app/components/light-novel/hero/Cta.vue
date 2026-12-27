@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { Inline } from '@hina-ui/vue'
-  import { BookOpen } from '@lucide/vue'
+  import { ArrowRight, BookOpen, Pencil, Star } from '@lucide/vue'
   import type { LightNovelPageData } from '~~/server/api/pages/light-novels/[id].get'
   import type { WorkStatusOption } from '~/components/work/StatusMenu.vue'
   import { useLightNovelRate } from '~/features/light-novel/useLightNovelRate'
@@ -11,7 +11,6 @@
     type LightNovelRateStatus,
   } from '~/features/light-novel/rate'
   import { LIGHT_NOVEL_STATUS_ICON as STATUS_ICON } from '~/features/rate/status-icon'
-  import { useShelf } from '~/features/shelf/useShelf'
   import { getLightNovelVolumeLabel, getLightNovelVolumeTitle } from '~/utils/media/light-novel'
 
   defineOptions({ name: 'LightNovelHeroCta' })
@@ -64,16 +63,6 @@
   const pickerTitle = computed(() => t('lightNovel.hero.favoritePicker', { title: props.title }))
 
   const rateCtl = useLightNovelRate(props.lightNovelId, props.myRate)
-  const shelf = useShelf({
-    kind: 'novel',
-    id: props.lightNovelId,
-    rate: rateCtl.rate,
-    kept: () => props.progress?.on_shelf ?? false,
-  })
-
-  function mark(value: LightNovelRateStatus, priv: boolean) {
-    return shelf.mark(() => rateCtl.setStatus(value, priv))
-  }
 
   const statusOptions: WorkStatusOption[] = LIGHT_NOVEL_STATUS_ORDER.map(value => ({
     value,
@@ -81,6 +70,14 @@
     sub: t(LIGHT_NOVEL_STATUS_SUB[value]),
     icon: STATUS_ICON[value],
   }))
+
+  const dialogOpen = ref(false)
+  const rateMode = computed<'chip' | 'prompt' | 'hidden'>(() => {
+    if (rateCtl.status.value === 'PLAN') return 'hidden'
+    if (rateCtl.score.value != null) return 'chip'
+    if (rateCtl.status.value != null) return 'prompt'
+    return 'hidden'
+  })
 
   function compareVolumes(
     left: LightNovelPageData['volumes'][number],
@@ -138,21 +135,36 @@
       {{ t('common.startReading') }}
     </Button>
 
-    <Inline gap="sm" :wrap="false" class="max-sm:w-full">
-      <ShelfButton :shelf="shelf" class="max-sm:flex-1" />
-      <WorkStatusMenu
-        short
-        class="max-sm:flex-1"
-        tone="neutral"
-        :status="rateCtl.status.value"
-        :status-private="rateCtl.statusPrivate.value"
-        :options="statusOptions"
-        :busy="rateCtl.pending.value"
-        @select="(value, priv) => mark(value as LightNovelRateStatus, priv)"
-        @clear="shelf.mark(rateCtl.remove)"
-        @privacy="rateCtl.setPrivacy"
-      />
-    </Inline>
+    <WorkStatusMenu
+      tone="neutral"
+      :status="rateCtl.status.value"
+      :status-private="rateCtl.statusPrivate.value"
+      :options="statusOptions"
+      :busy="rateCtl.pending.value"
+      @select="(value, priv) => rateCtl.setStatus(value as LightNovelRateStatus, priv)"
+      @clear="rateCtl.remove"
+      @privacy="rateCtl.setPrivacy"
+    />
+
+    <Button v-if="rateMode === 'chip'" variant="soft" tone="neutral" @click="dialogOpen = true">
+      <template #icon>
+        <Star class="fill-current text-warning" />
+      </template>
+      {{ rateCtl.score.value?.toFixed(1) }}
+      <template #trailing>
+        <Pencil class="text-muted" />
+      </template>
+    </Button>
+    <Button
+      v-else-if="rateMode === 'prompt'"
+      login-required
+      variant="soft"
+      tone="neutral"
+      @click="dialogOpen = true"
+    >
+      {{ t('common.rate.write') }}
+      <template #trailing><ArrowRight /></template>
+    </Button>
 
     <FavoriteToggle
       :id="lightNovelId"
@@ -170,6 +182,15 @@
       :volumes="downloadable"
     />
     <WorkEditButton resource-type="light-novel" :resource-id="lightNovelId" />
+
+    <LightNovelRateDialog
+      v-model:visible="dialogOpen"
+      :light-novel-id="lightNovelId"
+      :rate="rateCtl.rate.value"
+      :work-title="title"
+      :upsert="rateCtl.upsert"
+      :remove="rateCtl.remove"
+    />
 
     <LightNovelHeroContinueDialog
       v-if="continueInfo"

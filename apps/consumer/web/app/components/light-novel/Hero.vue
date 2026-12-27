@@ -176,10 +176,7 @@
         gap="none"
         class="border-t border-line pt-6 [grid-area:rating] lg:self-start lg:border-t-0 lg:border-l lg:py-4 lg:pl-10"
       >
-        <Stack gap="lg">
-          <EntryRatingCard :rating="rating" plain />
-          <LightNovelHeroRate :light-novel-id="lightNovel.id" :title="title" :my-rate="myRate" />
-        </Stack>
+        <EntryRatingCard :rating="rating" plain />
       </Stack>
     </Stack>
   </Section>

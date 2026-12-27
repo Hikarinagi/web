@@ -28,8 +28,8 @@ describe('shelf/recent', () => {
   it('keeps what it fetched for the reader who asked and for nobody else', async () => {
     request.mockResolvedValue(page('兩人巴士'))
     await prepareRecent('manga', 1)
-    expect(request).toHaveBeenCalledWith('/api/v3/reader/me/manga/shelf', {
-      query: { page: 1, page_size: 3, status: 'going' },
+    expect(request).toHaveBeenCalledWith('/api/v3/reader/me/manga/reading', {
+      query: { page: 1, page_size: 3, status: 'reading' },
       toast: false,
     })
     expect(readRecent('manga', 1)?.page.items).toHaveLength(1)

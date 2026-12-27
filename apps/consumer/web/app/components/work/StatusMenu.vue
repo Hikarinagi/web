@@ -25,7 +25,6 @@
     busy?: boolean
     tone?: 'accent' | 'neutral'
     size?: 'sm' | 'md' | 'lg'
-    short?: boolean
   }>()
   const emit = defineEmits<{
     select: [value: string, statusPrivate: boolean]
@@ -33,7 +32,7 @@
     privacy: [value: boolean]
   }>()
 
-  defineOptions({ name: 'WorkStatusMenu', inheritAttrs: false })
+  defineOptions({ name: 'WorkStatusMenu' })
 
   const { confirm } = useHikariConfirm()
   const { t } = useLocaleText()
@@ -69,7 +68,6 @@
 <template>
   <DropdownMenu :label="t('work.status.mark')" align="start" class="w-56">
     <Button
-      v-bind="$attrs"
       login-required
       :loading="busy"
       :size="size"
@@ -79,7 +77,7 @@
       <template #icon>
         <component :is="current ? current.icon : Plus" />
       </template>
-      {{ current?.label ?? t(short ? 'work.status.markShort' : 'work.status.mark') }}
+      {{ current?.label ?? t('work.status.mark') }}
       <template #trailing>
         <DisclosureIcon class="opacity-70" />
       </template>

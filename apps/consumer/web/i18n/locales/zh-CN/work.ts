@@ -22,7 +22,6 @@ export default {
   },
   status: {
     mark: '标记我的状态',
-    markShort: '标记',
     private: '仅自己可见',
     remove: '移除状态',
     removeConfirm: '移除后，你对这部作品的标记、评分与短评都会删除。',
