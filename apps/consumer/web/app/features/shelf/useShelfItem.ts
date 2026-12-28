@@ -26,7 +26,7 @@ export function useShelfItem(kind: BookshelfShelfKey) {
   const note = !user
     ? t('layout.nav.shelf.guest')
     : total
-      ? t('layout.nav.shelf.reading', { count: total })
+      ? t(`layout.nav.shelf.going.${kind}`, { count: total })
       : total === 0
         ? t(`layout.nav.shelf.empty.${kind}`)
         : ''

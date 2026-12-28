@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { DropdownMenuItem, Inline, SplitButton } from '@hina-ui/vue'
-  import { ArrowRight, BookOpen, Pencil, RotateCcw, Sparkles, Star } from '@lucide/vue'
+  import { BookOpen, RotateCcw, Sparkles } from '@lucide/vue'
   import { mangaChapterLabel } from '@hikarinagi/shared'
   import type { MangaPageData } from '~~/server/api/pages/mangas/[id].get'
   import type { WorkStatusOption } from '~/components/work/StatusMenu.vue'
@@ -8,6 +8,7 @@
   import { MANGA_STATUS_ORDER, MANGA_STATUS_SUB, type MangaRateStatus } from '~/features/manga/rate'
   import { MANGA_STATUS_ICON as STATUS_ICON } from '~/features/rate/status-icon'
   import { contentsUnits, continueTarget } from '~/features/manga/contents'
+  import { useShelf } from '~/features/shelf/useShelf'
 
   defineOptions({ name: 'MangaHeroCta' })
 
@@ -32,6 +33,16 @@
   )
 
   const rateCtl = useMangaRate(props.mangaId, props.myRate)
+  const shelf = useShelf({
+    kind: 'manga',
+    id: props.mangaId,
+    rate: rateCtl.rate,
+    kept: () => props.progress?.on_shelf ?? false,
+  })
+
+  function mark(value: MangaRateStatus, priv: boolean) {
+    return shelf.mark(() => rateCtl.setStatus(value, priv))
+  }
 
   const statusOptions: WorkStatusOption[] = MANGA_STATUS_ORDER.map(value => ({
     value,
@@ -39,14 +50,6 @@
     sub: t(MANGA_STATUS_SUB[value]),
     icon: STATUS_ICON[value],
   }))
-
-  const dialogOpen = ref(false)
-  const rateMode = computed<'chip' | 'prompt' | 'hidden'>(() => {
-    if (rateCtl.status.value === 'PLAN') return 'hidden'
-    if (rateCtl.score.value != null) return 'chip'
-    if (rateCtl.status.value != null) return 'prompt'
-    return 'hidden'
-  })
 
   function read(chapterId: number) {
     void navigateTo(`/mangas/${props.mangaId}/read/${chapterId}`)
@@ -78,36 +81,21 @@
       </template>
     </SplitButton>
 
-    <WorkStatusMenu
-      :tone="target ? 'neutral' : 'accent'"
-      :status="rateCtl.status.value"
-      :status-private="rateCtl.statusPrivate.value"
-      :options="statusOptions"
-      :busy="rateCtl.pending.value"
-      @select="(value, priv) => rateCtl.setStatus(value as MangaRateStatus, priv)"
-      @clear="rateCtl.remove"
-      @privacy="rateCtl.setPrivacy"
-    />
-
-    <Button v-if="rateMode === 'chip'" variant="soft" tone="neutral" @click="dialogOpen = true">
-      <template #icon>
-        <Star class="fill-current text-warning" />
-      </template>
-      {{ rateCtl.score.value?.toFixed(1) }}
-      <template #trailing>
-        <Pencil class="text-muted" />
-      </template>
-    </Button>
-    <Button
-      v-else-if="rateMode === 'prompt'"
-      login-required
-      variant="soft"
-      tone="neutral"
-      @click="dialogOpen = true"
-    >
-      {{ t('common.rate.write') }}
-      <template #trailing><ArrowRight /></template>
-    </Button>
+    <Inline gap="sm" :wrap="false" class="max-sm:w-full">
+      <ShelfButton :shelf="shelf" class="max-sm:flex-1" />
+      <WorkStatusMenu
+        short
+        class="max-sm:flex-1"
+        :tone="target ? 'neutral' : 'accent'"
+        :status="rateCtl.status.value"
+        :status-private="rateCtl.statusPrivate.value"
+        :options="statusOptions"
+        :busy="rateCtl.pending.value"
+        @select="(value, priv) => mark(value as MangaRateStatus, priv)"
+        @clear="shelf.mark(rateCtl.remove)"
+        @privacy="rateCtl.setPrivacy"
+      />
+    </Inline>
 
     <FavoriteToggle
       :id="mangaId"
@@ -120,13 +108,5 @@
     <ShareButton :to="`/mangas/${mangaId}`" :tooltip="t('common.share')" size="md" />
     <MangaDownloadAction :id="mangaId" :title="title" :chapters="chapters" />
     <WorkEditButton resource-type="manga" :resource-id="mangaId" />
-
-    <MangaRateDialog
-      v-model:visible="dialogOpen"
-      :rate="rateCtl.rate.value"
-      :work-title="title"
-      :upsert="rateCtl.upsert"
-      :remove="rateCtl.remove"
-    />
   </Inline>
 </template>

@@ -40,6 +40,13 @@ describe('shelf/entry', () => {
     expect(manga({ current_chapter_index: 0, total_chapters: 0 }).percent).toBe(0)
   })
 
+  it('leads to the page of a manga that has nothing to read here', () => {
+    expect(manga({ current_chapter_id: null, current_chapter_type: null })).toMatchObject({
+      to: '/mangas/550',
+      position: '',
+    })
+  })
+
   it('opens a novel in the volume being read, by its number or else by its title', () => {
     const novel = {
       light_novel_id: 262,

@@ -47,7 +47,7 @@
       :wrap="false"
       class="max-md:flex-col max-md:items-stretch"
     >
-      <Heading :level="1" class="w-(--ranking-logo) max-w-full shrink-0">
+      <Heading :level="1" class="w-52 shrink-0 md:w-(--ranking-logo)">
         <RankingLogo :medium="medium" :period="period" />
       </Heading>
       <Stack gap="sm" class="items-end max-md:items-stretch">

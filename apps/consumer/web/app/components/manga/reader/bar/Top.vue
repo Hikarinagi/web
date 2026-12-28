@@ -11,6 +11,7 @@
     Settings2,
     SquareSplitHorizontal,
   } from '@lucide/vue'
+  import type { useShelf } from '~/features/shelf/useShelf'
 
   defineOptions({ name: 'MangaReaderBarTop' })
 
@@ -22,6 +23,7 @@
     paged: boolean
     double: boolean
     fullscreen: boolean
+    shelf: ReturnType<typeof useShelf>
   }>()
   const emit = defineEmits<{
     back: []
@@ -75,6 +77,7 @@
       </Heading>
       <TruncatedText :text="heading" size="sm" tone="muted" />
     </Stack>
+    <ShelfToggle :shelf="shelf" />
     <DropdownMenu
       v-if="narrow"
       :label="t('common.more')"

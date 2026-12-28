@@ -11,7 +11,7 @@
 <template>
   <Stack as="section" gap="md" class="min-w-0">
     <Inline gap="md" align="end" justify="between" :wrap="false">
-      <Heading :level="2" class="w-(--ranking-logo-sm) max-w-full min-w-0">
+      <Heading :level="2" class="w-52 min-w-0 md:w-(--ranking-logo-sm)">
         <RankingLogo :medium="medium" period="week" />
       </Heading>
       <ViewAllLink :to="rankingRoute(medium, 'week')">{{ t('ranking.full') }}</ViewAllLink>

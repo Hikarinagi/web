@@ -79,6 +79,32 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
+describe('useStageGestures — controls on the page between two chapters', () => {
+  const pressing = (tag: string) => {
+    const control = document.createElement(tag)
+    const label = control.appendChild(document.createElement('span'))
+    return { ...pointer(780, 300), target: label } as unknown as PointerEvent
+  }
+
+  it.each(['button', 'a', 'label'])('leaves a press on a %s to it', async tag => {
+    const { gestures, turns } = await mountStage()
+    gestures.onPointerDown(pressing(tag))
+    gestures.onPointerUp(pointer(780, 300))
+    expect(turns).toEqual([])
+  })
+
+  it('still turns the page when the finger slides off from a button', async () => {
+    vi.useFakeTimers()
+    const { gestures, turns } = await mountStage()
+    gestures.onPointerDown({ ...pressing('button'), clientX: 100 })
+    gestures.onPointerMove(pointer(140, 302))
+    gestures.onPointerMove(pointer(360, 304))
+    gestures.onPointerUp(pointer(360, 304))
+    vi.advanceTimersByTime(300)
+    expect(turns).toEqual(['next'])
+  })
+})
+
 describe('useStageGestures — scrolling layouts', () => {
   it('still commits the page turn when the browser cancels the pointer mid-swipe', async () => {
     vi.useFakeTimers()

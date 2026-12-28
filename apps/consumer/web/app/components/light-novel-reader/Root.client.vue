@@ -19,6 +19,7 @@
   import { useReaderSearch } from '~/features/light-novel-reader/useReaderSearch'
   import { useReaderSelection } from '~/features/light-novel-reader/useReaderSelection'
   import { useReaderSettings } from '~/features/light-novel-reader/useReaderSettings'
+  import { useReaderShelf } from '~/features/light-novel-reader/useReaderShelf'
   import { useReaderShell } from '~/features/light-novel-reader/useReaderShell'
   import { useReaderSync } from '~/features/light-novel-reader/useReaderSync'
   import { useReaderTocLink } from '~/features/light-novel-reader/useReaderTocLink'
@@ -147,6 +148,7 @@
 
   useReaderTocLink({ engine, location, outline: () => props.data.outline, goTo })
 
+  const shelf = useReaderShelf({ data: () => props.data, location, settle: sync.flush })
   const resume = useReaderResume({ volumeId: () => props.data.volume.id, engine, location })
   const selection = useReaderSelection(engine, host)
   const events = useReaderEvents({ engine, host, shell, jumps, highlights, search })
@@ -159,6 +161,7 @@
     ),
     host,
     settings,
+    shelf,
     shell,
     engine,
     location,

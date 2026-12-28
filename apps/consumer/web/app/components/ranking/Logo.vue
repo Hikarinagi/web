@@ -23,8 +23,10 @@
   } as const
   const { t } = useLocaleText()
   const WORDMARK_SCALE = 0.45
+  const WORDMARK_LEFT = 28
   const WORDMARK_TOP = 22
-  const BADGE_LEFT = 768 * WORDMARK_SCALE + 24
+  const SLANT_LEFT = 48
+  const BADGE_LEFT = WORDMARK_LEFT + 768 * WORDMARK_SCALE + 30 - SLANT_LEFT
   const RANKING_TOP = 104
   const DEPTH = 8
 
@@ -49,17 +51,17 @@
     :aria-label="t('ranking.logo', { name: t(NAME[medium]), issue: t(ISSUE[period]) })"
     class="block h-auto w-full"
   >
-    <g transform="translate(48 0) skewX(-10)">
-      <g :transform="`translate(0 ${WORDMARK_TOP}) scale(${WORDMARK_SCALE})`">
-        <g
-          v-for="([key, x], index) in WORDMARK"
-          :key="index"
-          :transform="`translate(${x} 0)`"
-          :class="BRAND[key]!.accent ? 'fill-hikari-shiori' : 'fill-hikari-primary'"
-        >
-          <path v-for="d in BRAND[key]!.d" :key="d" fill-rule="evenodd" :d="d" />
-        </g>
+    <g :transform="`translate(${WORDMARK_LEFT} ${WORDMARK_TOP}) scale(${WORDMARK_SCALE})`">
+      <g
+        v-for="([key, x], index) in WORDMARK"
+        :key="index"
+        :transform="`translate(${x} 0)`"
+        :class="BRAND[key]!.accent ? 'fill-hikari-shiori' : 'fill-hikari-primary'"
+      >
+        <path v-for="d in BRAND[key]!.d" :key="d" fill-rule="evenodd" :d="d" />
       </g>
+    </g>
+    <g :transform="`translate(${SLANT_LEFT} 0) skewX(-10)`">
       <g
         v-for="badge in badges"
         :key="badge.plate"

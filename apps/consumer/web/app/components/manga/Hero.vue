@@ -171,7 +171,10 @@
         gap="none"
         class="border-t border-line pt-6 [grid-area:rating] lg:self-start lg:border-t-0 lg:border-l lg:py-2 lg:pl-10"
       >
-        <EntryRatingCard :rating="rating" plain />
+        <Stack gap="lg">
+          <EntryRatingCard :rating="rating" plain />
+          <MangaHeroRate :manga-id="manga.id" :title="title" :my-rate="myRate" />
+        </Stack>
       </Stack>
     </Stack>
   </Section>

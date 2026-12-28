@@ -11,11 +11,12 @@ interface UseProgressSyncOptions {
 const SYNC_DEBOUNCE_MS = 2000
 
 export function useProgressSync(options: UseProgressSyncOptions) {
-  if (import.meta.server) return
+  if (import.meta.server) return { flush: () => undefined }
 
   let sent = 0
   let pending: number | null = null
   let timer: number | null = null
+  let saving: Promise<void> | undefined
 
   async function put(page: number) {
     if (page === sent) return
@@ -41,10 +42,12 @@ export function useProgressSync(options: UseProgressSyncOptions) {
       window.clearTimeout(timer)
       timer = null
     }
-    if (pending === null) return
-    const page = pending
-    pending = null
-    void put(page)
+    if (pending !== null) {
+      const page = pending
+      pending = null
+      saving = put(page)
+    }
+    return saving
   }
 
   function queue(page: number) {
@@ -64,4 +67,6 @@ export function useProgressSync(options: UseProgressSyncOptions) {
   })
 
   onBeforeUnmount(flush)
+
+  return { flush }
 }

@@ -38,13 +38,15 @@
             cover: item.cover,
           },
           to: `/mangas/${item.manga_id}/read/${item.current_chapter_id}`,
-          chapter: chapterLabel({
-            type: item.current_chapter_type,
-            number: item.current_chapter_number,
-            title: item.current_chapter_title,
-            volume_number: item.current_volume_number,
-            volume_set: item.current_volume_set,
-          }),
+          chapter: item.current_chapter_type
+            ? chapterLabel({
+                type: item.current_chapter_type,
+                number: item.current_chapter_number,
+                title: item.current_chapter_title,
+                volume_number: item.current_volume_number,
+                volume_set: item.current_volume_set,
+              })
+            : '',
           note: t('landing.manga.lastRead', { since: since(item.last_read) }),
           progress: item.total_chapters
             ? Math.min(1, item.current_chapter_index / item.total_chapters)
