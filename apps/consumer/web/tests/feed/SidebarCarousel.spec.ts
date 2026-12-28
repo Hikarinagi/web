@@ -1,4 +1,4 @@
-import { flushPromises, mount } from '@vue/test-utils'
+import { flushPromises, mount, renderToString } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import Carousel from '../../app/components/feed/sidebar/carousel/Carousel.vue'
 import Frame from '../../app/components/feed/sidebar/carousel/Frame.vue'
@@ -123,6 +123,29 @@ afterEach(() => {
 })
 
 describe('FeedSidebarCarousel', () => {
+  it('leaves no timer behind when the server renders it', async () => {
+    const start = vi.spyOn(globalThis, 'setInterval')
+    const html = await renderToString(Carousel, {
+      props: { carousel: { ...carousel([item(1), item(2)], []), autoplay: true } },
+      global: { stubs },
+    })
+
+    expect(html).toContain('/topics/1')
+    expect(start).not.toHaveBeenCalled()
+  })
+
+  it('turns by itself in the browser and stops once it is gone', async () => {
+    const start = vi.spyOn(globalThis, 'setInterval')
+    const stop = vi.spyOn(globalThis, 'clearInterval')
+    const wrapper = mountCarousel({ ...carousel([item(1), item(2)], []), autoplay: true })
+    await flushPromises()
+
+    expect(start).toHaveBeenCalledTimes(1)
+    expect(start).toHaveBeenCalledWith(expect.any(Function), 5000)
+    wrapper.unmount()
+    expect(stop).toHaveBeenCalledWith(start.mock.results[0]!.value)
+  })
+
   it('opens on the ad, marks it and sends its link through the click redirect', () => {
     const ad = 'a'.repeat(22)
     const wrapper = mountCarousel(carousel([item(1), item(2)], [fill(ad, 40)]))

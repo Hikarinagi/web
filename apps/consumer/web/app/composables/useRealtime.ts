@@ -78,6 +78,7 @@ export function useRealtime() {
   }
 
   function on<T>(event: string, handler: (payload: T) => void): () => void {
+    if (!import.meta.client) return () => undefined
     const fn = handler as (payload: never) => void
     let set = listeners.get(event)
     if (!set) {

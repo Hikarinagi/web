@@ -44,13 +44,15 @@
     () => props.carousel.interval,
     { immediate: false },
   )
-  watchEffect(() => {
-    if (props.carousel.autoplay && multi.value && !hovered.value && reduced.value !== 'reduce') {
-      resume()
-    } else {
-      pause()
-    }
-  })
+  onMounted(() =>
+    watchEffect(() => {
+      if (props.carousel.autoplay && multi.value && !hovered.value && reduced.value !== 'reduce') {
+        resume()
+      } else {
+        pause()
+      }
+    }),
+  )
 
   const navBtn = 'pointer-events-auto size-7 bg-surface/85 shadow-md'
   const navShell = 'pointer-events-none absolute inset-y-0 transition-opacity duration-200'
