@@ -30354,6 +30354,8 @@ export interface components {
             /** @description Volume set when the current item is a whole volume; null when it is not a whole volume or the volume is in no set */
             current_volume_set: components["schemas"]["VolumeSetRefDto"] | null;
             first_chapter_id: number | null;
+            /** @description Items after the current one were added since the viewer last read */
+            has_update: boolean;
             is_finished: boolean;
             is_latest: boolean;
             /** @description False for a marked work that was never opened; the current item is its first one */

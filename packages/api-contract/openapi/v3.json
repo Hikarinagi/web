@@ -50824,6 +50824,10 @@
             "nullable": true,
             "type": "number"
           },
+          "has_update": {
+            "description": "Items after the current one were added since the viewer last read",
+            "type": "boolean"
+          },
           "is_finished": {
             "type": "boolean"
           },
@@ -50900,6 +50904,7 @@
           "is_started",
           "is_latest",
           "is_finished",
+          "has_update",
           "last_read"
         ],
         "type": "object"
