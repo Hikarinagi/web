@@ -103,6 +103,7 @@ export async function createStack(options: {
     fontSize: options.fontSize,
     lineHeight: options.lineHeight,
     lineHeightForce: true,
+    userStylesheet: 'p, p * { text-wrap-mode: wrap !important }',
     pinnedFontPolicy: { schemaVersion: 1, faces: [options.face] },
     initialLocator: options.initialLocator,
   })

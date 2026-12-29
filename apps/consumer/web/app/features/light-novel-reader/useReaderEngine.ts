@@ -38,7 +38,7 @@ export function useReaderEngine(options: {
   const phase = ref<ReaderPhase>('prepare')
   const failure = ref<ReaderFailure | null>(null)
   const fault = ref<string | null>(null)
-  const received = ref({ loaded: 0, total: 0, font: false })
+  const received = ref({ loaded: 0, total: 0, reader: false })
   const stack = shallowRef<Awaited<ReturnType<typeof createStack>> | null>(null)
   const view = shallowRef<ScrollController | null>(null)
   const switching = ref(false)
@@ -173,11 +173,31 @@ export function useReaderEngine(options: {
     }
     try {
       const volumeId = options.volumeId()
-      const [session, catalogue] = await Promise.all([
-        startSession(volumeId),
-        fontCatalogue(),
-        preloadReaderRuntime(),
-      ])
+      const parts = {
+        engine: { loaded: 0, total: 0 },
+        font: { loaded: 0, total: 0 },
+        skeleton: { loaded: 0, total: 0 },
+      }
+      let downloading = false
+      const sync = () => {
+        if (id !== generation) return
+        const { engine, font, skeleton } = parts
+        received.value = {
+          loaded: engine.loaded + font.loaded + skeleton.loaded,
+          total: engine.total + font.total + skeleton.total,
+          reader: engine.total + font.total > 0,
+        }
+        const left = received.value.total - received.value.loaded
+        if (downloading && left > 0 && phase.value === 'prepare') phase.value = 'download'
+      }
+      const runtime = preloadReaderRuntime({
+        onProgress: ({ loaded, total }) => {
+          parts.engine = { loaded, total }
+          sync()
+        },
+      })
+      runtime.catch(() => {})
+      const [session, catalogue] = await Promise.all([startSession(volumeId), fontCatalogue()])
       const chosen =
         catalogue.find(item => item.id === options.settings.font.value) ??
         catalogue.find(item => item.id === 'original')!
@@ -186,31 +206,22 @@ export function useReaderEngine(options: {
         cachedSkeleton(session),
       ])
       if (id !== generation) return
-      const loaded = { font: 0, skeleton: 0 }
-      const total = {
-        font: fontHit ? 0 : chosen.bytes,
-        skeleton: skeletonHit ? 0 : session.publication.skeleton.bytes,
-      }
-      const sync = () => {
-        received.value = {
-          loaded: loaded.font + loaded.skeleton,
-          total: total.font + total.skeleton,
-          font: total.font > 0,
-        }
-      }
+      if (!fontHit) parts.font.total = chosen.bytes
+      if (!skeletonHit) parts.skeleton.total = session.publication.skeleton.bytes
+      downloading = true
       sync()
-      if (received.value.total > 0) phase.value = 'download'
       const [bytes, publication] = await Promise.all([
         loadFont(chosen, {
           onProgress: progress => {
-            loaded.font = progress.loaded
+            parts.font.loaded = progress.loaded
             sync()
           },
         }),
         openPublication(volumeId, session, progress => {
-          loaded.skeleton = progress.loaded
+          parts.skeleton.loaded = progress.loaded
           sync()
         }),
+        runtime,
       ])
       if (id !== generation) return
       phase.value = 'layout'

@@ -19,8 +19,8 @@
         key === 'prepare'
           ? 'lightNovelReader.stage.opening.prepare'
           : key === 'download'
-            ? received.value.font
-              ? 'lightNovelReader.stage.opening.downloadFont'
+            ? received.value.reader
+              ? 'lightNovelReader.stage.opening.downloadReader'
               : 'lightNovelReader.stage.opening.download'
             : 'lightNovelReader.stage.opening.layout',
       ),
@@ -28,7 +28,9 @@
     }))
   })
 
-  const megabytes = (bytes: number) => (bytes / 1024 / 1024).toFixed(1)
+  const percent = computed(() =>
+    Math.floor((100 * received.value.loaded) / Math.max(1, received.value.total)),
+  )
 </script>
 
 <template>
@@ -59,9 +61,7 @@
                 {{ step.label }}
               </Text>
               <template v-if="step.key === 'download' && step.state === 'now' && received.total">
-                <Text size="xs" tone="muted" class="tabular-nums">
-                  {{ megabytes(received.loaded) }} / {{ megabytes(received.total) }} MB
-                </Text>
+                <Text size="xs" tone="muted" class="tabular-nums"> {{ percent }}% </Text>
                 <Progress :value="received.loaded" :max="received.total" size="sm" />
               </template>
             </Stack>

@@ -161,7 +161,7 @@ export default {
     opening: {
       title: '正在打开',
       prepare: '准备阅读环境',
-      downloadFont: '下载字体与正文',
+      downloadReader: '下载阅读器与正文',
       download: '下载正文',
       layout: '排版首页',
     },
