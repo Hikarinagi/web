@@ -248,6 +248,7 @@ export default {
     'Agreements the tag has received on this work': '该标签在此作品中获得的赞同数',
     'Tags, most agreed first': '标签，按赞同数由高到低排列',
     'Ratings on Hikarinagi': '站内评分',
+    'Average and number of the ratings on Hikarinagi': '站内评分的平均分与数量',
     'Average score to one decimal place; null when nobody has rated':
       '平均分，保留一位小数；无人评分时为 `null`',
     'Number of ratings; for a light novel, ratings of its volumes count too':

@@ -169,7 +169,7 @@ describe('reference', () => {
     const search = operations.find(operation => operation.id === 'catalog.search')!
     const items = search.response!.find(field => field.name === 'items')!
     expect(items.children!.map(variant => [variant.name, variant.type])).toEqual([
-      ['WorkSummary', 'type: GALGAME | LIGHT_NOVEL | MANGA'],
+      ['WorkCard', 'type: GALGAME | LIGHT_NOVEL | MANGA'],
       ['VolumeSummary', 'type: LIGHT_NOVEL_VOLUME | MANGA_VOLUME'],
       ['CharacterSummary', 'type: CHARACTER'],
       ['PersonSummary', 'type: PERSON'],

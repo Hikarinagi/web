@@ -20537,6 +20537,12 @@ export interface components {
             /** @description Work */
             work: components["schemas"]["CatalogWorkSummaryDto"];
         };
+        CatalogAverageRatingDto: {
+            /** @description Average score to one decimal place; null when nobody has rated */
+            average: number | null;
+            /** @description Number of ratings; for a light novel, ratings of its volumes count too */
+            count: number;
+        };
         CatalogBirthdayDto: {
             /** @description Day, when it can be read */
             day: number | null;
@@ -21975,7 +21981,7 @@ export interface components {
             /** @description Reason */
             reason: components["schemas"]["CatalogRecommendReasonDto"];
             /** @description The recommended work */
-            work: components["schemas"]["CatalogWorkSummaryDto"];
+            work: components["schemas"]["CatalogWorkCardDto"];
         };
         CatalogRecommendationListDto: {
             /** @description Recommended works, best first */
@@ -22414,6 +22420,37 @@ export interface components {
              */
             kind: "OFFICIAL_SITE" | "OFFICIAL_ACCOUNT" | "AGENCY_PAGE";
             /** @description URL */
+            url: string;
+        };
+        CatalogWorkCardDto: {
+            /** @description Aliases */
+            aliases: string[];
+            /** @description Main cover */
+            cover: components["schemas"]["CatalogImageDto"] | null;
+            /** @description First release of a Galgame; first volume of a light novel or manga */
+            date: components["schemas"]["CatalogDateDto"];
+            /** @description IDs on other sites */
+            external_ids: components["schemas"]["CatalogExternalIdDto"][];
+            /** @description ID of the work, unique within its type */
+            id: number;
+            /** @description Developers of a Galgame; authors of a light novel or manga */
+            makers: components["schemas"]["CatalogMakerDto"][];
+            /** @description Whether it is NSFW content */
+            nsfw: boolean;
+            /** @description Whether it is an otome work */
+            otome: boolean;
+            /** @description Average and number of the ratings on Hikarinagi */
+            rating: components["schemas"]["CatalogAverageRatingDto"];
+            /** @description Tags, most agreed first */
+            tags: components["schemas"]["CatalogTagDto"][];
+            /** @description Title */
+            title: components["schemas"]["CatalogNameDto"];
+            /**
+             * @description Type of the work
+             * @enum {string}
+             */
+            type: "GALGAME" | "LIGHT_NOVEL" | "MANGA";
+            /** @description Page on Hikarinagi */
             url: string;
         };
         CatalogWorkIntroDto: {
@@ -61453,7 +61490,7 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
-                        items: (components["schemas"]["CatalogWorkSummaryDto"] | components["schemas"]["CatalogVolumeSummaryDto"] | components["schemas"]["CatalogCharacterSummaryDto"] | components["schemas"]["CatalogPersonSummaryDto"] | components["schemas"]["CatalogProducerSummaryDto"])[];
+                        items: (components["schemas"]["CatalogWorkCardDto"] | components["schemas"]["CatalogVolumeSummaryDto"] | components["schemas"]["CatalogCharacterSummaryDto"] | components["schemas"]["CatalogPersonSummaryDto"] | components["schemas"]["CatalogProducerSummaryDto"])[];
                         meta: components["schemas"]["PageMetaDto"];
                     };
                 };

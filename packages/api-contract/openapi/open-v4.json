@@ -64,6 +64,24 @@
         ],
         "type": "object"
       },
+      "CatalogAverageRatingDto": {
+        "properties": {
+          "average": {
+            "description": "Average score to one decimal place; null when nobody has rated",
+            "nullable": true,
+            "type": "number"
+          },
+          "count": {
+            "description": "Number of ratings; for a light novel, ratings of its volumes count too",
+            "type": "number"
+          }
+        },
+        "required": [
+          "average",
+          "count"
+        ],
+        "type": "object"
+      },
       "CatalogBirthdayDto": {
         "properties": {
           "day": {
@@ -4429,7 +4447,7 @@
           "work": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/CatalogWorkSummaryDto"
+                "$ref": "#/components/schemas/CatalogWorkCardDto"
               }
             ],
             "description": "The recommended work"
@@ -5849,6 +5867,114 @@
         "required": [
           "kind",
           "url"
+        ],
+        "type": "object"
+      },
+      "CatalogWorkCardDto": {
+        "properties": {
+          "aliases": {
+            "description": "Aliases",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "cover": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CatalogImageDto"
+              }
+            ],
+            "description": "Main cover",
+            "nullable": true,
+            "type": "object"
+          },
+          "date": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CatalogDateDto"
+              }
+            ],
+            "description": "First release of a Galgame; first volume of a light novel or manga"
+          },
+          "external_ids": {
+            "description": "IDs on other sites",
+            "items": {
+              "$ref": "#/components/schemas/CatalogExternalIdDto"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "ID of the work, unique within its type",
+            "type": "number"
+          },
+          "makers": {
+            "description": "Developers of a Galgame; authors of a light novel or manga",
+            "items": {
+              "$ref": "#/components/schemas/CatalogMakerDto"
+            },
+            "type": "array"
+          },
+          "nsfw": {
+            "description": "Whether it is NSFW content",
+            "type": "boolean"
+          },
+          "otome": {
+            "description": "Whether it is an otome work",
+            "type": "boolean"
+          },
+          "rating": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CatalogAverageRatingDto"
+              }
+            ],
+            "description": "Average and number of the ratings on Hikarinagi"
+          },
+          "tags": {
+            "description": "Tags, most agreed first",
+            "items": {
+              "$ref": "#/components/schemas/CatalogTagDto"
+            },
+            "type": "array"
+          },
+          "title": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CatalogNameDto"
+              }
+            ],
+            "description": "Title"
+          },
+          "type": {
+            "description": "Type of the work",
+            "enum": [
+              "GALGAME",
+              "LIGHT_NOVEL",
+              "MANGA"
+            ],
+            "type": "string",
+            "x-hikari-codes": "entry"
+          },
+          "url": {
+            "description": "Page on Hikarinagi",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "title",
+          "url",
+          "cover",
+          "date",
+          "makers",
+          "nsfw",
+          "otome",
+          "aliases",
+          "external_ids",
+          "tags",
+          "rating"
         ],
         "type": "object"
       },
@@ -8670,7 +8796,7 @@
                       "items": {
                         "oneOf": [
                           {
-                            "$ref": "#/components/schemas/CatalogWorkSummaryDto"
+                            "$ref": "#/components/schemas/CatalogWorkCardDto"
                           },
                           {
                             "$ref": "#/components/schemas/CatalogVolumeSummaryDto"
