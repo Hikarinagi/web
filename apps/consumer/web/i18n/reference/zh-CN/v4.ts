@@ -57,6 +57,10 @@ export default {
       ISBN: '书籍的 ISBN，10 位或 13 位',
       JAN: '实体版的 JAN 条码',
     },
+    recommendReason: {
+      SIMILAR: '与用户喜欢的作品或 library 中的作品相似',
+      POPULAR: '热门作品',
+    },
   },
   text: {
     'Galgames, light novels and mangas with their releases, volumes, credits, characters and relations; needs catalog:read or catalog:full.':
@@ -72,6 +76,8 @@ export default {
       '授权用户的状态、评分与短评。需要 `status:read` 或 `status:write`。',
     'Collections of the authorizing user; needs collection:read or collection:write.':
       '授权用户的收藏夹。需要 `collection:read` 或 `collection:write`。',
+    'Works recommended to the authorizing user; needs status:read or status:write.':
+      '向授权用户推荐的作品。需要 `status:read` 或 `status:write`。',
 
     'Galgame detail': 'Galgame 详情',
     'Releases of a Galgame': 'Galgame 的版本',
@@ -152,6 +158,9 @@ export default {
     'Remove a light novel from a collection': '取消收藏轻小说',
     'Add a manga to a collection': '收藏漫画',
     'Remove a manga from a collection': '取消收藏漫画',
+    'Recommend works to the user': '获取推荐作品',
+    'Works that resemble what the user has liked, mixed with popular ones; the fewer works there are to go by, the more popular ones. A work counts as liked when its overall score is 5 or more, or when it has no score and its status is PLAN, GOING or COMPLETED. When there are fewer than 40 of them, works from library make up the rest. Works that have a status or a score and works in library are never recommended; IDs in library that do not exist are ignored.':
+      '返回与用户喜欢的作品相似的作品，并混入热门作品；可供参考的作品越少，热门作品的比例越高。\n\n- 总评分不低于 5 分的作品，以及无总评分且状态为 `PLAN`、`GOING` 或 `COMPLETED` 的作品，视为用户喜欢的作品\n- 用户喜欢的作品不足 40 部时，以 `library` 中的作品补足\n- 已有状态或评分的作品以及 `library` 中的作品均不会被推荐\n- `library` 中不存在的编号将被忽略',
 
     'Page number': '页码，从 1 开始',
     'Items per page, up to 100': '每页条数，最大为 100',
@@ -527,5 +536,16 @@ export default {
     'Collection description': '收藏夹简介，不超过 2,000 字',
     'Whether the collection is private': '是否仅用户本人可见',
     'Favorite note': '备注，不超过 2,000 字',
+
+    'Type of the works to recommend': '推荐的作品类型',
+    'Number of works to recommend': '返回的作品数量，1 至 100',
+    'IDs of works of this type the user already has, the most telling first, up to 1000. None of them is recommended, and nothing is saved':
+      '用户已拥有的该类型作品的编号，最多 1,000 个，越能体现用户喜好的作品应越靠前。仅用于本次计算，不会保存',
+    'Recommended works, best first': '推荐的作品，推荐程度高的在前',
+    'The recommended work': '推荐的作品',
+    Reason: '推荐理由',
+    'Why the work is recommended': '推荐理由的种类',
+    'For SIMILAR, the work of the user or of library it resembles most, among those the caller may see':
+      '与推荐的作品最相似的一部作品，取自用户喜欢的作品或 `library`，仅 `SIMILAR` 有值。此类作品均对调用方不可见时为 `null`',
   },
 }

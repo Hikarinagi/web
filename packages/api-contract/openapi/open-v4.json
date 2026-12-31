@@ -4352,6 +4352,110 @@
         ],
         "type": "object"
       },
+      "CatalogRecommendDto": {
+        "properties": {
+          "library": {
+            "default": [],
+            "description": "IDs of works of this type the user already has, the most telling first, up to 1000. None of them is recommended, and nothing is saved",
+            "items": {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "number"
+            },
+            "maxItems": 1000,
+            "type": "array"
+          },
+          "limit": {
+            "default": 20,
+            "description": "Number of works to recommend",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "number"
+          },
+          "type": {
+            "description": "Type of the works to recommend",
+            "enum": [
+              "GALGAME",
+              "LIGHT_NOVEL",
+              "MANGA"
+            ],
+            "type": "string",
+            "x-hikari-codes": "entry"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      "CatalogRecommendReasonDto": {
+        "properties": {
+          "kind": {
+            "description": "Why the work is recommended",
+            "enum": [
+              "SIMILAR",
+              "POPULAR"
+            ],
+            "type": "string",
+            "x-hikari-codes": "recommendReason"
+          },
+          "work": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CatalogWorkRefDto"
+              }
+            ],
+            "description": "For SIMILAR, the work of the user or of library it resembles most, among those the caller may see",
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "kind",
+          "work"
+        ],
+        "type": "object"
+      },
+      "CatalogRecommendationDto": {
+        "properties": {
+          "reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CatalogRecommendReasonDto"
+              }
+            ],
+            "description": "Reason"
+          },
+          "work": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CatalogWorkSummaryDto"
+              }
+            ],
+            "description": "The recommended work"
+          }
+        },
+        "required": [
+          "work",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "CatalogRecommendationListDto": {
+        "properties": {
+          "items": {
+            "description": "Recommended works, best first",
+            "items": {
+              "$ref": "#/components/schemas/CatalogRecommendationDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
       "CatalogRecordItemDto": {
         "properties": {
           "record": {
@@ -7489,6 +7593,42 @@
         ]
       }
     },
+    "/v4/me/recommendations": {
+      "post": {
+        "description": "Works that resemble what the user has liked, mixed with popular ones; the fewer works there are to go by, the more popular ones. A work counts as liked when its overall score is 5 or more, or when it has no score and its status is PLAN, GOING or COMPLETED. When there are fewer than 40 of them, works from library make up the rest. Works that have a status or a score and works in library are never recommended; IDs in library that do not exist are ignored.",
+        "operationId": "me.recommendations.list",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogRecommendDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogRecommendationListDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "Recommend works to the user",
+        "tags": [
+          "user-recommendations"
+        ],
+        "x-hikari-scopes": [
+          "status:read"
+        ]
+      }
+    },
     "/v4/me/records": {
       "get": {
         "description": "Latest change first. Records of works the caller may not see are left out; read those one by one.",
@@ -8606,6 +8746,10 @@
     {
       "description": "Collections of the authorizing user; needs collection:read or collection:write.",
       "name": "user-collections"
+    },
+    {
+      "description": "Works recommended to the authorizing user; needs status:read or status:write.",
+      "name": "user-recommendations"
     }
   ]
 }

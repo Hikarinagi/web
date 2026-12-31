@@ -9,6 +9,7 @@ export default {
     profile: '用户资料',
     status: '状态与评分',
     collection: '收藏夹',
+    recommendation: '作品推荐',
   },
   scope: {
     openid: {

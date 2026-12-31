@@ -8,6 +8,7 @@ const TAG_TITLE: Record<string, MessageKey> = {
   'user-profile': 'developer.domain.profile',
   'user-records': 'developer.domain.status',
   'user-collections': 'developer.domain.collection',
+  'user-recommendations': 'developer.domain.recommendation',
   open: 'developer.domain.catalog',
   'open-user-profile': 'developer.domain.profile',
   'open-user-rate': 'developer.domain.status',

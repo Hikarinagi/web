@@ -12847,6 +12847,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v3/open/v4/me/recommendations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Recommend works to the user
+         * @description Works that resemble what the user has liked, mixed with popular ones; the fewer works there are to go by, the more popular ones. A work counts as liked when its overall score is 5 or more, or when it has no score and its status is PLAN, GOING or COMPLETED. When there are fewer than 40 of them, works from library make up the rest. Works that have a status or a score and works in library are never recommended; IDs in library that do not exist are ignored.
+         */
+        post: operations["me.recommendations.list"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v3/open/v4/me/records": {
         parameters: {
             query?: never;
@@ -21924,6 +21944,42 @@ export interface components {
             original: string;
             /** @description Reading of the original name */
             reading: string | null;
+        };
+        CatalogRecommendDto: {
+            /**
+             * @description IDs of works of this type the user already has, the most telling first, up to 1000. None of them is recommended, and nothing is saved
+             * @default []
+             */
+            library: number[];
+            /**
+             * @description Number of works to recommend
+             * @default 20
+             */
+            limit: number;
+            /**
+             * @description Type of the works to recommend
+             * @enum {string}
+             */
+            type: "GALGAME" | "LIGHT_NOVEL" | "MANGA";
+        };
+        CatalogRecommendReasonDto: {
+            /**
+             * @description Why the work is recommended
+             * @enum {string}
+             */
+            kind: "SIMILAR" | "POPULAR";
+            /** @description For SIMILAR, the work of the user or of library it resembles most, among those the caller may see */
+            work: components["schemas"]["CatalogWorkRefDto"] | null;
+        };
+        CatalogRecommendationDto: {
+            /** @description Reason */
+            reason: components["schemas"]["CatalogRecommendReasonDto"];
+            /** @description The recommended work */
+            work: components["schemas"]["CatalogWorkSummaryDto"];
+        };
+        CatalogRecommendationListDto: {
+            /** @description Recommended works, best first */
+            items: components["schemas"]["CatalogRecommendationDto"][];
         };
         CatalogRecomputeResultDto: {
             changed: number;
@@ -60892,6 +60948,29 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    "me.recommendations.list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CatalogRecommendDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogRecommendationListDto"];
+                };
             };
         };
     };

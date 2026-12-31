@@ -16,6 +16,7 @@ export const TAG_AUTH: Record<string, ReferenceAuth> = {
   'user-profile': 'user',
   'user-records': 'user',
   'user-collections': 'user',
+  'user-recommendations': 'user',
   open: 'app',
   'open-user-profile': 'user',
   'open-user-rate': 'user',
