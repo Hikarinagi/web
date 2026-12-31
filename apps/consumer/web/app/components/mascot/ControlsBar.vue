@@ -10,9 +10,12 @@
     Switch,
     Text,
   } from '@hina-ui/vue'
-  import { ArrowLeftRight, Bookmark, Dices, Glasses, GripVertical } from '@lucide/vue'
+  import { ArrowLeftRight, Bookmark, Dices, Glasses, GripVertical, ScrollText } from '@lucide/vue'
+  import { emitMascotEvent } from '~/features/mascot/bus'
   import { getEntryMeta, getNextEntry, getOutfits } from '~/features/mascot/config'
   import { getProps } from '~/features/mascot/dialogue'
+  import { isFortuneDay } from '~/features/new-year/calendar'
+  import { siteNow } from '~/features/new-year/clock'
 
   defineOptions({ name: 'MascotControlsBar' })
 
@@ -37,6 +40,7 @@
   const propsOpen = ref(false)
   const settingsOpen = ref(false)
   const suppressTooltips = ref(false)
+  const fortuneDay = ref(false)
 
   const outfitList = computed(() => getOutfits(store.character))
   const propList = computed(() => getProps(store.character))
@@ -58,6 +62,7 @@
     shown => {
       if (shown) {
         suppressTooltips.value = false
+        fortuneDay.value = isFortuneDay(siteNow())
       } else {
         suppressTooltips.value = true
         outfitsOpen.value = false
@@ -171,6 +176,20 @@
           </Stack>
         </template>
       </Popover>
+
+      <IconButton
+        v-if="fortuneDay"
+        :label="t('mascot.controls.fortune')"
+        :tooltip="!suppressTooltips"
+        :side="popoverSide"
+        size="xs"
+        variant="ghost"
+        tone="accent"
+        pill
+        @click="emitMascotEvent('fortune:draw', {})"
+      >
+        <ScrollText aria-hidden="true" />
+      </IconButton>
 
       <IconButton
         :label="t('mascot.controls.randomEntry')"

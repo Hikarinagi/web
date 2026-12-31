@@ -203,6 +203,12 @@ export function eventReaction<K extends keyof MascotEventMap>(
   }
   if (event === 'lottery:win') return eventPoolReaction(character, 'lotteryWin')
   if (event === 'lottery:miss') return eventPoolReaction(character, 'lotteryMiss')
+  if (event === 'fortune:reveal') {
+    const data = payload as MascotEventMap['fortune:reveal']
+    return eventPoolReaction(character, data.again ? 'fortuneAgain' : 'fortuneDraw')
+  }
+  if (event === 'fortune:miss') return eventPoolReaction(character, 'randomEntryEmpty')
+  if (event === 'newYear:wish') return eventPoolReaction(character, 'newYearWish')
   if (event === 'nsfw:toggle') {
     const data = payload as MascotEventMap['nsfw:toggle']
     return eventPoolReaction(character, data.revealed ? 'nsfwReveal' : 'nsfwConceal')

@@ -1,6 +1,6 @@
 import type { Ref } from 'vue'
 import type { MascotRandomEntry } from '~~/server/api/mascot/random-entry.get'
-import type { MascotHitZone, MascotSpeechAction } from './bus'
+import { emitMascotEvent, type MascotHitZone, type MascotSpeechAction } from './bus'
 import { getProfile, loadProfile } from './config'
 import {
   entryKindLabelKey,
@@ -245,6 +245,10 @@ export function useMascotActions(
     store.clearSpeech()
     if (action.kind === 'checkin') {
       if (auth.user) void checkin.open()
+      return
+    }
+    if (action.kind === 'fortune') {
+      emitMascotEvent('fortune:draw', {})
       return
     }
     if (action.kind === 'navigate' && action.to) {

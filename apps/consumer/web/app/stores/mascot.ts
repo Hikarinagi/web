@@ -98,6 +98,7 @@ export const useMascotStore = defineStore('mascot', () => {
     id: string
     until: number
   } | null>(null)
+  const guestOutfit = shallowRef<{ character: MascotCharacterId; id: string } | null>(null)
   const pendingFx = shallowRef<{ seq: number; kind: MascotParticleKind; count?: number } | null>(
     null,
   )
@@ -132,6 +133,7 @@ export const useMascotStore = defineStore('mascot', () => {
 
   function getOutfit(charId: MascotCharacterId = character.value): string {
     if (!charId) return ''
+    if (guestOutfit.value?.character === charId) return guestOutfit.value.id
     const saved = activeOutfits.value[charId]
     const list = getOutfits(charId)
     if (list.length === 0) return saved ?? ''
@@ -397,12 +399,17 @@ export const useMascotStore = defineStore('mascot', () => {
     if (!charId || !outfitId) return
     const list = getOutfits(charId)
     if (list.length > 0 && !list.some(item => item.id === outfitId)) return
+    guestOutfit.value = null
     if (getOutfit(charId) === outfitId && activeOutfits.value[charId] === outfitId) return
     activeOutfits.value = {
       ...activeOutfits.value,
       [charId]: outfitId,
     }
     save()
+  }
+
+  function wearGuestOutfit(charId: MascotCharacterId, id: string) {
+    guestOutfit.value = { character: charId, id }
   }
 
   function toggleOutfit(charId: MascotCharacterId = character.value): string {
@@ -512,6 +519,7 @@ export const useMascotStore = defineStore('mascot', () => {
     toggleProp,
     getOutfit,
     setOutfit,
+    wearGuestOutfit,
     toggleOutfit,
     flashProp,
     say,

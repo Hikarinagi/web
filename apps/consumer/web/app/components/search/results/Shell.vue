@@ -15,6 +15,7 @@
   } from '@hina-ui/vue'
   import { SearchX } from '@lucide/vue'
   import type { SearchPageData } from '~~/server/api/pages/search.get'
+  import { useWish } from '~/features/new-year/composables/useWish'
   import { searchRoute } from '~/features/search/results'
   import { useSearchResults } from '~/features/search/composables/useSearchResults'
   import { SEARCH_TYPES, SEARCH_TYPE_LABELS, type SearchType } from '~/features/search/search'
@@ -24,6 +25,7 @@
   const props = defineProps<{ initial: SearchPageData }>()
 
   const { displayed, state, pending, update } = useSearchResults(props.initial)
+  useWish(() => state.value.q)
 
   const ALL = 'all'
 

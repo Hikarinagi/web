@@ -4,10 +4,13 @@
   import type { ComponentPublicInstance } from 'vue'
   import type { MascotDockSide } from '~/features/mascot/bus'
   import { getEntry } from '~/features/mascot/config'
+  import { eventPoolReaction } from '~/features/mascot/dialogue'
   import { useMascotActions } from '~/features/mascot/useMascotActions'
-  import { useMascotContext } from '~/features/mascot/useMascotContext'
+  import { markHolidayGreetedToday, useMascotContext } from '~/features/mascot/useMascotContext'
   import { useMascotHover } from '~/features/mascot/useMascotHover'
   import { useStageLayout } from '~/features/mascot/useStageLayout'
+  import { siteNow } from '~/features/new-year/clock'
+  import { useCountdown } from '~/features/new-year/composables/useCountdown'
   import { TRANSITION } from '~/lib/motion'
 
   defineOptions({ name: 'MascotWidget' })
@@ -67,6 +70,21 @@
   const isBookmark = computed(
     () => isDesktop.value && store.displayMode === 'bookmark' && Boolean(getEntry(store.character)),
   )
+
+  const { seconds, year } = useCountdown({
+    visible: () => isExpanded.value && stageReady.value,
+    onNotice() {
+      markActive()
+      applyReaction(eventPoolReaction(store.character, 'countdownNotice'))
+    },
+    onNewYear(next) {
+      markHolidayGreetedToday(siteNow())
+      applyReaction(
+        eventPoolReaction(store.character, 'countdownEnd', undefined, { params: { year: next } }),
+      )
+    },
+  })
+  const speaking = computed(() => isExpanded.value && stageReady.value && seconds.value === null)
 
   const { hovered } = useMascotHover({
     stageRef: stageBoxRef,
@@ -154,9 +172,15 @@
           class="pointer-events-none absolute bottom-full mb-2 w-72"
           :class="store.dockSide === 'right' ? 'right-0' : 'left-0'"
         >
+          <MascotCountdownBubble
+            :character="store.character"
+            :seconds="seconds"
+            :year="year"
+            :dock-side="store.dockSide"
+          />
           <AnimatePresence>
             <MascotSpeechBubble
-              v-if="store.speech && isExpanded && stageReady && revealedLength > 0"
+              v-if="store.speech && speaking && revealedLength > 0"
               :speech="store.speech"
               :full-text="speechText"
               :revealed-length="revealedLength"
@@ -203,6 +227,7 @@
             />
           </Stack>
         </motion.div>
+        <NewYearFortune :visible="isExpanded" />
       </Stack>
     </motion.div>
 

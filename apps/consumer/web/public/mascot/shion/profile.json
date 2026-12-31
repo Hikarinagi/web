@@ -430,6 +430,27 @@
         "expression": "gloom_sweat",
         "clip": "sighDrop"
       }
+    ],
+    "countdownNotice": [
+      {
+        "key": "mascot.dialogue.shion.countdownNotice",
+        "expression": "starry_awe",
+        "clip": "leanInCurious"
+      }
+    ],
+    "countdownEnd": [
+      {
+        "key": "mascot.dialogue.shion.countdownEnd",
+        "expression": "squeeze_laugh",
+        "clip": "cheerPop"
+      }
+    ],
+    "newYearWish": [
+      {
+        "key": "mascot.dialogue.shion.newYearWish",
+        "expression": "happy",
+        "clip": "happyBounce"
+      }
     ]
   },
   "defaultZone": "body",

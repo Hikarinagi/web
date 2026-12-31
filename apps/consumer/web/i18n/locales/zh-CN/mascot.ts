@@ -25,6 +25,7 @@ export default {
     props: '装扮与道具',
     propsTitle: '随身道具',
     randomEntry: '随机一部作品',
+    fortune: '新年签',
     minimize: '收起',
     settings: '设置',
   },
@@ -59,7 +60,11 @@ export default {
     actions: {
       checkin: '打开签到',
       openEntry: '去看看',
+      fortune: '抽新年签',
     },
+  },
+  countdown: {
+    label: '距离 {year} 年还有',
   },
   entryKind: {
     galgame: 'Galgame',
@@ -106,7 +111,10 @@ export default {
       holidayHalloween: '万圣节快乐！今晚要不要看看悬疑或怪谈？',
       holidaySingles: '双十一买了什么书没有？',
       holidayChristmas: '圣诞快乐呀！',
-      holidayNewYearEve: '又是新的一年了！今年一直以来谢谢你啦。',
+      holidayNewYearEve: '今年到今天就结束啦，这一年谢谢你！',
+      countdownNotice: '马上就要跨年啦！一起来倒数吧！',
+      countdownEnd: '新年快乐！{year} 年也请多多关照哦！',
+      newYearWish: '新年快乐！愿你在新的一年也能遇见好作品！',
 
       weatherRain1: '外面在下雨诶，待在屋里看书正好。',
       weatherRain2: '下雨了，小栞这会儿肯定又不高兴了。',
@@ -303,6 +311,11 @@ export default {
       holidaySingles: '买了这么多书记得看。',
       holidayChristmas: '……圣诞夜不去陪朋友吗？',
       holidayNewYearEve: '时间过得好快。',
+      countdownNotice: '……快到零点了。你还没睡啊。',
+      countdownEnd: '……新年快乐。{year} 年也……那个，请多关照。',
+      newYearWish: '……不用去搜，直接跟我说就好了啊。……新年快乐。',
+      fortuneDraw: '……给，这是你的。一天只有一支。',
+      fortuneAgain: '今天已经抽过了吧。看多少遍，结果都一样。',
 
       weatherRain1: '啧，怎么突然下雨了……',
       weatherRain2: '下雨了。……讨厌潮湿。',

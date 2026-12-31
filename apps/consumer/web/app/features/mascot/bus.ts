@@ -10,7 +10,7 @@ export type MascotClipId = string
 export type MascotHitZone = string
 
 export interface MascotSpeechAction {
-  kind: 'checkin' | 'navigate'
+  kind: 'checkin' | 'navigate' | 'fortune'
   labelKey: MessageKey
   to?: string
 }
@@ -30,6 +30,10 @@ export interface MascotEventMap {
   'lottery:win': { title?: string }
   'lottery:miss': { title?: string }
   'nsfw:toggle': { revealed: boolean; count?: number }
+  'fortune:draw': Record<never, never>
+  'fortune:reveal': { again: boolean }
+  'fortune:miss': Record<never, never>
+  'newYear:wish': Record<never, never>
   speak: MascotSpeakEvent
 }
 

@@ -35,6 +35,7 @@ export interface MascotManifestEntry {
   readonly defaultExpression?: string
   readonly defaultOutfit?: string
   readonly outfits?: readonly MascotOutfitConfig[]
+  readonly fortuneOutfit?: string
   readonly meta?: Readonly<Record<string, unknown>>
 }
 
@@ -92,6 +93,11 @@ export interface MascotEventPools {
   readonly nsfwConceal: readonly MascotVariantPreset[]
   readonly randomEntry: readonly MascotVariantPreset[]
   readonly randomEntryEmpty: readonly MascotVariantPreset[]
+  readonly countdownNotice: readonly MascotVariantPreset[]
+  readonly countdownEnd: readonly MascotVariantPreset[]
+  readonly newYearWish: readonly MascotVariantPreset[]
+  readonly fortuneDraw?: readonly MascotVariantPreset[]
+  readonly fortuneAgain?: readonly MascotVariantPreset[]
 }
 
 export type MascotEventPoolKey = keyof MascotEventPools
@@ -143,6 +149,10 @@ export function getEntries(): readonly MascotManifestEntry[] {
 export function getEntry(characterId: string): MascotManifestEntry | null {
   if (!characterId || !manifestState.value) return null
   return manifestState.value.entries.find(item => item.id === characterId) ?? null
+}
+
+export function getFortuneHost(): MascotManifestEntry | null {
+  return getEntries().find(item => item.fortuneOutfit) ?? null
 }
 
 export function getNextEntry(characterId: string): MascotManifestEntry | null {

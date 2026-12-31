@@ -197,6 +197,12 @@ export default defineNuxtConfig({
         global: true,
       },
       {
+        name: 'Ma Shan Zheng',
+        provider: 'google',
+        weights: [400],
+        styles: ['normal'],
+      },
+      {
         name: 'JetBrains Mono',
         provider: 'google',
         weights: [400, 600, 800],

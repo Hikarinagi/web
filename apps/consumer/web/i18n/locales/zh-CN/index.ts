@@ -47,6 +47,7 @@ import mascot from './mascot'
 import me from './me'
 import mediaLibrary from './media-library'
 import messages from './messages'
+import newYear from './new-year'
 import notifications from './notifications'
 import nsfw from './nsfw'
 import org from './org'
@@ -129,6 +130,7 @@ export default {
   me,
   mediaLibrary,
   messages,
+  newYear,
   notifications,
   nsfw,
   org,

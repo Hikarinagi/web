@@ -41,6 +41,7 @@
       "profileUrl": "/mascot/shiori/profile.json",
       "defaultExpression": "default",
       "defaultOutfit": "default",
+      "fortuneOutfit": "miko",
       "outfits": [
         {
           "id": "default",

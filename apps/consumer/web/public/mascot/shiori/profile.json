@@ -424,6 +424,41 @@
         "expression": "sigh",
         "clip": "headTilt"
       }
+    ],
+    "countdownNotice": [
+      {
+        "key": "mascot.dialogue.shiori.countdownNotice",
+        "expression": "gentle",
+        "clip": "nod"
+      }
+    ],
+    "countdownEnd": [
+      {
+        "key": "mascot.dialogue.shiori.countdownEnd",
+        "expression": "smile_closed",
+        "clip": "happyBounce"
+      }
+    ],
+    "newYearWish": [
+      {
+        "key": "mascot.dialogue.shiori.newYearWish",
+        "expression": "smile_faint",
+        "clip": "armsCross"
+      }
+    ],
+    "fortuneDraw": [
+      {
+        "key": "mascot.dialogue.shiori.fortuneDraw",
+        "expression": "smile_soft_closed",
+        "clip": "nod"
+      }
+    ],
+    "fortuneAgain": [
+      {
+        "key": "mascot.dialogue.shiori.fortuneAgain",
+        "expression": "gentle",
+        "clip": "shrugPlayful"
+      }
     ]
   },
   "defaultZone": "body",

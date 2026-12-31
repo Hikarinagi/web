@@ -1,8 +1,11 @@
 import type { Ref } from 'vue'
+import { isFortuneDay } from '~/features/new-year/calendar'
+import { siteNow } from '~/features/new-year/clock'
+import { readFortune } from '~/features/new-year/fortune'
 import { DEFAULT_EXPRESSION_ID, EXPRESSION_FALLBACK_HOLD_MS } from '~/stores/mascot'
 import type { MascotWeatherCondition } from '~~/server/utils/mascot-weather'
 import { type MascotCharacterId, onMascotEvent } from './bus'
-import { getManifest, getProfile, loadManifest, loadProfile } from './config'
+import { getFortuneHost, getManifest, getProfile, loadManifest, loadProfile } from './config'
 import {
   copyReaction,
   dozeReaction,
@@ -208,7 +211,7 @@ function hasGreetedHolidayToday(date: Date): boolean {
   }
 }
 
-function markHolidayGreetedToday(date: Date): void {
+export function markHolidayGreetedToday(date: Date): void {
   try {
     localStorage.setItem(HOLIDAY_GREET_DATE_KEY, formatLocalDateKey(date))
   } catch {
@@ -462,14 +465,25 @@ export function useMascotContext(options?: MascotContextOptions) {
     }
   }
 
-  function greetOnce(nowDate = new Date()) {
+  function greetOnce(nowDate = siteNow()) {
     if (!isContextActive() || greeted || store.displayMode !== 'expanded' || store.speech) return
     greeted = true
     const allowHoliday = !hasGreetedHolidayToday(nowDate)
     if (allowHoliday && resolveHolidayId(nowDate)) {
       markHolidayGreetedToday(nowDate)
     }
-    applyReaction(greetingReaction(store.character, nowDate, Boolean(auth.user), { allowHoliday }))
+    const greeting = greetingReaction(store.character, nowDate, Boolean(auth.user), {
+      allowHoliday,
+    })
+    const drawable = isFortuneDay(nowDate) && !readFortune(nowDate)
+    applyReaction(
+      greeting && drawable
+        ? {
+            ...greeting,
+            action: { kind: 'fortune', labelKey: 'mascot.speech.actions.fortune' },
+          }
+        : greeting,
+    )
   }
 
   function onCopy() {
@@ -584,6 +598,20 @@ export function useMascotContext(options?: MascotContextOptions) {
     }),
     onMascotEvent('nsfw:toggle', payload => {
       applyReaction(eventReaction(store.character, 'nsfw:toggle', payload))
+    }),
+    onMascotEvent('newYear:wish', payload => {
+      applyReaction(eventReaction(store.character, 'newYear:wish', payload))
+    }),
+    onMascotEvent('fortune:miss', payload => {
+      applyReaction(eventReaction(store.character, 'fortune:miss', payload))
+    }),
+    onMascotEvent('fortune:reveal', async payload => {
+      const host = getFortuneHost()
+      if (!host?.fortuneOutfit) return
+      store.setCharacter(host.id)
+      store.wearGuestOutfit(host.id, host.fortuneOutfit)
+      await ensureCharacterConfig(host.id)
+      applyReaction(eventReaction(host.id, 'fortune:reveal', payload))
     }),
     onMascotEvent('speak', payload => {
       if (payload.expression) store.setExpression(payload.expression)
